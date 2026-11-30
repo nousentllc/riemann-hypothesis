@@ -36,6 +36,11 @@ def record(identity):
             "module_manifest_key": "ci/module-manifests/" + "7" * 64 + ".jsonl.gz"}
 
 
+def pull_request(number, head, base, **fields):
+    return {"number": number, "head": {"sha": head},
+            "base": {"sha": base, "ref": "research/uriel", "repo": {"full_name": prep.REPO}}, **fields}
+
+
 class PreparationTests(unittest.TestCase):
     def test_existing_433_state_remains_warm_and_436_is_isolated(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -186,7 +191,7 @@ class PreparationTests(unittest.TestCase):
         root_tree = [{"path": "src", "type": "tree", "mode": "040000", "sha": "3" * 40}]
         root_tree += [{"path": name, "type": "blob", "mode": "100644", "sha": sha} for name, sha in paths.items()]
 
-        def api(path):
+        def api(path, **kwargs):
             if path.startswith("git/commits/"):
                 return {"tree": {"sha": "2" * 40 if path.endswith("1" * 40) else "8" * 40}}
             if path.startswith("git/trees/"):
@@ -205,29 +210,58 @@ class PreparationTests(unittest.TestCase):
 
     def test_resolve_retries_async_mergeability_and_reuses_matching_build(self):
         head, base, merge = "a" * 40, "b" * 40, "c" * 40
-        pending = {"head": {"sha": head}, "base": {"sha": base}, "mergeable": None, "merge_commit_sha": None}
+        pending = pull_request(7, head, base, mergeable=None, merge_commit_sha=None)
         ready = {**pending, "mergeable": True, "merge_commit_sha": merge}
         identity = sample_identity(merge)
         reusable = record(sample_identity("d" * 40))
-        responses = iter([pending, ready])
+        responses = [
+            pending, ready, {"parents": [{"sha": base}, {"sha": head}]},
+            {"object": {"sha": base}},
+        ]
 
-        def api(path):
-            return next(responses) if path.startswith("pulls/") else {"parents": [{"sha": head}, {"sha": base}]}
-
-        with tempfile.TemporaryDirectory() as directory, patch.object(prep, "api", side_effect=api), \
+        with tempfile.TemporaryDirectory() as directory, patch.object(prep, "api", side_effect=responses), \
                 patch.object(prep, "identity", return_value=identity), \
                 patch.object(prep, "get", return_value=json.dumps(reusable).encode()), \
                 patch.object(prep.time, "sleep") as sleep, redirect_stdout(io.StringIO()):
             output = Path(directory) / "request.json"
-            prep.resolve(SimpleNamespace(pr=7, head=head, output=output))
+            prep.resolve(SimpleNamespace(pr=7, repository=prep.REPO, head=head, output=output))
             request = json.loads(output.read_text())
             self.assertEqual(request["reuse_from"], "d" * 40)
             self.assertEqual(request["expected"], identity)
             sleep.assert_called_once_with(2)
 
+    def test_resolve_uses_event_repository_and_live_base_of_open_pr(self):
+        repository = "nousentllc/riemann-hypothesis"
+        head, recorded_base, live_base, merge = (digit * 40 for digit in "abcd")
+        pr = pull_request(20, head, recorded_base, mergeable=True, merge_commit_sha=merge)
+        pr["base"]["repo"]["full_name"] = repository
+        responses = [pr, {"parents": [{"sha": live_base}, {"sha": head}]}, {"object": {"sha": live_base}}]
+
+        with tempfile.TemporaryDirectory() as directory, patch.object(prep, "api", side_effect=responses) as api, \
+                patch.object(prep, "identity", return_value=sample_identity(merge)) as identity, \
+                patch.object(prep, "get", return_value=None), redirect_stdout(io.StringIO()):
+            output = Path(directory) / "request.json"
+            prep.resolve(SimpleNamespace(pr=20, repository=repository, head=head, output=output))
+            self.assertEqual(json.loads(output.read_text())["repository"], repository)
+            self.assertEqual([call.args[0] for call in api.call_args_list],
+                             ["pulls/20", "git/commits/" + merge, "git/ref/heads/research/uriel"])
+            self.assertTrue(all(call.kwargs == {"repository": repository} for call in api.call_args_list))
+            identity.assert_called_once_with(merge, repository=repository)
+
+    def test_resolve_requires_pinned_head_and_rejects_wrong_repository(self):
+        head, base = "a" * 40, "b" * 40
+        args = SimpleNamespace(pr=7, repository="nousentllc/riemann-hypothesis", head="", output="unused")
+        with patch.object(prep, "api") as api, self.assertRaisesRegex(ValueError, "exact PR head"):
+            prep.resolve(args)
+        api.assert_not_called()
+        args.head = head
+        with patch.object(prep, "api", return_value=pull_request(7, head, base)), \
+                self.assertRaisesRegex(ValueError, "workflow repository"):
+            prep.resolve(args)
+
     def test_resolve_retry_is_bounded_and_rejects_moving_head(self):
-        pending = {"head": {"sha": "a" * 40}, "base": {"sha": "b" * 40}, "mergeable": None}
-        args = SimpleNamespace(pr=7, head="a" * 40, output="unused")
+        pending = pull_request(7, "a" * 40, "b" * 40, mergeable=None)
+        args = SimpleNamespace(pr=7, repository=prep.REPO, head="a" * 40, output="unused")
         with patch.object(prep, "api", return_value=pending) as api, patch.object(prep.time, "sleep") as sleep:
             with self.assertRaisesRegex(ValueError, "retry this job"):
                 prep.resolve(args)
@@ -240,48 +274,51 @@ class PreparationTests(unittest.TestCase):
 
     def test_resolve_retries_stale_head_and_base_merge_parents(self):
         head, base, stale, fresh = "a" * 40, "b" * 40, "c" * 40, "d" * 40
-        for old_parents in ([base, "e" * 40], [head, "e" * 40]):
+        for old_parents in ([base, "e" * 40], ["e" * 40, head], [head, base]):
             with self.subTest(old_parents=old_parents), tempfile.TemporaryDirectory() as directory:
-                pr = {"head": {"sha": head}, "base": {"sha": base}, "mergeable": True, "merge_commit_sha": stale}
-                responses = [pr, {"parents": [{"sha": parent} for parent in old_parents]},
-                             {**pr, "merge_commit_sha": fresh}, {"parents": [{"sha": head}, {"sha": base}]}]
+                pr = pull_request(12, head, base, mergeable=True, merge_commit_sha=stale)
+                base_ref = {"object": {"sha": base}}
+                responses = [pr, {"parents": [{"sha": parent} for parent in old_parents]}, base_ref,
+                             {**pr, "merge_commit_sha": fresh}, {"parents": [{"sha": base}, {"sha": head}]}, base_ref]
                 with patch.object(prep, "api", side_effect=responses) as api, \
                         patch.object(prep, "identity", return_value=sample_identity(fresh)) as identity, \
                         patch.object(prep, "get", return_value=None), patch.object(prep.time, "sleep") as sleep, \
                         redirect_stdout(io.StringIO()):
                     output = Path(directory) / "request.json"
-                    prep.resolve(SimpleNamespace(pr=12, head=head, output=output))
+                    prep.resolve(SimpleNamespace(pr=12, repository=prep.REPO, head=head, output=output))
                     self.assertEqual(json.loads(output.read_text())["expected"]["candidate_head"], fresh)
-                    identity.assert_called_once_with(fresh)
+                    identity.assert_called_once_with(fresh, repository=prep.REPO)
                     sleep.assert_called_once_with(2)
-                    self.assertEqual(api.call_count, 4)
+                    self.assertEqual(api.call_count, 6)
 
     def test_stale_merge_retry_stops_on_changed_head_and_remains_bounded(self):
         head, base, stale = "a" * 40, "b" * 40, "c" * 40
-        pr = {"head": {"sha": head}, "base": {"sha": base}, "mergeable": True, "merge_commit_sha": stale}
+        pr = pull_request(12, head, base, mergeable=True, merge_commit_sha=stale)
         wrong = {"parents": [{"sha": base}, {"sha": "e" * 40}]}
-        args = SimpleNamespace(pr=12, head=head, output="unused")
-        with patch.object(prep, "api", side_effect=[pr, wrong, {**pr, "head": {"sha": "f" * 40}}]) as api, \
+        base_ref = {"object": {"sha": base}}
+        args = SimpleNamespace(pr=12, repository=prep.REPO, head=head, output="unused")
+        with patch.object(prep, "api", side_effect=[pr, wrong, base_ref, {**pr, "head": {"sha": "f" * 40}}]) as api, \
                 patch.object(prep.time, "sleep") as sleep:
             with self.assertRaisesRegex(ValueError, "head changed"):
                 prep.resolve(args)
-            self.assertEqual(api.call_count, 3)
+            self.assertEqual(api.call_count, 4)
             sleep.assert_called_once_with(2)
-        with patch.object(prep, "api", side_effect=[pr, wrong] * 5) as api, patch.object(prep.time, "sleep") as sleep:
+        with patch.object(prep, "api", side_effect=[pr, wrong, base_ref] * 5) as api, \
+                patch.object(prep.time, "sleep") as sleep:
             with self.assertRaisesRegex(ValueError, "retry this job"):
                 prep.resolve(args)
-            self.assertEqual(api.call_count, 10)
+            self.assertEqual(api.call_count, 15)
             self.assertEqual([call.args for call in sleep.call_args_list], [(2,), (4,), (6,), (8,)])
 
     def test_manual_resolve_accepts_merged_pr_but_still_checks_head_parent(self):
-        head, merge = "a" * 40, "c" * 40
-        merged = {"head": {"sha": head}, "base": {"sha": merge}, "mergeable": None,
-                  "merged": True, "merge_commit_sha": merge}
+        head, base, merge = "a" * 40, "b" * 40, "c" * 40
+        merged = pull_request(13, head, base, mergeable=None, merged=True, merge_commit_sha=merge)
+        parents = {"parents": [{"sha": base}, {"sha": head}]}
         with tempfile.TemporaryDirectory() as directory, \
                 patch.object(prep, "identity", return_value=sample_identity(merge)), \
                 patch.object(prep, "get", return_value=None), patch.object(prep.time, "sleep") as sleep, \
-                patch.object(prep, "api", side_effect=[merged, {"parents": [{"sha": head}]}]), redirect_stdout(io.StringIO()):
-            prep.resolve(SimpleNamespace(pr=13, head=None, output=Path(directory) / "request.json"))
+                patch.object(prep, "api", side_effect=[merged, parents]), redirect_stdout(io.StringIO()):
+            prep.resolve(SimpleNamespace(pr=13, repository=prep.REPO, head=head, output=Path(directory) / "request.json"))
             sleep.assert_not_called()
 
     def test_public_records_require_bound_identity_and_content_addresses(self):
