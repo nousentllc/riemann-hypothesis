@@ -1,0 +1,75 @@
+name: Research Lean sources
+
+on:
+  pull_request:
+    branches: [research/uriel]
+    paths:
+      - 'research/uriel/experiments/cyclotomic-slot-seven/**'
+      - '.github/workflows/research-lean-sources.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  slot-seven:
+    name: Slot seven Lean source provenance
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      STUDY: research/uriel/experiments/cyclotomic-slot-seven
+      ORIGINAL: 40e56bab026552e089d7afcfeff08d2defb9c005
+      REVIEWED: 579635d0c80800a39db4265aa6b17cc5dc1079f4
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout: research/uriel/experiments/cyclotomic-slot-seven
+      - name: Audit the exact merge's source and dependency pins
+        env:
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          test "$(git rev-parse HEAD^2)" = "$PR_HEAD"
+          printf 'Merge %s\nBase %s\nHead %s\n' "$(git rev-parse HEAD)" "$(git rev-parse HEAD^1)" "$PR_HEAD"
+          if ! git cat-file -e "$REVIEWED^{commit}"; then
+            git fetch --no-tags origin "$REVIEWED"
+          fi
+          git show "$REVIEWED:$STUDY/evidence/replay.py" > "$RUNNER_TEMP/slot-seven-replay.py"
+          python3 -I - "$RUNNER_TEMP/slot-seven-replay.py" <<'PY'
+          import importlib.util
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import subprocess
+          import sys
+          import tempfile
+
+          spec = importlib.util.spec_from_file_location('reviewed_replay', sys.argv[1])
+          replay = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(replay)
+          checkout = Path.cwd()
+          replay.HERE = checkout / os.environ['STUDY'] / 'evidence'
+          pins = replay.read('input_pins.json')
+          prior = replay.read('prior_sources.json')
+          for revision in sorted({pins[module]['commit'] for module in prior}):
+              if not re.fullmatch(r'[0-9a-f]{40}', revision):
+                  raise ValueError('Expected a full prior source commit SHA')
+              if subprocess.run(['git', 'cat-file', '-e', revision + '^{commit}']).returncode:
+                  subprocess.run(['git', 'fetch', '--no-tags', 'origin', revision], check=True)
+
+          original_modules = sorted(set(pins) - set(prior))
+          if not all(re.fullmatch(r"[\w']+(?:\.[\w']+)*", name) for name in original_modules):
+              raise ValueError('Unexpected module name in source pins')
+          paths = ['src/' + name.replace('.', '/') + '.lean' for name in original_modules]
+          with tempfile.TemporaryDirectory() as source:
+              archive = Path(source) / 'original.tar'
+              subprocess.run(['git', 'archive', '-o', str(archive), os.environ['ORIGINAL'], '--', *paths], check=True)
+              subprocess.run(['tar', '-xf', str(archive), '-C', source], check=True)
+              _, _, modules, _, _ = replay.prepare(Path(source), checkout)
+          package_lean = set(replay.HERE.parent.rglob('*.lean'))
+          if not modules or set(modules.values()) != package_lean:
+              raise ValueError('Lean files outside the reviewed replay scope')
+          print(json.dumps({'original_source_pins': len(original_modules), 'prior_source_pins': len(prior),
+                            'supplement_sources': sorted(modules), 'kernel_replay': False}, indent=2))
+          PY

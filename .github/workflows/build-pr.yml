@@ -21,6 +21,10 @@ on:
         description: Pull request whose proposed merge result should be built
         type: number
         required: true
+      pr_head:
+        description: Exact current PR head commit SHA for build mode
+        type: string
+        default: ''
       runner_pool:
         description: Runner pool (small requires reviewed warm cache and bounded build work)
         type: choice
@@ -35,7 +39,7 @@ permissions:
 
 # Preserve running builds and their partial caches when a PR advances. Distinct
 # heads may use separate available runners; repeat events for one head coalesce.
-# Manual dispatches serialize separately because they resolve the head at runtime.
+# Manual dispatches serialize separately from automatic builds.
 concurrency:
   group: rh-build-pr-${{ github.event.pull_request.number || inputs.pr_number }}-${{ inputs.mode == 'native-proof' && format('native-proof-{0}', inputs.proof_seed_sha256) || github.event.pull_request.head.sha || 'manual' }}
   cancel-in-progress: false
@@ -58,11 +62,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
-          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha || inputs.pr_head }}
         run: |
-          args=(--pr "$PR_NUMBER" --output request.json)
-          if [[ -n "$PR_HEAD" ]]; then args+=(--head "$PR_HEAD"); fi
-          python3 scripts/ci-prepare.py resolve "${args[@]}"
+          python3 scripts/ci-prepare.py resolve --repository "$GITHUB_REPOSITORY" \
+            --pr "$PR_NUMBER" --head "$PR_HEAD" --output request.json
           python3 - <<'PY'
           import json, os
           request = json.load(open('request.json'))
