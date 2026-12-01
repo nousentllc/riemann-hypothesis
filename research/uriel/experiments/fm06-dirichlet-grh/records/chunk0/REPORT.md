@@ -2,6 +2,8 @@
 
 *FM-06 technical report, 1 December 2026*
 
+[Academic editions and reproducibility packages](../../reports/README.md#full-academic-reports-for-chunk-0)
+
 Lean and both export checkers accepted all 1,024 original blocks in
 `[1024,2048)` under the three standard axioms. Both checkers also
 accepted the 854 original blocks in `[2048,4098)` and the 778 in
@@ -12,13 +14,14 @@ accepted another 242 original blocks in `[8195,10245)`. Lean composed
 3,919 original blocks and now reduces the whole chunk to its tail
 from 10,245 with fuel 127150.
 Both export checkers accepted an independent compact proof through
-1,024. This edition includes a separately verified block at the earlier
+1,024. Verified con-ron also completed the direct Darwin replay through
+that endpoint using Claude's original proof. This edition includes a separately verified block at the earlier
 memory limit and two verified generator tests at the largest remaining
 local factors.
 
 ## Research question
 
-The original LLS checker for chunk 0 advances from a modulus (a) to
+The original LLS checker for chunk 0 advances from a modulus $a$ to
 (b=min(2^{17},a+max(1,lfloor a/2^{10}
 floor))). The chunk consists of
 6,579 scheduled blocks. The first 2,045 are singleton blocks from 3 through 2,047.
@@ -35,13 +38,13 @@ are shared across both builds.
 
 ## Original schedule and shared budgets
 
-For this segment, `a >>> 10 = 1` and (b=a+1) for every row. The generator
-computes the bit length of (a^{1024}) to obtain the exact `logLo` cutoff.
+For this segment, `a >>> 10 = 1` and $b=a+1$ for every row. The generator
+computes the bit length of $a^{1024}$ to obtain the exact `logLo` cutoff.
 The bit-length boundary inequalities and the rational cutoff are checked again
 in Lean. This divides the segment into 21 adjacent families, with cutoff
 values from 96 through 116. Within each family, the square-root bounds,
 Cesàro sum, prime weights and slope of the rational budget depend only on the
-cutoff. For an anchor (B) equal to the last block endpoint, the verified
+cutoff. For an anchor $B$ equal to the last block endpoint, the verified
 nonnegative slope implies that the budget at `logHi B 1024` is a lower bound
 for every block in that family.
 
@@ -73,20 +76,20 @@ attempt's two source-check logs are preserved.
 
 ## CRT certificates
 
-The numerical search first factors each exception modulus (q) into coprime
-prime powers. For a stage taking the already covered factor (m) to (mn),
+The numerical search first factors each exception modulus $q$ into coprime
+prime powers. For a stage taking the already covered factor $m$ to $mn$,
 the input is a list of words in the allowed small primes. The product of each
-word must be coprime to (q) and congruent to 1 modulo (m). A verified
+word must be coprime to $q$ and congruent to 1 modulo $m$. A verified
 bitmask sweep then checks that the word residues generate every unit modulo
-(n). The checker starts from residue 1. Its soundness lemma implies the
+$n$. The checker starts from residue 1. Its soundness lemma implies the
 original reachability result for the local factor.
 
-Lean's pre-existing CRT proof lifts the coverage from (m) to (mn).
+Lean's pre-existing CRT proof lifts the coverage from $m$ to $mn$.
 Given a desired residue, the previous certificate supplies a word with the
-right reduction modulo (m). The local unit group supplies the multiplicative
-correction modulo (n), while its word remains 1 modulo (m). The CRT
+right reduction modulo $m$. The local unit group supplies the multiplicative
+correction modulo $n$, while its word remains 1 modulo $m$. The CRT
 combines the congruences. Induction starts with the trivial modulus 1.
-At (m=q), `FM06.Search.check_of_cover` proves the original `checkGen`
+At $m=q$, `FM06.Search.check_of_cover` proves the original `checkGen`
 Boolean. The new Lean bridge also uses the short prime table to prove that
 the letters in every word belong to the original `gensFor`. That
 membership proof applies to moduli below 2,000.
@@ -190,11 +193,15 @@ The exact cutoff is 96 at moduli 1,022 and 1,023. The submitted block
 survey and an independent exact recomputation agree for all 737 rows.
 Both endpoint rows fall within the proved table bound `x < 300`.
 
-The verified con-ron run for this direct export was in progress when
-this checkpoint was recorded. Its snapshot records 42,800 completed
-checks out of 43,154. [Lean readback](evidence/stretch/Chunk0.Good2Low.log) ·
+The direct Darwin `con-ron --verified` replay accepted 44,060
+declarations with five workers, exit 0, in 15,660.983 seconds.
+This verdict applies to the rebuilt stream from Claude's original proof.
+The three standard axioms are its full exported axiom set. The compact proof
+has its own two acceptance receipts, and the archived Linux Lean-checker
+verdict applies to the earlier Linux stream. [Lean readback](evidence/stretch/Chunk0.Good2Low.log) ·
 [Direct export audit](evidence/stretch/stream-audit.json) ·
-[Progress snapshot](evidence/stretch/conron-progress.log)
+[Terminal con-ron receipt](evidence/stretch/conron_low.json) ·
+[Full log](evidence/stretch/conron_low.log)
 
 ## Compact proof of the same prefix
 
@@ -341,9 +348,9 @@ bitmask sweeps. This targets the cost of computing full-size marks that
 caused the original reported memory failure at modulus 32,802.
 
 Two local proof probes checked the largest factors on this profile.
-The generator word `[61]` gives a full-order residue modulo (7^4=2401)
+The generator word `[61]` gives a full-order residue modulo $7^4=2401$
 for modulus 72,030. For modulus 65,910, the two short seed words
-`[31]` and `[61]` individually fail a full-order test modulo (13^3=2197).
+`[31]` and `[61]` individually fail a full-order test modulo $13^3=2197$.
 Their product word `[31,61]` gives residue 1,891 and passes the three
 prime-divisor tests for unit-group order 2,028. Lean verified both order
 claims and the resulting exact `checkGen 72030 250 = true` and

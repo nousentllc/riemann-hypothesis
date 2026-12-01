@@ -22,7 +22,7 @@ python3 -B "$record/generate_chunk0.py" "$records" "$scratch/segment" \
 
 python3 "$record/replay_stretch.py" "$scratch/low" "$scratch" \
   "$scratch/low-receipts" --bin "$lean_bin" --lls "$lls_checkout" \
-  --prefix-source "$record/claude/Chunk0" --records "$records"
+  --prefix-source "$record/claude/Chunk0" --records "$records" --conron-jobs 5
 
 python3 "$record/replay_segment.py" "$scratch" "$scratch/low" "$scratch/segment" \
   "$scratch/segment-receipts" --bin "$lean_bin" --lls "$lls_checkout" \
@@ -145,3 +145,30 @@ python3 "$record/replay_segment.py" "$scratch" "$scratch/low" "$scratch/fourth-s
   --support "$scratch/segment" --composition-only \
   --composition-file "$record/Chunk0FourthComposition.lean"
 ```
+
+## Recheck the first export separately
+
+After the prefix modules have been built in the replay above, use the exact
+seven roots in the archived export command. The Lean path must contain the
+built prefix and the pinned LLS package paths.
+
+```bash
+pinned_path="$(cd "$lls_checkout" && "$lean_bin/lake" env printenv LEAN_PATH)"
+(
+  cd "$scratch/low"
+  export LEAN_PATH="$(pwd):$pinned_path"
+  "$lean_bin/leanexport" Chunk0.Good2 -- \
+    FM06.Chunk0.prefix_good2 FM06.Chunk0.go_prefix FM06.Chunk0.go_prefix_neg \
+    FM06.Chunk0.checkChunk_clipped_false FM06.Chunk0.chunk0_iff_tail \
+    FM06.Chunk0.chunk0_good2_of_tail FM06.Chunk0.prefix_accepted \
+    > chunk0_prefix.ndjson
+  "$lean_bin/leanchecker" --from-export chunk0_prefix.ndjson
+  "$lean_bin/con-ron" --verified --jobs=1 --progress=5000 chunk0_prefix.ndjson
+)
+```
+
+The prefix digest and both observed checker receipts are under
+[evidence/prefix](evidence/prefix). The compact through-1,024 export and
+the direct Darwin stream have distinct root selections and digests.
+Use the exact checker hashes in the respective environment receipts
+and retain the exit and timing records from any new run.

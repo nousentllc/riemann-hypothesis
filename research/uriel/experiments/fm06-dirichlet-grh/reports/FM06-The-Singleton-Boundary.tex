@@ -1,0 +1,382 @@
+\documentclass[12pt,oneside]{article}
+\usepackage[paperwidth=7.2in,paperheight=9.5in,inner=.83in,outer=.82in,top=.79in,bottom=.76in,headheight=15pt,headsep=.24in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,array,booktabs,tabularx,fancyhdr,xcolor,microtype}
+\PassOptionsToPackage{obeyspaces,spaces}{url}
+\usepackage{xurl}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={The Singleton Boundary},pdfauthor={Justin Candler, independent researcher, Nous Enterprises},pdfsubject={FM-06 Dirichlet GRH consequence closure}}
+\definecolor{ink}{HTML}{142B3B}
+\definecolor{accent}{HTML}{136975}
+\linespread{1.105}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.76em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.17}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily FM-06\enspace / \enspace DIRICHLET GRH}
+\fancyhead[R]{\footnotesize\sffamily \leftmark}
+\fancyfoot[L]{\footnotesize\sffamily Nous Enterprises\enspace · \enspace Technical report}
+\fancyfoot[R]{\sffamily\small\thepage}
+\newcommand{\topic}[2]{\clearpage\markboth{#1}{}\refstepcounter{section}\phantomsection\addcontentsline{toc}{section}{\protect\numberline{\thesection}#2}{\small\sffamily\color{accent}#1\par}\vspace{.18em}{\raggedright\LARGE\sffamily\bfseries\color{ink}\thesection\enspace #2\par}\vspace{.30em}}
+\newcommand{\src}[1]{\par\smallskip{\footnotesize\color{accent}\sffamily Evidence\enspace\textnormal{#1}\par}}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\newcommand{\U}{G_q}
+\newcommand{\Ax}{\ensuremath{\mathsf{A}_{\mathrm{Lean}}}}
+\newcommand{\good}{\operatorname{Good2}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\LLS}{\textsc{lls}}
+\newenvironment{measures}{\par\smallskip\begingroup\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedright\arraybackslash}p{.64\linewidth}@{}}\toprule}{\bottomrule\end{tabular}\endgroup\par\smallskip}
+\newcommand{\rowv}[2]{#1 & #2\\}
+\pdfvariable suppressoptionalinfo 512
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{.43in}
+{\Large\sffamily\color{accent}Mathematics and Formal Systems\par}
+\vspace{.52in}
+{\Huge\bfseries\raggedright The Singleton Boundary\par}
+\vspace{.19in}
+{\Large\raggedright Original-block proofs, fuel controls and export replay through 1,024\par}
+\vspace{.17in}
+\includegraphics[width=1.72in,height=.92in,keepaspectratio]{Nous Black.png}
+\vfill
+{\large Justin Candler\\Independent researcher, Nous Enterprises\par}
+\vspace{.14in}
+Claude supplied the original Lean certificate. Uriel (OpenAI Codex) performed the independent reproduction and compact-proof investigation and assisted in preparing this technical account.\par
+\vspace{.18in}
+
+Public Git research edition · 1 December 2026
+\end{titlepage}
+\pagenumbering{roman}\hypersetup{pageanchor=true}\markboth{Reader's guide}{}
+{\Large\sffamily\bfseries Abstract\par}
+We reproduce the first exact finite range of the LLS Dirichlet GRH checker on the pinned Lean 4.36.0 toolchain. The original first 284 singleton blocks, $[3,287)$, and their arrival controls were independently accepted by both export checkers. The submitted continuation builds in Lean through $[3,1024)$. An independent compact proof of the same quantified block, soundness, fuel and tail-equivalence statements was accepted by both export checkers. Verified con-ron also accepted the directly rebuilt proof of Claude's continuation. We record its exact export selection, terminal receipt and separate Linux provenance. Principal checked results use only \code{propext}, \code{Classical.choice} and \code{Quot.sound}. We derive the endpoint fuel, explain the table and mask reductions, and correct the observed largest stretch cutoff from 95 to 96. The first remaining proof goal after this singleton prefix is the pinned recurrence at 1,024 with fuel 130048. The companion technical report continues that recurrence with prime-power certificates.
+\clearpage
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\pagenumbering{arabic}
+\topic{Problem and scope}{The first finite boundary}
+Chunk 0 is the first finite checker field used by the pinned LLS development \cite{lls}. Its domain is $[3,2^{17})$. The opening challenge concerns the 284 singleton blocks indexed by $3\le q<287$. An accepted proof of this part must show that the \emph{original} Boolean function accepts every block $[q,q+1)$, that those blocks follow the original schedule, and that a terminal endpoint requires an additional fuel test. The exact result provides a compositional entry to the remainder of the original checker.
+
+The work has two proof constructions. Claude's submitted source executes a bounded residue mask and verifies its soundness under the original generator search. For the further singleton rows, it shortens the prime tables and evaluates each row separately. The follow-up research independently rebuilds that material and adds a compact proof of the same larger prefix. The second proof combines exact per-cutoff analytic budgets with certified generator words on prime-power factors.
+
+The comparison preserves both the mathematical proposition and the executable definitions it names. The length of an export, elapsed replay time and checker verdict concern the specific proof stream. A second proof of the same proposition permits an independent statement-level check even when its serialized proof body differs.
+
+\src{\code{records/chunk0/REPORT.md}; \code{records/chunk0/claude/Chunk0/Prefix.lean}}
+
+\topic{Problem and scope}{Three levels of conclusion}
+At the computational level the key local theorem is
+\[
+  \forall q,\quad 3\le q<287\ \Longrightarrow\
+  \operatorname{blockOK}(1024,q,q+1)=\mathrm{true}.
+\]
+It says what the implementation accepts, with the precise logarithm parameter. A separate theorem uses the original soundness bridge to recover \(\good(q)\) over the same domain. The second theorem is tied to the first by a proof term, so membership in the half-open interval and the positive precision assumption both enter the application of soundness.
+
+At the downstream level the LLS material uses accepted finite blocks as one part of a conditional argument. The analytic reasoning and the Dirichlet nonvanishing premise belong to the application. In particular, validating \(\good(q)\) on a finite range cannot prove a nonvanishing statement about entire analytic functions. The accepted segment is also smaller than the field consumed by the published Bach and Miller applications.
+
+The distinction matters for axiom bookkeeping. The local and prefix theorems can depend only on \(\Ax\) while the original chunk-0 assumption remains reachable from the full downstream theorem. The required path from local proof to field replacement is interval composition at the exact type of the original field.
+
+\src{\code{records/chunk0/evidence/prefix/AuditPrefix.log}; \code{records/baseline/evidence/statement-manifest.json}}
+
+\topic{Source custody}{The identity of the checker}
+The target LLS commit is \code{649ccd812871bba1c41e7a9783ac267d4bdce574}. The Ankeny dependency is the recovered exact revision \code{129ad575cc65def1860a32a691e106dfe1601bd7} \cite{ankeny}. The latter fixes the eligible-prime list, the coprimality filter and the Boolean generator test. A proof replay against a different generator list would address a different executable problem, even if the code retained the same declaration names.
+
+The local audit matched the operative LLS files to their members in the pinned source archives. The file digests cover the checker, the chunk-0 field, the relevant soundness and core modules, the manifest, and the toolchain advertisement. The two Ankeny source files used for the generator test also matched their recovered source archive.
+
+Lean reports version 4.36.0, commit \code{611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9}. The submission used Linux x86-64. Our replays use Darwin arm64 binaries at that Lean commit. Executable hashes distinguish the platforms. The exact source and theorem types supply the basis for the portability comparison.
+
+\src{\code{records/chunk0/evidence/prefix/inputs.json}; \code{records/chunk0/evidence/prefix/environment.json}}
+
+\topic{Source custody}{Archive, inputs and proof objects}
+The submitted ZIP digest is \code{117dcb8c7abf144df0a3576de8d0c1b6b9a5acb73488815fdd677586ffb0b7fb}. Its internal manifest names 73 payload files. The audit checked that file names were unique and relative, that extraction had no symbolic links, and that all listed digests and CRCs matched. These checks establish the evidence packet's input identity for replay.
+
+The archive contains editable Lean modules, numerical surveys and logs. The claimed Linux exports are described by their size, SHA-256 and recorded checker outcomes. The export streams themselves were absent. The replay therefore constructs a fresh stream from the submitted modules, and the later verifier receipt refers to that fresh stream. A byte identity comparison is possible when the recorded hash and the local hash agree.
+
+The inherited \code{BFSComplete.lean} and \code{ChunkTools.lean} match the original challenge inputs byte for byte. This allows the verification package to reuse those helpers from their existing public locations. The public record retains the submitted proof files and exact survey columns needed for this report. Compiled objects and large proof streams are reproduced locally.
+
+\src{\code{records/chunk0/evidence/prefix/inputs.json}; \code{records/chunk0/REPRODUCTION.md}}
+
+\topic{Schedule and fuel}{The half-open schedule}
+For a full field ending at \(h\), the pinned next endpoint is
+\[
+  b=\min\bigl(h,a+\max(1,\lfloor a/2^{10}\rfloor)\bigr).
+\]
+The \(1024\) precision supplied to \code{mkBD} is numerically equal to \(2^{10}\), but the two occurrences have different roles. One fixes the denominator of logarithm approximations, while the other fixes the block-width rule. The checker enters the next row at \(b\). A half-open block covers the integers \(a,\ldots,b-1\).
+
+For \(3\le a<1024\) the shift is zero and the maximum makes the width one. For \(1024\le a<2048\) the shift is one and the width is also one. The next actual row is \([2048,2050)\), so 2,048 is an original schedule endpoint. Direct reconstruction of the schedule agrees with all 6,579 pairs in the submitted survey.
+
+The narrower prefix ending at 287 also ends on a real block boundary. Every original singleton before that point is preserved. The endpoint is important for composition: an interior point cutting through a block would change the Boolean check for that block.
+
+\src{\code{LLSCheck.lean}; \code{records/chunk0/claude/survey/blocks.csv}}
+
+\topic{Schedule and fuel}{What the fuel counter measures}
+The Boolean \code{go} returns false when its fuel is zero. With positive fuel it checks whether the current point has reached the terminal endpoint. Otherwise it checks the current block and recurses at the next endpoint with one less unit. The order of the first two tests matters at the terminal state.
+
+If a sequence contains \(n\) blocks and every block succeeds, a starting fuel of \(n+1\) permits all \(n\) transitions and leaves one unit at the terminal point. The terminal endpoint test then returns true. Starting with \(n\) uses all the fuel on transitions and reports false at the terminal point. A proof about local block acceptance therefore does not suffice to infer an arbitrary clipped \code{checkChunk} result.
+
+The implementation sets the starting fuel for \code{checkChunk} to \(h-\ell\). On a purely singleton interval there are exactly \(h-\ell\) transitions. For the original whole chunk there are wider blocks as well, so the number of transitions is much smaller than its start-to-end distance. The staged proofs pass fuel explicitly rather than changing the pinned initialization.
+
+\src{\code{records/chunk0/claude/Chunk0/Prefix.lean}; \code{records/chunk0/evidence/prefix/AuditPrefix.lean}}
+
+\topic{Schedule and fuel}{The positive control at 287}
+The first interval contains \(287-3=284\) singleton blocks. The positive control is the exact Lean proposition
+\[
+  \operatorname{go}(1024,10,287,285,3)=\mathrm{true},
+\]
+with the arguments in the order precision, width parameter, terminal endpoint, fuel and starting modulus. It is stronger than an observed result from evaluating the executable function because it supplies a proof accepted by the kernel.
+
+The proof constructs the list of pairs \((q,q+1)\) for \(3\le q<287\). Lemmas establish the list length, acceptance of each pair and its linkage for the explicit endpoint 287. Applying \code{go_of_linked} to these facts gives the Boolean result. The numerical work needed for each row has already occurred in the acceptance theorem.
+
+The control is an unambiguous test of the order of the terminal checks. If the final proof used only the number of transitions, it would miss the terminal unit of fuel. The separate negative test exercises that boundary and makes this interpretation falsifiable in the actual pinned checker.
+
+\src{\code{records/chunk0/claude/Chunk0/Prefix.lean}; \code{records/chunk0/evidence/prefix/AuditPrefix.log}}
+
+\topic{Schedule and fuel}{A structural negative control}
+On the singleton regime the negative argument can avoid evaluating all the individual block checks. Suppose every current point \(c\) with \(a\le c<h\) has \(c\mathbin{\texttt{>>>}}w=0\). If \(f\le h-a\), the theorem \code{go_false_of_fuel_le} proves that the checker returns false.
+
+The proof inducts on \(f\). For \(f=0\) the checker returns false by definition. In a positive-fuel case the inequality implies \(a<h\). The next endpoint is \(a+1\), and the induction hypothesis gives false for the remaining checker. The conjunction of the Boolean value of the current block with false is false. This establishes the structural theorem independently of whether the current block passes.
+
+Putting \(a=3\), \(h=287\), \(w=10\) and \(f=284\) proves the negative control. The clipped \code{checkChunk 1024 10 3 287} supplies precisely this insufficient fuel after its input guards succeed. For the extension to 1,024 the analogous fuel values are 1,021 and 1,022. Thus the same argument tests both boundaries.
+
+\src{\code{records/chunk0/claude/Chunk0/Prefix.lean}; \code{records/chunk0/claude/Chunk0/TailChunk.lean}}
+
+\topic{Schedule and fuel}{How an interior segment composes}
+The predicate \code{linkedTo} verifies the same successor equation as the original check and allows a list to end at an interior endpoint \(e\) of the whole chunk. Its empty-list clause checks the current point against \(e\). Its nonempty clause checks the stored start, computes the original width against \(h=2^{17}\), and continues from the stored right endpoint. Thus the preserved list can be used with the original high endpoint throughout the proof.
+
+Forward transport combines a successful tail at \(e\) carrying fuel \(f\) with the accepted prefix of length \(n\). Backward transport takes a positive original run whose fuel is \(f+n\) and extracts the tail run with \(f\) by repeatedly projecting the second component of each successful conjunction. The proof of backward transport does not need a separate per-block acceptance premise.
+
+For the original initialization there are \(2^{17}-3=131069\) fuel units. Peeling the 284 singleton blocks leaves exactly 130785 at 287. Peeling all 1,021 singleton blocks below 1,024 leaves 130048. Each equation is checked in Lean at the original Boolean type.
+
+\src{\code{records/chunk0/claude/Chunk0/Prefix.lean}; \code{records/chunk0/evidence/stretch/Chunk0.TailChunk.log}}
+
+\topic{Cutoff and generators}{Exact logarithms and cutoff checks}
+The checker computes a rational lower bound using the exact integer logarithm of \(a^{1024}\). Write \(k=\lfloor\log_2(a^{1024})\rfloor\) and let \(c_{\mathrm{lo}}\) be the pinned rational lower bound on \(\log 2\). Then
+\[
+  L_a=k\,c_{\mathrm{lo}}/1024,\qquad
+  x=\max\bigl(0,\lfloor2L_a^2\rfloor\bigr).
+\]
+The second formula is represented by a floor followed by conversion to a natural number. The rational proof that the converted value is bounded by \(2L_a^2\) uses \(0\le L_a\) as a premise.
+
+The table of 284 cutoffs is candidate data. A kernel-checked predicate recomputes the original cutoff at each \(q\), checks its equality to the table entry and checks \(x<64\). The procedure does not trust that a displayed integer happens to be the correct rounded value. The boundary between cutoffs 63 and 64 controls which branch of the implementation supplies the certificate.
+
+The same exact rounding convention underlies the later budget route. There, a certificate for \(k\) can use the two integer power inequalities \(2^k\le a^{1024}<2^{k+1}\). Passing these inequalities identifies the pinned integer logarithm without relying on decimal approximations.
+
+\src{\code{records/chunk0/claude/Chunk0/RowCheck.lean}; \code{records/chunk0/claude/Chunk0/XTable.lean}}
+
+\topic{Cutoff and generators}{Replacing the prime table by a prefix}
+For \(x<64\), every prime that can pass the original cutoff lies in the list of 18 primes below 64. The proof identifies the full prime list as this verified prefix followed by entries at least 64. The extra conditions \(p<q\) and \(\gcd(p,q)=1\) are retained. Filtering the suffix therefore contributes an empty list for these cutoff values.
+
+Eligibility also depends on the \code{take} parameter in \code{gensFor}. The list identity is proved before the take, so taking the first \(k\) eligible primes on either side gives the same result for every \(k\). This is necessary because the pinned \code{checkGen} tests successively larger prefixes of the candidate list. One can prove the all-candidates disjunct without evaluating whether either earlier disjunct succeeds.
+
+The short table is a theorem about the original executable. It removes an evaluation burden from the proof and keeps the target Boolean unchanged. In particular the reduction uses the full-list specification of the prime table and its verified numerical entries. It does not assume primality merely because an integer appears in a printed list.
+
+\src{\code{records/chunk0/claude/Chunk0/RowCheck.lean}; Ankeny checker \cite{ankeny}.}
+
+\topic{Cutoff and generators}{Words and reachability in the units}
+Given eligible primes \(S\), consider products of finite words whose letters lie in \(S\), reduced modulo \(q\). The empty word represents the multiplicative identity. Each permitted prime is coprime to \(q\), so every word product represents a unit. These facts identify the residues that the generator checker may mark while traversing its reachable set.
+
+A useful proof interface uses an arbitrary predicate \(P\) on residues. Assume \(P(1)\) and assume that \(P(r)\) yields \(P(rg\bmod q)\) for every eligible \(g\). By induction on a word, every represented residue satisfies \(P\). Consequently, any computation that certifies reachability by recording such products can establish that \(P\) contains all units.
+
+The pinned executable uses a particular traversal. The proof interface abstracts the traversal only after establishing a theorem that converts this closure property into \code{reachesAll}. This bridge preserves the reference executable and lets different certificate representations supply the same proof obligation. Later CRT words use the same interpretation of reachability.
+
+\src{\code{records/chunk11/BFSComplete.lean}; \code{records/chunk0/claude/Chunk0/Mask.lean}}
+
+\topic{Mask construction}{The bitmask invariant}
+The implementation represents a set of residues by a natural-number mask \(M\). Bit \(i\) is set when \(i\) has been marked. The initial mask is \(2\), which sets bit 1. Marking \(t\) uses the bitwise operation
+\[
+  M\mathbin{\mathrm{or}}(1\mathbin{\mathrm{shiftLeft}}t).
+\]
+Lean proves that testing bit \(i\) afterward is the Boolean disjunction of the original bit and the test \(i=t\). This explicit identity is enough to prove the invariant about newly marked residues.
+
+In a sweep the procedure visits \(i=0,\ldots,q-1\) and, whenever bit \(i\) is currently set, marks all products \(ig\bmod q\) for \(g\) in the supplied list. A mark produced early in a sweep may enable a later visit within the same sweep. A mark at a lower index can be used on a later sweep.
+
+For any predicate closed under the generator rule, all bits set throughout the computation satisfy that predicate. This invariant permits a sweep to run for any supplied number of passes. The final coverage test independently checks that all coprime residues are marked, so soundness does not depend on an assumed convergence rate.
+
+\src{\code{records/chunk0/claude/Chunk0/Mask.lean}, \code{testBit_addBit} and \code{good_sweep}.}
+
+\topic{Mask construction}{From one update to every unit}
+There are three levels of induction in the mask soundness proof. First, folding the generator list preserves the invariant when applied at an already marked residue. At a single update, an old mark keeps its previous evidence, while a new mark follows from one multiplication of a residue already known to satisfy the closed predicate.
+
+Second, folding the ordered list of residue indices preserves the same invariant for an entire sweep. If the current bit is clear the state is unchanged. If it is set, the generator-fold lemma applies. Third, repeating sweeps preserves the property by induction on their count. The initial state satisfies it because the only marked residue is the identity.
+
+The final \code{coversUnits} Boolean checks all \(i<q\) and accepts when each nonunit is ignored and each unit is marked. Thus for every closed predicate, every unit satisfies it. Applying \code{reaches_of_closed} to this conclusion produces the pinned \code{reachesAll} result. The proof records algebraic reachability even though the candidate mask computation uses raw integer operations.
+
+\src{\code{records/chunk0/claude/Chunk0/Mask.lean}; \code{records/chunk11/BFSComplete.lean}}
+
+\topic{Mask construction}{What a successful row certificate contains}
+A prefix row contains its modulus and a candidate cutoff. The inherited list of eligible primes supplies the implied generator data. Its acceptance predicate recomputes the exact cutoff, checks the short-list condition, and verifies that one mask sweep covers the units. Separately proved rational guards complete the preconditions for the original \code{blockOK}.
+
+The proof of \code{blockOK_of_rowOK} translates a Boolean certificate for one row into the pinned acceptance Boolean. Each row member from the interval list then receives its own certified acceptance. The prefix assembly combines those row certificates into a theorem over all \(q\) in the requested interval. The same list is used for the positive fuel control and the interior composition.
+
+The proof transfers \code{blockOK} to \(\good(q)\) through the installed LLS soundness theorem. Its lower bound \(3\le q\), positive precision and interval membership are explicit inputs. This matters because the semantic result appears only after applying the original soundness bridge to the exact checker proposition.
+
+\src{\code{records/chunk0/claude/Chunk0/RowCheck.lean}; \code{records/chunk0/claude/Chunk0/Good2.lean}}
+
+\topic{Mask construction}{Boundary controls at small moduli}
+The first cutoff entry is 2 at modulus 3. The eligible generator \(2\) marks residue 2 from residue 1. Since those are the units modulo 3, the small mask illustrates the exact meaning of coverage. It also shows the difference between a small final mask and the cost of evaluating a large reference prime table to obtain a short input list.
+
+At modulus 8 the units are \(1,3,5,7\). The eligible small prime generators 3 and 5 are both odd and coprime to 8. Their product is 7 modulo 8. This example also separates the unit-only witness formulation from one allowing nonunits. An integer such as 2 has no image in the unit group, so its role depends on which statement is being formalized \cite{bach}.
+
+At the boundary \(q=287\), the cutoff reaches 64. The earlier prefix proof applies to the strict lower-cutoff regime. The first row of the extension therefore tests the separate per-modulus budget route and checks the transition without shifting the original interval boundary.
+
+\src{\code{records/chunk0/claude/survey/prefix.csv}; \code{records/chunk0/claude/survey/blocks.csv}; \code{records/analytic/REPORT.md}}
+
+
+\topic{Mask construction}{Checking the cutoff table in segments}
+
+The submitted prefix stores 284 integer cutoffs. Lean checks them against the computation used by the pinned checker, in declarations containing up to sixteen rows. This placement matters for proof replay: a fact about a particular row mentions its segment lemma and the relevant index, and the checker can validate the finite equality without retaining the reduction for the whole table in one declaration. The finite list of numerals represents candidate data. Each accepted equality gives the argument that those numerals are the ones needed by the original checker.
+
+The first 284 singleton rows span a range where every computed cutoff is below 64. For each row a proof uses either the small-prime generation computation or an independently checked acceptance condition. The bitmask checker succeeds in one sweep for every submitted row where it is used. One sweep means one traversal of the given generators, with a closure step for each generator and the admitted state at the start of that step. The proof of closure, rather than the name or number of sweeps, justifies the general reachability statement.
+
+A reproduction should check boundary entries and the number of certified rows before it runs an independent export checker. A compiler success against an accidentally weakened target, such as a list omitting a row or a strict inequality using the wrong endpoint, would offer weaker evidence. The selected exported theorems bind the row index to the full integer interval.
+\src{Submitted \code{XTable.lean} and \code{Prefix.lean}, prefix command and axiom receipts.}
+
+\topic{Stretch prefix}{The transition at cutoff 64}
+
+The proof below 287 can reduce its prime search to primes below 64 because every cutoff used there lies in the scope of the corresponding parity and membership lemmas. The next 737 rows, $287\le q<1024$, use cutoffs from 64 through 96. The submitted extension proves a separate table bound at 300. All 737 rows then use a proved reduction of the pinned prime computations to explicit short lists; the table is not rebuilt by trial division at every modulus.
+
+The upper endpoint of the observed cutoff range is 96. The rows at $q=1022$ and $q=1023$ provide the boundary test. The source survey and an independently recomputed exact-integer survey agree for all 737 rows. The original narrative summary gave 95, which the source corrects. This is an erratum to the prose and has no effect on the extension proof, whose cutoff guard is below 300.
+
+The cutoff table and its proof serve different purposes. The table makes generation predictable and gives a compact input for checking each case. The proof connects the tabulated integer to the original definition. Both the direct and compact continuations can use the same mathematical bound while proving exact equality by different reduction paths.
+The distinguishing bit-length exponents are 10,237 and 10,238: these are the largest exponents $e$ with $2^e\le q^{1024}$ at the two endpoint rows. Using the pinned rational lower bound with either exponent gives $96\le 2(\operatorname{logLo}(q,1024))^2<97$. The identical floor follows before invoking the small-prime table.
+\src{Submitted stretch survey, exact regeneration, \code{Chunk0.Good2Low.log}.}
+
+\topic{Stretch prefix}{Avoiding reduction of the uniform branch}
+
+The stretch proof accepts a singleton by a pointwise condition or by a checked generator closure at its cutoff. The Boolean in the original theorem contains a uniform-budget branch intended to handle a range of moduli. A theorem shows how to obtain the desired \code{blockOK} equality when evidence already establishes the alternative for the relevant modulus. This steers the proof past a large reduction whose value is unnecessary in the singleton setting.
+
+The route is justified by the Boolean connective and the original block structure. Given the right witness, a disjunction is true without an evaluation of the other operand. The proof obligation still includes the rational and size guards shown for the entire block. The kernel uses the relationship between the alternatives; the proof need not produce a value for the evaluation of every alternative under reducibility.
+
+The 199 moduli in the stretch survey which require generator closure all pass the submitted one-sweep checker. The compact proof later groups by cutoff and chooses a shared lower budget, which is conservative relative to the pointwise budget. Its candidate tally is 202. These are counts under two different acceptance routes, and the three additional compact exceptions are compatible with the surveyed 199.
+\src{\code{Chunk0/Tail/}, \code{generation.json}, \code{compact-low}.}
+
+\topic{Stretch prefix}{Building the submitted extension}
+
+The submitted extension partitions the interval into thirty source modules. Each module owns a contiguous collection of concrete singleton rows. A separate assembly imports the row theorems and discharges the finite range split. The final files turn the assembly into the quantified \code{low_blockOK} and \code{low_good2} claims and then combine the linked prefix with the original chunk statement.
+
+The original Linux packet supplied the sources and archived command logs. In the Darwin replay every submitted extension module was rebuilt, as were the assembly and the final soundness theorem. The build used Lean 4.36.0 at upstream compiler commit \code{611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9}. Architecture and executable hashes distinguish the two builds even though both identify the same compiler source. The run records the manifest, output files and axiom readbacks needed to locate the proof actually checked.
+
+At each assembly layer the theorem quantifies over a modulus and carries the lower and upper bounds. Neither an array length nor a total count can replace those hypotheses. This design lets a reviewer start with the imported source of a single row, check its exact statement and follow the chain through the aggregate theorem.
+\src{\code{evidence/stretch/}, \code{replay_stretch.py}, submitted build logs.}
+
+\topic{Stretch prefix}{The exact boundary at 1,024}
+
+The extension proves $\operatorname{blockOK}(1024,q,q+1)=\mathrm{true}$ for every $q\in[3,1024)$. Its proof of \code{low_good2} applies the pinned soundness lemma to those singleton blocks. The successful and failing fuel values are 1,022 and 1,021 respectively. Including the endpoint test explains the difference: the interval has 1,021 blocks but the test that recognizes arrival consumes one further recursive call.
+
+The exact whole-chunk equivalence can be written as
+\[
+ \begin{aligned}
+\operatorname{checkChunk}(1024,10,3,2^{17})=\mathrm{true}\\
+ \qquad{}\Longleftrightarrow{}&
+ \operatorname{go}(1024,10,2^{17},130048,1024)=\mathrm{true}.
+\end{aligned}
+\]
+The endpoint on the right is still $2^{17}$. The recursive call begins at the next unproved modulus, and its fuel is the amount left by the original schedule. Recomputing a fresh \code{checkChunk} from 1,024 would create a different recursion budget.
+
+The improvement from the first boundary subtracts exactly 737 accepted original blocks from the remaining fuel: $130785-737=130048$. This arithmetic independently checks the index convention used by the proof. The companion report follows the exact obligation farther using a factor-wise certificate construction.
+\src{\code{Chunk0.Good2Low.log}, declaration \code{chunk0_iff_tail1024}.}
+
+\topic{Resource evidence}{Why the direct reducer stalled on the first prefix}
+
+The submission records a direct evaluation of the full pinned Boolean and a kernel \code{decide} version. Native evaluation completed quickly on the recorded Linux machine. The result under that route retains its native computation axiom when used as a proof. Kernel reduction gives a proof in the standard axiom set when it finishes. For concrete $q$ the two routes can carry very different costs because the kernel checks each reduction inside the trusted calculus rather than compiling the computation to native code.
+
+Reported direct kernel timings include about 63 seconds for $q=3$, 1.8 seconds for $q=150$ and 8.6 seconds for $q=286$. Processing rows 3 through 215 took about 1,076 seconds. The attempt at rows 216 through 286 exhausted memory in one file. An attempt to place twelve rows in one declaration also exhausted memory. Six rows were reported to force evaluation of the original 2,000-entry trial-division table, explaining some unusually slow rows in this environment.
+
+The mask route moved repeated guard and table computations into shared lemmas. Its measured prefix cost ranged from roughly one second per early sixteen-row section to eight seconds for the last section. The total of approximately two minutes is a submission measurement on the original machine. The data identifies expensive reductions and proof structure; a controlled performance ratio would also require matching toolchain, hardware, options and load.
+\src{Submitted resource receipts and technical note, archived initial prefix control results.}
+
+\topic{Trust and export}{Axiom accounting by theorem}
+
+An axiom inventory is a property of a declaration together with its transitive dependencies. A repository may contain an axiom created by a native computation without every theorem importing that axiom. Therefore the replay requests axiom readbacks on the exact row, soundness, fuel and whole-chunk reduction theorems. For the main worked claims the readbacks name \code{propext}, \code{Classical.choice} and \code{Quot.sound}. Some linking theorems have empty axiom closure.
+
+The inventory addresses a precise replacement objective. In the original final conditional and GRH-discharge statements, the kernel trusts imported native computations for any chunk that still uses the original native branch. A certificate would remove one such assumption upon substitution of a theorem for exactly that whole chunk. A partial equivalence retains a tail hypothesis, and the downstream axiom count changes only when a complete replacement is hooked into the final theorems and re-audited.
+
+Both export checkers validate theorem bodies in the selected dependency closure. An inspection of JSON records confirms that the roots are present as proof-bearing declarations and that the set of exported axioms is the expected one. All three checks serve complementary purposes: source-level closure, serialized proof presence and independent replay.
+\src{\code{audit_stream.py}, \code{stream-audit.json}, theorem type and axiom logs.}
+
+\topic{Trust and export}{What the export digest identifies}
+
+The exported proof stream contains syntax and declarations in a serialized order. The SHA-256 digest identifies those bytes, including dependency order, root selection and any differences in emitted proof terms. A matching digest gives evidence about identity of an artifact. A successful independent verification gives evidence about the proof carried by it. Recording both lets a reader make the two checks separately.
+
+The rebuilt prefix had 266,556,443 bytes and SHA-256 \code{adcbb05cb6fa87ca7cf632efe1c01fd5885b4fc479ed1ecc102c05645dc99249}. It matched the original submitted Linux digest. The distinct stretch export was regenerated on Darwin with eleven named roots and audited as its own byte stream. Its hash is \code{bfeca3401c377ec2129223e7d62b6ef14e16785331223254220d8772152c077a}. The submitted Linux stretch stream was supplied by digest and logs. The records identify it separately as \code{cf80a77a2156bb46847ee70817d1a008e27d1bfc80429bf4eb7e5da66a40e6cb}.
+
+The first local export request included \code{prefix_good2} in the environment of \code{Chunk0.Good2Low}. That module does not import the declaration, and the exporter stopped at the missing root. The seven-root prefix export already covers the declaration. The rebuilt stretch export requests eleven proof-bearing roots actually visible to its module. Compact regeneration scripts build the needed Lean declarations, run the exporter against the root list and scan the result before either checker is invoked.
+\src{Both stream audits, Linux receipts and \code{evidence/development/missing-root-export_low.log}.}
+
+\topic{Trust and export}{Two independent checks on the first prefix}
+
+The main prefix export includes the row acceptance, linked original recurrence, arithmetic interpretation and positive and negative fuel controls. A Darwin replay of \code{leanchecker --from-export} accepted the stream in 94.354 seconds. A Darwin run of \code{con-ron --verified} accepted 42,483 declarations in 386.640 seconds with one job. The byte match to the submitted Linux prefix identifies the stream used in the reproduction. The reported elapsed times are specific to the local runs.
+
+The Lean rechecker loads a proof export into a fresh Lean environment. The independent check tests the same exported objects using the verified con-ron mode. A source rebuild alone would miss an exporter mismatch or absent root. A root audit alone would miss errors in reduction or proof checking. Checking the source target, serialized evidence and execution separately helps locate a discrepancy when one occurs.
+
+Successful replay of the shorter prefix provides a boundary control for the later replay. It checks the exact relation between tested fuel and the number of consumed blocks and therefore guards against extrapolating from a row count to a claim that the full recurrence has accepted.
+\src{\code{evidence/prefix/}, reproduced checker logs and hashes.}
+
+\topic{Direct stretch replay}{Measured progress and disposition}
+
+The direct stretch stream is 268,864,042 bytes and contains eleven audited theorem roots. The local command uses \code{con-ron} in verified mode with five workers and a progress stride of 400. The submitted Linux Lean-checker log records acceptance of its own stretch stream, taking approximately 57 minutes. The submitted con-ron record stopped with progress after 42,000 of 43,154 checks. Its stopping point is a previously observed state of an unfinished check.
+
+The direct Darwin replay ended in acceptance, exit 0. Verified con-ron checked 44,060 declarations in 15,660.983 seconds. This verdict applies to the rebuilt Darwin stream selected from Claude's original proof. The compact proof has its own checker receipts.
+
+The progress denominator counts scheduled checks. The terminal verdict reports accepted declarations. The checker writes intermediate progress after every 400 completed checks. Its parallel workers can finish in different orders. The progress markers $42{,}000$ and $42{,}400$ in the Darwin replay point to row proofs near moduli 490 and 685. Their elapsed times were 3,289.782 and 6,483.126 seconds. At marker $42{,}800$ the logged theorem is near modulus 886, at 10,938.403 seconds. This portion of the run shows why a near-complete record counter is a poor predictor of remaining wall time.
+\src{\code{evidence/stretch/conron_low.log} and \code{evidence/stretch/conron_low.json}.}
+
+\topic{Compact stretch proof}{Grouping rows by the exact cutoff}
+
+The compact reproduction proves the same original singleton statements via shorter exported reductions. The 737 new rows are split into 33 cutoff families, each with a single cutoff $x$. Within a family a shared lower budget certifies many moduli together. The budget can exclude more moduli than a pointwise test because it is deliberately uniform over the family. For the remaining 202 moduli the proof verifies finite generation certificates at that same cutoff.
+
+These certificates decompose the modulus by prime powers. Small stages use local masks, cyclic odd-prime-power stages may use a primitive-order witness, and a few larger even stages use checkpointed masks. The compact prefix has 613 local stages: 545 mask, 64 order and four checkpoint. The pinned LLS checker applies its original proof of soundness to the resulting acceptance data. The representation changes which reductions the kernel performs while keeping the acceptance expression fixed.
+
+The setup independently regenerates a source and data set of 36 files. A repeat generation was byte-identical for the whole set. This confirms determinism of the generator on the recorded inputs; both checkers validate the resulting proofs, and the axiom scanner bounds their declaration closure.
+\src{\code{compact-low}, \code{evidence/compact-low/}, companion prime-power certificate report.}
+
+\topic{Compact stretch proof}{A separate export of the same statements}
+
+The alternate proof imports the verified first 284 rows and combines them with compact certificates for the original continuation. It provides six principal declarations for the complete range, linked acceptance and \code{Good2}, the two fuel controls and the original tail equivalence. The eleven-root export carries the named proof objects required to compare the alternative with the original stretch submission. The axiom closure of the principal claims is $\Ax$.
+
+The compact stretch export has 277,483,972 bytes and SHA-256 \code{dd39d0881619916798482109bbede6d2e475b20734a02af39d40f89730b7e7fc}. The Lean export checker accepted in 445.727 seconds. Verified con-ron accepted 49,609 declarations in 1,116.078 seconds on two jobs. The larger export carries auxiliary CRT declarations. Total export size and the number of declarations give the cost of storing the proof; they do not determine the amount of reduction one checker must perform in its hardest declarations.
+
+The operative equality still uses the pinned \code{blockOK}, and the whole-chunk reduction still carries the fuel 130048. Thus independent acceptance applies to the original mathematical boundary through 1,024 even while the direct and compact runs retain separate append-only receipts.
+\src{\code{evidence/compact-low/Chunk0AlternateLow.log}, both checker logs, export audit.}
+
+\topic{Comparative evidence}{Proof structure and checker cost}
+
+A recurring cost in the direct proof is a large concrete reduction used to establish one row of the admitted set. Such a reduction can be cheap enough to evaluate and expensive to check when repeated across a large declaration closure. Splitting a proof at points where an intermediate value has a small explicit representation changes the reduction shape. The check can then reuse facts whose proofs are named rather than repeatedly traverse their whole derivations.
+
+In the stretch comparison the two streams select the same endpoint statements, but they include different supporting dependencies and proof constructors. Their wall times include other workloads on the same host, and con-ron job counts differ. The comparison therefore supports the practical observation that the compact representation finished the checked statement under the measured resources. It does not quantify an architecture-independent speed factor.
+
+The same experimental distinction guided the continuation after 1,024. There the all-mask variant could be accepted by Lean while the independent checker reached its reduction fuel limit at a particular intermediate proof. Keeping that failed receipt and solving the same acceptance goal by an exact subgroup-order criterion identified a feasible representation change.
+\src{Direct and compact run receipts, failed con-ron all-mask control for modulus 1,038.}
+
+\topic{Comparative evidence}{What the negative controls establish}
+
+The control at one unit of fuel below the successful value is a useful false statement to prove. It tests two structural facts together: the schedule uses singleton steps over the verified interval, and the recursion reports arrival only when the final test has a remaining call. This rules out accepting a proof merely because a superficially similar fresh chunk has a different starting fuel.
+
+A separate witness-search failure carries a different meaning. If an untrusted generator produces no mask or order witness within its resource limit, then the proposed proof path has no certificate yet. The evidence by itself says little about the finite generation assertion. In the stretch all cases used by the proof have checked witnesses or budget certificates. Beyond it, a computational failure can prompt a new proof representation while the same exact Boolean remains the goal.
+
+The original and compact exports contain the same intended endpoint controls. The correctness criterion for a later replacement is correspondingly concrete: it must maintain the input parameters and the original schedule, certify the precise equality for every covered block and compose with the prescribed recursive fuel.
+\src{\code{Chunk0.Good2Low.log}, \code{Chunk0AlternateLow.lean}, \code{ChunkTools.lean}.}
+
+\topic{Handoff}{A reproduction order for the singleton boundary}
+
+Start by obtaining the exact commits listed in the Git record and verifying the source manifest in the Claude packet. The observer compares the shipped CSV to the recorded schedule, guards and cutoff values. Build the pinned Ankeny and shared Lean modules in the described environment, then the main prefix and its fuel theorems. The main binary export identifies the first independent checkpoint by digest. Check selected theorem types and their stated axioms before processing its complete dependency closure.
+
+For the direct stretch rerun the submitted thirty modules and final compositions into clean outputs. Ask the exporter for the explicit root list in the script. Check the log for actual declarations and a complete terminal verdict, in addition to checking the execution status. The compact route can be checked independently using the deterministic source generator and its eleven roots. It gives a second proof of the exact endpoint and is useful for isolating performance issues on a new machine.
+
+Archive the command, pinned executable source versions, architecture, job count, selected theorem names, byte size, hash and checker output. The point where the proof becomes an outstanding obligation should remain explicit. In this report it is the original recursive call at 1,024. The continued coverage through 10,245 and the independent high examples are documented in the companion report.
+\src{\code{REPRODUCTION.md}, \code{replay_stretch.py}, \code{replay_segment.py}, \code{audit_stream.py}.}
+
+\clearpage
+\markboth{References}{}
+\begin{thebibliography}{9}
+\bibitem{bach} Bach, E. (1990). Explicit bounds for primality testing and related problems. \emph{Mathematics of Computation, 55}(191), 355--380. \url{https://doi.org/10.1090/S0025-5718-1990-1023756-8}
+\bibitem{miller} Miller, G. L. (1976). Riemann's hypothesis and tests for primality. \emph{Journal of Computer and System Sciences, 13}(3), 300--317. \url{https://doi.org/10.1016/S0022-0000(76)80043-8}
+\bibitem{lls} \emph{lls-grh}. Git revision 649ccd812871bba1c41e7a9783ac267d4bdce574. \url{https://github.com/senamakel/lls-grh/tree/649ccd812871bba1c41e7a9783ac267d4bdce574}
+\bibitem{lean} Lean FRO. \emph{The Lean language reference}, Axioms. \url{https://lean-lang.org/doc/reference/latest/Axioms}
+\bibitem{ankeny} \emph{Ankeny checker}, exact recovered Git revision 129ad575cc65def1860a32a691e106dfe1601bd7. \url{https://github.com/senamakel/conjectures-lean/tree/129ad575cc65def1860a32a691e106dfe1601bd7}
+\bibitem{record} Candler, J., with Uriel. (2026). \emph{FM-06 source, evidence, and verification record}, research checkpoint 5715a5b3abb81a05b709648f7b85fedd5089ae60. \url{https://github.com/nousentllc/riemann-hypothesis/commit/5715a5b3abb81a05b709648f7b85fedd5089ae60}
+\end{thebibliography}
+\end{document}
