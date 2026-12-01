@@ -207,3 +207,34 @@ before running both export checkers. The dependency audit also locates
 the proof body of `FM06.Chunk0.EvenProbe.Q15360.fallback` in the same
 stream. The regeneration manifest gives a second run from fresh
 outputs and the preceding schedule's unchanged default-route files.
+
+
+## Check all 426 original blocks in [16389,24580)
+
+The segment uses the default certificate generator. First build the earlier
+segments and the power-of-two module as described above. The composition
+imports the preceding 501-block proof, which uses that module.
+
+```bash
+python3 -B "$record/generate_chunk0.py" "$records" "$scratch/sixth-slice" \
+  --lo 16389 --hi 24580 --module-prefix Chunk0After16389 \
+  > "$scratch/sixth-generation.json"
+
+python3 "$record/replay_segment.py" "$scratch" "$scratch/low" "$scratch/sixth-slice" \
+  "$scratch/sixth-receipts" --bin "$lean_bin" --lls "$lls_checkout" \
+  --support "$scratch/segment" --module-prefix Chunk0After16389 --jobs 2 --conron-jobs 2
+
+python3 "$record/replay_segment.py" "$scratch" "$scratch/low" "$scratch/sixth-slice" \
+  "$scratch/sixth-composition-receipts" --bin "$lean_bin" --lls "$lls_checkout" \
+  --support "$scratch/fifth-slice" --support "$scratch/fourth-slice" \
+  --support "$scratch/third-slice" --support "$scratch/next-slice" \
+  --support "$scratch/segment" --support "$scratch/even-order" \
+  --composition-only --composition-file "$record/Chunk0SixthComposition.lean"
+
+python3 -B "$record/generate_chunk0.py" "$records" "$scratch/sixth-survey" \
+  --lo 16389 --hi 24580 --survey-only --baseline-csv-dir "$record/claude/survey"
+```
+
+The reproduction manifests retain the 21 regenerated file hashes, the
+six exported roots, both checker receipts, and the proof identifiers for
+the order certificate and fallback at `q = 18390` in the same stream.

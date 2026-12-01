@@ -4,17 +4,17 @@
 
 [Academic editions and reproducibility packages](../../reports/README.md#full-academic-reports-for-chunk-0)
 
-Lean composed **4,420 original blocks** and proved `LLS.Good2 q` for
-`3 ≤ q < 16389` with only `propext`, `Classical.choice` and `Quot.sound`.
+Lean composed **4,846 original blocks** and proved `LLS.Good2 q` for
+`3 ≤ q < 24580` with only `propext`, `Classical.choice` and `Quot.sound`.
 Both export checkers accepted each CRT segment from 1,024 through
-16,389, including all **501** original blocks in `[10245,16389)`.
+24,580, including all **426** original blocks in `[16389,24580)`.
 Both also accepted the compact proof through 1,024 and the two disjoint
 ranges in the tail. Verified con-ron completed the separate direct Darwin
 replay of Claude's proof through 1,024.
 
-The current original recurrence starts at 16,389 with fuel 126649.
-Of its 2,159 original blocks, 23 already have independent certificates in
-disjoint intervals. The remaining 2,136 blocks still require proofs.
+The current original recurrence starts at 24,580 with fuel 126223.
+Of its 1,733 original blocks, 23 already have independent certificates in
+disjoint intervals. The remaining 1,710 blocks still require proofs.
 
 ## Research question
 
@@ -451,6 +451,43 @@ checkChunk 1024 10 3 (2 ^ 17) = true ↔ go 1024 10 (2 ^ 17) 126649 16389 = true
 The reduction consumes exactly 501 additional units of fuel.
 [Composition and axioms](evidence/fifth-composition/Chunk0FifthComposition.log)
 
+## Width-sixteen through width-twenty-three blocks through 24,580
+
+The 426 original blocks in `[16389,24580)` run from `[16389,16405)`
+to `[24557,24580)`. The 17 cutoff families range from 188 to 204.
+The pointwise survey finds 330 moduli requiring generation. The shared
+family budgets leave 338, including eight additional moduli. The
+generation proofs use 1,259 local masks, 187 modular-order tests and two
+checkpointed masks. A clean run regenerated all 21 files, including
+the generation metadata.
+
+One of the eight extra cases is `q = 18390`. Its factor 613 is the
+largest local modulus in this batch. The word `[7,13]` has product 91
+and preserves the earlier factor 30. The local group has 612 units.
+Raising 91 to exponents 306, 204 and 36 modulo 613 gives 612, 547 and
+190. These tests exclude a proper order because 2, 3 and 17 are all
+the prime divisors of 612. The original `checkGen 18390 192 = true`
+and its supporting order proof both appear in the verified export.
+[Proof dependency audit](evidence/sixth-slice/order-audit.json)
+
+Both export checkers accepted the six-root export. The Lean checker
+took 105.942 seconds. Verified con-ron accepted 53,741
+declarations in 196.302 seconds with two workers. The
+282,755,604-byte stream has SHA-256 `ee67b992bfdde5eca5e55961b48edf732411a444391e0b537c08f3d3d6d288dc`.
+The proof uses the three standard axioms.
+[Statement and axiom readback](evidence/sixth-slice/Chunk0After16389Segment.log) ·
+[Checker receipts and stream audit](evidence/sixth-slice/)
+
+Lean composed the segment with the preceding prefix. The new result
+gives `LLS.Good2 q` on `[3,24580)` and the exact tail equivalence under
+the same axioms.
+
+```lean
+checkChunk 1024 10 3 (2 ^ 17) = true ↔ go 1024 10 (2 ^ 17) 126223 24580 = true
+```
+
+[Composition and axioms](evidence/sixth-composition/Chunk0SixthComposition.log)
+
 ## Suggested batches for the remaining original schedule
 
 The bounds below are original schedule endpoints. The exception counts
@@ -460,7 +497,6 @@ enter the final assembly whenever the preceding intervals are linked.
 
 | Interval | Original blocks | Pointwise generation cases | Evidence |
 | --- | ---: | ---: | --- |
-| `[16389,24580)` | 426 | 330 | Open |
 | `[24580,32771)` | 300 | 240 | Open |
 | `[32771,32803)` | 1 | 1 | Verified disjoint certificate |
 | `[32803,49169)` | 420 | 363 | Open |
@@ -470,6 +506,7 @@ enter the final assembly whenever the preceding intervals are linked.
 | `[123861,126539)` | 22 | 28 | Verified disjoint certificate |
 | `[126539,131072)` | 37 | 40 | Open |
 
-The open intervals contain 2,136 original blocks and 2,154 pointwise
-generator cases. The next interval `[16389,24580)` has 426 original
-blocks and 330 pointwise generator cases.
+The open intervals contain 1,710 original blocks and 1,824 pointwise
+generator cases. The next interval `[24580,32771)` contains 300 original
+blocks and 240 pointwise cases. Its endpoint is the start of the
+already verified original block `[32771,32803)`.
