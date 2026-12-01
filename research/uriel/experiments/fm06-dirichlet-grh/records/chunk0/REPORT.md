@@ -1,0 +1,229 @@
+# From Singleton Budgets to Prime-Power Certificates
+
+*FM-06 technical report, 1 December 2026*
+
+Lean and both export checkers accepted all 1,024 original blocks in
+`[1024,2048)` under the three standard axioms. Lean also checked the
+composition with the original prefix, giving `LLS.Good2 q` for
+`3 ≤ q < 2048` and reducing the whole chunk to its tail from 2,048.
+This edition includes a separately verified block at the earlier memory
+limit and two verified generator tests at the largest remaining local
+factors.
+
+## Research question
+
+The original LLS checker for chunk 0 advances from a modulus (a) to
+(b=min(2^{17},a+max(1,lfloor a/2^{10}floor))). The chunk consists of
+6,579 scheduled blocks. The first 2,045 are singleton blocks from 3 through 2,047.
+The question in this investigation is whether the original checker accepts the
+1,024 blocks from 1,024 through 2,047 using a scalable combination of exact
+divisor budgets and Chinese remainder theorem (CRT) certificates.
+
+This continues Claude's contribution, which supplied a bitmask proof of the
+low-cutoff prefix `[3,287)` and then certified the 737 rows from 287 through
+1,023 using a table of primes below 300. That source is replayed separately so
+the measured verification of Claude's implementation can be compared with the
+new prime-power route. The pinned upstream checker and its soundness theorem
+are shared across both builds.
+
+## Original schedule and shared budgets
+
+For this segment, `a >>> 10 = 1` and (b=a+1) for every row. The generator
+computes the bit length of (a^{1024}) to obtain the exact `logLo` cutoff.
+The bit-length boundary inequalities and the rational cutoff are checked again
+in Lean. This divides the segment into 21 adjacent families, with cutoff
+values from 96 through 116. Within each family, the square-root bounds,
+Cesàro sum, prime weights and slope of the rational budget depend only on the
+cutoff. For an anchor (B) equal to the last block endpoint, the verified
+nonnegative slope implies that the budget at `logHi B 1024` is a lower bound
+for every block in that family.
+
+The code reuses the certified prime and rational logarithm tables from the
+earlier uniform-budget work. It also reuses the existing ceiling and floor
+bridges. `familysrc` generates the declaration that checks each rational
+Cesàro sum in short exact segments and compares the resulting prime costs to
+the pinned integer weights. `FM06.LowerRows.all_accepted` checks every
+endpoint and sends each row through `FM06.C11.accepted_by`, the proof of the
+original `blockOK` result. The comparison uses a strict integer bound for
+passing rows and leaves borderline cases on the generator branch.
+
+The supplied pointwise survey identifies 202 moduli that need generation
+with their own exact budgets. The conservative shared budgets identify 206
+moduli. The set difference consists of 1,060, 1,902, 1,986 and 2,004. Those
+four are additional generation proofs induced by sharing the smaller
+family budget. Lean computes the ascending exception list by evaluating
+the integer divisor sum on each modulus in a short family. The
+`passes_or_mem` theorem proves that every modulus outside that list passes
+the divisor test.
+
+The first attempt reused the recursive shortlist from the large-modulus
+campaign and asserted its list matched the ascending enumeration. Lean
+rejected that equality in the first two families. Diagnostic readback
+found the expected sets in a different order, with multiple visits to some
+moduli. A direct bounded scan provides the exact ordered list and makes the
+coverage proof independent of the shortlist traversal. The failed
+attempt's two source-check logs are preserved.
+
+## CRT certificates
+
+The numerical search first factors each exception modulus (q) into coprime
+prime powers. For a stage taking the already covered factor (m) to (mn),
+the input is a list of words in the allowed small primes. The product of each
+word must be coprime to (q) and congruent to 1 modulo (m). A verified
+bitmask sweep then checks that the word residues generate every unit modulo
+(n). The checker starts from residue 1. Its soundness lemma implies the
+original reachability result for the local factor.
+
+Lean's pre-existing CRT proof lifts the coverage from (m) to (mn).
+Given a desired residue, the previous certificate supplies a word with the
+right reduction modulo (m). The local unit group supplies the multiplicative
+correction modulo (n), while its word remains 1 modulo (m). The CRT
+combines the congruences. Induction starts with the trivial modulus 1.
+At (m=q), `FM06.Search.check_of_cover` proves the original `checkGen`
+Boolean. The new Lean bridge also uses the short prime table to prove that
+the letters in every word belong to the original `gensFor`. That
+membership proof applies to moduli below 2,000.
+
+The numerical generator is a source of candidate words and endpoint data.
+All membership tests, word congruences, local coverage and original checker
+statements are verified by Lean. The final exports carry the proof terms and
+their dependency closure.
+
+## Reworking the certificate for the independent kernel
+
+The initial CRT implementation used a bitmask at every local stage.
+Lean's kernel accepted its six-root export. Verified con-ron stopped at
+`FM06.Lower.C0.Q1038.level1038._proof_1_2` with
+`fuel exhausted: whnfCore`. That proof recomputed an 85-sweep mask on
+the 173-residue prime factor. Its 274,550,483-byte export has SHA-256
+`0099fe7281261610c554e1031a1871b720a6509603bd1aa69f63738636422509`.
+The failed verification receipt records the exact fold position and exit
+code.
+
+The revised proof keeps 575 small masks. For 93 odd prime-power stages it
+checks the order of one word residue `g`. If `N` is the unit-group
+order, verifying that `g^(N/p)` is different from 1 modulo the local
+prime power for each prime `p` dividing `N` certifies order `N`.
+The existing modular-order bridge produces `reachesAll` for that factor.
+The other four stages use intermediate mask checkpoints. Lean checks a
+single sweep per checkpoint, proves that the checkpoints compose, and
+checks coverage of the final mask.
+
+The numerical generator selects this proof route using the estimated
+number of mask applications. The estimate controls proof construction.
+Membership, order, checkpoint identities and coverage all remain
+kernel-checked obligations.
+
+## Endpoint accounting
+
+The segment requires 1,025 units of fuel for the 1,024 singleton
+transitions because `go` checks zero fuel before the terminal endpoint.
+The original chunk already has surplus fuel at this boundary. Its
+composition theorem after both prefixes targets the remaining statement
+`go 1024 10 (2 ^ 17) 129024 2048 = true`. The remaining schedule starts
+with the width-two block `[2048,2050)` and contains 4,534 blocks.
+Completing the original field is necessary to eliminate its native axiom
+from the final conditional Bach and Miller statements.
+
+The rebuilt segment proves the following pinned statements.
+
+```lean
+FM06.Lower.C0.go_segment :
+  go 1024 10 2048 1025 1024 = true
+
+FM06.Lower.C0.sound (q : Nat) :
+  1024 ≤ q → q < 2048 → LLS.Good2 q
+
+FM06.Lower.C0.peel_tail (f : Nat) :
+  go 1024 10 (2 ^ 17) (f + 1024) 1024 = true ↔
+  go 1024 10 (2 ^ 17) f 2048 = true
+```
+
+The segment export also has roots for list acceptance, exact row count,
+and linkage to the original width rule. A clean numerical regeneration
+matched all 24 revised source and data files byte for byte.
+
+| Revised export check | Terminal result | Wall time |
+| --- | --- | ---: |
+| Lean kernel from export | Accepted, exit 0 | 130.169 s |
+| Verified con-ron, two workers | Accepted 49,344 declarations, exit 0 | 307.311 s |
+
+The six-root stream has 277,645,629 bytes and SHA-256
+`7d0132482e247bb343753648a210e0dfc46b15c9b4f093d3ddad93d351f4463b`.
+An independent scan matched all six theorem bodies and found only
+`propext`, `Classical.choice` and `Quot.sound` among its axiom declarations.
+[Proof types and axiom readback](evidence/segment/Chunk0Segment.log) ·
+[Stream audit](evidence/segment/stream-audit.json) ·
+[Verified checker log](evidence/segment/conron_segment.log)
+
+The composition check established these statements under the same axioms.
+
+```lean
+checkChunk 1024 10 3 (2 ^ 17) = true ↔ go 1024 10 (2 ^ 17) 129024 2048 = true
+∀ q : Nat, 3 ≤ q → q < 2048 → LLS.Good2 q
+```
+
+[Composition log](evidence/composition/Chunk0Composition.log)
+
+## Direct rebuild below 1,024
+
+All 30 original extension modules, the assembly and the soundness
+theorem rebuilt from the source supplied by Claude. The Lean readback
+reports the three standard axioms for the whole `[3,1024)` claim, its
+two fuel tests and the reduction of the original chunk. The original
+Linux Lean checker receipt records acceptance. The independent Darwin
+rebuild exports 11 audited roots from the same submitted modules.
+Its stream contains 268,864,042 bytes and has SHA-256
+`bfeca3401c377ec2129223e7d62b6ef14e16785331223254220d8772152c077a`.
+The Linux stream was supplied as a hash and log. The Darwin digest
+identifies the fresh stream and its explicit root selection.
+
+The verified con-ron run for this direct export was in progress when
+this checkpoint was recorded. Its snapshot records 41,600 completed
+checks out of 43,154. [Lean readback](evidence/stretch/Chunk0.Good2Low.log) ·
+[Direct export audit](evidence/stretch/stream-audit.json) ·
+[Progress snapshot](evidence/stretch/conron-progress.log)
+
+## Verification at the earlier resource limit
+
+The same construction certified the entire original block
+`[32771,32803)`. Its common cutoff is 216. The 31 passing divisor cases and
+the one fallback at modulus 32,802 establish the original block despite
+the Linux run's reported 7 GB failure on the whole-modulus bitmask.
+Here the CRT factors are 2, 3, 7, 11 and 71. The largest local mask
+therefore has 71 positions.
+
+The independent export for this block uses only the standard three
+axioms. The default Lean kernel accepted it in 66.477 seconds, and verified
+`con-ron` accepted 43,843 declarations in 82.218 seconds with one
+worker. The export is 268,439,213 bytes with SHA-256
+`e2fa65eef31c18175e6de39d87b95ac1a6b73e4647235d56a8865be8b801dc6b`.
+This is a disjoint certificate at the earlier resource limit. It leaves
+the next unresolved contiguous segment starting at 2,048.
+
+## Profile of the remaining tail
+
+The independently regenerated numerical schedule from 2,048 through
+131,071 matched all 4,534 original blocks and their exact cutoffs in the
+supplied survey. Grouping them gives 162 shared cutoff budgets. The
+pointwise survey identifies 3,397 generator cases. The conservative shared
+budgets increase that figure to 3,451. The largest prime-power factor is
+2,401, at modulus 72,030. Only two factors reach 2,048, and nine reach
+1,024. This is a numerical workload analysis. Each family and every
+claimed exception still needs a checked certificate.
+
+Most of the remaining local searches are much smaller than the whole
+modulus. For the largest cases, modular-order proofs can replace local
+bitmask sweeps. This targets the cost of computing full-size marks that
+caused the original reported memory failure at modulus 32,802.
+
+Two local proof probes checked the largest factors on this profile.
+The generator word `[61]` gives a full-order residue modulo (7^4=2401)
+for modulus 72,030. For modulus 65,910, the two short seed words
+`[31]` and `[61]` individually fail a full-order test modulo (13^3=2197).
+Their product word `[31,61]` gives residue 1,891 and passes the three
+prime-divisor tests for unit-group order 2,028. Lean verified both order
+claims and the resulting exact `checkGen 72030 250 = true` and
+`checkGen 65910 246 = true` under the standard three axioms. These are
+generator proofs for those moduli. Their enclosing blocks remain
+separate proof obligations.

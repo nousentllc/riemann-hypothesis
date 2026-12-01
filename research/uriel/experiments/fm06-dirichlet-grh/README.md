@@ -4,6 +4,8 @@ This human–AI research project studies the finite computations in the pinned L
 
 **Chunks 4–10.** Both export checkers accepted seven original fields containing 3,555 scheduled blocks. Bach and Miller now retain four native-computation axioms for chunks 0–3 and the explicit Dirichlet nonvanishing premise. Lean also verified modular-order certificates for the 13 largest local searches in chunk 4. [Chunks 5–10](records/lower/REPORT.md) · [Chunk 4 and the order certificates](records/chunk4/REPORT.md)
 
+**Chunk 0.** Both export checkers accepted all 1,024 original blocks in `[1024,2048)` and the separate block `[32771,32803)`. Lean checked contiguous coverage through 2,048. The independent direct con-ron replay through 1,024 remains in progress at this checkpoint. [From Singleton Budgets to Prime-Power Certificates](records/chunk0/REPORT.md)
+
 **Earlier chunk 11 checkpoint.** The certificate covers all 711 original blocks. Two moduli, 35,225,190 and 38,798,760, exceeded their exact divisor budgets. Lean proved that the original generator search succeeds at both. Each conditional application now retains eleven native axioms, for chunks 0–10, and its explicit Dirichlet nonvanishing premise. Both export checkers accepted the original finite field. Lean accepted the conditional applications, and verified con-ron identified the first retained native axiom. [Chunk 11 theorem statements](records/chunk11/Closed11.log) · [Axiom differences](records/chunk11/axiom-delta.json)
 
 The full academic reports explain the divisor sieve, certificate construction, replay failures, exact verifier results and the modular-order pilots. [Academic editions, editable sources and packages](reports/README.md#full-academic-reports-for-chunks-410)
@@ -17,6 +19,7 @@ The full academic reports explain the divisor sieve, certificate construction, r
 | Chunk 12 | [711 original blocks and four uniform runs](records/uniform/REPORT.md) |
 | Chunk 14 | [Original schedule and shorter proof over thirteen intervals](records/dyadic/REPORT.md) |
 | Chunk 13 | [835 original blocks and the split at 139,686,483](records/chunk13/REPORT.md) |
+| Chunk 0 | [Singleton interval, CRT refinement, and frontier](records/chunk0/REPORT.md) |
 | Earlier factor-budget survey | [12,981 scheduled rows across chunks 0–11](records/factor-scout/factor-rows.csv) |
 | Chunk 11 | [Original 711 blocks, two generation fallbacks and the general search characterization](records/chunk11/REPORT.md) |
 

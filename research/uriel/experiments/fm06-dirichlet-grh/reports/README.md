@@ -10,7 +10,7 @@ These five PDF and LuaLaTeX pairs form the public Git edition dated 1 December 2
 | Bridging the Finite Range | [PDF](FM06-Bridging-the-Finite-Range.pdf) | [TeX](FM06-Bridging-the-Finite-Range.tex) |
 | Two Exceptional Moduli | [PDF](FM06-Two-Exceptional-Moduli.pdf) | [TeX](FM06-Two-Exceptional-Moduli.tex) |
 
-The [lower-schedule report](../records/lower/REPORT.md) and [chunk 4 report](../records/chunk4/REPORT.md) record the newest verification evidence.
+The newest technical checkpoint is [From Singleton Budgets to Prime-Power Certificates](../records/chunk0/REPORT.md). The [lower-schedule report](../records/lower/REPORT.md) and [chunk 4 report](../records/chunk4/REPORT.md) document the preceding closure work.
 
 To render an edition, run LuaLaTeX from this directory with the [original Nous logo](Nous%20Black.png) beside the source. Repeat until the table of contents stabilizes. [Build and evidence guide](../reproduction/README.md)
 

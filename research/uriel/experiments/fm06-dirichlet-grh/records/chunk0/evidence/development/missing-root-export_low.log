@@ -1,0 +1,14 @@
+PANIC at LeanExport.dumpConstant LeanExport.Basic:254:48: Constant FM06.Chunk0.prefix_good2 not found in environment.
+backtrace:
+0   libleanshared.dylib                 0x000000011620bf18 _ZN4leanL15print_backtraceEb + 60
+1   libleanshared.dylib                 0x00000001162020c4 _ZN4leanL15lean_panic_implEPKcmb + 176
+2   libleanshared.dylib                 0x00000001162021e0 lean_panic_fn_borrowed + 64
+3   leanexport                          0x00000001048b5b3c panic spec at LeanExport.dumpConstant + 556
+4   leanexport                          0x00000001048ce374 List.forIn'.loop [arity↓] spec at LeanExport.dumpEnv + 500
+5   leanexport                          0x00000001048ce7d8 LeanExport.dumpEnv [λ] + 384
+6   leanexport                          0x00000001048cea58 LeanExport.dumpEnv [boxed, λ] + 32
+7   leanexport                          0x00000001048a6b7c LeanExport.M.run [arity↓] + 200
+8   libleanshared.dylib                 0x0000000116200370 _ZNSt3__110__function6__funcIZ13lean_run_mainE3$_0NS_9allocatorIS2_EEFvvEEclEv + 40
+9   libleanshared.dylib                 0x00000001161ffe6c _ZN4lean7lthread3imp5_mainEPv + 60
+10  libsystem_pthread.dylib             0x0000000185039d00 _pthread_start + 136
+11  libsystem_pthread.dylib             0x0000000185034cec thread_start + 8

@@ -1,0 +1,7 @@
+FM06.Lower.C0.go_segment : go 1024 10 2048 1025 1024 = true
+FM06.Lower.C0.sound (q : ℕ) : 1024 ≤ q → q < 2048 → LLS.Good2 q
+FM06.Lower.C0.peel_tail (f : ℕ) : go 1024 10 (2 ^ 17) (f + 1024) 1024 = true ↔ go 1024 10 (2 ^ 17) f 2048 = true
+'FM06.Lower.C0.all_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.Lower.C0.go_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.Lower.C0.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.Lower.C0.peel_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
