@@ -37,9 +37,13 @@ def main():
     parser.add_argument("--prepare-support", type=Path)
     parser.add_argument("--assemble-only", action="store_true")
     parser.add_argument("--composition-only", action="store_true")
+    parser.add_argument("--composition-file", type=Path)
     parser.add_argument("--order-probe-only", action="store_true")
     parser.add_argument("--module-prefix", default="Chunk0")
+    parser.add_argument("--join-prefix", action="store_true")
     args = parser.parse_args()
+    if args.join_prefix and args.module_prefix != "Chunk0Mid":
+        parser.error("--join-prefix requires --module-prefix Chunk0Mid")
     workspace = args.workspace.resolve()
     stretch = args.stretch.resolve()
     build = args.build.resolve()
@@ -93,7 +97,8 @@ def main():
         run(name, "lean", "-o", f"{name}.olean", f"{name}.lean")
 
     if args.composition_only:
-        source = Path(__file__).with_name("Chunk0Composition.lean")
+        source = (args.composition_file.resolve() if args.composition_file
+                  else Path(__file__).with_name("Chunk0Composition.lean"))
         shutil.copyfile(source, build / source.name)
         build_module(source.stem)
         return
@@ -146,6 +151,18 @@ def main():
         roots = [name.replace("FM06.Lower.C0.", f"FM06.Lower.C0.{args.module_prefix}.")
                  for name in ROOTS]
     build_module(module)
+    if args.join_prefix:
+        source = Path(__file__).with_name("Chunk0AlternateLow.lean")
+        shutil.copyfile(source, build / source.name)
+        module = source.stem
+        build_module(module)
+        roots = [f"FM06.Chunk0.Alternate.{name}" for name in (
+            "low_good2", "go_low", "go_low_neg", "chunk0_iff_tail1024",
+            "chunk0_good2_of_tail1024", "low_blockOK",
+        )] + [f"FM06.Chunk0.{name}" for name in (
+            "prefix_blockOK", "go_prefix", "go_prefix_neg",
+            "checkChunk_clipped_false", "chunk0_iff_tail",
+        )]
     export = build / "chunk0_segment.ndjson"
     receipt = run("export_segment", "leanexport", module, "--", *roots, output=export)
     (receipts / "stream-audit.json").write_text(json.dumps(inspect(export, receipt), indent=2) + "\n")

@@ -48,6 +48,31 @@ The development receipts record the initial all-mask export for
 `[1024,2048)`. Regenerate that candidate with `--mask-only` and the
 default interval to reproduce the independent checker's reduction limit.
 
+The compact replay through 1,024 uses the same pinned installation and
+the support built by the earlier segment command.
+
+```bash
+python3 -B "$record/generate_chunk0.py" "$records" "$scratch/compact-low" \
+  --lo 287 --hi 1024 --module-prefix Chunk0Mid
+python3 "$record/replay_segment.py" "$scratch" "$scratch/low" "$scratch/compact-low" \
+  "$scratch/compact-low-receipts" --bin "$lean_bin" --lls "$lls_checkout" \
+  --support "$scratch/segment" --module-prefix Chunk0Mid --join-prefix
+```
+
+The next verified slice and its composition use the following commands.
+
+```bash
+python3 -B "$record/generate_chunk0.py" "$records" "$scratch/next-slice" \
+  --lo 2048 --hi 4098 --module-prefix Chunk0Next
+python3 "$record/replay_segment.py" "$scratch" "$scratch/low" "$scratch/next-slice" \
+  "$scratch/next-slice-receipts" --bin "$lean_bin" --lls "$lls_checkout" \
+  --support "$scratch/segment" --module-prefix Chunk0Next --conron-jobs 1
+python3 "$record/replay_segment.py" "$scratch" "$scratch/low" "$scratch/next-slice" \
+  "$scratch/next-composition-receipts" --bin "$lean_bin" --lls "$lls_checkout" \
+  --support "$scratch/segment" --composition-only \
+  --composition-file "$record/Chunk0NextComposition.lean"
+```
+
 Recompute the numerical schedule and prime-power profile for the remaining
 tail with the following command.
 

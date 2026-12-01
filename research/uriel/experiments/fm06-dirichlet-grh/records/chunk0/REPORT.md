@@ -3,12 +3,15 @@
 *FM-06 technical report, 1 December 2026*
 
 Lean and both export checkers accepted all 1,024 original blocks in
-`[1024,2048)` under the three standard axioms. Lean also checked the
-composition with the original prefix, giving `LLS.Good2 q` for
-`3 ≤ q < 2048` and reducing the whole chunk to its tail from 2,048.
-This edition includes a separately verified block at the earlier memory
-limit and two verified generator tests at the largest remaining local
-factors.
+`[1024,2048)` under the three standard axioms. Both checkers also
+accepted the 854 original blocks in `[2048,4098)` under those axioms.
+Lean checked their composition with the original prefix, giving
+`LLS.Good2 q` for `3 ≤ q < 4098` and reducing the whole chunk to
+its tail from 4,098.
+Both export checkers accepted an independent compact proof through
+1,024. This edition includes a separately verified block at the earlier
+memory limit and two verified generator tests at the largest remaining
+local factors.
 
 ## Research question
 
@@ -178,11 +181,73 @@ Its stream contains 268,864,042 bytes and has SHA-256
 The Linux stream was supplied as a hash and log. The Darwin digest
 identifies the fresh stream and its explicit root selection.
 
+The earlier description gave 95 as the largest cutoff in `[287,1024)`.
+The exact cutoff is 96 at moduli 1,022 and 1,023. The submitted block
+survey and an independent exact recomputation agree for all 737 rows.
+Both endpoint rows fall within the proved table bound `x < 300`.
+
 The verified con-ron run for this direct export was in progress when
 this checkpoint was recorded. Its snapshot records 41,600 completed
 checks out of 43,154. [Lean readback](evidence/stretch/Chunk0.Good2Low.log) ·
 [Direct export audit](evidence/stretch/stream-audit.json) ·
 [Progress snapshot](evidence/stretch/conron-progress.log)
+
+## Compact proof of the same prefix
+
+To test whether the verifier cost comes from the witness representation,
+the CRT construction was also applied to the 737 original blocks
+`[287,1024)`. There are 33 cutoff families. Their per-family lower budgets
+give 202 generation exceptions, including the 199 reported by the
+pointwise survey. The 613 local stages use 545 small masks, 64 order
+certificates and four checkpointed masks. Lean combines these rows with
+the existing 284-row proof to certify the same original `blockOK`,
+`Good2`, fuel and tail-reduction statements through 1,024.
+
+The compact proof has separate proof terms and its own 11-root export.
+It uses the same LLS and Ankeny pins as the direct replay. The alternate
+proof keeps the original schedule, so this comparison isolates a change
+in the proof construction while preserving the mathematical target.
+
+| Compact prefix export check | Terminal result | Wall time |
+| --- | --- | ---: |
+| Lean kernel from export | Accepted, exit 0 | 445.727 s |
+| Verified con-ron, two workers | Accepted 49,609 declarations, exit 0 | 1,116.078 s |
+
+The compact stream has 277,483,972 bytes and SHA-256
+`dd39d0881619916798482109bbede6d2e475b20734a02af39d40f89730b7e7fc`.
+Its proof bodies cover all 11 named roots, including the positive and
+negative fuel controls. An independent scan found only the three
+standard axioms. These are observed wall times while other replays
+were running on the same machine. A clean run regenerated all 36
+source and data files byte for byte. [Type check](evidence/compact-low/Chunk0AlternateLow.log) ·
+[Compact stream audit](evidence/compact-low/stream-audit.json) ·
+[Verified checker log](evidence/compact-low/conron_segment.log)
+
+## The first width-two and width-three blocks
+
+The next contiguous segment consists of 512 width-two blocks followed
+by 342 width-three blocks. In the original width rule the last of those
+blocks is `[4095,4098)`. The Lean proof checks exactly those endpoints.
+The mathematical coverage extends across the change of width at 3,072.
+
+The 23 shared budgets, with cutoffs from 116 through 138, leave 254
+generator cases. The pointwise survey flags 248. The standard-axiom
+proof certifies `go 1024 10 4098 855 2048 = true`,
+`LLS.Good2 q` for `2048 ≤ q < 4098`, and exact interior composition
+with the original chunk. Lean composes it with the earlier prefix to
+obtain the remaining whole-chunk obligation
+`go 1024 10 (2 ^ 17) 128170 4098 = true`. The range from 4,098 to
+131,072 contains 3,680 original blocks.
+
+The six-root export contains 279,075,635 bytes and has SHA-256
+`fba3474a276d96532e4ff1b782877604dd47c037a70cdc88b587038a2e9a0c35`.
+The default Lean kernel accepted it in 274.062 seconds. Verified
+con-ron accepted 50,906 declarations with one worker, exit 0. Its
+1,442.598-second wall time includes a suspension of about seven minutes
+while the compact-prefix check finished. A clean run regenerated all
+27 source and data files byte for byte. [Proof types and axioms](evidence/next-slice/Chunk0NextSegment.log) ·
+[Verified checker log](evidence/next-slice/conron_segment.log) ·
+[Contiguous composition](evidence/next-composition/Chunk0NextComposition.log)
 
 ## Verification at the earlier resource limit
 
@@ -198,8 +263,8 @@ axioms. The default Lean kernel accepted it in 66.477 seconds, and verified
 `con-ron` accepted 43,843 declarations in 82.218 seconds with one
 worker. The export is 268,439,213 bytes with SHA-256
 `e2fa65eef31c18175e6de39d87b95ac1a6b73e4647235d56a8865be8b801dc6b`.
-This is a disjoint certificate at the earlier resource limit. It leaves
-the next unresolved contiguous segment starting at 2,048.
+This is a disjoint certificate at the earlier resource limit. The
+contiguous proof assembled separately ends at 4,098.
 
 ## Profile of the remaining tail
 
