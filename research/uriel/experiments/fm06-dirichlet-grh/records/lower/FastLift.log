@@ -1,0 +1,15 @@
+FastLift.lean:43:13: warning: This simp argument is unused:
+  Bool.and_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [decide_eq_true_eq, List.all_eq_true] at facts
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FastLift.lean:43:50: warning: This simp argument is unused:
+  List.all_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.and_eq_true, decide_eq_true_eq] at facts
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'FM06.Search.enlarge_residue' depends on axioms: [propext, Classical.choice, Quot.sound]

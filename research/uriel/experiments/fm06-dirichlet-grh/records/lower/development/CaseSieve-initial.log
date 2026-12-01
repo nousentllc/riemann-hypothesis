@@ -1,0 +1,31 @@
+CaseSieve.lean:47:28: error: Tactic `assumption` failed
+
+d p : ℕ
+h : 0 < d
+h✝ : d.Coprime p ∧ 0 < p
+⊢ 0 < p
+CaseSieve.lean:86:25: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  sumDiv ?q ?l ?acc
+in the target expression
+  acc + w.2 + (0 + (List.map Prod.snd (List.filter (fun pw => q % pw.1 == 0) ws)).sum) ≤ budget
+
+case pos.inl
+a b budget q : ℕ
+lo : a ≤ q
+hi : q < b
+w : ℕ × ℕ
+ws : List (ℕ × ℕ)
+ih :
+  ∀ (k d acc : ℕ),
+    (selected q ws).length ≤ k → 0 < d → d ∣ q → acc + sumDiv q ws 0 ≤ budget ∨ q ∈ shortlist a b budget ws k d acc
+k d acc : ℕ
+cnt : (selected q (w :: ws)).length ≤ k
+hd : 0 < d
+dvd : d ∣ q
+h✝¹ : ¬acc + cap (w :: ws) k ≤ budget
+h✝ : ¬count a b d ≤ 1
+h : q % w.1 = 0
+hc : (selected q ws).length ≤ k - 1
+ht : acc + w.2 + (0 + (List.map Prod.snd (List.filter (fun pw => q % pw.1 == 0) ws)).sum) ≤ budget
+⊢ acc + sumDiv q (w :: ws) 0 ≤ budget
+'FM06.FiniteSieve.passes_or_mem' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

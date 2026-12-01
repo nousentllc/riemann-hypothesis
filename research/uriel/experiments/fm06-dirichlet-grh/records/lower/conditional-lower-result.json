@@ -1,0 +1,55 @@
+{
+  "roots": [
+    "FM06.LowerFinal.bach",
+    "FM06.LowerFinal.miller"
+  ],
+  "standard_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "bytes": 728253772,
+  "sha256": "8c80cde311d6d0950493a554d795ca54ee11122ad46b58cfe5f754a2ca668927",
+  "conron_declarations": null,
+  "conron_diagnostic": "declined: non-standard axiom [at axiom LLS.chunk2_ok_0._native.native_decide.ax_1_1, fold position 72968]",
+  "export": {
+    "command": [
+      "leanexport",
+      "LowerConsumers",
+      "--",
+      "FM06.LowerFinal.bach",
+      "FM06.LowerFinal.miller"
+    ],
+    "exit": 0,
+    "wall_seconds": 422.69853383442387,
+    "cpu_seconds_including_path_lookup": 91.62783200000001,
+    "max_rss_bytes": 5554520064,
+    "timeout_seconds": 1200
+  },
+  "conron": {
+    "command": [
+      "con-ron",
+      "--verified",
+      "--jobs=1",
+      "--progress=5000",
+      "conditional-lower-export.log"
+    ],
+    "exit": 2,
+    "wall_seconds": 93.75055274972692,
+    "cpu_seconds_including_path_lookup": 53.742115,
+    "max_rss_bytes": 1677803520,
+    "timeout_seconds": 14400
+  },
+  "leanchecker": {
+    "command": [
+      "leanchecker",
+      "--from-export",
+      "conditional-lower-export.log"
+    ],
+    "exit": 0,
+    "wall_seconds": 2355.3300565001555,
+    "cpu_seconds_including_path_lookup": 1904.1345529999999,
+    "max_rss_bytes": 4178755584,
+    "timeout_seconds": 14400
+  }
+}

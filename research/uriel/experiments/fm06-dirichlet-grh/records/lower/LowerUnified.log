@@ -1,0 +1,23 @@
+'FM06.Numeric.passes_or_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+LowerUnified.lean:118:30: warning: exponent 1024 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+'FM06.LightRows.all_accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.Lower.C10.closed : checkChunk 1024 10 16777216 33554432 = true
+FM06.Lower.C10.sound (q : ℕ) : 16777216 ≤ q → q < 33554432 → LLS.Good2 q
+'FM06.Lower.C10.all_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.Lower.C10.row_count' does not depend on any axioms
+'FM06.Lower.C10.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.Lower.C10.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.Lower.C9.closed : checkChunk 1024 10 8388608 16777216 = true
+FM06.Lower.C9.sound (q : ℕ) : 8388608 ≤ q → q < 16777216 → LLS.Good2 q
+'FM06.Lower.C9.all_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.Lower.C9.row_count' does not depend on any axioms
+'FM06.Lower.C9.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.Lower.C9.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.Lower.C8.closed : checkChunk 1024 10 6291456 8388608 = true
+FM06.Lower.C8.sound (q : ℕ) : 6291456 ≤ q → q < 8388608 → LLS.Good2 q
+'FM06.Lower.C8.all_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.Lower.C8.row_count' does not depend on any axioms
+'FM06.Lower.C8.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.Lower.C8.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.LowerCampaign.contiguous_good (q : ℕ) (hlo : 6291456 ≤ q) (hhi : q < 2 ^ 2500) : LLS.Good2 q
+'FM06.LowerCampaign.contiguous_good' depends on axioms: [propext, Classical.choice, Quot.sound]

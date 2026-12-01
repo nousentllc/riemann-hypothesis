@@ -1,0 +1,16 @@
+-- Exploratory readback of the immediately preceding original field.
+import LLSCheck
+open LLS.Check
+def main : IO Unit := do
+  let mut a := 4194304
+  let mut old := 0
+  let mut i := 0
+  while a < 6291456 do
+    let b := min (6291456) (a + max 1 (a >>> 10))
+    let d := mkBD 1024 a b
+    if old != d.x then
+      for (p,w) in wList d do IO.println s!"W,{d.x},{p},{w}"
+      old := d.x
+    IO.println s!"R,{i},{a},{b},{d.x},{(Bq d * (SC : Rat)).floor.toNat},{sideOK d},{unifOK d}"
+    a := b
+    i := i + 1

@@ -35,9 +35,27 @@ The `--regenerate-only` mode in the chunk 11, 13 and 14 drivers stops after sour
 python3 reproduction/check_controls.py --sources "$FM06_PRIVATE_SOURCES" --out /tmp/fm06-public-controls
 ```
 
+## Chunks 4–10
+
+After the preceding runs, use the same absolute paths to stage the two additions. Use separate fresh output directories.
+
+```sh
+FM06_CHUNK11_BUILD=/tmp/fm06-public-11
+FM06_LOWER_BUILD=/tmp/fm06-public-lower
+python3 records/lower/replay_lower.py --bin "$FM06_BIN" --lls "$FM06_LLS_CHECKOUT" \
+  --prior11 "$FM06_CHUNK11_BUILD" --prior12 "$FM06_CHUNK12_BUILD" \
+  --prior13 "$FM06_CHUNK13_BUILD" --prior14 "$FM06_CHUNK14_BUILD" \
+  --work "$FM06_LOWER_BUILD"
+python3 records/chunk4/replay_chunk4.py --bin "$FM06_BIN" --lls "$FM06_LLS_CHECKOUT" \
+  --lower "$FM06_LOWER_BUILD" --prior11 "$FM06_CHUNK11_BUILD" --prior12 "$FM06_CHUNK12_BUILD" \
+  --prior13 "$FM06_CHUNK13_BUILD" --prior14 "$FM06_CHUNK14_BUILD" --work /tmp/fm06-public-chunk4
+```
+
+The source drivers verify input pins and run the checkers on locally generated exports. The chunk 4 driver accepts `--order-only` to replay the proved modular-order alternatives. The [chunks 5–10 report](../records/lower/REPORT.md) and [chunk 4 report](../records/chunk4/REPORT.md) give regeneration commands and byte-level receipts.
+
 ## Read the receipts
 
-The [matrix](export-matrix.csv) records 23 historical exports by hash, size, checker disposition and observed runtime. The Lean export checker accepts the conditional applications relative to their declared axioms. Verified con-ron accepts the complete replacement fields and declines the conditional export when it reaches a retained native axiom. The logs and axiom lists identify these outcomes individually.
+The [matrix](export-matrix.csv) records 28 historical exports by hash, size, checker disposition and observed runtime. The Lean export checker accepts the conditional applications relative to their declared axioms. Verified con-ron accepts the complete replacement fields and declines the conditional export when it reaches a retained native axiom. The logs and axiom lists identify these outcomes individually.
 
 When a local export matches the historical bytes, save it as `TARGET.log` in a separate directory and use the hash-enforcing checker driver. The source drivers can independently check newly generated exports. Full transitive declaration streams are generated from the pinned dependencies and are outside this public snapshot.
 

@@ -1,0 +1,17 @@
+OrderReach529.lean:19:54: error: Application type mismatch: The argument
+  Nat.mod_eq_of_lt hi
+has type
+  i % 529 = i
+but is expected to have type
+  i ≡ ?m.135 [MOD 529]
+in the application
+  Nat.ModEq.trans ((ZMod.natCast_eq_natCast_iff ((43 * 127) ^ k) i 529).mp hc) (Nat.mod_eq_of_lt hi)
+OrderReach529.lean:24:29: error: Application type mismatch: The argument
+  List.mem_singleton_self
+has type
+  ∀ (a : ?m.181), a ∈ [a]
+but is expected to have type
+  ?m.180 ∈ [43 * 127 % 529]
+in the application
+  step ((43 * 127) ^ j % 529) ih ?m.180 List.mem_singleton_self
+'FM06.OrderWitness.reaches529' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -18,7 +18,7 @@ The ramified study now classifies the original lattice mass of every unit target
 
 ## Dirichlet GRH consequence closure
 
-FM-06 gives standard-axiom proofs for four complete finite fields in the conditional Bach and Miller formalization. The research record covers the pinned dependency audit through chunk 11, with a pilot for chunk 10. [FM-06 research, reports and verification](experiments/fm06-dirichlet-grh/README.md)
+FM-06 gives standard-axiom proofs for eleven original finite fields in the conditional Bach and Miller formalization. The pinned research record covers chunks 4–14 and the remaining finite obligations. [FM-06 research, reports and verification](experiments/fm06-dirichlet-grh/README.md)
 
 ## Baselines
 

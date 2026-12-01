@@ -1,0 +1,59 @@
+{
+  "roots": [
+    "FM06.Lower.C4.closed",
+    "FM06.Lower.C4.sound",
+    "FM06.Lower.C4.all_blocks",
+    "FM06.Lower.C4.row_count"
+  ],
+  "standard_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "bytes": 286072271,
+  "sha256": "9e9153f228c9eb397072999322e09e567a9df5c10f7c823f9d25510154c14c42",
+  "conron_declarations": 56962,
+  "conron_diagnostic": null,
+  "export": {
+    "command": [
+      "leanexport",
+      "LowerGrouped4",
+      "--",
+      "FM06.Lower.C4.closed",
+      "FM06.Lower.C4.sound",
+      "FM06.Lower.C4.all_blocks",
+      "FM06.Lower.C4.row_count"
+    ],
+    "exit": 0,
+    "wall_seconds": 100.89871416706592,
+    "cpu_seconds_including_path_lookup": 37.91324,
+    "max_rss_bytes": 4380311552,
+    "timeout_seconds": 1200
+  },
+  "conron": {
+    "command": [
+      "con-ron",
+      "--verified",
+      "--jobs=1",
+      "--progress=1000",
+      "chunk4-export.log"
+    ],
+    "exit": 0,
+    "wall_seconds": 1657.2053185408004,
+    "cpu_seconds_including_path_lookup": 1389.941896,
+    "max_rss_bytes": 9566879744,
+    "timeout_seconds": 14400
+  },
+  "leanchecker": {
+    "command": [
+      "leanchecker",
+      "--from-export",
+      "chunk4-export.log"
+    ],
+    "exit": 0,
+    "wall_seconds": 2472.230982082896,
+    "cpu_seconds_including_path_lookup": 1097.619311,
+    "max_rss_bytes": 7987331072,
+    "timeout_seconds": 14400
+  }
+}

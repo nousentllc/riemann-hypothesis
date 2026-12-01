@@ -1,0 +1,17 @@
+OrderWitness.lean:30:6: error(lean.unknownIdentifier): Unknown constant `Nat.card_zpowers`
+OrderWitness.lean:26:52: error: unsolved goals
+G : Type u_1
+inst✝¹ : Group G
+inst✝ : Finite G
+H : Subgroup G
+g h : G
+hg : g ∈ H
+hh : h ∈ H
+outside : h ∉ Subgroup.zpowers g
+hcard : Nat.card G = 2 * orderOf g
+sub : Subgroup.zpowers g ≤ H
+strict : Subgroup.zpowers g < H
+hlt : Nat.card ↥(Subgroup.zpowers g) < Nat.card ↥H
+⊢ H = ⊤
+'FM06.OrderWitness.subgroup_eq_top_of_prime_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.OrderWitness.subgroup_eq_top_of_half_order' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

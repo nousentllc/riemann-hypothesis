@@ -1,0 +1,10 @@
+OrderReach529.lean:9:8: error: Invalid projection: Projections cannot be used on functions, and
+  Search.reaches_iff_closed ?m.22
+has function type
+  ∀ (gs : List ℕ),
+    reachesAll ?m.21 gs = true ↔
+      ∀ (P : ℕ → Prop), P 1 → (∀ (i : ℕ), P i → ∀ g ∈ gs, P (i * g % ?m.21)) → ∀ i < ?m.21, i.Coprime ?m.21 → P i
+OrderReach529.lean:9:44: error: Expected type must not contain metavariables
+  1 < ?m.21
+OrderReach529.lean:10:8: error: No goals to be solved
+'FM06.OrderWitness.reaches529' depends on axioms: [sorryAx]

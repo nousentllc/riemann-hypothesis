@@ -1,0 +1,8 @@
+FM06.Lower.C4.closed : checkChunk 1024 10 1048576 2097152 = true
+FM06.Lower.C4.sound (q : ℕ) : 1048576 ≤ q → q < 2097152 → LLS.Good2 q
+'FM06.Lower.C4.all_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.Lower.C4.row_count' does not depend on any axioms
+'FM06.Lower.C4.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.Lower.C4.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.LowerC4.contiguous_good (q : ℕ) (lo : 1048576 ≤ q) (hi : q < 2 ^ 2500) : LLS.Good2 q
+'FM06.LowerC4.contiguous_good' depends on axioms: [propext, Classical.choice, Quot.sound]

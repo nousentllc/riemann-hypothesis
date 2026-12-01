@@ -1,0 +1,75 @@
+{
+  "roots": [
+    "FM06.Lower.C5.closed",
+    "FM06.Lower.C5.sound",
+    "FM06.Lower.C5.all_blocks",
+    "FM06.Lower.C5.row_count",
+    "FM06.Lower.C6.closed",
+    "FM06.Lower.C6.sound",
+    "FM06.Lower.C6.all_blocks",
+    "FM06.Lower.C6.row_count",
+    "FM06.Lower.C7.closed",
+    "FM06.Lower.C7.sound",
+    "FM06.Lower.C7.all_blocks",
+    "FM06.Lower.C7.row_count"
+  ],
+  "standard_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "bytes": 295106724,
+  "sha256": "a951de3e398a76142b963b97a30547a0d6628631f440c18c8e536779fccbad27",
+  "conron_declarations": 62535,
+  "conron_diagnostic": null,
+  "export": {
+    "command": [
+      "leanexport",
+      "LowerExtended",
+      "--",
+      "FM06.Lower.C5.closed",
+      "FM06.Lower.C5.sound",
+      "FM06.Lower.C5.all_blocks",
+      "FM06.Lower.C5.row_count",
+      "FM06.Lower.C6.closed",
+      "FM06.Lower.C6.sound",
+      "FM06.Lower.C6.all_blocks",
+      "FM06.Lower.C6.row_count",
+      "FM06.Lower.C7.closed",
+      "FM06.Lower.C7.sound",
+      "FM06.Lower.C7.all_blocks",
+      "FM06.Lower.C7.row_count"
+    ],
+    "exit": 0,
+    "wall_seconds": 138.09407629119232,
+    "cpu_seconds_including_path_lookup": 40.38514,
+    "max_rss_bytes": 4277501952,
+    "timeout_seconds": 1200
+  },
+  "conron": {
+    "command": [
+      "con-ron",
+      "--verified",
+      "--jobs=2",
+      "--progress=5000",
+      "extended-campaign-export.log"
+    ],
+    "exit": 0,
+    "wall_seconds": 1533.5694587500766,
+    "cpu_seconds_including_path_lookup": 1705.3951940000002,
+    "max_rss_bytes": 4388585472,
+    "timeout_seconds": 14400
+  },
+  "leanchecker": {
+    "command": [
+      "leanchecker",
+      "--from-export",
+      "extended-campaign-export.log"
+    ],
+    "exit": 0,
+    "wall_seconds": 1675.1807711250149,
+    "cpu_seconds_including_path_lookup": 989.349363,
+    "max_rss_bytes": 2993356800,
+    "timeout_seconds": 14400
+  }
+}

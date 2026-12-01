@@ -1,0 +1,20 @@
+LowerFamily10_00.lean:448:20: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  q = 17160990 ∨ q = 17160990 ∨ q = 17160990 ∨ q = 17160990
+
+case inr
+q : ℕ
+lo : 16925248 ≤ q
+hi : q < 17174870
+cnt : (selected q weights).length ≤ 8
+bad : q = 17160990 ∨ q = 17160990 ∨ q = 17160990 ∨ q = 17160990
+⊢ Ankeny.Checker.checkGen q 554 = true
+LowerFamily10_00.lean:1021:20: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  q = 17687670 ∨ q = 17687670 ∨ q = 17687670
+
+case inr
+q : ℕ
+lo : 17428174 ≤ q
+hi : q < 17702484
+cnt : (selected q weights).length ≤ 8
+bad : q = 17687670 ∨ q = 17687670 ∨ q = 17687670
+⊢ Ankeny.Checker.checkGen q 556 = true

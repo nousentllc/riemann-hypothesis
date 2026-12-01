@@ -1,0 +1,56 @@
+SeedLift.lean:20:33: error: unsolved goals
+q m n : ℕ
+allowed : List ℕ
+ws : List (List ℕ)
+hn : 1 < n
+r : ℕ
+small : r < n
+cop : r.Coprime n
+ok :
+  (∀ x ∈ ws,
+      ((∀ x_1 ∈ x, decide (x_1 ∈ allowed) = true) ∧ decide (x.prod.Coprime q) = true) ∧
+        decide (x.prod % m = 1 % m) = true) ∧
+    reachesAll n (List.map (fun w => w.prod % n) ws) = true
+P : ℕ → Prop := fun i => ∃ w ⊆ allowed, w.prod.Coprime q ∧ w.prod ≡ 1 [MOD m] ∧ w.prod % n = i
+⊢ 1 ≡ 1 [MOD m]
+SeedLift.lean:35:4: error: unsolved goals
+case refine_2.refine_4
+q m n : ℕ
+allowed : List ℕ
+ws : List (List ℕ)
+hn : 1 < n
+r : ℕ
+small : r < n
+cop : r.Coprime n
+ok :
+  (∀ x ∈ ws,
+      ((∀ x_1 ∈ x, decide (x_1 ∈ allowed) = true) ∧ decide (x.prod.Coprime q) = true) ∧
+        decide (x.prod % m = 1 % m) = true) ∧
+    reachesAll n (List.map (fun w => w.prod % n) ws) = true
+P : ℕ → Prop := fun i => ∃ w ⊆ allowed, w.prod.Coprime q ∧ w.prod ≡ 1 [MOD m] ∧ w.prod % n = i
+i : ℕ
+u : List ℕ
+hu : u ⊆ allowed
+cu : u.prod.Coprime q
+mu : u.prod ≡ 1 [MOD m]
+eu : u.prod % n = i
+v : List ℕ
+hv : v ∈ ws
+hg : v.prod % n ∈ List.map (fun w => w.prod % n) ws
+h : ((∀ x ∈ v, x ∈ allowed) ∧ v.prod.Coprime q) ∧ v.prod % m = 1 % m
+⊢ u.prod * v.prod % n = u.prod * (v.prod % n) % n
+SeedLift.lean:25:15: warning: This simp argument is unused:
+  Bool.and_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [decide_eq_true_eq, List.all_eq_true] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SeedLift.lean:25:52: warning: This simp argument is unused:
+  List.all_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'FM06.Search.enlarge_seeds' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

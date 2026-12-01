@@ -1,0 +1,59 @@
+{
+  "roots": [
+    "FM06.Lower.C8.closed",
+    "FM06.Lower.C8.sound",
+    "FM06.Lower.C8.all_blocks",
+    "FM06.Lower.C8.row_count"
+  ],
+  "standard_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "bytes": 273963543,
+  "sha256": "fc83c4dd2cd2004b5b1128b37126034b69e9de3a6ef14a1d9630c63c9b0ee784",
+  "conron_declarations": 46549,
+  "conron_diagnostic": null,
+  "export": {
+    "command": [
+      "leanexport",
+      "LowerClosed8",
+      "--",
+      "FM06.Lower.C8.closed",
+      "FM06.Lower.C8.sound",
+      "FM06.Lower.C8.all_blocks",
+      "FM06.Lower.C8.row_count"
+    ],
+    "exit": 0,
+    "wall_seconds": 119.2273914157413,
+    "cpu_seconds_including_path_lookup": 35.978049999999996,
+    "max_rss_bytes": 4914429952,
+    "timeout_seconds": 1200
+  },
+  "conron": {
+    "command": [
+      "con-ron",
+      "--verified",
+      "--jobs=2",
+      "--progress=5000",
+      "chunk8-export.log"
+    ],
+    "exit": 0,
+    "wall_seconds": 148.35000041592866,
+    "cpu_seconds_including_path_lookup": 246.463576,
+    "max_rss_bytes": 1976975360,
+    "timeout_seconds": 14400
+  },
+  "leanchecker": {
+    "command": [
+      "leanchecker",
+      "--from-export",
+      "chunk8-export.log"
+    ],
+    "exit": 0,
+    "wall_seconds": 176.32106579095125,
+    "cpu_seconds_including_path_lookup": 154.628911,
+    "max_rss_bytes": 894386176,
+    "timeout_seconds": 14400
+  }
+}

@@ -1,10 +1,10 @@
 # FM-06 · Dirichlet GRH consequence closure
 
-This human–AI research project studies the finite computations in the pinned LLS proofs of a conditional Bach subgroup bound and Miller primality statement. It verifies the original finite checker fields for chunks 11 through 14 under Lean's three standard axioms. The checked interval is `[2^25, 2^2500)`.
+This human–AI research project studies the finite computations in the pinned LLS proofs of a conditional Bach subgroup bound and Miller primality statement. It verifies the original finite checker fields for chunks 4 through 14 under Lean's three standard axioms. The joined interval is `[2^20, 2^2500)`.
 
-**Chunk 11.** The certificate covers all 711 original blocks. Two moduli, 35,225,190 and 38,798,760, exceeded their exact divisor budgets. Lean proved that the original generator search succeeds at both. Each conditional application now retains eleven native axioms, for chunks 0–10, and its explicit Dirichlet nonvanishing premise. Both export checkers accepted the original finite field. Lean accepted the conditional applications, and verified con-ron identified the first retained native axiom. [Chunk 11 theorem statements](records/chunk11/Closed11.log) · [Axiom differences](records/chunk11/axiom-delta.json)
+**Chunks 4–10.** Both export checkers accepted seven original fields containing 3,555 scheduled blocks. Bach and Miller now retain four native-computation axioms for chunks 0–3 and the explicit Dirichlet nonvanishing premise. Lean also verified modular-order certificates for the 13 largest local searches in chunk 4. [Chunks 5–10](records/lower/REPORT.md) · [Chunk 4 and the order certificates](records/chunk4/REPORT.md)
 
-**Chunk 10.** Both checkers accepted the 22 individual generation fallbacks. The complete schedule is open. [Transfer experiment](records/chunk11/REPORT.md)
+**Earlier chunk 11 checkpoint.** The certificate covers all 711 original blocks. Two moduli, 35,225,190 and 38,798,760, exceeded their exact divisor budgets. Lean proved that the original generator search succeeds at both. Each conditional application now retains eleven native axioms, for chunks 0–10, and its explicit Dirichlet nonvanishing premise. Both export checkers accepted the original finite field. Lean accepted the conditional applications, and verified con-ron identified the first retained native axiom. [Chunk 11 theorem statements](records/chunk11/Closed11.log) · [Axiom differences](records/chunk11/axiom-delta.json)
 
 ## Research timeline
 
@@ -22,7 +22,7 @@ This human–AI research project studies the finite computations in the pinned L
 
 - **W01.** The pinned Ankeny and Miller sources were recovered at their exact commits. The acquisition record retains the alternative public source and the failed original locations. [Source audit](records/baseline/report/PRIOR_ART.md)
 - **W02.** The conditional statements were built, exported and checked. A complete GRH-provider build and the discharged export remain open. [Build closure](records/baseline/report/BUILD_CLOSURE.md)
-- **W03.** Four whole chunks use standard-axiom proofs. The chunk-10 transfer covers the 22 individual fallbacks. [Checker matrix](reproduction/export-matrix.csv)
+- **W03.** Eleven original fields use standard-axiom proofs. Chunks 0–3 remain. [Checker matrix](reproduction/export-matrix.csv)
 - **W04.** The witness-domain comparison preserves Bach's two constants, the sharp nonunit lower-bound example and the 1,998 finite subgroup controls. A uniform sharp nonunit bound remains open. [Statement audit](records/baseline/report/STATEMENT_CHALLENGE.md)
 - **W05.** The conditional all-input Lean adapter and the exact-cutoff interface were independently replayed. The executable comparison covers 20,002 verdicts. Refinement of the optimized Python implementation remains open. [Adapter and complexity](records/baseline/report/ADAPTER_AND_COMPLEXITY.md)
 - **W06.** A prospective matched-compute protocol records the comparison. Its scored runs remain open. [Protocol](records/baseline/protocols/W06_MATCHED_COMPUTE.md)

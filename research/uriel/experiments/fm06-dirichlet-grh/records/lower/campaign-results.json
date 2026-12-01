@@ -1,0 +1,204 @@
+{
+  "title": "One Sieve, Many Schedules",
+  "campaign_date": "2026-12-01",
+  "closed_chunk_indices": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "remaining_native_chunk_indices": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "previous_native_axioms": 11,
+  "current_native_axioms": 5,
+  "original_blocks_certified": 2844,
+  "surveyed_moduli": 33423360,
+  "chunks": {
+    "1": {
+      "interval": [
+        131072,
+        262144
+      ],
+      "coverage": 131072,
+      "original_blocks": 713,
+      "cutoff_groups": 35,
+      "pooled_exceptions": 670,
+      "actual_row_exceptions": 650,
+      "distinct_shortlist_candidates": 3829,
+      "closed": false
+    },
+    "2": {
+      "interval": [
+        262144,
+        524288
+      ],
+      "coverage": 262144,
+      "original_blocks": 712,
+      "cutoff_groups": 36,
+      "pooled_exceptions": 647,
+      "actual_row_exceptions": 637,
+      "distinct_shortlist_candidates": 3963,
+      "closed": false
+    },
+    "3": {
+      "interval": [
+        524288,
+        1048576
+      ],
+      "coverage": 524288,
+      "original_blocks": 711,
+      "cutoff_groups": 39,
+      "pooled_exceptions": 673,
+      "actual_row_exceptions": 658,
+      "distinct_shortlist_candidates": 3979,
+      "closed": false
+    },
+    "4": {
+      "interval": [
+        1048576,
+        2097152
+      ],
+      "coverage": 1048576,
+      "original_blocks": 711,
+      "cutoff_groups": 40,
+      "pooled_exceptions": 291,
+      "actual_row_exceptions": 278,
+      "distinct_shortlist_candidates": 3578,
+      "closed": false
+    },
+    "5": {
+      "interval": [
+        2097152,
+        3145728
+      ],
+      "coverage": 1048576,
+      "original_blocks": 416,
+      "cutoff_groups": 25,
+      "pooled_exceptions": 129,
+      "actual_row_exceptions": 125,
+      "distinct_shortlist_candidates": 1430,
+      "closed": true,
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "6": {
+      "interval": [
+        3145728,
+        4194304
+      ],
+      "coverage": 1048576,
+      "original_blocks": 295,
+      "cutoff_groups": 18,
+      "pooled_exceptions": 111,
+      "actual_row_exceptions": 107,
+      "distinct_shortlist_candidates": 854,
+      "closed": true,
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "7": {
+      "interval": [
+        4194304,
+        6291456
+      ],
+      "coverage": 2097152,
+      "original_blocks": 416,
+      "cutoff_groups": 26,
+      "pooled_exceptions": 104,
+      "actual_row_exceptions": 97,
+      "distinct_shortlist_candidates": 1082,
+      "closed": true,
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "8": {
+      "interval": [
+        6291456,
+        8388608
+      ],
+      "coverage": 2097152,
+      "original_blocks": 295,
+      "cutoff_groups": 19,
+      "pooled_exceptions": 36,
+      "actual_row_exceptions": 34,
+      "distinct_shortlist_candidates": 608,
+      "closed": true,
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "9": {
+      "interval": [
+        8388608,
+        16777216
+      ],
+      "coverage": 8388608,
+      "original_blocks": 711,
+      "cutoff_groups": 46,
+      "pooled_exceptions": 19,
+      "actual_row_exceptions": 19,
+      "distinct_shortlist_candidates": 502,
+      "closed": true,
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "10": {
+      "interval": [
+        16777216,
+        33554432
+      ],
+      "coverage": 16777216,
+      "original_blocks": 711,
+      "cutoff_groups": 48,
+      "pooled_exceptions": 24,
+      "actual_row_exceptions": 22,
+      "distinct_shortlist_candidates": 164,
+      "closed": true,
+      "lean_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "export_labels": [
+    "chunk8",
+    "lower-campaign",
+    "extended-campaign",
+    "conditional-lower"
+  ],
+  "export_sha256": {
+    "chunk8": "fc83c4dd2cd2004b5b1128b37126034b69e9de3a6ef14a1d9630c63c9b0ee784",
+    "lower-campaign": "c52c4ac6053cfea872b01392fb0b4b3b3c9c51fc3efe145c9f12557fdfd22d03",
+    "extended-campaign": "a951de3e398a76142b963b97a30547a0d6628631f440c18c8e536779fccbad27",
+    "conditional-lower": "8c80cde311d6d0950493a554d795ca54ee11122ad46b58cfe5f754a2ca668927"
+  },
+  "reused_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "regenerated_source_and_witness_files": 34,
+  "evidence": "records/lower/REPORT.md"
+}
