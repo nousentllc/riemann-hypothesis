@@ -4,26 +4,22 @@
 
 [Academic editions and reproducibility packages](../../reports/README.md#full-academic-reports-for-chunk-0)
 
-Lean and both export checkers accepted all 1,024 original blocks in
-`[1024,2048)` under the three standard axioms. Both checkers also
-accepted the 854 original blocks in `[2048,4098)` and the 778 in
-`[4098,8195)` under those axioms. Lean composed all three with the
-original prefix, giving `LLS.Good2 q` for `3 ≤ q < 8195` and reducing
-the whole chunk to its tail from 8,195. Both export checkers then
-accepted another 242 original blocks in `[8195,10245)`. Lean composed
-3,919 original blocks and now reduces the whole chunk to its tail
-from 10,245 with fuel 127150.
-Both export checkers accepted an independent compact proof through
-1,024. Verified con-ron also completed the direct Darwin replay through
-that endpoint using Claude's original proof. This edition includes a separately verified block at the earlier
-memory limit and two verified generator tests at the largest remaining
-local factors.
+Lean composed **4,420 original blocks** and proved `LLS.Good2 q` for
+`3 ≤ q < 16389` with only `propext`, `Classical.choice` and `Quot.sound`.
+Both export checkers accepted each CRT segment from 1,024 through
+16,389, including all **501** original blocks in `[10245,16389)`.
+Both also accepted the compact proof through 1,024 and the two disjoint
+ranges in the tail. Verified con-ron completed the separate direct Darwin
+replay of Claude's proof through 1,024.
+
+The current original recurrence starts at 16,389 with fuel 126649.
+Of its 2,159 original blocks, 23 already have independent certificates in
+disjoint intervals. The remaining 2,136 blocks still require proofs.
 
 ## Research question
 
 The original LLS checker for chunk 0 advances from a modulus $a$ to
-(b=min(2^{17},a+max(1,lfloor a/2^{10}
-floor))). The chunk consists of
+$b=\min(2^{17},a+\max(1,\lfloor a/2^{10}\rfloor))$. The chunk consists of
 6,579 scheduled blocks. The first 2,045 are singleton blocks from 3 through 2,047.
 The question in this investigation is whether the original checker accepts the
 1,024 blocks from 1,024 through 2,047 using a scalable combination of exact
@@ -417,6 +413,44 @@ blocks in the tail, the two disjoint independent checks cover 23,
 leaving 2,637 open original blocks. [Composition and axioms](evidence/fourth-composition/Chunk0FourthComposition.log)
 
 
+## Width-ten through width-fifteen blocks through 16,389
+
+The 501 original blocks in `[10245,16389)` run from `[10245,10255)`
+to `[16374,16389)`. Their 19 cutoff families span 170–188. The independent
+pointwise survey gives 408 generation cases. The shared lower family
+budgets give 416, including eight additional moduli. The generated
+certificates cover 415 of these cases with 1,455 local masks, 238 order
+tests and four checkpointed masks.
+
+The remaining case, `checkGen 15360 185 = true`, imports the earlier
+two-word proof. At the local factor 1,024 the word `[7,11]` has residue 77
+and order 256. The word `[7]` supplies the residue outside the cyclic
+subgroup, witnessed modulo four. The first proof appears in the export as
+a proof-bearing dependency. This removes the need to generate 13 mask
+sweeps for that factor. [Proof dependency audit](evidence/fifth-slice/reuse-audit.json)
+
+A clean regeneration matched all 24 source and data files, including
+generation metadata. Repeating the preceding slice with the default
+generator also reproduced all 12 previously archived files.
+
+Both checkers accepted the six-root export. The Lean export checker
+finished in 85.616 seconds. Verified con-ron accepted 55,708
+declarations in 81.280 seconds with two workers. The
+286,267,883-byte stream has SHA-256 `a12566ec326b6a506b6f914ff9509dcca51525ea689221e3456188fab685693b`.
+The stream audit found the selected proof bodies and exactly the three
+standard axioms. [Statement and axiom readback](evidence/fifth-slice/Chunk0After10245Segment.log) ·
+[Checker receipts and export audit](evidence/fifth-slice/)
+
+The Lean composition proves `LLS.Good2 q` on `[3,16389)` and gives the
+exact remaining obligation under the same axiom set.
+
+```lean
+checkChunk 1024 10 3 (2 ^ 17) = true ↔ go 1024 10 (2 ^ 17) 126649 16389 = true
+```
+
+The reduction consumes exactly 501 additional units of fuel.
+[Composition and axioms](evidence/fifth-composition/Chunk0FifthComposition.log)
+
 ## Suggested batches for the remaining original schedule
 
 The bounds below are original schedule endpoints. The exception counts
@@ -426,7 +460,6 @@ enter the final assembly whenever the preceding intervals are linked.
 
 | Interval | Original blocks | Pointwise generation cases | Evidence |
 | --- | ---: | ---: | --- |
-| `[10245,16389)` | 501 | 408 | Open |
 | `[16389,24580)` | 426 | 330 | Open |
 | `[24580,32771)` | 300 | 240 | Open |
 | `[32771,32803)` | 1 | 1 | Verified disjoint certificate |
@@ -437,8 +470,6 @@ enter the final assembly whenever the preceding intervals are linked.
 | `[123861,126539)` | 22 | 28 | Verified disjoint certificate |
 | `[126539,131072)` | 37 | 40 | Open |
 
-The open intervals contain 2,637 original blocks and
-2,562 pointwise generator cases in this survey. Prepare
-the first interval before extending the contiguous proof. The
-two-word certificate addresses a large local stage at 15,360,
-which falls inside the planned interval ending at 16,389.
+The open intervals contain 2,136 original blocks and 2,154 pointwise
+generator cases. The next interval `[16389,24580)` has 426 original
+blocks and 330 pointwise generator cases.

@@ -94,7 +94,13 @@ def primitive_word(n, words, primes):
     raise ValueError(f"No primitive residue among the generated units of {n}")
 
 
-def render_lifts(name, namespace, fams, primes, find_words, render_order, mask_only):
+EVEN_FALLBACKS = {
+    (15360, 185): "FM06.Chunk0.EvenProbe.Q15360.fallback",
+    (107520, 268): "FM06.Chunk0.EvenProbe.Q107520.fallback",
+}
+
+
+def render_lifts(name, namespace, fams, primes, find_words, render_order, mask_only, reuse_even):
     out = [
         "import Chunk0CRT", f"namespace {namespace}",
         "open LLS.Check Ankeny.Checker FM06.Search",
@@ -106,6 +112,11 @@ def render_lifts(name, namespace, fams, primes, find_words, render_order, mask_o
         x = family["x"]
         for hit in family["hits"]:
             q = hit["q"]
+            proof = EVEN_FALLBACKS.get((q, x)) if reuse_even else None
+            if proof:
+                out += [f"namespace Q{q}", f"theorem fallback : checkGen {q} {x} = true := {proof}", f"end Q{q}"]
+                witnesses.append(dict(q=q, x=x, stages=[], reused_theorem=proof))
+                continue
             stages = find_words(q, x, primes)
             orders = []
             for stage in stages:
@@ -170,6 +181,8 @@ def render_lifts(name, namespace, fams, primes, find_words, render_order, mask_o
         if order_rows:
             order_source = render_order(order_rows, 0).splitlines()
             out[1:1] = [line for line in order_source if not line.startswith("import ")]
+        if any("reused_theorem" in row for row in witnesses):
+            out.insert(1, "import Chunk0EvenProbe")
     Path(f"{name}.lean").write_text("\n".join(out + [f"end {namespace}", ""]))
     archived = witnesses
     if mask_only:
@@ -313,8 +326,12 @@ def main():
     parser.add_argument("--survey-only", action="store_true")
     parser.add_argument("--baseline-csv-dir", type=Path)
     parser.add_argument("--mask-only", action="store_true")
+    parser.add_argument("--reuse-even-probes", action="store_true",
+                        help="Import the previously verified exact fallback for either matching modulus and cutoff.")
     parser.add_argument("--module-prefix", default="Chunk0")
     args = parser.parse_args()
+    if args.reuse_even_probes and args.mask_only:
+        parser.error("--reuse-even-probes uses order certificates and cannot be combined with --mask-only")
     records = args.records.resolve()
     target = args.out.resolve()
     target.mkdir(parents=True, exist_ok=True)
@@ -341,7 +358,8 @@ def main():
             part = fams[j:j+args.families_per_module]
             lift = f"{prefix}Lift{i:02}"
             name = f"{prefix}Family{i:02}"
-            lifts.extend(render_lifts(lift, namespace, part, PRIMES, find_words, render_order, args.mask_only))
+            lifts.extend(render_lifts(lift, namespace, part, PRIMES, find_words, render_order,
+                                      args.mask_only, args.reuse_even_probes))
             lines = ["import FamilyRows", f"import {lift}"]
             for fam in part:
                 lines.extend(sums[fam["x"]])
@@ -356,11 +374,13 @@ def main():
         Path("budgets.json").write_text(json.dumps(fams, separators=(",", ":")) + "\n")
         manifest = dict(
             lo=args.lo, hi=args.hi, families=len(fams), blocks=sum(len(f["rows"]) for f in fams),
-            fallbacks=len(lifts), maximum_factor=max(s["n"] for w in lifts for s in w["stages"]),
+            fallbacks=len(lifts), maximum_factor=max((s["n"] for w in lifts for s in w["stages"]), default=0),
             sweeps=dict(Counter(s["sweeps"] for w in lifts for s in w["stages"])),
         )
         if not args.mask_only:
             manifest["methods"] = dict(Counter(s["method"] for w in lifts for s in w["stages"]))
+        if args.reuse_even_probes:
+            manifest["reused_fallbacks"] = [w for w in lifts if "reused_theorem" in w]
         print(json.dumps(manifest, indent=2))
 
 

@@ -172,3 +172,38 @@ The prefix digest and both observed checker receipts are under
 the direct Darwin stream have distinct root selections and digests.
 Use the exact checker hashes in the respective environment receipts
 and retain the exit and timing records from any new run.
+
+
+## Check all 501 original blocks in [10245,16389)
+
+Build the earlier power-of-two replay once using `replay_even_order.py`
+above. The new segment imports `Chunk0EvenProbe` for the exact
+`checkGen 15360 185 = true` fallback. Use the generated fifth-slice
+modules and the same prior standard-axiom support for export and
+composition.
+
+```bash
+python3 -B "$record/generate_chunk0.py" "$records" "$scratch/fifth-slice" \
+  --lo 10245 --hi 16389 --module-prefix Chunk0After10245 --reuse-even-probes \
+  > "$scratch/fifth-generation.json"
+
+python3 "$record/replay_segment.py" "$scratch" "$scratch/low" "$scratch/fifth-slice" \
+  "$scratch/fifth-receipts" --bin "$lean_bin" --lls "$lls_checkout" \
+  --support "$scratch/segment" --support "$scratch/even-order" \
+  --module-prefix Chunk0After10245 --jobs 2 --conron-jobs 2
+
+python3 "$record/replay_segment.py" "$scratch" "$scratch/low" "$scratch/fifth-slice" \
+  "$scratch/fifth-composition-receipts" --bin "$lean_bin" --lls "$lls_checkout" \
+  --support "$scratch/fourth-slice" --support "$scratch/third-slice" \
+  --support "$scratch/next-slice" --support "$scratch/segment" --support "$scratch/even-order" \
+  --composition-only --composition-file "$record/Chunk0FifthComposition.lean"
+
+python3 -B "$record/generate_chunk0.py" "$records" "$scratch/fifth-survey" \
+  --lo 10245 --hi 16389 --survey-only --baseline-csv-dir "$record/claude/survey"
+```
+
+The replay scans the six selected proof bodies and standard-axiom set
+before running both export checkers. The dependency audit also locates
+the proof body of `FM06.Chunk0.EvenProbe.Q15360.fallback` in the same
+stream. The regeneration manifest gives a second run from fresh
+outputs and the preceding schedule's unchanged default-route files.
