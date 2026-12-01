@@ -216,9 +216,48 @@ def render_result(prefix, namespace, lo, hi, fams, modules, balanced):
     Path(f"{prefix}Segment.lean").write_text("\n".join(source))
 
 
+def bounded_exception_proof(family, limit):
+    """Check a wide family with multiple individually bounded integer scans."""
+    a, b, budget, x = (family[key] for key in ("a", "b", "budget", "x"))
+    ranges = [(lo, min(b, lo + limit)) for lo in range(a, b, limit)]
+    result = f"sumDiv q (wList anchor) 0 ≤ {budget} ∨ Ankeny.Checker.checkGen q {x}=true"
+    for i, (lo, hi) in enumerate(ranges):
+        hits = [hit["q"] for hit in family["hits"] if lo <= hit["q"] < hi]
+        yield (f"theorem candidates_eq{i} : FM06.Chunk0.CRT.budgetMisses "
+               f"{lo} {hi} {budget} weights = {hits} := by decide +kernel")
+        yield f"theorem familyPart{i} (q : Nat) (lo : {lo}≤q) (hi : q<{hi}) : {result} := by"
+        yield "  rw [same_weights]"
+        yield f"  rcases FM06.Chunk0.CRT.passes_or_mem (budget:={budget}) weights lo hi with good | bad"
+        yield "  · exact .inl good"
+        yield f"  · rw [candidates_eq{i}] at bad"
+        if hits:
+            yield "    simp only [List.mem_cons, List.not_mem_nil, or_false] at bad"
+            yield "    apply Or.inr"
+            yield "    rcases bad with " + " | ".join("rfl" for _ in hits)
+            for q in hits:
+                yield f"    · exact Q{q}.fallback"
+        else:
+            yield "    simp at bad"
+    yield f"theorem family (q : Nat) (lo : {a}≤q) (hi : q<{b}) : {result} := by"
+    indent = "  "
+    for i, (_, hi) in enumerate(ranges[:-1]):
+        yield f"{indent}{'· ' if i else ''}by_cases bound{i} : q < {hi}"
+        if i:
+            indent += "  "
+        yield f"{indent}· exact familyPart{i} q (by omega) bound{i}"
+    yield f"{indent}· exact familyPart{len(ranges)-1} q (by omega) hi"
+
+
 def use_linear_scan(lines, family):
-    """Use the exact ascending list on these short cutoff families."""
+    """Verify the exact set of exceptions with integer comparisons in Lean."""
     a, b, budget = (family[key] for key in ("a", "b", "budget"))
+    if b-a > 256:
+        start = next(i for i, line in enumerate(lines) if line.startswith("theorem candidates_eq"))
+        stop = next(i for i, line in enumerate(lines) if line.startswith("def rowData"))
+        yield from lines[:start]
+        yield from bounded_exception_proof(family, 256)
+        yield from lines[stop:]
+        return
     misses = [row["q"] for row in family["hits"]]
     for line in lines:
         if line.startswith("theorem candidates_eq"):

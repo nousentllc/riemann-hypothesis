@@ -73,6 +73,17 @@ python3 "$record/replay_segment.py" "$scratch" "$scratch/low" "$scratch/next-sli
   --composition-file "$record/Chunk0NextComposition.lean"
 ```
 
+The widest-family test uses the same support and its own scratch
+directory. Its generator bounds each inner divisor scan at 256 moduli.
+
+```bash
+python3 -B "$record/generate_chunk0.py" "$records" "$scratch/dense" \
+  --lo 123861 --hi 126539 --module-prefix Chunk0Dense
+python3 "$record/replay_segment.py" "$scratch" "$scratch/low" "$scratch/dense" \
+  "$scratch/dense-receipts" --bin "$lean_bin" --lls "$lls_checkout" \
+  --support "$scratch/segment" --module-prefix Chunk0Dense --conron-jobs 1
+```
+
 Recompute the numerical schedule and prime-power profile for the remaining
 tail with the following command.
 
