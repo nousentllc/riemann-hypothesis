@@ -1,0 +1,11 @@
+# W06 prospective matched-compute protocol, 2026-11-30
+
+Status: NOT LAUNCHED. This freezes the comparison design, not an eligible benchmark dataset. Baseline final theorem/export/axiom adjudication must finish first; the exact task manifest must then be hashed before any search. W03 engineering pilots are excluded from held-out evaluation.
+
+Compare conventional fixed-order dependency search (A) with dependency-directed ARCF routing (B). Both receive identical pinned definitions, lemma pool, training examples, certificate representation and checker. Use at least 30 held-out obligations stratified by generation certificates, rational budget certificates and theorem adapters. Do not choose tasks based on which arm solved them. An unresolved baseline or unavailable dependency blocks that task for both arms.
+
+Per task and arm: one CPU worker, 60 core-seconds for search plus 60 core-seconds for replay, 4 GiB peak resident-memory limit and 10 MiB certificate limit. No paid model calls; no external corpus retrieval during scored runs. Use five predeclared seeds per task; alternate AB/BA order. Count generation and checking, not just successful verification. Record wall time separately; terminate and report resource exhaustion. Unused budget does not transfer between tasks. Allow only the three standard Lean axioms in accepted extension results; exact axiom closure must be checked on the exported declaration.
+
+Primary endpoint: paired difference in independently accepted exact target statements within total per-task core budget. Secondary: proof/export bytes, axiom delta, repeated dependency reuse and failure class. Report every failure and negative difference. No general ARCF performance claim follows from one successful certificate or this pilot. Use paired task-level bootstrap intervals after the frozen task list reaches the minimum size; descriptive results otherwise. Preserve baseline artifacts and source hashes. Exact obligation equivalence and soundness are mandatory, even if B is faster.
+
+Pending freeze fields: eligible task IDs and hashes, exact A/B implementation commits, seed list, hardware and checker pins. These must be supplied and frozen after W02; no scored experiment is authorized to bypass that gate.

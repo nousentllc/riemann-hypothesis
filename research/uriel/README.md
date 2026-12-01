@@ -16,6 +16,10 @@ The arithmetic-window study follows the same-set Frobenius premium through the o
 
 The ramified study now classifies the original lattice mass of every unit target at valuation `4k`. Two values occur, determined by the parity of the `√2` coefficient in the residual unit. [Lean proof, fourth-edition paper and reproduction ZIP](experiments/ramified-unit-classification/README.md).
 
+## Dirichlet GRH consequence closure
+
+FM-06 gives standard-axiom proofs for four complete finite fields in the conditional Bach and Miller formalization. The research record covers the pinned dependency audit through chunk 11, with a pilot for chunk 10. [FM-06 research, reports and verification](experiments/fm06-dirichlet-grh/README.md)
+
 ## Baselines
 
 - **Published proof:** `40e56bab026552e089d7afcfeff08d2defb9c005` in the upstream Git history. This is the original source release, written for Lean 4.33.1.

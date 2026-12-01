@@ -1,0 +1,51 @@
+BFSComplete.lean:19:18: warning: This simp argument is unused:
+  Array.getElem?_setIfInBounds
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [marked, ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+BFSComplete.lean:20:18: warning: This simp argument is unused:
+  Array.getElem?_setIfInBounds
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [marked, eq, Ne.symm eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+BFSComplete.lean:58:38: error: Application type mismatch: The argument
+  fun a => mark_lt._proof_1_1 bad a
+has type
+  ¬i < ar.size
+but is expected to have type
+  Array.size ?m.20 ≤ ?m.19
+in the application
+  Array.getElem?_eq_none fun a => mark_lt._proof_1_1 bad a
+BFSComplete.lean:56:94: error: unsolved goals
+ar : Array Bool
+i : ℕ
+h : ar[i]?.getD false = true
+bad : ar.size ≤ i
+⊢ False
+BFSComplete.lean:85:54: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.mem_cons, Finset.mem_insert, Prod.snd] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+BFSComplete.lean:85:63: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.mem_cons, Finset.mem_insert, Prod.fst] at *
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+BFSComplete.lean:104:39: error: unsolved goals
+q : ℕ
+gs : List ℕ
+hq : 1 < q
+cert : ∀ (P : ℕ → Prop), P 1 → (∀ (i : ℕ), P i → ∀ g ∈ gs, P (i * g % q)) → ∀ i < q, i.Coprime q → P i
+ar : Array Bool := (Array.replicate q false).setIfInBounds 1 true
+i : ℕ
+ht : 1 < (Array.replicate q false).size
+⊢ (if i < q then some false else none).getD false = true → i = 1

@@ -1,0 +1,23 @@
+FamilyTools.lean:52:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (2 * lo * lo).floor.toNat
+in the target expression
+  (have La := lo;
+    have x := (2 * La * La).floor.toNat;
+    have r := (x * 4 ^ 20).sqrt;
+    have l1 := logLo x MP;
+    { x := x, s1 := ↑r / ↑(2 ^ 20), s2 := ↑(r + 1) / ↑(2 ^ 20), l1 := l1, l2 := logHi x MP, La := La, Lb := logHi b m,
+      Pc := if x < NP then cesLo x else l1 - 2 }) =
+    endpoints (coreData x) lo hi
+
+m a b x : ℕ
+lo hi : ℚ
+ha : logLo a m = lo
+hb : logHi b m = hi
+hx : (2 * lo * lo).floor.toNat = x
+⊢ (have La := lo;
+    have x := (2 * La * La).floor.toNat;
+    have r := (x * 4 ^ 20).sqrt;
+    have l1 := logLo x MP;
+    { x := x, s1 := ↑r / ↑(2 ^ 20), s2 := ↑(r + 1) / ↑(2 ^ 20), l1 := l1, l2 := logHi x MP, La := La, Lb := logHi b m,
+      Pc := if x < NP then cesLo x else l1 - 2 }) =
+    endpoints (coreData x) lo hi

@@ -1,0 +1,39 @@
+UnitLift.lean:11:28: error: unsolved goals
+q : ℕ
+gs : List ℕ
+a : ℕ
+a✝ : a.Coprime q
+⊢ 0 = a % 1
+UnitLift.lean:27:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?n % ?m).gcd ?m
+in the target expression
+  n.gcd (b % n) = 1
+
+q m n : ℕ
+gs allowed : List ℕ
+ws : List (List ℕ)
+old : Covers q gs m
+sub : allowed ⊆ gs
+dn : n ∣ q
+hn : 0 < n
+cop : m.Coprime n
+a : ℕ
+ha : a.Coprime q
+w : List ℕ
+hw : w ⊆ gs
+wcop : w.prod.Coprime q
+wm : w.prod ≡ a [MOD m]
+ok :
+  (∀ x ∈ ws, ((∀ x_1 ∈ x, x_1 ∈ allowed) ∧ x.prod.Coprime q) ∧ x.prod % m = 1 % m) ∧
+    ∀ (u v : Fin n), (↑u).Coprime n → (↑v).Coprime n → (ws.any fun w => decide (↑u * w.prod % n = ↑v)) = true
+b : ℕ
+h : b.Coprime q
+⊢ n.gcd (b % n) = 1
+UnitLift.lean:55:35: error: Application type mismatch: The argument
+  Nat.mod_eq_of_lt hi
+has type
+  i % q = i
+but is expected to have type
+  i ≡ ?m.118 [MOD q]
+in the application
+  Nat.ModEq.trans hit (Nat.mod_eq_of_lt hi)

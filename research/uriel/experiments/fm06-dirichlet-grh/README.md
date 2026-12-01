@@ -1,0 +1,30 @@
+# FM-06 · Dirichlet GRH consequence closure
+
+This human–AI research project studies the finite computations in the pinned LLS proofs of a conditional Bach subgroup bound and Miller primality statement. It verifies the original finite checker fields for chunks 11 through 14 under Lean's three standard axioms. The checked interval is `[2^25, 2^2500)`.
+
+**Chunk 11.** The certificate covers all 711 original blocks. Two moduli, 35,225,190 and 38,798,760, exceeded their exact divisor budgets. Lean proved that the original generator search succeeds at both. Each conditional application now retains eleven native axioms, for chunks 0–10, and its explicit Dirichlet nonvanishing premise. Both export checkers accepted the original finite field. Lean accepted the conditional applications, and verified con-ron identified the first retained native axiom. [Chunk 11 theorem statements](records/chunk11/Closed11.log) · [Axiom differences](records/chunk11/axiom-delta.json)
+
+**Chunk 10.** Both checkers accepted the 22 individual generation fallbacks. The complete schedule is open. [Transfer experiment](records/chunk11/REPORT.md)
+
+## Research timeline
+
+| Milestone | Evidence |
+|---|---|
+| Exact dependency recovery, statement audit and baseline | [Dependency pins and license observations](records/baseline/evidence/dependency-license-manifest.json) · [Exact statement manifest](records/baseline/evidence/statement-manifest.json) · [Baseline proof and build receipts](records/baseline/report/BUILD_CLOSURE.md) |
+| Small finite certificates | [Modulus 8](records/block8/README.md) · [Analytic singleton and first width-two block](records/analytic/REPORT.md) |
+| Chunk 12 | [711 original blocks and four uniform runs](records/uniform/REPORT.md) |
+| Chunk 14 | [Original schedule and shorter proof over thirteen intervals](records/dyadic/REPORT.md) |
+| Chunk 13 | [835 original blocks and the split at 139,686,483](records/chunk13/REPORT.md) |
+| Earlier factor-budget survey | [12,981 scheduled rows across chunks 0–11](records/factor-scout/factor-rows.csv) |
+| Chunk 11 | [Original 711 blocks, two generation fallbacks and the general search characterization](records/chunk11/REPORT.md) |
+
+## Research status
+
+- **W01.** The pinned Ankeny and Miller sources were recovered at their exact commits. The acquisition record retains the alternative public source and the failed original locations. [Source audit](records/baseline/report/PRIOR_ART.md)
+- **W02.** The conditional statements were built, exported and checked. A complete GRH-provider build and the discharged export remain open. [Build closure](records/baseline/report/BUILD_CLOSURE.md)
+- **W03.** Four whole chunks use standard-axiom proofs. The chunk-10 transfer covers the 22 individual fallbacks. [Checker matrix](reproduction/export-matrix.csv)
+- **W04.** The witness-domain comparison preserves Bach's two constants, the sharp nonunit lower-bound example and the 1,998 finite subgroup controls. A uniform sharp nonunit bound remains open. [Statement audit](records/baseline/report/STATEMENT_CHALLENGE.md)
+- **W05.** The conditional all-input Lean adapter and the exact-cutoff interface were independently replayed. The executable comparison covers 20,002 verdicts. Refinement of the optimized Python implementation remains open. [Adapter and complexity](records/baseline/report/ADAPTER_AND_COMPLEXITY.md)
+- **W06.** A prospective matched-compute protocol records the comparison. Its scored runs remain open. [Protocol](records/baseline/protocols/W06_MATCHED_COMPUTE.md)
+
+This public edition contains authored Lean and Python sources, witness inputs, reports and measured results. Its verification receipts identify historical proof streams by SHA-256. A source build generates streams locally using the pinned upstream inputs. [Named technical reports](reports/README.md) · [Reproduction guide](reproduction/README.md) · [File checksums](SHA256SUMS)

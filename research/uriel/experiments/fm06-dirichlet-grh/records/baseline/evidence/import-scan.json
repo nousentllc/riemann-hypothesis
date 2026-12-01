@@ -1,0 +1,904 @@
+{
+  "entry": "LLS.Bach2.Main2",
+  "resolved_project_modules": 97,
+  "external_modules": [
+    "Mathlib"
+  ],
+  "edges": [
+    [
+      "LLS.Bach2.Main2",
+      "LLS.Bach2.Core"
+    ],
+    [
+      "LLS.Bach2.Main2",
+      "LLS.Bach2.Finite2"
+    ],
+    [
+      "LLS.Bach2.Main2",
+      "Ankeny.LeastNonresidue"
+    ],
+    [
+      "LLS.Bach2.Main2",
+      "Miller.Reduction"
+    ],
+    [
+      "Miller.Reduction",
+      "Miller.Liars"
+    ],
+    [
+      "Miller.Liars",
+      "Miller.Basic"
+    ],
+    [
+      "Miller.Basic",
+      "Miller.Statement"
+    ],
+    [
+      "Miller.Statement",
+      "Erdos985.Statement"
+    ],
+    [
+      "Erdos985.Statement",
+      "Mathlib"
+    ],
+    [
+      "Ankeny.LeastNonresidue",
+      "Ankeny.Statement"
+    ],
+    [
+      "Ankeny.Statement",
+      "Erdos985.Statement"
+    ],
+    [
+      "LLS.Bach2.Finite2",
+      "LLS.Bach2.Sound"
+    ],
+    [
+      "LLS.Bach2.Finite2",
+      "LLS.Compute2.C2_0"
+    ],
+    [
+      "LLS.Bach2.Finite2",
+      "LLS.Compute2.C2_1"
+    ],
+    [
+      "LLS.Bach2.Finite2",
+      "LLS.Compute2.C2_2"
+    ],
+    [
+      "LLS.Bach2.Finite2",
+      "LLS.Compute2.C2_3"
+    ],
+    [
+      "LLS.Bach2.Finite2",
+      "LLS.Compute2.C2_4"
+    ],
+    [
+      "LLS.Bach2.Finite2",
+      "LLS.Compute2.C2_5"
+    ],
+    [
+      "LLS.Bach2.Finite2",
+      "LLS.Compute2.C2_6"
+    ],
+    [
+      "LLS.Bach2.Finite2",
+      "LLS.Compute2.C2_7"
+    ],
+    [
+      "LLS.Bach2.Finite2",
+      "LLS.Compute2.C2_8"
+    ],
+    [
+      "LLS.Bach2.Finite2",
+      "LLS.Compute2.C2_9"
+    ],
+    [
+      "LLS.Bach2.Finite2",
+      "LLS.Compute2.C2_10"
+    ],
+    [
+      "LLS.Bach2.Finite2",
+      "LLS.Compute2.C2_11"
+    ],
+    [
+      "LLS.Bach2.Finite2",
+      "LLS.Compute2.C2_12"
+    ],
+    [
+      "LLS.Bach2.Finite2",
+      "LLS.Compute2.C2_13"
+    ],
+    [
+      "LLS.Bach2.Finite2",
+      "LLS.Compute2.C2_14"
+    ],
+    [
+      "LLS.Compute2.C2_14",
+      "LLSCheck"
+    ],
+    [
+      "LLSCheck",
+      "AnkenyCheck"
+    ],
+    [
+      "LLS.Compute2.C2_13",
+      "LLSCheck"
+    ],
+    [
+      "LLS.Compute2.C2_12",
+      "LLSCheck"
+    ],
+    [
+      "LLS.Compute2.C2_11",
+      "LLSCheck"
+    ],
+    [
+      "LLS.Compute2.C2_10",
+      "LLSCheck"
+    ],
+    [
+      "LLS.Compute2.C2_9",
+      "LLSCheck"
+    ],
+    [
+      "LLS.Compute2.C2_8",
+      "LLSCheck"
+    ],
+    [
+      "LLS.Compute2.C2_7",
+      "LLSCheck"
+    ],
+    [
+      "LLS.Compute2.C2_6",
+      "LLSCheck"
+    ],
+    [
+      "LLS.Compute2.C2_5",
+      "LLSCheck"
+    ],
+    [
+      "LLS.Compute2.C2_4",
+      "LLSCheck"
+    ],
+    [
+      "LLS.Compute2.C2_3",
+      "LLSCheck"
+    ],
+    [
+      "LLS.Compute2.C2_2",
+      "LLSCheck"
+    ],
+    [
+      "LLS.Compute2.C2_1",
+      "LLSCheck"
+    ],
+    [
+      "LLS.Compute2.C2_0",
+      "LLSCheck"
+    ],
+    [
+      "LLS.Bach2.Sound",
+      "LLS.Bach2.SoundBounds"
+    ],
+    [
+      "LLS.Bach2.Sound",
+      "Ankeny.Checker"
+    ],
+    [
+      "Ankeny.Checker",
+      "Mathlib"
+    ],
+    [
+      "Ankeny.Checker",
+      "AnkenyCheck"
+    ],
+    [
+      "LLS.Bach2.SoundBounds",
+      "LLS.Bach2.SoundBasic"
+    ],
+    [
+      "LLS.Bach2.SoundBasic",
+      "LLSCheck"
+    ],
+    [
+      "LLS.Bach2.SoundBasic",
+      "LLS.Bach2.Budget"
+    ],
+    [
+      "LLS.Bach2.SoundBasic",
+      "LLS.Numerics.Interval"
+    ],
+    [
+      "LLS.Bach2.SoundBasic",
+      "LLS.Analytic.Mertens"
+    ],
+    [
+      "LLS.Analytic.Mertens",
+      "LLS.Defs"
+    ],
+    [
+      "LLS.Defs",
+      "Erdos985.Analytic.ExplicitFormula"
+    ],
+    [
+      "LLS.Defs",
+      "Erdos985.Analytic.Principal"
+    ],
+    [
+      "Erdos985.Analytic.Principal",
+      "Erdos985.Analytic.Principal.Identity"
+    ],
+    [
+      "Erdos985.Analytic.Principal",
+      "Erdos985.Analytic.Principal.Bounds"
+    ],
+    [
+      "Erdos985.Analytic.Principal.Bounds",
+      "Erdos985.Analytic.ExplicitFormula"
+    ],
+    [
+      "Erdos985.Analytic.Principal.Bounds",
+      "Erdos985.Analytic.XiGrowth"
+    ],
+    [
+      "Erdos985.Analytic.Principal.Bounds",
+      "Erdos985.Analytic.Principal.Bounds.Gamma"
+    ],
+    [
+      "Erdos985.Analytic.Principal.Bounds",
+      "Erdos985.Analytic.Principal.Bounds.Xi"
+    ],
+    [
+      "Erdos985.Analytic.Principal.Bounds.Xi",
+      "Erdos985.Analytic.XiGrowth"
+    ],
+    [
+      "Erdos985.Analytic.Principal.Bounds.Xi",
+      "Erdos985.Analytic.Hadamard"
+    ],
+    [
+      "Erdos985.Analytic.Principal.Bounds.Xi",
+      "Erdos985.Statement"
+    ],
+    [
+      "Erdos985.Analytic.Principal.Bounds.Xi",
+      "Erdos985.Analytic.Principal.Bounds.Numerics"
+    ],
+    [
+      "Erdos985.Analytic.Principal.Bounds.Numerics",
+      "Mathlib"
+    ],
+    [
+      "Erdos985.Analytic.Hadamard",
+      "Mathlib"
+    ],
+    [
+      "Erdos985.Analytic.Hadamard",
+      "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.HadamardFactorization.Order"
+    ],
+    [
+      "Erdos985.Analytic.Hadamard",
+      "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Calculus.Deriv.Polynomial"
+    ],
+    [
+      "Erdos985.Analytic.Hadamard",
+      "Erdos985.Analytic.Hadamard.Fiber"
+    ],
+    [
+      "Erdos985.Analytic.Hadamard.Fiber",
+      "Mathlib"
+    ],
+    [
+      "Erdos985.Analytic.Hadamard.Fiber",
+      "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.HadamardFactorization.Order"
+    ],
+    [
+      "Erdos985.Analytic.XiGrowth",
+      "Mathlib"
+    ],
+    [
+      "Erdos985.Analytic.XiGrowth",
+      "Erdos985.Analytic.XiOrder.Completed"
+    ],
+    [
+      "Erdos985.Analytic.XiOrder.Completed",
+      "Erdos985.Analytic.XiOrder.MellinBound"
+    ],
+    [
+      "Erdos985.Analytic.XiOrder.MellinBound",
+      "Erdos985.Analytic.XiOrder.LogGrowth"
+    ],
+    [
+      "Erdos985.Analytic.XiOrder.LogGrowth",
+      "Mathlib"
+    ],
+    [
+      "Erdos985.Analytic.Principal.Bounds.Gamma",
+      "Erdos985.Analytic.ExplicitFormula.Bounds.GammaPart"
+    ],
+    [
+      "Erdos985.Analytic.Principal.Bounds.Gamma",
+      "Erdos985.Analytic.ExplicitFormula.Bounds.LogDeriv"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.Bounds.LogDeriv",
+      "Erdos985.Analytic.ExplicitFormula.Basic"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.Basic",
+      "Erdos985.Bach"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.Basic",
+      "Erdos985.Analytic.Hadamard"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.Basic",
+      "Erdos985.Analytic.Perron.Weighted"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.Basic",
+      "Erdos985.Analytic.Perron.Residue"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.Basic",
+      "Erdos985.Analytic.Perron"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.Basic",
+      "Erdos985.Analytic.Constants"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.Basic",
+      "Erdos985.Analytic.Digamma"
+    ],
+    [
+      "Erdos985.Analytic.Digamma",
+      "Mathlib"
+    ],
+    [
+      "Erdos985.Analytic.Digamma",
+      "Erdos985.Analytic.Digamma.EulerMascheroni"
+    ],
+    [
+      "Erdos985.Analytic.Digamma.EulerMascheroni",
+      "Mathlib"
+    ],
+    [
+      "Erdos985.Analytic.Constants",
+      "Mathlib"
+    ],
+    [
+      "Erdos985.Analytic.Constants",
+      "Erdos985.Analytic.Digamma"
+    ],
+    [
+      "Erdos985.Analytic.Constants",
+      "Erdos985.Analytic.Constants.VonMangoldt"
+    ],
+    [
+      "Erdos985.Analytic.Constants.VonMangoldt",
+      "Mathlib"
+    ],
+    [
+      "Erdos985.Analytic.Constants.VonMangoldt",
+      "Erdos985.Analytic.Digamma.EulerMascheroni"
+    ],
+    [
+      "Erdos985.Analytic.Perron",
+      "Mathlib"
+    ],
+    [
+      "Erdos985.Analytic.Perron",
+      "Erdos985.Analytic.Perron.Mellin"
+    ],
+    [
+      "Erdos985.Analytic.Perron",
+      "Erdos985.Analytic.Perron.Bounds"
+    ],
+    [
+      "Erdos985.Analytic.Perron",
+      "Erdos985.Analytic.Perron.Residue"
+    ],
+    [
+      "Erdos985.Analytic.Perron.Residue",
+      "Erdos985.Analytic.Perron.Kernel"
+    ],
+    [
+      "Erdos985.Analytic.Perron.Kernel",
+      "Mathlib"
+    ],
+    [
+      "Erdos985.Analytic.Perron.Bounds",
+      "Mathlib"
+    ],
+    [
+      "Erdos985.Analytic.Perron.Mellin",
+      "Mathlib"
+    ],
+    [
+      "Erdos985.Analytic.Perron.Weighted",
+      "Erdos985.Analytic.Perron.Kernel"
+    ],
+    [
+      "Erdos985.Bach",
+      "Erdos985.Statement"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.Bounds.GammaPart",
+      "Erdos985.Analytic.ExplicitFormula.Basic"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.Bounds.GammaPart",
+      "Erdos985.Analytic.ExplicitFormula.Bounds.DigammaSeries"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.Bounds.GammaPart",
+      "Erdos985.Analytic.ExplicitFormula.Bounds.GammaSum"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.Bounds.GammaSum",
+      "Mathlib"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.Bounds.DigammaSeries",
+      "Mathlib"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula",
+      "Erdos985.Analytic.ExplicitFormula.Identity"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula",
+      "Erdos985.Analytic.ExplicitFormula.Bounds"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula",
+      "Erdos985.Analytic.ExplicitFormula.ZeroSum"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.ZeroSum",
+      "Erdos985.Analytic.ExplicitFormula.StepA"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.ZeroSum",
+      "Erdos985.Analytic.ExplicitFormula.ZeroSum.Bounds"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.ZeroSum",
+      "Erdos985.Analytic.ExplicitFormula.ZeroSum.FuncEq"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.ZeroSum",
+      "Erdos985.Analytic.XiGrowth"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.ZeroSum.FuncEq",
+      "Erdos985.Analytic.ExplicitFormula.StepA"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.StepA",
+      "Erdos985.Analytic.ExplicitFormula.StepA.GammaFactor"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.StepA.GammaFactor",
+      "Erdos985.Analytic.ExplicitFormula.Basic"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.ZeroSum.Bounds",
+      "Erdos985.Analytic.ExplicitFormula.StepA"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.Bounds",
+      "Erdos985.Analytic.ExplicitFormula.Basic"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.Bounds",
+      "Erdos985.Analytic.ExplicitFormula.Bounds.ZeroTerm"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.Bounds",
+      "Erdos985.Analytic.ExplicitFormula.Bounds.LogDeriv"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.Bounds",
+      "Erdos985.Analytic.ExplicitFormula.Bounds.GammaPart"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.Bounds.ZeroTerm",
+      "Erdos985.Analytic.ExplicitFormula.Basic"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.Identity",
+      "Erdos985.Analytic.ExplicitFormula.StepA"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.Identity",
+      "Erdos985.Analytic.ExplicitFormula.Identity.Zeros"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.Identity",
+      "Erdos985.Analytic.ExplicitFormula.Identity.Terms"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.Identity.Terms",
+      "Erdos985.Analytic.ExplicitFormula.Basic"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.Identity.Zeros",
+      "Erdos985.Analytic.ExplicitFormula.Basic"
+    ],
+    [
+      "Erdos985.Analytic.ExplicitFormula.Identity.Zeros",
+      "Erdos985.Analytic.XiGrowth"
+    ],
+    [
+      "Erdos985.Analytic.Principal.Identity",
+      "Erdos985.Analytic.ExplicitFormula"
+    ],
+    [
+      "Erdos985.Analytic.Principal.Identity",
+      "Erdos985.Analytic.XiGrowth"
+    ],
+    [
+      "Erdos985.Analytic.Principal.Identity",
+      "Erdos985.Analytic.Principal.Identity.Zeros"
+    ],
+    [
+      "Erdos985.Analytic.Principal.Identity.Zeros",
+      "Erdos985.Analytic.ExplicitFormula.StepA"
+    ],
+    [
+      "Erdos985.Analytic.Principal.Identity.Zeros",
+      "Erdos985.Analytic.ExplicitFormula.Identity.Zeros"
+    ],
+    [
+      "Erdos985.Analytic.Principal.Identity.Zeros",
+      "Erdos985.Analytic.XiGrowth"
+    ],
+    [
+      "LLS.Numerics.Interval",
+      "LLS.Numerics.Budget"
+    ],
+    [
+      "LLS.Numerics.Budget",
+      "LLS.Key"
+    ],
+    [
+      "LLS.Key",
+      "LLS.Analytic.ZeroSum"
+    ],
+    [
+      "LLS.Key",
+      "LLS.Analytic.LogFormula"
+    ],
+    [
+      "LLS.Key",
+      "LLS.Analytic.ShiftFormula"
+    ],
+    [
+      "LLS.Key",
+      "LLS.Analytic.Principal"
+    ],
+    [
+      "LLS.Key",
+      "LLS.Analytic.Mertens"
+    ],
+    [
+      "LLS.Key",
+      "LLS.Losses"
+    ],
+    [
+      "LLS.Losses",
+      "Mathlib"
+    ],
+    [
+      "LLS.Analytic.Principal",
+      "LLS.Defs"
+    ],
+    [
+      "LLS.Analytic.ShiftFormula",
+      "LLS.Defs"
+    ],
+    [
+      "LLS.Analytic.ShiftFormula",
+      "LLS.Analytic.Shift.ZeroPart"
+    ],
+    [
+      "LLS.Analytic.Shift.ZeroPart",
+      "LLS.Analytic.Shift.Identity"
+    ],
+    [
+      "LLS.Analytic.Shift.Identity",
+      "LLS.Analytic.Shift.Gamma"
+    ],
+    [
+      "LLS.Analytic.Shift.Gamma",
+      "LLS.Defs"
+    ],
+    [
+      "LLS.Analytic.LogFormula",
+      "LLS.Defs"
+    ],
+    [
+      "LLS.Analytic.LogFormula",
+      "LLS.Analytic.Log.Identity"
+    ],
+    [
+      "LLS.Analytic.Log.Identity",
+      "LLS.Analytic.Log.Gamma"
+    ],
+    [
+      "LLS.Analytic.Log.Gamma",
+      "LLS.Analytic.Log.Perron"
+    ],
+    [
+      "LLS.Analytic.Log.Perron",
+      "LLS.Defs"
+    ],
+    [
+      "LLS.Analytic.ZeroSum",
+      "LLS.Defs"
+    ],
+    [
+      "LLS.Bach2.Budget",
+      "LLS.Bach2.KeyP"
+    ],
+    [
+      "LLS.Bach2.Budget",
+      "LLS.Numerics.Budget"
+    ],
+    [
+      "LLS.Bach2.KeyP",
+      "LLS.Key"
+    ],
+    [
+      "LLS.Bach2.Core",
+      "LLS.Bach2.Sound"
+    ],
+    [
+      "LLS.Bach2.Core",
+      "LLS.Bach2.Tail2"
+    ],
+    [
+      "LLS.Bach2.Core",
+      "LLS.BachCore"
+    ],
+    [
+      "LLS.Bach2.Core",
+      "Ankeny.Finite"
+    ],
+    [
+      "Ankeny.Finite",
+      "Ankeny.Statement"
+    ],
+    [
+      "Ankeny.Finite",
+      "Ankeny.Checker"
+    ],
+    [
+      "LLS.BachCore",
+      "LLS.Numerics.Good"
+    ],
+    [
+      "LLS.BachCore",
+      "Ankeny.Statement"
+    ],
+    [
+      "LLS.BachCore",
+      "Ankeny.Character"
+    ],
+    [
+      "Ankeny.Character",
+      "Mathlib"
+    ],
+    [
+      "LLS.Numerics.Good",
+      "LLS.Numerics.Interval"
+    ],
+    [
+      "LLS.Bach2.Tail2",
+      "LLS.Numerics.Tail"
+    ],
+    [
+      "LLS.Numerics.Tail",
+      "LLS.Numerics.Good"
+    ]
+  ],
+  "lexical_candidates": [
+    {
+      "module": "LLS.Compute2.C2_14",
+      "line": 5,
+      "text": "Evaluated by `native_decide` (one auxiliary axiom trusting the compiled evaluation of the",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLS.Compute2.C2_14",
+      "line": 12,
+      "text": "  native_decide",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLSCheck",
+      "line": 7,
+      "text": "precompiled and run by `native_decide`. Nothing in it is trusted: `LLS/Bach2/Sound.lean` proves",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "AnkenyCheck",
+      "line": 5,
+      "text": "code (`precompileModules`), which `native_decide` in `Ankeny/Compute.lean` then runs. The",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLS.Compute2.C2_13",
+      "line": 5,
+      "text": "Evaluated by `native_decide` (one auxiliary axiom trusting the compiled evaluation of the",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLS.Compute2.C2_13",
+      "line": 12,
+      "text": "  native_decide",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLS.Compute2.C2_12",
+      "line": 5,
+      "text": "Evaluated by `native_decide` (one auxiliary axiom trusting the compiled evaluation of the",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLS.Compute2.C2_12",
+      "line": 12,
+      "text": "  native_decide",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLS.Compute2.C2_11",
+      "line": 5,
+      "text": "Evaluated by `native_decide` (one auxiliary axiom trusting the compiled evaluation of the",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLS.Compute2.C2_11",
+      "line": 12,
+      "text": "  native_decide",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLS.Compute2.C2_10",
+      "line": 5,
+      "text": "Evaluated by `native_decide` (one auxiliary axiom trusting the compiled evaluation of the",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLS.Compute2.C2_10",
+      "line": 12,
+      "text": "  native_decide",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLS.Compute2.C2_9",
+      "line": 5,
+      "text": "Evaluated by `native_decide` (one auxiliary axiom trusting the compiled evaluation of the",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLS.Compute2.C2_9",
+      "line": 12,
+      "text": "  native_decide",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLS.Compute2.C2_8",
+      "line": 5,
+      "text": "Evaluated by `native_decide` (one auxiliary axiom trusting the compiled evaluation of the",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLS.Compute2.C2_8",
+      "line": 12,
+      "text": "  native_decide",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLS.Compute2.C2_7",
+      "line": 5,
+      "text": "Evaluated by `native_decide` (one auxiliary axiom trusting the compiled evaluation of the",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLS.Compute2.C2_7",
+      "line": 12,
+      "text": "  native_decide",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLS.Compute2.C2_6",
+      "line": 5,
+      "text": "Evaluated by `native_decide` (one auxiliary axiom trusting the compiled evaluation of the",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLS.Compute2.C2_6",
+      "line": 12,
+      "text": "  native_decide",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLS.Compute2.C2_5",
+      "line": 5,
+      "text": "Evaluated by `native_decide` (one auxiliary axiom trusting the compiled evaluation of the",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLS.Compute2.C2_5",
+      "line": 12,
+      "text": "  native_decide",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLS.Compute2.C2_4",
+      "line": 5,
+      "text": "Evaluated by `native_decide` (one auxiliary axiom trusting the compiled evaluation of the",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLS.Compute2.C2_4",
+      "line": 12,
+      "text": "  native_decide",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLS.Compute2.C2_3",
+      "line": 5,
+      "text": "Evaluated by `native_decide` (one auxiliary axiom trusting the compiled evaluation of the",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLS.Compute2.C2_3",
+      "line": 12,
+      "text": "  native_decide",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLS.Compute2.C2_2",
+      "line": 5,
+      "text": "Evaluated by `native_decide` (one auxiliary axiom trusting the compiled evaluation of the",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLS.Compute2.C2_2",
+      "line": 12,
+      "text": "  native_decide",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLS.Compute2.C2_1",
+      "line": 5,
+      "text": "Evaluated by `native_decide` (one auxiliary axiom trusting the compiled evaluation of the",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLS.Compute2.C2_1",
+      "line": 12,
+      "text": "  native_decide",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLS.Compute2.C2_0",
+      "line": 5,
+      "text": "Evaluated by `native_decide` (one auxiliary axiom trusting the compiled evaluation of the",
+      "scope": "lexical candidate, comments included"
+    },
+    {
+      "module": "LLS.Compute2.C2_0",
+      "line": 12,
+      "text": "  native_decide",
+      "scope": "lexical candidate, comments included"
+    }
+  ],
+  "caution": "Import reachability is not elaborated theorem dependency or axiom closure."
+}

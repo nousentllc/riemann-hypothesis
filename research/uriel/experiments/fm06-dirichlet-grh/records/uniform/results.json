@@ -1,0 +1,369 @@
+{
+  "pinned_commit": "649ccd812871bba1c41e7a9783ac267d4bdce574",
+  "launch_checkpoint": "238523985671366b83342e61f88fae4888079c0b",
+  "target_scan_rows": 11475,
+  "chunk": 12,
+  "interval": [
+    67108864,
+    134217728
+  ],
+  "moduli": 67108864,
+  "blocks": 711,
+  "uniform_blocks": 155,
+  "divisor_blocks": 556,
+  "closed_chunk_type": "LLS.Check.checkChunk 1024 10 (2^26) (2^27) = true",
+  "chunk_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "conditional_predicate": "Erdos985.DirichletLNonvanishingRightOfHalf",
+  "original_native_axioms": 15,
+  "local_conditional_native_axioms": 14,
+  "discharged_native_chunk": 12,
+  "api_requests": 0,
+  "paid_compute_usd": "0.00",
+  "uniform_runs": [
+    {
+      "start": 113570441,
+      "end_exclusive": 114014723,
+      "first_index": 539,
+      "last_index": 542,
+      "blocks": 4,
+      "moduli": 444282
+    },
+    {
+      "start": 115133050,
+      "end_exclusive": 116035604,
+      "first_index": 553,
+      "last_index": 560,
+      "blocks": 8,
+      "moduli": 902554
+    },
+    {
+      "start": 116603290,
+      "end_exclusive": 117977093,
+      "first_index": 566,
+      "last_index": 577,
+      "blocks": 12,
+      "moduli": 1373803
+    },
+    {
+      "start": 118207629,
+      "end_exclusive": 134217728,
+      "first_index": 580,
+      "last_index": 710,
+      "blocks": 131,
+      "moduli": 16010099
+    }
+  ],
+  "downstream_delta": {
+    "W03Uniform.Application.bach": {
+      "removed": [
+        "LLS.chunk2_ok_12._native.native_decide.ax_1_1"
+      ],
+      "added": [],
+      "retained": [
+        "Classical.choice",
+        "LLS.chunk2_ok_0._native.native_decide.ax_1_1",
+        "LLS.chunk2_ok_1._native.native_decide.ax_1_1",
+        "LLS.chunk2_ok_10._native.native_decide.ax_1_1",
+        "LLS.chunk2_ok_11._native.native_decide.ax_1_1",
+        "LLS.chunk2_ok_13._native.native_decide.ax_1_1",
+        "LLS.chunk2_ok_14._native.native_decide.ax_1_1",
+        "LLS.chunk2_ok_2._native.native_decide.ax_1_1",
+        "LLS.chunk2_ok_3._native.native_decide.ax_1_1",
+        "LLS.chunk2_ok_4._native.native_decide.ax_1_1",
+        "LLS.chunk2_ok_5._native.native_decide.ax_1_1",
+        "LLS.chunk2_ok_6._native.native_decide.ax_1_1",
+        "LLS.chunk2_ok_7._native.native_decide.ax_1_1",
+        "LLS.chunk2_ok_8._native.native_decide.ax_1_1",
+        "LLS.chunk2_ok_9._native.native_decide.ax_1_1",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "W03Uniform.Application.miller": {
+      "removed": [
+        "LLS.chunk2_ok_12._native.native_decide.ax_1_1"
+      ],
+      "added": [],
+      "retained": [
+        "Classical.choice",
+        "LLS.chunk2_ok_0._native.native_decide.ax_1_1",
+        "LLS.chunk2_ok_1._native.native_decide.ax_1_1",
+        "LLS.chunk2_ok_10._native.native_decide.ax_1_1",
+        "LLS.chunk2_ok_11._native.native_decide.ax_1_1",
+        "LLS.chunk2_ok_13._native.native_decide.ax_1_1",
+        "LLS.chunk2_ok_14._native.native_decide.ax_1_1",
+        "LLS.chunk2_ok_2._native.native_decide.ax_1_1",
+        "LLS.chunk2_ok_3._native.native_decide.ax_1_1",
+        "LLS.chunk2_ok_4._native.native_decide.ax_1_1",
+        "LLS.chunk2_ok_5._native.native_decide.ax_1_1",
+        "LLS.chunk2_ok_6._native.native_decide.ax_1_1",
+        "LLS.chunk2_ok_7._native.native_decide.ax_1_1",
+        "LLS.chunk2_ok_8._native.native_decide.ax_1_1",
+        "LLS.chunk2_ok_9._native.native_decide.ax_1_1",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "exports": [
+    {
+      "id": "uniform113570441",
+      "prefix": "primary-",
+      "role": "closed block",
+      "export_sha256": "42cf3d24b67d86d0b0cdf8b00e61c16570f0c5558a406af66cefefe4c8283472",
+      "export_bytes": 265942301,
+      "source_export_roots": [
+        "W03Uniform.B113570441.uniform_ok",
+        "W03Uniform.B113570441.block_ok",
+        "W03Uniform.B113570441.interval_sound"
+      ],
+      "receipts": {
+        "export": {
+          "command": [
+            "leanexport",
+            "Interval",
+            "--",
+            "W03Uniform.B113570441.uniform_ok",
+            "W03Uniform.B113570441.block_ok",
+            "W03Uniform.B113570441.interval_sound"
+          ],
+          "exit": 0,
+          "wall_seconds": 16.3507438339293,
+          "cpu_seconds_including_path_lookup": 14.651892,
+          "max_rss_bytes": 5575589888,
+          "timeout_seconds": 360
+        },
+        "conron": {
+          "command": [
+            "con-ron",
+            "--verified",
+            "--jobs=1",
+            "--progress=5000",
+            "primary-export.log"
+          ],
+          "exit": 0,
+          "wall_seconds": 1358.4491632501595,
+          "cpu_seconds_including_path_lookup": 1333.5121279999998,
+          "max_rss_bytes": 5262589952,
+          "timeout_seconds": 10800
+        },
+        "leanchecker": {
+          "command": [
+            "leanchecker",
+            "--from-export",
+            "primary-export.log"
+          ],
+          "exit": 0,
+          "wall_seconds": 188.66240545827895,
+          "cpu_seconds_including_path_lookup": 188.52244199999998,
+          "max_rss_bytes": 3357769728,
+          "timeout_seconds": 10800
+        }
+      },
+      "verified_declarations": 42427,
+      "native_refusal": null,
+      "log_sha256": {
+        "conron": "3c8de6dc6dd86f4f3134f66f59befe0f685a230c8394e0cdc12ba9a43845bdc0",
+        "leanchecker": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead"
+      }
+    },
+    {
+      "id": "chunk12-runs",
+      "prefix": "progress-",
+      "role": "closed runs and residual implication",
+      "export_sha256": "d7347b50bbe34c0de13accc5f763ff299f9e2c84dbc25fd6caf0756bf70fb99f",
+      "export_bytes": 272456793,
+      "source_export_roots": [
+        "W03Uniform.Chunk12.ready_ok",
+        "W03Uniform.Chunk12.reduced",
+        "W03Uniform.Chunk12.run0_ok",
+        "W03Uniform.Chunk12.run0_sound",
+        "W03Uniform.Chunk12.run1_ok",
+        "W03Uniform.Chunk12.run1_sound",
+        "W03Uniform.Chunk12.run2_ok",
+        "W03Uniform.Chunk12.run2_sound",
+        "W03Uniform.Chunk12.run3_ok",
+        "W03Uniform.Chunk12.run3_sound"
+      ],
+      "receipts": {
+        "export": {
+          "command": [
+            "leanexport",
+            "ChunkProgress",
+            "--",
+            "W03Uniform.Chunk12.ready_ok",
+            "W03Uniform.Chunk12.reduced",
+            "W03Uniform.Chunk12.run0_ok",
+            "W03Uniform.Chunk12.run0_sound",
+            "W03Uniform.Chunk12.run1_ok",
+            "W03Uniform.Chunk12.run1_sound",
+            "W03Uniform.Chunk12.run2_ok",
+            "W03Uniform.Chunk12.run2_sound",
+            "W03Uniform.Chunk12.run3_ok",
+            "W03Uniform.Chunk12.run3_sound"
+          ],
+          "exit": 0,
+          "wall_seconds": 15.860373250208795,
+          "cpu_seconds_including_path_lookup": 15.225778,
+          "max_rss_bytes": 5821366272,
+          "timeout_seconds": 360
+        },
+        "conron": {
+          "command": [
+            "con-ron",
+            "--verified",
+            "--jobs=1",
+            "--progress=5000",
+            "progress-export.log"
+          ],
+          "exit": 0,
+          "wall_seconds": 174.3486947081983,
+          "cpu_seconds_including_path_lookup": 174.699716,
+          "max_rss_bytes": 1907834880,
+          "timeout_seconds": 10800
+        },
+        "leanchecker": {
+          "command": [
+            "leanchecker",
+            "--from-export",
+            "progress-export.log"
+          ],
+          "exit": 0,
+          "wall_seconds": 65.37655945913866,
+          "cpu_seconds_including_path_lookup": 66.499581,
+          "max_rss_bytes": 980811776,
+          "timeout_seconds": 10800
+        }
+      },
+      "verified_declarations": 46690,
+      "native_refusal": null,
+      "log_sha256": {
+        "conron": "41e88602fe23d4aaaf55d36db4d30625c5fd2032f34af986647ab3467d358f04",
+        "leanchecker": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead"
+      }
+    },
+    {
+      "id": "chunk12",
+      "prefix": "full-",
+      "role": "closed chunk",
+      "export_sha256": "3f944e23586dcbcbaae39ba7c9f615b879e54ba1041a71c3573019686e68b7c0",
+      "export_bytes": 292334560,
+      "source_export_roots": [
+        "W03Uniform.Chunk12.remaining_ok",
+        "W03Uniform.Chunk12.chunk12_ok",
+        "W03Uniform.Chunk12.chunk12_sound"
+      ],
+      "receipts": {
+        "export": {
+          "command": [
+            "leanexport",
+            "FullChunk",
+            "--",
+            "W03Uniform.Chunk12.remaining_ok",
+            "W03Uniform.Chunk12.chunk12_ok",
+            "W03Uniform.Chunk12.chunk12_sound"
+          ],
+          "exit": 0,
+          "wall_seconds": 25.718649165704846,
+          "cpu_seconds_including_path_lookup": 24.166656,
+          "max_rss_bytes": 5814665216,
+          "timeout_seconds": 360
+        },
+        "conron": {
+          "command": [
+            "con-ron",
+            "--verified",
+            "--jobs=1",
+            "--progress=5000",
+            "full-export.log"
+          ],
+          "exit": 0,
+          "wall_seconds": 574.9806723748334,
+          "cpu_seconds_including_path_lookup": 552.482896,
+          "max_rss_bytes": 1802567680,
+          "timeout_seconds": 10800
+        },
+        "leanchecker": {
+          "command": [
+            "leanchecker",
+            "--from-export",
+            "full-export.log"
+          ],
+          "exit": 0,
+          "wall_seconds": 273.1323625408113,
+          "cpu_seconds_including_path_lookup": 254.194159,
+          "max_rss_bytes": 870580224,
+          "timeout_seconds": 10800
+        }
+      },
+      "verified_declarations": 59839,
+      "native_refusal": null,
+      "log_sha256": {
+        "conron": "4331ba2355b056ffccde91522e5247757be3a88d4d0f4727c85a3be10926f1dd",
+        "leanchecker": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead"
+      }
+    },
+    {
+      "id": "conditional14",
+      "prefix": "app-",
+      "role": "conditional downstream consumers",
+      "export_sha256": "85220ffe8a3267fdd6a4c30d3cf607e579e57e5fcb5a79037fc5a3398ae50ada",
+      "export_bytes": 626607139,
+      "source_export_roots": [
+        "W03Uniform.Application.bach",
+        "W03Uniform.Application.miller"
+      ],
+      "receipts": {
+        "export": {
+          "command": [
+            "leanexport",
+            "Application",
+            "--",
+            "W03Uniform.Application.bach",
+            "W03Uniform.Application.miller"
+          ],
+          "exit": 0,
+          "wall_seconds": 66.17226983327419,
+          "cpu_seconds_including_path_lookup": 51.201685,
+          "max_rss_bytes": 5904121856,
+          "timeout_seconds": 600
+        },
+        "conron": {
+          "command": [
+            "con-ron",
+            "--verified",
+            "--jobs=1",
+            "app-export.log"
+          ],
+          "exit": 2,
+          "wall_seconds": 56.13191133411601,
+          "cpu_seconds_including_path_lookup": 42.604344000000005,
+          "max_rss_bytes": 1602125824,
+          "timeout_seconds": 7200
+        },
+        "leanchecker": {
+          "command": [
+            "leanchecker",
+            "--from-export",
+            "app-export.log"
+          ],
+          "exit": 0,
+          "wall_seconds": 335.48315616697073,
+          "cpu_seconds_including_path_lookup": 315.10359800000003,
+          "max_rss_bytes": 1225310208,
+          "timeout_seconds": 10800
+        }
+      },
+      "verified_declarations": null,
+      "native_refusal": "declined: non-standard axiom [at axiom LLS.chunk2_ok_0._native.native_decide.ax_1_1, fold position 73056]",
+      "log_sha256": {
+        "conron": "deeb6aa9866ee2ee880c7b7c2cdd94703af49cd0b9e4955dc69a5a0636fdc2a8",
+        "leanchecker": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+Finset.orderEmbOfCardLe.{u_1} {α : Type u_1} [LinearOrder α] (s : Finset α) {k : ℕ} (h : k ≤ #s) : Fin k ↪o α
+Finset.orderEmbOfCardLe_mem.{u_1} {α : Type u_1} [LinearOrder α] (s : Finset α) {k : ℕ} (h : k ≤ #s) (a : Fin k) :
+  (s.orderEmbOfCardLe h) a ∈ s
+Finset.prod_dvd_prod_of_subset.{u_7, u_8} {ι : Type u_7} {M : Type u_8} [CommMonoid M] (s t : Finset ι) (f : ι → M)
+  (h : s ⊆ t) : ∏ i ∈ s, f i ∣ ∏ i ∈ t, f i
+Finset.prod_le_prod'.{u_1, u_5} {ι : Type u_1} {N : Type u_5} [CommMonoid N] [Preorder N] {f g : ι → N} {s : Finset ι}
+  [MulLeftMono N] (h : ∀ i ∈ s, f i ≤ g i) : ∏ i ∈ s, f i ≤ ∏ i ∈ s, g i
+Finset.prod_le_prod.{u_1, u_5} {ι : Type u_1} {N : Type u_5} [CommMonoid N] [Preorder N] {f g : ι → N} {s : Finset ι}
+  [MulLeftMono N] (h : ∀ i ∈ s, f i ≤ g i) : ∏ i ∈ s, f i ≤ ∏ i ∈ s, g i
+Nat.prod_primeFactors_dvd (n : ℕ) : ∏ p ∈ n.primeFactors, p ∣ n
+Nat.prime_of_mem_primeFactors {n p : ℕ} (hp : p ∈ n.primeFactors) : Nat.Prime p
+Nat.Prime.two_le {p : ℕ} : Nat.Prime p → 2 ≤ p
+List.toFinset_card_of_nodup.{u_1} {α : Type u_1} [DecidableEq α] {l : List α} (h : l.Nodup) : #l.toFinset = l.length
+List.toFinset_card_le.{u_1} {α : Type u_1} [DecidableEq α] (l : List α) : #l.toFinset ≤ l.length
+List.Nodup.filter.{u} {α : Type u} (p : α → Bool) {l : List α} : l.Nodup → (List.filter p l).Nodup
+List.filter_map.{u_1, u_2} {β : Type u_1} {α : Type u_2} {f : β → α} {p : α → Bool} {l : List β} :
+  List.filter p (List.map f l) = List.map f (List.filter (p ∘ f) l)
+List.Nodup.map.{u, v} {α : Type u} {β : Type v} {l : List α} {f : α → β} (hf : Function.Injective f) :
+  l.Nodup → (List.map f l).Nodup
+Finset.card_le_card.{u_1} {α : Type u_1} {s t : Finset α} : s ⊆ t → #s ≤ #t
+Finset.prod_map.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [CommMonoid M] (s : Finset ι) (e : ι ↪ κ)
+  (f : κ → M) : ∏ x ∈ map e s, f x = ∏ x ∈ s, f (e x)
+Finset.mem_map.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f : α ↪ β} {s : Finset α} {b : β} :
+  b ∈ map f s ↔ ∃ a ∈ s, f a = b

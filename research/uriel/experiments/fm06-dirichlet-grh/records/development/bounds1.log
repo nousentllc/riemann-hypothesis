@@ -1,0 +1,14 @@
+BoundedTable.lean:29:2: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+BoundedTable.lean:40:24: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+BoundedTable.lean:47:6: error: unsolved goals
+case pos
+x n : Nat
+hn : n ≤ x
+hz : ¬n = 0
+p : Nat
+h : p ≤ x
+⊢ decide (n % p = 0) = (n % p == 0)

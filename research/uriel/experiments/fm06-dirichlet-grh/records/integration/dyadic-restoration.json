@@ -1,0 +1,95 @@
+{
+  "archives": [
+    {
+      "archive": "FM06_2026-11-30_reproducibility.zip",
+      "sha256": "f494195cb6defc391c78b68d58c467c71bee90fd79fa29a8338b05741dbfb5b5",
+      "members": 179,
+      "member_sha256_checks": 178,
+      "zip_crc_checked_on_read": true
+    },
+    {
+      "archive": "FM06_W03_block8_2026-11-30.zip",
+      "sha256": "ad8b574f16a86ac7f63349816dd1877dffce5aa80aff37b616f9cc53631cf51f",
+      "members": 22,
+      "member_sha256_checks": 21,
+      "zip_crc_checked_on_read": true
+    },
+    {
+      "archive": "FM06_W03_analytic_2026-11-30.zip",
+      "sha256": "778320a3df4ef215a4aef876697089137cd81c503a127b8cad6a07d1bb06b99b",
+      "members": 49,
+      "member_sha256_checks": 48,
+      "zip_crc_checked_on_read": true
+    },
+    {
+      "archive": "FM06_W03_uniform_chunk12_2026-11-30.zip",
+      "sha256": "551e1181668f269ad9e917e4adf94f86e4a4b02f3b7344a31b413134c19a831a",
+      "members": 350,
+      "member_sha256_checks": 349,
+      "zip_crc_checked_on_read": true
+    },
+    {
+      "archive": "FM06_W03_Dyadic_2026-11-30_final.zip",
+      "sha256": "5c788cd42c001561f38754aea9c922df61bd717b02fca57fafdfb14831790b6b",
+      "members": 147,
+      "member_sha256_checks": 146,
+      "zip_crc_checked_on_read": true
+    }
+  ],
+  "total_members": 747,
+  "total_internal_hashes": 742,
+  "registered_exports_matched": {
+    "core": "c98604faa243c6c0883136c37ee8376d9143fb23b89f54eb8935de79e2ca7362",
+    "adapter": "49608263e9998f359bbcfd4a531cf6330769385309703e8378c68f9c238aff25",
+    "cutoff": "fb879bf6e0b155cb329ce163a279a32b3860eeeb95564dbba002a9b0dc751767",
+    "conditional": "94c2d91143e2077b59ddfef170e542ec55fa55d3fd6357e78efd9bbc9e7644a8",
+    "interface": "8a03d5b5f8d412fc0a7a89c13bd8047d38c57dfe63a81f323a34b65b29bcde6b",
+    "block8": "2e8e74c87dcc2943002e6b4d9b6f89918a715c2fbfacdb7784e72b4b66ed59ab",
+    "block287": "61b4e790826f8594c87e5f73f22176a61994e04b71fff8a95ed3a62aeb000927",
+    "block2048": "25422faeb24891b97063725d35ff90fa1fdca01c6cd0a8ce6622506a52036ff5",
+    "arithmetic287": "c0f20ef5a2f0e17d37702db0d1e25a6b2041a5088c06982d01f86b2081976917",
+    "logarithm": "a11cef23c9be12b365fd352769da85881d81cafba46fe5e39dc744459e24a8fd",
+    "uniform113570441": "42cf3d24b67d86d0b0cdf8b00e61c16570f0c5558a406af66cefefe4c8283472",
+    "chunk12-runs": "d7347b50bbe34c0de13accc5f763ff299f9e2c84dbc25fd6caf0756bf70fb99f",
+    "chunk12": "3f944e23586dcbcbaae39ba7c9f615b879e54ba1041a71c3573019686e68b7c0",
+    "conditional14": "85220ffe8a3267fdd6a4c30d3cf607e579e57e5fcb5a79037fc5a3398ae50ada",
+    "dyadic-cover": "d4ebe1001b24a312e33e7db7ef94b796d6e16764e743162d458735de6df502bd",
+    "chunk14": "21f2445779c30d865cd2070e42fb3f65582d239978bd9f8989a65e48c0fb827e",
+    "conditional13": "1a91371b0818d0c763f15f0b95a7d05d58dc8e745bc338e041866f87998b948c"
+  },
+  "adaptive_export_replays": [
+    {
+      "target": "dyadic-cover",
+      "checker": "con-ron",
+      "flags": [
+        "--verified",
+        "--jobs=1"
+      ],
+      "export_sha256": "d4ebe1001b24a312e33e7db7ef94b796d6e16764e743162d458735de6df502bd",
+      "binary_sha256": "7465bff67f9fdb1313bae4ad3cd32a876b8271bd09143e28c78ed452649fa6b3",
+      "started_utc": "2026-12-01T04:05:45.301160+00:00",
+      "wall_seconds": 39.86807520920411,
+      "exit": 0,
+      "expected": "accepted",
+      "matched": true,
+      "declarations_reported": 42526,
+      "log_sha256": "de55aefdad02dbc446e938b2f24e051eeaedc773a6eefa0d1ad058babd8baa8c"
+    },
+    {
+      "target": "dyadic-cover",
+      "checker": "leanchecker",
+      "flags": [
+        "--from-export"
+      ],
+      "export_sha256": "d4ebe1001b24a312e33e7db7ef94b796d6e16764e743162d458735de6df502bd",
+      "binary_sha256": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092",
+      "started_utc": "2026-12-01T04:05:45.301157+00:00",
+      "wall_seconds": 32.932510749902576,
+      "exit": 0,
+      "expected": "accepted",
+      "matched": true,
+      "declarations_reported": null,
+      "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead"
+    }
+  ]
+}

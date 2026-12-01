@@ -1,0 +1,111 @@
+Controls11.lean:5:38: error: unknown namespace `FM06.Dyadic.Arithmetic`
+Controls11.lean:8:35: error: Function expected at
+  mkBD
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  1024
+
+Hint: The identifier `mkBD` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Controls11.lean:9:4: error: Function expected at
+  unifOK
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `unifOK` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Controls11.lean:9:24: error: Function expected at
+  Bq
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `Bq` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Controls11.lean:9:71: error: Function expected at
+  sumDiv
+but this term has type
+  ?m.5
+
+Note: Expected a function because this term is being applied to the argument
+  35225190
+
+Hint: The identifier `sumDiv` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Controls11.lean:11:12: error(lean.unknownIdentifier): Unknown identifier `logLo`
+Controls11.lean:11:74: error(lean.unknownIdentifier): Unknown identifier `lo_bits`
+Controls11.lean:12:12: error(lean.unknownIdentifier): Unknown identifier `logHi`
+Controls11.lean:12:72: error(lean.unknownIdentifier): Unknown identifier `hi_bits`
+Controls11.lean:13:13: error(lean.unknownIdentifier): Unknown identifier `mkBD_endpoints`
+Controls11.lean:9:150: error: unsolved goals
+x✝³ : Sort u_1
+mkBD : x✝³
+x✝² : Sort u_2
+unifOK : x✝²
+x✝¹ : Sort u_3
+Bq : x✝¹
+SC : ℚ
+x✝ : Sort u_4
+sumDiv : x✝
+la : sorry = 17793088118301 / 1024000000000
+lb : sorry = 2780494933231 / 160000000000
+⊢ sorry = false ∧ (sorry * SC).floor.toNat = 1449110093871 ∧ sorry = 1458759515401 ∧ 1449110093871 ≤ 1458759515401
+Controls11.lean:23:14: error(lean.unknownIdentifier): Unknown constant `control35225190`
+Controls11.lean:24:35: error: Function expected at
+  mkBD
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  1024
+
+Hint: The identifier `mkBD` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Controls11.lean:25:4: error: Function expected at
+  unifOK
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `unifOK` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Controls11.lean:25:24: error: Function expected at
+  Bq
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  d
+
+Hint: The identifier `Bq` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Controls11.lean:25:71: error: Function expected at
+  sumDiv
+but this term has type
+  ?m.5
+
+Note: Expected a function because this term is being applied to the argument
+  38798760
+
+Hint: The identifier `sumDiv` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+Controls11.lean:27:12: error(lean.unknownIdentifier): Unknown identifier `logLo`
+Controls11.lean:27:76: error(lean.unknownIdentifier): Unknown identifier `lo_bits`
+Controls11.lean:28:12: error(lean.unknownIdentifier): Unknown identifier `logHi`
+Controls11.lean:28:70: error(lean.unknownIdentifier): Unknown identifier `hi_bits`
+Controls11.lean:29:13: error(lean.unknownIdentifier): Unknown identifier `mkBD_endpoints`
+Controls11.lean:25:150: error: unsolved goals
+x✝³ : Sort u_1
+mkBD : x✝³
+x✝² : Sort u_2
+unifOK : x✝²
+x✝¹ : Sort u_3
+Bq : x✝¹
+SC : ℚ
+x✝ : Sort u_4
+sumDiv : x✝
+la : sorry = 178922081650839 / 10240000000000
+lb : sorry = 559174827261 / 32000000000
+⊢ sorry = false ∧ (sorry * SC).floor.toNat = 1463622579824 ∧ sorry = 1472978642775 ∧ 1463622579824 ≤ 1472978642775
+Controls11.lean:39:14: error(lean.unknownIdentifier): Unknown constant `control38798760`

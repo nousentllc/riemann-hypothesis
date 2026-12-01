@@ -1,0 +1,5 @@
+W03Analytic.Block2048.block_ok : blockOK 1024 2048 2050 = true
+W03Analytic.Block2048.interval_sound (q : ℕ) : 2048 ≤ q → q < 2050 → LLS.Good2 q
+'W03Analytic.Block2048.block_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W03Analytic.Block2048.factor_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W03Analytic.Block2048.interval_sound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,45 @@
+SieveBridge.lean:20:2: error: Type mismatch: After simplification, term
+  hc
+ has type
+  @LE.le ℕ Nat.instPreorder.toLE ps.length 8
+but is expected to have type
+  @LE.le ℕ instLENat
+    (List.filter ((fun pw => q % pw.1 == 0) ∘ fun p => (p, Wn d p))
+        (List.filter (fun x => decide (x ≤ d.x)) primesL)).length
+    8
+SieveBridge.lean:32:15: error(lean.unknownIdentifier): Unknown constant `Nat.mod_ne_zero_of_not_dvd`
+SieveBridge.lean:32:4: error: unsolved goals
+case pos
+q p : ℕ
+ws : List (ℕ × ℕ)
+t : ℕ
+hc : (selected q ws).length ≤ 8
+miss : ¬p ∣ q
+reduced : List (ℕ × ℕ) := List.filter (fun z => z.1 != p) ws
+z : ℕ × ℕ
+a✝ : z ∈ ws
+e : z.1 = p
+⊢ ¬q % p = 0
+SieveBridge.lean:63:9: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Eq.refl` does not have explicit fields, but 2 were provided
+SieveBridge.lean:64:2: error: No goals to be solved
+SieveBridge.lean:62:13: warning: This simp argument is unused:
+  h64
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ite_false, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SieveBridge.lean:62:17: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h64, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SieveBridge.lean:62:44: warning: This simp argument is unused:
+  Bool.or_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h64, ite_false, Bool.and_eq_true, decide_eq_true_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

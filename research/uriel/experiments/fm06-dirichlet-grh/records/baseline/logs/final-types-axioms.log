@@ -1,0 +1,93 @@
+LLS.bach2_of_GRH (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf) :
+  Ankeny.BachSubgroupBound
+    (@OfNat.ofNat.{0} Real (nat_lit 2)
+      (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+        (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+          (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))))
+LLS.leastNonresidue2_of_GRH (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf) :
+  Ankeny.LeastNonresidueBound
+    (@OfNat.ofNat.{0} Real (nat_lit 2)
+      (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+        (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+          (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))))
+LLS.miller2_of_GRH (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf) :
+  Miller.MillerStatement
+    (@OfNat.ofNat.{0} Real (nat_lit 2)
+      (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast
+        (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))
+          (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))))
+def Ankeny.BachSubgroupBound : ℝ → Prop :=
+fun c => ∀ (q : ℕ) [NeZero q] (H : Subgroup (ZMod q)ˣ), H ≠ ⊤ → ∃ a ∉ H, ↑(↑a).val ≤ c * Real.log ↑q ^ 2
+def Miller.MillerStatement : ℝ → Prop :=
+fun c =>
+  ∀ (n : ℕ), Odd n → 1 < n → ¬Nat.Prime n → ∃ a, 0 < a ∧ ↑a ≤ c * Real.log ↑n ^ 2 ∧ ¬Miller.IsStrongProbablePrime n a
+def Erdos985.DirichletLNonvanishingRightOfHalf : Prop :=
+∀ (N : ℕ) [inst : NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
+  1 / 2 < s.re → χ ≠ 1 ∨ s ≠ 1 → DirichletCharacter.LFunction χ s ≠ 0
+theorem LLS.bach2_of_GRH : Erdos985.DirichletLNonvanishingRightOfHalf → Ankeny.BachSubgroupBound 2 :=
+fun hGRH q [NeZero q] H hH =>
+  Or.casesOn (lt_or_ge q 3)
+    (fun h3 =>
+      absurd
+        (Ankeny.subgroup_eq_top_of_le_two (Decidable.byContradiction fun a => LLS.bach2_of_GRH._proof_1_1 q h3 a) H) hH)
+    fun h3 =>
+    Or.casesOn (lt_or_ge q (2 ^ 2500)) (fun h => LLS.bach_of_good2 hGRH q (LLS.good2_range q h3 h) H hH) fun h =>
+      LLS.bach_tail2 hGRH q h H hH
+theorem LLS.miller2_of_GRH : Erdos985.DirichletLNonvanishingRightOfHalf → Miller.MillerStatement 2 :=
+fun hGRH => Miller.miller_of_bach (LLS.bach2_of_GRH hGRH)
+'LLS.bach2_of_GRH' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LLS.chunk2_ok_0._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_1._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_10._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_11._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_12._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_13._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_14._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_2._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_3._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_4._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_5._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_6._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_7._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_8._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_9._native.native_decide.ax_1_1]
+'LLS.leastNonresidue2_of_GRH' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LLS.chunk2_ok_0._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_1._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_10._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_11._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_12._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_13._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_14._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_2._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_3._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_4._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_5._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_6._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_7._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_8._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_9._native.native_decide.ax_1_1]
+'LLS.miller2_of_GRH' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LLS.chunk2_ok_0._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_1._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_10._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_11._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_12._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_13._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_14._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_2._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_3._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_4._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_5._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_6._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_7._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_8._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_9._native.native_decide.ax_1_1]
+'LLS.Check.checkChunk_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Miller.millerTest_iff_prime' depends on axioms: [propext, Classical.choice, Quot.sound]

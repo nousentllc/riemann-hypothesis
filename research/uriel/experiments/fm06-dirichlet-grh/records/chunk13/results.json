@@ -1,0 +1,79 @@
+{
+  "parent_commit": "ef6a4663200c9789c703d1c906e7d4632c9a5bc1",
+  "LLS_commit": "649ccd812871bba1c41e7a9783ac267d4bdce574",
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "closed_roots": [
+    "split_left",
+    "split_right",
+    "after_split_fails",
+    "unsplit_uniform_fails",
+    "suffix",
+    "split_range",
+    "original_first",
+    "chunk13",
+    "chunk13_sound"
+  ],
+  "original_blocks": 835,
+  "uniform_blocks_after_split": 836,
+  "original_suffix_blocks": 834,
+  "first_block": [
+    134217728,
+    142606336
+  ],
+  "split_at": 139686483,
+  "first_uniform_failure_after_split": 139686484,
+  "range": [
+    134217728,
+    1267650600228229401496703205376
+  ],
+  "cutoff_counts": [
+    2,
+    212,
+    622
+  ],
+  "smallest_lower_margin": "1077451599432030770772655492777905909959769530873202329611693335492289/44862864404458863415804425281461160052116680605696000000000000000000000",
+  "original_divisor_budget": {
+    "a": 134217728,
+    "b": 142606336,
+    "x": 700,
+    "t": 102059991620,
+    "cap": 1553665443957,
+    "budget": 1631281136341,
+    "room": 77615692384
+  },
+  "exports": {
+    "closed": {
+      "bytes": 270211916,
+      "sha256": "e68d0e4736872551a65e7907ea7a54438c23b8ea8a96ee897c3ff8f35caa1b20",
+      "conron_records": 45056,
+      "conron_exit": 0,
+      "leanchecker_exit": 0,
+      "conron_wall_seconds": 106.64913391694427,
+      "leanchecker_wall_seconds": 154.77682224987075,
+      "conron_cpu_seconds": 258.095866,
+      "leanchecker_cpu_seconds": 141.500154
+    },
+    "app": {
+      "bytes": 629576818,
+      "sha256": "a92ddb4e525983632fa34b3f511d53973fd9d856d41463174d4fca4a7340b20d",
+      "conron_records": null,
+      "conron_exit": 2,
+      "leanchecker_exit": 0,
+      "conron_wall_seconds": 40.381174750160426,
+      "leanchecker_wall_seconds": 353.93209891580045,
+      "conron_cpu_seconds": 35.39707,
+      "leanchecker_cpu_seconds": 337.123613,
+      "conron_diagnostic": "declined: non-standard axiom [at axiom LLS.chunk2_ok_0._native.native_decide.ax_1_1, fold position 72968]"
+    }
+  },
+  "original_native_axioms": 15,
+  "previous_local_native_axioms": 13,
+  "local_conditional_native_axioms": 12,
+  "newly_removed_chunk": 13,
+  "api_calls": 0,
+  "paid_compute_usd": "0.00"
+}

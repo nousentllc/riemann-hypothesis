@@ -1,0 +1,113 @@
+{
+  "parent_commit": "73044bed39433023eab3ff05569c7ed6eb5b5b79",
+  "LLS_commit": "649ccd812871bba1c41e7a9783ac267d4bdce574",
+  "standard_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "range": [
+    33554432,
+    67108864
+  ],
+  "original_blocks": 711,
+  "cutoffs": 50,
+  "rows_passing_original_eight_bound": 437,
+  "rows_failing_original_eight_bound": 274,
+  "tight_family_candidates": 132,
+  "fallback_moduli": [
+    35225190,
+    38798760
+  ],
+  "original_native_axioms": 15,
+  "previous_local_native_axioms": 12,
+  "local_conditional_native_axioms": 11,
+  "exports": {
+    "search": {
+      "roots": [
+        "FM06.Search.reaches_iff_closed"
+      ],
+      "sha256": "534cc2f2fe2aa22cf6d55a71152788e2cdbaebe85c2a729214bd3c55a31a6be1",
+      "bytes": 10946146,
+      "conron_records": 2942,
+      "conron_exit": 0,
+      "leanchecker_exit": 0,
+      "conron_wall_seconds": 2.750308334361762,
+      "leanchecker_wall_seconds": 1.0212481659837067,
+      "conron_cpu_seconds": 4.434756999999999,
+      "leanchecker_cpu_seconds": 2.785195
+    },
+    "closed": {
+      "roots": [
+        "FM06.C11.all_blocks",
+        "FM06.C11.row_count",
+        "FM06.C11.chunk11",
+        "FM06.C11.chunk11_sound",
+        "FM06.C11.control35225190",
+        "FM06.C11.control38798760",
+        "FM06.C11.Q35225190.fallback",
+        "FM06.C11.Q38798760.fallback"
+      ],
+      "sha256": "80d78869abeb2e36eb7ff2f3a826d2ca1dc6f1d1c79d97a218b4422321220b13",
+      "bytes": 302130244,
+      "conron_records": 62872,
+      "conron_exit": 0,
+      "leanchecker_exit": 0,
+      "conron_wall_seconds": 269.6257264157757,
+      "leanchecker_wall_seconds": 278.8798214579001,
+      "conron_cpu_seconds": 721.1477970000001,
+      "leanchecker_cpu_seconds": 264.101295
+    },
+    "app": {
+      "roots": [
+        "FM06.C11.bach",
+        "FM06.C11.miller"
+      ],
+      "sha256": "3bf2350a00b58156bec9b70a5d63e2ecd083c57c113a135ae9c5e182bdc7ba3e",
+      "bytes": 664910030,
+      "conron_records": null,
+      "conron_exit": 2,
+      "leanchecker_exit": 0,
+      "conron_wall_seconds": 44.16112487530336,
+      "leanchecker_wall_seconds": 567.7479230412282,
+      "conron_cpu_seconds": 42.44943,
+      "leanchecker_cpu_seconds": 545.178862,
+      "conron_diagnostic": "declined: non-standard axiom [at axiom LLS.chunk2_ok_0._native.native_decide.ax_1_1, fold position 72968]"
+    },
+    "pilot": {
+      "roots": [
+        "FM06.C10Pilot.Q17160990.fallback",
+        "FM06.C10Pilot.Q17687670.fallback",
+        "FM06.C10Pilot.Q18888870.fallback",
+        "FM06.C10Pilot.Q19399380.fallback",
+        "FM06.C10Pilot.Q20030010.fallback",
+        "FM06.C10Pilot.Q20281170.fallback",
+        "FM06.C10Pilot.Q20930910.fallback",
+        "FM06.C10Pilot.Q21111090.fallback",
+        "FM06.C10Pilot.Q21411390.fallback",
+        "FM06.C10Pilot.Q21637770.fallback",
+        "FM06.C10Pilot.Q21951930.fallback",
+        "FM06.C10Pilot.Q23130030.fallback",
+        "FM06.C10Pilot.Q23393370.fallback",
+        "FM06.C10Pilot.Q23483460.fallback",
+        "FM06.C10Pilot.Q23993970.fallback",
+        "FM06.C10Pilot.Q24534510.fallback",
+        "FM06.C10Pilot.Q25555530.fallback",
+        "FM06.C10Pilot.Q26246220.fallback",
+        "FM06.C10Pilot.Q27057030.fallback",
+        "FM06.C10Pilot.Q29099070.fallback",
+        "FM06.C10Pilot.Q29609580.fallback",
+        "FM06.C10Pilot.Q31651620.fallback"
+      ],
+      "sha256": "3ad596a71c3309078285be0f205c94ffea11ceb154eea4265e563e99ec3be577",
+      "bytes": 12958077,
+      "conron_records": 3920,
+      "conron_exit": 0,
+      "leanchecker_exit": 0,
+      "conron_wall_seconds": 70.65054374979809,
+      "leanchecker_wall_seconds": 37.336455582641065,
+      "conron_cpu_seconds": 67.776258,
+      "leanchecker_cpu_seconds": 37.904308
+    }
+  }
+}

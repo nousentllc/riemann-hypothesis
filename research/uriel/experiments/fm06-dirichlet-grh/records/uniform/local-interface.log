@@ -1,0 +1,5 @@
+'FM06.good2_range_from_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.bach2_of_GRH_of_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.miller2_of_GRH_of_certificates' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.bach2_of_GRH_of_certificates (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf) (cert : FiniteCertificates) :
+  Ankeny.BachSubgroupBound 2

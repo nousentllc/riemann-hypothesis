@@ -1,0 +1,11 @@
+import Schedule
+import Arithmetic
+namespace FM06.Dyadic
+example (a : Nat) (xs : List Row) : walk a xs = Arithmetic.walk a xs := by
+  induction xs generalizing a with
+  | nil => rfl
+  | cons r rs ih =>
+    simp only [walk, Arithmetic.walk]
+    rw [ih]
+    rfl
+end FM06.Dyadic

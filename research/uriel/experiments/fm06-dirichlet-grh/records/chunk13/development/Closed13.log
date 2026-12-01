@@ -1,0 +1,25 @@
+Closed13.lean:14:0: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Closed13.lean:15:0: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Closed13.lean:122:8: error: (kernel) unknown constant 'FM06.C13.split_left'
+FM06.C13.split_left : UniformBlock 134217728 139686483
+'FM06.C13.split_left' does not depend on any axioms
+FM06.C13.split_right : UniformBlock 139686483 142606336
+'FM06.C13.split_right' does not depend on any axioms
+FM06.C13.after_split_fails : unifOK (mkBD 1024 134217728 139686484) = false
+'FM06.C13.after_split_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.C13.unsplit_uniform_fails : unifOK (mkBD 1024 134217728 142606336) = false
+'FM06.C13.unsplit_uniform_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.C13.suffix : Route UniformBlock 142606336 hi 834
+'FM06.C13.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.C13.split_range (q : ℕ) (lo : 2 ^ 27 ≤ q) (up : q < 2 ^ 100) : LLS.Good2 q
+'FM06.C13.split_range' depends on axioms: [propext, Classical.choice, Quot.sound, split_range]
+FM06.C13.original_first : blockOK 1024 134217728 142606336 = true
+'FM06.C13.original_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.C13.chunk13 : checkChunk 1024 4 (2 ^ 27) (2 ^ 100) = true
+'FM06.C13.chunk13' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.C13.chunk13_sound (q : ℕ) : 2 ^ 27 ≤ q → q < 2 ^ 100 → LLS.Good2 q
+'FM06.C13.chunk13_sound' depends on axioms: [propext, Classical.choice, Quot.sound]

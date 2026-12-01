@@ -1,0 +1,92 @@
+{
+  "LLS_commit": "649ccd812871bba1c41e7a9783ac267d4bdce574",
+  "base_git_commit": "ed512f724635f5c665296d57e44babbdc6814166",
+  "closed_on_standard_axioms": [
+    "exact chunk 14 Boolean",
+    "scheduled Good2 interval",
+    "adaptive Good2 interval through exponent 2776",
+    "13 exact endpoint characterizations"
+  ],
+  "original_native_count": 15,
+  "prior_local_native_count": 14,
+  "local_conditional_native_count": 13,
+  "removed_chunk_ids": [
+    12,
+    14
+  ],
+  "newly_removed_chunk_id": 14,
+  "api_calls": 0,
+  "paid_compute_usd": "0.00",
+  "range_audit": {
+    "scheduled_rows_compared": 2400,
+    "start": 100,
+    "target": 2500,
+    "reachable_max_exponent_by_block_count": [
+      100,
+      121,
+      148,
+      184,
+      232,
+      296,
+      382,
+      498,
+      654,
+      865,
+      1151,
+      1538,
+      2063,
+      2500
+    ],
+    "minimum_blocks_in_tested_dyadic_class": 13,
+    "exact_scheduled_smallest_margin_at": 100,
+    "x_min": 9609,
+    "x_max": 6000859
+  },
+  "chunk13_preflight": {
+    "scheduled_blocks": 835,
+    "failing_indices": [
+      0
+    ],
+    "other_blocks_uniform": 834,
+    "first_block": [
+      134217728,
+      142606336
+    ],
+    "last_passing_integer_endpoint_from_first_anchor": 139686483,
+    "first_failing_endpoint": 139686484,
+    "two_piece_second_interval_passes": true,
+    "matched_upstream_observations": 838
+  },
+  "exports": {
+    "cover": {
+      "sha256": "d4ebe1001b24a312e33e7db7ef94b796d6e16764e743162d458735de6df502bd",
+      "bytes": 265939128,
+      "conron_records": 42526,
+      "conron_exit": 0,
+      "leanchecker_exit": 0,
+      "conron_wall_seconds": 47.797965459059924,
+      "leanchecker_wall_seconds": 37.205851334147155
+    },
+    "schedule": {
+      "sha256": "21f2445779c30d865cd2070e42fb3f65582d239978bd9f8989a65e48c0fb827e",
+      "bytes": 267725477,
+      "conron_records": 43384,
+      "conron_exit": 0,
+      "leanchecker_exit": 0,
+      "conron_wall_seconds": 205.5526359998621,
+      "leanchecker_wall_seconds": 288.8888557078317
+    },
+    "app": {
+      "sha256": "1a91371b0818d0c763f15f0b95a7d05d58dc8e745bc338e041866f87998b948c",
+      "bytes": 627407618,
+      "conron_records": null,
+      "conron_exit": 2,
+      "leanchecker_exit": 0,
+      "conron_wall_seconds": 19.704082500189543,
+      "leanchecker_wall_seconds": 540.466378999874,
+      "conron_diagnostic": "declined: non-standard axiom [at axiom LLS.chunk2_ok_0._native.native_decide.ax_1_1, fold position 72968]"
+    }
+  },
+  "schedule_group_wall_seconds_sum": 1096.9787682075985,
+  "schedule_group_cpu_seconds_sum": 470.904454
+}

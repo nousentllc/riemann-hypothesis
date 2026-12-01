@@ -1,0 +1,198 @@
+{
+  "date": "2026-11-30",
+  "api_requests": 0,
+  "incremental_paid_compute_usd": 0,
+  "baseline_native_axioms_removed": 0,
+  "blocks": [
+    {
+      "start": 287,
+      "end_exclusive": 288,
+      "cutoff": 64,
+      "costs": {
+        "287": 85060280937
+      },
+      "budget": 231672942818,
+      "axioms": "[propext, Classical.choice, Quot.sound]",
+      "declarations": 42298,
+      "export_bytes": 265623149,
+      "export_sha256": "61b4e790826f8594c87e5f73f22176a61994e04b71fff8a95ed3a62aeb000927",
+      "block_source_bytes": 2396,
+      "receipts": {
+        "observe": {
+          "command": [
+            "lean",
+            "Observe.lean"
+          ],
+          "exit": 0,
+          "wall_seconds": 0.44697250006720424,
+          "cpu_seconds_including_path_lookup": 2.047589,
+          "max_rss_bytes": 707379200,
+          "timeout_seconds": 45
+        },
+        "candidate": {
+          "command": [
+            "lean",
+            "-o",
+            "Block287.olean",
+            "Block287.lean"
+          ],
+          "exit": 0,
+          "wall_seconds": 7.036534667015076,
+          "cpu_seconds_including_path_lookup": 10.023962000000001,
+          "max_rss_bytes": 707575808,
+          "timeout_seconds": 240
+        },
+        "interval": {
+          "command": [
+            "lean",
+            "-o",
+            "Interval287.olean",
+            "Interval287.lean"
+          ],
+          "exit": 0,
+          "wall_seconds": 52.17081620870158,
+          "cpu_seconds_including_path_lookup": 23.638736,
+          "max_rss_bytes": 5727535104,
+          "timeout_seconds": 180
+        },
+        "export": {
+          "command": [
+            "leanexport",
+            "Interval287",
+            "--",
+            "W03Analytic.Block287.block_ok",
+            "W03Analytic.Block287.factor_cost",
+            "W03Analytic.Block287.interval_sound",
+            "W03Analytic.Block287.budget_eq"
+          ],
+          "exit": 0,
+          "wall_seconds": 52.165798207744956,
+          "cpu_seconds_including_path_lookup": 40.791593,
+          "max_rss_bytes": 5477400576,
+          "timeout_seconds": 420
+        },
+        "independent": {
+          "command": [
+            "con-ron",
+            "--verified",
+            "--jobs=1",
+            "export287.log"
+          ],
+          "exit": 0,
+          "wall_seconds": 179.78492587525398,
+          "cpu_seconds_including_path_lookup": 165.117241,
+          "max_rss_bytes": 1150992384,
+          "timeout_seconds": 900
+        },
+        "leanchecker": {
+          "command": [
+            "leanchecker",
+            "--from-export",
+            "export287.log"
+          ],
+          "exit": 0,
+          "wall_seconds": 62.918258250225335,
+          "cpu_seconds_including_path_lookup": 60.409088000000004,
+          "max_rss_bytes": 706772992,
+          "timeout_seconds": 900
+        }
+      }
+    },
+    {
+      "start": 2048,
+      "end_exclusive": 2050,
+      "cutoff": 116,
+      "costs": {
+        "2048": 230533052288,
+        "2049": 146633308328
+      },
+      "budget": 379750314557,
+      "axioms": "[propext, Classical.choice, Quot.sound]",
+      "declarations": 42298,
+      "export_bytes": 265633047,
+      "export_sha256": "25422faeb24891b97063725d35ff90fa1fdca01c6cd0a8ce6622506a52036ff5",
+      "block_source_bytes": 2793,
+      "receipts": {
+        "observe": {
+          "command": [
+            "lean",
+            "Observe2048.lean"
+          ],
+          "exit": 0,
+          "wall_seconds": 0.8821707917377353,
+          "cpu_seconds_including_path_lookup": 3.630064,
+          "max_rss_bytes": 707493888,
+          "timeout_seconds": 60
+        },
+        "candidate": {
+          "command": [
+            "lean",
+            "-o",
+            "Block2048.olean",
+            "Block2048.lean"
+          ],
+          "exit": 0,
+          "wall_seconds": 27.46480712480843,
+          "cpu_seconds_including_path_lookup": 27.803910000000002,
+          "max_rss_bytes": 991363072,
+          "timeout_seconds": 420
+        },
+        "interval": {
+          "command": [
+            "lean",
+            "-o",
+            "Interval2048.olean",
+            "Interval2048.lean"
+          ],
+          "exit": 0,
+          "wall_seconds": 52.53284800006077,
+          "cpu_seconds_including_path_lookup": 15.951046,
+          "max_rss_bytes": 5727158272,
+          "timeout_seconds": 240
+        },
+        "export": {
+          "command": [
+            "leanexport",
+            "Interval2048",
+            "--",
+            "W03Analytic.Block2048.block_ok",
+            "W03Analytic.Block2048.factor_cost",
+            "W03Analytic.Block2048.interval_sound",
+            "W03Analytic.Block2048.budget_eq"
+          ],
+          "exit": 0,
+          "wall_seconds": 67.70984091702849,
+          "cpu_seconds_including_path_lookup": 33.425838,
+          "max_rss_bytes": 5625708544,
+          "timeout_seconds": 420
+        },
+        "independent": {
+          "command": [
+            "con-ron",
+            "--verified",
+            "--jobs=1",
+            "--progress=5000",
+            "export2048.log"
+          ],
+          "exit": 0,
+          "wall_seconds": 1080.652692249976,
+          "cpu_seconds_including_path_lookup": 614.926294,
+          "max_rss_bytes": 1185071104,
+          "timeout_seconds": 1200
+        },
+        "leanchecker": {
+          "command": [
+            "leanchecker",
+            "--from-export",
+            "export2048.log"
+          ],
+          "exit": 0,
+          "wall_seconds": 235.8318117908202,
+          "cpu_seconds_including_path_lookup": 130.581853,
+          "max_rss_bytes": 779534336,
+          "timeout_seconds": 1200
+        }
+      }
+    }
+  ]
+}

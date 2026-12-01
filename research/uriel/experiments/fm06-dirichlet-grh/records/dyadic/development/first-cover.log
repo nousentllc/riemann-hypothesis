@@ -1,0 +1,34 @@
+Cover.lean:23:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  unifOK ?d
+in the target expression
+  (have d := point i j;
+    decide (0 ≤ d.La) && decide (↑d.x ≤ 2 * d.La * d.La) &&
+      if d.x < 64 then allQ (fun q => Ankeny.Checker.checkGen q d.x) (2 ^ i) (2 ^ j - 2 ^ i)
+      else
+        sideOK d &&
+          (unifOK d ||
+            decide (d.x < NP) && wListOK d &&
+              have Bn := (Bq d * ↑SC).floor.toNat;
+              decide (↑Bn / ↑SC ≤ Bq d) &&
+                have wl := wList d;
+                allQ (fun q => decide (sumDiv q wl 0 < Bn) || Ankeny.Checker.checkGen q d.x) (2 ^ i) (2 ^ j - 2 ^ i))) =
+    false
+
+i j : ℕ
+hx : NP ≤ (point i j).x
+h64 : 64 ≤ (point i j).x
+h : test (point i j) = false
+⊢ (have d := point i j;
+    decide (0 ≤ d.La) && decide (↑d.x ≤ 2 * d.La * d.La) &&
+      if d.x < 64 then allQ (fun q => Ankeny.Checker.checkGen q d.x) (2 ^ i) (2 ^ j - 2 ^ i)
+      else
+        sideOK d &&
+          (unifOK d ||
+            decide (d.x < NP) && wListOK d &&
+              have Bn := (Bq d * ↑SC).floor.toNat;
+              decide (↑Bn / ↑SC ≤ Bq d) &&
+                have wl := wList d;
+                allQ (fun q => decide (sumDiv q wl 0 < Bn) || Ankeny.Checker.checkGen q d.x) (2 ^ i) (2 ^ j - 2 ^ i))) =
+    false
+FM06.Dyadic.whole : Window 100 2500
+'FM06.Dyadic.whole' depends on axioms: [propext, Classical.choice, Quot.sound]

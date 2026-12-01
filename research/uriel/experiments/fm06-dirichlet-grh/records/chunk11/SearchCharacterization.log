@@ -1,0 +1,4 @@
+FM06.Search.reaches_iff_closed {q : ℕ} (hq : 1 < q) (gs : List ℕ) :
+  reachesAll q gs = true ↔
+    ∀ (P : ℕ → Prop), P 1 → (∀ (i : ℕ), P i → ∀ g ∈ gs, P (i * g % q)) → ∀ i < q, i.Coprime q → P i
+'FM06.Search.reaches_iff_closed' depends on axioms: [propext, Classical.choice, Quot.sound]

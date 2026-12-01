@@ -1,0 +1,5 @@
+W03Uniform.Chunk12.chunk12_ok : checkChunk 1024 10 (2 ^ 26) (2 ^ 27) = true
+W03Uniform.Chunk12.chunk12_sound (q : ℕ) : 2 ^ 26 ≤ q → q < 2 ^ 27 → LLS.Good2 q
+'W03Uniform.Chunk12.remaining_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W03Uniform.Chunk12.chunk12_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W03Uniform.Chunk12.chunk12_sound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+PilotNative.lean:2:69: error: Tactic `native_decide` evaluated that the proposition
+  LLS.Check.checkChunk 1024 10 3 4 = true
+is false
+'pilot_native' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+theorem pilot_native : LLS.Check.checkChunk 1024 10 3 4 = true :=
+sorry

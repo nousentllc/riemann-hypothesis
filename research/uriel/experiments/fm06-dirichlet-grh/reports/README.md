@@ -1,0 +1,13 @@
+# FM-06 technical reports
+
+These five PDF and LuaLaTeX pairs form the public Git edition dated 1 December 2026. They preserve the reported mathematical and verification results. Their custody and replay sections point to the public source materials and checker receipts.
+
+| Edition | PDF | Editable source |
+|---|---|---|
+| From Source Pins to Finite Certificates | [PDF](FM06-From-Source-Pins-to-Finite-Certificates.pdf) | [TeX](FM06-From-Source-Pins-to-Finite-Certificates.tex) |
+| The First Complete Chunk | [PDF](FM06-The-First-Complete-Chunk.pdf) | [TeX](FM06-The-First-Complete-Chunk.tex) |
+| Thirteen Intervals to the Analytic Tail | [PDF](FM06-Thirteen-Intervals-to-the-Analytic-Tail.pdf) | [TeX](FM06-Thirteen-Intervals-to-the-Analytic-Tail.tex) |
+| Bridging the Finite Range | [PDF](FM06-Bridging-the-Finite-Range.pdf) | [TeX](FM06-Bridging-the-Finite-Range.tex) |
+| Two Exceptional Moduli | [PDF](FM06-Two-Exceptional-Moduli.pdf) | [TeX](FM06-Two-Exceptional-Moduli.tex) |
+
+To render an edition, run LuaLaTeX from this directory with the [original Nous logo](Nous%20Black.png) beside the source. Repeat until the table of contents stabilizes. [Build and evidence guide](../reproduction/README.md)

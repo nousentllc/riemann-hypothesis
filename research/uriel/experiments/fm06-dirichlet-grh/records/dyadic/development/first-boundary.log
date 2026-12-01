@@ -1,0 +1,44 @@
+Boundary.lean:54:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  unifOK ?d
+in the target expression
+  (have d := point i j;
+      decide (0 ≤ d.La) && decide (↑d.x ≤ 2 * d.La * d.La) &&
+        if d.x < 64 then allQ (fun q => Ankeny.Checker.checkGen q d.x) (2 ^ i) (2 ^ j - 2 ^ i)
+        else
+          sideOK d &&
+            (unifOK d ||
+              decide (d.x < NP) && wListOK d &&
+                have Bn := (Bq d * ↑SC).floor.toNat;
+                decide (↑Bn / ↑SC ≤ Bq d) &&
+                  have wl := wList d;
+                  allQ (fun q => decide (sumDiv q wl 0 < Bn) || Ankeny.Checker.checkGen q d.x) (2 ^ i)
+                    (2 ^ j - 2 ^ i))) =
+      true ↔
+    0 < margin (point i j)
+
+i t : ℕ
+hp : 0 < margin (point i t)
+hn : margin (point i (t + 1)) ≤ 0
+j : ℕ
+hslope : 0 ≤ slope (point i 0)
+hstatic : static (point i 0) = true
+hs : sideOK (point i 0) = true
+h64 : 64 ≤ (point i 0).x
+hnp : NP ≤ (point i 0).x
+ha : 0 ≤ (point i 0).La
+hx : ↑(point i 0).x ≤ 2 * (point i 0).La * (point i 0).La
+hs' : sideOK (point i j) = true
+⊢ (have d := point i j;
+      decide (0 ≤ d.La) && decide (↑d.x ≤ 2 * d.La * d.La) &&
+        if d.x < 64 then allQ (fun q => Ankeny.Checker.checkGen q d.x) (2 ^ i) (2 ^ j - 2 ^ i)
+        else
+          sideOK d &&
+            (unifOK d ||
+              decide (d.x < NP) && wListOK d &&
+                have Bn := (Bq d * ↑SC).floor.toNat;
+                decide (↑Bn / ↑SC ≤ Bq d) &&
+                  have wl := wList d;
+                  allQ (fun q => decide (sumDiv q wl 0 < Bn) || Ankeny.Checker.checkGen q d.x) (2 ^ i)
+                    (2 ^ j - 2 ^ i))) =
+      true ↔
+    0 < margin (point i j)

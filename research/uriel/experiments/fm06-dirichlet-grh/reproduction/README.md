@@ -1,0 +1,47 @@
+# Reproducing the FM-06 results
+
+Start in the experiment directory. Python 3.11 or later runs the numerical controls and the certificate drivers. `shasum -a 256 -c SHA256SUMS` verifies the distributed files.
+
+## Inputs
+
+Use LLS revision `649ccd812871bba1c41e7a9783ac267d4bdce574` and the Lean 4.36.0 Darwin arm64 distribution with `lean`, `leanexport`, `leanchecker` and `con-ron`. Set `FM06_BIN` to its absolute `bin` directory and `FM06_LLS_CHECKOUT` to the absolute path of a disposable checkout built with that toolchain.
+
+The original Lake URLs for Ankeny and Miller returned 404. Obtain their exact commits from the public `senamakel/conjectures-lean` repository and place them in `.lake/packages/Ankeny` and `.lake/packages/Miller` with the original manifest origins. The baseline `setup_build.py` records the procedure. The other packages use the exact manifest pins. The baseline ran `lake build LLS.Bach2.Main2 Miller.Test` in the LLS checkout. [Acquisition pins, URLs and hashes](input-archives.json) · [Dependency licenses](../records/baseline/evidence/dependency-license-manifest.json) · [Checker binary hashes](../records/analytic/toolchain.json)
+
+## Certificate replay
+
+Run the certificate drivers in research order. Each output directory below must be fresh. Exporter and checker invocations are part of the drivers.
+
+```sh
+FM06_CHUNK12_BUILD=/tmp/fm06-public-12
+FM06_CHUNK14_BUILD=/tmp/fm06-public-14
+FM06_CHUNK13_BUILD=/tmp/fm06-public-13
+
+python3 records/uniform/replay_chunk.py --bin "$FM06_BIN" --lls "$FM06_LLS_CHECKOUT" \
+  --work "$FM06_CHUNK12_BUILD"
+python3 records/dyadic/replay.py --bin "$FM06_BIN" --lls "$FM06_LLS_CHECKOUT" \
+  --records records --work "$FM06_CHUNK14_BUILD" --chunk12 "$FM06_CHUNK12_BUILD"
+python3 records/chunk13/replay.py --bin "$FM06_BIN" --lls "$FM06_LLS_CHECKOUT" \
+  --records records --work "$FM06_CHUNK13_BUILD" --prior12 "$FM06_CHUNK12_BUILD" \
+  --prior14 "$FM06_CHUNK14_BUILD"
+python3 records/chunk11/replay.py --bin "$FM06_BIN" --lls "$FM06_LLS_CHECKOUT" \
+  --records records --prior12 "$FM06_CHUNK12_BUILD" --prior13 "$FM06_CHUNK13_BUILD" \
+  --prior14 "$FM06_CHUNK14_BUILD" --work /tmp/fm06-public-11 --workers 2
+```
+
+The `--regenerate-only` mode in the chunk 11, 13 and 14 drivers stops after source and numerical comparisons. See each driver’s milestone report for measured resources, available options and checker expectations. The [symbolic and numerical baseline controls](check_controls.py) accept a previously prepared directory of pinned sources. The portable primality comparison can run directly in a copy of `records/baseline` with its `logs` directory present.
+
+```sh
+python3 reproduction/check_controls.py --sources "$FM06_PRIVATE_SOURCES" --out /tmp/fm06-public-controls
+```
+
+## Read the receipts
+
+The [matrix](export-matrix.csv) records 23 historical exports by hash, size, checker disposition and observed runtime. The Lean export checker accepts the conditional applications relative to their declared axioms. Verified con-ron accepts the complete replacement fields and declines the conditional export when it reaches a retained native axiom. The logs and axiom lists identify these outcomes individually.
+
+When a local export matches the historical bytes, save it as `TARGET.log` in a separate directory and use the hash-enforcing checker driver. The source drivers can independently check newly generated exports. Full transitive declaration streams are generated from the pinned dependencies and are outside this public snapshot.
+
+```sh
+python3 reproduction/check_exports.py --exports /tmp/fm06-generated-exports \
+  --bin "$FM06_BIN" --out /tmp/fm06-public-export-check --target chunk11
+```

@@ -1,0 +1,6 @@
+W03Uniform.B113570441.uniform_ok : unifOK (mkBD 1024 113570441 113681349) = true
+W03Uniform.B113570441.block_ok : blockOK 1024 113570441 113681349 = true
+W03Uniform.B113570441.interval_sound (q : ℕ) : 113570441 ≤ q → q < 113681349 → LLS.Good2 q
+'W03Uniform.B113570441.uniform_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W03Uniform.B113570441.block_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'W03Uniform.B113570441.interval_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
