@@ -109,3 +109,39 @@ python3 -B "$record/generate_chunk0.py" "$records" "$scratch/survey" \
 The proof manifests preserve the actual exported root names, tool versions,
 command times, exit codes and stream hashes. The whole-chunk checker
 continues to use the original `[3,2^17)` range and relative widths.
+
+
+## Recheck the alternative for the two power-of-two stages
+
+Use the already built prefix and segment support. The replay checks the
+generic criterion, both exact local generation facts, and both pinned
+whole-modulus `checkGen` facts.
+
+```bash
+PYTHONPATH="$record" python3 -B "$record/even-order/replay_even_order.py" \
+  "$scratch/even-order" "$scratch/even-order-receipts" \
+  --bin "$lean_bin" --lls "$lls_checkout" \
+  --support "$scratch/low" --support "$scratch/segment"
+
+python3 -B "$record/generate_chunk0.py" "$records" "$scratch/tail-candidates" \
+  --lo 2048 --hi 131072 --module-prefix Chunk0After2048
+python3 -B "$record/even-order/even_order_census.py" "$scratch/tail-candidates" \
+  > "$scratch/even-candidates.json"
+cmp "$scratch/even-candidates.json" "$record/even-order/candidate-census.json"
+```
+
+
+## Check the 242 original blocks after 8,195
+
+```bash
+python3 -B "$record/generate_chunk0.py" "$records" "$scratch/fourth-slice" \
+  --lo 8195 --hi 10245 --module-prefix Chunk0After8195
+python3 "$record/replay_segment.py" "$scratch" "$scratch/low" "$scratch/fourth-slice" \
+  "$scratch/fourth-receipts" --bin "$lean_bin" --lls "$lls_checkout" \
+  --support "$scratch/segment" --module-prefix Chunk0After8195 --jobs 1 --conron-jobs 1
+python3 "$record/replay_segment.py" "$scratch" "$scratch/low" "$scratch/fourth-slice" \
+  "$scratch/fourth-composition-receipts" --bin "$lean_bin" --lls "$lls_checkout" \
+  --support "$scratch/third-slice" --support "$scratch/next-slice" \
+  --support "$scratch/segment" --composition-only \
+  --composition-file "$record/Chunk0FourthComposition.lean"
+```

@@ -7,7 +7,10 @@ Lean and both export checkers accepted all 1,024 original blocks in
 accepted the 854 original blocks in `[2048,4098)` and the 778 in
 `[4098,8195)` under those axioms. Lean composed all three with the
 original prefix, giving `LLS.Good2 q` for `3 ≤ q < 8195` and reducing
-the whole chunk to its tail from 8,195.
+the whole chunk to its tail from 8,195. Both export checkers then
+accepted another 242 original blocks in `[8195,10245)`. Lean composed
+3,919 original blocks and now reduces the whole chunk to its tail
+from 10,245 with fuel 127150.
 Both export checkers accepted an independent compact proof through
 1,024. This edition includes a separately verified block at the earlier
 memory limit and two verified generator tests at the largest remaining
@@ -16,7 +19,8 @@ local factors.
 ## Research question
 
 The original LLS checker for chunk 0 advances from a modulus (a) to
-(b=min(2^{17},a+max(1,lfloor a/2^{10}floor))). The chunk consists of
+(b=min(2^{17},a+max(1,lfloor a/2^{10}
+floor))). The chunk consists of
 6,579 scheduled blocks. The first 2,045 are singleton blocks from 3 through 2,047.
 The question in this investigation is whether the original checker accepts the
 1,024 blocks from 1,024 through 2,047 using a scalable combination of exact
@@ -187,7 +191,7 @@ survey and an independent exact recomputation agree for all 737 rows.
 Both endpoint rows fall within the proved table bound `x < 300`.
 
 The verified con-ron run for this direct export was in progress when
-this checkpoint was recorded. Its snapshot records 42,400 completed
+this checkpoint was recorded. Its snapshot records 42,800 completed
 checks out of 43,154. [Lean readback](evidence/stretch/Chunk0.Good2Low.log) ·
 [Direct export audit](evidence/stretch/stream-audit.json) ·
 [Progress snapshot](evidence/stretch/conron-progress.log)
@@ -346,3 +350,88 @@ claims and the resulting exact `checkGen 72030 250 = true` and
 `checkGen 65910 246 = true` under the standard three axioms. These are
 generator proofs for those moduli. Their enclosing blocks remain
 separate proof obligations.
+
+
+## Two-word witnesses for power-of-two factors
+
+Lean proved a local reachability criterion from two allowed words. At a
+local modulus divisible by four, a unit congruent to 1 modulo four
+generates a subgroup staying in that residue class. When it has half
+the unit group's order, an allowed unit congruent to 3 modulo four
+forces the enlarged subgroup to be the full group. Finite-group closure
+then gives the original executable reachability predicate. Two exact
+modular power checks certify the power-of-two order.
+
+The two largest power-of-two probes use factor 1,024. At modulus
+15,360, the words `[7,11]` and `[7]` give local residues 77 and 7. At
+107,520, `[13]` and `[11]` give 13 and 11. Both order witnesses have
+128th power congruent to 513 and 256th power congruent to 1 modulo 1,024.
+The verified proof replaces 13 or 20 checkpointed sweeps at the large
+stage and proves `checkGen 15360 185 = true` and
+`checkGen 107520 268 = true`. The smaller CRT stages still use masks.
+
+Both export checkers accepted the five-root standard-axiom export.
+The Lean checker took 16.849 seconds. Verified con-ron
+accepted 9,580 declarations in 32.193
+seconds. The 38,687,671-byte stream has SHA-256
+`da2ae761c2462c1b3046d52800f178946bc09d97566ae01ac08580336f7c5393`.
+
+The numerical survey found proposed pairs for 837 even stages at
+modulus at least eight, including all 51 checkpoint stages in the
+numerical profile from 2,048. The two checked generator proofs leave
+their enclosing original blocks for separate assembly. [Lean readback](evidence/even-order/Chunk0EvenProbe.log) ·
+[Both checker receipts](evidence/even-order/) · [Candidate census](even-order/candidate-census.json)
+
+
+## Width-eight and width-nine blocks through 10,245
+
+The next 242 original blocks cover `[8195,10245)`. The nine cutoff
+families use cutoffs 162–170. Pointwise budgets leave 173 generation
+cases and shared budgets leave 174. Those certificates use 589 small
+masks, 108 modular-order proofs and two checkpointed masks. A clean
+regeneration matched all 12 evaluated source and data files, including
+the generation metadata.
+
+Both export checkers passed. The Lean checker took 144.831
+seconds and verified con-ron accepted 48,892
+declarations in 228.529 seconds. The six-root stream has
+276,704,390 bytes and SHA-256
+`9002480a2efedaf46d7e3fe3871159bcf4731fb29cad5d7bf76c838cc8bfa870`. [Verification receipts](evidence/fourth-slice/)
+
+Lean composed this batch under the three standard axioms, giving the
+original `LLS.Good2 q` for `3 ≤ q < 10245`. The exact tail equivalence is
+
+```lean
+checkChunk 1024 10 3 (2 ^ 17) = true ↔ go 1024 10 (2 ^ 17) 127150 10245 = true
+```
+
+That gives 3,919 contiguous original blocks. Of the 2,660 original
+blocks in the tail, the two disjoint independent checks cover 23,
+leaving 2,637 open original blocks. [Composition and axioms](evidence/fourth-composition/Chunk0FourthComposition.log)
+
+
+## Suggested batches for the remaining original schedule
+
+The bounds below are original schedule endpoints. The exception counts
+come from the exact pointwise survey. The shared lower budgets can leave
+additional generation cases. The two verified disjoint intervals can
+enter the final assembly whenever the preceding intervals are linked.
+
+| Interval | Original blocks | Pointwise generation cases | Evidence |
+| --- | ---: | ---: | --- |
+| `[10245,16389)` | 501 | 408 | Open |
+| `[16389,24580)` | 426 | 330 | Open |
+| `[24580,32771)` | 300 | 240 | Open |
+| `[32771,32803)` | 1 | 1 | Verified disjoint certificate |
+| `[32803,49169)` | 420 | 363 | Open |
+| `[49169,65595)` | 298 | 339 | Open |
+| `[65595,98385)` | 418 | 545 | Open |
+| `[98385,123861)` | 237 | 297 | Open |
+| `[123861,126539)` | 22 | 28 | Verified disjoint certificate |
+| `[126539,131072)` | 37 | 40 | Open |
+
+The open intervals contain 2,637 original blocks and
+2,562 pointwise generator cases in this survey. Prepare
+the first interval before extending the contiguous proof. The
+two-word certificate addresses a large local stage at 15,360,
+which falls inside the planned interval ending at 16,389.
