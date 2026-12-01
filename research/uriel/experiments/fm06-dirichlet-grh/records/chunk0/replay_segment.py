@@ -36,6 +36,9 @@ def main():
     parser.add_argument("--support", type=Path, action="append", default=[])
     parser.add_argument("--prepare-support", type=Path)
     parser.add_argument("--assemble-only", action="store_true")
+    parser.add_argument("--build-only", action="store_true")
+    parser.add_argument("--linked-segment", type=Path,
+                        help="Build and export this linked segment after compiling the generated segment.")
     parser.add_argument("--composition-only", action="store_true")
     parser.add_argument("--composition-file", type=Path)
     parser.add_argument("--order-probe-only", action="store_true")
@@ -44,6 +47,8 @@ def main():
     args = parser.parse_args()
     if args.join_prefix and args.module_prefix != "Chunk0Mid":
         parser.error("--join-prefix requires --module-prefix Chunk0Mid")
+    if args.linked_segment and (args.join_prefix or args.build_only):
+        parser.error("--linked-segment requires its own export")
     workspace = args.workspace.resolve()
     stretch = args.stretch.resolve()
     build = args.build.resolve()
@@ -151,7 +156,15 @@ def main():
         roots = [name.replace("FM06.Lower.C0.", f"FM06.Lower.C0.{args.module_prefix}.")
                  for name in ROOTS]
     build_module(module)
-    if args.join_prefix:
+    if args.build_only:
+        return
+    if args.linked_segment:
+        source = args.linked_segment.resolve()
+        shutil.copyfile(source, build / source.name)
+        module = source.stem
+        build_module(module)
+        roots = [name.replace("FM06.Lower.C0.", f"FM06.Lower.C0.{module}.") for name in ROOTS]
+    elif args.join_prefix:
         source = Path(__file__).with_name("Chunk0AlternateLow.lean")
         shutil.copyfile(source, build / source.name)
         module = source.stem

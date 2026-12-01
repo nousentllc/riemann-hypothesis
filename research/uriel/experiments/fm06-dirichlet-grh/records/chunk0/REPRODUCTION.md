@@ -238,3 +238,46 @@ python3 -B "$record/generate_chunk0.py" "$records" "$scratch/sixth-survey" \
 The reproduction manifests retain the 21 regenerated file hashes, the
 six exported roots, both checker receipts, and the proof identifiers for
 the order certificate and fallback at `q = 18390` in the same stream.
+
+
+## Link the 300 original blocks after 24,580 to the block ending at 32,803
+
+Build the earlier proof modules as above. Regenerate the standalone
+frontier under a separate namespace so that it can be imported with
+the original singleton segment. The published equivalence record lists
+each source-name substitution and the identical budget and witness inputs.
+
+```bash
+python3 -B "$record/generate_chunk0.py" "$records" "$scratch/seventh-slice" \
+  --lo 24580 --hi 32771 --module-prefix Chunk0After24580 \
+  > "$scratch/seventh-generation.json"
+
+python3 -B "$record/generate_chunk0.py" "$records" "$scratch/frontier-32803-link" \
+  --lo 32771 --hi 32803 --module-prefix Chunk0Frontier32803 --mask-only \
+  > "$scratch/frontier-link-generation.json"
+
+python3 "$record/replay_segment.py" "$scratch" "$scratch/low" "$scratch/frontier-32803-link" \
+  "$scratch/frontier-link-build" --bin "$lean_bin" --lls "$lls_checkout" \
+  --support "$scratch/segment" --module-prefix Chunk0Frontier32803 --jobs 1 --build-only
+
+python3 "$record/replay_segment.py" "$scratch" "$scratch/low" "$scratch/seventh-slice" \
+  "$scratch/seventh-receipts" --bin "$lean_bin" --lls "$lls_checkout" \
+  --support "$scratch/segment" --support "$scratch/frontier-32803-link" \
+  --module-prefix Chunk0After24580 --jobs 2 --conron-jobs 2 \
+  --linked-segment "$record/Chunk0Linked32803.lean"
+
+python3 "$record/replay_segment.py" "$scratch" "$scratch/low" "$scratch/seventh-slice" \
+  "$scratch/seventh-composition-receipts" --bin "$lean_bin" --lls "$lls_checkout" \
+  --support "$scratch/sixth-slice" --support "$scratch/fifth-slice" --support "$scratch/fourth-slice" \
+  --support "$scratch/third-slice" --support "$scratch/next-slice" --support "$scratch/segment" \
+  --support "$scratch/even-order" --support "$scratch/frontier-32803-link" \
+  --composition-only --composition-file "$record/Chunk0SeventhComposition.lean"
+
+python3 -B "$record/generate_chunk0.py" "$records" "$scratch/seventh-survey" \
+  --lo 24580 --hi 32771 --survey-only --baseline-csv-dir "$record/claude/survey"
+```
+
+The linked export checks 301 original blocks, comprising 300 new blocks
+and the previously verified frontier. Its stream audit lists the six selected
+proofs. The link audit identifies the supporting proof bodies of each
+segment and the frontier reduction in the same stream.

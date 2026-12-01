@@ -4,17 +4,18 @@
 
 [Academic editions and reproducibility packages](../../reports/README.md#full-academic-reports-for-chunk-0)
 
-Lean composed **4,846 original blocks** and proved `LLS.Good2 q` for
-`3 ≤ q < 24580` with only `propext`, `Classical.choice` and `Quot.sound`.
-Both export checkers accepted each CRT segment from 1,024 through
-24,580, including all **426** original blocks in `[16389,24580)`.
-Both also accepted the compact proof through 1,024 and the two disjoint
-ranges in the tail. Verified con-ron completed the separate direct Darwin
-replay of Claude's proof through 1,024.
+Lean composed **5,147 original blocks** and proved `LLS.Good2 q` for
+`3 ≤ q < 32803` with only `propext`, `Classical.choice` and `Quot.sound`.
+Both export checkers accepted the combined **301-block** proof for
+`[24580,32803)`. It joins 300 newly certified blocks in `[24580,32771)`
+with the previously verified block `[32771,32803)`.
+Both checkers also accepted the compact proof through 1,024 and the
+22-block disjoint certificate in `[123861,126539)`. Verified con-ron
+completed the separate direct Darwin replay of Claude's proof through 1,024.
 
-The current original recurrence starts at 24,580 with fuel 126223.
-Of its 1,733 original blocks, 23 already have independent certificates in
-disjoint intervals. The remaining 1,710 blocks still require proofs.
+The current original recurrence starts at 32,803 with fuel 125922.
+It has 1,432 original blocks. The disjoint certificate covers 22 of them,
+leaving 1,410 blocks still requiring proofs.
 
 ## Research question
 
@@ -299,8 +300,9 @@ axioms. The default Lean kernel accepted it in 66.477 seconds, and verified
 `con-ron` accepted 43,843 declarations in 82.218 seconds with one
 worker. The export is 268,439,213 bytes with SHA-256
 `e2fa65eef31c18175e6de39d87b95ac1a6b73e4647235d56a8865be8b801dc6b`.
-This is a disjoint certificate at the earlier resource limit. The
-contiguous proof assembled separately ends at 8,195.
+This was a standalone certificate at the earlier resource limit. At that
+checkpoint, the contiguous proof ended at 8,195. The linked proof below
+now includes this block.
 
 ## The widest cutoff family
 
@@ -488,17 +490,52 @@ checkChunk 1024 10 3 (2 ^ 17) = true ↔ go 1024 10 (2 ^ 17) 126223 24580 = true
 
 [Composition and axioms](evidence/sixth-composition/Chunk0SixthComposition.log)
 
+## Linking the 300-block tranche to the verified block at 32,771
+
+The 300 original blocks in `[24580,32771)` begin with `[24580,24604)`
+and end with `[32740,32771)`. The 13 cutoff families run from 204
+through 216. Pointwise budgets give 240 generator cases. Shared family
+budgets leave 243, including three additional moduli. The new proofs use
+951 local masks, 130 modular-order tests and five checkpointed masks.
+
+The earlier standalone certificate for `[32771,32803)` includes the
+generator proof at 32,802. The linked run regenerates its identical
+budgets and word-witness data and gives the source declarations distinct
+module and namespace names. This lets them coexist with the earlier
+singleton segment. The input comparison found only namespace and import
+renaming in the source and byte-identical numerical inputs.
+[Frontier equivalence record](frontier-32803-link/equivalence.json)
+
+Lean proves that the appended 301-block schedule follows the original
+width rule. The new export contains both supporting segment proofs and
+the established frontier reduction. Both checkers accepted its six
+selected roots under the three standard axioms. The Lean export checker
+took 78.261 seconds. Verified con-ron accepted
+51,439 declarations in 73.958 seconds with two
+workers. The 279,507,583-byte stream has SHA-256
+`2b78452e92317e533ec486a02bcb29c201c8f42f6451ce36bcea1ca1b3fb955d`. Clean regeneration matched all 18 new files and
+all six renamed frontier files, including generation metadata.
+[Checker receipts and export audit](evidence/seventh-slice/) ·
+[Supporting proof identifiers](evidence/seventh-slice/link-audit.json)
+
+The composition gives `LLS.Good2 q` on `[3,32803)` and uses exactly
+301 more units of fuel in the original recurrence.
+
+```lean
+checkChunk 1024 10 3 (2 ^ 17) = true ↔ go 1024 10 (2 ^ 17) 125922 32803 = true
+```
+
+[Composition and axioms](evidence/seventh-composition/Chunk0SeventhComposition.log)
+
 ## Suggested batches for the remaining original schedule
 
 The bounds below are original schedule endpoints. The exception counts
 come from the exact pointwise survey. The shared lower budgets can leave
-additional generation cases. The two verified disjoint intervals can
-enter the final assembly whenever the preceding intervals are linked.
+additional generation cases. The remaining verified disjoint interval can
+enter the final assembly once its preceding intervals are linked.
 
 | Interval | Original blocks | Pointwise generation cases | Evidence |
 | --- | ---: | ---: | --- |
-| `[24580,32771)` | 300 | 240 | Open |
-| `[32771,32803)` | 1 | 1 | Verified disjoint certificate |
 | `[32803,49169)` | 420 | 363 | Open |
 | `[49169,65595)` | 298 | 339 | Open |
 | `[65595,98385)` | 418 | 545 | Open |
@@ -506,7 +543,6 @@ enter the final assembly whenever the preceding intervals are linked.
 | `[123861,126539)` | 22 | 28 | Verified disjoint certificate |
 | `[126539,131072)` | 37 | 40 | Open |
 
-The open intervals contain 1,710 original blocks and 1,824 pointwise
-generator cases. The next interval `[24580,32771)` contains 300 original
-blocks and 240 pointwise cases. Its endpoint is the start of the
-already verified original block `[32771,32803)`.
+The open intervals contain 1,410 original blocks and 1,584 pointwise
+generator cases. The next interval `[32803,49169)` contains 420 original
+blocks and 363 pointwise cases.

@@ -1,0 +1,9 @@
+FM06.Lower.C0.Chunk0Linked32803.row_count : List.length schedule = 301
+FM06.Lower.C0.Chunk0Linked32803.go_segment : go 1024 10 32803 302 24580 = true
+FM06.Lower.C0.Chunk0Linked32803.sound (q : ℕ) : 24580 ≤ q → q < 32803 → LLS.Good2 q
+FM06.Lower.C0.Chunk0Linked32803.peel_tail (f : ℕ) :
+  go 1024 10 (2 ^ 17) (f + 301) 24580 = true ↔ go 1024 10 (2 ^ 17) f 32803 = true
+'FM06.Lower.C0.Chunk0Linked32803.all_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.Lower.C0.Chunk0Linked32803.go_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.Lower.C0.Chunk0Linked32803.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.Lower.C0.Chunk0Linked32803.peel_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
