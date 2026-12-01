@@ -73,6 +73,20 @@ python3 "$record/replay_segment.py" "$scratch" "$scratch/low" "$scratch/next-sli
   --composition-file "$record/Chunk0NextComposition.lean"
 ```
 
+The next slice preserves the original schedule boundary at 8,195.
+
+```bash
+python3 -B "$record/generate_chunk0.py" "$records" "$scratch/third-slice" \
+  --lo 4098 --hi 8195 --module-prefix Chunk0After4098
+python3 "$record/replay_segment.py" "$scratch" "$scratch/low" "$scratch/third-slice" \
+  "$scratch/third-slice-receipts" --bin "$lean_bin" --lls "$lls_checkout" \
+  --support "$scratch/segment" --module-prefix Chunk0After4098 --conron-jobs 1
+python3 "$record/replay_segment.py" "$scratch" "$scratch/low" "$scratch/third-slice" \
+  "$scratch/third-composition-receipts" --bin "$lean_bin" --lls "$lls_checkout" \
+  --support "$scratch/next-slice" --support "$scratch/segment" --composition-only \
+  --composition-file "$record/Chunk0ThirdComposition.lean"
+```
+
 The widest-family test uses the same support and its own scratch
 directory. Its generator bounds each inner divisor scan at 256 moduli.
 
