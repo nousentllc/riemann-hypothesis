@@ -13,3 +13,12 @@ These five PDF and LuaLaTeX pairs form the public Git edition dated 1 December 2
 The [lower-schedule report](../records/lower/REPORT.md) and [chunk 4 report](../records/chunk4/REPORT.md) record the newest verification evidence.
 
 To render an edition, run LuaLaTeX from this directory with the [original Nous logo](Nous%20Black.png) beside the source. Repeat until the table of contents stabilizes. [Build and evidence guide](../reproduction/README.md)
+
+## Full academic reports for chunks 4–10
+
+| Report | Numbered body pages | PDF | LuaLaTeX | Reproducibility package |
+|---|---:|---|---|---|
+| One Sieve, Many Schedules | 32 | [PDF](FM06-One-Sieve-Many-Schedules.pdf) | [TeX](FM06-One-Sieve-Many-Schedules.tex) | [ZIP](FM06-One-Sieve-Many-Schedules.zip) |
+| Smaller Moduli, Larger Witness Sets | 31 | [PDF](FM06-Smaller-Moduli-Larger-Witness-Sets.pdf) | [TeX](FM06-Smaller-Moduli-Larger-Witness-Sets.tex) | [ZIP](FM06-Smaller-Moduli-Larger-Witness-Sets.zip) |
+
+The [verification manifest](academic-editions.json) records the page counts and file identities.

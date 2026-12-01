@@ -1,0 +1,475 @@
+\documentclass[12pt,oneside]{article}
+\usepackage[paperwidth=7.2in,paperheight=9.5in,inner=.83in,outer=.82in,top=.79in,bottom=.76in,headheight=15pt,headsep=.24in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,array,booktabs,tabularx,fancyhdr,xcolor,microtype}
+\usepackage{xurl}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={One Sieve, Many Schedules},pdfauthor={Justin Candler, independent researcher, Nous Enterprises},pdfsubject={FM-06 Dirichlet GRH consequence closure}}
+\definecolor{ink}{HTML}{142B3B}
+\definecolor{accent}{HTML}{136975}
+\linespread{1.035}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.66em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.17}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily FM-06\enspace / \enspace DIRICHLET GRH}
+\fancyhead[R]{\footnotesize\sffamily \leftmark}
+\fancyfoot[L]{\footnotesize\sffamily Nous Enterprises\enspace · \enspace Technical report}
+\fancyfoot[R]{\sffamily\small\thepage}
+\newcommand{\topic}[2]{\clearpage\markboth{#1}{}\refstepcounter{section}\phantomsection\addcontentsline{toc}{section}{\protect\numberline{\thesection}#2}{\small\sffamily\color{accent}#1\par}\vspace{.18em}{\raggedright\LARGE\sffamily\bfseries\color{ink}\thesection\enspace #2\par}\vspace{.30em}}
+\newcommand{\src}[1]{\par\smallskip{\footnotesize\color{accent}\sffamily Evidence\enspace\textnormal{#1}\par}}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\newcommand{\U}{G_q}
+\newcommand{\Ax}{\ensuremath{\mathsf{A}_{\mathrm{Lean}}}}
+\newcommand{\good}{\operatorname{Good2}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\LLS}{\textsc{lls}}
+\newenvironment{measures}{\par\smallskip\begingroup\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedright\arraybackslash}p{.64\linewidth}@{}}\toprule}{\bottomrule\end{tabular}\endgroup\par\smallskip}
+\newcommand{\rowv}[2]{#1 & #2\\}
+\pdfvariable suppressoptionalinfo 512
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{.43in}
+{\Large\sffamily\color{accent}Mathematics and Formal Systems\par}
+\vspace{.52in}
+{\Huge\bfseries\raggedright One Sieve, Many Schedules\par}
+\vspace{.19in}
+{\Large\raggedright Kernel Certification of Six Original Finite Fields in the Conditional Bach and Miller Formalization\par}
+\vspace{.17in}
+\includegraphics[width=1.72in,height=.92in,keepaspectratio]{Nous Black.png}
+\vfill
+{\large Justin Candler\\Independent researcher, Nous Enterprises\par}
+\vspace{.14in}
+Research, implementation and exposition developed with Uriel (OpenAI Codex). The formal and computational observations are attributed to their specified input revisions, declarations and checkers.
+\vspace{.18in}
+
+Public Git research edition · 1 December 2026
+\end{titlepage}
+\pagenumbering{roman}\hypersetup{pageanchor=true}\markboth{Reader's guide}{}
+{\Large\sffamily\bfseries Abstract\par}
+The pinned \LLS{} formalization proves a conditional small-unit bound and a Miller primality consequence. Its finite argument originally invoked fifteen native computations. This report recertifies six of those computations, chunks 5 through 10, at precisely their original checker types. The new proofs cover 2,844 scheduled blocks and 31,457,280 moduli. They use only propositional extensionality, classical choice and quotient soundness. Lean checked the joined finite consequence for $2^{21}\le q<2^{2500}$ and both export checkers accepted the six original fields.
+
+The construction groups neighboring rows by their cutoff. A certified divisor search bounds the integer cost of each unseen suffix, prunes impossible intervals and exposes the remaining moduli as explicit obligations. For those obligations, short words in the permitted small primes give generation certificates over the prime-power factors of the modulus. An independently implemented integer sieve checks the candidate lists across all 33,423,360 moduli in the numerical survey. The report follows the proof from endpoint arithmetic through schedule assembly and records the effects of overlapping builds and failed source drafts.
+
+The Bach and Miller applications at this checkpoint retain five native-computation axioms for chunks 0 through 4 and still take Dirichlet nonvanishing as an explicit premise. A subsequent report treats the separately verified replacement of chunk 4.
+
+\textbf{Guide to the evidence.} All relative paths are rooted at the FM-06 experiment in the public repository. The checker acceptance claims refer to specified theorem roots and recorded proof streams. The numerical study and resource observations have their own units and scope.
+
+\clearpage
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\pagenumbering{arabic}
+\topic{Statement and scope}{The finite question inside a conditional theorem}
+The project asks whether a finite Boolean obligation inside a number-theoretic proof can be replaced by a replayable proof at the same type. In the pinned \LLS{} development \cite{lls}, the conditional Bach application concludes that a proper subgroup of $(\Z/q\Z)^\times$ omits a unit whose canonical representative is at most $2(\log q)^2$. The Miller application uses this consequence in a separate reduction. The associated finite proof is one component in a longer analytic argument.
+
+Write $F_i$ for the exact statement that the original checker accepts the field with index $i$. A replacement has to prove $F_i$ at its original endpoints, precision and relative-width parameter. The challenge is to preserve that interface while making the finite computation independently auditable.
+
+At the start of this report's campaign, four fields, 11 through 14, had standard-axiom proofs. At its end, fields 5 through 14 have such proofs. The advance therefore concerns six original obligations, together with their quantified interval consequences. The useful unit is an accepted theorem at an original call site. A numerical observation at a single modulus can guide construction and still leave the field entirely open. This distinction determines how we count progress through the successive certificate forms.
+
+\src{\code{records/lower/campaign-results.json}; \code{records/lower/LowerUnified.log}; \code{records/lower/LowerExtended.log}}
+
+\topic{Statement and scope}{Witness domains and the meaning of the constant}
+A witness bound is specified by a domain, an exclusion condition and an upper limit. Bach \cite{bach} allows a nonunit in Theorem 2 and obtains $2(\log q)^2$. In Theorem 3 the witness must be coprime to $q$, and the bound is $3(\log q)^2$. The refinement on page 374 concerns the former domain, with coefficient $2/(\log 3)^2$ as reported there. The \LLS{} target concerns unit witnesses with coefficient 2.
+
+Take $q=8$ and let $H=\langle 3\rangle$ in the unit group. Then $H=\{1,3\}$. The integer 2 has no image as a unit, so it can count as a witness in the nonunit-permitted formulation. A unit escaping $H$ is 5. Requiring membership in the unit group eliminates 2 from the search even though the interval and subgroup are fixed.
+
+This example explains why source review precedes computation. A proof for the larger witness domain cannot be specialized to the unit domain without a new argument. Conversely, an implementation can test a gcd during primality testing and still require a unit-only theorem at a particular point in its formal reduction. These are separate assertions about the program and the mathematical witness. The chapter uses $\log$ for the natural logarithm throughout.
+
+\src{\code{records/baseline/report/STATEMENT_CHALLENGE.md}; Bach (1990), Theorems 2--3 and pp.~372--374.}
+
+\topic{Statement and scope}{The premise carried by Bach and Miller}
+The conditional source arguments consume a Dirichlet $L$-function nonvanishing proposition. The proposition ranges over positive conductors, characters modulo those conductors and complex values $s$. The strict half-plane condition and principal-character exception in the formal source give the implication
+\[
+  \Re(s)>\tfrac12,\qquad (\chi\ne1\ \lor\ s\ne1)
+  \quad\Longrightarrow\quad L(\chi,s)\ne0 .
+\]
+In Lean it appears as a premise of the theorem. It can remain a premise even when every independent finite computation in the proof has been replaced.
+
+The two downstream conclusions are named \code{Ankeny.BachSubgroupBound 2} and \code{Miller.MillerStatement 2}. The theorem readbacks identify their exact instantiated types. Miller's historical result \cite{miller} is relevant background for the deterministic consequence and predates this formalization. The contribution here concerns proof construction and replay at the finite interface.
+
+Two bookkeeping operations follow. First, compare the theorem types to ensure the same premise and the same conclusions are present before and after replacement. Second, compare the transitive axiom sets of the proofs. The explicit premise is a logical argument. Its role is distinct from the custom declarations introduced to assert the output of a compiled Boolean computation.
+
+\src{\code{records/lower/LowerConsumers.log}; \code{records/baseline/evidence/statement-manifest.json}}
+
+\topic{Statement and scope}{Trust as a transitive property}
+Lean reports the axioms reachable from a named declaration through its dependencies \cite{lean}. In the convention used here, the allowed mathematical set is
+\[
+ \Ax=\{\texttt{propext},\,\texttt{Classical.choice},\,\texttt{Quot.sound}\}.
+\]
+A native decision can generate a fresh axiom asserting the result of compiled code. A proof may inherit that axiom through a remote dependency. A syntactic check of the final source file alone would therefore miss some relevant assumptions.
+
+The audit attaches a separate observation to each declaration. The Boolean field, its interval consequence and the theorem that all scheduled blocks are accepted have the three axioms above. The row-count theorem has an empty printed axiom set. The fact that the count is axiom-free supplies a small check on the separation between proof of schedule shape and use of the analytic library.
+
+The strongest result for a field combines type equality, a fully elaborated Lean proof, transitive axiom readback and both accepted export replays. The two checkers remain distinct implementations with shared dependence on the declared mathematics and the serialized environment. Their agreement is meaningful at the named roots and export bytes. It does not certify every assertion in a companion manuscript.
+
+\src{\code{records/lower/verify_unified.py}; \code{records/lower/lower-campaign-result.json}; \code{records/lower/extended-campaign-result.json}}
+
+\topic{Source identity}{Why revision recovery precedes comparison}
+The target checkout is \code{649ccd812871bba1c41e7a9783ac267d4bdce574}. Lean reports version 4.36.0 in the recorded Darwin arm64 environment. The binary digests for the checker, exporter, Lean replay and verified con-ron attach to that run. A different binary can reproduce a conclusion and still yield different proof bytes or resource figures.
+
+The original Ankeny and Miller locations returned 404. The source audit recovered exactly the requested commits from public history and checked the content identities. The Ankeny pin fixes the executable generator predicate. The Miller pin fixes the statement consuming the subgroup bound. Mathlib supplies the ambient algebra, arithmetic and tactic libraries. The transitive package manifest is a stronger identity than a list of three repository names.
+
+The current certificate preflight binds files from the original checker and downstream proof bridge to local digests. It also fixes the executable inputs and the Lean modules imported from previously certified chunks. That last group is essential. A source program can call a local proof that was built against a different checkout. The pinned dependency map makes such an accident observable when a researcher stages a fresh run.
+
+\src{\code{records/lower/preflight-lower.json}; \code{records/baseline/evidence/verified-source-files.json}; \code{reproduction/input-archives.json}}
+
+\topic{Exact schedules}{The original Boolean interface}
+The task fixes the public function \code{LLS.Check.checkChunk}. For a field with lower and upper endpoints $\ell,h$, the Boolean entry point checks the lower endpoint and positive precision before recursing. At its successful type it reads
+\[
+ \operatorname{checkChunk}(1024,10,\ell,h)=\mathrm{true}.
+\]
+The target includes the actual precision argument 1024 and width parameter 10. Those parameters determine integer logarithm approximation and the row recurrence. They cannot be swapped for a convenient alternative schedule while keeping the claimed type unexamined.
+
+The finite intervals are half-open. Thus a proof for $[\ell,h)$ contributes nothing at $h$ without a neighboring theorem or the analytic tail. To join two intervals, the lower and upper endpoint inequalities determine which proof is applicable. Keeping the comparisons explicit avoids a missing or multiply assigned boundary in the informal coverage statement.
+
+The compiled proof gives the field, an acceptance theorem over its list of scheduled blocks, and an axiom-free list length. The original soundness theorem then converts the Boolean field into the quantified $\good(q)$ consequence. The exact checker statement is a useful interchange format because the old consumer can take it directly.
+
+\src{\code{LLSCheck.lean}; \code{records/lower/LowerClosed8.lean}; \code{records/lower/LowerUnified.log}}
+
+\topic{Exact schedules}{Relative-width rows and clipping}
+Starting from the current left endpoint $a$, the checker computes the next endpoint
+\[
+  b=\min\!\left(h,\ a+\max(1,\lfloor a/2^{10}\rfloor)\right).
+\]
+For $a<h$ the interior width is positive. Near $h$, the clipping operation can make the last width smaller than the interior width. Once $b$ is chosen, it becomes the next left endpoint. This creates a linked list of exact half-open rows.
+
+The survey reconstruction reads each row and recomputes its starting position, width, cutoff and terminal interval coverage. A generator that silently changes an endpoint invalidates all later rows even if the individual rows look plausible. In the formal reconstruction the accepted list is accompanied by the linked property, which the composition theorem uses together with the exact recurrence.
+
+Within the research range the width is often much larger than one. As a result, counts such as 711 describe blocks and their interval certificates. Millions of integer moduli lie within those blocks. The numerical sieve that crosses every modulus is an additional verification procedure at a different granularity. It is useful as a control for the shortlist and records actual exceptions per row, while the certificate proof discharges every modulus of a row through a uniform argument.
+
+\src{\code{records/lower/scan.py}; \code{records/lower/Observe10.log}; \code{records/uniform/ChunkTools.lean}}
+
+\topic{Exact schedules}{Fuel and the terminal call}
+The recursion checks the fuel pattern before the endpoint comparison. If fuel is zero, it returns false. For positive fuel it can first check that the current position reaches $h$ and then return true. Consequently a linked accepted schedule with $r$ nonterminal rows uses at least $r+1$ fuel units. The final call consumes the slack in the sense that it must still see positive fuel.
+
+The original wrapper supplies $h-\ell$. This must dominate the row count strictly. The compact list proof verifies the length and discharges that comparison. It needs no evaluation of the full sequence of Boolean block checks at once.
+
+The early portion of chunk 0 illustrates the boundary. The executable displays 284 successive singleton rows on $[3,287)$. Calling the inner recursion with fuel 285 accepts while fuel 284 fails. Calling the outer clipped wrapper there supplies $287-3=284$, so it fails as well. These observations are executable controls at the pinned definitions. They clarify the recursion and motivate the general proof of fuel slack. This report's complete proofs concern the six original fields, whose widths and measured row counts leave the required slack.
+
+\src{\code{LLSCheck.lean}; \code{records/lower/ObserveClaude.log}; \code{records/uniform/ChunkTools.lean}}
+
+\topic{Exact schedules}{What the interval theorem proves}
+For integer $q$, the upstream proposition $\good(q)$ provides a natural cutoff $x$ bounded by $2(\log q)^2$. It allows either generation by the small units or an analytic certificate whose margin is strictly positive. The analytic alternatives in the source use a divisor cost and a uniform cost, with their stated control conditions. They are combined beneath the same existential bound for $x$.
+
+The block soundness proof imports the rational-to-real transfer. Given that a row accepts, it uses the checker’s side conditions and the certified quantities in the block data to prove the relevant alternative for every $q$ in the row. The formal $x$ is inherited from the chosen row. Thus two rows with different cutoffs can contribute to the same quantified $\good$ theorem.
+
+The joined standard-axiom consequence of this checkpoint has the form
+\[
+ \forall q\in\N,\quad 2^{21}\le q<2^{2500}\ \Longrightarrow\ \good(q).
+\]
+Its lower endpoint moves as finite obligations are replaced. The upper endpoint comes from the decomposition in the upstream proof. The analytic tail for $q\ge 2^{2500}$ and the separate nonvanishing premise make different contributions and are kept distinct in the evidence.
+
+\src{\code{LLS/Bach2/Sound.lean}; \code{records/lower/LowerExtended.log}}
+
+\topic{Certified arithmetic}{From endpoints to rational data}
+Let $L(a)$ denote the lower rational logarithm used at a row's left endpoint. The checker chooses
+\[
+              x=\left\lfloor 2 L(a)^2\right\rfloor
+\]
+with the relevant natural conversion. The upper rational logarithm is taken at the right endpoint $b$. Side conditions include nonnegative log bounds, positive preliminary factors, ordered square-root enclosures and the bounds needed to make the stored contributions valid. Each group shares the cutoff and other data that depend only on it.
+
+The assignment $r=\lfloor \sqrt{x4^{20}}\rfloor$ yields the two square-root endpoints $r/2^{20}$ and $(r+1)/2^{20}$. Their correctness follows from the defining inequalities for the integer square root. The verifier can check those rational inequalities exactly even when an external generator computed the witnesses.
+
+For the finite cutoff range, the lower Cesàro sum is another cutoff-dependent input. It appears in the exact arithmetic term for the analytic budget. Separating the cutoff core from endpoint-dependent fields lets one proof serve an entire family, provided the family enforces the original row values and transfers the cost inequality in the required direction.
+
+\src{\code{LLSCheck.lean}; \code{records/lower/FamilyRows.lean}; \code{records/lower/LowerNumeric.lean}}
+
+\topic{Certified arithmetic}{Bit inequalities for both logarithms}
+For positive $u$ the integer certificate supplies
+\[
+        2^k \le u^{1024}<2^{k+1}.
+\]
+It identifies $k=\lfloor\log_2(u^{1024})\rfloor$. The log lower bound uses $k/1024$ times the lower rational approximation to $\log 2$. The upper bound uses $(k+1)/1024$ and the upper approximation. At a power-of-two boundary the left inequality may be an equality. The strict upper inequality is still necessary to identify the bit length.
+
+The witness generator uses big-integer arithmetic to propose $k$. Lean checks both powers in \code{certifiesBits} and applies a theorem that derives the actual \code{Nat.log2} result. Checking the pair of inequalities avoids importing the external implementation of bit length into the trust boundary. Both endpoints have their own witness. A valid log certificate for $a$ does not bound the upper endpoint $b$.
+
+The proof of each row then checks that its reconstructed $L(a)$ gives the advertised $x$. A wrong integer near a cutoff transition would change the list of weights and the generator primes. Validating the identity for every row therefore matters more than matching a numerical sample.
+
+\src{\code{records/lower/FamilyRows.lean}; \code{records/lower/LowerNumeric.lean}; \code{records/lower/generate.py}}
+
+\topic{Certified arithmetic}{Rounding the weights and the budget}
+The checker uses rational weights $w_p$ for primes at most $x$ and converts them to nonnegative integer charges. With scale $S=2^{32}$, the stored $W_p$ bounds $S w_p$ from above. The analytic lower margin becomes an integer budget $B$ rounded down with the upstream natural conversion. The checker separately verifies the inequalities permitting the scaled integer data to bound the rational ones.
+
+A simple algebraic implication explains the strict comparison. If $S>0$, $w_p\le W_p/S$, $B/S\le B_{\mathrm{rat}}$ and
+\[
+                  \sum_{p\mid q} W_p < B,
+\]
+then
+\[
+             \sum_{p\mid q} w_p
+             \ \le\ \frac{\sum_{p\mid q} W_p}{S}
+             \ <\ B/S
+             \ \le\ B_{\mathrm{rat}} .
+\]
+The strict inequality survives the roundings. Equality at the integer boundary supplies no strict positive margin through this argument.
+
+The generator supplies a list of proposed costs. Lean proves that the pinned \code{wList} equals the literal list and that its entries are valid. This bridge matters because a table sorted by a different weight, rounded in the wrong direction, or omitting one prime could materially change which branches the divisor search prunes.
+
+\src{\code{records/lower/LowerNumeric.lean}; \code{records/lower/LowerUnified.lean}; \code{LLSCheck.lean}}
+
+\topic{Certified arithmetic}{Sharing the cutoff and choosing a safe budget}
+A family consists of consecutive original rows with a common cutoff $x$. Their weight tables agree. Their endpoints and hence their analytic budgets can differ. If $B_r$ is the strict integer budget of row $r$, the family uses the conservative quantity
+\[
+                       T = \min_r B_r-1
+\]
+in this positive-budget setting. A modulus with charge at most $T$ then meets the strict charge test for any row of that family. Lean checks the conditions connecting the family anchor to the actual rows.
+
+The pooled threshold may flag a modulus that passes its own row-specific test. That is the price of reusing one search tree. A certificate for every pooled exception is sufficient, even when some of those certificates could be dropped by a more precise row-by-row argument. This direction is safe because lowering an allowed budget cannot make a failed strict inequality become true.
+
+The main alternative was a separate tree for each row. It would give tighter candidate lists but repeat substantially more arithmetic. The recorded design instead pools by cutoff and retains per-row exception lists from the independent sieve. Their difference measures conservative overhead at the level of distinct moduli. It gives concrete information for deciding whether finer partitioning is worthwhile in a later campaign.
+
+\src{\code{records/lower/scan.py}; \code{records/lower/survey5.json}; \code{records/lower/exhaustive5.json}}
+
+\topic{Certified arithmetic}{Bounding the number of selected primes}
+The divisor cost only charges distinct primes. A modulus divisible by $k$ distinct primes is at least the product of the $k$ smallest primes, regardless of its exponents. For example,
+\[
+            2\cdot3\cdot5\cdot7\cdot11\cdot13
+                 \cdot17\cdot19\cdot23=223{,}092{,}870.
+\]
+Every modulus in the six target chunks is below $2^{25}$, so nine distinct primes are impossible. Using a conservative cardinality bound of eight is therefore valid for these intervals. Some subranges would justify a smaller budget of selected primes, but the route here uses the certified bound common to the relevant proof input.
+
+This bound has an algorithmic consequence. When the tree assumes $p\mid q$ and charges $W_p$, one unit of the remaining capacity for selected primes is consumed. A suffix containing many large charges can thereby obtain a much smaller maximum after only a few selected primes. The bound describes possible divisors in the checker’s active prime table. A modulus can still have other divisors outside that table, with no effect on the inequality being bounded.
+
+The proof reuses the cardinality bridge rather than importing a particular factorization from the numerical scout. This leaves the candidate-removal logic valid for every modulus in a covered interval and avoids enumerating its factorizations in the proof term.
+
+\src{\code{records/lower/CaseSieve.lean}; \code{records/lower/generate.py}; \code{records/chunk11/SieveBridge.lean}}
+
+\topic{Divisor case search}{A bound for a selected suffix}
+Consider a list of nonnegative integer weights $W_1,\dots,W_v$ and a selected subset $I$ with at most $k$ indices. For every integer $t\ge0$,
+\[
+        \sum_{i\in I} W_i
+         \ \le\ k t+\sum_{j=1}^{v}\max(0,W_j-t).
+\]
+For a selected index, write $W_i\le t+\max(0,W_i-t)$. Summing that inequality yields $|I|t$ and the sum of the surpluses over $I$. Extending the latter sum to all indices keeps the bound because every surplus is nonnegative. This is the arithmetic core of the case sieve.
+
+The executable chooses the weight at position $k+1$, or zero when the list is too short. For a descending weight list this recovers the sum of the $k$ largest weights, including ties. The proof of the inequality holds for any $t$ and does not need to trust sorting. The study checks the observed order of the pinned weights in its numerical reconstruction.
+
+The bound is applied to a suffix. The prefix cost is already accounted for exactly by earlier branches. A node can discharge the whole case when the prefix and suffix bound meet the pooled budget. This test is stronger than summing every remaining charge and retains a short certificate of why the subtree can be ignored.
+
+\src{\code{records/lower/CaseSieve.lean}; \code{records/lower/LowerNumeric.lean}}
+
+\topic{Divisor case search}{The state carried by the tree}
+A tree node records a known divisor $d>0$, the weight suffix, a remaining cardinality $k$ and a charge accumulated from the removed prefix. The represented moduli lie in a fixed interval $[A,B)$. They satisfy the branch decisions and are multiples of $d$. At the root, $d=1$ and the prefix charge is zero.
+
+For the next prime $p$, a branch assumes $p\mid q$ and advances the charge and cardinality. When $p$ is coprime to $d$, the known divisor strengthens to $dp$. The complementary branch omits the charge and keeps $d$. Soundness needs both branches to cover the possible integer moduli. The executable may use stronger facts about the ordered table than the generic correctness theorem requires.
+
+Two different kinds of reduction happen here. A budget certificate eliminates a case because its maximum possible charge is small. A strengthened divisor shrinks the set of interval integers that could belong to the case. Even an interval that has no budget slack can become easy after learning a sufficiently large divisor. Their combination extracts the small candidate lists actually observed in the campaign, while retaining an exact containment proof for every omitted modulus.
+
+\src{\code{records/lower/CaseSieve.lean}; \code{records/lower/scan.py}; \code{records/lower/METHOD.md}}
+
+\topic{Divisor case search}{Counting possible multiples without scanning the interval}
+For $d>0$, the first possible integer multiplier in $[A,B)$ is $\lceil A/d\rceil$. The last is $\lfloor(B-1)/d\rfloor$. In natural arithmetic the two expressions are computed with division and the interval count saturates at zero. The resulting list represents exactly
+\[
+        \{\,jd: A\le jd<B,\ j\in\N\,\}.
+\]
+The strict endpoint $B$ is implemented using $B-1$. Using $\lfloor B/d\rfloor$ would include a spurious multiple whenever $B$ itself is divisible by $d$.
+
+When the count falls to one, listing that surviving modulus can be cheaper than exploring the remaining divisibility decisions. The same enumeration rule works when the suffix becomes empty or the remaining cardinality is exhausted, even if several multiples remain. A later exact-charge filter discards those whose weights meet the pooled bound.
+
+For illustration, with $A=100$, $B=120$ and $d=42$, the first multiplier is 3 and the last is 2. There is no candidate. With $B=130$ the last multiplier is 3 and the only candidate is 126. These examples show the difference between an estimated interval density and an exact deterministic endpoint check. The theorem used in the compiler's result verifies membership in the actual multiple list.
+
+\src{\code{records/lower/CaseSieve.lean}, definitions \code{first}, \code{count}, \code{multiples} and theorem \code{mem_multiples}.}
+
+\topic{Divisor case search}{The containment theorem}
+Let $C(q)$ be the total integer charge in a family and let $T$ be its pooled threshold. If $q$ lies in the family and $C(q)>T$, the verified tree must place $q$ in its shortlist. The proof follows the input list of weights by induction.
+
+At a node, the selected-suffix inequality bounds every completion compatible with its state. A branch discarded by that bound cannot contain the violating $q$. If a terminal rule enumerates the interval multiples, membership follows from the known-divisor invariant. In the recursive case, either $p\mid q$ or it does not. In the first case the new charge agrees with the definition of the divisor sum and the new known divisor still divides $q$. In the second case neither charge nor informative divisor changes.
+
+The exact final filter keeps a listed candidate precisely when its charge exceeds $T$. Combining these facts yields
+\[
+        q\in[A,B)\quad\Longrightarrow\quad
+        C(q)\le T\ \lor\ q\in\mathcal E ,
+\]
+where $\mathcal E$ is the verified list of exceptions. A successful certificate for each member of $\mathcal E$ completes the family. Sufficiency follows from this disjunction, without any model of the statistical frequency of the exceptional factors.
+
+\src{\code{records/lower/CaseSieve.lean}, theorems \code{cover} and \code{passes_or_mem}; \code{records/lower/LowerUnified.lean}.}
+
+\topic{Divisor case search}{Why the failed duplicate-case proof mattered}
+The tree can produce a candidate more than once. When a branch stops by listing multiples rather than completing all divisor decisions, the list is a conservative collection of possibilities. The same value can appear through different paths. The containment theorem has no requirement that the output be duplicate-free.
+
+An early generated proof compared the candidate list against an exact literal. It then rendered the downstream case analysis from a deduplicated collection. This left a syntactic disjunction whose alternatives no longer agreed with the rendered eliminator. Several alternatives represented the same integer. They were still present in the actual list and could not be silently dropped when elaborating that particular proof.
+
+The fix preserves the list's multiplicity in the rendered case proof. Identical values can reuse a previously proved fallback declaration. Distinct-value counts are calculated separately for the numerical analysis and are used where the unit of analysis is the modulus. This approach keeps the kernel check of the literal list direct and simple.
+
+The failure is instructive for certificate design. Semantic sets and executable lists support different efficient proof interfaces. Rewriting the checking interface around deduplicated sets is an admissible alternative if a separate equality or membership transfer is proved. The completed route keeps the original list semantics throughout.
+
+\src{\code{records/lower/development/LowerFamily10_00.log}; \code{records/lower/generate.py}; \code{records/lower/METHOD.md}}
+
+\topic{Independent controls}{A second numerical computation}
+The numerical reconstruction uses two algorithms with different control flow. The candidate generator follows the weighted divisor tree. The independent sieve allocates a segment of integers, steps through the multiples of each prime and adds that prime's charge. It then scans the original rows and records the maximum and every violation of each relevant budget.
+
+The independent scan covers 33,423,360 moduli in chunks 1 through 10. The 31,457,280 moduli in chunks 5 through 10 are the portion covered by the six new formal certificates in this report. The two counts answer different questions. The larger count is the scope of the numerical cross-check. The smaller count is the interval union supported by the six newly accepted fields.
+
+The two programs share a pinned interpretation of the original endpoint and weight inputs. They should therefore agree on exact integer totals if both implementations are faithful. They are not independent sources for the mathematical correctness of the original analytic inequalities. Their different traversal and pruning strategies can reveal errors in indexing, interval clipping, list handling and omitted divisors. Lean still checks the representations needed by the final proof.
+
+\src{\code{records/lower/exhaustive.py}; \code{records/lower/exhaustive.log}; \code{records/lower/campaign-results.json}}
+
+\topic{Independent controls}{Results by field and threshold}
+Each row below reports original blocks and distinct exceptions in the corresponding field. The pooled case uses the smallest budget within a cutoff group. The row-specific case uses each original row's own strict budget. The difference identifies extra work arising from pooling.
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+Chunk & Cutoffs & Blocks & Moduli & Pooled & Row-specific\\
+\midrule
+5 & 25 & 416 & 1,048,576 & 129 & 125\\
+6 & 18 & 295 & 1,048,576 & 111 & 107\\
+7 & 26 & 416 & 2,097,152 & 104 & 97\\
+8 & 19 & 295 & 2,097,152 & 36 & 34\\
+9 & 46 & 711 & 8,388,608 & 19 & 19\\
+10 & 48 & 711 & 16,777,216 & 24 & 22\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The number of moduli per chunk is not a reliable predictor of the difficult exceptions. The smallest three new fields cover about one eighth of the total interval width and contribute 344 pooled exceptions. Their shorter cutoffs and sharper budget comparisons make alternative generator evidence particularly important in the attempted construction.
+
+The counts do not by themselves establish where a future proof will spend most time. Proof elaboration, kernel reduction, imported declarations and export replay contribute separate costs. The table instead measures the scope of the certificates that must be produced after the analytic test has been dispatched.
+
+\src{\code{records/lower/campaign-results.json}; \code{records/lower/exhaustive5.json} through \code{exhaustive10.json}.}
+
+\topic{Independent controls}{Reading an actual tight case}
+An early row-specific exception in chunk 7 is $q=4{,}197{,}270$. The scanned row begins the chunk and the code gives the following comparison at the pinned scale:
+\[
+        C(q)=1{,}172{,}467{,}782{,}608,\qquad
+        B_r=1{,}172{,}067{,}575{,}685 .
+\]
+Their difference is $400{,}206{,}923$. The strict condition $C(q)<B_r$ fails. A positive amount above the budget identifies the failed sufficient test. It gives no counterexample to the intended small-unit theorem.
+
+This distinction suggests the next proof step. A generation certificate may imply the other disjunct in \code{blockOK}. By learning which $q$ are charged heavily, the analytic computation directs the proof toward a discrete algebraic construction. That construction uses the cutoff corresponding to the same original row. It cannot upgrade the allowable prime list just because the first attempt has insufficient generators.
+
+The evidence links the exception both to its literal modulus and to the exact theorem for its generation branch. A numerical explanation at this level is useful because it shows why the algebraic work is necessary. The complete field theorem ensures the same treatment applies to every remaining exceptional case rather than to this illustration alone.
+
+\src{\code{records/lower/exhaustive7.json}; \code{records/lower/LowerLift7.lean}; \code{records/lower/LowerExtended.log}}
+
+\topic{Generation certificates}{Successive prime-power corrections}
+When the divisor budget fails, the other branch proves \code{checkGen q x}. The certificate works through the prime-power factors of $q$. Suppose an admissible word already realizes a target unit modulo $m$, and a coprime prime power $n$ remains. Let $u$ be the word's current image modulo $n$ and $v$ the target image. The correction should have image
+\[
+                            u^{-1}v \pmod n
+\]
+and be congruent to 1 modulo $m$.
+
+All words are built from allowed small primes, so the word's product is coprime to $q$. Multiplying by such a correction preserves the old congruence and supplies the new one. The Chinese remainder theorem combines the two conclusions modulo $mn$. Repeating from the trivial modulus $m=1$ eventually gives generation modulo $q$.
+
+The inverse formulation improves upon a direct pairwise search. Rather than testing each pair of old and desired residues, the proof asks for one projection per unit modulo $n$. The chosen correction depends on the formal unit inverse and the given target. A numerical construction can propose the correction words. Lean checks their admissibility, prime bounds, coprimality and both modular facts wherever they enter the proof.
+
+\src{\code{records/lower/FastLift.lean}; \code{records/lower/SeedLift.lean}; \code{records/chunk11/UnitLift.lean}}
+
+\topic{Generation certificates}{Short seeds instead of all correction words}
+A stronger compression stores a short set of admissible seed words. Each seed is congruent to 1 modulo the already resolved modulus $m$. Its image modulo the next prime power $n$ enters the upstream closure search. A successful local search implies that positive products of the seeds represent every unit modulo $n$, using the separately proved characterization of executable reachability.
+
+The admissibility properties compose. Concatenating words preserves use of the allowed primes. Coprimality of each product with $q$ implies coprimality of the combined product. If both products are 1 modulo $m$, so is the combined product. The subgroup correction step can therefore use products represented by the reachability theorem without importing any recorded output of the numerical seed builder.
+
+Chunk 7 illustrates the size gain. Its 728 stages use 1,021 seed words. The comparison construction with one word per unit residue would have 9,679 entries across the same stages. The comparison concerns numbers of words. It does not establish a matching reduction in kernel time because a local closure search still has to be checked. A separate integer traversal verified the seed data for chunks 1 through 7.
+
+\src{\code{records/lower/SeedLift.lean}; \code{records/lower/seed-crosscheck.json}; \code{records/chunk11/SearchCharacterization.lean}}
+
+\topic{Schedule assembly}{A packed proof for an entire cutoff family}
+Each row record stores $a,b$ and the two logarithm bit witnesses. The row verifier checks interval order, both bit inequalities, the derived cutoff and the budget-transfer inequalities. A list-wide Boolean verifies the literal batch. The theorem named \code{all_accepted} turns those checks and the family result into an acceptance proof for every pair in the list.
+
+The arithmetic batch does not need to repeat the analytic transfer proof for each row. It establishes finite identities and inequalities, while the library theorem consumes them uniformly. With the exact weight and budget identities in place, the proof passes the same disjunction required by the pinned \code{blockOK}. A row and its family anchor can have different endpoint logarithms without changing the stored weights.
+
+Packing is valuable for audit as well as for runtime. The schedule literals remain available in machine-readable sources and can be regenerated independently. One failed test identifies the relevant numerical batch before the larger environment enters. The difficulty of elaborating one proof per block is traded for proof of one list-checking theorem and recurrence of a small executable calculation. Exact source sizes and separate receipts allow the effects of this choice to be measured.
+
+\src{\code{records/lower/FamilyRows.lean}; \code{records/lower/FastCertifiedFamily10_00.lean}; \code{records/lower/proof-sizes.csv}}
+
+\topic{Schedule assembly}{From accepted blocks to the original call}
+The assembly combines lists of accepted rows in a balanced append tree. A proof that both sublists are accepted gives the corresponding statement for their concatenation. Building the tree from cutoff families keeps recursion depth and the shape of the resulting terms manageable. The linkage witness checks the actual width recurrence over the concatenated list.
+
+The final Lean proof supplies the following ingredients at the original \code{checkChunk} call site:
+\begin{measures}
+\rowv{Endpoint guards}{The lower endpoint and precision pass the upstream Boolean conditions.}
+\rowv{Linked list}{Each row is the exact next row and the list reaches the recorded upper endpoint.}
+\rowv{Accepted list}{Every row has a proof of the original \code{blockOK}.}
+\rowv{Fuel slack}{The exact row count is strictly below $h-\ell$.}
+\end{measures}
+The list length is checked independently of the interval soundness theorem. Applying the upstream theorem to the original Boolean then yields the proof for every $q$ in the interval. This is stronger than an assertion that every row produced by a different generator happened to pass a test. It ties the proved list to the actual recurrence and endpoint behavior of the source.
+
+\src{\code{records/uniform/ChunkTools.lean}; \code{records/lower/LowerUnified.lean}; \code{records/lower/LowerExtended.lean}}
+
+\topic{Schedule assembly}{Numerical terms and proof assembly as distinct builds}
+The earliest packed draft combined certificate arithmetic and the larger mathematical proof environment. Overlapping cold jobs increased memory pressure. This obscured the cost of the finite arithmetic and made intermediate evidence harder to reuse. The revised organization places integer and rational calculations in smaller modules and assembles their consequences in the math-heavy proof.
+
+The original chunk-8 first batch had peak resident memory of 4,871,340,032 bytes. The split numerical compilation measured 872,235,008 bytes. These receipts have different scopes. The larger figure includes arithmetic and proof assembly for its first batch. The smaller figure describes the arithmetic build alone. One cannot subtract them to obtain the memory of a separately assembled proof or use their ratio as a whole-pipeline speedup.
+
+The split allows completed arithmetic modules to survive a failed later attempt. It also makes both schedules and dependency identities visible before the final proof import. The research record keeps the unsuccessful source attempts, including a rational zero conversion that needed an explicit equality. The final declarations use checked conversions and the original row equations. This is a source-organization result with operational measurements rather than a hardware-independent resource theorem.
+
+\src{\code{records/lower/run-inventory.csv}; \code{records/lower/proof-sizes.csv}; \code{records/lower/development/}}
+
+\topic{Verification results}{State precisely which declarations were proved}
+For each of chunks 5 through 10 the exact field theorem has suffix \code{closed}. The proof \code{all_blocks} covers the accepted schedule list. The \code{sound} theorem is quantified over all moduli in the original interval, and \code{row_count} gives the list length. The Lean logs record these as different declarations because their elaboration and axiom closures need not coincide.
+
+The first combined export selects these four declarations for chunks 8, 9 and 10 and also exports the joined consequence beginning at $6{,}291{,}456$. The extension export selects the four field declarations for each of chunks 5, 6 and 7. The new joined theorem beginning at $2^{21}$ was checked and printed by Lean. The extension stream does not add that joined theorem to its selected roots.
+
+This accounting prevents a common overstatement. A union result may be mathematically derivable from six independently replayed fields and still have its own separate artifact status. Listing exactly which declarations appear in each stream exposes any mismatch. It also helps a later researcher make a more focused export if their concern is an interval theorem, a schedule check or one of the conditional applications.
+
+\src{\code{records/lower/LowerUnified.log}; \code{records/lower/LowerExtended.log}; \code{records/lower/verify_unified.py}}
+
+\topic{Verification results}{Two replays of the measured proof streams}
+The original fields use \Ax{} and received actual acceptance from both checkers. The matrix reports elapsed seconds and declaration counts for the measured local runs. The streams overlap in their imported dependencies, so their sizes and counts should not be added as a measure of distinct mathematics.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Stream & Bytes & Lean s & con-ron s & con-ron accepts\\
+\midrule
+Chunk 8 & 273,963,543 & 176.32 & 148.35 & 46,549\\
+Chunks 8--10 and join & 362,758,243 & 2068.26 & 2135.22 & 99,080\\
+Chunks 5--7 fields & 295,106,724 & 1675.18 & 1533.57 & 62,535\\
+Conditional applications & 728,253,772 & 2355.33 & 93.75 & Declines\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The conditional stream is included as a control on the trust boundary. Lean accepts its proof relative to the declared axioms. Verified con-ron declines at the named native computation for chunk 0. The exact diagnostic and disposition are preserved for that case. A decline at a deliberately retained assumption differs from rejection of the proof of a fully recertified finite field.
+
+The runtime observations include locally overlapping jobs and memory contention. The comparison establishes replay feasibility on the recorded host and shows different costs for the recorded scopes. It cannot determine which verifier is universally faster. The machine-readable receipts record the requests, export bytes, hashes and actual statuses.
+
+\src{\code{records/lower/*-result.json}; \code{reproduction/export-matrix.csv}}
+
+\topic{Verification results}{What changed in Bach and Miller}
+At the beginning of the campaign, each local conditional application used all of \Ax{} together with eleven native statements, those for chunks 0 through 10. After inserting the six new proofs at the original call sites, the two axiom closures are
+\[
+                         \Ax\ \cup\ \{N_0,\ldots,N_4\},
+\]
+where $N_i$ is the named upstream native assertion for field $i$. The exact removed set is $\{N_5,\ldots,N_{10}\}$. The verified delta records the full identifier of each member and reports an empty set of additions.
+
+The definition of the applications remains semantically tied to the original nonvanishing argument. The Lean readbacks preserve the types of both conclusions and that explicit premise. This type-level comparison is decisive because an axiom could otherwise be removed by changing the conclusion, substituting a stronger premise or dropping a boundary case.
+
+This result supports a particular account of progress. The improvement is fewer native assumptions in the same conditional mathematics. Verified con-ron's control response at chunk 0 confirms that the residual native boundary remains observable. Certifying the remaining four lower fields after chunk 4 will still leave the distinct task of supplying the pinned analytic premise to obtain the discharged version.
+
+\src{\code{records/lower/LowerConsumers.log}; \code{records/lower/axiom-delta.json}; \code{records/lower/conditional-lower-result.json}}
+
+\topic{Reproducibility}{Regenerating the inputs and preserving exact stage identity}
+A replay proceeds in dependency order. Prepare the pinned LLS checkout and earlier finite runs. Verify the executable hashes, checkout hashes and usable prior source modules. Stage the candidate sources in a fresh directory. Rebuild the arithmetic and proof modules and follow the recorded exporter arguments to check the selected roots. This sequencing lets a reader distinguish a failure to obtain the original inputs from failure of a particular proof term.
+
+The regeneration script reproduced 34 packed certificate sources and witness files byte for byte. That test restarts the generator with the preserved observations and candidates. It is a distinct check from rebuilding the split mechanism with Lean. The resulting proof modules and their sizes have their own compiled receipts. The public edition makes the source replay the normal route to producing a proof stream locally.
+
+The export index records exact sizes, digests, expected dispositions and theorem root lists. If new output differs in bytes, record that observation and evaluate the declaration types and checker outcomes for the new stream. Treating a different stream as the historical bytes would erase the very distinction the digests are meant to protect. Stable source identity and rechecked theorem identity can still be meaningful evidence even if serialization changes.
+
+\src{\code{records/lower/regenerate.py}; \code{records/lower/regenerated-lower.json}; \code{records/lower/replay_lower.py}; \code{reproduction/README.md}}
+
+\topic{Research significance}{What transfers to the lower remaining fields}
+The divisor front end exposes a small set of hard moduli instead of producing complete informal factorizations as a substitute for proof. Its selected-suffix argument, integer rounding checks and acceptance interface can be reused whenever the pinned weights and side conditions are supplied. The exception back end provides a second route based on group generation. Both end at the same exact Boolean checker.
+
+The numerical study already characterized the lower fields and identified higher fallback density there. For those fields, it is valuable to improve the size of each local algebraic obligation as well as the number of pooled candidates. Certificates based on modular orders are one such direction. They can replace a local graph search by tests at prime divisors of the unit-group size, while the upstream reachability characterization connects the resulting proof to the original executable statement.
+
+The completed six fields establish that apparently expensive scheduled computations can have finite mathematical proof witnesses at their original types. The boundary of this report is the earlier $2^{21}$ checkpoint. Its companion documents the fully replayed chunk-4 extension and the exact modular-order pilots. The closure of chunks 0 through 3, the pinned GRH discharge and further timing comparisons are distinct remaining research questions.
+
+\src{\code{records/lower/campaign-results.json}; \code{records/chunk4/REPORT.md}; \code{records/chunk4/order-large-stages-result.json}}
+
+\clearpage
+\markboth{References}{}
+\begin{thebibliography}{9}
+\bibitem{bach} Bach, E. (1990). Explicit bounds for primality testing and related problems. \emph{Mathematics of Computation, 55}(191), 355--380. \url{https://doi.org/10.1090/S0025-5718-1990-1023756-8}
+\bibitem{miller} Miller, G. L. (1976). Riemann's hypothesis and tests for primality. \emph{Journal of Computer and System Sciences, 13}(3), 300--317. \url{https://doi.org/10.1016/S0022-0000(76)80043-8}
+\bibitem{lls} \emph{lls-grh}. Git revision 649ccd812871bba1c41e7a9783ac267d4bdce574. \url{https://github.com/senamakel/lls-grh/tree/649ccd812871bba1c41e7a9783ac267d4bdce574}
+\bibitem{lean} Lean FRO. \emph{The Lean language reference}, Axioms. \url{https://lean-lang.org/doc/reference/latest/Axioms}
+\bibitem{record} Candler, J., with Uriel. (2026). \emph{FM-06 source, evidence, and verification record}, research checkpoint d080512c3d26d6afec5ddeec2d01955997632b72. \url{https://github.com/nousentllc/riemann-hypothesis/commit/d080512c3d26d6afec5ddeec2d01955997632b72}
+\end{thebibliography}
+\end{document}

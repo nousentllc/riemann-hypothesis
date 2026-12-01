@@ -1,0 +1,452 @@
+\documentclass[12pt,oneside]{article}
+\usepackage[paperwidth=7.2in,paperheight=9.5in,inner=.83in,outer=.82in,top=.79in,bottom=.76in,headheight=15pt,headsep=.24in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,array,booktabs,tabularx,fancyhdr,xcolor,microtype}
+\usepackage{xurl}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={Smaller Moduli, Larger Witness Sets},pdfauthor={Justin Candler, independent researcher, Nous Enterprises},pdfsubject={FM-06 Dirichlet GRH consequence closure}}
+\definecolor{ink}{HTML}{142B3B}
+\definecolor{accent}{HTML}{136975}
+\linespread{1.035}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.66em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.17}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily FM-06\enspace / \enspace DIRICHLET GRH}
+\fancyhead[R]{\footnotesize\sffamily \leftmark}
+\fancyfoot[L]{\footnotesize\sffamily Nous Enterprises\enspace · \enspace Technical report}
+\fancyfoot[R]{\sffamily\small\thepage}
+\newcommand{\topic}[2]{\clearpage\markboth{#1}{}\refstepcounter{section}\phantomsection\addcontentsline{toc}{section}{\protect\numberline{\thesection}#2}{\small\sffamily\color{accent}#1\par}\vspace{.18em}{\raggedright\LARGE\sffamily\bfseries\color{ink}\thesection\enspace #2\par}\vspace{.30em}}
+\newcommand{\src}[1]{\par\smallskip{\footnotesize\color{accent}\sffamily Evidence\enspace\textnormal{#1}\par}}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\newcommand{\U}{G_q}
+\newcommand{\Ax}{\ensuremath{\mathsf{A}_{\mathrm{Lean}}}}
+\newcommand{\good}{\operatorname{Good2}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\LLS}{\textsc{lls}}
+\newenvironment{measures}{\par\smallskip\begingroup\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedright\arraybackslash}p{.64\linewidth}@{}}\toprule}{\bottomrule\end{tabular}\endgroup\par\smallskip}
+\newcommand{\rowv}[2]{#1 & #2\\}
+\pdfvariable suppressoptionalinfo 512
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{.43in}
+{\Large\sffamily\color{accent}Mathematics and Formal Systems\par}
+\vspace{.52in}
+{\Huge\bfseries\raggedright Smaller Moduli, Larger Witness Sets\par}
+\vspace{.19in}
+{\Large\raggedright Chunk 4, Prime-Power Generator Certificates, and the Cost of Independent Proof Replay\par}
+\vspace{.17in}
+\includegraphics[width=1.72in,height=.92in,keepaspectratio]{Nous Black.png}
+\vfill
+{\large Justin Candler\\Independent researcher, Nous Enterprises\par}
+\vspace{.14in}
+Research, implementation and exposition developed with Uriel (OpenAI Codex). The formal and computational observations are attributed to their specified input revisions, declarations and checkers.
+\vspace{.18in}
+
+Public Git research edition · 1 December 2026
+\end{titlepage}
+\pagenumbering{roman}\hypersetup{pageanchor=true}\markboth{Reader's guide}{}
+{\Large\sffamily\bfseries Abstract\par}
+Chunk 4 of the pinned \LLS{} finite program contains 711 original rows and covers $2^{20}\le q<2^{21}$. The inherited divisor sieve leaves 291 pooled-budget exceptions. We prove the original field and its interval consequence using only propositional extensionality, classical choice and quotient soundness. Both export checkers accepted the field. In the local downstream applications, replacement of this field removes the native axiom for chunk 4 and leaves four native axioms for chunks 0 through 3. The Dirichlet nonvanishing premise remains explicit.
+
+The original proof uses small-prime words and local closure checks over the prime-power factors of each exceptional modulus. The narrower interval has a larger witness burden than the preceding fields in the campaign. The independent replays exposed memory contention, which was addressed by serial replay and a one-worker verified checker run. The report records the unsuccessful attempt and the acceptance results with exact scopes and measured resource use.
+
+We also prove a shorter local certificate method based on multiplicative orders. Lean accepts all 13 original local reachability tests from chunk 4 whose prime-power modulus is at least 289 via this alternate route. An integer survey finds order witnesses for all 11,265 local stages in chunks 1--3. Those survey results motivate integration and comparison. The full chunk-4 stream examined here uses the search-based certificates.
+
+\clearpage
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\pagenumbering{arabic}
+\topic{Question and result}{When a smaller interval becomes harder to certify}
+A finite interval may have fewer integers and still require more proof data. The cost of this proof route depends on the number of moduli surviving the analytic sieve, the number of prime-power factors at each exceptional modulus and the reductions required to validate each witness. Chunk 4 challenges a strategy that predicts cost from interval width alone.
+
+The exact field asks for
+\[
+       \operatorname{checkChunk}(1024,10,1{,}048{,}576,2{,}097{,}152)
+            =\mathrm{true}.
+\]
+The accepted schedule has 711 original rows. Lean proves its Boolean value and its quantified consequence using the three standard mathematical axioms. Both export checkers accepted the four selected declarations, including the axiom-free exact row count.
+
+The companion report details the shared divisor proof for six earlier completed fields. Here we trace the chunk-4 extension from its larger exception set through algebraic witnesses and replay. We then study an alternative based on multiplicative orders. The distinction between the schedule proof and the pilot's replacement tests fixes the strength of the conclusions. The entire field is verified with the first method. The second method proves 13 exact local subgoals within the same finite certificate structure.
+
+\src{\code{records/chunk4/LowerGrouped4.log}; \code{records/chunk4/chunk4-result.json}; \code{records/lower/REPORT.md}}
+
+\topic{Question and result}{The precise interval and its observable schedule}
+Chunk 4 covers exactly $[2^{20},2^{21})$ and shares its upper endpoint with the previously certified chunk 5. The scheduled widths are the upstream floor of the current endpoint divided by $2^{10}$, with a minimum of one and clipping at the upper endpoint. The interval contains 1,048,576 integers, but its proof operates through 711 accepted blocks.
+
+The pinned construction assigns 40 distinct cutoff families to the listed rows. For each family the cutoff and prime-weight list are common, while the original row endpoints remain exact. The arithmetic generation produced 20 files with two cutoff families each. Later proof grouping changes which Lean module imports those files. It does not change any row in the list.
+
+Joining the extension to the previously proved finite range gives
+\[
+ \forall q\in\N,\qquad
+       2^{20}\le q<2^{2500}\ \Longrightarrow\ \good(q).
+\]
+The upper bound is part of the original finite decomposition. The specific joined theorem was checked by Lean. The chunk-4 export targets the original field and its acceptance, soundness and count consequences. The separate kernel and export observations support these two distinct scopes.
+
+\src{\code{records/lower/exhaustive4.json}; \code{records/chunk4/chunk4-layout.json}; \code{records/chunk4/LowerGrouped4.log}}
+
+\topic{Question and result}{The conditional number theory surrounding the field}
+The upstream \LLS{} argument \cite{lls} combines finite and analytic ingredients under an explicit Dirichlet nonvanishing premise. The small-unit conclusion belongs to the unit group. Bach's Theorem 2 allows a nonunit and gives coefficient 2. His Theorem 3 requires a unit and gives coefficient 3 \cite{bach}. The claimed \LLS{} consequence uses the bound with coefficient 2 for a unit witness. This is the particular statement whose finite input is being recertified.
+
+For orientation, the principal nonvanishing condition quantifies over positive conductors, Dirichlet characters and complex values to the right of $\Re(s)=\tfrac12$, subject to the stated exception at the principal-character pole. The argument appears in the downstream Lean types as an explicit premise. The Miller primality consequence belongs to the history of conditional deterministic testing \cite{miller}. Our verified change lies in its finite dependency graph.
+
+The chunk theorem makes no new analytic assertion about an $L$-function. It supplies a proof at a requested boolean field type and certifies the finite $\good$ consequences. The distinction matters because removal of the final native axiom would prove that a conditional argument uses only the displayed standard-axiom proof infrastructure. A proof of its nonvanishing premise would remain a separate obligation.
+
+\src{\code{records/baseline/evidence/statement-manifest.json}; \code{records/chunk4/LowerConsumers4.log}}
+
+\topic{Divisor and generator obligations}{Two sufficient routes at one block}
+For a row with cutoff $x\ge64$, the checker verifies the side conditions and can then take the uniform analytic route or the branch involving the exact divisor charges. The latter contains a disjunction for each modulus. It can use the strict inequality $C(q)<B$ or the result of the upstream generator check at the same cutoff $x$.
+
+This disjunction organizes the construction. The divisor sieve tries to discharge as many moduli as possible with an integer inequality. For those outside the pooled sufficient condition, the generator certificate proves membership of the relevant execution in the successful branch. Each route is connected to the original checker through a proved identity and a soundness argument.
+
+A large divisor charge therefore means that one method failed to certify that modulus. It does not furnish a counterexample to the intended existence theorem. Likewise, a successful external list of generators becomes relevant evidence for the finite theorem only after the proof checks permitted primes, modular identities, the mechanical local criterion and its transfer to \code{checkGen}.
+
+This separation gives a practical route for verification. The numerical scanner can explore cheaply, the Lean computations can validate finite witnesses, and the proof term can retain the analytic and algebraic conditions needed by the original program.
+
+\src{\code{LLSCheck.lean}; \code{records/lower/CaseSieve.lean}; \code{records/chunk4/ProofFamily4_00.lean}}
+
+\topic{Divisor and generator obligations}{The size of the exceptional set}
+The chunk-4 survey reports 291 distinct pooled-budget exceptions and 278 actual row-budget exceptions. Pooling adds 13 modulus certificates. The difference comes from replacing the row-specific strict budget by a conservative limit common to a cutoff family. This extra work enables a single verified divisor tree to serve many rows.
+
+The first recorded row-specific exception in the scan is $q=1{,}051{,}050$. Its row has index 2 in the zero-based observation table. The charge is $1{,}066{,}447{,}303{,}803$ and the strict budget is $1{,}001{,}581{,}639{,}870$. The exact integer charge exceeds the budget, so the analytic disjunct considered here cannot certify it. The generator route had to be available at its original cutoff.
+
+In the numerical table for chunk 5, 129 pooled exceptions cover 416 rows. The two chunks have equal interval width. Their different counts show that a fixed amount of modulus coverage has sharply different consequences for witness generation. These are comparisons of observed counts from two pinned schedules. They cannot identify a universal law for the density of exceptions.
+
+For formal coverage, the proof may use the conservative count. For performance analysis, the row-specific count is useful when deciding whether sharper partitioning is likely to offset the cost of checking additional trees.
+
+\src{\code{records/lower/exhaustive4.json}; \code{records/lower/exhaustive5.json}; \code{records/chunk4/seeds4.json}}
+
+\topic{Divisor and generator obligations}{A workload by prime-power size}
+Every pooled exceptional modulus is decomposed into prime-power stages. The chunk-4 data has 1,801 stages, of which 13 have local modulus at least 289. Their multiplicities are concentrated in just four prime powers:
+\[
+   \begin{array}{c|rrrr}
+   n & 289 & 343 & 361 & 529\\\hline
+   \text{stages} & 6 & 2 & 3 & 2
+   \end{array}
+\]
+The largest local modulus is 529. The rest of the distribution still matters because work is repeated across 291 original fallback moduli.
+
+For a local prime power $p^a$, the number of units is $p^a-p^{a-1}$. At 529 there are 506 units. An executable closure check can need to traverse the local graph on a scale comparable to this count, while also storing and testing generator images. Checking such computations by normalization can be considerably different from executing a native program with the same logical behavior.
+
+The table identifies concrete cases for a proof redesign. A method that handles the largest prime powers with short verified order tests can target a disproportionate portion of the costly reductions. The final section evaluates that possibility at the level of exact local statements. A whole-field comparison would also need to measure the heavier imported proof environment and the integrations between stages.
+
+\src{\code{records/chunk4/seeds4.json}; \code{records/chunk4/order-large-stages-result.json}; \code{records/chunk4/module-timings.csv}}
+
+\topic{Generation mechanism}{What an admissible word records}
+A word is a finite list of permitted small primes. Its product gives a positive integer, which is mapped into the unit group modulo $q$ when coprime to $q$. The checker’s admissibility conditions therefore concern the list and its product. Each factor comes from the allowed prime list, each is below the relevant cutoff as required, and the product has gcd 1 with $q$.
+
+During correction over a new prime power $n$, the word must also satisfy
+\[
+             \operatorname{prod}(w)\equiv1\pmod m ,
+\]
+where $m$ is the already resolved factor of the modulus. Under concatenation, the permitted-prime property, coprimality and the congruence modulo $m$ are preserved. The image modulo $n$ multiplies. The underlying certificate thus consists of actual words rather than isolated residues detached from their admissibility evidence.
+
+The stored local seed certificate checks these criteria before calling the pinned closure function on the projected residues. The proof that local success can replace full enumeration needs precisely this closure preservation. A local group generator by itself might be represented by an integer with a forbidden factor or the wrong old congruence. The lift uses only products of displayed admissible words, so every correction can be applied in the upstream global generator proof.
+
+\src{\code{records/lower/SeedLift.lean}; \code{records/lower/LowerSeedArithmetic.lean}; \code{records/chunk4/SeedProof4_06.lean}}
+
+\topic{Generation mechanism}{A complete example at modulus 1,444,170}
+One of the late local corrections belongs to $q=1{,}444{,}170$ with cutoff 402. Its factor sequence is $2,3,5,7,13,529$. The last prime-power step has $m=2730$ and $n=529$, since $2730\cdot529=1{,}444{,}170$.
+
+The seed list at that step contains the word $[43,127]$. Its product satisfies
+\[
+            43\cdot127=5461=2\cdot2730+1,\qquad
+            5461\equiv171\pmod{529}.
+\]
+Both factors are on the allowed side of the cutoff and the product is coprime to $q$. A nontrivial local task remains. The residue 171 has to generate the units modulo 529 under repeated multiplication.
+
+The production chunk certificate establishes this through the actual local search. Applying the exact reachability criterion then gives correction words for every target unit image. If the current product has image $u$ and the desired residue has image $v$, choose a power representing $u^{-1}v$. Multiplication preserves the already established residue modulo $m$ and corrects the image modulo $n$.
+
+Later chapters verify the same Boolean reachability with a group-order argument. The example is useful because all values are small enough to inspect and it still sits at the largest local modulus in this chunk.
+
+\src{\code{records/chunk4/seeds4.json}; \code{records/chunk4/LowerLift4.lean}; \code{records/chunk4/OrderReach529.lean}}
+
+\topic{Generation mechanism}{The exact search semantics}
+The pinned \code{reachesAll n gs} checks that every unit residue is marked by the search from 1 under multiplication by the finite list \code{gs}. The underlying state includes an array of visited positions and a work list. The formal argument uses the relevant shape and marking invariants rather than assuming that any implementation called a search behaves as a mathematical closure.
+
+The exact characterization says that successful reachability is equivalent to the following condition. Every predicate $P$ on residues that contains 1 and is closed under multiplication by every allowed list member contains each coprime residue below $n$. The forward direction transports the marking invariant through the implementation. The reverse direction uses the completed computation as a closed predicate.
+
+This characterization is a reusable hinge. It lets the production proof infer representability from a local execution. It also lets the alternative proof run in the other direction and certify the same Boolean statement from group generation. Both directions refer to the fixed definitions and ordering of inputs.
+
+The program's time and memory depend on the finite search, while the characterization expresses an abstract closure criterion. A proof of the latter can bypass reducing the search without introducing a native-computation axiom for its result.
+
+\src{\code{records/chunk11/BFSComplete.lean}; \code{records/chunk11/SearchCharacterization.lean}; \code{records/lower/SeedLift.lean}}
+
+\topic{Generation mechanism}{Search fuel and scheduled fuel certify different recursions}
+The local search and the outer scheduled checker each have a fuel argument. The local traversal needs a proof that the work list can finish after marking a bounded number of distinct residues. The proof tracks completed and pending residues, uniqueness and the marking invariant. Its bound arises from a finite ambient residue set.
+
+The outer schedule consumes one fuel unit per nonterminal row. It also requires positive fuel at the terminal check. Its bound is the width of the interval supplied as a natural number. Linked row recurrence, the upper endpoint and the exact count show that this width provides sufficient slack. This remains a separate argument even if every local search is proved successful by a mathematical certificate.
+
+An implementation consequence follows. Redesigning the local certificate can eliminate a large normalization obligation without touching the outer width recurrence. Conversely, grouping or splitting proof-source files does not give a new theorem about the visited array. The dependencies interact at the Boolean acceptance point after their own conditions have been checked. Keeping them explicit reduces the risk that an optimization of one recursion is mistakenly counted as evidence for the other.
+
+\src{\code{records/chunk11/BFSComplete.lean}; \code{records/uniform/ChunkTools.lean}; \code{LLSCheck.lean}}
+
+\topic{Generation mechanism}{How the numerical seed builder searches}
+The external builder enumerates small-prime words whose products behave as 1 modulo the old factor. As it proposes a new word, it projects the product into the next local unit group. If that residue enlarges the generated subset, the word is retained. Search terminates for a prepared stage once the projected subgroup covers the units required there.
+
+A seed need not be a small prime itself. It is the product of a word with individually permitted factors. This can yield a useful local residue even when no one permitted prime has the right congruence modulo the old factor. The concrete witness $[43,127]$ demonstrates that leverage in the last stage of the worked example.
+
+The auxiliary verifier independently traverses the subgroup generated by the seed data. It checks congruence, coprimality and exact local reachability at each stage. Its observations are valuable for detecting a faulty selection rule or an indexing error. Lean's numeric modules then check the finite inputs at their pinned definitions. The proof never needs an argument asserting that the external search always finds a witness, because the submitted finite data are checked wherever success matters.
+
+\src{\code{records/lower/seed_words.py}; \code{records/lower/check_seed_data.py}; \code{records/chunk4/seeds4.json}}
+
+\topic{Generation mechanism}{Separating arithmetic validation from mathematical lifting}
+The first compilation layer checks finite values. A local stage tests that factors belong to the allowed set, that product and modulus are coprime, and that multiplication by the word preserves the earlier congruence. It checks the exact Boolean under the standard-axiom proof route. Each output declaration supplies a specific evidence item with a finite type.
+
+The next layer imports those checked statements and applies the CRT lifting theorem. It does not repeat the local closure normalization at every use. Each exceptional modulus obtains its own fallback declaration with a printed axiom closure. The retained batch logs show that all 291 distinct fallbacks use exactly the three mathematical axioms.
+
+This division gives actionable locations for failures. An unsuccessful arithmetic reduction points to an exact stage, a literal input or a resource issue. A failure of the lifting source points to a type alignment, an algebraic equality or an assumed invariant. An early modular proof needed the missing identities determining the product of words and the relation between the residues. The accepted version makes those identities explicit. Separating the layers helps a later researcher replace the arithmetic witness method while preserving the proof forms that connect it to the original row.
+
+\src{\code{records/chunk4/SeedNumeric4_03.lean}; \code{records/chunk4/SeedProof4_03.log}; \code{records/lower/SeedLift.lean}}
+
+\topic{Original schedule}{The verified row composition}
+The field uses a linked accepted list of the actual row pairs. A proof of an accepted family applies the numerical arithmetic theorem to the corresponding row literals, then combines the resulting divisor-bound or generation disjunction with the pinned side conditions. The precise types of the family proofs serve as the input to list concatenation and schedule linkage.
+
+At the joined level,
+\[
+  \forall q,\ 1{,}048{,}576\le q<2{,}097{,}152
+        \ \Longrightarrow\ \good(q)
+\]
+is obtained from the exact Boolean result by the upstream soundness lemma. The accepted list and row-count proof are separately printed. In particular, the proof of the length does not depend on a native calculation. The stored schedule uses the original calls to the same checker.
+
+This composition matters for a future alternative local certificate. The new method will be most reusable when it produces precisely the same type as the previous reachability result and can be inserted beneath the same lifting theorem. A separate theorem about an abstract generating set would be mathematical progress. It would still require the bridge to the executable condition before the field proof could use it. The distinction guides the design of the order lemmas below.
+
+\src{\code{records/chunk4/LowerGrouped4.lean}; \code{records/chunk4/LowerGrouped4.log}; \code{records/uniform/ChunkTools.lean}}
+
+\topic{Original schedule}{The measured consequence of grouping the builds}
+The arithmetic stage handled 40 cutoff families in 20 numerical pairs. The first six linked pairs were built individually. Their proof phases repeatedly loaded a similar Lean environment. The remaining pairs were grouped into four modules to share this loading. The ledger keeps both the measured original attempts and the later successful layout.
+
+For example, the second individually linked proof pair used 99.03 seconds elapsed and 22.95 seconds of recorded CPU time including path lookup. The first grouped module, which combines four such pairs, used 79.25 seconds elapsed and 19.55 recorded CPU seconds. These are observations from different jobs in a changing local environment. They illustrate the reason to consolidate repeated imports. They do not imply a controlled proportional speedup.
+
+The largest numerical seed batch reached 9,716,514,816 bytes of peak resident memory. That receipt belongs specifically to the numerical seed compilation. The grouped row proof and independent export checkers have other memory receipts. The fact that a build succeeds at one stage does not guarantee that replay of the exported proof will have a comparable resource footprint. We keep those units separate and preserve the commands and outcomes for each run.
+
+\src{\code{records/chunk4/chunk4-layout.json}; \code{records/chunk4/module-timings.csv}; \code{records/chunk4/finish-chunk4-driver.log}}
+
+\topic{Export and replay}{What was actually exported}
+The chunk-4 export contains four named roots. They are the exact field theorem, its quantified interval consequence, acceptance of every row in the list and the theorem that the list has length 711. The exporter includes the transitive environment needed to replay these declarations. This is why a proof concerning a comparatively small local change can produce a stream of substantial size.
+
+The measured stream contains 286,072,271 bytes. Its SHA-256 digest is recorded in the result file and in the public export index. A checker result refers to that stream. An independent reproduction that changes the stream's contents must record a new digest along with the newly checked declaration types and results.
+
+The standard-axiom proofs exclude the four remaining native assumptions from the selected roots. The report separately records the Lean build of the two downstream conditional statements after substitution. It does not infer that the strict verifier would accept a consumer stream with those remaining axioms. The two claims have distinct scopes. Successful export replay here establishes that the exact original finite field is independently checkable under the documented permitted axioms.
+
+\src{\code{records/chunk4/chunk4-result.json}; \code{records/chunk4/LowerConsumers4.log}; \code{reproduction/exports.json}}
+
+\topic{Export and replay}{A resource failure and a successful serial retry}
+The first verified con-ron attempt used two workers concurrently with Lean's export replay. Both processes experienced severe memory contention during the larger proof reductions. A temporary pause of con-ron did not yield a Lean verdict within the short observation window. The first con-ron attempt was then stopped, and its log and exit receipt were preserved.
+
+The already-started Lean replay continued and eventually returned the acceptance message. Verified con-ron then rechecked the exact same stream using one worker. This sequence reduced simultaneous pressure between the two tools and yielded a complete acceptance receipt. The final verdict does not depend on a permissive checker mode or a different proof export.
+
+The final Lean replay used 2,472.23 seconds elapsed and 1,097.62 recorded CPU seconds. It peaked at 7,987,331,072 resident bytes. The successful one-worker con-ron run used 1,657.21 seconds elapsed and 1,389.94 recorded CPU seconds, peaking at 9,566,879,744 resident bytes. It accepted 56,962 declarations. Peak resident values of separately timed processes cannot be added to describe an observed simultaneous footprint. Overlap duration and waiting substantially affect elapsed time. The measured records support the practical choice of serial execution on this host.
+
+\src{\code{records/chunk4/chunk4-result.json}; \code{records/chunk4/chunk4-conron-two-workers.json}; \code{records/chunk4/checker-sequencing.json}}
+
+\topic{Export and replay}{Reading the performance evidence correctly}
+The two-worker attempt used about 1,570 seconds elapsed and did not produce a verdict. Its process was terminated after memory contention. The recorded exit is a process termination with no verifier verdict. Its maximum observed resident allocation was about 4.50 billion bytes before it stopped. The one-worker accepted run attained a substantially larger peak as it completed later portions of the stream.
+
+The records cannot establish that one-worker checking always reduces peak memory. They show that on the observed machine, finishing the two tools sequentially was sufficient to produce both verdicts. The final con-ron invocation records the original strict checking mode and one worker. The Lean result is preserved from its actual process, including the time it overlapped with the terminated attempt.
+
+An experiment designed specifically to compare worker counts would need a controlled starting state, the same stream and a specified time limit, along with repeats over a mixture of jobs. The campaign's operational log establishes a feasible route. A causal throughput comparison would require matched runs. This is why the later modular-order investigation emphasizes matching the certificate target and proof scope before comparing time.
+
+\src{\code{records/chunk4/chunk4-conron-two-workers.json}; \code{records/chunk4/chunk4-result.json}}
+
+\topic{Export and replay}{The exact change in the conditional consumers}
+Let $N_i$ denote the native statement for field $i$ and let $\Ax$ be the allowed three mathematical axioms. The immediately preceding checkpoint has consumer closure $\Ax\cup\{N_0,\ldots,N_4\}$. After replacing the chunk-4 call site, each of the two closures becomes
+\[
+                              \Ax\cup\{N_0,N_1,N_2,N_3\}.
+\]
+The exact delta file records the removal of the fully qualified name \code{LLS.chunk2_ok_4._native.native_decide.ax_1_1} and no additions.
+
+The underlying statement types still end in the same Bach and Miller propositions and still take the same nonvanishing premise. At the start of the broader campaign, the corresponding applications retained eleven native assumptions. The six neighboring fields and the present extension account for the seven removed assumptions. The changed field was proved with the same endpoint pair and schedule parameter.
+
+The earlier combined conditional export offers an informative control. Lean accepts the declared proof relative to its assumptions, while verified con-ron identifies the retained chunk-0 axiom. The new chunk-4 finite export has both accepted replays. The resulting consumer change is verified through its exact type and printed transitive axiom closure. These observations support the final trust accounting without assuming that a strict verifier accepts a stream containing any retained native statement.
+
+\src{\code{records/chunk4/LowerConsumers4.log}; \code{records/chunk4/axiom-delta4.json}; \code{records/lower/conditional-lower-result.json}}
+
+\topic{Modular order certificates}{A subgroup-size criterion}
+Let $G$ be a finite group and $H\le G$. Write $N=|G|$. Suppose that for every prime $\ell\mid N$ there is an element $x_\ell\in H$ with
+\[
+                          x_\ell^{N/\ell}\ne 1.
+\]
+Then $H=G$. Indeed, if $H$ were proper, Lagrange's theorem would make $N/|H|$ an integer greater than one. Choose a prime $\ell$ dividing that ratio. Then $|H|\mid N/\ell$. For every $x\in H$, its order divides $|H|$, so $x^{N/\ell}=1$. The witness at this $\ell$ contradicts that consequence.
+
+This proof works whether or not the ambient group is cyclic. Different prime divisors can use different witnesses. The requirement on each prime divisor is important. Verifying the failed power test at some visible primes gives no conclusion if the ratio could have a different prime divisor.
+
+Lean verifies this criterion directly with finite subgroup cardinalities and the order of an element. In a local unit group, $N$ is Euler's totient of the prime power. Factoring this displayed integer and evaluating the resulting modular powers shifts expensive work away from enumerating or normalizing all reachable residues. The checked cardinal lemma supplies the basis for both a one-seed proof and a multi-seed extension.
+
+\src{\code{records/chunk4/OrderWitness.lean}; \code{records/chunk4/OrderWitness.log}}
+
+\topic{Modular order certificates}{The case of one primitive residue}
+If one residue $a$ supplies every failed test, take $H=\langle a\rangle$ in the subgroup-size criterion. All the witnesses now lie in $H$ by construction. The criterion proves that the cyclic subgroup is full. It is enough to certify
+\[
+              a^{\varphi(n)/\ell}\not\equiv1 \pmod n
+                 \qquad\text{for each prime }\ell\mid\varphi(n),
+\]
+together with the conditions that $a$ is a unit and occurs among the available residues. The full list of candidate residues need not be collapsed to a singleton. A proof for one included primitive residue certifies reachability for the entire list.
+
+In the generic Lean lemma the prime divisor is a variable. The concrete generated module proves that it is one of the primes in the displayed factorization of the group order. Each resulting case then uses an exact modular inequality. No assumption about power-test success is read from the output of the numerical scout.
+
+A direct membership check is essential. A primitive residue discovered by an unrestricted search in $\Z/n\Z$ need not be available from the original word list. The generated proof keeps the exact local input list and verifies membership of the chosen witness, so the resulting Boolean statement can replace the original local obligation without changing the schedule.
+
+\src{\code{records/chunk4/OrderPrimitive.lean}; \code{records/chunk4/render_order_stages.py}; \code{records/chunk4/OrderLargeStages4.lean}}
+
+\topic{Modular order certificates}{The index-two situation at powers of two}
+A group need not admit a primitive residue. The unit group at $2^a$ for $a\ge3$ is the relevant case in the proposed certificate scheme. Suppose $g\in H\le G$ has order $|G|/2$ and there is $h\in H$ outside $\langle g\rangle$. Then $\langle g\rangle$ is a proper subgroup of $H$. Thus $|H|>|G|/2$. Lagrange's theorem implies that a proper subgroup would have index at least two and size at most $|G|/2$. Therefore $H=G$.
+
+For these unit groups the proposed numerical certificate bounds the order of $g$ using two powers. If $M=|G|/2$ is a power of two, then $g^M=1$ and $g^{M/2}\ne1$ force order exactly $M$. This uses the fact that every proper divisor of a positive power of two divides its half.
+
+The generic index-two subgroup lemma is verified in the pilot source. Supplying membership and proving the outside condition at each concrete even stage remain integration tasks. The numerical survey supplies candidates for this route. The full scheduled theorem in the current report still obtains the even stages from the original reachability certificates.
+
+\src{\code{records/chunk4/OrderWitness.lean}; \code{records/chunk4/probe_order_certificates.py}; \code{records/chunk4/order-scout.json}}
+
+\topic{Modular order certificates}{Testing the outside condition modulo eight}
+For $n=2^a$ with $a\ge3$, reduction modulo eight is a homomorphism on unit groups. Every unit modulo eight has order dividing two. The images of all powers of $g$ therefore lie in $\{1,\bar g\}$. If another admissible residue $h$ reduces outside that set, then $h$ cannot belong to the cyclic subgroup generated by $g$ modulo $n$.
+
+For instance, if $\bar g=3$ and $\bar h=5$, repeated powers of 3 modulo eight alternate between 1 and 3. The residue 5 is absent. This obstruction is a statement about a small quotient and can be established without enumerating the larger unit group. When combined with the exact half-order test, it supplies the two hypotheses used by the index-two lemma.
+
+The observation is useful because a generic cyclic-order criterion alone cannot certify this noncyclic situation. The quotient check and the element-order check address different facts. The scout records availability of both witnesses from the original words. A full integration should verify the reduction map and these comparisons in Lean and export the corresponding exact \code{reachesAll} statement. It should preserve the distinction between the proved generic lemma and the numerical search for suitable witnesses.
+
+\src{\code{records/chunk4/probe_order_certificates.py}; \code{records/chunk4/order-scout.json}; \code{records/chunk4/OrderWitness.log}}
+
+\topic{Modular order certificates}{From group generation to positive products}
+The executable starts at the identity and multiplies by listed elements. A group-generation argument may allow inverses. In a finite group this gap can be closed because the inverse of a finite-order element is a nonnegative power of that element. For a primitive element, the cyclic subgroup consists entirely of positive-power iterates together with the identity.
+
+For each target unit $u$, full generation therefore supplies $k\in\N$ with $a^k=u$ in the unit group. Use the natural residue representative of $u$ and the corresponding congruence for $a^k$. The target is below $n$, so reduction modulo $n$ returns it exactly. This point is important in transferring from an equality of unit elements to the predicate over the checker's natural residues.
+
+The proof can now use induction on $k$. The base case is the identity. The induction step applies the predicate's closure under multiplication by the selected residue. The remaining adjustments concern reduction before and after multiplication. Those equalities follow from standard modular arithmetic and are present in the Lean proof.
+
+The argument avoids constructing a long witness table. It proves that any closed predicate contains every unit by using finite group structure, a small set of power tests and the exact input membership relation.
+
+\src{\code{records/chunk4/OrderPrimitive.lean}; \code{records/chunk4/OrderReach529.lean}}
+
+\topic{Modular order certificates}{Returning to the original Boolean}
+The exact reachability characterization takes a predicate $P$ containing 1 and closed under every listed multiplier. To prove the same Boolean under the order method, choose a primitive residue from the original list. Use positive powers to prove that every coprime residue below $n$ satisfies $P$. The reverse implication of the pinned characterization then yields
+\[
+                            \operatorname{reachesAll}(n,gs)=\mathrm{true}.
+\]
+
+This is stronger evidence than a separate claim that the chosen prime-power group happens to be cyclic. It proves the actual program predicate, with the original residue list and order of its entries. A source module using the previous local computation can consume the result once the accompanying arithmetic guards and the matching list identity have been proved.
+
+The revised certificate changes how the theorem is derived. It retains the originally verified work-list specification and its finite invariants, which justify the equivalence used in the final transfer. It removes a particular expensive evaluation from the local arithmetic obligation. A later certificate system could instead validate a different reachability checker, but it would still need an equivalence to the pinned predicate at the call site.
+
+The standard-axiom readback on the reusable lemma verifies that this bridge does not rely on a native assertion.
+
+\src{\code{records/chunk4/OrderPrimitive.log}; \code{records/chunk11/SearchCharacterization.lean}}
+
+\topic{Modular order certificates}{The three modular powers at 529}
+For the worked stage of $q=1{,}444{,}170$, the chosen residue is 171 modulo 529. The unit-group order is
+\[
+             529-23=506=2\cdot11\cdot23 .
+\]
+The three checks in the certificate are
+\[
+ \begin{array}{c|r|r}
+ \ell & 506/\ell & 171^{506/\ell}\bmod529\\\hline
+ 2 & 253 & 528\\
+ 11 & 46 & 399\\
+ 23 & 22 & 116
+ \end{array}
+\]
+Each residue differs from 1. In each concrete instance the Lean source verifies the modular inequality and the relevant prime divisor. It uses the subgroup criterion to establish that 171 generates the full unit group.
+
+The positive-power bridge gives the exact statement \code{reachesAll 529 [171] = true}. As described earlier, 171 comes from the word $[43,127]$ that preserves the prior congruence modulo 2730. Thus this is an example from the observed input to the actual chunk rather than a specially chosen external generator. The alternative proofs preserve the same branch result while using a substantially smaller mathematical description of why every unit is reached.
+
+The three integer calculations are reproducible directly and attach to a compiled source proof. They do not by themselves measure the time required by the kernel or either independent verifier.
+
+\src{\code{records/chunk4/OrderPilot529.lean}; \code{records/chunk4/OrderReach529.lean}; \code{records/chunk4/OrderReach529.log}}
+
+\topic{Modular order certificates}{All thirteen large local statements in chunk 4}
+The ready pilot set includes every local stage in the chunk whose prime-power modulus is at least 289. Each has a single available residue supplying the failed tests at every prime divisor of the group order. The generated declarations have the exact original \code{reachesAll} type with their recorded seed lists. Lean prints the three mathematical axioms for all 13.
+
+\begin{center}\small
+\begin{tabular}{r l}
+\toprule
+Local modulus & Original exceptional moduli\\
+\midrule
+289 & 1,153,110, 1,239,810, 1,335,180, 1,395,870, 1,577,940, 2,002,770\\
+343 & 1,471,470, 1,924,230\\
+361 & 1,288,770, 1,667,820, 1,971,060\\
+529 & 1,221,990, 1,444,170\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The output source was independently regenerated byte for byte. The measured compilation of the thirteen exact statements used 228.60 elapsed seconds and 49.71 recorded CPU seconds with peak resident memory of 2,790,129,664 bytes. That receipt includes imports, elaboration and local machine effects. It does not measure the incremental cost of one test or compare identical import conditions against a separately built baseline.
+
+The pilot supplies replacement proofs for important subgoals of the original certificate. Integrating those replacements requires rebuilding the surrounding field and obtaining fresh checker receipts. The full chunk acceptance reported here refers to the search-based field proof.
+
+\src{\code{records/chunk4/order-large-stages-result.json}; \code{records/chunk4/OrderLargeStages4.json}; \code{records/chunk4/OrderLargeStages4.log}}
+
+\topic{Research continuation}{The numerical survey of chunks 1 through 3}
+The scout applies the order tests to every existing local seed stage for chunks 1, 2 and 3. Separately, it checks the finite arithmetic admissibility relations for the stored words. The survey reports the following counts:
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+Chunk & Local stages & Divisor tests route & Index two route & Power calls\\
+\midrule
+1 & 3,506 & 3,307 & 199 & 7,137\\
+2 & 3,729 & 3,619 & 110 & 7,292\\
+3 & 4,030 & 3,897 & 133 & 8,119\\
+4 & 1,801 & 1,717 & 84 & 3,717\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first three rows total 11,265 local stages. No stage in that data was left without candidates for one of the mathematical routes. The power-call count includes searches among words for a suitable witness. A failed candidate within that search is part of the computational effort. For stages whose unit group is trivial, the prime-divisor condition has no tests.
+
+This is numerical evidence about the recorded lists. It does not count any additional original fields as proved. Formal integration must check the selected arithmetic witnesses, their group-theoretic conditions and the exact reachability types. The survey is useful for prioritizing which bridge will remove the most expensive outstanding local searches.
+
+\src{\code{records/chunk4/order-scout.json}; \code{records/chunk4/probe_order_certificates.py}}
+
+\topic{Research continuation}{What the arithmetic proxy can and cannot predict}
+One arithmetic proxy multiplies the unit count by the number of seed words and sums over stages. It describes the maximum scale of applying the seed set across the unit residues. In chunk 4 the recorded value is 49,554, compared with 3,717 observed power calls in the scout. These operations differ in type and size. An exponentiation uses repeated multiplication, and the cost of kernel normalization depends on the representation and proof path.
+
+A valid resource benchmark must therefore compare exact theorem targets and account for dependencies, compilation and exported proof replay separately. The proxy is useful to identify cases where a closure computation can visit hundreds of intermediate states even with one short word. It is especially informative around 289, 361 and 529 where the state space grows faster than the number of prime divisors of the group order.
+
+The proof method also changes the dependency graph. An order test relies on group-cardinality identities and modular powers. A search certificate may depend on larger reductions in executable traversal. Both methods can still share the characterization that ties them to the pinned Boolean. The final export size and checker behavior need direct measurement on comparable streams with the same roots.
+
+\src{\code{records/chunk4/order-scout.json}; \code{records/chunk4/OrderPrimitive.lean}; \code{records/chunk4/module-timings.csv}}
+
+\topic{Research continuation}{A matched comparison for a subsequent investigation}
+A useful comparison would select the same exact local reachability declarations for both methods, including small, medium and large prime powers and difficult stages with multiple seed words. Both arms should use the same pinned Lean environment, declared root set, input seed list and resident-memory reporting method. Compilation and export should run in fresh, isolated work directories with the shared source pins checked independently.
+
+Record build verdict, axiom set, exported proof bytes and both checker outcomes for each arm. Measure elapsed and CPU time without concurrent large jobs. Repeat in a balanced order if the purpose is to estimate performance rather than demonstrate feasibility. Record failed reductions and the exact remaining obligation for any unsuccessful input. These choices prevent cache effects and different declaration scopes from becoming the main explanation of an apparent improvement.
+
+The first test of practical value is equality of the exact Boolean targets under the same allowed axioms. An expected performance benefit is a hypothesis to be checked against the resulting receipts. The thirteen compiled pilot results establish feasibility at those declarations. They do not supply the observations of the proposed matched experiment.
+
+A whole-schedule comparison comes after this local one. It must rebuild the lifted fallback declarations, the original linked schedule and its quantified consequences before replaying the chosen export roots.
+
+\src{\code{records/chunk4/replay_chunk4.py}; \code{records/chunk4/order-large-stages-result.json}; \code{reproduction/export-matrix.csv}}
+
+\topic{Reproducibility}{Reconstructing the result and navigating two receipt layers}
+The source replay first checks the pinned executables and upstream files, then stages the newly generated modules alongside the previous verified lower-range build. The time-consuming output contains numerical seed proofs, linked proof batches, the final schedule and the export. The reproduction guide gives explicit locations and commands for those dependencies.
+
+The input generator reproduced 92 files byte for byte in a separate working directory. The exact proof exports have their own recorded sizes, hashes and independent verdicts. A regenerated source hash establishes that certificate inputs match. The export receipt establishes which proof stream the checker used. A successful source regeneration cannot substitute for a missing replay result.
+
+For focused inspection, start with \code{LowerGrouped4.log} for types and axioms, use \code{chunk4-result.json} for the four selected export roots and both verifier results, and compare \code{axiom-delta4.json} with the two local consumer readbacks. For the alternative method, the numbered local declarations and their source generator are available separately from the original chunk proof. The public code edition allows these streams to be derived locally from pinned inputs. This is the reproducibility path for an independent reader.
+
+\src{\code{records/chunk4/replay_chunk4.py}; \code{records/chunk4/regenerated4.json}; \code{records/chunk4/axiom-delta4.json}; \code{reproduction/README.md}}
+
+\topic{Conclusion}{What the session establishes and what remains}
+The campaign now has standard-axiom proofs for the original fields from chunk 4 through chunk 14. The last seven closures consist of 3,555 original blocks. The accumulated finite \code{Good2} theorem begins at $2^{20}$ and extends to the original upper cutoff $2^{2500}$. Both independent checkers accepted each new original field at the selected root set.
+
+The resulting conditional Bach and Miller consumers retain four named native-computation axioms, one for each original field 0 through 3. The proof for a new field must still verify its exact schedule, show its own allowed axiom set and survive both export checks. One local reachability proof supplies a useful component without closing an entire field. This is the correct unit of progress for the modular-order work.
+
+The deeper contribution is a replacement path for the algebraic bottleneck. The order method verifies the same executable local search statement while deriving it from finite subgroup structure and a short list of modular powers. The thirteen hardest local cases in chunk 4 show that this strategy is viable at their exact types. The broader integer survey identifies candidate witnesses for the lower scheduled work. Integration, matched resource evaluation and the separately pinned GRH discharge define distinct next gates.
+
+\src{\code{records/lower/campaign-results.json}; \code{records/chunk4/LowerGrouped4.log}; \code{records/chunk4/REPORT.md}}
+
+\clearpage
+\markboth{References}{}
+\begin{thebibliography}{9}
+\bibitem{bach} Bach, E. (1990). Explicit bounds for primality testing and related problems. \emph{Mathematics of Computation, 55}(191), 355--380. \url{https://doi.org/10.1090/S0025-5718-1990-1023756-8}
+\bibitem{miller} Miller, G. L. (1976). Riemann's hypothesis and tests for primality. \emph{Journal of Computer and System Sciences, 13}(3), 300--317. \url{https://doi.org/10.1016/S0022-0000(76)80043-8}
+\bibitem{lls} \emph{lls-grh}. Git revision 649ccd812871bba1c41e7a9783ac267d4bdce574. \url{https://github.com/senamakel/lls-grh/tree/649ccd812871bba1c41e7a9783ac267d4bdce574}
+\bibitem{lean} Lean FRO. \emph{The Lean language reference}, Axioms. \url{https://lean-lang.org/doc/reference/latest/Axioms}
+\bibitem{record} Candler, J., with Uriel. (2026). \emph{FM-06 source, evidence, and verification record}, research checkpoint d080512c3d26d6afec5ddeec2d01955997632b72. \url{https://github.com/nousentllc/riemann-hypothesis/commit/d080512c3d26d6afec5ddeec2d01955997632b72}
+\end{thebibliography}
+\end{document}

@@ -6,6 +6,8 @@ This human–AI research project studies the finite computations in the pinned L
 
 **Earlier chunk 11 checkpoint.** The certificate covers all 711 original blocks. Two moduli, 35,225,190 and 38,798,760, exceeded their exact divisor budgets. Lean proved that the original generator search succeeds at both. Each conditional application now retains eleven native axioms, for chunks 0–10, and its explicit Dirichlet nonvanishing premise. Both export checkers accepted the original finite field. Lean accepted the conditional applications, and verified con-ron identified the first retained native axiom. [Chunk 11 theorem statements](records/chunk11/Closed11.log) · [Axiom differences](records/chunk11/axiom-delta.json)
 
+The full academic reports explain the divisor sieve, certificate construction, replay failures, exact verifier results and the modular-order pilots. [Academic editions, editable sources and packages](reports/README.md#full-academic-reports-for-chunks-410)
+
 ## Research timeline
 
 | Milestone | Evidence |
