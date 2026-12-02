@@ -1,0 +1,350 @@
+{
+  "provider": "507a75d91d131d627b380df4e32f6e9fb21dd067",
+  "group": {
+    "key": "bounded-03",
+    "names": [
+      "GlobalTheory.bhattScholze_coeff",
+      "GlobalTheory.Published.cheb_holds",
+      "GlobalTheory.Published.chebotarevDegreeOne'"
+    ],
+    "project_imports": 348,
+    "selection_sha256": "9fd26ecc10297374f9c61d0b7ccb2035ee71f775029ab85b384e87fdb2563238"
+  },
+  "ordered_targets": [
+    "GlobalTheory.bhattScholze_coeff",
+    "GlobalTheory.Published.cheb_holds",
+    "GlobalTheory.Published.chebotarevDegreeOne'"
+  ],
+  "exact_readback": "GlobalTheory.bhattScholze_coeff :\n  GlobalTheory.Published.BhattScholzeIntegral → GlobalTheory.Published.BhattScholzeCrystallineLattices\n'GlobalTheory.bhattScholze_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]\nGlobalTheory.Published.cheb_holds : GlobalTheory.TwSys.Cheb\n'GlobalTheory.Published.cheb_holds' depends on axioms: [propext, Classical.choice, Quot.sound]\nGlobalTheory.Published.chebotarevDegreeOne' : GlobalTheory.Published.ChebotarevDegreeOne\n'GlobalTheory.Published.chebotarevDegreeOne'' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "previous_bounded": {
+    "log_sha256": "ce87baa94a64950fcb609b6c4033a09391ab1bbdea3cb4998623bebec9994c2d",
+    "host": {
+      "architecture": "x86_64",
+      "kernel": "7.0.0-1020-azure",
+      "image": "20261129.29.1",
+      "runner": "github-hosted",
+      "cpu_count": 4,
+      "memtotal": "MemTotal:       16367500 kB",
+      "nofile": [
+        65536,
+        65536
+      ],
+      "kernel_file_max": "9223372036854775807",
+      "fs_total": 154894188544,
+      "fs_free": 91018862592
+    },
+    "binaries": {
+      "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "sha256": {
+        "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+        "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+        "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+        "con-ron": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+        "leantar": "06d613dffd2a6fd996b095bfd835c2bb720886f9eb7e13ed2adddd7df4507bf3"
+      }
+    },
+    "verified_declarations": 92187,
+    "stream": {
+      "bytes": 875069526,
+      "sha256": "a010770554d52e29bc061ce40c769dc050d511676946c1a88c507bbc3f6caf6b",
+      "roots": {
+        "GlobalTheory.QNorm.hasseNormSt": {
+          "kind": "thm",
+          "type_id": 10340314,
+          "value_id": 10341082
+        },
+        "GlobalTheory.QNorm.landherr_and_landherrSt": {
+          "kind": "thm",
+          "type_id": 10685600,
+          "value_id": 10685608
+        },
+        "GlobalTheory.kudlaSplittingSplitUnitary": {
+          "kind": "thm",
+          "type_id": 15472067,
+          "value_id": 15480904
+        }
+      },
+      "axiom_declarations": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "setup_seconds": 89.072,
+    "stages": {
+      "owner-1": {
+        "wall_seconds": 3.003,
+        "max_rss_bytes": 5311062016,
+        "user_seconds": 1.7474759999999998,
+        "system_seconds": 0.8387479999999999,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 0,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 12,
+        "denied_fd_samples": 1
+      },
+      "owner-2": {
+        "wall_seconds": 2.503,
+        "max_rss_bytes": 5321191424,
+        "user_seconds": 1.615958,
+        "system_seconds": 0.74898,
+        "sampled_process_fds": 11,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 0,
+        "all_samples_max_fds": 11,
+        "readable_fd_samples": 9,
+        "denied_fd_samples": 2
+      },
+      "owner-3": {
+        "wall_seconds": 3.003,
+        "max_rss_bytes": 5377740800,
+        "user_seconds": 2.203744,
+        "system_seconds": 0.777615,
+        "sampled_process_fds": 11,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 4096,
+        "all_samples_max_fds": 11,
+        "readable_fd_samples": 12,
+        "denied_fd_samples": 1
+      },
+      "readback": {
+        "wall_seconds": 3.253,
+        "max_rss_bytes": 7672115200,
+        "user_seconds": 1.8560029999999998,
+        "system_seconds": 1.13539,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 24576,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 12,
+        "denied_fd_samples": 2
+      },
+      "export": {
+        "wall_seconds": 48.539,
+        "max_rss_bytes": 8348434432,
+        "user_seconds": 45.982224,
+        "system_seconds": 2.320684,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 875089920,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 193,
+        "denied_fd_samples": 2
+      },
+      "leanchecker": {
+        "wall_seconds": 263.978,
+        "max_rss_bytes": 1508196352,
+        "user_seconds": 263.219387,
+        "system_seconds": 0.536972,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 28672,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 1055,
+        "denied_fd_samples": 1
+      },
+      "conron": {
+        "wall_seconds": 139.115,
+        "max_rss_bytes": 2431987712,
+        "user_seconds": 234.54626,
+        "system_seconds": 1.791933,
+        "sampled_process_fds": 4,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 40960,
+        "all_samples_max_fds": 4,
+        "readable_fd_samples": 556,
+        "denied_fd_samples": 1
+      }
+    },
+    "setup_disk": {
+      "free": 79233839104,
+      "workload_allocated_bytes": 11304980480
+    },
+    "job": {
+      "wall_seconds": 560.071,
+      "initial_free": 91018862592,
+      "minimum_free": 78358679552,
+      "final_free": 78358757376,
+      "disk_sample_seconds": 0.5,
+      "process_fd_sample_seconds": 0.25
+    },
+    "peak_working_disk_increase_bytes": 12660183040,
+    "max_stage_process_rss_bytes": 8348434432,
+    "export_and_check_seconds": 451.632
+  },
+  "bounded": {
+    "log_sha256": "2fafb2d93eb04e5f43a50d0723cd871cf55a2978cad14c6d3533f49feb262d61",
+    "host": {
+      "architecture": "x86_64",
+      "kernel": "7.0.0-1020-azure",
+      "image": "20261122.23.1",
+      "runner": "github-hosted",
+      "cpu_count": 4,
+      "memtotal": "MemTotal:       16367500 kB",
+      "nofile": [
+        65536,
+        65536
+      ],
+      "kernel_file_max": "9223372036854775807",
+      "fs_total": 154894188544,
+      "fs_free": 90939297792
+    },
+    "binaries": {
+      "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "sha256": {
+        "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+        "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+        "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+        "con-ron": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+        "leantar": "06d613dffd2a6fd996b095bfd835c2bb720886f9eb7e13ed2adddd7df4507bf3"
+      }
+    },
+    "verified_declarations": 93016,
+    "stream": {
+      "bytes": 847680759,
+      "sha256": "92d60bf097be36372216cfdff842a8463f6551c770b796bcd87739a73d890517",
+      "roots": {
+        "GlobalTheory.bhattScholze_coeff": {
+          "kind": "thm",
+          "type_id": 6084112,
+          "value_id": 6095987
+        },
+        "GlobalTheory.Published.chebotarevDegreeOne'": {
+          "kind": "thm",
+          "type_id": 7557995,
+          "value_id": 14949348
+        },
+        "GlobalTheory.Published.cheb_holds": {
+          "kind": "thm",
+          "type_id": 7557997,
+          "value_id": 14949354
+        }
+      },
+      "axiom_declarations": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "setup_seconds": 92.111,
+    "stages": {
+      "owner-1": {
+        "wall_seconds": 21.02,
+        "max_rss_bytes": 5456547840,
+        "user_seconds": 19.831675,
+        "system_seconds": 0.766794,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 8192,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 83,
+        "denied_fd_samples": 2
+      },
+      "owner-2": {
+        "wall_seconds": 4.005,
+        "max_rss_bytes": 5403914240,
+        "user_seconds": 3.144989,
+        "system_seconds": 0.7112229999999999,
+        "sampled_process_fds": 11,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 16384,
+        "all_samples_max_fds": 11,
+        "readable_fd_samples": 15,
+        "denied_fd_samples": 2
+      },
+      "readback": {
+        "wall_seconds": 3.003,
+        "max_rss_bytes": 7686250496,
+        "user_seconds": 1.678662,
+        "system_seconds": 1.016795,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 12288,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 11,
+        "denied_fd_samples": 2
+      },
+      "export": {
+        "wall_seconds": 32.778,
+        "max_rss_bytes": 8362856448,
+        "user_seconds": 30.970565,
+        "system_seconds": 1.758013,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 847691776,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 130,
+        "denied_fd_samples": 2
+      },
+      "leanchecker": {
+        "wall_seconds": 224.204,
+        "max_rss_bytes": 1474609152,
+        "user_seconds": 223.616501,
+        "system_seconds": 0.43496199999999996,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 167936,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 896,
+        "denied_fd_samples": 1
+      },
+      "conron": {
+        "wall_seconds": 119.864,
+        "max_rss_bytes": 2391019520,
+        "user_seconds": 195.558378,
+        "system_seconds": 1.410872,
+        "sampled_process_fds": 4,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 12288,
+        "all_samples_max_fds": 4,
+        "readable_fd_samples": 479,
+        "denied_fd_samples": 1
+      }
+    },
+    "setup_disk": {
+      "free": 79107158016,
+      "workload_allocated_bytes": 11352158208
+    },
+    "job": {
+      "wall_seconds": 500.926,
+      "initial_free": 90939297792,
+      "minimum_free": 78259253248,
+      "final_free": 78259273728,
+      "disk_sample_seconds": 0.5,
+      "process_fd_sample_seconds": 0.25
+    },
+    "peak_working_disk_increase_bytes": 12680044544,
+    "max_stage_process_rss_bytes": 8362856448,
+    "export_and_check_seconds": 376.846
+  },
+  "source_sha256": {
+    "Development.AbelianVarietyTheory.Proofs.InertiaEigenvalues.BhattScholzeCoefficientsOfPadicIntLattices": "42e534e18b7ec06cd22777ede44c4e81d3ffc2eb2a541439c1cb075394995b41",
+    "Development.AbelianVarietyTheory.Proofs.InertiaEigenvalues.ChebotarevDegreeOne": "591c1de55a8e68f07d8739d4b39d294e0e9967bb0fbb883996ce4a223b7e2314"
+  },
+  "coverage": {
+    "schedule_total": 25,
+    "scheduled_checked_names": [
+      "GlobalTheory.BrauerZero.brauerDegreeZero",
+      "GlobalTheory.LogDerOneProof.logDerOne_holds",
+      "GlobalTheory.Published.GrothendieckDeformation.grothendieckMessing",
+      "GlobalTheory.Published.cheb_holds",
+      "GlobalTheory.Published.chebotarevDegreeOne'",
+      "GlobalTheory.Published.grothendieckDeformation_of_lifting",
+      "GlobalTheory.QNorm.hasseNormSt",
+      "GlobalTheory.QNorm.landherr_and_landherrSt",
+      "GlobalTheory.bhattScholze_coeff",
+      "GlobalTheory.kudlaSplittingSplitUnitary",
+      "GlobalTheory.metaplecticRepresentation_holds",
+      "PositivityTheory.Stage1.PM.realMetaplecticRepresentation"
+    ],
+    "independently_checked_outside_schedule": [
+      "UpperTheory.Lit.linnik"
+    ],
+    "next_scheduled_group": "bounded-04"
+  },
+  "terminal_acceptance": {
+    "leanchecker": true,
+    "con-ron --verified": true
+  }
+}
