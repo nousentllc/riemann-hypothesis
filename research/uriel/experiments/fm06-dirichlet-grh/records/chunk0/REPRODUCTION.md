@@ -10,7 +10,7 @@ provides the hashing helper used by the replay scripts.
 Run from this record directory with an absolute directory for the existing
 Lean binaries (`lean_bin`) and an absolute path to the built pinned LLS
 checkout (`lls_checkout`). The scratch directory holds the exports, which
-are roughly 270 MB each.
+can occupy several hundred megabytes each.
 
 ```bash
 record="$(pwd)"
@@ -281,3 +281,52 @@ The linked export checks 301 original blocks, comprising 300 new blocks
 and the previously verified frontier. Its stream audit lists the six selected
 proofs. The link audit identifies the supporting proof bodies of each
 segment and the frontier reduction in the same stream.
+
+
+## Certify the 420 original blocks and replay the composed prefix through 49,169
+
+Build the supporting modules and the previous compositions, including
+the verified frontier, using the preceding commands. The compact build
+through 1,024 must also have produced `Chunk0AlternateLow.olean`. Use the output
+directories of those builds as support paths. This run exports eight
+proofs together. Six concern the new segment and two compose it with
+the prefix through 32,803.
+
+Use the published, default-generated `$scratch/segment` before any
+directory with the historical all-mask module. Lean resolves module
+names by search-path order. Both versions prove the same local statement
+at 1,038, and only the published order-certificate version fits the
+recorded verified con-ron reduction limit in this export.
+
+```bash
+python3 -B "$record/generate_chunk0.py" "$records" "$scratch/eighth-slice" \
+  --lo 32803 --hi 49169 --module-prefix Chunk0After32803 \
+  > "$scratch/eighth-slice-generation.json"
+
+python3 -B "$record/generate_chunk0.py" "$records" "$scratch/eighth-survey" \
+  --lo 32803 --hi 49169 --survey-only --baseline-csv-dir "$record/claude/survey"
+
+python3 -B "$record/replay_segment.py" "$scratch" "$scratch/low" "$scratch/eighth-slice" \
+  "$scratch/eighth-receipts" --bin "$lean_bin" --lls "$lls_checkout" \
+  --support "$scratch/segment" --support "$scratch/next-slice" \
+  --support "$scratch/third-slice" --support "$scratch/fourth-slice" \
+  --support "$scratch/fifth-slice" --support "$scratch/sixth-slice" \
+  --support "$scratch/seventh-slice" --support "$scratch/frontier-32803-link" \
+  --support "$scratch/even-order" --support "$scratch/compact-low" \
+  --module-prefix Chunk0After32803 --jobs 2 --conron-jobs 2 \
+  --composition-file "$record/Chunk0EighthComposition.lean" \
+  --export-root FM06.Chunk0.chunk0_iff_tail49169 \
+  --export-root FM06.Chunk0.good2_below49169
+
+python3 -B "$record/audit_stream.py" "$scratch/eighth-slice/chunk0_segment.ndjson" \
+  "$scratch/eighth-receipts/export_segment.json"
+```
+
+Compare the regenerated inputs with `eighth-slice/regeneration.json`
+and the export with the exact SHA-256 in
+`evidence/eighth-slice/export_segment.json`. The source build prints the
+theorem types and axiom closures for both the direct link and the
+composition with the compact proof below 1,024. The stream audit identifies
+all eight proof bodies and the three serialized axioms. The checker receipts
+record exit status and wall time, and the verified con-ron log records the
+final declaration count for this same stream.

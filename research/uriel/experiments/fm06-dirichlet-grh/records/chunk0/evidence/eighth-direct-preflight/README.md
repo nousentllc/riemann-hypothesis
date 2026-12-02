@@ -1,0 +1,1 @@
+The direct composition built and exported with the original low-range proof. The Lean export replay was deliberately stopped when the compact run began. The -15 exit records SIGTERM. The direct export has no checker verdict. Verified con-ron did not start on this stream. Both terminal verdicts for the compact composition are in ../eighth-slice/.

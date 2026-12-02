@@ -4,18 +4,16 @@
 
 [Academic editions and reproducibility packages](../../reports/README.md#full-academic-reports-for-chunk-0)
 
-Lean composed **5,147 original blocks** and proved `LLS.Good2 q` for
-`3 ≤ q < 32803` with only `propext`, `Classical.choice` and `Quot.sound`.
-Both export checkers accepted the combined **301-block** proof for
-`[24580,32803)`. It joins 300 newly certified blocks in `[24580,32771)`
-with the previously verified block `[32771,32803)`.
-Both checkers also accepted the compact proof through 1,024 and the
-22-block disjoint certificate in `[123861,126539)`. Verified con-ron
-completed the separate direct Darwin replay of Claude's proof through 1,024.
+Lean composed **5,567 original blocks** and proved `LLS.Good2 q` for
+`3 ≤ q < 49169` with only `propext`, `Classical.choice` and `Quot.sound`.
+Both export checkers accepted the eight-root proof, which includes all
+420 original blocks in `[32803,49169)` and the two composed prefix theorems.
+The 22-block certificate in `[123861,126539)` also passed both checkers
+in an earlier disjoint run.
 
-The current original recurrence starts at 32,803 with fuel 125922.
-It has 1,432 original blocks. The disjoint certificate covers 22 of them,
-leaving 1,410 blocks still requiring proofs.
+The original recurrence now starts at 49,169 with fuel 125502.
+Its tail contains 1,012 original blocks, including the 22 already
+verified disjoint blocks. There are 990 open block proofs.
 
 ## Research question
 
@@ -527,6 +525,59 @@ checkChunk 1024 10 3 (2 ^ 17) = true ↔ go 1024 10 (2 ^ 17) 125922 32803 = true
 
 [Composition and axioms](evidence/seventh-composition/Chunk0SeventhComposition.log)
 
+## The 420-block segment and the composed export through 49,169
+
+The original widths range from 32 to 47. The first block is
+`[32803,32835)` and the last is `[49122,49169)`. There are 18 cutoff
+families, with cutoffs 216 through 233. There are 363 pointwise generation
+cases. Shared lower budgets add 33,670, 35,040, 38,160 and 45,696, giving
+367 cases. The local witnesses comprise 1,531 masks, 188 modular-order
+tests and seven checkpointed masks. Regeneration reproduced all 21
+generated source and input files, including generation metadata.
+
+The two largest local factors are `11^3 = 1331` at 39,930 and
+`37^2 = 1369` at 41,070. Both CRT steps use the one-letter prime word
+`[61]`, which is 1 modulo the accumulated factor 30. At 1,331,
+the unit order is 1,210 and the three proper-order control residues
+for its prime divisors 2, 5 and 11 are 1,330, 124 and 727. At 1,369,
+the unit order is 1,332 and the controls for 2, 3 and 37 are 1,368,
+787 and 149. Lean checks the local reachability proofs and their
+use in the corresponding generator cases.
+[Exact schedules and witnesses](eighth-slice/)
+
+The export selects six roots for the new interval and two more for
+the composed prefix. The export uses the previously verified compact
+proof through 1,024 and the same interval proofs above it. Lean also
+built the direct link to the preceding prefix with the same types
+and axiom closures. The direct export was superseded by the compact
+export after its Lean checker was deliberately stopped. The exported
+composition theorems establish `LLS.Good2 q` throughout
+`[3,49169)` and the following equivalence for the original checker.
+
+```lean
+checkChunk 1024 10 3 (2 ^ 17) = true ↔ go 1024 10 (2 ^ 17) 125502 49169 = true
+```
+
+Both checkers accepted the same 360,573,364-byte stream.
+Lean replay took 454.811 seconds. Verified con-ron accepted
+117,127 declarations in 1,004.233 seconds with
+two workers. The stream SHA-256 is
+`3663d7dcc4fe2e6b181ef5ebf7f572044b52b9d11221ca147b3f1c4fa1715b17`. The serialized axiom inventory is the standard three.
+The link audit identifies the compact prefix theorems through 1,024,
+their composition through 32,803, and both large-factor order proofs
+in the same stream.
+[Proof types, axiom inventory, and checker receipts](evidence/eighth-slice/) ·
+[Direct composition preflight](evidence/eighth-direct-preflight/)
+
+The first compact export loaded an earlier all-mask module for the
+original singleton block containing 1,038. Lean accepted the stream,
+and verified con-ron exhausted reduction fuel at
+`FM06.Lower.C0.Q1038.level1038._proof_1_2`. The module search path
+gave historical support precedence over the published CRT build.
+The replay was rebuilt with the published order certificate first.
+The final stream contains `FM06.OrderWitness.reaches_Q1038_N173`.
+[Failed replay and import-precedence evidence](evidence/eighth-shadowed-module/)
+
 ## Suggested batches for the remaining original schedule
 
 The bounds below are original schedule endpoints. The exception counts
@@ -536,13 +587,12 @@ enter the final assembly once its preceding intervals are linked.
 
 | Interval | Original blocks | Pointwise generation cases | Evidence |
 | --- | ---: | ---: | --- |
-| `[32803,49169)` | 420 | 363 | Open |
 | `[49169,65595)` | 298 | 339 | Open |
 | `[65595,98385)` | 418 | 545 | Open |
 | `[98385,123861)` | 237 | 297 | Open |
 | `[123861,126539)` | 22 | 28 | Verified disjoint certificate |
 | `[126539,131072)` | 37 | 40 | Open |
 
-The open intervals contain 1,410 original blocks and 1,584 pointwise
-generator cases. The next interval `[32803,49169)` contains 420 original
-blocks and 363 pointwise cases.
+The open intervals contain 990 original blocks and 1,221 pointwise
+generator cases. The next interval `[49169,65595)` contains 298 original
+blocks and 339 pointwise cases.

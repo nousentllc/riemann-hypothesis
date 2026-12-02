@@ -1,0 +1,1 @@
+The initial compact export loaded a historical all-mask Chunk0Lift00 module before the published order-certificate module. Lean accepted that stream. Verified con-ron stopped on the older proof for modulus 1038. The final replay gives the published module precedence and audits its order proof in the corrected export.

@@ -41,6 +41,8 @@ def main():
                         help="Build and export this linked segment after compiling the generated segment.")
     parser.add_argument("--composition-only", action="store_true")
     parser.add_argument("--composition-file", type=Path)
+    parser.add_argument("--export-root", action="append", default=[],
+                        help="Include an additional qualified theorem name in the export.")
     parser.add_argument("--order-probe-only", action="store_true")
     parser.add_argument("--module-prefix", default="Chunk0")
     parser.add_argument("--join-prefix", action="store_true")
@@ -49,6 +51,8 @@ def main():
         parser.error("--join-prefix requires --module-prefix Chunk0Mid")
     if args.linked_segment and (args.join_prefix or args.build_only):
         parser.error("--linked-segment requires its own export")
+    if args.composition_file and not args.composition_only and (args.build_only or args.linked_segment or args.join_prefix):
+        parser.error("--composition-file requires its own export or --composition-only")
     workspace = args.workspace.resolve()
     stretch = args.stretch.resolve()
     build = args.build.resolve()
@@ -176,8 +180,13 @@ def main():
             "prefix_blockOK", "go_prefix", "go_prefix_neg",
             "checkChunk_clipped_false", "chunk0_iff_tail",
         )]
+    if args.composition_file:
+        source = args.composition_file.resolve()
+        shutil.copyfile(source, build / source.name)
+        module = source.stem
+        build_module(module)
     export = build / "chunk0_segment.ndjson"
-    receipt = run("export_segment", "leanexport", module, "--", *roots, output=export)
+    receipt = run("export_segment", "leanexport", module, "--", *roots, *args.export_root, output=export)
     (receipts / "stream-audit.json").write_text(json.dumps(inspect(export, receipt), indent=2) + "\n")
     run("leanchecker_segment", "leanchecker", "--from-export", export.name)
     run("conron_segment", "con-ron", "--verified", f"--jobs={args.conron_jobs}",
