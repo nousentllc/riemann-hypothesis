@@ -731,12 +731,11 @@ stream. Verified con-ron independently installs and checks
 its declarations. This procedure tests different implementations
 against a common encoded theorem.
 
-Verified con-ron accepted 347,891 declarations on the 1,010,030,680-byte combined export in 22,208.648 seconds. The serialized inventory contains exactly the three standard axioms. The independent Lean export checker is running on the identical stream. Its terminal result remains open at this edition's cutoff. The earlier concurrent attempt ended before either checker returned a verdict.
+The combined conditional export has 1,010,030,680 bytes. Lean accepted it in 3515.436 seconds. Verified con-ron accepted 347,891 declarations in 22208.648 seconds. Its serialized axiom inventory contains exactly the three standard axioms. The stream contains the original chunk 0 proof and the new replacements for chunks 1 through 3. An earlier concurrent attempt ended after con-ron reported 251,000 of 346,646 records. Neither kernel issued a verdict in that attempt. The reported acceptance times belong to sequential replays, each starting at the beginning of the identical export. The macOS process counters give lower bounds of 15,571.988 core-seconds for con-ron and 3,027.190 for Lean. The record gives the last observation before each process exited.
 
 The wall times describe the local execution. Multiple builds
 and replays overlapped, with worker counts recorded in the
-receipts. The streams retain common imported declarations
-and carry distinct local proof subsets. Consequently, the
+receipts. The original conditional export contained 598,805,484 bytes. The joined proof stream adds 411,225,196 bytes across its selected roots. Both totals include shared imported declarations. Consequently, the
 observed wall times measure the cost of those concrete
 runs. A meaningful comparison of certificate representations
 would hold worker allocation, toolchain, root selection and

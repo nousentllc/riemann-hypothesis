@@ -65,7 +65,7 @@ two checkers. It also reproduces the conditional axiom substitution.
 
 ## Read the receipts
 
-The [matrix](export-matrix.csv) records 52 historical exports by hash, size, checker disposition and observed runtime. The earlier conditional streams retain explicitly recorded native axioms. Lean accepted them relative to those axioms, and verified con-ron declined them. Verified con-ron accepted the new joined conditional proof under the three standard axioms. The Lean export replay remains open. [Joined proof receipts](../records/remaining/evidence/consumers/)
+The [matrix](export-matrix.csv) records 52 historical exports by hash, size, checker disposition and observed runtime. The earlier conditional streams retain explicitly recorded native axioms. Lean accepted them relative to those axioms, and verified con-ron declined them. Both checkers accepted the latest joined conditional proof under the three standard axioms. [Joined proof receipts](../records/remaining/evidence/consumers/)
 
 When a local export matches the historical bytes, save it as `TARGET.log` in a separate directory and use the hash-enforcing checker driver. The source drivers can independently check newly generated exports. Full transitive declaration streams are generated from the pinned dependencies and are outside this public snapshot.
 

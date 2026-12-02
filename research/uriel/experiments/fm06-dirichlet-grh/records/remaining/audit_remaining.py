@@ -155,6 +155,13 @@ def audit(root):
             consumer,data,[f"FM06.FinalFinite.{n}" for n in ("bach","miller","finite")],
             CONSUMER_SUPPORT,
         )
+        baseline = root.parent / "baseline/evidence/proof-exports.json"
+        if baseline.is_file():
+            original, = [r for r in read(baseline) if r["target"] == "LLS conditional finals"]
+            assert original["leanchecker"] == "passed" and original["con_ron"] == "Declined: native axiom"
+            report["stream_size_comparison"] = dict(original_sha256=original["sha256"],
+                original_bytes=original["bytes"], joined_bytes=data["bytes"],
+                additional_bytes=data["bytes"]-original["bytes"])
     interrupted=root/"evidence/interrupted-combined"
     if interrupted.exists():
         snap=read(interrupted/"interruption.json")

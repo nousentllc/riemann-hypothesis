@@ -187,3 +187,27 @@ to obtain nanoseconds. The summary rounds down to milliseconds. The last
 pre-exit sample need not capture all final work. Report the accumulated
 CPU time and lifetime peak footprint as observed lower bounds. Wall time
 comes from the replay driver. The observer has no role in proof checking.
+
+## Checking streams with the repository driver
+
+The export catalogue records the file names produced by the generators.
+For the five exports in this study, it also accepts the earlier catalogue
+names when the generated name is absent. Both paths enforce the recorded
+file size, SHA-256 and checker binary hash before starting a replay.
+
+From the FM-06 track directory, the following command checks the 18 local
+index-two control theorems using their generated stream. Set `control_dir`
+to the directory containing `half-order.ndjson` and use a fresh receipt directory.
+
+```sh
+python3 reproduction/check_exports.py --exports "$control_dir" --bin "$lean_bin" \
+  --out "$scratch/catalog-control" --target remaining-half-order
+```
+
+In the recorded catalogue test, both kernels accepted the generated name.
+Lean also accepted the same bytes presented under the earlier name
+`remaining-half-order.log`. The two tests have separate
+[checker receipts](evidence/export-driver/). For the joined proof, select
+`conditional-standard` and point `--exports` to the directory containing
+`remaining-consumers.ndjson`. The catalogue driver uses one con-ron worker.
+The measured joined replay used three, as recorded in the dedicated driver receipt.

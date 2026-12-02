@@ -136,7 +136,7 @@
       ]
     }
   },
-  "consumer_replay": "con-ron accepted; leanchecker pending",
+  "consumer_replay": "accepted",
   "dependency_sources": {
     "artifacts": {
       "LLS": {
@@ -191,6 +191,19 @@
     "bytes": 1010030680,
     "sha256": "257c937e031e15f7eea5664721fac0bb2b1b93fb25c0c48fa7dffb48e80bf651"
   },
+  "consumer_stream": {
+    "bytes": 1010030680,
+    "sha256": "257c937e031e15f7eea5664721fac0bb2b1b93fb25c0c48fa7dffb48e80bf651",
+    "lean": 3515.436,
+    "conron": 22208.648,
+    "declarations": 347891
+  },
+  "stream_size_comparison": {
+    "original_sha256": "94c2d91143e2077b59ddfef170e542ec55fa55d3fd6357e78efd9bbc9e7644a8",
+    "original_bytes": 598805484,
+    "joined_bytes": 1010030680,
+    "additional_bytes": 411225196
+  },
   "common_progress_record": {
     "record": 251000,
     "declaration": "theorem FM06.LowerSum3_370.s_278_46._proof_1_1",
@@ -207,6 +220,15 @@
       "observed_peak_footprint_bytes_lower_bound": 36832406072,
       "wall_seconds": 22208.648,
       "last_sample_to_terminal_approx_seconds": 2.648
+    },
+    "leanchecker": {
+      "samples": 702,
+      "first_observation_epoch": 1796221450,
+      "last_observation_epoch": 1796224961,
+      "observed_cpu_milliseconds_lower_bound": 3027190,
+      "observed_peak_footprint_bytes_lower_bound": 10553401456,
+      "wall_seconds": 3515.436,
+      "last_sample_to_terminal_approx_seconds": 2.436
     }
   },
   "provider_interface": {

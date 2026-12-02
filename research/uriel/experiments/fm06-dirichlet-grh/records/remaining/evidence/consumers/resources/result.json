@@ -2,7 +2,7 @@
   "timebase_numer": 125,
   "timebase_denom": 3,
   "poll_seconds": 5,
-  "sample_series_sha256": "285843b47b5f4d42c73c20e4c87d9cc96e662e3c661327097a196f429c8572c6",
+  "sample_series_sha256": "142b2184eb046e17f21862a784c8f2567bc808058a1376328273ce413c59721d",
   "checkers": {
     "con-ron": {
       "samples": 2466,
@@ -12,6 +12,15 @@
       "observed_peak_footprint_bytes_lower_bound": 36832406072,
       "wall_seconds": 22208.648,
       "last_sample_to_terminal_approx_seconds": 2.648
+    },
+    "leanchecker": {
+      "samples": 702,
+      "first_observation_epoch": 1796221450,
+      "last_observation_epoch": 1796224961,
+      "observed_cpu_milliseconds_lower_bound": 3027190,
+      "observed_peak_footprint_bytes_lower_bound": 10553401456,
+      "wall_seconds": 3515.436,
+      "last_sample_to_terminal_approx_seconds": 2.436
     }
   },
   "scope": "Core time sums process user and system time across threads. The last pre-exit samples bound the final CPU time and lifetime memory high-water mark from below."

@@ -18,7 +18,7 @@ def checksum(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--exports", type=Path, required=True, help="Directory holding local TARGET.log files")
+    parser.add_argument("--exports", type=Path, required=True, help="Directory holding the streams named in exports.json")
     parser.add_argument("--bin", type=Path, required=True, help="Pinned Darwin Lean 4.36.0 bin directory")
     parser.add_argument("--out", type=Path, required=True, help="New receipt directory")
     parser.add_argument("--target", action="append", help="Default: every export in exports.json")
@@ -39,6 +39,8 @@ def main():
     all_match = True
     for target in targets:
         export = args.exports / target["file"]
+        if not export.exists() and "legacy_file" in target:
+            export = args.exports / target["legacy_file"]
         if export.stat().st_size != target["bytes"] or checksum(export) != target["sha256"]:
             raise ValueError(f"Export differs from archived evidence: {target['id']}")
         for checker in checkers:
