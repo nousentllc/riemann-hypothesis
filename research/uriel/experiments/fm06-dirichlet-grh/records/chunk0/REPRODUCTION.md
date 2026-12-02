@@ -8,8 +8,9 @@ Use a built LLS checkout with the pinned packages, Lean command-line tools,
 provides the hashing helper used by the replay scripts.
 
 For the archived checkpoint, `python3 -B audit_checkpoint.py` recomputes
-the original-block census and reconciles 13 paired export receipts with
-their proof-root inventories, log digests and export matrix. This audit
+the original-block census and reconciles 14 paired export receipts with
+their proof-root inventories, log digests and export matrix. It also audits the
+separate conditional export and its native-axiom refusal. This audit
 uses archived data. The commands below rebuild and check the actual
 proof streams.
 
@@ -452,3 +453,94 @@ proof-structure comparison, also generate the same interval and
 module prefix into a separate directory without `--reuse-even-probes`.
 Compare the resulting digests with `eleventh-slice/proof-selection.json`.
 The recorded default build stopped before export.
+
+## Close the original chunk-0 equality
+
+Keep the prior compositions in the individual build directories used
+above. In particular, `third-slice` must contain `Chunk0ThirdComposition`,
+`fourth-slice` must contain `Chunk0FourthComposition`, and
+`frontier-32803-link` must contain `Chunk0Frontier32803Segment`. Put the
+verified order-based `segment` ahead of any historical all-mask directory.
+The `eighth-slice` directory must resolve the published compact
+`Chunk0EighthComposition`. If keeping the direct composition in a
+separate directory, give the compact build directory precedence.
+
+```bash
+python3 -B "$record/generate_chunk0.py" "$records" "$scratch/twelfth-slice" \
+  --lo 126539 --hi 131072 --module-prefix Chunk0After126539 \
+  > "$scratch/twelfth-generation.json"
+
+python3 -B "$record/generate_chunk0.py" "$records" "$scratch/twelfth-survey" \
+  --lo 126539 --hi 131072 --survey-only --baseline-csv-dir "$record/claude/survey"
+
+supports=()
+for directory in eleventh-slice dense tenth-slice ninth-slice eighth-slice \
+    next-slice third-slice fourth-slice fifth-slice sixth-slice seventh-slice \
+    frontier-32803-link even-order segment compact-low; do
+  supports+=(--support "$scratch/$directory")
+done
+
+proof_support=()
+for theorem in \
+    FM06.Chunk0.chunk0_iff_tail126539 \
+    FM06.Chunk0.chunk0_iff_tail123861 \
+    FM06.Chunk0.chunk0_iff_tail98385 \
+    FM06.Chunk0.Alternate.chunk0_iff_tail1024 \
+    FM06.Chunk0.chunk0_iff_tail \
+    FM06.Chunk0.compact_iff_tail32803 \
+    FM06.Chunk0.prefix_blockOK \
+    FM06.Lower.C0.Chunk0Dense.peel_tail \
+    FM06.OrderWitness.reaches_Q1038_N173 \
+    FM06.Chunk0.EvenProbe.Q107520.fallback; do
+  proof_support+=(--support-proof "$theorem")
+done
+
+python3 -B "$record/replay_segment.py" "$scratch" "$scratch/low" "$scratch/twelfth-slice" \
+  "$scratch/twelfth-receipts" --bin "$lean_bin" --lls "$lls_checkout" \
+  "${supports[@]}" --module-prefix Chunk0After126539 --jobs 2 --conron-jobs 2 --parallel-checkers \
+  --composition-file "$record/Chunk0Closure.lean" \
+  --export-root FM06.Chunk0.chunk0_checked \
+  --export-root FM06.Chunk0.good2_below131072 "${proof_support[@]}"
+
+python3 -B "$record/audit_stream.py" "$scratch/twelfth-slice/chunk0_segment.ndjson" \
+  "$scratch/twelfth-receipts/export_segment.json" "${proof_support[@]}"
+```
+
+The independent local-enumeration control checks all 212 witness
+stages and runs a negative control at the largest factor. Run
+
+```bash
+python3 -B "$record/audit_tail_words.py" "$scratch/twelfth-slice/Chunk0After126539Lift00.json"
+```
+
+Compare regeneration digests with `twelfth-slice/regeneration.json`. The
+two closure roots prove the original Boolean equality and its quantified
+soundness. The other six roots certify the final tranche. Compare the
+stream digest when reproducing with the recorded trust base, support
+proofs and exporter. When bytes differ, check the selected proof bodies,
+record the new hash and obtain both terminal verdicts for that stream.
+
+## Substitute the certificate into conditional Bach and Miller
+
+Prepare the published chunks 4–14 source builds in the main
+[reproduction guide](../../reproduction/README.md#certificate-replay).
+The chunk 4 build supplies `LowerConsumers4.olean` for the same-session
+before/after audit and `LowerGrouped4.olean` for the finite join. Use the
+same absolute build directories as in that guide. With the previous
+shell variables still set, run
+
+```bash
+python3 -B "$record/replay_consumers.py" "$scratch/chunk0-consumers" \
+  --bin "$lean_bin" --lls "$lls_checkout" \
+  --support "$scratch/twelfth-slice" --support "$scratch/low" "${supports[@]}" \
+  --support /tmp/fm06-public-chunk4 --support "$FM06_LOWER_BUILD" \
+  --support "$FM06_CHUNK11_BUILD" --support "$FM06_CHUNK12_BUILD" \
+  --support "$FM06_CHUNK13_BUILD" --support "$FM06_CHUNK14_BUILD"
+```
+
+This driver checks the exact old and new axiom sets, exports both
+conditional declarations, and checks the serialized axiom inventory.
+Verified con-ron must decline at the first remaining native axiom
+(chunk 1, exit 2). The Lean default kernel checks the proof relative to
+the declared axioms. The chunk 0 stream above expects exit 0 from both
+checkers.

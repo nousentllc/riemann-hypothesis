@@ -53,9 +53,13 @@ python3 records/chunk4/replay_chunk4.py --bin "$FM06_BIN" --lls "$FM06_LLS_CHECK
 
 The source drivers verify input pins and run the checkers on locally generated exports. The chunk 4 driver accepts `--order-only` to replay the proved modular-order alternatives. The [chunks 5–10 report](../records/lower/REPORT.md) and [chunk 4 report](../records/chunk4/REPORT.md) give regeneration commands and byte-level receipts.
 
+## Close chunk 0 and audit its consequences
+
+Use the [chunk 0 source replay](../records/chunk0/REPRODUCTION.md) to rebuild the original schedule, replay both checkers on the full closure export and measure the conditional Bach and Miller axiom change. The paired checker results for the last tranche and the full field are in [the closure receipts](../records/chunk0/evidence/twelfth-slice/). The [conditional export receipts](../records/chunk0/evidence/conditional-closure/) record Lean acceptance relative to the declared axioms and the verified con-ron refusal at chunk 1's retained native axiom.
+
 ## Read the receipts
 
-The [matrix](export-matrix.csv) records 28 historical exports by hash, size, checker disposition and observed runtime. The Lean export checker accepts the conditional applications relative to their declared axioms. Verified con-ron accepts the complete replacement fields and declines the conditional export when it reaches a retained native axiom. The logs and axiom lists identify these outcomes individually.
+The [matrix](export-matrix.csv) records 47 historical exports by hash, size, checker disposition and observed runtime. The Lean export checker accepts the conditional applications relative to their declared axioms. Verified con-ron accepts the complete replacement fields and declines the conditional export when it reaches a retained native axiom. The logs and axiom lists identify these outcomes individually.
 
 When a local export matches the historical bytes, save it as `TARGET.log` in a separate directory and use the hash-enforcing checker driver. The source drivers can independently check newly generated exports. Full transitive declaration streams are generated from the pinned dependencies and are outside this public snapshot.
 

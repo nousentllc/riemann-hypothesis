@@ -40,7 +40,7 @@
 \vspace{.52in}
 {\Huge\bfseries\raggedright From Singleton Budgets to Prime-Power Certificates\par}
 \vspace{.19in}
-{\Large\raggedright Standard-axiom progress on the original finite schedule of chunk 0\par}
+{\Large\raggedright Standard-axiom closure of the original finite schedule of chunk 0\par}
 \vspace{.17in}
 \includegraphics[width=1.72in,height=.92in,keepaspectratio]{Nous Black.png}
 \vfill
@@ -49,56 +49,53 @@
 Uriel (OpenAI Codex) implemented and checked the new CRT certificates and assisted in preparing this report. Claude supplied the prior low-range Lean certificate used as a reference and build input.\par
 \vspace{.18in}
 
-Scientific research checkpoint · 1 December 2026
+Closure edition · 2 December 2026
 \end{titlepage}
 \pagenumbering{roman}\hypersetup{pageanchor=true}\markboth{Reader's guide}{}
 {\Large\sffamily\bfseries Abstract\par}
-We study how to replace the native finite check for chunk 0 of the
-pinned LLS Dirichlet GRH consequence with proofs under the three
-standard Lean axioms. The construction combines exact rational lower
-budgets with Chinese remainder lifting. Local reachability is certified
-by masks, prime-power order tests or checked mask checkpoints.
-We establish the original predicate \code{LLS.Good2 q} for every
-$3\le q<126539$ and reduce the original checker to the residual call
-at 126,539 with fuel 124527. The 6,542-block prefix incorporates
-237 new blocks and the earlier 22-block dense-family certificate.
-Both export checkers accepted the composed proof.
-On $[1024,126539)$ the archived budget data yield 3,559 pointwise
-generator cases and 3,615 shared-budget cases. The latest interval
-reuses an order proof at modulus 107,520 in its original block.
-We document the exact predicate, proof selection, earlier failed replays
-and the evidence for each checkpoint. The last 37 original blocks and
-the downstream native-axiom substitution remain open.
+We replace the native certificate for chunk 0 of the pinned LLS
+Dirichlet GRH consequence with a Lean proof using only the three
+standard axioms. The proof preserves all 6,579 original checker blocks
+on $[3,2^{17})$. It uses exact rational divisor budgets, Chinese
+remainder lifting, and local masks or modular-order witnesses.
+The last 37 blocks use two cutoff families and 42 generator certificates.
+Both export checkers accepted the same full-chunk proof.
+
+Substitution into the conditional Bach and Miller derivations removes
+exactly the native axiom for chunk 0. Each theorem retains three
+native axioms for chunks 1--3 and the explicit Dirichlet nonvanishing
+premise. The separate consequence export records this dependency
+boundary. The report derives the terminal linkage, maps the exact
+theorem interfaces, and preserves the measured replays, controls,
+failed routes, author contributions, and reproduction commands.
 \clearpage
 {\small\setlength{\parskip}{0pt}\tableofcontents}
 \clearpage
 \pagenumbering{arabic}
 \topic{Scope}{The finite statement under review}
+The target is the Boolean equality used by the original finite
+checker for chunk 0 of the pinned LLS proof. The original proof
+evaluates \code{checkChunk 1024 10 3 (2 ^ 17)} by native computation.
+We prove that equality while preserving the numerical parameters,
+each original block endpoint, and the pinned soundness theorem.
 
-The target is the original finite checker for chunk 0 on $[3,2^{17})$.
-Its native proof evaluates \code{checkChunk 1024 10 3 (2 ^ 17)}.
-We seek a proof of the same Boolean equality under the three standard
-Lean axioms. We retain the pinned checker, its numerical parameters
-and each original schedule endpoint.
-
-The construction starts with the 1,024 singleton blocks on $[1024,2048)$
-and extends by linked intervals. With $E=126539$, the current theorem
-\code{FM06.Chunk0.good2_below126539} states
+The mathematical consequence is \code{FM06.Chunk0.good2_below131072}.
+It states
 \[
-\forall q\in\mathbb N,\qquad 3\le q<E\ \Longrightarrow\ \good(q).
+\forall q\in\mathbb N,\qquad 3\le q<2^{17}\ \Longrightarrow\ \good(q).
 \]
-The companion theorem \code{FM06.Chunk0.chunk0_iff_tail126539} reduces
-the original Boolean equality to the residual call
-\code{go 1024 10 (2 ^ 17) 124527 126539 = true}. Both are proof-bearing
-roots in the accepted export.
+The underlying proof-bearing root is \code{FM06.Chunk0.chunk0_checked}.
+Both appear in the accepted export. The checker advances over
+6,579 original transitions. Its soundness theorem gives the conclusion
+at every modulus inside each accepted block.
 
-The result establishes a finite predicate of the pinned formalization.
-The downstream conditional Bach and Miller implications use the
-Dirichlet nonvanishing hypothesis. Their finite component still
-requires the original whole-chunk acceptance proof and a linked
-substitution into the finite join. The exact form of the predicate
-specifies which mathematical conclusion the certificate supports.
-\src{\code{LLS/Bach2/Finite2.lean}, \code{Chunk0EleventhComposition.lean}, and its theorem and axiom readback.}
+Replacing this field in the conditional finite join removes the
+original native computation assumption for chunk 0. The retained
+native declarations come from chunks 1--3. The explicit Dirichlet
+nonvanishing hypothesis is still a parameter of the downstream
+Bach and Miller theorems. We give the exact readbacks and separate
+export verdicts so their scope can be compared to the finite result.
+\src{\code{Chunk0Closure.lean}, \code{Chunk0Consumers.lean} and their Lean readbacks.}
 
 \topic{Scope}{The exact meaning of the finite conclusion}
 
@@ -126,7 +123,7 @@ $\operatorname{costU}(x,53,\log q)$. The pinned predicate is then
 \end{split}
 \]
 
-The proof certificates establish this disjunction for each $3\le q<126539$.
+The proof certificates establish this disjunction for each $3\le q<2^{17}$.
 A generator certificate supplies the closure equality for its particular
 modulus. A budget certificate supplies an arithmetic alternative through
 \code{blockOK_sound}. The downstream theorem
@@ -637,10 +634,9 @@ order proof for modulus 1,038, which provides a direct check of the
 module selection used for the earlier singleton segment.
 
 The 296 blocks in the original tail include 22 separately checked
-blocks. The next contiguous obligation is the 237-block interval up to
-123,861, where the existing disjoint proof starts. Linking it through
-126,539 will leave the final 37 blocks. The exact recurrence still
-ends at $2^{17}$.
+blocks. At that checkpoint, the next 237 blocks led up to 123,861,
+where the existing disjoint proof began. Their linkage through
+126,539 left the final 37 blocks, ending at $2^{17}$.
 \src{\code{Chunk0TenthComposition.lean}, \code{evidence/tenth-slice/stream-audit.json}, \code{evidence/tenth-slice/link-audit.json}.}
 
 \topic{Certificates}{Reusing the order proof at 107,520}
@@ -736,7 +732,7 @@ The survey from 2,048 reconstructs 4,534 contiguous original blocks, with 162 ad
 
 The generated candidate data for this numerical interval contains 15,394 local stages. They divide into 13,408 mask, 1,935 order and 51 checkpoint stages. These choices are output by the numerical construction and are useful for planning proof batches. The constructive search provides data which Lean can check; generating a stage list consumes no unresolved proof obligation by itself.
 
-The contiguous proof now includes the previously standalone dense family. The survey from 2,048 describes the full candidate workload above the original singleton range. The residual workload is determined by the original schedule starting at 126,539, with 37 blocks and 40 pointwise generator cases.
+The contiguous proof now includes the previously standalone dense family. The survey from 2,048 describes the full candidate workload above the original singleton range. The last tranche starts at 126,539 and contains 37 blocks and 40 pointwise generator cases.
 \src{\code{tail-survey.json}, \code{full-tail-generation.json}, \code{Chunk0ThirdComposition.lean}.}
 
 \topic{Results}{Cumulative coverage on the original schedule}
@@ -747,7 +743,7 @@ routed to generation under the pointwise and shared budgets. Their
 comparison starts at 1,024. The compact proof covers the first row.
 
 \begin{center}
-\small\renewcommand{\arraystretch}{1.02}
+\small\renewcommand{\arraystretch}{.98}
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 New interval & Blocks & Prefix & Pointwise & Shared\\
@@ -764,19 +760,19 @@ $[32803,49169)$ & 420 & 5,567 & 363 & 367\\
 $[49169,65595)$ & 298 & 5,865 & 339 & 341\\
 $[65595,98385)$ & 418 & 6,283 & 545 & 554\\
 $[98385,126539)$ & 259 & 6,542 & 325 & 332\\
+$[126539,131072)$ & 37 & 6,579 & 40 & 42\\
 \bottomrule
 \end{tabular}
 \end{center}
 
 The row ending at 32,803 joins 300 new blocks and one formerly
-disjoint block. The latest row joins 237 new blocks and the 22
-previously verified dense blocks. The four latest rows also include
-the composed prefix theorems. The contiguous total is 6,542 of the
-6,579 original blocks.
+disjoint block. The row ending at 126,539 joins 237 new blocks and the 22
+previously verified dense blocks. The last five rows cover linked
+results. The final row completes all 6,579 original blocks.
 
-On $[1024,126539)$ shared budgets leave 3,615 generator cases,
-including all 3,559 pointwise cases. The 56 extra moduli quantify
-the workload of the shared budget. The audit recomputes these counts
+On $[1024,131072)$ shared budgets leave 3,657 generator cases,
+including all 3,599 pointwise cases. The 58 extra moduli quantify
+the workload of the shared budget. The audit rebuilds the original recurrence, recomputes these counts
 and checks the paired receipts.
 \src{\code{audit_checkpoint.py} and the export matrix.}
 
@@ -800,15 +796,16 @@ $[32803,49169)$ & 454.811 & 1004.233 & 117,127\\
 $[49169,65595)$ & 498.259 & 811.463 & 127,693\\
 $[65595,98385)$ & 726.159 & 1045.674 & 145,361\\
 $[98385,126539)$ & 857.824 & 984.523 & 156,479\\
+$[126539,131072)$ & 1047.554 & 1184.384 & 157,895\\
 $[32771,32803)$ & 66.477 & 82.218 & 43,843\\
 $[123861,126539)$ & 142.421 & 153.004 & 45,041\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The pilot, the 501-, 426-, 301-, 420-, 298- and 418-block replays, and the latest linkage used two con-ron workers. The others used one. The second row includes a deliberate suspension. Stream sizes, exported dependencies and concurrent workstation activity varied across the replays, which limits direct throughput comparisons.
+The pilot, the 501-, 426-, 301-, 420-, 298- and 418-block replays, and the final two linkages used two con-ron workers. The others used one. The second row includes a deliberate suspension. Stream sizes, exported dependencies and concurrent workstation activity varied across the replays, which limits direct throughput comparisons.
 
-The audit checks that the selected roots have proof bodies and that the streams contain only the standard three axioms. The reproduction record gives the exact root names, commands and stream digests. The composition sources preserve the original schedule endpoints. The last four contiguous rows also check the composed prefix theorems.
+The audit checks that the selected roots have proof bodies and that the streams contain only the standard three axioms. The reproduction record gives the exact root names, commands and stream digests. The composition sources preserve the original schedule endpoints. The last five contiguous rows include composed proof roots.
 \src{Checker receipts and the export matrix.}
 
 \topic{Verification}{What changes when a proof is exported}
@@ -822,8 +819,8 @@ The streams share hundreds of megabytes of upstream dependency closure even when
 
 \topic{Verification}{What the controls and timings establish}
 
-The current prefix and tail equivalence appear as proof-bearing roots in
-one 408,449,299-byte export. The log of the source build prints the
+The original equality and full-interval soundness appear as proof-bearing roots in
+one 410,231,615-byte export. The log of the source build prints the
 exact statements and their three-axiom closure. The stream audit records
 the serialized declarations. Both replayers consumed that same stream.
 \code{leanchecker} used the Lean kernel in export mode, and
@@ -850,51 +847,177 @@ The checkpoint audit reconciles the paired export receipts with the
 matrix, recomputes log digests and checks the original coverage census.
 A full replay separately rebuilds and rechecks the actual proof
 objects using the commands in the reproduction guide.
-\src{\code{audit_checkpoint.py}, \code{evidence/compact-low/}, \code{evidence/eighth-shadowed-module/}, \code{evidence/eleventh-slice/}.}
+\src{\code{audit_checkpoint.py}, \code{evidence/compact-low/}, \code{evidence/eighth-shadowed-module/}, \code{evidence/twelfth-slice/}.}
 
-\topic{Remaining obligation}{What the original fuel counter now leaves}
+\topic{Closure}{The last two cutoff families}
 
-The original start fuel is 131069. Every accepted transition consumes one unit of fuel, regardless of original block width. The contiguous proof validates 6,542 transitions, so the remaining fuel is exactly $131069-6542=124527$. Lean checks
+The final tranche is $[126539,131072)$, a set of 4,533 moduli
+contained in 37 original blocks. The first 21 blocks use cutoff 276.
+Their right endpoint is 129,148. The next 16 use cutoff 277. The first
+transition has width 123. The last block is $[131045,131072)$ and has
+width 27, as imposed by the upper cap in the original recurrence.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Family & Cutoff & Original blocks & Shared exceptions\\
+\midrule
+$[126539,129148)$ & 276 & 21 & 26\\
+$[129148,131072)$ & 277 & 16 & 16\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The pointwise budget survey yields 40 exceptional moduli. Reusing
+the lower budget from the start of each family yields 42. The two
+sets are compared by modulus, and every pointwise case lies in the
+shared set. Each of the 42 shared exceptions has a CRT lift that
+checks the pinned generator test. The two families occupy one Lean
+family file, so counts of cutoffs and generated modules are separate.
+
+The 212 local stages use 189 masks and 23 modular-order certificates.
+The largest prime-power factor is 613 and occurs at $q=128730$.
+For this tranche the untrusted generator and accepted Lean checker
+run on the same exact integer cutoffs. Regenerating the sources,
+witness table, budgets and generation summary reproduces all six
+distributed files byte for byte. The census checks the generated
+block triples against the original schedule and accounts for the
+42 exceptional moduli through the certificate inputs.
+
+\src{\code{twelfth-slice/}, the archived census, and the Lean source and export receipts.}
+
+\topic{Controls}{An independent local enumeration}
+
+An additional numerical control traverses every reachable unit
+for each of the 212 local stages. It first checks that the local
+modulus is a prime power and coprime to the accumulated modulus.
+Each word is a product of primes at most the cutoff,
+coprime to the full modulus. Its product is 1 modulo the
+accumulated modulus. A queue over residues computes the closure of
+the words modulo the next factor. The result agrees with the set of
+coprime residues in all 212 stages.
+
+For example, $128730=210\cdot613$. At the final stage the word
+is the prime 211. It is 1 modulo 210 and a unit modulo 613. The
+order test uses $612=2^2\cdot3^2\cdot17$. Its exponent checks are
 \[
- \begin{aligned}
-\operatorname{checkChunk}(1024,10,3,2^{17})=\mathrm{true}\\
- \qquad{}\Longleftrightarrow{}&
- \operatorname{go}(1024,10,2^{17},124527,126539)=\mathrm{true}.
+\begin{aligned}
+211^{612}&\equiv 1,& 211^{306}&\equiv 612,\\
+211^{204}&\equiv 65,& 211^{36}&\equiv 116
 \end{aligned}
+\qquad(\bmod\ 613).
 \]
+The last three residues exclude every proper divisor of 612 as the
+order. The queue control reaches all 612 units with the word.
+Removing the word leaves only the identity, giving a negative
+control under the same modulus and traversal.
 
-The earlier dense-family proof now lies inside the contiguous
-prefix. Its 22 blocks are counted once in the linked schedule.
-The exact tail consists of the 37 original blocks on
-$[126539,131072)$. The residual call has fuel 124527, sufficient
-for their transitions and the terminal guard. Each block still
-requires an acceptance proof.
+The control exercises the exported witness inputs independently
+of the bitmask and order generators. It checks local arithmetic.
+The Lean proof additionally establishes the global CRT lifting,
+exact budget conditions, original block acceptance and soundness.
 
-The final assembly needs an original-width linkage theorem for this
-last segment. Its shrinking last width is determined by the cap at
-$2^{17}$. An accepted proof terminating there would provide the
-exact Boolean equality needed to start the finite-field substitution
-and downstream axiom audit.
+\src{\code{audit_tail_words.py}, \code{literal-unit-control.json}, and the checked word data.}
 
-\src{\code{Chunk0EleventhComposition.lean}, original schedule census, and dense-family proofs.}
+\topic{Closure}{The terminal guard and the full finite field}
 
-\topic{Remaining obligation}{The downstream native-axiom boundary}
+The reduction to the start of the last tranche has fuel
+$131069-6542=124527$. The certified peeling equivalence for the
+37 original transitions rewrites this call to
+\[
+\operatorname{go}(1024,10,2^{17},124490,2^{17})=\mathrm{true}.
+\]
+The remaining fuel is positive and the current point equals the
+exclusive endpoint. Lean therefore discharges the equality by
+definitional reduction of the terminal clause. The initial fuel
+is the original difference $2^{17}-3$. Neither the number of
+moduli inside a transition nor the width of the clipped last block
+changes the one-unit fuel cost per transition.
 
-The three listed Lean axioms for the partial results are \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The project baseline identifies additional native computation assumptions in the complete conditional Bach and Miller consequences. After the previously completed chunks, four native assumptions remained, corresponding to chunks 0 through 3. The current partial evidence for chunk 0 leaves this baseline inventory in place.
+The resulting declaration \code{FM06.Chunk0.chunk0_checked}
+has precisely the type of the upstream \code{LLS.chunk2_ok_0}.
+Applying the pinned \code{LLS.Check.checkChunk_sound}
+establishes \code{FM06.Chunk0.good2_below131072}. The complete
+interval contains 131,069 moduli and the original schedule contains
+6,579 transitions. This is the Boolean statement needed for the
+finite-field replacement. Independent acceptance of the separate
+intervals alone would leave the correctness of their linkage
+to be checked.
 
-Removing one assumption requires an original theorem of the whole chunk acceptance equality. Substitution into the finite join must preserve the surrounding theorem interfaces and proof of correctness. After rebuilding the resulting Bach and Miller declarations, print the exact types and transitive axioms, export the proof-bearing theorem roots and run the requested independent checkers. Those measurements provide the observed downstream change.
+The proof-bearing stream includes the final interval, the original
+equality and its soundness. It also carries the earlier reductions
+and the order proofs used in their dependency chain. Two initial
+cached builds lacked module directories for an earlier composition
+and the linked frontier. A later cached import selected a
+same-named earlier direct composition. Its running rechecks were
+stopped after the source mismatch was found. Giving the published
+compact composition precedence restored its proof bodies in the
+export. The generated final-tranche source hashes stayed the same.
 
-The work concerns explicit finite intervals in the specific LLS unit-only bound. Its scope does not settle the analytic premise or a sharp constant. In particular Bach's reported sharp nonunit constant applies to a differently quantified witness claim. A reproducibility account should keep that mathematical distinction and keep the complete formal theorem separate from its finite proof components \cite{bach,lls}.
-\src{Baseline source-to-statement manifest, axiom readbacks, \code{LLS/Bach2/Finite2.lean}.}
+\src{\code{Chunk0Closure.lean}, \code{evidence/twelfth-slice/link-audit.json}, and the cached import recovery record.}
 
-\topic{Reproduction}{An actionable next batch}
+\topic{Consequences}{The one-field substitution}
 
-The final batch spans $[126539,131072)$ and contains 37 original blocks. The pointwise survey leaves 40 generator cases in this interval. Freeze a list of original starts and endpoints before generation. Inside that schedule, group by the exact cutoff and record verified inequalities for each chosen anchor. Export each bounded segment with its coverage, linkage and interior peeling statements. Check the positive fuel guard at $2^{17}$ when linking the final interval.
+The source-level comparison rebuilds the finite join used in the
+previous conditional construction. The first branch now invokes
+\code{good2_below131072}. The next three branches use the pinned
+native fields for chunks 1, 2 and 3. The remaining eleven branches
+use the earlier certified fields. For the conditional Bach theorem,
+the finite join supplies \code{Good2} below $2^{2500}$, and the
+pinned analytic theorem supplies the tail from $2^{2500}$.
+The Miller implication follows from the pinned transformation
+\code{Miller.miller_of_bach}.
 
-Use the order route for eligible costly cyclic stages and explicit intermediate checkpoints for large noncyclic ones. A generated table may propose either certificate, while the verifier must check membership and factor data. Track exception counts, proof modes, exact root hashes and terminal receipts separately from numerical coverage predictions. This preserves failed runs and lets another machine reproduce the observed boundary.
+The comparison prints both old and new theorem types in one Lean
+session. Both Bach statements return \code{Ankeny.BachSubgroupBound 2}.
+Both Miller statements return \code{Miller.MillerStatement 2}.
+All four statements explicitly take
+\code{Erdos985.DirichletLNonvanishingRightOfHalf}. The new
+finite join and both consequences each lose exactly
+\code{LLS.chunk2_ok_0._native.native_decide.ax_1_1}. Their
+remaining native axiom sets identify chunks 1--3. The standard
+three Lean axioms remain in each declaration.
 
-A full closure report can then give the observed axiom delta for the downstream targets. A comparison of replay methods would need matching worker settings and hardware allocation, identical pinned targets and independently checked proofs. The present record gives enough detail to start that comparison without treating exploratory timing or generation success as a result about the remaining 37 blocks.
-\src{\code{REPRODUCTION.md}, per-segment scripts and exact generated schedule.}
+The premise is a theorem parameter. The native assumptions are
+global declarations in the proof closure. These two kinds of
+dependency are checked separately. The result establishes
+one fewer native assumption in the conditional consequences.
+The proof of the Dirichlet nonvanishing premise and the
+exact pinned GRH-discharge replay remain separate obligations.
+
+\src{\code{Chunk0Consumers.lean}, \code{evidence/conditional-closure/Chunk0Consumers.log}, and the exact axiom delta.}
+
+\topic{Verification}{Independent checker scope}
+
+The whole-chunk export contains eight selected proof roots. Its
+only serialized axioms are \code{propext}, \code{Classical.choice}
+and \code{Quot.sound}. Both checker commands consume this one
+stream concurrently. The recorded byte identity ties each verdict to the proof
+with that precise set of roots. The preceding checkpoint exported
+an interval with two different composed prefix roots, so a direct
+timing comparison across those runs would change the workload.
+
+The separate consequence export contains the new Bach and Miller
+proof bodies and six serialized axioms. Lean checks the two proofs
+relative to that inventory. In verified mode con-ron reaches the
+first surviving native axiom, for chunk 1, and declines. This
+reaction measures the checker boundary for the conditional
+consumer stream. The standard-axiom chunk 0 equality has its own
+exit-zero verdict from both checkers.
+
+The closure export has 410,231,615 bytes. Lean rechecked it in 1047.554 seconds and verified con-ron accepted 157,895 declarations in 1184.384 seconds. The 892,679,808-byte consequence export took 3064.113 seconds in Lean. Verified con-ron declined after 33.062 seconds with exit 2.
+
+For the attained result, the whole-chunk proof, the source-level
+substitution, the two exports and the preserved historical controls
+are distinct evidence objects. The branch retains the earlier
+versions so an independent reader can compare the exact propositions,
+import order and theorem closures. Completing the finite
+native-axiom reduction still requires certificates for chunks 1--3.
+The remaining formal claims about the analytic premise and the
+witness-domain distinction from Bach's nonunit bound are unchanged
+in scope \cite{bach,lls}.
+
+\src{\code{evidence/twelfth-slice/}, \code{evidence/conditional-closure/}, and the export matrix.}
 
 \clearpage
 \markboth{References}{}

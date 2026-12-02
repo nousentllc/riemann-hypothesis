@@ -2,7 +2,7 @@
 
 This human–AI research project studies the finite computations in the pinned LLS proofs of a conditional Bach subgroup bound and Miller primality statement. It verifies the original fields for chunks 0 and 4–14 under Lean's three standard axioms. These fields cover `[3,2^17)` and `[2^20,2^2500)`.
 
-**Chunk 0 closed.** Both export checkers accepted the original `checkChunk 1024 10 3 (2 ^ 17) = true` and its soundness over all 6,579 original blocks. Lean verified that the conditional Bach and Miller substitutions each remove the chunk 0 native axiom. The native axioms for chunks 1–3 and the explicit Dirichlet nonvanishing premise remain. [Full proof and receipts](records/chunk0/evidence/twelfth-slice/) · [Conditional theorem types and axiom change](records/chunk0/evidence/conditional-closure/axiom-delta.json)
+**Chunk 0 closed.** Both export checkers accepted the original `checkChunk 1024 10 3 (2 ^ 17) = true` and its quantified soundness over all 6,579 original blocks. Certifying the final 37 blocks and using the full result in the finite join removed exactly one native axiom from conditional Bach and Miller. Each retains the native axioms for chunks 1–3 and the explicit Dirichlet nonvanishing premise. [From Singleton Budgets to Prime-Power Certificates](records/chunk0/REPORT.md) · [Theorem types and axiom change](records/chunk0/evidence/conditional-closure/axiom-delta.json)
 
 **Chunks 4–10.** Both export checkers accepted seven original fields containing 3,555 scheduled blocks. Lean also verified modular-order certificates for the 13 largest local searches in chunk 4. [Chunks 5–10](records/lower/REPORT.md) · [Chunk 4 and the order certificates](records/chunk4/REPORT.md)
 
