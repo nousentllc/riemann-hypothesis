@@ -1,0 +1,413 @@
+{
+  "job": "https://github.com/nousentllc/riemann-hypothesis/actions/runs/46985702343/job/143838678955",
+  "workflow_commit": "aae1aef7e3382cb9e6775b97381a5b1c733117ca",
+  "job_log_sha256": "8e5b53bd6f0f59383fbec5e05e3b56e946992d6587509016bb1e581a21b3f04c",
+  "mac_evidence_sha256": "7f87b56c09ce2b0d73eac546f025f64fc98d1fc38d6f00bbd2011240cf605f67",
+  "mac_host_separate_observation": {
+    "platform": "Darwin arm64",
+    "file_descriptor_soft": 1048575,
+    "file_descriptor_hard": 9223372036854775807,
+    "filesystem_available_bytes": 27115520000,
+    "mounted_sample_read_only": true,
+    "physical_memory_bytes": 25769803776,
+    "kern_maxfilesperproc": 92160,
+    "source": "sysctl hw.memsize kern.maxfilesperproc; getrlimit(RLIMIT_NOFILE); statvfs working data and mounted sample"
+  },
+  "mac_stream": {
+    "bytes": 731120730,
+    "sha256": "c12f5a331819683dba47332e7fef1a04571cc673f15d3862269d61006dd24d69",
+    "axiom_declarations": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "roots": {
+      "GlobalTheory.LogDerOneProof.logDerOne_holds": {
+        "kind": "thm",
+        "type_id": 7367730,
+        "value_id": 7373223
+      },
+      "UpperTheory.Lit.linnik": {
+        "kind": "thm",
+        "type_id": 12974136,
+        "value_id": 12976266
+      }
+    }
+  },
+  "linux_records": {
+    "host": {
+      "architecture": "x86_64",
+      "kernel": "7.0.0-1020-azure",
+      "image": "20261129.29.1",
+      "runner": "github-hosted",
+      "cpu_count": 4,
+      "memtotal": "MemTotal:       16367500 kB",
+      "nofile": [
+        65536,
+        65536
+      ],
+      "kernel_file_max": "9223372036854775807",
+      "fs_total": 154894188544,
+      "fs_free": 91018788864
+    },
+    "binaries": {
+      "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "sha256": {
+        "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+        "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+        "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+        "con-ron": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+        "leantar": "06d613dffd2a6fd996b095bfd835c2bb720886f9eb7e13ed2adddd7df4507bf3"
+      }
+    },
+    "setup_disk": {
+      "free": 79055998976,
+      "workload_allocated_bytes": 11482853376
+    },
+    "setup_seconds": 97.864,
+    "owner-1": {
+      "argv": [
+        "lean",
+        "-j1",
+        "--tstack=400000",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-DmaxSynthPendingDepth=3",
+        "-Dpp.unicode.fun=true",
+        "-DmaxHeartbeats=4000000",
+        "-R",
+        "src",
+        "-o",
+        "/home/runner/work/_temp/fm06-pilot/overlay/Development/AbelianVarietyTheory/Proofs/DivisorProofs/LogDerOneHolds.olean",
+        "src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/LogDerOneHolds.lean"
+      ],
+      "exit": 0,
+      "wall_seconds": 3.503,
+      "user_seconds": 2.062339,
+      "system_seconds": 0.7605999999999999,
+      "max_rss_bytes": 5297377280,
+      "sampled_process_fds": 12,
+      "fd_sampling_permission_denied": true,
+      "disk_free_start": 79055998976,
+      "disk_free_min": 79055998976,
+      "disk_free_end": 79055998976
+    },
+    "owner-2": {
+      "argv": [
+        "lean",
+        "-j1",
+        "--tstack=400000",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-DmaxSynthPendingDepth=3",
+        "-Dpp.unicode.fun=true",
+        "-DmaxHeartbeats=4000000",
+        "-R",
+        "src",
+        "-o",
+        "/home/runner/work/_temp/fm06-pilot/overlay/Development/AutomorphicArithmetic/ThetaCorrespondence/Linnik.olean",
+        "src/Development/AutomorphicArithmetic/ThetaCorrespondence/Linnik.lean"
+      ],
+      "exit": 0,
+      "wall_seconds": 6.506,
+      "user_seconds": 5.798236,
+      "system_seconds": 0.6983889999999999,
+      "max_rss_bytes": 5527257088,
+      "sampled_process_fds": 12,
+      "fd_sampling_permission_denied": true,
+      "disk_free_start": 79055998976,
+      "disk_free_min": 79055986688,
+      "disk_free_end": 79055986688
+    },
+    "readback": {
+      "argv": [
+        "lean",
+        "-j1",
+        "-o",
+        "BranchReadback.olean",
+        "BranchReadback.lean"
+      ],
+      "exit": 0,
+      "wall_seconds": 3.003,
+      "user_seconds": 1.678312,
+      "system_seconds": 1.073199,
+      "max_rss_bytes": 7761563648,
+      "sampled_process_fds": 12,
+      "fd_sampling_permission_denied": true,
+      "disk_free_start": 79055982592,
+      "disk_free_min": 79055974400,
+      "disk_free_end": 79055974400
+    },
+    "export": {
+      "argv": [
+        "leanexport",
+        "BranchReadback",
+        "--",
+        "GlobalTheory.LogDerOneProof.logDerOne_holds",
+        "UpperTheory.Lit.linnik"
+      ],
+      "exit": 0,
+      "wall_seconds": 34.279,
+      "user_seconds": 32.253847,
+      "system_seconds": 1.787021,
+      "max_rss_bytes": 8451096576,
+      "sampled_process_fds": 12,
+      "fd_sampling_permission_denied": true,
+      "disk_free_start": 79055974400,
+      "disk_free_min": 78324850688,
+      "disk_free_end": 78324850688
+    },
+    "stream": {
+      "bytes": 731120730,
+      "sha256": "c12f5a331819683dba47332e7fef1a04571cc673f15d3862269d61006dd24d69",
+      "roots": {
+        "GlobalTheory.LogDerOneProof.logDerOne_holds": {
+          "kind": "thm",
+          "type_id": 7367730,
+          "value_id": 7373223
+        },
+        "UpperTheory.Lit.linnik": {
+          "kind": "thm",
+          "type_id": 12974136,
+          "value_id": 12976266
+        }
+      },
+      "axiom_declarations": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "leanchecker": {
+      "argv": [
+        "leanchecker",
+        "--from-export",
+        "branches.ndjson"
+      ],
+      "exit": 0,
+      "wall_seconds": 145.4,
+      "user_seconds": 144.862784,
+      "system_seconds": 0.43296599999999996,
+      "max_rss_bytes": 1441169408,
+      "sampled_process_fds": 12,
+      "fd_sampling_permission_denied": true,
+      "disk_free_start": 78324834304,
+      "disk_free_min": 78324826112,
+      "disk_free_end": 78324826112
+    },
+    "conron": {
+      "argv": [
+        "con-ron",
+        "--verified",
+        "--jobs=2",
+        "branches.ndjson"
+      ],
+      "exit": 0,
+      "wall_seconds": 92.08,
+      "user_seconds": 154.76522,
+      "system_seconds": 1.014916,
+      "max_rss_bytes": 2030919680,
+      "sampled_process_fds": 4,
+      "fd_sampling_permission_denied": true,
+      "disk_free_start": 78324826112,
+      "disk_free_min": 78324793344,
+      "disk_free_end": 78324903936
+    },
+    "comparison": {
+      "mac_stream_identical": true,
+      "terminal_acceptance": true
+    },
+    "job_measurement": {
+      "wall_seconds": 387.025,
+      "initial_free": 91018788864,
+      "minimum_free": 78324793344,
+      "final_free": 78324895744,
+      "disk_sample_seconds": 0.5,
+      "process_fd_sample_seconds": 0.25
+    }
+  },
+  "stages": {
+    "owner-1": {
+      "mac": {
+        "wall_seconds": 123.005,
+        "peak_rss_bytes": 1727791104,
+        "exit": 0
+      },
+      "linux": {
+        "argv": [
+          "lean",
+          "-j1",
+          "--tstack=400000",
+          "-DautoImplicit=false",
+          "-DrelaxedAutoImplicit=false",
+          "-DmaxSynthPendingDepth=3",
+          "-Dpp.unicode.fun=true",
+          "-DmaxHeartbeats=4000000",
+          "-R",
+          "src",
+          "-o",
+          "/home/runner/work/_temp/fm06-pilot/overlay/Development/AbelianVarietyTheory/Proofs/DivisorProofs/LogDerOneHolds.olean",
+          "src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/LogDerOneHolds.lean"
+        ],
+        "exit": 0,
+        "wall_seconds": 3.503,
+        "user_seconds": 2.062339,
+        "system_seconds": 0.7605999999999999,
+        "max_rss_bytes": 5297377280,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "disk_free_start": 79055998976,
+        "disk_free_min": 79055998976,
+        "disk_free_end": 79055998976
+      },
+      "mac_time_divided_by_linux": 35.11418783899514
+    },
+    "owner-2": {
+      "mac": {
+        "wall_seconds": 160.128,
+        "peak_rss_bytes": 1772748800,
+        "exit": 0
+      },
+      "linux": {
+        "argv": [
+          "lean",
+          "-j1",
+          "--tstack=400000",
+          "-DautoImplicit=false",
+          "-DrelaxedAutoImplicit=false",
+          "-DmaxSynthPendingDepth=3",
+          "-Dpp.unicode.fun=true",
+          "-DmaxHeartbeats=4000000",
+          "-R",
+          "src",
+          "-o",
+          "/home/runner/work/_temp/fm06-pilot/overlay/Development/AutomorphicArithmetic/ThetaCorrespondence/Linnik.olean",
+          "src/Development/AutomorphicArithmetic/ThetaCorrespondence/Linnik.lean"
+        ],
+        "exit": 0,
+        "wall_seconds": 6.506,
+        "user_seconds": 5.798236,
+        "system_seconds": 0.6983889999999999,
+        "max_rss_bytes": 5527257088,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "disk_free_start": 79055998976,
+        "disk_free_min": 79055986688,
+        "disk_free_end": 79055986688
+      },
+      "mac_time_divided_by_linux": 24.61235782354749
+    },
+    "readback": {
+      "mac": {
+        "wall_seconds": 283.053,
+        "peak_rss_bytes": 1959641088,
+        "exit": 0
+      },
+      "linux": {
+        "argv": [
+          "lean",
+          "-j1",
+          "-o",
+          "BranchReadback.olean",
+          "BranchReadback.lean"
+        ],
+        "exit": 0,
+        "wall_seconds": 3.003,
+        "user_seconds": 1.678312,
+        "system_seconds": 1.073199,
+        "max_rss_bytes": 7761563648,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "disk_free_start": 79055982592,
+        "disk_free_min": 79055974400,
+        "disk_free_end": 79055974400
+      },
+      "mac_time_divided_by_linux": 94.25674325674325
+    },
+    "export": {
+      "mac": {
+        "wall_seconds": 625.504,
+        "peak_rss_bytes": 2038546432,
+        "exit": 0
+      },
+      "linux": {
+        "argv": [
+          "leanexport",
+          "BranchReadback",
+          "--",
+          "GlobalTheory.LogDerOneProof.logDerOne_holds",
+          "UpperTheory.Lit.linnik"
+        ],
+        "exit": 0,
+        "wall_seconds": 34.279,
+        "user_seconds": 32.253847,
+        "system_seconds": 1.787021,
+        "max_rss_bytes": 8451096576,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "disk_free_start": 79055974400,
+        "disk_free_min": 78324850688,
+        "disk_free_end": 78324850688
+      },
+      "mac_time_divided_by_linux": 18.24744012369089
+    },
+    "leanchecker": {
+      "mac": {
+        "wall_seconds": 386.735,
+        "peak_rss_bytes": 882475008,
+        "exit": 0
+      },
+      "linux": {
+        "argv": [
+          "leanchecker",
+          "--from-export",
+          "branches.ndjson"
+        ],
+        "exit": 0,
+        "wall_seconds": 145.4,
+        "user_seconds": 144.862784,
+        "system_seconds": 0.43296599999999996,
+        "max_rss_bytes": 1441169408,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "disk_free_start": 78324834304,
+        "disk_free_min": 78324826112,
+        "disk_free_end": 78324826112
+      },
+      "mac_time_divided_by_linux": 2.6598005502063273
+    },
+    "conron": {
+      "mac": {
+        "wall_seconds": 359.656,
+        "peak_rss_bytes": 1171996672,
+        "exit": 0
+      },
+      "linux": {
+        "argv": [
+          "con-ron",
+          "--verified",
+          "--jobs=2",
+          "branches.ndjson"
+        ],
+        "exit": 0,
+        "wall_seconds": 92.08,
+        "user_seconds": 154.76522,
+        "system_seconds": 1.014916,
+        "max_rss_bytes": 2030919680,
+        "sampled_process_fds": 4,
+        "fd_sampling_permission_denied": true,
+        "disk_free_start": 78324826112,
+        "disk_free_min": 78324793344,
+        "disk_free_end": 78324903936
+      },
+      "mac_time_divided_by_linux": 3.905907906168549
+    }
+  },
+  "verified_acceptance": true,
+  "methods": {
+    "rss": "Single process maximum resident set. Darwin ru_maxrss bytes, Linux ru_maxrss KiB converted to bytes.",
+    "disk": "Linux statvfs available bytes on the runner work volume sampled every 0.5 s job-wide, every 0.25 s in timed stages. Includes unrelated filesystem changes. Mac contemporaneous per-stage disk use unavailable.",
+    "open_files": "Inherited soft/hard RLIMIT_NOFILE and sampled open descriptors of the direct process. The 0.25 s sampler can miss short peaks. Mac host settings are a separate observation and per-stage open descriptors were not recorded.",
+    "runtime": "Monotonic wall time; ratios cover one run per host. Excludes source acquisition from stage comparisons."
+  }
+}
