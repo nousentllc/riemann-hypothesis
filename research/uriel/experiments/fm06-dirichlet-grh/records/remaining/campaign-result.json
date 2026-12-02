@@ -136,7 +136,7 @@
       ]
     }
   },
-  "consumer_replay": "pending",
+  "consumer_replay": "con-ron accepted; leanchecker pending",
   "dependency_sources": {
     "artifacts": {
       "LLS": {
@@ -185,6 +185,30 @@
     "prior_blob_manifest_records_verified": 198,
     "prior_blob_manifest_sha256": "ca14b091d07d2fad16ebcf2045b3c9987711f8ec62adc83cc731081cb41e11db"
   },
+  "consumer_conron_verdict": {
+    "declarations": 347891,
+    "wall_seconds": 22208.648,
+    "bytes": 1010030680,
+    "sha256": "257c937e031e15f7eea5664721fac0bb2b1b93fb25c0c48fa7dffb48e80bf651"
+  },
+  "common_progress_record": {
+    "record": 251000,
+    "declaration": "theorem FM06.LowerSum3_370.s_278_46._proof_1_1",
+    "concurrent_seconds": 5332.704,
+    "sequential_seconds": 2501.515,
+    "stream_sha256": "257c937e031e15f7eea5664721fac0bb2b1b93fb25c0c48fa7dffb48e80bf651"
+  },
+  "joined_resources": {
+    "con-ron": {
+      "samples": 2466,
+      "first_observation_epoch": 1796209103,
+      "last_observation_epoch": 1796221445,
+      "observed_cpu_milliseconds_lower_bound": 15571988,
+      "observed_peak_footprint_bytes_lower_bound": 36832406072,
+      "wall_seconds": 22208.648,
+      "last_sample_to_terminal_approx_seconds": 2.648
+    }
+  },
   "provider_interface": {
     "provider_revision": "507a75d91d131d627b380df4e32f6e9fb21dd067",
     "provider_imports": 149395,
@@ -210,6 +234,13 @@
       "lean": 281.6,
       "conron": 136.306,
       "declarations": 69397
+    },
+    "lls_native_prerequisites": {
+      "targets": 16,
+      "newly_built": 12,
+      "reused": 4,
+      "wall_seconds": 7865.513,
+      "core_seconds": 15014.416
     },
     "wrapper_first_missing": {
       "preflight": "Development.AutomorphicArithmetic.CharacterBoxes.ClaimStrip",

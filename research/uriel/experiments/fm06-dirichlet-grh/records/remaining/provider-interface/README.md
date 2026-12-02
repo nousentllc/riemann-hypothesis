@@ -82,7 +82,7 @@ isolated test uses only the class-number import and `LLS.Statement2` and
 preserves the original declaration bytes. The unmodified encompassing file
 has the additional dependency on Main.
 
-The full LLS import has no completed local build receipt in this edition.
+The full LLS import has no completed local build receipt in this edition. All sixteen original constant-11/4 computational modules are available. Stock Lake reused four and built twelve in 7,865.513 wall seconds and 15,014.416 child CPU seconds. The subsequent source build is in progress. [Original numerical prerequisites](evidence/lls/native-prerequisites.json)
 
 ## Loading the unmodified wrapper with bounded inputs
 

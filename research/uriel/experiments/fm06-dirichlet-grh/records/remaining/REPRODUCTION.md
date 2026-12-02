@@ -159,3 +159,31 @@ python3 -B "$record/recheck_joined_export.py" \
 
 The `evidence/interrupted-combined` directory records the first attempt.
 Its last progress message has no standing as a terminal verdict.
+
+For a machine with less available memory, `--workers 1` uses the pinned
+con-ron's serial declaration loop. `--lean-first` reverses the two checker
+invocations. Both options preserve the exact export bytes and verified
+checker mode. The terminal receipts record the arguments actually used.
+
+The Darwin release also records CPU time and memory from the running
+checker processes. The optional observer reads the direct children of the
+replay driver, selects the binaries by their complete paths, and polls
+their kernel accounting counters every five seconds. It can attach after
+a run has begun because these counters are cumulative. To repeat the
+measurement, set `driver_pid` to the replay driver's process ID and
+`usage_dir` to a scratch directory. Start the observer while the driver is
+running. Its process exits when the driver does. Calculate the summary
+after both checkers have finished.
+
+```bash
+resources="$record/evidence/consumers/resources"
+cc -O2 -Wall -Wextra -Werror "$resources/darwin_checker_usage.c" -o "$usage_dir/observe"
+"$usage_dir/observe" "$driver_pid" "$lean_bin" > "$usage_dir/usage.jsonl"
+python3 -B "$resources/summarize_checker_usage.py" "$usage_dir" "$scratch/consumer-receipts"
+```
+
+Multiply the sum of user and system ticks by the recorded Mach timebase
+to obtain nanoseconds. The summary rounds down to milliseconds. The last
+pre-exit sample need not capture all final work. Report the accumulated
+CPU time and lifetime peak footprint as observed lower bounds. Wall time
+comes from the replay driver. The observer has no role in proof checking.

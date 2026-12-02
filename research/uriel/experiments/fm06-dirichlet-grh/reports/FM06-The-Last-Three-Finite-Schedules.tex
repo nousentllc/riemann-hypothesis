@@ -731,7 +731,7 @@ stream. Verified con-ron independently installs and checks
 its declarations. This procedure tests different implementations
 against a common encoded theorem.
 
-The complete conditional declarations have passed Lean elaboration with the same-session axiom audit. The paired rechecks of their combined export are running at this edition's cutoff. The three separate field exports already have terminal verdicts from both checkers.
+Verified con-ron accepted 347,891 declarations on the 1,010,030,680-byte combined export in 22,208.648 seconds. The serialized inventory contains exactly the three standard axioms. The independent Lean export checker is running on the identical stream. Its terminal result remains open at this edition's cutoff. The earlier concurrent attempt ended before either checker returned a verdict.
 
 The wall times describe the local execution. Multiple builds
 and replays overlapped, with worker counts recorded in the
@@ -817,7 +817,7 @@ of the provider proposition directly to the consumer. In a separate
 control we changed the lower threshold to one. Lean rejected the same
 reflexivity argument for the altered proposition. This tests the
 criterion of definitional equality. Logical equivalence would require
-a separate argument. Both kernels accepted the premise export. Verified con-ron checked 51,927 declarations. Both kernels also accepted both supporting class-number results in a separate export of 541,432,409 bytes. Both kernels accepted the original class-number declaration in isolation.
+a separate argument. Both kernels accepted the premise export. Verified con-ron checked 51,927 declarations. Both kernels also accepted both supporting class-number results in a separate export of 541,432,409 bytes. Both kernels accepted the original class-number declaration in isolation. All sixteen original numerical prerequisites for the separate constant $11/4$ are built. Lake reused four and compiled twelve in 7,865.513 wall seconds.
 
 The class-number branch supplies ancillary analytic facts. An ideal-class
 point and an identity involving a Dirichlet $L$-value enter the wrapper

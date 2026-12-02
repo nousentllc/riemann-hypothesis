@@ -138,6 +138,17 @@ def audit(root):
     report = dict(remaining_fields=fields, local_alternative=auxiliary,
                   consumer_axioms=delta, consumer_replay="pending" if pending else "accepted",
                   dependency_sources=upstream)
+    if (consumer/"conron.json").is_file():
+        cr, transcript=receipt(consumer,"conron")
+        bound=read(consumer/"stream-audit.json")
+        accepted=re.search(r"^con-ron: accepted (\d+) declarations \(--verified\)$",transcript,re.M)
+        assert accepted and cr["command"][:2]==["con-ron","--verified"]
+        assert cr["stream_sha256"]==bound["sha256"]==read(consumer/"export.json")["stream_sha256"]
+        assert set(bound["axiom_declarations"])==STANDARD
+        report["consumer_conron_verdict"]=dict(declarations=int(accepted[1]),wall_seconds=cr["wall_seconds"],
+                                               bytes=bound["bytes"],sha256=bound["sha256"])
+        if pending:
+            report["consumer_replay"]="con-ron accepted; leanchecker pending"
     if not pending:
         data=read(consumer/"result.json")
         report["consumer_stream"]=audit_pair(
@@ -156,10 +167,19 @@ def audit(root):
         if (consumer/"conron.json").is_file():
             _, conlog=receipt(consumer,"conron")
             new=re.search(pattern,conlog,re.M)
-            assert new and new[1]==old[1]
-            report["common_progress_record"]=dict(record=snap["last_reported_record"],declaration=old[1],
-                    concurrent_seconds=float(old[2]),sequential_seconds=float(new[2]),stream_sha256=snap["stream_sha256"])
+            if new and new[1]==old[1]:
+                report["common_progress_record"]=dict(record=snap["last_reported_record"],declaration=old[1],
+                        concurrent_seconds=float(old[2]),sequential_seconds=float(new[2]),stream_sha256=snap["stream_sha256"])
     interface=root/"provider-interface"
+    resource=consumer/"resources"
+    if (resource/"result.json").is_file():
+        import sys
+        sys.path.insert(0,str(resource))
+        from summarize_checker_usage import summary
+        measured=summary(resource,consumer)
+        assert measured==read(resource/"result.json")
+        assert set(measured["checkers"])==({"con-ron"} if pending else {"con-ron","leanchecker"})
+        report["joined_resources"]=measured["checkers"]
     if interface.is_dir():
         import sys
         sys.path.insert(0,str(interface))

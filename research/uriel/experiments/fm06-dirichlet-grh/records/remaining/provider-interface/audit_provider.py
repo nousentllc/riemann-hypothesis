@@ -69,6 +69,13 @@ def audit(folder):
         results["isolated_class_formula"] = check_export(e/"class-bridge", {"classNumberFormula"}, CLASS_TARGETS)
         _, log = transcript(e/"class-bridge", "bridge")
         assert "classNumberFormula : LLS.ClassNumberFormula" in log
+    if (e/"lls/native-prerequisites.json").is_file():
+        run, text=transcript(e/"lls","native-prerequisites")
+        assert run["command"][2:]==[f"+LLS.Compute.C114_{i}:olean" for i in range(16)]
+        assert set(map(int,re.findall(r"Built LLS\.Compute\.C114_(\d+) ",text)))==set(range(4,16))
+        assert "Build completed successfully (22 jobs)." in text
+        results["lls_native_prerequisites"]=dict(targets=16,newly_built=12,reused=4,
+                    wall_seconds=run["wall_seconds"],core_seconds=run["core_seconds"])
     if (e/"lls/umbrella-result.json").is_file():
         row = load(e/"lls/umbrella-result.json")
         measurement, _ = transcript(e/"lls", "umbrella")

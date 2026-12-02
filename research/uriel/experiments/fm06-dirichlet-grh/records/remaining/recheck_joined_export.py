@@ -10,7 +10,7 @@ from audit_remaining import CONSUMER_SUPPORT, STANDARD, audit_pair, receipt
 from replay_remaining import digest, read, timed, write
 
 
-def replay(stream, bins, evidence, pins):
+def replay(stream, bins, evidence, pins, workers=3, lean_first=False):
     stream, bins, evidence = stream.resolve(strict=True), bins.resolve(strict=True), evidence.resolve(strict=True)
     export, _ = receipt(evidence, "export")
     audit = read(evidence / "stream-audit.json")
@@ -24,9 +24,11 @@ def replay(stream, bins, evidence, pins):
     assert read(evidence / "environment.json")["tools"] == fingerprints
     environment = dict(os.environ, LEAN_NUM_THREADS="1")
     checks = [
-        ("conron", "con-ron", "--verified", "--jobs=3", "--progress=1000"),
+        ("conron", "con-ron", "--verified", f"--jobs={workers}", "--progress=1000"),
         ("leanchecker", "leanchecker", "--from-export"),
     ]
+    if lean_first:
+        checks.reverse()
     for key, tool, *flags in checks:
         assert digest(bins / tool) == fingerprints[tool]
         command = [tool, *flags, stream.name]
@@ -60,7 +62,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for argument in ("stream", "bin", "evidence", "pins"):
         parser.add_argument("--" + argument, type=Path, required=True)
+    parser.add_argument("--workers",choices=[1,2,3],type=int,default=3)
+    parser.add_argument("--lean-first",action="store_true")
     args = parser.parse_args()
     with (args.evidence / ".sequential-replay.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        replay(args.stream, args.bin, args.evidence, args.pins)
+        replay(args.stream, args.bin, args.evidence, args.pins, args.workers, args.lean_first)

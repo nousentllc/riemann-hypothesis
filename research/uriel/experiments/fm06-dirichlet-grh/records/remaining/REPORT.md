@@ -76,13 +76,22 @@ The original analytic tail and the `Erdos985.DirichletLNonvanishingRightOfHalf`
 premise remain in the conditional result. [Theorem readback](evidence/consumers/RemainingConsumers.log) ·
 [Exact axiom delta](evidence/consumers/axiom-delta.json)
 
-The combined conditional replay is in progress at this checkpoint. [Combined proof receipts](evidence/consumers/)
+Verified con-ron accepted 347,891 declarations in 22,208.648 seconds on the 1,010,030,680-byte combined export, SHA-256 `257c937e031e15f7eea5664721fac0bb2b1b93fb25c0c48fa7dffb48e80bf651`. The Lean export checker is running on the same file. Its terminal verdict remains open. The process counters recorded at least 15,571.988 core-seconds and a peak footprint of at least 36,832,406,072 bytes. [Resource measurements](evidence/consumers/resources/result.json) [Combined proof receipts](evidence/consumers/)
+
+During verified con-ron's chunk 4 calculations, a one-second macOS
+process sample displayed a footprint of 23.7G and a peak to that time of
+23.8G on the 24 GiB host. A second sample showed a current footprint
+of 22.5G and an intervening peak of 27.1G. Three checker workers were
+visible. These are the operating system's process footprint measurements.
+They differ from resident-set size and do not establish a minimum memory
+requirement. The table timings include work by other processes.
+[Timestamped measurement](evidence/consumers/footprint.json)
 
 The first concurrent attempt ended after verified con-ron reported 251,000 of
 346,646 records at 5,332.704 seconds. Neither checker emitted a terminal
 verdict in that attempt. For the recovery, the checkers read the same
 hash-verified export sequentially from its beginning. Timings for the two
-attempts are kept separately. [Interrupted attempt](evidence/interrupted-combined/interruption.json)
+attempts are kept separately. The sequential attempt reached the identical named record at 2,501.515 seconds. The runs overlapped different workloads, so this timing comparison does not isolate the effect of concurrency. [Interrupted attempt](evidence/interrupted-combined/interruption.json)
 
 The mathematical result concerns the selected pinned formalization.
 The exact GRH-premise discharge and verified export of that wrapper
