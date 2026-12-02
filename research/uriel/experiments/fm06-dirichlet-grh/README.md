@@ -2,7 +2,7 @@
 
 This human–AI research project studies the finite computations in the pinned LLS proofs of a conditional Bach subgroup bound and Miller primality statement. Both checkers accepted standard-axiom certificates for all 15 original finite fields covering `[3,2^2500)`.
 
-**Dirichlet provider replay.** Two source-built theorems passed both checkers under the three standard axioms. The 25-name readback is complete. The combined export and the full provider-linked Bach and Miller proofs await independent replay. [Study and measurements](records/provider-replay/README.md) · [PDF, TeX and reproducibility archive](reports/README.md#from-finite-certification-to-the-dirichlet-provider)
+**Dirichlet provider replay.** Both export checkers accepted two source-built theorems. Independent bounded exports now cover 3 of 25 selected provider declarations. The original wrapper reached a named missing dependency with 25,786 supplied modules. The full provider and discharged applications remain open. [Research report](records/provider-replay/README.md) · [PDF, TeX and reproduction package](reports/README.md#from-finite-certification-to-the-dirichlet-provider)
 
 **Chunks 1–3 closed.** Both export checkers accepted the exact checker equalities and soundness for all 2,136 original blocks in `[2^17,2^20)`. Lean verified that the conditional Bach and Miller closures each dropped from three native axioms to zero. Both export checkers accepted the joined proof. The Dirichlet nonvanishing premise remains an explicit theorem parameter. [The Last Three Finite Schedules](records/remaining/REPORT.md) · [PDF, editable TeX, and reproducibility ZIP](reports/README.md#the-last-three-finite-schedules)
 
@@ -10,7 +10,7 @@ This human–AI research project studies the finite computations in the pinned L
 
 **Chunks 4–10.** Both export checkers accepted seven original fields containing 3,555 scheduled blocks. Lean also verified modular-order certificates for the 13 largest local searches in chunk 4. [Chunks 5–10](records/lower/REPORT.md) · [Chunk 4 and the order certificates](records/chunk4/REPORT.md)
 
-**Earlier chunk 11 checkpoint.** The certificate covers all 711 original blocks. Two moduli, 35,225,190 and 38,798,760, exceeded their exact divisor budgets. Lean proved that the original generator search succeeds at both. Each conditional application now retains eleven native axioms, for chunks 0–10, and its explicit Dirichlet nonvanishing premise. Both export checkers accepted the original finite field. Lean accepted the conditional applications, and verified con-ron identified the first retained native axiom. [Chunk 11 theorem statements](records/chunk11/Closed11.log) · [Axiom differences](records/chunk11/axiom-delta.json)
+**Earlier chunk 11 checkpoint.** The certificate covers all 711 original blocks. Two moduli, 35,225,190 and 38,798,760, exceeded their exact divisor budgets. Lean proved that the original generator search succeeds at both. At that checkpoint each conditional application retained eleven native axioms, for chunks 0–10, and its explicit Dirichlet nonvanishing premise. Both export checkers accepted the original finite field. Lean accepted the conditional applications, and verified con-ron identified the first retained native axiom. [Chunk 11 theorem statements](records/chunk11/Closed11.log) · [Axiom differences](records/chunk11/axiom-delta.json)
 
 The full academic reports explain the divisor sieve, certificate construction, replay failures, exact verifier results and the modular-order pilots. [Academic editions, editable sources and packages](reports/README.md)
 
@@ -25,13 +25,14 @@ The full academic reports explain the divisor sieve, certificate construction, r
 | Chunk 13 | [835 original blocks and the split at 139,686,483](records/chunk13/REPORT.md) |
 | Chunk 0 | [6,579 original blocks and both checker receipts](records/chunk0/evidence/twelfth-slice/) |
 | Chunks 1–3 | [2,136 original blocks and the final finite axiom change](records/remaining/REPORT.md) |
+| Dirichlet provider dependencies | [Exact source owners, two checker verdicts and the next missing import](records/provider-replay/README.md) |
 | Earlier factor-budget survey | [12,981 scheduled rows across chunks 0–11](records/factor-scout/factor-rows.csv) |
 | Chunk 11 | [Original 711 blocks, two generation fallbacks and the general search characterization](records/chunk11/REPORT.md) |
 
 ## Research status
 
 - **W01.** The pinned Ankeny and Miller sources were recovered at their exact commits. The acquisition record retains the alternative public source and the failed original locations. [Source audit](records/baseline/report/PRIOR_ART.md)
-- **W02.** Both checkers accepted the equality of the provider and consumer GRH premises. The pinned LLS library built successfully. Retrying the original wrapper with that library identified the same missing provider module. The provider main module reaches 149,395 project modules. The complete GRH-provider replay and the discharged wrapper export remain open. [Provider study](records/remaining/provider-interface/README.md) · [Original build record](records/baseline/report/BUILD_CLOSURE.md)
+- **W02.** Both checkers accepted the premise identity, the isolated class-number declaration and a joint export of two source-built provider theorems. The complete provider theorem and discharged applications remain open. [Provider study and receipts](records/provider-replay/README.md)
 - **W03.** All fifteen original fields use standard-axiom proofs. The conditional Bach and Miller declarations have no remaining native computation axioms. [Checker matrix](reproduction/export-matrix.csv)
 - **W04.** The witness-domain comparison preserves Bach's two constants, the sharp nonunit lower-bound example and the 1,998 finite subgroup controls. A uniform sharp nonunit bound remains open. [Statement audit](records/baseline/report/STATEMENT_CHALLENGE.md)
 - **W05.** The conditional all-input Lean adapter and the exact-cutoff interface were independently replayed. The executable comparison covers 20,002 verdicts. Refinement of the optimized Python implementation remains open. [Adapter and complexity](records/baseline/report/ADAPTER_AND_COMPLEXITY.md)

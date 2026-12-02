@@ -1,6 +1,6 @@
 # FM-06 technical reports
 
-These five PDF and LuaLaTeX pairs form the public Git edition dated 1 December 2026. They preserve the reported mathematical and verification results. Their custody and replay sections point to the public source materials and checker receipts.
+The latest study is [From Finite Certification to the Dirichlet Provider](#from-finite-certification-to-the-dirichlet-provider). It covers W02 and includes the preceding W03 study as historical context. The table below lists the first five PDF and LuaLaTeX pairs released on 1 December 2026. They preserve the reported mathematical and verification results. Their custody and replay sections point to the public source materials and checker receipts.
 
 | Edition | Primary coverage | PDF | Editable source |
 |---|---|---|---|
@@ -63,4 +63,4 @@ The expanded edition also measures the pinned GRH provider's module dependencies
 
 ## From Finite Certification to the Dirichlet Provider
 
-**Coverage.** W02 source rebuilds, two independently checked theorems and finite-stream controls. The integrated historical W03 study covers chunks 1–3 and the 15-chunk join. [PDF](FM06-From-Finite-Certification-to-the-Dirichlet-Provider.pdf) · [Editable TeX](FM06-From-Finite-Certification-to-the-Dirichlet-Provider.tex) · [Reproducibility ZIP](FM06-From-Finite-Certification-to-the-Dirichlet-Provider.zip) · [Evidence](../records/provider-replay/README.md)
+**Coverage.** W02 two independently checked provider theorems, matched storage controls and the original-wrapper import study, followed by the historical W03 closure covering chunks 1–3 and the 15-chunk join. [PDF](FM06-From-Finite-Certification-to-the-Dirichlet-Provider.pdf) · [Editable LuaLaTeX](FM06-From-Finite-Certification-to-the-Dirichlet-Provider.tex) · [Reproducibility ZIP](FM06-From-Finite-Certification-to-the-Dirichlet-Provider.zip) · [Evidence](../records/provider-replay/README.md)

@@ -1,0 +1,58 @@
+{
+  "initial_time_instrument": {
+    "500": {
+      "measurement": {
+        "command": [
+          "lean",
+          "-j1",
+          "-o",
+          "BranchReadback.olean",
+          "BranchReadback.lean"
+        ],
+        "exit": 1,
+        "wall_seconds": 181.424,
+        "child_user_seconds": 3.65,
+        "child_system_seconds": 26.1,
+        "peak_rss_bytes": null,
+        "stderr_sha256": "ba6ebae0b1256dca1cfeaba1cf25587ff125b43cb69ff46245e406247c5a8451",
+        "time_sha256": "d561807472f587bf01ba19785423c6fedf1010f88e9551deb2da5d844822a9c3",
+        "log_sha256": "d941d70d67313bbb813deb030195eb6e88f6801a660f2cd97d843f72abbe511b"
+      },
+      "stderr": "time: sysctl kern.clockrate: Operation not permitted\n"
+    },
+    "child": {
+      "measurement": {
+        "command": [
+          "lean",
+          "-j1",
+          "-o",
+          "BranchReadback.olean",
+          "BranchReadback.lean"
+        ],
+        "exit": 1,
+        "wall_seconds": 192.54,
+        "child_user_seconds": 3.53,
+        "child_system_seconds": 27.26,
+        "peak_rss_bytes": null,
+        "stderr_sha256": "ba6ebae0b1256dca1cfeaba1cf25587ff125b43cb69ff46245e406247c5a8451",
+        "time_sha256": "63fc39a4f9efa093ebebb7f77db50f456979c4a55de72ea16a3f1ef0bea9b7c6",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": "time: sysctl kern.clockrate: Operation not permitted\n"
+    }
+  },
+  "replacement": "Direct wait4 status and resource usage were collected for the terminal experiments.",
+  "readback_parser": "Three qualified names end in an apostrophe. A first postprocessor stopped at the first such name after the compiler exited successfully. The revised parser anchors on the complete axiom-list delimiter.",
+  "initial_source_compiler": {
+    "disposition": "stopped after detecting incorrectly serialized dotted pretty-printer option",
+    "exit": -15,
+    "wall_seconds": 183.761,
+    "child_user_seconds": 2.399895,
+    "child_system_seconds": 20.772317,
+    "raw_arg": "-Dpp={'unicode': {'fun': True}}",
+    "correct_arg": "-Dpp.unicode.fun=true"
+  },
+  "network_probe": "The first unprivileged download attempt for the Euler group stopped at name resolution. The repeat used the same manifest and completed.",
+  "initial_incomplete_namespace": "The first five-input wrapper probe lacked an entire namespace on its search path. The repeated controlled probe supplied the same four or five archives in an overlay with project namespace directories and recorded the exact missing module.",
+  "preliminary_results_counted_as_proof_verdicts": false
+}

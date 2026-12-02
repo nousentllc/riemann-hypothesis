@@ -1,0 +1,56 @@
+{
+  "provider": "507a75d91d131d627b380df4e32f6e9fb21dd067",
+  "wrapper_sha256": "d0455ece9203cc5f868669a53d47302a2b2dbb8f376758f36ce3473f17920693",
+  "lean_sha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+  "lls_olean_sha256": "1dfecfcf4a297f1e1dc4350192372834736c37edce014b7768a8465a4ef10189",
+  "previous_result_sha256": "5c1b7993e0059c42e66c289ffb0bf28eef684d88fbed57351b9d32c820cbf02f",
+  "module_list_sha256": "bef2dd0ec15773ef48768f4ce6384c172e44d22642ee6033db250a536b03a83a",
+  "supplied": 25786,
+  "compact_install_sha256": "9cda420018096f6ab515afc952bc27122f3c11ab8fb2dca7ba0c84ba8b69c9b6",
+  "matched_overlay": {
+    "shared_plain_files": 162387,
+    "expanded_files": 18115,
+    "expanded_bytes": 5415448306
+  },
+  "conditions": {
+    "expanded": {
+      "measurement": {
+        "command": [
+          "lean",
+          "-j1",
+          "Unconditional/LLSUnconditional.lean"
+        ],
+        "exit": 1,
+        "wall_seconds": 111.176,
+        "child_user_seconds": 1.932311,
+        "child_system_seconds": 27.967915,
+        "peak_rss_bytes": 1367113728,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "time_sha256": "3a9ed5db0e3da864bd2981ec167cde595386dc6ac338164722daf268908214e2",
+        "log_sha256": "4340335e0aca1088a38cf2d50d3b1d0953628ddc8f89e651b8c098aba03cb139"
+      },
+      "diagnostic": "Unconditional/LLSUnconditional.lean:1:0: error: object file '<workspace>/FM06_W02_Provider_2026-12-02/probe/join-storage-comparison/expanded-lib/Development/AbelianVarietyTheory/Proofs/DivisorProofs/VolGeOfHilbertSamuel.olean' of module Development.AbelianVarietyTheory.Proofs.DivisorProofs.VolGeOfHilbertSamuel does not exist\n",
+      "missing": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.VolGeOfHilbertSamuel",
+      "project_closure": 16623,
+      "additional": 2448
+    },
+    "compact-repeat": {
+      "measurement": {
+        "command": [
+          "lean",
+          "-j1",
+          "Unconditional/LLSUnconditional.lean"
+        ],
+        "exit": 1,
+        "wall_seconds": 249.183,
+        "child_user_seconds": 2.757724,
+        "child_system_seconds": 50.812706,
+        "peak_rss_bytes": 1193639936,
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "time_sha256": "b5d280532a6d90206a30f7d470f5f5c2504586a27dd1a0cd0af603511c0eaf7c",
+        "log_sha256": "29206e6c65808e17433ee3cda7294fb49e1db68fc0b69e3d018b1be89c32fc20"
+      },
+      "diagnostic": "Unconditional/LLSUnconditional.lean:1:0: error: failed to open file '<workspace>/FM06_W02_Provider_2026-12-02/probe/join-compact/lib/Development/AbelianVarietyTheory/Proofs/DivisorProofs/HilbertEisensteinJetGaloisConjCoefficients.olean.private': Too many open files in system\n"
+    }
+  }
+}

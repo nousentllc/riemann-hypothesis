@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import subprocess
 import tarfile
+import tempfile
 import time
 
 REV = "507a75d91d131d627b380df4e32f6e9fb21dd067"
@@ -99,11 +100,31 @@ def fetch(module,row,inputs,work,bin_dir,allow_network):
     assert sha(artifact)==digest,filename
     # A directory per archive prevents file-name collisions between modules.
     dest=work/"objects"/filename[:-5]
-    lib=dest/"lib"; ir=dest/"ir"
-    for d in (lib,ir): d.mkdir(parents=True,exist_ok=True)
-    job=[dict(file=str(artifact.resolve()),hash=key,base=[str(lib.resolve()),str(ir.resolve())])]
-    subprocess.run([bin_dir/"leantar","--jobs","1","-f","-x","-j","-"],input=json.dumps(job),
-                   text=True,check=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=dest.parent,prefix=".extract-") as tmpdir:
+        payload=Path(tmpdir)/"payload"
+        for d in ("lib","ir"):(payload/d).mkdir(parents=True)
+        job=[dict(file=str(artifact.resolve()),hash=key,base=[str((payload/d).resolve()) for d in ("lib","ir")])]
+        proc=subprocess.run([bin_dir/"leantar","--jobs","1","-f","-x","-j","-"],input=json.dumps(job),
+                            text=True,capture_output=True)
+        if proc.returncode:
+            raise RuntimeError(f"leantar exited {proc.returncode} for {module} ({filename}): "+(proc.stderr+proc.stdout)[:1000])
+        if not dest.exists():
+            try:payload.rename(dest)
+            except OSError:
+                if not dest.is_dir():raise
+        if payload.exists():
+            existing={p.relative_to(dest) for p in dest.rglob("*") if p.is_file()}
+            extracted={p.relative_to(payload) for p in payload.rglob("*") if p.is_file()}
+            if not existing<=extracted:raise ValueError("Unexpected prior object files: "+module)
+            for relative in sorted(extracted):
+                original,target=payload/relative,dest/relative
+                target.parent.mkdir(parents=True,exist_ok=True)
+                if not target.exists():
+                    try:os.link(original,target)
+                    except FileExistsError:pass
+                if sha(target)!=sha(original):raise ValueError("Prior object differs: "+str(target))
+    lib=dest/"lib"
     parts={}
     for suff in PARTS+RUNTIME:
         file=lib/(names[-1]+suff)
@@ -125,6 +146,16 @@ def restore(args):
     names=list(dict.fromkeys(names));assert all(n in rows for n in names)
     directory=args.work/"measurements";directory.mkdir(exist_ok=True)
     def one(n):
+        key,filename,digest=rows[n]
+        rc=directory/(filename+".json")
+        if rc.is_file():
+            prior=load(rc)
+            archive=next((p for p in (args.inputs/filename,args.work/filename,args.work/"archives"/filename) if p.is_file()),None)
+            if archive and sha(archive)==digest and prior["archive_sha256"]==digest and prior["module"]==n:
+                lib=args.work/"objects"/filename[:-5]/"lib"
+                for suffix,part in prior["parts"].items():
+                    if sha(lib/(n.rsplit(".",1)[-1]+suffix))!=part["sha256"]:raise ValueError("Prior object differs: "+n)
+                return prior["archive_bytes"]
         value=fetch(n,rows[n],args.inputs,args.work,args.bin,args.fetch)
         write(directory/(value["filename"]+".json"),value)
         return value["archive_bytes"]

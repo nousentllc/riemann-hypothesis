@@ -118,12 +118,27 @@ def run(a):
     axioms={x.strip() for v in readbacks.values() for x in v.split(",") if x.strip()}
     facts["target_axioms"]={n:sorted(x.strip() for x in readbacks.get(n,"").split(",") if x.strip()) for n in names}
     stream=build/"branches.ndjson"
-    exp=measured("export",[bins/"leanexport","BranchReadback","--",*names],build,env,evidence,stream)
+    export_cmd=[bins/"leanexport","BranchReadback","--",*names]
+    if a.resume_readback and (evidence/"export.json").is_file():
+        exp=load(evidence/"export.json")
+        assert exp["exit"]==0 and exp["command"]==["leanexport","BranchReadback","--",*names]
+        assert exp["stream_bytes"]==stream.stat().st_size and exp["stream_sha256"]==sha(stream)
+    else:
+        exp=measured("export",export_cmd,build,env,evidence,stream)
     audited=inspect_roots(stream,exp,axioms)
     write(evidence/"stream-audit.json",audited)
     for tool,cmd in [("leanchecker",[bins/"leanchecker","--from-export",stream.name]),
                      ("conron",[bins/"con-ron","--verified","--jobs=2",stream.name])]:
-        facts[tool]=measured(tool,cmd,build,env,evidence,check=False)
+        existing=evidence/(tool+".json")
+        if a.resume_readback and existing.is_file():
+            rec=load(existing)
+            assert rec["stream_sha256"]==exp["stream_sha256"] and rec["command"]==[Path(cmd[0]).name,*cmd[1:]]
+            assert rec["log_sha256"]==sha(evidence/(tool+".log")) and rec["stderr_sha256"]==sha(evidence/(tool+".stderr"))
+        else:
+            rec=measured(tool,cmd,build,env,evidence,check=False)
+            rec["stream_sha256"]=exp["stream_sha256"]
+            write(existing,rec)
+        facts[tool]=rec
     lean_ok=facts["leanchecker"]["exit"]==0 and "Lean default kernel accepts the solution" in (evidence/"leanchecker.log").read_text()
     found=re.search(r"con-ron: accepted (\d+) declarations \(--verified\)",(evidence/"conron.log").read_text())
     con_ok=facts["conron"]["exit"]==0 and bool(found)

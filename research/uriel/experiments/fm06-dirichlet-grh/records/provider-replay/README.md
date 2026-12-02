@@ -10,8 +10,28 @@ The source-directory and repository-root builds used the same pinned sources and
 
 Both kernels accepted a two-theorem export and a 772-byte prefix containing the first theorem alone. A scan of the requested names detected the absent second body. Removing five bytes inside the last record instead produced exit 1 from Lean and exit 3 from con-ron. These observations motivate recording the full requested scope alongside every verifier verdict. [Three streams and six replay records](evidence/coverage-control) · [Control source](ExportCoverageControl.lean)
 
-## Scope of this edition
+## How far the original wrapper loaded
 
-The 25 selected provider declarations resolved in Lean. That combined export still awaited terminal checker results at this edition's cutoff. The original Bach and Miller wrapper still stopped during provider import in the 12,126-module probe. The full provider-linked applications remain open. The earlier [W03 finite investigation](../remaining/REPORT.md) covers all 15 original schedules and the conditional consumers. [25-name readback](evidence/checkers/readback.log) · [Wrapper diagnostic](evidence/source-order-prefix.json)
+We supplied the unmodified wrapper with complete dependency sets from the pinned provider archives. With 25,786 modules in its search directory, Lean requested `Development.AbelianVarietyTheory.Proofs.DivisorProofs.VolGeOfHilbertSamuel`. The requested module reaches 16,623 project modules. Of these, 2,448 were absent from that directory. This diagnostic identifies the next inputs needed to reach the proof. The complete provider theorem and the discharged Bach and Miller statements remain open. [Original wrapper and dependencies](evidence/wrapper-diagnostics.json) · [Reproducible result](result.json)
 
-The named academic report contains 14 new numbered provider-study pages and 37 pages from the preceding finite-certification edition. [PDF](../../reports/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.pdf) · [Editable TeX](../../reports/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.tex) · [Reproduction package](../../reports/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.zip) · [Commands and inputs](REPRODUCE.md)
+## Does transparent compression preserve the build?
+
+We restored 8,162 archives and reused 94 previously measured modules. The 65,296 newly restored files agreed with their expanded versions in length and SHA-256. Their allocated file blocks occupied 5.359 GiB as ordinary files and 2.313 GiB after compression. This measures storage on the tested APFS volume. [Measured inventory](evidence/compact-restore.json) · [File digests](evidence/compact-file-inventory.jsonl.gz)
+
+The original wrapper then ran twice with the same 25,786 modules and the same logical contents. On ordinary files Lean requested `Development.AbelianVarietyTheory.Proofs.DivisorProofs.VolGeOfHilbertSamuel` after 111.176 seconds. Repeating the command with transparent compression returned a system-wide open-file error after 249.183 seconds. A preceding compressed run had terminated with a bus error before Lean printed a diagnostic. The experiment establishes hash equality and measures three process outcomes. Its order and shared-host load leave the cause of the differing outcomes unresolved. [Matched commands and diagnostics](evidence/wrapper-storage-comparison.json) · [First termination](evidence/compact-first-termination.json)
+
+## Independent replays after the restart
+
+The two stock 25-name attempts stopped at the same byte. Their complete saved outputs have identical SHA-256 values. Both end inside a record. We selected a complete declaration boundary, audited the expected theorem names and ran each checker on the resulting file. [Restart observations](evidence/restart-observation.json) · [Frozen groups](evidence/bounded-provider-plan.json)
+
+| Export | Selected roots | Stream bytes | Lean, seconds | Verified con-ron, seconds | Declarations |
+|---|---:|---:|---:|---:|---:|
+| [saved-first-3](evidence/bounded/saved-first-3) | 3 | 687,122,739 | 173.213 | 89.017 | 78,579 |
+
+The bounded schedule accounts for 3 distinct names of 25 with paired terminal verdicts. Each listed stream used only the three standard axioms. The earlier source-built pair has separate receipts and overlaps this selection. [Root-by-root result](result.json)
+
+## Scope of the verification
+
+Lean resolved 25 selected provider declarations and printed the same three axioms for each. The two source-built theorems have paired verifier verdicts. The table above records each additional stream. The 25-target export is a separate experiment. All 15 original finite schedules and the conditional Bach and Miller applications have already passed both checkers. [Exact provider readback](evidence/checkers/readback.log) · [Joined finite proof](../remaining/REPORT.md)
+
+*From Finite Certification to the Dirichlet Provider* contains 19 new numbered pages on the provider and 37 pages from the finite-certification study. [PDF](../../reports/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.pdf) · [Editable TeX](../../reports/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.tex) · [Reproduction package](../../reports/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.zip) · [Commands](REPRODUCE.md)

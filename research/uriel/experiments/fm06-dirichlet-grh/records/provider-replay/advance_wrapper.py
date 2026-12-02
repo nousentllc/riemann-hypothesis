@@ -4,6 +4,8 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 import re
+import signal
+import shutil
 import subprocess
 import time
 from pathlib import Path
@@ -45,7 +47,20 @@ def advance(a):
         link_module(work,lib,module,filename)
     def install_set(names):
         with ThreadPoolExecutor(max_workers=a.jobs) as pool:list(pool.map(install,sorted(names)))
-    install_set(supplied)
+    if a.base_library:
+        base=a.base_library.resolve()
+        present={".".join(p.relative_to(base).with_suffix("").parts) for p in base.rglob("*.olean")}
+        if present!=supplied:raise ValueError("Base library differs from the previous supplied module set")
+        def check_base(module):
+            record=load(work/"measurements"/(rows[module][1]+".json"))
+            if record["archive_sha256"]!=rows[module][2]:raise ValueError("Base archive differs")
+            path=base.joinpath(*module.split("."))
+            for suffix,part in record["parts"].items():
+                if sha(Path(str(path)+suffix))!=part["sha256"]:raise ValueError("Base object differs: "+module)
+        with ThreadPoolExecutor(max_workers=a.jobs) as pool:list(pool.map(check_base,sorted(supplied)))
+        shutil.copytree(base,lib,copy_function=os.link,dirs_exist_ok=True)
+    else:
+        install_set(supplied)
     env=environment(a,lib);events=[]
     for i in range(a.rounds+1):
         raw=build/f"wrapper-{i:03d}.raw.log"
@@ -56,7 +71,11 @@ def advance(a):
         events.append(event)
         if task.returncode==0:break
         error=raw.read_text();missing=re.search(r"of module ([^\s']+) does not exist",error)
-        if not missing or missing[1] not in rows: raise ValueError(error[:500])
+        if not missing or missing[1] not in rows:
+            event["classification"]="compiler stopped without a recognized missing provider module"
+            if task.returncode<0:event["signal"]=signal.Signals(-task.returncode).name
+            write(build/"progress.json",events)
+            break
         module=missing[1]
         if i==0: assert module==initial_missing
         deps=closure(graph,module);needed=deps-supplied
@@ -78,7 +97,8 @@ def advance(a):
         install_set(needed);supplied.update(needed)
     write(build/"result.json",dict(provider=REV,wrapper_sha256=WRAPPER,bootstrap_modules=starting_count,
           previous_result_sha256=sha(a.from_result) if a.from_result else None,
-          limit_per_step=a.max_new,supplied_modules=sorted(supplied),events=events))
+          limit_per_step=a.max_new,supplied_modules=sorted(supplied),events=events,
+          initial_storage="verified prior library, hard-linked" if a.base_library else "recorded object store"))
     print(json.dumps(events))
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
@@ -88,4 +108,5 @@ if __name__=="__main__":
     p.add_argument("--prefix-budget",type=int)
     p.add_argument("--rounds",type=int,default=6);p.add_argument("--jobs",type=int,default=4)
     p.add_argument("--fetch",action="store_true")
+    p.add_argument("--base-library",type=Path)
     advance(p.parse_args())

@@ -106,7 +106,7 @@ We ran the pinned compiler on the original LLS wrapper. The source, compiler, co
 
 The fifth archive was exactly 490,474 bytes. Its digest matched the manifest. Supplying it moved the failure into its own imports. We then restored the complete 2,620-module project closure of the newly reported child. On the next invocation the compiler advanced into another branch. Each of the three runs exited with status 1 during dependency loading. This gives a reproducible diagnosis of the first missing input under three controlled configurations.
 
-A continuation supplied 12,126 modules. Its next missing module, \code{SemiAbelianHomExtensionHolds}, has a 6,772-module project closure of which 4,744 were still absent. These counts measure standard imports under the stated search path.
+A continuation supplied 25,786 modules. Its next missing module, \code{VolGeOfHilbertSamuel}, has a 16,623-module project closure of which 2,448 were still absent. These counts measure standard imports under the stated search path.
 
 \src{Original wrapper SHA-256 \code{d0455ece9203cc5f868669a53d47302a2b2dbb8f376758f36ce3473f17920693}, ordered wrapper diagnostics, and restored-input manifests.}
 
@@ -144,6 +144,26 @@ Here $Z_\chi$ is specifically the stored expression \code{zsum} applied to $\chi
 For \code{UpperTheory.Lit.linnik}, the result is the proposition \code{GlobalTheory.Published.Linnik}. It requires positive real constants $C,L$ such that, for all positive coprime integers $a,q$, the infimum of the primes $p\equiv a\bmod q$ is at most $Cq^L$. The source also states the equivalent formulation asserting the existence of such a bounded prime and proves nonemptiness in the coprime case. These examples explain what two selected declarations say. The other 23 retain exactly the quantified arguments in their own type readbacks.
 
 \src{Owner and proof-edge audit, exact source blobs for \code{LogDerOne} (line 16) and \code{Linnik} (line 13), and the selected theorem readbacks.}
+
+\topic{Interrupted experiment}{What did the second export actually reproduce?}
+
+The two attempts used the same compiled Lean harness and requested the same 25 declarations in the same order. The second attempt reached exactly the byte count of its predecessor. After the workstation restarted, we compared both files. Their common SHA-256 covered all 2,417,868,800 saved bytes. Each file contained 24 complete named declaration records and ended 42 bytes into another record. The final requested theorem, Linnik's, had no complete record. Neither exporter left a terminal success status.
+
+Shortly before the restart, a one-second sample recorded the exporter worker in Lean's reference-release routine in 44 of 47 observations. The other three observations reached the allocator's free routine. This identifies activity during the sample. It gives neither a bound on time to completion nor a cause for the restart.
+
+The original wrapper experiment was also interrupted. All 2,448 archives identified by the preceding ordinary-file diagnostic had been recovered against the pinned cache manifest. The new wrapper process left an empty output log. Archive recovery and successful elaboration of the consumer have separate evidentiary requirements.
+
+\src{Saved-stream index, restart observation, extraction manifest and byte-identical partial-export digests.}
+
+\topic{Bounded verification}{How can a smaller export preserve the claim?}
+
+The first three selected theorem bodies ended at byte 687,122,739 of the interrupted stream. Copying through that position retains a sequence of complete declarations together with their preceding dependencies. We checked the copied bytes against the original and independently required the three exact names, declaration kinds, types and value identifiers. The requested names include the logarithmic-derivative theorem and two metaplectic representation statements. The earlier two-theorem export overlaps at the logarithmic-derivative theorem.
+
+Stock Lean accepted the smaller stream in 173.213 seconds. Verified con-ron accepted it in 89.017 seconds. The complete axiom set again comprised propositional extensionality, classical choice and quotient soundness.
+
+We assigned the other 22 names to ten disjoint groups. Each has at most three specified roots and at most 500 provider modules in the union of their source imports. Common Mathlib dependencies remain present in multiple exports. We therefore count verified names by set union. Each verdict applies to the independently audited file given to its checker. The provider's final nonvanishing conclusion requires a separate proof. These bounded experiments preserve a useful intermediate result if the host stops during a later group.
+
+\src{Frozen provider groups, named-record inventory, three-root stream audit, and separate checker receipts.}
 
 \topic{Source reconstruction}{Recompiling two theorem owners}
 
@@ -239,6 +259,54 @@ LZMA per-file payload & 18.67 & 0.84\\
 A compressed read-only volume stored 18,340 verified files for one closure of 2,620 project modules. The 1,540,181,595-byte directory occupied 514,313,027 bytes as an image. Lean imported the child in 289.298 wall seconds from expanded files and 1,048.852 from the image. The workstation had 25.25 GiB available at a separate observation. The control establishes an operating method for this branch. Its full-provider peak remains unmeasured.
 
 \src{Stratified size estimates and compressed-volume import receipts.}
+
+
+\topic{Storage control}{When a successful copy loses the proof bytes}
+
+Our earlier disk-image experiment stored an entire import branch inside a read-only volume. For the next branch we tested compression at the level of individual files on APFS. Lean can continue to open the usual object paths if the operating system presents the original logical bytes. The experimental question was whether this approach both saved allocated blocks and preserved the objects Lean reads.
+
+We selected the largest proof-object total in the original stratified sample and tested its private object part. A default copy with compression requested returned success, preserved its digest and reported the same allocated-block count as the source. In a restricted execution environment, explicitly disabling cloning also returned success. That destination had compression attributes, but its ordinary data read as an empty file. Its SHA-256 was the digest of the empty byte sequence. The source remained available and intact.
+
+Repeating the no-clone operation on the host produced a readable compressed file. All 33,195,496 original bytes matched. We then restored the two previously studied theorem-owner archives into paired expanded and compressed locations. All 16 files matched. Pinned Lean read the stored declaration tables from each pair of owner objects and produced identical output digests for both owners.
+
+The installation procedure therefore compares relative filenames, byte lengths, and the SHA-256 of every logical file before making a new directory available to the wrapper. It records file-system allocation separately. An exit status, a compression flag and a matching filename were each insufficient to establish the property required by Lean.
+
+\src{Three single-file copy controls, paired theorem-owner inventories, and stored-declaration readbacks.}
+
+
+\topic{Wrapper continuation}{The measured cost of the next import}
+
+The unchanged wrapper first advanced from 12,126 supplied project modules to 16,870 after recovery of the semiabelian extension branch. Its next failure identified a vanishing theorem. Supplying that closure added 660 modules and exposed the join theorem as the next missing import. The union operation defining the next workload removed modules already supplied to this exact wrapper invocation.
+
+The join required 8,256 additional modules. The cache already contained 94. We paired the files from the remaining 8,162 archives. Every one of their 65,296 files matched by length and SHA-256. Allocated file blocks fell from 5.359 to 2.313 GiB, a measured reduction of 56.8\%. The allocation comparison uses the same files before and after installation. Each sum uses 512 bytes per block as reported by the operating system. Directory metadata, downloaded archives, other processes, and swap occupy additional space. A subset of small files remained uncompressed. Their measured blocks contribute to both totals.
+
+The case differs from the earlier stratified survey. The survey estimated a population total from selected source-size strata. Here the target was one concrete branch selected by a real compiler diagnostic. We recorded every new archive and compared all of its extracted files. The result measures the cost of that branch in the observed cache state. Its reduction factor cannot be applied directly to the full provider.
+
+The wrapper result is recorded separately from installation. A compact object with matching bytes resolves one storage question. The next stock import determines how far Lean traverses those files and identifies its next missing module, if any.
+
+\src{Pinned graph, preceding wrapper diagnostics, complete paired file inventory, storage summary, and wrapper log.}
+
+
+\topic{Compiler control}{What happened when Lean opened the larger branch?}
+
+The first import ended before Lean printed a diagnostic. The host recorded a bus error in the pinned executable. Its binary identifier and launch time matched the wrapper run. The original driver expected a missing-module diagnostic and failed to save a child status. We recorded that status directly in both subsequent runs.
+
+We held the modules, logical contents, LLS library, wrapper and command fixed. We expanded each compressed file, checked its length and digest, and hard-linked the remaining files. We ran Lean on the expanded directory first.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{lrrX}
+\toprule
+Input & Wall s & Exit & Observation\\
+\midrule
+Expanded files & 111.2 & 1 & Missing module \code{VolGeOfHilbertSamuel}\\
+Compact files & 249.2 & 1 & System-wide open-file error\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Both runs used 25,786 modules. Their order left cache residency and memory demand uncontrolled. Samples of the Lean children counted 7 to 8 open descriptors. These samples omit memory mappings and the host-wide peak. The original wrapper theorem still awaits verification.
+
+\src{Matched overlay inventory, process exit and timing receipts, normalized diagnostics, and the initial macOS termination observation.}
 
 \topic{Operating conditions}{Memory, disk, and open-file limits}
 

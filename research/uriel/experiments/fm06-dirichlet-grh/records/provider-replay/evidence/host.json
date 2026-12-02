@@ -1,0 +1,10 @@
+{
+  "platform": "Darwin arm64",
+  "file_descriptor_soft": 1048575,
+  "file_descriptor_hard": 9223372036854775807,
+  "filesystem_available_bytes": 27115520000,
+  "mounted_sample_read_only": true,
+  "physical_memory_bytes": 25769803776,
+  "kern_maxfilesperproc": 92160,
+  "source": "sysctl hw.memsize kern.maxfilesperproc; getrlimit(RLIMIT_NOFILE); statvfs working data and mounted sample"
+}

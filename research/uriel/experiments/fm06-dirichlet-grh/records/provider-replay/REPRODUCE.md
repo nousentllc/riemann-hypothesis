@@ -48,6 +48,8 @@ python3 -B "$code/advance_wrapper.py" "${build[@]}" --from-result "$work/probe/r
   --label source-order-prefix --max-new 4000 --prefix-budget 4000 --rounds 1 --jobs 8 --fetch
 python3 -B "$code/advance_wrapper.py" "${build[@]}" --from-result "$work/probe/source-order-prefix/result.json" \
   --label semiabelian-extension --max-new 4744 --rounds 1 --jobs 4 --fetch
+python3 -B "$code/advance_wrapper.py" "${build[@]}" --from-result "$work/probe/semiabelian-extension/result.json" \
+  --label vanishing-frontier --max-new 1000 --rounds 3 --jobs 6 --fetch
 ```
 
 The owner audit extracts fresh copies of the source owners' object parts. It checks source blob identity and reads stored body references before claiming an owner. The export scanner resolves each serialized name to a theorem or definition, checks its type/value ID, compares the axiom union with the readbacks and hashes the stream. Checker logs and measured exit status are separate evidence. Preserve every terminal verdict, including a decline. SHA-256 for compressed archives and source files is portable. Rebuilt exports, proof IDs, elapsed time and maximum resident memory may differ with the host, exact tool build or default settings. In particular, two names in the target list denote propositions defined in the provider. Checking their bodies establishes that these definitions are well typed.
@@ -82,6 +84,34 @@ hdiutil detach "$ctrl/mounted-child"
 
 Compare the sample names, source stratum counts, measured archive/Lean file lengths and sums separately from the image file's digest. A separately created HFS image can contain different filesystem metadata. The control compares all input file bytes across the actual mount, then runs the identical stock Lean import with each representation. The file-size estimators describe the complete `Main` population under an explicit hash-sampling model. Per-file compressed totals omit filesystem and export overhead. The native mounted control measures a single complete import dependency branch.
 
+## Transparent storage for the next original wrapper import
+
+Run the following after the vanishing-frontier probe and the storage survey. The plan records the uncached import set, current free space and a source-size-stratified storage projection.
+
+```bash
+python3 -B "$code/plan_wrapper_storage.py" --work "$work" --previous "$previous" \
+  --probe "$work/probe/vanishing-frontier/result.json" --list "$work/join-modules.json" \
+  --out "$work/join-storage-projection.json"
+python3 -B "$code/restore_compact.py" "${base[@]}" --bin "$bin" --list "$work/join-modules.json" \
+  --out "$work/compression-control/join-frontier" --jobs 6 --fetch
+python3 -B "$code/advance_wrapper.py" "${build[@]}" --from-result "$work/probe/vanishing-frontier/result.json" \
+  --label join-compact --max-new 8256 --rounds 1 --jobs 4
+python3 -B "$code/compare_wrapper_storage.py" "${build[@]}" \
+  --out "$work/probe/join-storage-comparison"
+```
+
+The compact restore uses macOS and an APFS destination supporting compression. Expanded and installed file sets, lengths and SHA-256 digests must match before installation. A successful copy process alone cannot certify the bytes. Elsewhere, the ordinary restore procedure accepts the same module list. Allocated blocks, compression flags and the number of previously cached modules depend on the host.
+
+The matched wrapper run requires room for a plain copy of each compressed object in the loaded search directory. Ordinary files are hard-linked. It runs identical inputs first in the expanded representation and then on the compact directory, preserving each process status and any missing-module diagnostic. The earlier compact attempt ended with a bus error before its original driver wrote a terminal receipt. The revised driver retains unclassified process stops.
+
+To continue from the expanded run, use its recorded search directory. The driver checks the previous module inventory and every recorded Lean object digest before replaying the diagnostic and adding the requested dependency closure. Cache downloads use the pinned manifest. Extraction takes place in a private temporary directory before the verified files enter the shared object store.
+
+```bash
+python3 -B "$code/advance_wrapper.py" "${build[@]}" --from-result "$work/probe/join-storage-comparison/expanded-continuation.json" \
+  --base-library "$work/probe/join-storage-comparison/expanded-lib" --label volume-expanded \
+  --max-new 2448 --rounds 1 --jobs 4 --fetch
+```
+
 ## Full provider and original consumer on a larger existing host
 
 Use an isolated checkout at the exact provider commit and the exact LLS checkout. Build both on Lean 4.36.0. The published, content-addressed provider cache matches the pinned source tree. Inspect and verify the immutable manifest as above before restoring the cache. On the provider checkout, the pinned upstream `scripts/ci-cache-get.py --project .` and stock `lake build --no-build Main` provide the cache and build checks. Inspect the cache input fingerprint and object hashes at this pin. Stock checking of a consumer object alone is insufficient for its imported statements. The corresponding proof stream must reach both checkers.
@@ -101,3 +131,18 @@ Here `w03_roots` is a bash array of option/value pairs, e.g. `(--w03-path "$cons
 ## Provenance and rights
 
 The [baseline source and license map](../baseline/evidence/license-map.json) covers LLS and its dependencies. This edition supplies our experiment drivers, selected names, observations, object identities and original analysis. Acquire upstream sources and proof objects from their pinned owners. The branch export and mounted cache are regenerated locally. Prior art and formal statements remain attributed to their original authors.
+
+## Bounded verifier runs after the workstation restart
+
+Two original stock export attempts left identical 2,417,868,800-byte files. Each ends inside a record. Neither received a terminal checker verdict. The independent copy below selects a shorter prefix ending exactly after the third requested declaration. Both checkers receive that same immutable prefix. The original and the shorter files have different scopes and hashes.
+
+To regenerate the input from the original compiled harness, use the exact 25 names and their order from `branches-500.json` with the original `leanexport BranchReadback -- …` command. After an export has written at least 2,417,868,800 bytes, copy those first bytes to `$work/runs/500/branches.paused-20261202T1327.ndjson` under a fresh work directory. Compare SHA-256 with the recorded `90ed2717562196f6d13202be60974c360eaeaa05fe6aee725ea89fcc8e66a911`. Copy the complete named-record inventory to `$work/interrupted-index.json` from `evidence/interrupted-index.json`. The extraction program also reads the original 25-name readback log and checks the exact compiler and verifier binaries against the toolchain record.
+
+```bash
+python3 -B "$code/replay_saved_roots.py" --work "$work" --bin "$bin" \
+  --toolchain "$records/analytic/toolchain.json" --count 3
+python3 -B "$code/replay_provider_groups.py" "${build[@]}" --records "$records" --plan-only
+python3 -B "$code/replay_provider_groups.py" "${build[@]}" --records "$records"
+```
+
+The frozen schedule places the other 22 names into ten disjoint groups of at most three roots and at most 500 project-source imports each. Source-import counts exclude the shared Mathlib stack. The grouping prefers earlier groups with the largest overlap in provider imports. Each group builds a stock Lean readback file, exports its selected terms, checks the expected root names and kinds, and runs Lean and verified con-ron sequentially. A smaller group can be rerun directly with its recorded family name. The record-only audit lists the named roots for which both terminal verifier receipts exist. Counts of declarations in different streams overlap.
