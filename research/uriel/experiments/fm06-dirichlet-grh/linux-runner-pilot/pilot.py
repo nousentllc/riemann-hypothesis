@@ -50,14 +50,19 @@ def available():
 def measure(name, command, output=None):
     before = available()
     low = before
-    fds = 0
+    fds = None
+    fd_access_denied = False
     started = time.monotonic()
     with (output or WORK / f'{name}.log').open('wb') as out, (WORK / f'{name}.err').open('wb') as err:
         proc = subprocess.Popen(command, cwd=WORK, stdout=out, stderr=err)
         while True:
             low = min(low, available())
             try:
-                fds = max(fds, len(os.listdir(f'/proc/{proc.pid}/fd')))
+                if not fd_access_denied:
+                    count = len(os.listdir(f'/proc/{proc.pid}/fd'))
+                    fds = count if fds is None else max(fds, count)
+            except PermissionError:
+                fd_access_denied = True
             except FileNotFoundError:
                 pass
             pid, status, usage = os.wait4(proc.pid, os.WNOHANG)
@@ -69,6 +74,7 @@ def measure(name, command, output=None):
                   wall_seconds=round(time.monotonic()-started, 3),
                   user_seconds=usage.ru_utime, system_seconds=usage.ru_stime,
                   max_rss_bytes=usage.ru_maxrss*1024, sampled_process_fds=fds,
+                  fd_sampling_permission_denied=fd_access_denied,
                   disk_free_start=before, disk_free_min=min(low, available()), disk_free_end=available())
     STAGES[name] = record
     report(name, record)
