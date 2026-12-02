@@ -368,3 +368,41 @@ with proof bodies. Compare the digest with the export receipt and the
 regeneration hashes with `ninth-slice/regeneration.json`. The link audit
 locates both prefix theorems through 49,169 and the checkpoint proof at
 53,760 and the order proof at 55,902 in the serialized stream.
+
+
+## Certify 418 original blocks and replay the prefix through 98,385
+
+Use the published default-generated segment in `$scratch/segment`
+before any cached all-mask support. Keep the compiled compact composition
+from the successful preceding run. Keep its directory ahead of any
+earlier direct `Chunk0EighthComposition.olean` with the same module name.
+
+```bash
+python3 -B "$record/generate_chunk0.py" "$records" "$scratch/tenth-slice" \
+  --lo 65595 --hi 98385 --module-prefix Chunk0After65595 \
+  > "$scratch/tenth-slice-generation.json"
+
+python3 -B "$record/generate_chunk0.py" "$records" "$scratch/tenth-survey" \
+  --lo 65595 --hi 98385 --survey-only --baseline-csv-dir "$record/claude/survey"
+
+python3 -B "$record/replay_segment.py" "$scratch" "$scratch/low" "$scratch/tenth-slice" \
+  "$scratch/tenth-receipts" --bin "$lean_bin" --lls "$lls_checkout" \
+  --support "$scratch/segment" --support "$scratch/ninth-slice" --support "$scratch/eighth-slice" \
+  --support "$scratch/next-slice" --support "$scratch/third-slice" \
+  --support "$scratch/fourth-slice" --support "$scratch/fifth-slice" \
+  --support "$scratch/sixth-slice" --support "$scratch/seventh-slice" \
+  --support "$scratch/frontier-32803-link" --support "$scratch/even-order" \
+  --support "$scratch/compact-low" --module-prefix Chunk0After65595 \
+  --jobs 2 --conron-jobs 2 --composition-file "$record/Chunk0TenthComposition.lean" \
+  --export-root FM06.Chunk0.chunk0_iff_tail98385 \
+  --export-root FM06.Chunk0.good2_below98385
+
+python3 -B "$record/audit_stream.py" "$scratch/tenth-slice/chunk0_segment.ndjson" \
+  "$scratch/tenth-receipts/export_segment.json"
+```
+
+The stream audit requires the six interval roots and the two prefix roots
+with proof bodies. Compare the digest with the export receipt and the
+regeneration hashes with `tenth-slice/regeneration.json`. The link audit
+locates both prefix theorems through 65,595 and the order proofs at
+65,910, 72,030 and 79,860 in the serialized stream.

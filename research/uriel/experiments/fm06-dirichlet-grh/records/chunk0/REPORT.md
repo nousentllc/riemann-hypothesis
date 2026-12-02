@@ -4,14 +4,14 @@
 
 [Academic editions and reproducibility packages](../../reports/README.md#full-academic-reports-for-chunk-0)
 
-Lean composed **5,865 original blocks** and proved `LLS.Good2 q` for
-`3 ≤ q < 65595` with only `propext`, `Classical.choice` and `Quot.sound`.
+Lean composed **6,283 original blocks** and proved `LLS.Good2 q` for
+`3 ≤ q < 98385` with only `propext`, `Classical.choice` and `Quot.sound`.
 Both export checkers accepted the eight-root export containing the
-298 original blocks in `[49169,65595)` and both assembled prefix theorems.
+418 original blocks in `[65595,98385)` and both composed prefix theorems.
 
-The original recurrence now starts at 65,595 with fuel 125204.
-Its tail contains 714 original blocks. The previously verified disjoint
-interval `[123861,126539)` accounts for 22 of them, leaving 692 open.
+The original recurrence now starts at 98,385 with fuel 124786.
+Its tail contains 296 original blocks. The earlier verified disjoint
+interval `[123861,126539)` accounts for 22 of them, leaving 274 open.
 
 ## Research question
 
@@ -617,6 +617,48 @@ audit also identifies both previous prefix theorems and the published
 order certificate for modulus 1,038.
 [Checker receipts and export audits](evidence/ninth-slice/)
 
+## Bringing the largest local factors into the original schedule
+
+The 418 new original blocks begin with `[65595,65659)` and end with
+`[98290,98385)`. Their widths range from 64 to 95 and their 19
+consecutive cutoffs range from 246 to 264. Sharing lower budgets by
+cutoff adds nine generator cases to the 545 pointwise cases. The
+resulting 554 generator proofs use 2,387 masks, 357 order certificates
+and seven checkpointed masks. All 24 generated source and data files
+reproduced byte for byte.
+[Exact schedules and witnesses](tenth-slice/)
+
+The earlier local probes at 65,910 and 72,030 established the generator
+equalities for the factors 2,197 and 2,401. The current proofs establish
+the full enclosing blocks `[65851,65915)` and `[71990,72060)`.
+For 2,197 the word `[31,61]` has product 1,891. For 2,401 the
+word `[61]` has product 61. Both products are 1 modulo the accumulated
+factor 30. The certificates verify the full unit-group order through
+the modular powers against each prime divisor of the order.
+
+A third factor illustrates the difference between certificate selection
+and proof replay. At 79,860 the factor 1,331 uses `[61]` after covering
+60. The generator records 605 sweeps for the candidate mask search. Lean
+verifies the modular-order certificate for that stage. The sweep
+count describes the generator's selection work. The export audit
+locates all three order proofs in the composed stream.
+
+The new linkage consumes 418 units of fuel from the already verified
+prefix through 65,595. The exact tail equivalence is
+
+```lean
+checkChunk 1024 10 3 (2 ^ 17) = true ↔ go 1024 10 (2 ^ 17) 124786 98385 = true
+```
+
+Both checkers accepted the same 394,365,000-byte stream with SHA-256
+`a8fa10cf2f504baf4074d22bf965b43dc4cda83d8441494961aeaefe9b808640`. Lean replay took 726.159 seconds.
+Verified con-ron accepted 145,361 declarations in
+1,045.674 seconds with two workers. The proof audit records
+the eight selected proof bodies, six interval roots and two composed
+prefix roots, plus the three serialized axioms. Both previous prefix
+theorems and the published order certificate at 1,038 are present.
+[Checker receipts and export audits](evidence/tenth-slice/)
+
 ## Suggested batches for the remaining original schedule
 
 The bounds below are original schedule endpoints. The exception counts
@@ -626,11 +668,10 @@ enter the final assembly once its preceding intervals are linked.
 
 | Interval | Original blocks | Pointwise generation cases | Evidence |
 | --- | ---: | ---: | --- |
-| `[65595,98385)` | 418 | 545 | Open |
 | `[98385,123861)` | 237 | 297 | Open |
 | `[123861,126539)` | 22 | 28 | Verified disjoint certificate |
 | `[126539,131072)` | 37 | 40 | Open |
 
-The open intervals contain 692 original blocks and 882 pointwise
-generator cases. The next interval `[65595,98385)` contains 418 original
-blocks and 545 pointwise cases.
+The open intervals contain 274 original blocks and 337 pointwise
+generator cases. The next interval `[98385,123861)` contains 237 original
+blocks and 297 pointwise cases.
