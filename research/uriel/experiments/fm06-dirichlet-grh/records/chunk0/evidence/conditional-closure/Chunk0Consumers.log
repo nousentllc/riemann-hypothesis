@@ -1,0 +1,47 @@
+LLS.chunk2_ok_0 : LLS.Check.checkChunk 1024 10 3 (2 ^ 17) = true
+FM06.Chunk0.Consumers.chunk0_original_type : LLS.Check.checkChunk 1024 10 3 (2 ^ 17) = true
+FM06.Chunk0.Consumers.finite (q : ℕ) (hq3 : 3 ≤ q) (hq : q < 2 ^ 2500) : LLS.Good2 q
+FM06.LowerFinal4.bach (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf) : Ankeny.BachSubgroupBound 2
+FM06.Chunk0.Consumers.bach (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf) : Ankeny.BachSubgroupBound 2
+FM06.LowerFinal4.miller (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf) : Miller.MillerStatement 2
+FM06.Chunk0.Consumers.miller (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf) : Miller.MillerStatement 2
+'FM06.LowerFinal4.finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LLS.chunk2_ok_0._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_1._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_2._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_3._native.native_decide.ax_1_1]
+'FM06.LowerFinal4.bach' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LLS.chunk2_ok_0._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_1._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_2._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_3._native.native_decide.ax_1_1]
+'FM06.LowerFinal4.miller' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LLS.chunk2_ok_0._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_1._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_2._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_3._native.native_decide.ax_1_1]
+'FM06.Chunk0.Consumers.chunk0_original_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.Chunk0.Consumers.finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LLS.chunk2_ok_1._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_2._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_3._native.native_decide.ax_1_1]
+'FM06.Chunk0.Consumers.bach' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LLS.chunk2_ok_1._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_2._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_3._native.native_decide.ax_1_1]
+'FM06.Chunk0.Consumers.miller' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LLS.chunk2_ok_1._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_2._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_3._native.native_decide.ax_1_1]

@@ -1,0 +1,8 @@
+FM06.Lower.C0.Chunk0After126539.go_segment : go 1024 10 131072 38 126539 = true
+FM06.Lower.C0.Chunk0After126539.sound (q : ℕ) : 126539 ≤ q → q < 131072 → LLS.Good2 q
+FM06.Lower.C0.Chunk0After126539.peel_tail (f : ℕ) :
+  go 1024 10 (2 ^ 17) (f + 37) 126539 = true ↔ go 1024 10 (2 ^ 17) f 131072 = true
+'FM06.Lower.C0.Chunk0After126539.all_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.Lower.C0.Chunk0After126539.go_segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.Lower.C0.Chunk0After126539.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.Lower.C0.Chunk0After126539.peel_tail' depends on axioms: [propext, Classical.choice, Quot.sound]

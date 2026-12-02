@@ -6,7 +6,10 @@ import json
 from pathlib import Path
 
 
-def inspect(path, receipt):
+STANDARD = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def inspect(path, receipt, expected_axioms=STANDARD):
     expected = set(receipt["command"][3:])
     names = {0: ""}
     axioms = set()
@@ -31,7 +34,7 @@ def inspect(path, receipt):
                 if name in expected:
                     roots[name] = dict(type_id=declaration["type"], proof_id=declaration["value"])
     assert expected == roots.keys(), sorted(expected - roots.keys())
-    assert axioms == {"propext", "Classical.choice", "Quot.sound"}, sorted(axioms)
+    assert axioms == expected_axioms, sorted(axioms)
     assert digest.hexdigest() == receipt["stream_sha256"]
     assert path.stat().st_size == receipt["stream_bytes"]
     return dict(bytes=path.stat().st_size, sha256=digest.hexdigest(),
@@ -42,5 +45,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stream", type=Path)
     parser.add_argument("receipt", type=Path)
+    parser.add_argument("--support-proof", action="append", default=[],
+                        help="Require a named supporting proof already present in the stream.")
     args = parser.parse_args()
-    print(json.dumps(inspect(args.stream, json.loads(args.receipt.read_text())), indent=2))
+    receipt = json.loads(args.receipt.read_text())
+    receipt["command"].extend(args.support_proof)
+    print(json.dumps(inspect(args.stream, receipt), indent=2))

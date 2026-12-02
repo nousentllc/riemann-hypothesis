@@ -1,10 +1,10 @@
 # FM-06 · Dirichlet GRH consequence closure
 
-This human–AI research project studies the finite computations in the pinned LLS proofs of a conditional Bach subgroup bound and Miller primality statement. It verifies the original finite checker fields for chunks 4 through 14 under Lean's three standard axioms. The joined interval is `[2^20, 2^2500)`.
+This human–AI research project studies the finite computations in the pinned LLS proofs of a conditional Bach subgroup bound and Miller primality statement. It verifies the original fields for chunks 0 and 4–14 under Lean's three standard axioms. These fields cover `[3,2^17)` and `[2^20,2^2500)`.
 
-**Chunks 4–10.** Both export checkers accepted seven original fields containing 3,555 scheduled blocks. Bach and Miller now retain four native-computation axioms for chunks 0–3 and the explicit Dirichlet nonvanishing premise. Lean also verified modular-order certificates for the 13 largest local searches in chunk 4. [Chunks 5–10](records/lower/REPORT.md) · [Chunk 4 and the order certificates](records/chunk4/REPORT.md)
+**Chunk 0 closed.** Both export checkers accepted the original `checkChunk 1024 10 3 (2 ^ 17) = true` and its soundness over all 6,579 original blocks. Lean verified that the conditional Bach and Miller substitutions each remove the chunk 0 native axiom. The native axioms for chunks 1–3 and the explicit Dirichlet nonvanishing premise remain. [Full proof and receipts](records/chunk0/evidence/twelfth-slice/) · [Conditional theorem types and axiom change](records/chunk0/evidence/conditional-closure/axiom-delta.json)
 
-**Chunk 0.** Both export checkers accepted the compact proof through 1,024, all 1,024 original blocks in `[1024,2048)`, the next 854 original blocks in `[2048,4098)`, another 778 in `[4098,8195)`, and the standalone certificates for `[32771,32803)` and `[123861,126539)`. A further 242 original blocks in `[8195,10245)` passed both checkers. Both checkers then accepted all 501 original blocks in `[10245,16389)`. Both checkers then accepted the 426 original blocks in `[16389,24580)`. Both checkers accepted the 301-block export linking the new interval `[24580,32771)` to the verified block `[32771,32803)`. Both checkers accepted the composed prefix through 126,539. It contains 6,542 original blocks, including 237 newly verified blocks and the earlier 22-block certificate. Verified con-ron also completed the separate direct Darwin replay through 1,024. [From Singleton Budgets to Prime-Power Certificates](records/chunk0/REPORT.md)
+**Chunks 4–10.** Both export checkers accepted seven original fields containing 3,555 scheduled blocks. Lean also verified modular-order certificates for the 13 largest local searches in chunk 4. [Chunks 5–10](records/lower/REPORT.md) · [Chunk 4 and the order certificates](records/chunk4/REPORT.md)
 
 **Earlier chunk 11 checkpoint.** The certificate covers all 711 original blocks. Two moduli, 35,225,190 and 38,798,760, exceeded their exact divisor budgets. Lean proved that the original generator search succeeds at both. Each conditional application now retains eleven native axioms, for chunks 0–10, and its explicit Dirichlet nonvanishing premise. Both export checkers accepted the original finite field. Lean accepted the conditional applications, and verified con-ron identified the first retained native axiom. [Chunk 11 theorem statements](records/chunk11/Closed11.log) · [Axiom differences](records/chunk11/axiom-delta.json)
 
@@ -19,7 +19,7 @@ The full academic reports explain the divisor sieve, certificate construction, r
 | Chunk 12 | [711 original blocks and four uniform runs](records/uniform/REPORT.md) |
 | Chunk 14 | [Original schedule and shorter proof over thirteen intervals](records/dyadic/REPORT.md) |
 | Chunk 13 | [835 original blocks and the split at 139,686,483](records/chunk13/REPORT.md) |
-| Chunk 0 | [Singleton interval, CRT refinement, and frontier](records/chunk0/REPORT.md) |
+| Chunk 0 | [6,579 original blocks and both checker receipts](records/chunk0/evidence/twelfth-slice/) |
 | Earlier factor-budget survey | [12,981 scheduled rows across chunks 0–11](records/factor-scout/factor-rows.csv) |
 | Chunk 11 | [Original 711 blocks, two generation fallbacks and the general search characterization](records/chunk11/REPORT.md) |
 
@@ -27,7 +27,7 @@ The full academic reports explain the divisor sieve, certificate construction, r
 
 - **W01.** The pinned Ankeny and Miller sources were recovered at their exact commits. The acquisition record retains the alternative public source and the failed original locations. [Source audit](records/baseline/report/PRIOR_ART.md)
 - **W02.** The conditional statements were built, exported and checked. A complete GRH-provider build and the discharged export remain open. [Build closure](records/baseline/report/BUILD_CLOSURE.md)
-- **W03.** Eleven original fields use standard-axiom proofs. Chunks 0–3 remain. [Checker matrix](reproduction/export-matrix.csv)
+- **W03.** Twelve original fields use standard-axiom proofs. Chunks 1–3 remain. [Checker matrix](reproduction/export-matrix.csv)
 - **W04.** The witness-domain comparison preserves Bach's two constants, the sharp nonunit lower-bound example and the 1,998 finite subgroup controls. A uniform sharp nonunit bound remains open. [Statement audit](records/baseline/report/STATEMENT_CHALLENGE.md)
 - **W05.** The conditional all-input Lean adapter and the exact-cutoff interface were independently replayed. The executable comparison covers 20,002 verdicts. Refinement of the optimized Python implementation remains open. [Adapter and complexity](records/baseline/report/ADAPTER_AND_COMPLEXITY.md)
 - **W06.** A prospective matched-compute protocol records the comparison. Its scored runs remain open. [Protocol](records/baseline/protocols/W06_MATCHED_COMPUTE.md)

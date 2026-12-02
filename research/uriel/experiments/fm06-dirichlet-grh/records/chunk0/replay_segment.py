@@ -30,6 +30,8 @@ def main():
         parser.add_argument(name, type=Path)
     parser.add_argument("--jobs", type=int, default=2)
     parser.add_argument("--conron-jobs", type=int, default=2)
+    parser.add_argument("--parallel-checkers", action="store_true",
+                        help="Replay one export with both checkers concurrently.")
     parser.add_argument("--first-family", action="store_true")
     parser.add_argument("--bin", type=Path)
     parser.add_argument("--lls", type=Path)
@@ -43,6 +45,8 @@ def main():
     parser.add_argument("--composition-file", type=Path)
     parser.add_argument("--export-root", action="append", default=[],
                         help="Include an additional qualified theorem name in the export.")
+    parser.add_argument("--support-proof", action="append", default=[],
+                        help="Require a supporting proof body in the export before running the checkers.")
     parser.add_argument("--order-probe-only", action="store_true")
     parser.add_argument("--module-prefix", default="Chunk0")
     parser.add_argument("--join-prefix", action="store_true")
@@ -187,10 +191,24 @@ def main():
         build_module(module)
     export = build / "chunk0_segment.ndjson"
     receipt = run("export_segment", "leanexport", module, "--", *roots, *args.export_root, output=export)
-    (receipts / "stream-audit.json").write_text(json.dumps(inspect(export, receipt), indent=2) + "\n")
-    run("leanchecker_segment", "leanchecker", "--from-export", export.name)
-    run("conron_segment", "con-ron", "--verified", f"--jobs={args.conron_jobs}",
-        "--progress=400", export.name)
+    manifest = inspect(export, {**receipt, "command": [*receipt["command"], *args.support_proof]})
+    if args.support_proof:
+        supporting = {name: manifest["roots"][name] for name in args.support_proof}
+        link = dict(stream_sha256=manifest["sha256"], supporting_proofs=supporting)
+        (receipts / "link-audit.json").write_text(json.dumps(link, indent=2) + "\n")
+        manifest["roots"] = {name: manifest["roots"][name] for name in receipt["command"][3:]}
+    (receipts / "stream-audit.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    lean = ("leanchecker_segment", "leanchecker", "--from-export", export.name)
+    conron = ("conron_segment", "con-ron", "--verified", f"--jobs={args.conron_jobs}",
+              "--progress=400", export.name)
+    if args.parallel_checkers:
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            checks = [pool.submit(run, *command) for command in (lean, conron)]
+            for check in checks:
+                check.result()
+    else:
+        run(*lean)
+        run(*conron)
 
 
 if __name__ == "__main__":

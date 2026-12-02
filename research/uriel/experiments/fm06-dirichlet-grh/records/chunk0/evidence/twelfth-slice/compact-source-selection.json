@@ -1,0 +1,115 @@
+{
+  "selected_compact_source_sha256": "a4de679c4c527039a9f9dbdd839146be49597d2c7f662f7131064dd029c7fb28",
+  "selected_compact_olean_sha256": "351ac0879cd408a9e67e02c09e765037fac799fa90a104ba8e533a3b57bc8d01",
+  "shadowed_direct_source_sha256": "1bdd7d54d751337247d510bc87b7a65f4b49c0483566a9916f2bd93d13e49354",
+  "shadowed_direct_olean_sha256": "c82e5b2cf4632954ce1f3a9a6528036c056e3a2462e7f918f9426487bd3fb3b8",
+  "initial_finite_export": {
+    "label": "export_segment",
+    "command": [
+      "leanexport",
+      "Chunk0Closure",
+      "--",
+      "FM06.Lower.C0.Chunk0After126539.all_blocks",
+      "FM06.Lower.C0.Chunk0After126539.row_count",
+      "FM06.Lower.C0.Chunk0After126539.linked_segment",
+      "FM06.Lower.C0.Chunk0After126539.go_segment",
+      "FM06.Lower.C0.Chunk0After126539.sound",
+      "FM06.Lower.C0.Chunk0After126539.peel_tail",
+      "FM06.Chunk0.chunk0_checked",
+      "FM06.Chunk0.good2_below131072"
+    ],
+    "started_utc": "2026-12-02T03:41:38Z",
+    "exit": 0,
+    "wall_seconds": 22.747,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stream_sha256": "271a2c7c15bde876bb10153f04d48ee3bddbb365d28e20aaded6d0ea7615f5ab",
+    "stream_bytes": 405897471
+  },
+  "initial_conditional_export": {
+    "label": "export_conditional",
+    "command": [
+      "leanexport",
+      "Chunk0Consumers",
+      "--",
+      "FM06.Chunk0.Consumers.bach",
+      "FM06.Chunk0.Consumers.miller"
+    ],
+    "exit": 0,
+    "started_utc": "2026-12-02T03:42:04Z",
+    "wall_seconds": 81.002,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stream_sha256": "ea8a9824d8c78e71d0cdbc40bdee7cb776a83dfa49d8f3ddee1f993435b2e5f9",
+    "stream_bytes": 888152211
+  },
+  "initial_checker_receipts": {
+    "initial_finite_leanchecker": {
+      "label": "leanchecker_segment",
+      "command": [
+        "leanchecker",
+        "--from-export",
+        "chunk0_segment.ndjson"
+      ],
+      "started_utc": "2026-12-02T03:42:03Z",
+      "exit": -15,
+      "wall_seconds": 1666.623,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "initial_finite_conron": {
+      "label": "conron_segment",
+      "command": [
+        "con-ron",
+        "--verified",
+        "--jobs=2",
+        "--progress=400",
+        "chunk0_segment.ndjson"
+      ],
+      "started_utc": "2026-12-02T04:04:36Z",
+      "exit": -15,
+      "wall_seconds": 314.075,
+      "log_sha256": "fa0e416b7650dd88130f944a134c2ce95c936becf6c89852391bed31aa86ef14"
+    },
+    "initial_conditional_leanchecker": {
+      "label": "leanchecker_conditional",
+      "command": [
+        "leanchecker",
+        "--from-export",
+        "chunk0_conditional.ndjson"
+      ],
+      "exit": -15,
+      "started_utc": "2026-12-02T03:43:57Z",
+      "wall_seconds": 1552.557,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "initial_conditional_conron": {
+      "label": "conron_conditional",
+      "command": [
+        "con-ron",
+        "--verified",
+        "--jobs=1",
+        "--progress=5000",
+        "chunk0_conditional.ndjson"
+      ],
+      "exit": 2,
+      "started_utc": "2026-12-02T03:43:30Z",
+      "wall_seconds": 27.711,
+      "log_sha256": "94ace922293e306ca0f22e6933600944021ea8f5c4a04d2e2e9d3313e70be796"
+    }
+  },
+  "disposition": "Initial finite and conditional export rechecks were stopped after the shadowed source was identified. The initial conditional con-ron refusal had already completed. Use the corrected export receipts for the reported results.",
+  "proof_body_control": {
+    "required_support": [
+      "FM06.Chunk0.compact_iff_tail32803",
+      "FM06.Chunk0.Alternate.chunk0_iff_tail1024"
+    ],
+    "verdicts": {
+      "direct_candidate": {
+        "exit": 1,
+        "output_sha256": "d97e46f489c4903887d41ad4e634855975d1611eb6247a00ea9551fd6ca6ce61"
+      },
+      "compact_selected": {
+        "exit": 0,
+        "output_sha256": "4553f0b70829dec5885f76f7b3409947c0d1849746c682d3a03bdffedbb052ec"
+      }
+    }
+  }
+}
