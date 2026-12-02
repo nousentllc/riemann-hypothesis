@@ -82,7 +82,7 @@ isolated test uses only the class-number import and `LLS.Statement2` and
 preserves the original declaration bytes. The unmodified encompassing file
 has the additional dependency on Main.
 
-The full LLS import has no completed local build receipt in this edition. All sixteen original constant-11/4 computational modules are available. Stock Lake reused four and built twelve in 7,865.513 wall seconds and 15,014.416 child CPU seconds. The subsequent source build is in progress. [Original numerical prerequisites](evidence/lls/native-prerequisites.json)
+Stock Lake built `+LLS:olean` in 12739.796 wall seconds (1715.457 child CPU seconds). The subsequent no-build check exited zero. All 151 regular files in the original LLS archive matched the checkout before and after the build. [LLS build receipt](evidence/lls/umbrella-result.json) Before the final umbrella build, a 4-worker Lake invocation completed the original sixteen constant-11/4 targets in 7865.513 wall seconds (15014.416 child CPU seconds). It reused four completed modules and built twelve. Their original native proofs belong to a different constant from W03. [Prerequisite receipt](evidence/lls/native-prerequisites.json) The first serial umbrella attempt was stopped at a completed module boundary after 2230.299 seconds. Its completed objects were retained. [Initial attempt](evidence/lls/serial-attempt/umbrella.json)
 
 ## Loading the unmodified wrapper with bounded inputs
 
@@ -93,6 +93,7 @@ Each row invokes the upstream wrapper byte for byte, with the compiled provider 
 | Main root | `Development.AutomorphicArithmetic.CharacterBoxes.ClaimStrip` | 1 | [Receipt](evidence/wrapper/preflight/probe-result.json) |
 | Add HalfPlane and ClaimStrip | `Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion` | 1 | [Receipt](evidence/wrapper/strip/probe-result.json) |
 | Also add MainConclusion | `Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.EveryCharacterOfLiteratureOfVWin` | 1 | [Receipt](evidence/wrapper/conclusion/probe-result.json) |
+| Repeat after completing the LLS umbrella | `Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.EveryCharacterOfLiteratureOfVWin` | 1 | [Receipt](evidence/wrapper/postbuild/probe-result.json) |
 
 The stored proof of `LFunction_ne_zero_of_half_lt_re` references one constant, `UpperTheory.FinalTheorems.everyCharacter`. It is declared in `Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion`. That module's source import closure contains 149,390 provider modules, only 5 fewer than the 149,395 in Main. A direct source import of the theorem's immediate dependency would therefore save little. In the third wrapper test, the first missing module alone reaches 127,550 project modules. This count measures modules loaded by a source import. A proof-term traversal follows declaration references and can have a different size. The inspection record distinguishes type references from proof references and records the public, server and private object hashes. [Stored proof edges](evidence/wrapper/proof-edges.json)
 

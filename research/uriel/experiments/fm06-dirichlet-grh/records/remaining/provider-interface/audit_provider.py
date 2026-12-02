@@ -78,10 +78,16 @@ def audit(folder):
                     wall_seconds=run["wall_seconds"],core_seconds=run["core_seconds"])
     if (e/"lls/umbrella-result.json").is_file():
         row = load(e/"lls/umbrella-result.json")
-        measurement, _ = transcript(e/"lls", "umbrella")
-        transcript(e/"lls", "umbrella-verify")
+        measurement, build_log = transcript(e/"lls", "umbrella")
+        verify, _ = transcript(e/"lls", "umbrella-verify")
+        assert measurement["command"] == ["lake", "build", "+LLS:olean"]
+        assert verify["command"] == ["lake", "build", "--no-build", "+LLS:olean"]
+        assert "Built LLS (" in build_log and row["object_bytes"] > 0
         assert row["build"] == measurement and row["after_exit"] == 0 and row["source_files_checked_before_and_after"] == 151
         results["lls_umbrella_import"] = {k:row[k] for k in ("target", "object_bytes", "object_sha256", "after_exit")}
+        results["lls_umbrella_import"].update(wall_seconds=measurement["wall_seconds"],
+            core_seconds=measurement["core_seconds"], verify_seconds=verify["wall_seconds"],
+            source_files=row["source_files_checked_before_and_after"])
     probe_scope = {}
     for case in ("preflight","strip","conclusion","postbuild"):
         path=e/"wrapper"/case/"probe-result.json"
@@ -92,6 +98,10 @@ def audit(folder):
             assert d["manifest_matches"] >= 1 and re.fullmatch("[0-9a-f]{64}", d["raw_diagnostic_sha256"])
             diagnostic=(path.parent/"diagnostic.txt").read_text()
             assert d["missing_name"] in diagnostic and "error:" in diagnostic and "/Users/" not in diagnostic
+            if case == "postbuild":
+                assert d["lls_object_sha256"] == results["lls_umbrella_import"]["object_sha256"]
+                earlier = load(e/"wrapper"/"conclusion"/"probe-result.json")
+                assert d["restored_inputs"] == earlier["restored_inputs"] and d["missing_name"] == earlier["missing_name"]
             probe_scope[case]=d["missing_name"]
     if probe_scope:
         results["wrapper_first_missing"]=probe_scope
