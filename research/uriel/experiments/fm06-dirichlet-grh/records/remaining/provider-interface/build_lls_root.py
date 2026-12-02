@@ -35,16 +35,17 @@ def build(args):
         assert all(digest(lls / n) == h for n, h in expected.items())
     def written(target):
         return (lls / ".lake/build/lib/lean" / Path(*target.split("."))).with_suffix(".olean")
-    def invoke(name, *args):
+    def invoke(name, *args, threads=1):
         cmd = ["lake", "build", *args]
         start = time.monotonic()
         utc = datetime.now(timezone.utc).isoformat()
         before = resource.getrusage(resource.RUSAGE_CHILDREN)
         with (out / (name + ".log")).open("wb") as log:
-            done = subprocess.run([bins / cmd[0], *cmd[1:]], cwd=lls, stdout=log, stderr=subprocess.STDOUT, env=env)
+            done = subprocess.run([bins / cmd[0], *cmd[1:]], cwd=lls, stdout=log, stderr=subprocess.STDOUT,
+                                  env=dict(env, LEAN_NUM_THREADS=str(threads)))
         after = resource.getrusage(resource.RUSAGE_CHILDREN)
         result = dict(command=cmd, started_utc=utc, exit=done.returncode,
-                      wall_seconds=round(time.monotonic()-start, 3),
+                      lean_threads=threads, wall_seconds=round(time.monotonic()-start, 3),
                       core_seconds=round(after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime, 3),
                       log_sha256=digest(out / (name + ".log")))
         (out / (name + ".json")).write_text(json.dumps(result, indent=2) + "\n")
@@ -58,6 +59,12 @@ def build(args):
     first = invoke(args.target + "-prebuild", "--no-build", command)
     if args.probe_only:
         return
+    if args.native_workers:
+        assert args.target == "umbrella" and 1 <= args.native_workers <= 4
+        targets = [f"+LLS.Compute.C114_{i}:olean" for i in range(16)]
+        native = invoke("native-prerequisites", *targets, threads=args.native_workers)
+        if native["exit"]:
+            raise RuntimeError("Native prerequisites failed; inspect their separate build log")
     compiled = invoke(args.target, command)
     check_inputs()
     if compiled["exit"]:
@@ -67,6 +74,7 @@ def build(args):
     summary = dict(pin=PIN, source_archive_sha256=ARCHIVE_SHA, source_files_checked_before_and_after=len(expected),
                    lean_sha256=digest(bins/"lean"), lake_sha256=digest(bins/"lake"), lean_threads=1,
                    target=root, before_exit=first["exit"], build=compiled, after_exit=cold["exit"],
+                   native_prebuild_workers=args.native_workers,
                    object_bytes=written(root).stat().st_size, object_sha256=digest(written(root)))
     (out / (args.target + "-result.json")).write_text(json.dumps(summary, indent=2) + "\n")
 
@@ -77,4 +85,5 @@ if __name__ == "__main__":
         p.add_argument("--"+name, type=Path, required=True)
     p.add_argument("--target", choices=["statement","umbrella"], required=True)
     p.add_argument("--probe-only", action="store_true")
+    p.add_argument("--native-workers", type=int, default=0)
     build(p.parse_args())

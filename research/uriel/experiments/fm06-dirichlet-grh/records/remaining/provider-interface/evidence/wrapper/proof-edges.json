@@ -1,0 +1,280 @@
+{
+  "provider_revision": "507a75d91d131d627b380df4e32f6e9fb21dd067",
+  "reader_sha256": "c0a137fb969b79a672def6144d75a61036ed1c4237993b668e20f2a3badc8d0a",
+  "lean_sha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+  "header_stream_sha256": "1b58343eca26e19ced82e06751021d7a25e603808cf88b29a88352a91009b820",
+  "closure_counts": {
+    "Main": {
+      "modules": 149395,
+      "module_list_sha256": "231f8a61b964cd1df298ddd3a997c500702e6c48b0347e49785aba82c4a07b1a"
+    },
+    "Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion": {
+      "modules": 149390,
+      "module_list_sha256": "7e82df39de8eb5d1e91ba74c7342e64fa244056147563ab1b2892ef6321d81b3"
+    },
+    "Development.AutomorphicArithmetic.CharacterBoxes.ClaimStrip": {
+      "modules": 2,
+      "module_list_sha256": "5bbd90b886fc212ff4d989e7f27d1e96546a919077978b0d3b5a2fb7d9a389b8"
+    },
+    "Statements": {
+      "modules": 1,
+      "module_list_sha256": "bc2e54b4bb550d0b72fd5654971fa65e599e89bb214a725d33503b8dff25a4f1"
+    },
+    "Supplements.Kernels.MainTheorems": {
+      "modules": 149393,
+      "module_list_sha256": "4b8961b972e660ba48753e5710c5d83de26b745f5d1d4648d3e1fe14e282c84a"
+    },
+    "Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.EveryCharacterOfLiteratureOfVWin": {
+      "modules": 127550,
+      "module_list_sha256": "157fbb50bc80a22c3024ceb1e67082c9249e1d1f37fa4190960d67a11174bd96"
+    },
+    "Development.AutomorphicArithmetic.AutomorphicVarieties.ModularityArgument.ThresholdArguments.DenseThresholdCases.VwinOfRow": {
+      "modules": 132593,
+      "module_list_sha256": "97400a8892106f35f727a013f0aead0d5f314e13fcdafdfd9c33a05236064fcc"
+    },
+    "Development.AutomorphicArithmetic.Foundations.LocalLanglands.LocalCentralUnits.RecTExists": {
+      "modules": 24825,
+      "module_list_sha256": "d8538fa5b4e042e81be9b2e6eec8b95b5843914108f20f52f6e96895adac7754"
+    },
+    "Development.AutomorphicArithmetic.Foundations.GaloisRepresentations.IntegralStructures.RowSrc": {
+      "modules": 61597,
+      "module_list_sha256": "e16a369e0f55ff62fad27972b84465a32ab58b24de4ad0865ca5bcfbf82ee086"
+    }
+  },
+  "proof_edges": [
+    {
+      "module": "Main",
+      "archive": {
+        "bytes": 3561,
+        "sha256": "d626da4fd972596cf80cd3a0ed2426239097184a57dd6b78c055d52a39ad204d"
+      },
+      "object_part_hashes": {
+        "public": "d56fcb4a4b69168f76dc6b77b696666807b08849a339552d875c8d8cd99d97be",
+        ".server": "2166c7e49db667d98fee828ce6e77c9df1d7a2912a4b6afdc5abac7617f99f36",
+        ".private": "e6af7dea35aef214cc4a6e07efa3e099ce499d8664513a199cc5160b56136f35"
+      },
+      "rows": [
+        {
+          "part": 0,
+          "proof_constants": null,
+          "target": "LFunction_ne_zero_of_half_lt_re",
+          "theorem_body": false,
+          "type_constants": [
+            "DirichletLNonvanishingRightOfHalf"
+          ]
+        },
+        {
+          "part": 1,
+          "proof_constants": null,
+          "target": "LFunction_ne_zero_of_half_lt_re",
+          "theorem_body": false,
+          "type_constants": [
+            "DirichletLNonvanishingRightOfHalf"
+          ]
+        },
+        {
+          "part": 2,
+          "proof_constants": [
+            "UpperTheory.FinalTheorems.everyCharacter"
+          ],
+          "target": "LFunction_ne_zero_of_half_lt_re",
+          "theorem_body": true,
+          "type_constants": [
+            "DirichletLNonvanishingRightOfHalf"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion",
+      "archive": {
+        "bytes": 4512,
+        "sha256": "785d51ad490f7ed0cc373aac40c372cb87fea67b83113fc5d65bdb993d1201ae"
+      },
+      "object_part_hashes": {
+        "public": "1c732d135d0e94223a9d2ae4a52fae6074de4abf4408c4a6f631fa4f495f13ed",
+        ".server": "3605cfb775323dcb263edfff5f657dba2cc77e6d5770d7822d6d4bcf72ac6069",
+        ".private": "8dba6f7d2bb29b166f158aeae07c4a28b0266e25b7573431c6fddd9328cbf2b3"
+      },
+      "rows": [
+        {
+          "part": 0,
+          "proof_constants": null,
+          "target": "UpperTheory.FinalTheorems.everyCharacter",
+          "theorem_body": false,
+          "type_constants": [
+            "UpperTheory.EveryCharacter"
+          ]
+        },
+        {
+          "part": 1,
+          "proof_constants": null,
+          "target": "UpperTheory.FinalTheorems.everyCharacter",
+          "theorem_body": false,
+          "type_constants": [
+            "UpperTheory.EveryCharacter"
+          ]
+        },
+        {
+          "part": 2,
+          "proof_constants": [
+            "UpperTheory.FinalTheorems.everyCharacter_of_row",
+            "UpperTheory.Gal.Int.galoisLocalGlobalStrong_recParameter"
+          ],
+          "target": "UpperTheory.FinalTheorems.everyCharacter",
+          "theorem_body": true,
+          "type_constants": [
+            "UpperTheory.EveryCharacter"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion",
+      "archive": {
+        "bytes": 4512,
+        "sha256": "785d51ad490f7ed0cc373aac40c372cb87fea67b83113fc5d65bdb993d1201ae"
+      },
+      "object_part_hashes": {
+        "public": "1c732d135d0e94223a9d2ae4a52fae6074de4abf4408c4a6f631fa4f495f13ed",
+        ".server": "3605cfb775323dcb263edfff5f657dba2cc77e6d5770d7822d6d4bcf72ac6069",
+        ".private": "8dba6f7d2bb29b166f158aeae07c4a28b0266e25b7573431c6fddd9328cbf2b3"
+      },
+      "rows": [
+        {
+          "part": 0,
+          "proof_constants": null,
+          "target": "UpperTheory.FinalTheorems.everyCharacter_of_row",
+          "theorem_body": false,
+          "type_constants": [
+            "Algebra",
+            "CommSemiring.toSemiring",
+            "Field",
+            "Field.toCommRing",
+            "Field.toSemifield",
+            "Formalism.ConjugateSelfDual.IsPlaceOver",
+            "GlobalTheory.LocGL.IrrGL",
+            "GlobalTheory.WeilDeligne.WD",
+            "IsAlgClosure",
+            "IsDedekindDomain.HeightOneSpectrum",
+            "IsDedekindDomain.HeightOneSpectrum.adicCompletion",
+            "IsDedekindDomain.HeightOneSpectrum.adicCompletion.instField",
+            "IsDedekindDomain.HeightOneSpectrum.adicCompletion.instUniformSpace",
+            "NumberField",
+            "NumberField.RingOfIntegers",
+            "NumberField.RingOfIntegers.instAlgebra_1",
+            "NumberField.RingOfIntegers.instIsDedekindDomain",
+            "NumberField.RingOfIntegers.instIsFractionRing",
+            "NumberField.instCommRingRingOfIntegers",
+            "Semifield.toCommSemiring",
+            "UniformSpace.toTopologicalSpace",
+            "UpperTheory.EveryCharacter",
+            "UpperTheory.GalStar.RecNotion._proof_1",
+            "UpperTheory.GalStar.Row0b",
+            "UpperTheory.Zero.LLC.IsRecT",
+            "ValuationSubring"
+          ]
+        },
+        {
+          "part": 1,
+          "proof_constants": null,
+          "target": "UpperTheory.FinalTheorems.everyCharacter_of_row",
+          "theorem_body": false,
+          "type_constants": [
+            "Algebra",
+            "CommSemiring.toSemiring",
+            "Field",
+            "Field.toCommRing",
+            "Field.toSemifield",
+            "Formalism.ConjugateSelfDual.IsPlaceOver",
+            "GlobalTheory.LocGL.IrrGL",
+            "GlobalTheory.WeilDeligne.WD",
+            "IsAlgClosure",
+            "IsDedekindDomain.HeightOneSpectrum",
+            "IsDedekindDomain.HeightOneSpectrum.adicCompletion",
+            "IsDedekindDomain.HeightOneSpectrum.adicCompletion.instField",
+            "IsDedekindDomain.HeightOneSpectrum.adicCompletion.instUniformSpace",
+            "NumberField",
+            "NumberField.RingOfIntegers",
+            "NumberField.RingOfIntegers.instAlgebra_1",
+            "NumberField.RingOfIntegers.instIsDedekindDomain",
+            "NumberField.RingOfIntegers.instIsFractionRing",
+            "NumberField.instCommRingRingOfIntegers",
+            "Semifield.toCommSemiring",
+            "UniformSpace.toTopologicalSpace",
+            "UpperTheory.EveryCharacter",
+            "UpperTheory.GalStar.RecNotion._proof_1",
+            "UpperTheory.GalStar.Row0b",
+            "UpperTheory.Zero.LLC.IsRecT",
+            "ValuationSubring"
+          ]
+        },
+        {
+          "part": 2,
+          "proof_constants": [
+            "Algebra",
+            "CommSemiring.toSemiring",
+            "Field",
+            "Field.toCommRing",
+            "Field.toSemifield",
+            "Formalism.ConjugateSelfDual.IsPlaceOver",
+            "GlobalTheory.LocGL.IrrGL",
+            "GlobalTheory.WeilDeligne.WD",
+            "IsAlgClosure",
+            "IsDedekindDomain.HeightOneSpectrum",
+            "IsDedekindDomain.HeightOneSpectrum.adicCompletion",
+            "IsDedekindDomain.HeightOneSpectrum.adicCompletion.instField",
+            "IsDedekindDomain.HeightOneSpectrum.adicCompletion.instUniformSpace",
+            "NumberField",
+            "NumberField.RingOfIntegers",
+            "NumberField.RingOfIntegers.instAlgebra_1",
+            "NumberField.RingOfIntegers.instIsDedekindDomain",
+            "NumberField.RingOfIntegers.instIsFractionRing",
+            "NumberField.instCommRingRingOfIntegers",
+            "Semifield.toCommSemiring",
+            "UniformSpace.toTopologicalSpace",
+            "UpperTheory.GalStar.RecNotion._proof_1",
+            "UpperTheory.GalStar.Row0b",
+            "UpperTheory.LiteratureTheorems.OpenLiteratureStatements.mk",
+            "UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin",
+            "UpperTheory.One.vwin_of_row",
+            "UpperTheory.Zero.LLC.IsRecT",
+            "UpperTheory.Zero.LLC.recTExists",
+            "ValuationSubring"
+          ],
+          "target": "UpperTheory.FinalTheorems.everyCharacter_of_row",
+          "theorem_body": true,
+          "type_constants": [
+            "Algebra",
+            "CommSemiring.toSemiring",
+            "Field",
+            "Field.toCommRing",
+            "Field.toSemifield",
+            "Formalism.ConjugateSelfDual.IsPlaceOver",
+            "GlobalTheory.LocGL.IrrGL",
+            "GlobalTheory.WeilDeligne.WD",
+            "IsAlgClosure",
+            "IsDedekindDomain.HeightOneSpectrum",
+            "IsDedekindDomain.HeightOneSpectrum.adicCompletion",
+            "IsDedekindDomain.HeightOneSpectrum.adicCompletion.instField",
+            "IsDedekindDomain.HeightOneSpectrum.adicCompletion.instUniformSpace",
+            "NumberField",
+            "NumberField.RingOfIntegers",
+            "NumberField.RingOfIntegers.instAlgebra_1",
+            "NumberField.RingOfIntegers.instIsDedekindDomain",
+            "NumberField.RingOfIntegers.instIsFractionRing",
+            "NumberField.instCommRingRingOfIntegers",
+            "Semifield.toCommSemiring",
+            "UniformSpace.toTopologicalSpace",
+            "UpperTheory.EveryCharacter",
+            "UpperTheory.GalStar.RecNotion._proof_1",
+            "UpperTheory.GalStar.Row0b",
+            "UpperTheory.Zero.LLC.IsRecT",
+            "ValuationSubring"
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "Stored proof references and source import closures. No proof was checked by this inspection."
+}

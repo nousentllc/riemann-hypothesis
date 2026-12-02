@@ -81,7 +81,7 @@ absolute path. The build writes ordinary Lake outputs in this checkout.
 
 ```bash
 python3 -B "$interface/build_lls_root.py" --lls "$lls_checkout" --bin "$lean_bin" \
-  --archive "$lls_archive" --receipts "$scratch/lls-build" --target umbrella
+  --archive "$lls_archive" --receipts "$scratch/lls-build" --target umbrella --native-workers 4
 python3 -B "$interface/replay_class_bridge.py" --records "$records" \
   --lls "$lls_checkout" --bin "$lean_bin" --class-build "$scratch/class-import" \
   --build "$scratch/class-bridge"
@@ -89,10 +89,44 @@ python3 -B "$interface/replay_class_bridge.py" --records "$records" \
 
 The LLS driver checks 151 source and configuration files against the pinned
 archive before and after compilation. It records the cache state, the
-stock build and its final no-build check. The class-bridge driver separately
+stock build and its final no-build check. The sixteen native modules for
+the original constant (11/4) are built with four workers. The remaining
+umbrella build uses one worker. Lake reuses completed prerequisites.
+The class-bridge driver separately
 compiles the pinned `LLS.Statement2` source in its scratch directory. It
 extracts the original wrapper declaration by exact byte
 offsets, retains its body and records the input and generated hashes.
 The new module imports only the two dependencies it uses. Its theorem
 has the original type. Executing the entire original wrapper additionally
 requires the provider's compiled `Main` and proof dependencies.
+
+## Locating the unresolved proof
+
+Run the following after the premise and class-number builds above. Each test
+loads the identical upstream wrapper against a different, explicitly bounded
+set of provider artifacts. The probe records the first missing import, the
+source and object digests, the compiler exit, and the digest of its original
+diagnostic. The evidence directory carries the error line with the local
+object path removed. The driver saves the raw output in its scratch directory.
+
+```bash
+for level in root strip conclusion
+do
+  python3 -B "$interface/probe_wrapper.py" --bin "$lean_bin" --lls "$lls_checkout" \
+    --cache-inputs "$scratch/cache-inputs" --class-build "$scratch/class-import" \
+    --premise-build "$scratch/premise" --work "$scratch/probe-$level" \
+    --level "$level" --fetch || exit 1
+done
+python3 -B "$interface/trace_provider_root.py" --bin "$lean_bin" \
+  --probe "$scratch/probe-conclusion" --headers "$scratch/graph/import-headers.jsonl" \
+  --output "$scratch/proof-edges.json"
+```
+
+The strip input adds `HalfPlane` and `ClaimStrip`. The conclusion input adds
+the compiled `MainConclusion` as well. All archives are selected by the
+immutable manifest and SHA-256 checked before extraction. For the separate
+proof inspection, Lean reads each module's public, server and private object
+parts in order. The reader reports the constant references in the stored type
+and theorem body of three named declarations. This inspection locates the
+next proof obligations. Export validation still requires their transitive
+proof bodies.

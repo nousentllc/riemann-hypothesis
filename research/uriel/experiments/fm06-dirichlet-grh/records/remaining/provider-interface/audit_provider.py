@@ -75,6 +75,34 @@ def audit(folder):
         transcript(e/"lls", "umbrella-verify")
         assert row["build"] == measurement and row["after_exit"] == 0 and row["source_files_checked_before_and_after"] == 151
         results["lls_umbrella_import"] = {k:row[k] for k in ("target", "object_bytes", "object_sha256", "after_exit")}
+    probe_scope = {}
+    for case in ("preflight","strip","conclusion","postbuild"):
+        path=e/"wrapper"/case/"probe-result.json"
+        if path.is_file():
+            d=load(path)
+            assert d["exit"] == 1 and d["main_archive_sha256"] == cache["wrapper_import_archives"]["Main"]["sha256"]
+            assert d["wrapper_sha256"] == "d0455ece9203cc5f868669a53d47302a2b2dbb8f376758f36ce3473f17920693"
+            assert d["manifest_matches"] >= 1 and re.fullmatch("[0-9a-f]{64}", d["raw_diagnostic_sha256"])
+            diagnostic=(path.parent/"diagnostic.txt").read_text()
+            assert d["missing_name"] in diagnostic and "error:" in diagnostic and "/Users/" not in diagnostic
+            probe_scope[case]=d["missing_name"]
+    if probe_scope:
+        results["wrapper_first_missing"]=probe_scope
+    if (e/"wrapper/proof-edges.json").is_file():
+        trace=load(e/"wrapper/proof-edges.json")
+        with (folder/"ReadProofEdges.lean").open("rb") as reader:
+            assert file_digest(reader,"sha256").hexdigest()==trace["reader_sha256"]
+        assert trace["provider_revision"]==graph["provider_revision"]
+        assert trace["closure_counts"]["Main"]["module_list_sha256"]==graph["roots"]["Main"]["module_list_sha256"]
+        main,child,helper=trace["proof_edges"]
+        bodies=[next(v for v in entry["rows"] if v["theorem_body"]) for entry in (main,child,helper)]
+        assert bodies[0]["target"]=="LFunction_ne_zero_of_half_lt_re"
+        assert bodies[0]["proof_constants"]==[bodies[1]["target"]] and bodies[2]["target"] in bodies[1]["proof_constants"]
+        assert trace["closure_counts"][child["module"]]["modules"]==149390
+        branch=trace["closure_counts"][probe_scope["conclusion"]]["modules"]
+        results["provider_direct_dependency"]={"target":bodies[0]["target"],"body":bodies[0]["proof_constants"][0],
+                                               "declaring_module":child["module"],"source_closure":149390,
+                                               "first_missing_branch_modules":branch}
     return results
 
 

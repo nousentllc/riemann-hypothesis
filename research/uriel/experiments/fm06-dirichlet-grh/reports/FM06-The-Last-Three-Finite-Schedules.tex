@@ -829,6 +829,31 @@ hypothesis from Bach and Miller.
 \src{\code{ProviderPremise.lean}, the changed-threshold control, and the provider-interface build and export receipts.}
 
 
+\topic{Dependency analysis}{The first proof dependency of the provider theorem}
+
+The public cache makes it possible to distinguish two questions about a
+large formal development. Which modules must a standard source import load?
+Which declarations occur directly in the proof of a particular theorem?
+For the first question, we traced the imports parsed from pinned source.
+For the second, we used Lean's module reader on the compiled artifacts
+selected by the immutable cache manifest. The reader inspected the public,
+server and private parts in order. It recorded constants appearing in the
+theorem's type separately from those in its stored proof body.
+
+The recorded inspection gives one direct proof constant for the Dirichlet nonvanishing theorem, \code{UpperTheory.FinalTheorems.everyCharacter}. Its declaring module reaches 149,390 provider modules in the source import graph. Importing this declaration directly would remove only five of the 149,395 modules reached from Main. After restoring the two small auxiliary modules and the immediate theorem module, the first missing branch reaches 127,550 project modules. Determining how many declarations are reachable through proof terms requires a separate transitive traversal.
+
+The wrapper experiment used the unmodified source on each attempt. We
+supplied the rebuilt class-number branch and the compiled statement, then
+varied which additional provider objects were available. Strictly adding
+objects allowed the import to proceed to a later dependency. A missing
+import at line one precedes elaboration of the target theorem. Such a
+failure measures what that local environment could load. Testing the
+mathematical proof requires the declarations reached from its body and
+an independent kernel verdict on the resulting export.
+
+\src{Manifest-bound wrapper probes, stored proof edges and the Lean object reader in \code{provider-interface/}.}
+
+
 \topic{Limitations}{What the finite result leaves open}
 
 Completing all fifteen original finite fields replaces the finite

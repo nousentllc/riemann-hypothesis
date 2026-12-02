@@ -84,6 +84,19 @@ has the additional dependency on Main.
 
 The full LLS import has no completed local build receipt in this edition.
 
+## Loading the unmodified wrapper with bounded inputs
+
+Each row invokes the upstream wrapper byte for byte, with the compiled provider statement and the independently rebuilt class-number module available. The rows vary the provider objects restored from its hash-checked cache. The diagnostic names the first unavailable import in that environment. A compiler can encounter an import before it inspects any theorem body.
+
+| Provider objects supplied | First missing module or prefix | Lean exit | Evidence |
+|---|---|---:|---|
+| Main root | `Development.AutomorphicArithmetic.CharacterBoxes.ClaimStrip` | 1 | [Receipt](evidence/wrapper/preflight/probe-result.json) |
+| Add HalfPlane and ClaimStrip | `Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion` | 1 | [Receipt](evidence/wrapper/strip/probe-result.json) |
+| Also add MainConclusion | `Development.AutomorphicArithmetic.ThetaCorrespondence.ThetaPairLifts.ThirdPlaceSeries.EveryCharacterOfLiteratureOfVWin` | 1 | [Receipt](evidence/wrapper/conclusion/probe-result.json) |
+
+The stored proof of `LFunction_ne_zero_of_half_lt_re` references one constant, `UpperTheory.FinalTheorems.everyCharacter`. It is declared in `Development.AutomorphicArithmetic.CharacterBoxes.MainConclusion`. That module's source import closure contains 149,390 provider modules, only 5 fewer than the 149,395 in Main. A direct source import of the theorem's immediate dependency would therefore save little. In the third wrapper test, the first missing module alone reaches 127,550 project modules. This count measures modules loaded by a source import. A proof-term traversal follows declaration references and can have a different size. The inspection record distinguishes type references from proof references and records the public, server and private object hashes. [Stored proof edges](evidence/wrapper/proof-edges.json)
+
+
 ## Boundary and reproducibility
 
 The original provider theorem `LFunction_ne_zero_of_half_lt_re` still requires a

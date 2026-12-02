@@ -144,6 +144,21 @@ def audit(root):
             consumer,data,[f"FM06.FinalFinite.{n}" for n in ("bach","miller","finite")],
             CONSUMER_SUPPORT,
         )
+    interrupted=root/"evidence/interrupted-combined"
+    if interrupted.exists():
+        snap=read(interrupted/"interruption.json")
+        assert all(digest(interrupted/key)==value for key,value in snap["log_sha256"].items())
+        assert snap["stream_sha256"]==read(consumer/"export.json")["stream_sha256"]
+        pattern=(rf"^con-ron: check {snap['last_reported_record']}/{snap['total_records_announced']} "
+                 r"(.+) t=([\d.]+)s$")
+        old=re.search(pattern,(interrupted/"conron.log").read_text(),re.M)
+        assert old and float(old[2])==snap["checker_reported_elapsed_s"]
+        if (consumer/"conron.json").is_file():
+            _, conlog=receipt(consumer,"conron")
+            new=re.search(pattern,conlog,re.M)
+            assert new and new[1]==old[1]
+            report["common_progress_record"]=dict(record=snap["last_reported_record"],declaration=old[1],
+                    concurrent_seconds=float(old[2]),sequential_seconds=float(new[2]),stream_sha256=snap["stream_sha256"])
     interface=root/"provider-interface"
     if interface.is_dir():
         import sys

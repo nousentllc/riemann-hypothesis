@@ -52,7 +52,7 @@ The preceding edition of *From Singleton Budgets to Prime-Power Certificates* co
 
 ## The Last Three Finite Schedules
 
-This 36-page body covers chunks 1–3
+This 37-page body covers chunks 1–3
 and the removal of the last three native computation axioms from
 conditional Bach and Miller. The technical record includes the
 combined export evidence.
