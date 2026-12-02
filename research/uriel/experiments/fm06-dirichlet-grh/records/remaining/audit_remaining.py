@@ -144,6 +144,12 @@ def audit(root):
             consumer,data,[f"FM06.FinalFinite.{n}" for n in ("bach","miller","finite")],
             CONSUMER_SUPPORT,
         )
+    interface=root/"provider-interface"
+    if interface.is_dir():
+        import sys
+        sys.path.insert(0,str(interface))
+        from audit_provider import audit as audit_provider
+        report["provider_interface"]=audit_provider(interface)
     return report
 
 

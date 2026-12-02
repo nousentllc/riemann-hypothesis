@@ -78,6 +78,12 @@ premise remain in the conditional result. [Theorem readback](evidence/consumers/
 
 The combined conditional replay is in progress at this checkpoint. [Combined proof receipts](evidence/consumers/)
 
+The first concurrent attempt ended after verified con-ron reported 251,000 of
+346,646 records at 5,332.704 seconds. Neither checker emitted a terminal
+verdict in that attempt. For the recovery, the checkers read the same
+hash-verified export sequentially from its beginning. Timings for the two
+attempts are kept separately. [Interrupted attempt](evidence/interrupted-combined/interruption.json)
+
 The mathematical result concerns the selected pinned formalization.
 The exact GRH-premise discharge and verified export of that wrapper
 remain open. [Academic report, TeX and package](../../reports/README.md#the-last-three-finite-schedules)
@@ -87,7 +93,7 @@ remain open. [Academic report, TeX and package](../../reports/README.md#the-last
 | Workstream | Verified checkpoint and open obligation |
 |---|---|
 | W01 | Exact LLS and dependency pins, finite ranges, conditional statements and license observations are recorded. Some upstream packages still lack a confirmed redistribution grant. [Source and license audit](../baseline/report/PRIOR_ART.md) |
-| W02 | The original conditional baseline and the replacement conditional statements have build and axiom readbacks. Completing the exact GRH-provider build and independently checking the discharged wrapper remain the next proof obligations. [Build record](../baseline/report/BUILD_CLOSURE.md) |
+| W02 | The original conditional baseline and its replacements have build and axiom readbacks. The two GRH premise definitions agree by reduction. The exact provider Main transitively imports 149,395 project modules. The full provider theorem and the unmodified discharged wrapper remain open. [Provider evidence](provider-interface/README.md) · [Baseline](../baseline/report/BUILD_CLOSURE.md) |
 | W03 | All fifteen original finite fields have standard-axiom certificates. This checkpoint adds the final 2,136 blocks and closes the native computations in both selected conditional declarations. |
 | W04 | The witness domains and finite controls are recorded. The uniform sharp nonunit upper bound remains open. [Statement audit](../baseline/report/STATEMENT_CHALLENGE.md) |
 | W05 | Both checkers accepted the conditional all-input adapter and cutoff interface. Refinement of the optimized executable and formal runtime bounds remain open. [Adapter record](../baseline/report/ADAPTER_AND_COMPLEXITY.md) |

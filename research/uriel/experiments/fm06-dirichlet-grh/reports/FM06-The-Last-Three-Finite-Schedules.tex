@@ -771,6 +771,64 @@ sizes and SHA-256 values identify the measured runs.
 \src{\code{REPRODUCTION.md}, the file manifest, and archived checker receipts.}
 
 
+\topic{Provider}{What it would take to supply the premise}
+
+The unmodified LLS wrapper imports two modules from a separate provider
+repository, its main theorem module and a specific module for the class
+number formula. Its third import is LLS. The compiler must load each
+import's dependencies even when a particular declaration uses only a
+small part of them. Counting the source files by directory would give no
+way to tell how much of the provider the wrapper actually loads.
+
+We compared all 149,396 Lean sources in the provider archive to their
+blobs at the exact Git revision. We gave the complete text of each file
+to the header parser used by Lake in Lean 4.36.0. Following the resulting
+imports from \code{Main} reached 149,395 provider modules and 725,379
+distinct internal directed edges. These modules contain 872,021,066 bytes
+of Lean source. Their headers name 355 distinct external modules
+directly. The class-number root reaches six provider modules, all of
+which are already in the main closure. Removing that explicit import
+would therefore save zero provider modules while \code{Main} remains.
+
+As an independent inventory check, we compared the provider's public
+compiled-module manifest with the release's immutable Lake map. All
+149,395 names matched provider source modules. The one source outside the
+map was the challenge specification. We downloaded the two
+wrapper-root archives and checked their SHA-256 values. Those checks
+establish the identity of available artifacts. Acceptance of the
+provider's main theorem requires its own proof replay.
+
+\src{Pinned provider Git tree, Lake header inventory and public cache map in \code{provider-interface/}.}
+
+
+\topic{Interface}{The exact premise and the class-number import}
+
+The consumer and the provider use different Lean constants for their
+Dirichlet nonvanishing propositions. Both quantify over a positive
+modulus, a Dirichlet character and a complex argument with real part
+strictly greater than one half. The principal character and the pole
+at one are handled through the same disjunction. A change in any of
+these details could prevent the provider's theorem from filling the
+consumer's premise.
+
+We compiled both original statement sources and proved equality of
+their propositions by reflexivity. The second theorem sends any proof
+of the provider proposition directly to the consumer. In a separate
+control we changed the lower threshold to one. Lean rejected the same
+reflexivity argument for the altered proposition. This tests the
+criterion of definitional equality. Logical equivalence would require
+a separate argument. Both kernels accepted the premise export. Verified con-ron checked 51,927 declarations. Both kernels also accepted both supporting class-number results in a separate export of 541,432,409 bytes. Both kernels accepted the original class-number declaration in isolation.
+
+The class-number branch supplies ancillary analytic facts. An ideal-class
+point and an identity involving a Dirichlet $L$-value enter the wrapper
+through this branch. Its six source modules can be built using the
+pinned Mathlib installation. The full Dirichlet nonvanishing proof
+remains the mathematical input needed to remove the conditional
+hypothesis from Bach and Miller.
+
+\src{\code{ProviderPremise.lean}, the changed-threshold control, and the provider-interface build and export receipts.}
+
+
 \topic{Limitations}{What the finite result leaves open}
 
 Completing all fifteen original finite fields replaces the finite

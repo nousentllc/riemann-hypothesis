@@ -142,3 +142,20 @@ The explicit Dirichlet nonvanishing parameter is retained. The
 combined export proves the conditional declarations directly, with
 each finite field resolved in its proof body. The joined export can
 take substantially longer than rechecking an individual field.
+
+For the measured recovery, reuse the existing export, its successful
+export receipt and serialized axiom inventory, and the four tool
+fingerprints in the environment record. Preserve any interrupted logs
+before rerunning. The following command rehashes the full input, runs
+verified con-ron and then Lean on it, and checks their terminal output.
+The final receipt includes both wall times. Keep the proof stream
+and evidence together across restarts.
+
+```bash
+python3 -B "$record/recheck_joined_export.py" \
+  --stream "$scratch/consumers/remaining-consumers.ndjson" --bin "$lean_bin" \
+  --evidence "$scratch/consumer-receipts" --pins "$record/frontier/input-pins.json"
+```
+
+The `evidence/interrupted-combined` directory records the first attempt.
+Its last progress message has no standing as a terminal verdict.

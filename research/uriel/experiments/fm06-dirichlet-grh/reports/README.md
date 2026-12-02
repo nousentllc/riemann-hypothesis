@@ -52,9 +52,11 @@ The preceding edition of *From Singleton Budgets to Prime-Power Certificates* co
 
 ## The Last Three Finite Schedules
 
-This 34-page body covers chunks 1–3
+This 36-page body covers chunks 1–3
 and the removal of the last three native computation axioms from
 conditional Bach and Miller. The technical record includes the
 combined export evidence.
+
+The expanded edition also measures the pinned GRH provider's module dependencies and checks the premise used by both conditional theorems. [Provider-interface record](../records/remaining/provider-interface/README.md)
 
 [PDF](FM06-The-Last-Three-Finite-Schedules.pdf) · [Editable LuaLaTeX](FM06-The-Last-Three-Finite-Schedules.tex) · [Reproducibility ZIP](FM06-The-Last-Three-Finite-Schedules.zip) · [Technical record](../records/remaining/REPORT.md)

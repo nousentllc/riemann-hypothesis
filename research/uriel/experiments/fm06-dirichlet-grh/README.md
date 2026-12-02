@@ -29,7 +29,7 @@ The full academic reports explain the divisor sieve, certificate construction, r
 ## Research status
 
 - **W01.** The pinned Ankeny and Miller sources were recovered at their exact commits. The acquisition record retains the alternative public source and the failed original locations. [Source audit](records/baseline/report/PRIOR_ART.md)
-- **W02.** The conditional statements were built, exported and checked. A complete GRH-provider build and the discharged export remain open. [Build closure](records/baseline/report/BUILD_CLOSURE.md)
+- **W02.** Both checkers accepted the equality of the provider and consumer GRH premises. The provider main module reaches 149,395 project modules. The complete GRH-provider replay and the discharged wrapper export remain open. [Provider study](records/remaining/provider-interface/README.md) · [Original build record](records/baseline/report/BUILD_CLOSURE.md)
 - **W03.** All fifteen original fields use standard-axiom proofs. The conditional Bach and Miller declarations have no remaining native computation axioms. [Checker matrix](reproduction/export-matrix.csv)
 - **W04.** The witness-domain comparison preserves Bach's two constants, the sharp nonunit lower-bound example and the 1,998 finite subgroup controls. A uniform sharp nonunit bound remains open. [Statement audit](records/baseline/report/STATEMENT_CHALLENGE.md)
 - **W05.** The conditional all-input Lean adapter and the exact-cutoff interface were independently replayed. The executable comparison covers 20,002 verdicts. Refinement of the optimized Python implementation remains open. [Adapter and complexity](records/baseline/report/ADAPTER_AND_COMPLEXITY.md)

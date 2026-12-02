@@ -1,0 +1,13 @@
+GlobalTheory.LFunction_one_and_mean_log_eta.{u_1} {K : Type u_1} [Field K] [NumberField K] {d : ℕ} [NeZero d]
+  (h2 : Module.finrank ℚ K = 2) (hD : NumberField.discr K = -↑d) (hd : 4 < d) {χ : DirichletCharacter ℂ d}
+  (hχ : GlobalTheory.IsKroneckerChar χ) (σ : K →+* ℂ) {τ : ClassGroup (NumberField.RingOfIntegers K) → UpperHalfPlane}
+  (hτ : ∀ (c : ClassGroup (NumberField.RingOfIntegers K)), GlobalTheory.IsIdealClassPoint σ c (τ c)) :
+  DirichletCharacter.LFunction χ 1 = ↑(Real.pi * ↑(NumberField.classNumber K) / √↑d) ∧
+    ↑((∑ c, Real.log ((τ c).im * ‖ModularForm.eta ↑(τ c)‖ ^ 4)) / ↑(NumberField.classNumber K)) =
+      ↑(Real.eulerMascheroniConstant - Real.log (2 * √↑d)) -
+        deriv (DirichletCharacter.LFunction χ) 1 / DirichletCharacter.LFunction χ 1
+'GlobalTheory.LFunction_one_and_mean_log_eta' depends on axioms: [propext, Classical.choice, Quot.sound]
+GlobalTheory.exists_isIdealClassPoint.{u_1} {K : Type u_1} [Field K] [NumberField K] {d : ℕ}
+  (h2 : Module.finrank ℚ K = 2) (hD : NumberField.discr K = -↑d) (σ : K →+* ℂ)
+  (c : ClassGroup (NumberField.RingOfIntegers K)) : ∃ τ, GlobalTheory.IsIdealClassPoint σ c τ
+'GlobalTheory.exists_isIdealClassPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
