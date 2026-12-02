@@ -1,0 +1,114 @@
+{
+  "provider": "507a75d91d131d627b380df4e32f6e9fb21dd067",
+  "source_closure_modules": 492,
+  "owner_modules": [
+    "Development.AbelianVarietyTheory.Proofs.DivisorProofs.LogDerOneHolds",
+    "Development.AutomorphicArithmetic.ThetaCorrespondence.Linnik"
+  ],
+  "targets": [
+    "GlobalTheory.LogDerOneProof.logDerOne_holds",
+    "UpperTheory.Lit.linnik"
+  ],
+  "harness_sha256": "27c628dfa73ac723b4a7eab9ed7336829f18afc84186373872f07d8029d4b87a",
+  "harness_olean_sha256": "9e32581c058d4cf5cba4b0c7df6ebaefe656ba7f29fabbfb6e421b2ed59afec5",
+  "readback": {
+    "command": [
+      "lean",
+      "-j1",
+      "-o",
+      "BranchReadback.olean",
+      "BranchReadback.lean"
+    ],
+    "exit": 0,
+    "wall_seconds": 283.053,
+    "child_user_seconds": 5.755266,
+    "child_system_seconds": 41.815305,
+    "peak_rss_bytes": 1959641088,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "time_sha256": "f58ed50f77f840e1bc5028da210149608a374b2d3fbb673fc474218ccaf6d937",
+    "log_sha256": "c3ef30ed86a10b22641be88bafcd45edeb0bd17de5e442f7dd5784ee91f08b75"
+  },
+  "module_list_sha256": "3d120e26976711e31c3b7ddefc37b9d9fb62da680ce1079a9f3eafcb539dd750",
+  "source_built_owner_parts": {
+    "Development.AbelianVarietyTheory.Proofs.DivisorProofs.LogDerOneHolds": {
+      ".olean": "8c962e4b8ca6b856c57d4cde5dc979d83aec00cc011e79ad5b3f9d11d29f6024",
+      ".olean.server": "be9f4d5b74289d25d14f4a280445309c5e6fd4509a8fde6b55a0bf533575b0d7",
+      ".olean.private": "7eba15a800165a934d5714eaf58d9d3d14606e36444f50cb2593c90b149941ab"
+    },
+    "Development.AutomorphicArithmetic.ThetaCorrespondence.Linnik": {
+      ".olean": "57e4c70fbc7349d4d744b8fb65e5a2fc476ee23d5f02a99b8e07e3af9a74d407",
+      ".olean.server": "7e5c259b2eedeb14e916c84b7c557bf92baf913b33de3e4bc3b56cc495fd4ca0",
+      ".olean.private": "cb55a05799917b062656a9136ac5173a072c6188aea3a6543208d84de6fd9b5f"
+    }
+  },
+  "target_axioms": {
+    "GlobalTheory.LogDerOneProof.logDerOne_holds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "UpperTheory.Lit.linnik": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "leanchecker": {
+    "command": [
+      "leanchecker",
+      "--from-export",
+      "branches.ndjson"
+    ],
+    "exit": 0,
+    "wall_seconds": 386.735,
+    "child_user_seconds": 256.488909,
+    "child_system_seconds": 47.282201,
+    "peak_rss_bytes": 882475008,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "time_sha256": "46453df6c9149640fa45a7e73930dda66a1ed247d2f1d524e4bfc9cc0a5404b0",
+    "log_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead"
+  },
+  "conron": {
+    "command": [
+      "con-ron",
+      "--verified",
+      "--jobs=2",
+      "branches.ndjson"
+    ],
+    "exit": 0,
+    "wall_seconds": 359.656,
+    "child_user_seconds": 342.684573,
+    "child_system_seconds": 58.742877,
+    "peak_rss_bytes": 1171996672,
+    "stderr_sha256": "b765c67dc18be0dc15dcc90598f61f229ab4784e48fadf939807cea16858ae8c",
+    "time_sha256": "b505a9f989a660689d08f58f22f07a1996b2f9b57b63c8454a27b5e6f29a2881",
+    "log_sha256": "2a161b9d1ba7a5f2d1837f067b18e0c631bcae72bbf7feaad2e681f87aabf821"
+  },
+  "stream": {
+    "bytes": 731120730,
+    "sha256": "c12f5a331819683dba47332e7fef1a04571cc673f15d3862269d61006dd24d69",
+    "axiom_declarations": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "roots": {
+      "GlobalTheory.LogDerOneProof.logDerOne_holds": {
+        "kind": "thm",
+        "type_id": 7367730,
+        "value_id": 7373223
+      },
+      "UpperTheory.Lit.linnik": {
+        "kind": "thm",
+        "type_id": 12974136,
+        "value_id": 12976266
+      }
+    }
+  },
+  "verified_declarations": 80338,
+  "only_standard_axioms": true,
+  "terminal_acceptance": {
+    "leanchecker": true,
+    "conron": true
+  }
+}

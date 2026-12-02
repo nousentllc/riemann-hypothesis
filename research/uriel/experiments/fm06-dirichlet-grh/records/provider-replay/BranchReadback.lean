@@ -1,0 +1,73 @@
+import CompanionTheory.AutomorphicTheory.PadicCyclotomicFields.GcohTop
+import Development.AbelianVarietyTheory.Proofs.AbelianSchemeLawProofs.PrincipalPolarisationUniqueSection
+import Development.AbelianVarietyTheory.Proofs.AdelicLatticeProofs.HasseNormTheoremQuadraticExtension
+import Development.AbelianVarietyTheory.Proofs.AdelicLatticeProofs.LandherrAndLandherrSt
+import Development.AbelianVarietyTheory.Proofs.CoherentCohomologyProofs.AbelianVarietyTorsionCardEqPowProof
+import Development.AbelianVarietyTheory.Proofs.DivisorProofs.ChowFormIntExistsAndChowFormExists
+import Development.AbelianVarietyTheory.Proofs.DivisorProofs.GrothendieckDeformationOfLifting
+import Development.AbelianVarietyTheory.Proofs.DivisorProofs.KudlaSplittingSplitUnitary
+import Development.AbelianVarietyTheory.Proofs.DivisorProofs.L2ExtensionLogCanonical
+import Development.AbelianVarietyTheory.Proofs.DivisorProofs.LogDerOneHolds
+import Development.AbelianVarietyTheory.Proofs.DivisorProofs.MetaplecticRepresentationHolds
+import Development.AbelianVarietyTheory.Proofs.DivisorProofs.SerreHolomorphicSectionsHolds
+import Development.AbelianVarietyTheory.Proofs.InertiaEigenvalues.BhattScholzeCoefficientsOfPadicIntLattices
+import Development.AbelianVarietyTheory.Proofs.InertiaEigenvalues.BrauerDegreeZero
+import Development.AbelianVarietyTheory.Proofs.InertiaEigenvalues.ChebotarevDegreeOne
+import Development.AbelianVarietyTheory.Proofs.InertiaEigenvalues.ChevalleyUnits
+import Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.GlobalArtinReciprocityHolds
+import Development.AbelianVarietyTheory.PublishedTheorems.Divisors₂.GrothendieckDeformation
+import Development.AbelianVarietyTheory.PublishedTheorems.Divisors₂.IsLogCanonicalMultipleCanonical
+import Development.AbelianVarietyTheory.PublishedTheorems.Divisors₂.ResidueDegreeOfIsClosedImmersion
+import Development.AbelianVarietyTheory.PublishedTheorems.Divisors₂.SmallSecTensTriv
+import Development.AutomorphicArithmetic.ThetaCorrespondence.Linnik
+import Development.WeilBound.CoreStatements.StandardPublishedResults.StandardTheoremStatements.RealMetaplecticRepresentation
+#check GlobalTheory.LogDerOneProof.logDerOne_holds
+#print axioms GlobalTheory.LogDerOneProof.logDerOne_holds
+#check PositivityTheory.Stage1.PM.realMetaplecticRepresentation
+#print axioms PositivityTheory.Stage1.PM.realMetaplecticRepresentation
+#check GlobalTheory.metaplecticRepresentation_holds
+#print axioms GlobalTheory.metaplecticRepresentation_holds
+#check GlobalTheory.Published.GrothendieckDeformation.grothendieckMessing
+#print axioms GlobalTheory.Published.GrothendieckDeformation.grothendieckMessing
+#check GlobalTheory.Published.grothendieckDeformation_of_lifting
+#print axioms GlobalTheory.Published.grothendieckDeformation_of_lifting
+#check GlobalTheory.BrauerZero.brauerDegreeZero
+#print axioms GlobalTheory.BrauerZero.brauerDegreeZero
+#check GlobalTheory.QNorm.hasseNormSt
+#print axioms GlobalTheory.QNorm.hasseNormSt
+#check GlobalTheory.QNorm.landherr_and_landherrSt
+#print axioms GlobalTheory.QNorm.landherr_and_landherrSt
+#check GlobalTheory.kudlaSplittingSplitUnitary
+#print axioms GlobalTheory.kudlaSplittingSplitUnitary
+#check GlobalTheory.bhattScholze_coeff
+#print axioms GlobalTheory.bhattScholze_coeff
+#check GlobalTheory.Published.cheb_holds
+#print axioms GlobalTheory.Published.cheb_holds
+#check GlobalTheory.Published.chebotarevDegreeOne'
+#print axioms GlobalTheory.Published.chebotarevDegreeOne'
+#check GlobalTheory.Published.chevalleyUnits'
+#print axioms GlobalTheory.Published.chevalleyUnits'
+#check CompanionTheory.LocalTateOrthogonality.Gcoh.top_locfin
+#print axioms CompanionTheory.LocalTateOrthogonality.Gcoh.top_locfin
+#check GlobalTheory.globalArtinReciprocity_holds
+#print axioms GlobalTheory.globalArtinReciprocity_holds
+#check GlobalTheory.Published.chowFormExists_holds
+#print axioms GlobalTheory.Published.chowFormExists_holds
+#check GlobalTheory.Published.ArithHilbertSamuel.volNef
+#print axioms GlobalTheory.Published.ArithHilbertSamuel.volNef
+#check GlobalTheory.abMulN_holds
+#print axioms GlobalTheory.abMulN_holds
+#check GlobalTheory.AbLaw.principalPolarisation_unique_section
+#print axioms GlobalTheory.AbLaw.principalPolarisation_unique_section
+#check GlobalTheory.Published.IsolatedNonKltDivisor
+#print axioms GlobalTheory.Published.IsolatedNonKltDivisor
+#check GlobalTheory.Published.NadelVanishingPair
+#print axioms GlobalTheory.Published.NadelVanishingPair
+#check GlobalTheory.Published.CycleHeights.heightProjection
+#print axioms GlobalTheory.Published.CycleHeights.heightProjection
+#check GlobalTheory.l2ExtensionLogCanonical'
+#print axioms GlobalTheory.l2ExtensionLogCanonical'
+#check GlobalTheory.Published.serreHolomorphicSections_holds
+#print axioms GlobalTheory.Published.serreHolomorphicSections_holds
+#check UpperTheory.Lit.linnik
+#print axioms UpperTheory.Lit.linnik

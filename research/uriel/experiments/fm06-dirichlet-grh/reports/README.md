@@ -60,3 +60,7 @@ combined export evidence.
 The expanded edition also measures the pinned GRH provider's module dependencies and checks the premise used by both conditional theorems. [Provider-interface record](../records/remaining/provider-interface/README.md)
 
 [PDF](FM06-The-Last-Three-Finite-Schedules.pdf) · [Editable LuaLaTeX](FM06-The-Last-Three-Finite-Schedules.tex) · [Reproducibility ZIP](FM06-The-Last-Three-Finite-Schedules.zip) · [Technical record](../records/remaining/REPORT.md)
+
+## From Finite Certification to the Dirichlet Provider
+
+**Coverage.** W02 source rebuilds, two independently checked theorems and finite-stream controls. The integrated historical W03 study covers chunks 1–3 and the 15-chunk join. [PDF](FM06-From-Finite-Certification-to-the-Dirichlet-Provider.pdf) · [Editable TeX](FM06-From-Finite-Certification-to-the-Dirichlet-Provider.tex) · [Reproducibility ZIP](FM06-From-Finite-Certification-to-the-Dirichlet-Provider.zip) · [Evidence](../records/provider-replay/README.md)

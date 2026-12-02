@@ -1,0 +1,171 @@
+{
+  "provider": "507a75d91d131d627b380df4e32f6e9fb21dd067",
+  "source_archive_sha256": "36ba61e242825967291e1bba5fbe06df722218087b86dc437a6e51c5aff2ca80",
+  "lean_sha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+  "original_lakefile_sha256": "e12dd96eb155851de5107571dbfc959e5d9b230ead90331b4778b55b048590bb",
+  "reader_sha256": "299ed06c26e70a976cb298011bdaf7ed56e4062f306b38588c369b92eb61c85f",
+  "owner_audit_sha256": "a837c2d34a12bb6c686a09be438ab7024df5e1895873b6f44fd99cbaab3eb1fe",
+  "overlay_size": 2795,
+  "overlay_module_list_sha256": "128a669401377f816c74df04209182e198fa46b1d8b3af0b039e28de567805a2",
+  "results": {
+    "GlobalTheory.LogDerOneProof.logDerOne_holds": {
+      "module": "Development.AbelianVarietyTheory.Proofs.DivisorProofs.LogDerOneHolds",
+      "source": {
+        "path": "src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/LogDerOneHolds.lean",
+        "git_blob": "379f9888bf9c8cdb83559781e0884126172ebb31",
+        "source_bytes": 3892,
+        "sha256": "a0e5a62923fe4b9d906e8ef950eab5422f03f04c3e50017354ec703d3285d39d"
+      },
+      "cached_parts": {
+        ".olean": "cac5f549d93999fd66bea8b739b23a63220934482b831ae29a867ada6660e6d0",
+        ".olean.server": "7c3804e507e603580d4441a04082e5dba15be81f88d4bcb03c11d2a410ea75d6",
+        ".olean.private": "e8834deb0768eb2905de4e1850d3353eab53810d72e193267ca7f0c894cc9753"
+      },
+      "rebuilt_parts": {
+        ".olean": "8c962e4b8ca6b856c57d4cde5dc979d83aec00cc011e79ad5b3f9d11d29f6024",
+        ".olean.server": "be9f4d5b74289d25d14f4a280445309c5e6fd4509a8fde6b55a0bf533575b0d7",
+        ".olean.private": "7eba15a800165a934d5714eaf58d9d3d14606e36444f50cb2593c90b149941ab"
+      },
+      "identical_part": {
+        ".olean": false,
+        ".olean.server": false,
+        ".olean.private": false
+      },
+      "imports_used": 10,
+      "compiler": {
+        "command": [
+          "lean",
+          "-j1",
+          "--tstack=400000",
+          "-DautoImplicit=false",
+          "-DrelaxedAutoImplicit=false",
+          "-DmaxSynthPendingDepth=3",
+          "-Dpp.unicode.fun=true",
+          "-DmaxHeartbeats=4000000",
+          "-R",
+          "src",
+          "-o",
+          "rebuilt/Development/AbelianVarietyTheory/Proofs/DivisorProofs/LogDerOneHolds.olean",
+          "src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/LogDerOneHolds.lean"
+        ],
+        "exit": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wall_seconds": 123.005,
+        "child_user_seconds": 6.059842,
+        "child_system_seconds": 18.528929,
+        "peak_rss_bytes": 1727791104
+      },
+      "comparison": {
+        "command": [
+          "lean",
+          "-j1",
+          "--run",
+          "<replay>/CompareTheorem.lean",
+          "<overlay>/Development/AbelianVarietyTheory/Proofs/DivisorProofs/LogDerOneHolds.olean",
+          "rebuilt/Development/AbelianVarietyTheory/Proofs/DivisorProofs/LogDerOneHolds.olean",
+          "GlobalTheory.LogDerOneProof.logDerOne_holds"
+        ],
+        "exit": 0,
+        "stdout_sha256": "9e6bd2190600d1f5aa2fc00ea0c9cef540710fa36370fcb2372ce221bd4d037c",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wall_seconds": 4.669,
+        "child_user_seconds": 0.498693,
+        "child_system_seconds": 0.7086319999999999,
+        "peak_rss_bytes": 446218240
+      },
+      "expressions": {
+        "cached_region": 2,
+        "fresh_region": 2,
+        "name": "GlobalTheory.LogDerOneProof.logDerOne_holds",
+        "proof_alpha_equivalent": false,
+        "proof_equal": false,
+        "same_name": true,
+        "same_universe_parameters": true,
+        "type_alpha_equivalent": true,
+        "type_equal": true,
+        "type_equals_other_proof_control": false
+      }
+    },
+    "UpperTheory.Lit.linnik": {
+      "module": "Development.AutomorphicArithmetic.ThetaCorrespondence.Linnik",
+      "source": {
+        "path": "src/Development/AutomorphicArithmetic/ThetaCorrespondence/Linnik.lean",
+        "git_blob": "d7ed4df92a6e02b88f31e3d2de36f8b6ecdc2d0b",
+        "source_bytes": 8565,
+        "sha256": "ca5fd9fe93b3a18b9ee72566fb645eae4b0200ef598dd4232b5657a0a8349480"
+      },
+      "cached_parts": {
+        ".olean": "52317f3f5c81968634d514a284c2edae2f8ba909fa3cff261afffd03061589bc",
+        ".olean.server": "73227c43801a63ddb1e340d35a37ba2ecc292ed5d12fbed42fda83f51f2cc1a8",
+        ".olean.private": "ab398d5b4c1e22d6b0b88c985e7016222f4a88d83f7be836a6c5d5937f3467e0"
+      },
+      "rebuilt_parts": {
+        ".olean": "57e4c70fbc7349d4d744b8fb65e5a2fc476ee23d5f02a99b8e07e3af9a74d407",
+        ".olean.server": "7e5c259b2eedeb14e916c84b7c557bf92baf913b33de3e4bc3b56cc495fd4ca0",
+        ".olean.private": "cb55a05799917b062656a9136ac5173a072c6188aea3a6543208d84de6fd9b5f"
+      },
+      "identical_part": {
+        ".olean": false,
+        ".olean.server": false,
+        ".olean.private": false
+      },
+      "imports_used": 490,
+      "compiler": {
+        "command": [
+          "lean",
+          "-j1",
+          "--tstack=400000",
+          "-DautoImplicit=false",
+          "-DrelaxedAutoImplicit=false",
+          "-DmaxSynthPendingDepth=3",
+          "-Dpp.unicode.fun=true",
+          "-DmaxHeartbeats=4000000",
+          "-R",
+          "src",
+          "-o",
+          "rebuilt/Development/AutomorphicArithmetic/ThetaCorrespondence/Linnik.olean",
+          "src/Development/AutomorphicArithmetic/ThetaCorrespondence/Linnik.lean"
+        ],
+        "exit": 0,
+        "stdout_sha256": "696172abcf53fc28b189e9435a4d59ade23557b71050edfbd6d1ee3ce8fb69d9",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wall_seconds": 160.128,
+        "child_user_seconds": 12.464083,
+        "child_system_seconds": 20.476681,
+        "peak_rss_bytes": 1772748800
+      },
+      "comparison": {
+        "command": [
+          "lean",
+          "-j1",
+          "--run",
+          "<replay>/CompareTheorem.lean",
+          "<overlay>/Development/AutomorphicArithmetic/ThetaCorrespondence/Linnik.olean",
+          "rebuilt/Development/AutomorphicArithmetic/ThetaCorrespondence/Linnik.olean",
+          "UpperTheory.Lit.linnik"
+        ],
+        "exit": 0,
+        "stdout_sha256": "df52216823db462157a68278df8550cab201e17736445ef5d94918278d3a4be4",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "wall_seconds": 4.443,
+        "child_user_seconds": 0.401204,
+        "child_system_seconds": 0.712561,
+        "peak_rss_bytes": 447741952
+      },
+      "expressions": {
+        "cached_region": 2,
+        "fresh_region": 2,
+        "name": "UpperTheory.Lit.linnik",
+        "proof_alpha_equivalent": false,
+        "proof_equal": false,
+        "same_name": true,
+        "same_universe_parameters": true,
+        "type_alpha_equivalent": true,
+        "type_equal": true,
+        "type_equals_other_proof_control": false
+      }
+    }
+  },
+  "scope": "Two original owner files compiled serially from verbatim pinned source against prebuilt dependencies. Expr.equal compares full named theorem types and proof expressions, including binder annotations and names. This is distinct from independently replaying a transitive proof closure."
+}
