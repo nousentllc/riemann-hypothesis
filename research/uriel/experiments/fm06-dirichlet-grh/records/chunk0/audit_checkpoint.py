@@ -1,4 +1,4 @@
-"""Recompute the 98,385 checkpoint census and reconcile archived receipts."""
+"""Recompute the 126,539 checkpoint census and reconcile archived receipts."""
 
 import csv
 from hashlib import sha256
@@ -8,7 +8,7 @@ import re
 
 RECORD = Path(__file__).resolve().parent
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
-START, END, FULL_END = 3, 98385, 2**17
+START, END, FULL_END = 3, 126539, 2**17
 # Endpoint, archived paired export, certificate input directories.
 PREFIX = (
     (1024, "compact-low", ()),
@@ -21,9 +21,10 @@ PREFIX = (
     (32803, "seventh-slice", ("seventh-slice", "frontier-32803-link")),
     (49169, "eighth-slice", ("eighth-slice",)),
     (65595, "ninth-slice", ("ninth-slice",)),
-    (END, "tenth-slice", ("tenth-slice",)),
+    (98385, "tenth-slice", ("tenth-slice",)),
+    (END, "eleventh-slice", ("eleventh-slice", "dense")),
 )
-DISJOINT = (123861, 126539)
+FORMER_DISJOINT = (123861, 126539)
 
 
 def read_json(path):
@@ -116,13 +117,14 @@ def census():
         row["prefix_blocks"] = boundary[high]
         packed.append(row)
         low = high
-    disjoint = tranche(*DISJOINT, "dense", ("dense",))
+    prior_dense = tranche(*FORMER_DISJOINT, "dense", ("dense",))
+    require(packed[-1]["lo"] < prior_dense["lo"] < prior_dense["hi"] == END,
+            "dense proof contained in the contiguous prefix")
     tail = len(schedule) - boundary[END]
-    residual = tail - disjoint["blocks"]
-    proof_dir = RECORD / "evidence/tenth-slice"
+    proof_dir = RECORD / "evidence/eleventh-slice"
     roots = read_json(proof_dir / "stream-audit.json")["roots"]
-    composition = (proof_dir / "Chunk0TenthComposition.log").read_text()
-    for theorem in ("chunk0_iff_tail98385", "good2_below98385"):
+    composition = (proof_dir / "Chunk0EleventhComposition.log").read_text()
+    for theorem in ("chunk0_iff_tail126539", "good2_below126539"):
         name = f"FM06.Chunk0.{theorem}"
         require(name in roots and f"'{name}' depends on axioms: [propext, Classical.choice, Quot.sound]"
                 in composition, f"composed theorem {name}")
@@ -135,12 +137,12 @@ def census():
         "prefix_endpoint_exclusive": END,
         "prefix_tail_fuel": fuel,
         "tail_blocks": tail,
-        "open_blocks": residual,
-        "verified_unique_blocks": boundary[END] + disjoint["blocks"],
+        "open_blocks": tail,
+        "verified_unique_blocks": boundary[END],
         "pointwise_cases_1024_to_prefix": sum(r.get("pointwise_cases", 0) for r in packed),
         "shared_cases_1024_to_prefix": sum(r.get("shared_cases", 0) for r in packed),
         "prefix_tranches": packed,
-        "disjoint_tranche": disjoint,
+        "former_disjoint_tranche": prior_dense,
     }
 
 

@@ -8,7 +8,7 @@ Use a built LLS checkout with the pinned packages, Lean command-line tools,
 provides the hashing helper used by the replay scripts.
 
 For the archived checkpoint, `python3 -B audit_checkpoint.py` recomputes
-the original-block census and reconciles 12 paired export receipts with
+the original-block census and reconciles 13 paired export receipts with
 their proof-root inventories, log digests and export matrix. This audit
 uses archived data. The commands below rebuild and check the actual
 proof streams.
@@ -412,3 +412,43 @@ with proof bodies. Compare the digest with the export receipt and the
 regeneration hashes with `tenth-slice/regeneration.json`. The link audit
 locates both prefix theorems through 65,595 and the order proofs at
 65,910, 72,030 and 79,860 in the serialized stream.
+
+
+## Certify 237 blocks and link the previously verified dense interval
+
+Use the published default-generated segment before any cached all-mask
+support. Prepare the prior compact composition and the previously verified
+`$scratch/dense` directory as recorded above. The dense source inputs
+are hash-checked in `eleventh-slice/proof-selection.json`.
+
+```bash
+python3 -B "$record/generate_chunk0.py" "$records" "$scratch/eleventh-slice" \
+  --lo 98385 --hi 123861 --module-prefix Chunk0After98385 --reuse-even-probes \
+  > "$scratch/eleventh-generation.json"
+
+python3 -B "$record/generate_chunk0.py" "$records" "$scratch/eleventh-survey" \
+  --lo 98385 --hi 123861 --survey-only --baseline-csv-dir "$record/claude/survey"
+
+python3 -B "$record/replay_segment.py" "$scratch" "$scratch/low" "$scratch/eleventh-slice" \
+  "$scratch/eleventh-receipts" --bin "$lean_bin" --lls "$lls_checkout" \
+  --support "$scratch/segment" --support "$scratch/dense" \
+  --support "$scratch/tenth-slice" --support "$scratch/ninth-slice" \
+  --support "$scratch/eighth-slice" --support "$scratch/next-slice" \
+  --support "$scratch/third-slice" --support "$scratch/fourth-slice" \
+  --support "$scratch/fifth-slice" --support "$scratch/sixth-slice" \
+  --support "$scratch/seventh-slice" --support "$scratch/frontier-32803-link" \
+  --support "$scratch/even-order" --support "$scratch/compact-low" \
+  --module-prefix Chunk0After98385 --jobs 2 --conron-jobs 2 \
+  --composition-file "$record/Chunk0EleventhComposition.lean" \
+  --export-root FM06.Chunk0.chunk0_iff_tail126539 \
+  --export-root FM06.Chunk0.good2_below126539
+```
+
+The eight-root export includes the six interval roots and the two
+composed prefix roots. The link audit locates the order and fallback
+proofs at 107,520, the intermediate prefix at 123,861, and the dense
+coverage and tail-reduction theorems. To reproduce the generated
+proof-structure comparison, also generate the same interval and
+module prefix into a separate directory without `--reuse-even-probes`.
+Compare the resulting digests with `eleventh-slice/proof-selection.json`.
+The recorded default build stopped before export.

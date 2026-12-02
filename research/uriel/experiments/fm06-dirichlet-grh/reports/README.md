@@ -28,7 +28,7 @@ The [verification manifest](academic-editions.json) records the page counts and 
 | Report | Primary coverage | Numbered body pages | PDF | LuaLaTeX | Reproducibility package |
 |---|---|---:|---|---|---|
 | The Singleton Boundary | Chunk 0, [3, 1024) | 31 | [PDF](FM06-The-Singleton-Boundary.pdf) | [TeX](FM06-The-Singleton-Boundary.tex) | [ZIP](FM06-The-Singleton-Boundary.zip) |
-| From Singleton Budgets to Prime-Power Certificates | Chunk 0, [1024, 98385) and disjoint certificate | 45 | [PDF](FM06-From-Singleton-Budgets-to-Prime-Power-Certificates.pdf) | [TeX](FM06-From-Singleton-Budgets-to-Prime-Power-Certificates.tex) | [ZIP](FM06-From-Singleton-Budgets-to-Prime-Power-Certificates.zip) |
+| From Singleton Budgets to Prime-Power Certificates | Chunk 0, [1024, 126539), including the linked dense family | 47 | [PDF](FM06-From-Singleton-Budgets-to-Prime-Power-Certificates.pdf) | [TeX](FM06-From-Singleton-Budgets-to-Prime-Power-Certificates.tex) | [ZIP](FM06-From-Singleton-Budgets-to-Prime-Power-Certificates.zip) |
 
 Both packages include the checked sources, checker receipts and the original logo. Regenerating the main CRT construction directly from the extracted package reproduced the checked Lean files and budget data byte for byte. [Technical record](../records/chunk0/REPORT.md) · [Reproduction commands](../records/chunk0/REPRODUCTION.md) · [Edition verification manifest](academic-editions.json)
 
@@ -45,3 +45,5 @@ An earlier edition of *From Singleton Budgets to Prime-Power Certificates* cover
 An earlier edition of *From Singleton Budgets to Prime-Power Certificates* covers the checkpoint through 65,595. [Archived PDF](https://github.com/nousentllc/riemann-hypothesis/blob/cb1df9be2267611acaec8a876db0c1bd05954763/research/uriel/experiments/fm06-dirichlet-grh/reports/FM06-From-Singleton-Budgets-to-Prime-Power-Certificates.pdf)
 
 The scientific exposition revision documents the same verified checkpoint through 98,385. [Earlier edition](https://github.com/nousentllc/riemann-hypothesis/blob/c901791e81fae40d40f1aeec54bedb5cad6dac88/research/uriel/experiments/fm06-dirichlet-grh/reports/FM06-From-Singleton-Budgets-to-Prime-Power-Certificates.pdf) · [Reproducible census and receipt audit](../records/chunk0/audit_checkpoint.py)
+
+The earlier scientific edition covers the checkpoint through 98,385 and the then-disjoint family. [Archived PDF](https://github.com/nousentllc/riemann-hypothesis/blob/76b5eb5c17258c9baa6c052e2f61a2584e1ab068/research/uriel/experiments/fm06-dirichlet-grh/reports/FM06-From-Singleton-Budgets-to-Prime-Power-Certificates.pdf)

@@ -4,14 +4,14 @@
 
 [Academic editions and reproducibility packages](../../reports/README.md#full-academic-reports-for-chunk-0)
 
-Lean composed **6,283 original blocks** and proved `LLS.Good2 q` for
-`3 ≤ q < 98385` with only `propext`, `Classical.choice` and `Quot.sound`.
-Both export checkers accepted the eight-root export containing the
-418 original blocks in `[65595,98385)` and both composed prefix theorems.
+Lean composed **6,542 original blocks** and proved `LLS.Good2 q` for
+`3 ≤ q < 126539` with only `propext`, `Classical.choice` and `Quot.sound`.
+Both export checkers accepted the composed proof. It includes 237 newly
+certified blocks in `[98385,123861)` and the earlier 22-block proof on
+`[123861,126539)`.
 
-The original recurrence now starts at 98,385 with fuel 124786.
-Its tail contains 296 original blocks. The earlier verified disjoint
-interval `[123861,126539)` accounts for 22 of them, leaving 274 open.
+The original recurrence now starts at 126,539 with fuel 124527.
+All 37 blocks in its remaining tail still require proofs.
 
 ## Research question and exact result
 
@@ -19,14 +19,14 @@ The target is the original Lean finite checker for chunk 0 of the pinned
 LLS Dirichlet GRH consequence. It advances from an original block start
 $a$ to $b=\min(2^{17},a+\max(1,\lfloor a/2^{10}\rfloor))$.
 This edition documents the progression from the first 1,024 new
-singleton blocks through the contiguous prefix ending at 98,385.
+singleton blocks through the contiguous prefix ending at 126,539.
 
 The two latest composed theorem types, copied from the Lean readback, are
 
 ```lean
-FM06.Chunk0.good2_below98385 (q : ℕ) : 3 ≤ q → q < 98385 → LLS.Good2 q
-FM06.Chunk0.chunk0_iff_tail98385 :
-  checkChunk 1024 10 3 (2 ^ 17) = true ↔ go 1024 10 (2 ^ 17) 124786 98385 = true
+FM06.Chunk0.good2_below126539 (q : ℕ) : 3 ≤ q → q < 126539 → LLS.Good2 q
+FM06.Chunk0.chunk0_iff_tail126539 :
+  checkChunk 1024 10 3 (2 ^ 17) = true ↔ go 1024 10 (2 ^ 17) 124527 126539 = true
 ```
 
 For each $q$, `LLS.Good2 q` gives an integer cutoff $x \le 2(\log q)^2$
@@ -39,13 +39,13 @@ Lean reaches this exact predicate from the original checker via
 explicit `DirichletLNonvanishingRightOfHalf` premise. Its conditional
 Bach and Miller declarations still need the complete chunk 0 closure
 and the downstream substitution before an axiom reduction can be
-measured. [Theorem types and axiom readback](evidence/tenth-slice/Chunk0TenthComposition.log) ·
-[Selected proof roots](evidence/tenth-slice/stream-audit.json) ·
+measured. [Theorem types and axiom readback](evidence/eleventh-slice/Chunk0EleventhComposition.log) ·
+[Selected proof roots](evidence/eleventh-slice/stream-audit.json) ·
 [Pinned statement manifest](../baseline/evidence/statement-manifest.json)
 
 ## Cumulative proof and workload results
 
-The paired exports below cover successive original intervals. The three
+The paired exports below cover successive original intervals. The four
 latest rows also export the composed prefix theorems. The row ending at
 32,803 counts the former disjoint block once, when it joins the prefix.
 The two generator columns count moduli, and the comparison starts at
@@ -64,14 +64,14 @@ The two generator columns count moduli, and the comparison starts at
 | `[32803,49169)` | 420 | 5,567 | 363 | 367 | [Receipts](evidence/eighth-slice/) |
 | `[49169,65595)` | 298 | 5,865 | 339 | 341 | [Receipts](evidence/ninth-slice/) |
 | `[65595,98385)` | 418 | 6,283 | 545 | 554 | [Receipts](evidence/tenth-slice/) |
+| `[98385,126539)` | 259 | 6,542 | 325 | 332 | [Receipts](evidence/eleventh-slice/) |
 
-The contiguous proof covers 6,283 of the 6,579 original blocks.
-The earlier disjoint certificate adds 22 blocks, for a total of 6,305
-distinct verified blocks and 274 open. In the compared interval
-`[1024,98385)`, the pointwise survey gives 3,234 cases and shared budgets
-give 3,283. The 49 additional cases measure the workload change of using a
-shared lower budget. The census and the archived log digests reproduce
-with `python3 -B audit_checkpoint.py`. [Disjoint proof receipts](evidence/dense/) ·
+The contiguous proof covers 6,542 of the 6,579 original blocks.
+It includes all 22 blocks from the former disjoint certificate.
+In `[1024,126539)`, the pointwise survey gives 3,559 cases and the
+shared budgets give 3,615. The 56 additional moduli measure the
+workload change from sharing a lower budget within each family. The census and the archived log digests reproduce
+with `python3 -B audit_checkpoint.py`. [Earlier standalone receipts](evidence/dense/) ·
 [Audit script](audit_checkpoint.py) ·
 [Export matrix](../../reproduction/export-matrix.csv)
 
@@ -710,7 +710,7 @@ theorems and the published order certificate at 1,038 are present.
 ## Interpreting the verifier receipts
 
 The current Lean and verified con-ron verdicts are for the same
-394,365,000-byte stream. Both share its exact formal statement and
+408,449,299-byte stream. Both share its exact formal statement and
 serialization. The stream audit requires proof-bearing roots under the
 three standard axioms. The logged all-mask and shadowed-module failures at
 1,038 localize specific reduction limits. The archive retains both
@@ -718,21 +718,52 @@ failed runs and the subsequent order-certificate and import-order
 corrections. The direct Darwin and compact stream receipts retain their
 own roots, hashes and worker settings. [All-mask failure](evidence/development/all-mask/) ·
 [Import precedence correction](evidence/eighth-shadowed-module/) ·
-[Terminal proof export](evidence/tenth-slice/)
+[Terminal proof export](evidence/eleventh-slice/)
 
-## Suggested batches for the remaining original schedule
+## Linking the formerly disjoint proof through 126,539
 
-The bounds below are original schedule endpoints. The exception counts
-come from the exact pointwise survey. The shared lower budgets can leave
-additional generation cases. The remaining verified disjoint interval can
-enter the final assembly once its preceding intervals are linked.
+The new interval `[98385,123861)` contains 237 original blocks of widths
+96 through 120, with cutoffs 264 through 274. The shared budgets leave
+304 generator cases, including all 297 pointwise cases. Generation
+emitted 1,325 local masks, 196 odd-order certificates and one checkpoint
+certificate. It imported an already checked generator proof at 107,520.
+The other 303 generator cases were checked from their generated data.
 
-| Interval | Original blocks | Pointwise generation cases | Evidence |
-| --- | ---: | ---: | --- |
-| `[98385,123861)` | 237 | 297 | Open |
-| `[123861,126539)` | 22 | 28 | Verified disjoint certificate |
-| `[126539,131072)` | 37 | 40 | Open |
+Modulus 107,520 lies in the original block `[107477,107581)`, with
+cutoff 268. The imported proof establishes
+`checkGen 107520 268 = true`. Modulo 1,024, the residue 13 has order
+256, and 11 lies outside its subgroup since it is 3 modulo four.
+The default generated candidate for that case used a 20-transition
+mask checkpoint. Selecting the imported order proof changed one
+generated lift module, its witness data and generation metadata.
+Both routes generate identical original schedules and budgets.
+The default build stopped before export. The comparison describes
+the generated proof structures. [Proof selection and source hashes](eleventh-slice/proof-selection.json)
 
-The open intervals contain 274 original blocks and 337 pointwise
-generator cases. The next interval `[98385,123861)` contains 237 original
-blocks and 297 pointwise cases.
+The prefix first reaches 123,861 after consuming 237 units of fuel.
+The published dense segment then supplies the 22 transitions through
+126,539 using its original proof sources. Its previous standalone
+receipt remains a record of those same blocks. The linked prefix consumes
+259 additional transitions and leaves the exact call
+
+```lean
+checkChunk 1024 10 3 (2 ^ 17) = true ↔ go 1024 10 (2 ^ 17) 124527 126539 = true
+```
+
+Both checkers accepted the same 408,449,299-byte stream with SHA-256
+`7b683e9bfd8baa91feb27503533ed28f46e11719699c57197c5a8be336960ac3`. Lean replay took 857.824 seconds.
+Verified con-ron accepted 156,479 declarations in
+984.523 seconds with two workers. The export has six
+roots for the new interval and two for the linked prefix. The link audit
+locates the intermediate prefix, both earlier dense proofs of coverage
+and tail reduction, and the imported proof at 107,520.
+[Checker receipts and export audits](evidence/eleventh-slice/)
+
+## Remaining original schedule
+
+The final interval `[126539,131072)` contains 37 original blocks and
+40 pointwise generation cases. Its lower endpoint is the verified prefix
+boundary. The open obligation is
+`go 1024 10 (2 ^ 17) 124527 126539 = true`.
+The source-level and downstream axiom readbacks follow once that tail
+is linked to a proof of the entire original chunk.
