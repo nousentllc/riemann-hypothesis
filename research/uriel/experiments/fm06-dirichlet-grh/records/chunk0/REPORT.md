@@ -4,16 +4,14 @@
 
 [Academic editions and reproducibility packages](../../reports/README.md#full-academic-reports-for-chunk-0)
 
-Lean composed **5,567 original blocks** and proved `LLS.Good2 q` for
-`3 ≤ q < 49169` with only `propext`, `Classical.choice` and `Quot.sound`.
-Both export checkers accepted the eight-root proof, which includes all
-420 original blocks in `[32803,49169)` and the two composed prefix theorems.
-The 22-block certificate in `[123861,126539)` also passed both checkers
-in an earlier disjoint run.
+Lean composed **5,865 original blocks** and proved `LLS.Good2 q` for
+`3 ≤ q < 65595` with only `propext`, `Classical.choice` and `Quot.sound`.
+Both export checkers accepted the eight-root export containing the
+298 original blocks in `[49169,65595)` and both assembled prefix theorems.
 
-The original recurrence now starts at 49,169 with fuel 125502.
-Its tail contains 1,012 original blocks, including the 22 already
-verified disjoint blocks. There are 990 open block proofs.
+The original recurrence now starts at 65,595 with fuel 125204.
+Its tail contains 714 original blocks. The previously verified disjoint
+interval `[123861,126539)` accounts for 22 of them, leaving 692 open.
 
 ## Research question
 
@@ -578,6 +576,47 @@ The replay was rebuilt with the published order certificate first.
 The final stream contains `FM06.OrderWitness.reaches_Q1038_N173`.
 [Failed replay and import-precedence evidence](evidence/eighth-shadowed-module/)
 
+## Crossing 65,536 on the original schedule
+
+The 298 blocks begin with `[49169,49217)` and end with
+`[65532,65595)`. The terminal block crosses 65,536 and still has
+width 63 because the original step uses the left endpoint. Width 64
+first applies at the next scheduled start, 65,595. The 13 consecutive
+cutoffs range from 233 to 245. Shared lower budgets give 341 generator
+cases. The two moduli absent from the 339-case pointwise set are
+53,508 and 55,200. Certifying these cases used 1,458 local masks,
+196 modular-order tests and five checkpointed masks. All 18 generated
+source and input files reproduced byte for byte.
+[Exact schedules and witnesses](ninth-slice/)
+
+The largest factor is `11^3 = 1331` at modulus 55,902. The prime
+word `[5,17]` multiplies to 85, which is 1 modulo the preceding
+CRT factor 42. The unit group modulo 1,331 has size 1,210.
+The residues for the proper-order exponents at prime divisors
+2, 5 and 11 are 1,330, 735 and 1,211. The full-order check
+therefore verifies `reachesAll 1331 [85] = true`. For 53,760,
+the factor 512 uses a different certificate. The local word residues
+11 and 13 reach all 256 units. The checker validates ten successive
+mask transitions and the final cover. The serialized order and
+checkpoint proofs both appear in the composed export.
+
+The linked recurrence consumes 298 units of fuel. The new prefix
+theorems combine the earlier proof through 49,169 with the coverage
+proof of the new interval.
+
+```lean
+checkChunk 1024 10 3 (2 ^ 17) = true ↔ go 1024 10 (2 ^ 17) 125204 65595 = true
+```
+
+Both checkers accepted the same 372,982,283-byte stream with SHA-256
+`3eb8e2d78679ca0c45164aac8737f36b7c34aea528be43b9d566aacd682f5f25`. Lean replay took 498.259 seconds.
+Verified con-ron accepted 127,693 declarations in
+811.463 seconds with two workers. The stream audit records
+the eight root proof bodies and the three serialized axioms. The link
+audit also identifies both previous prefix theorems and the published
+order certificate for modulus 1,038.
+[Checker receipts and export audits](evidence/ninth-slice/)
+
 ## Suggested batches for the remaining original schedule
 
 The bounds below are original schedule endpoints. The exception counts
@@ -587,12 +626,11 @@ enter the final assembly once its preceding intervals are linked.
 
 | Interval | Original blocks | Pointwise generation cases | Evidence |
 | --- | ---: | ---: | --- |
-| `[49169,65595)` | 298 | 339 | Open |
 | `[65595,98385)` | 418 | 545 | Open |
 | `[98385,123861)` | 237 | 297 | Open |
 | `[123861,126539)` | 22 | 28 | Verified disjoint certificate |
 | `[126539,131072)` | 37 | 40 | Open |
 
-The open intervals contain 990 original blocks and 1,221 pointwise
-generator cases. The next interval `[49169,65595)` contains 298 original
-blocks and 339 pointwise cases.
+The open intervals contain 692 original blocks and 882 pointwise
+generator cases. The next interval `[65595,98385)` contains 418 original
+blocks and 545 pointwise cases.
