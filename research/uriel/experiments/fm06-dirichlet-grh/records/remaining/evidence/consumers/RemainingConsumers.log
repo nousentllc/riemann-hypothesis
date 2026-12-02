@@ -1,0 +1,30 @@
+LLS.chunk2_ok_1 : LLS.Check.checkChunk 1024 10 (2 ^ 17) (2 ^ 18) = true
+'FM06.FinalFinite.field1' depends on axioms: [propext, Classical.choice, Quot.sound]
+LLS.chunk2_ok_2 : LLS.Check.checkChunk 1024 10 (2 ^ 18) (2 ^ 19) = true
+'FM06.FinalFinite.field2' depends on axioms: [propext, Classical.choice, Quot.sound]
+LLS.chunk2_ok_3 : LLS.Check.checkChunk 1024 10 (2 ^ 19) (2 ^ 20) = true
+'FM06.FinalFinite.field3' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.FinalFinite.finite (q : ℕ) (hq3 : 3 ≤ q) (hq : q < 2 ^ 2500) : LLS.Good2 q
+FM06.FinalFinite.bach (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf) : Ankeny.BachSubgroupBound 2
+FM06.FinalFinite.miller (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf) : Miller.MillerStatement 2
+'FM06.Chunk0.Consumers.finite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LLS.chunk2_ok_1._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_2._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_3._native.native_decide.ax_1_1]
+'FM06.FinalFinite.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.Chunk0.Consumers.bach' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LLS.chunk2_ok_1._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_2._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_3._native.native_decide.ax_1_1]
+'FM06.FinalFinite.bach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.Chunk0.Consumers.miller' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LLS.chunk2_ok_1._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_2._native.native_decide.ax_1_1,
+ LLS.chunk2_ok_3._native.native_decide.ax_1_1]
+'FM06.FinalFinite.miller' depends on axioms: [propext, Classical.choice, Quot.sound]

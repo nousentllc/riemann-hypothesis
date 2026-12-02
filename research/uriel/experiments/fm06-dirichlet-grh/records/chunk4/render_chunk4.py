@@ -51,7 +51,7 @@ def seed_shards():
     return locations
 
 
-def family_part(path, locations):
+def family_part(path, locations, chunk=4, expected_cutoffs=2):
     sums = {}
     numeric = ["import LowerNumeric"]
     name = path.stem
@@ -66,7 +66,7 @@ def family_part(path, locations):
             sums[namespace] = "theorem cesaro" + proof.rstrip()
             continue
         cutoff = int(namespace.rsplit("N", 1)[-1])
-        sum_name = f"FM06.LowerSum4_{cutoff}"
+        sum_name = f"FM06.LowerSum{chunk}_{cutoff}"
         numeric += [f"namespace {namespace}", "open LLS.Check", *opts, "set_option exponentiation.threshold 2048"]
         for line in body.strip().splitlines():
             if line.startswith(("def base", "def anchor", "theorem side", "theorem positiveK", "theorem room",
@@ -93,7 +93,7 @@ def family_part(path, locations):
         row_proof = body[body.index("theorem all_blocks :"):].strip().replace("FM06.LowerRows", "FM06.LightRows")
         row_proof = row_proof.replace("core_eq rfl ", "core_eq (by exact congrArg (fun l : Rat => {base with La := l, Lb := anchor.Lb}) (show base.La = 0 by decide +kernel)) ")
         heavy += [cases, row_proof, f"end {namespace}"]
-    assert len(sums) == 2 and needed
+    assert len(sums) == expected_cutoffs
     save(numeric_name, numeric)
     save(heavy_name, ["import LowerUnified", f"import {numeric_name}", *(f"import {p}" for p in sorted(needed)), *heavy])
     return heavy_name

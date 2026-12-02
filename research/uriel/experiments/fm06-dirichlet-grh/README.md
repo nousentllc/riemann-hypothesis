@@ -1,8 +1,10 @@
 # FM-06 · Dirichlet GRH consequence closure
 
-This human–AI research project studies the finite computations in the pinned LLS proofs of a conditional Bach subgroup bound and Miller primality statement. It verifies the original fields for chunks 0 and 4–14 under Lean's three standard axioms. These fields cover `[3,2^17)` and `[2^20,2^2500)`.
+This human–AI research project studies the finite computations in the pinned LLS proofs of a conditional Bach subgroup bound and Miller primality statement. Both checkers accepted standard-axiom certificates for all 15 original finite fields covering `[3,2^2500)`.
 
-**Chunk 0 closed.** Both export checkers accepted the original `checkChunk 1024 10 3 (2 ^ 17) = true` and its quantified soundness over all 6,579 original blocks. Certifying the final 37 blocks and using the full result in the finite join removed exactly one native axiom from conditional Bach and Miller. Each retains the native axioms for chunks 1–3 and the explicit Dirichlet nonvanishing premise. [From Singleton Budgets to Prime-Power Certificates](records/chunk0/REPORT.md) · [Theorem types and axiom change](records/chunk0/evidence/conditional-closure/axiom-delta.json)
+**Chunks 1–3 closed.** Both export checkers accepted the exact checker equalities and soundness for all 2,136 original blocks in `[2^17,2^20)`. Lean verified that the conditional Bach and Miller closures each dropped from three native axioms to zero. The Dirichlet nonvanishing premise remains an explicit theorem parameter. [The Last Three Finite Schedules](records/remaining/REPORT.md) · [PDF, editable TeX, and reproducibility ZIP](reports/README.md#the-last-three-finite-schedules)
+
+**Chunk 0 closed.** Both export checkers accepted the original `checkChunk 1024 10 3 (2 ^ 17) = true` and its quantified soundness over all 6,579 original blocks. Certifying the final 37 blocks and using the full result in the finite join removed exactly one native axiom from conditional Bach and Miller. At that checkpoint, each retained the native axioms for chunks 1–3 and the explicit Dirichlet nonvanishing premise. [From Singleton Budgets to Prime-Power Certificates](records/chunk0/REPORT.md) · [Theorem types and axiom change](records/chunk0/evidence/conditional-closure/axiom-delta.json)
 
 **Chunks 4–10.** Both export checkers accepted seven original fields containing 3,555 scheduled blocks. Lean also verified modular-order certificates for the 13 largest local searches in chunk 4. [Chunks 5–10](records/lower/REPORT.md) · [Chunk 4 and the order certificates](records/chunk4/REPORT.md)
 
@@ -20,6 +22,7 @@ The full academic reports explain the divisor sieve, certificate construction, r
 | Chunk 14 | [Original schedule and shorter proof over thirteen intervals](records/dyadic/REPORT.md) |
 | Chunk 13 | [835 original blocks and the split at 139,686,483](records/chunk13/REPORT.md) |
 | Chunk 0 | [6,579 original blocks and both checker receipts](records/chunk0/evidence/twelfth-slice/) |
+| Chunks 1–3 | [2,136 original blocks and the final finite axiom change](records/remaining/REPORT.md) |
 | Earlier factor-budget survey | [12,981 scheduled rows across chunks 0–11](records/factor-scout/factor-rows.csv) |
 | Chunk 11 | [Original 711 blocks, two generation fallbacks and the general search characterization](records/chunk11/REPORT.md) |
 
@@ -27,7 +30,7 @@ The full academic reports explain the divisor sieve, certificate construction, r
 
 - **W01.** The pinned Ankeny and Miller sources were recovered at their exact commits. The acquisition record retains the alternative public source and the failed original locations. [Source audit](records/baseline/report/PRIOR_ART.md)
 - **W02.** The conditional statements were built, exported and checked. A complete GRH-provider build and the discharged export remain open. [Build closure](records/baseline/report/BUILD_CLOSURE.md)
-- **W03.** Twelve original fields use standard-axiom proofs. Chunks 1–3 remain. [Checker matrix](reproduction/export-matrix.csv)
+- **W03.** All fifteen original fields use standard-axiom proofs. The conditional Bach and Miller declarations have no remaining native computation axioms. [Checker matrix](reproduction/export-matrix.csv)
 - **W04.** The witness-domain comparison preserves Bach's two constants, the sharp nonunit lower-bound example and the 1,998 finite subgroup controls. A uniform sharp nonunit bound remains open. [Statement audit](records/baseline/report/STATEMENT_CHALLENGE.md)
 - **W05.** The conditional all-input Lean adapter and the exact-cutoff interface were independently replayed. The executable comparison covers 20,002 verdicts. Refinement of the optimized Python implementation remains open. [Adapter and complexity](records/baseline/report/ADAPTER_AND_COMPLEXITY.md)
 - **W06.** A prospective matched-compute protocol records the comparison. Its scored runs remain open. [Protocol](records/baseline/protocols/W06_MATCHED_COMPUTE.md)

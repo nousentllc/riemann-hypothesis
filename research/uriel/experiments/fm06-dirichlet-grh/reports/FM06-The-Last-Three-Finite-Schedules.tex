@@ -1,0 +1,811 @@
+\documentclass[12pt,oneside]{article}
+\usepackage[paperwidth=7.2in,paperheight=9.5in,inner=.83in,outer=.82in,top=.79in,bottom=.76in,headheight=15pt,headsep=.24in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,array,booktabs,tabularx,fancyhdr,xcolor,microtype}
+\PassOptionsToPackage{obeyspaces,spaces}{url}
+\usepackage{xurl}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={The Last Three Finite Schedules},pdfauthor={Justin Candler, independent researcher, Nous Enterprises},pdfsubject={FM-06 Dirichlet GRH consequence closure}}
+\definecolor{ink}{HTML}{142B3B}
+\definecolor{accent}{HTML}{136975}
+\linespread{1.105}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.76em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.17}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily FM-06\enspace / \enspace DIRICHLET GRH}
+\fancyhead[R]{\footnotesize\sffamily \leftmark}
+\fancyfoot[L]{\footnotesize\sffamily Nous Enterprises\enspace · \enspace Technical report}
+\fancyfoot[R]{\sffamily\small\thepage}
+\newcommand{\topic}[2]{\clearpage\markboth{#1}{}\refstepcounter{section}\phantomsection\addcontentsline{toc}{section}{\protect\numberline{\thesection}#2}{\small\sffamily\color{accent}#1\par}\vspace{.18em}{\raggedright\LARGE\sffamily\bfseries\color{ink}\thesection\enspace #2\par}\vspace{.30em}}
+\newcommand{\src}[1]{\par\smallskip{\footnotesize\color{accent}\sffamily Evidence\enspace\textnormal{#1}\par}}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\newcommand{\U}{G_q}
+\newcommand{\Ax}{\ensuremath{\mathsf{A}_{\mathrm{Lean}}}}
+\newcommand{\good}{\operatorname{Good2}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\LLS}{\textsc{lls}}
+\newenvironment{measures}{\par\smallskip\begingroup\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedright\arraybackslash}p{.64\linewidth}@{}}\toprule}{\bottomrule\end{tabular}\endgroup\par\smallskip}
+\newcommand{\rowv}[2]{#1 & #2\\}
+\pdfvariable suppressoptionalinfo 512
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{.43in}
+{\Large\sffamily\color{accent}Mathematics and Formal Systems\par}
+\vspace{.52in}
+{\Huge\bfseries\raggedright The Last Three Finite Schedules\par}
+\vspace{.19in}
+{\Large\raggedright Original schedules, independent replays, and the conditional axiom change\par}
+\vspace{.17in}
+\includegraphics[width=1.72in,height=.92in,keepaspectratio]{Nous Black.png}
+\vfill
+{\large Justin Candler\\Independent researcher, Nous Enterprises\par}
+\vspace{.14in}
+Justin Candler directed the investigation. Uriel (OpenAI Codex) implemented and checked the three field certificates and assisted in preparing this report. Claude supplied the prior low-range Lean certificate used as a reference and build input.\par
+\vspace{.18in}
+
+Closure edition · 2 December 2026
+\end{titlepage}
+\pagenumbering{roman}\hypersetup{pageanchor=true}\markboth{Reader's guide}{}
+{\Large\sffamily\bfseries Abstract\par}
+We certify the three remaining original finite checker statements
+for the pinned LLS Dirichlet GRH consequences. The certificates
+cover all 2,136 original blocks in $[2^{17},2^{20})$. They use
+exact rational divisor budgets, prime-power CRT lifts, and
+formal checks of the original schedules. They reuse sixteen
+independently verified local generation theorems.
+
+Both export checkers accepted the three field proofs under
+\code{propext}, \code{Classical.choice}, and \code{Quot.sound}.
+Substituting these fields into the prior finite join reduces
+the conditional Bach and Miller theorem closures from three
+native axioms to zero. The Dirichlet nonvanishing premise remains
+explicit. A local control separately certifies eighteen even
+prime-power stages by an index-two order test.
+
+This report explains the mathematical and computational proof
+steps and gives the exact theory readbacks, checker results,
+observed limits, and reproducibility assets.
+
+\clearpage
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\pagenumbering{arabic}
+\topic{Scope}{The three remaining native fields}
+
+The study asks whether the original checker propositions for chunks 1, 2
+and 3 can be proved under the three standard Lean axioms. Their union is
+$[2^{17},2^{20})$. In the previous edition, the corresponding native
+calculation axioms were the only ones remaining in the conditional Bach
+and Miller constructions. The statement being certified is the Boolean
+equality of the original checker. Its parameters are $m=1024$ and $w=10$,
+with the original lower and upper endpoints for each field.
+
+The proof starts from numerical witnesses for rejected divisor budgets.
+Lean checks the weights and bounds against the original block data.
+It also checks admissibility and local generation for the witnesses.
+The global proof applies the same finite checker soundness theorem
+to each accepted schedule. This sequence makes the exact axiom change
+testable at the downstream theorems. The Dirichlet nonvanishing
+proposition is an explicit parameter in those consequences.
+
+Earlier field replacements and the completed chunk 0 supply the
+rest of the original finite range. The closure described here uses
+those same dependencies and the analytic tail at $2^{2500}$. The
+study records both the logical statement and the limits of the
+verification run.
+
+The dependency audit matched 9,847 installed files against the six
+recorded upstream source archives, including Mathlib. It confirmed all
+198 entries in the earlier Git-blob source manifest independently of
+the archive comparison. The Lean, exporter, and checker receipts
+identify the exact Darwin arm64 executables.
+
+\src{\code{LLS/Compute2/C2_1.lean} through \code{C2_3.lean}, and the prior chunk 0 closure edition.}
+
+
+\topic{Scope}{The exact meaning of the finite conclusion}
+
+Let $G_q=(\mathbb{Z}/q\mathbb{Z})^\times$ and let $S(q,x)$ be the
+pinned set \code{Ankeny.Checker.smallUnits q x}. Write $A(q,x)$ for the
+analytic alternative in \code{LLS.Good2}. Its exact shape is
+\[
+\begin{split}
+A(q,x)\;\iff\;&64\le x\ \wedge\ \exists P\in\mathbb R,\;
+    P\le \operatorname{cesSum}(x)\ \wedge \\
+&\bigl(B_{\mathrm{div}}(q,x,P)>0\ \lor\\
+&\quad(\operatorname{betP}(x,53)\le\operatorname{kap}(x)
+    \ \wedge\ B_{\mathrm{unif}}(q,x,P)>0)\bigr).
+\end{split}
+\]
+Both budgets begin with $\operatorname{base2}(x,P)-
+\operatorname{kap}(x)\log q$. The divisor budget subtracts
+$\operatorname{costQ}(x,q)$. The uniform budget subtracts
+$\operatorname{costU}(x,53,\log q)$. The pinned predicate is then
+\[
+\begin{split}
+\good(q)\;\iff\;& \exists x\in\mathbb N,\;
+ (x:\mathbb R)\le 2(\log q)^2\ \wedge\\
+&\bigl(\operatorname{closure}_{G_q} S(q,x)=G_q\ \lor\ A(q,x)\bigr).
+\end{split}
+\]
+
+The earlier chunk 0 certificates and the proofs of the three new fields establish this disjunction on their recorded ranges.
+A generator certificate supplies the closure equality for its particular
+modulus. A budget certificate supplies an arithmetic alternative through
+\code{blockOK_sound}. The downstream theorem
+\code{LLS.bach2_of_GRH} uses
+\code{DirichletLNonvanishingRightOfHalf} to obtain the unit-only
+subgroup bound from the finite predicate and the analytic tail.
+The finite theorem, the conditional subgroup bound and the conditional
+Miller theorem are different declarations with distinct proof closures.
+\src{\code{LLS/Bach2/Sound.lean}, \code{LLS/Bach2/Main2.lean}, and the exact statement manifest.}
+
+
+\topic{Scope}{Frozen mathematical and software inputs}
+
+The LLS source is fixed at \code{649ccd812871bba1c41e7a9783ac267d4bdce574}. Lean 4.36.0 is identified by upstream compiler commit \code{611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9}. The finite generation code is taken from exact Ankeny revision \code{129ad575cc65def1860a32a691e106dfe1601bd7}. That revision is available through a public source tree, preserving the definitions used by the LLS checkout. Dependency and license manifests are in the reproduction record.
+
+The calculation relies on previously verified Lean supporting tables and on the word-lifting bridge in the earlier chunk-11 campaign. These are reusable because the mathematical form of the obligations is unchanged. At a new modulus we still need local generator membership, coprimality, coverage and the exact rational divisor budget. Those are checked for the case in which the pre-existing bridge is applied.
+
+The source and export proof are distinct reproducibility inputs. The source commit fixes the mathematical target and the infrastructure. Selected roots and a stream hash establish which concrete proof was checked. Python builds deterministic proposals and data files; no generated assertion becomes a trusted hypothesis of the theorem.
+\src{\code{records/baseline/evidence/dependency-license-manifest.json}, \code{REPRODUCTION.md}.}
+
+
+\topic{Schedule}{Original widths and half-open endpoints}
+
+Write $H=2^{17}$ and let $a$ be the start of an original block. Its endpoint is
+\[
+ b=\min\{H,a+\max(1,\lfloor a/2^{10}\rfloor)\}.
+\]
+The recurrence starts at 3. The schedule is ordered and the endpoint of one block is the start of the next. The first 2,045 blocks are singletons because all starts below 2,048 give a width of one. At start 2,048 the width becomes two. Width changes are evaluated at the start of the original half-open block.
+
+A proposed proof at an arbitrary split can be hard to compose if the split lies inside one original block. An accepted block ends at the prescribed endpoint even when the next integer threshold lies in its interior. The transition at 4,096 illustrates the issue. The last width-three block starts at 4,095 and ends at 4,098. The next certified segment therefore starts at 4,098.
+
+A high standalone test can establish an interval of original blocks even while intervening blocks remain open. Such a proof adds verified coverage inside the remaining schedule. The recursive tail begins where contiguous linkage ends and cannot skip a gap. The exact list of original starts, endpoints and widths is the common index for coverage accounting and reproduction.
+\src{\code{ChunkTools.lean}, exact schedule CSV and \code{tail-survey.json}.}
+
+
+\topic{Exact arithmetic}{Reconstructing each cutoff}
+
+The generator obtains an integer lower log from the bit length of $a^{1024}$. For an integer $u>0$, a claimed bit length $k+1$ gives $2^k\le u<2^{k+1}$. This supplies the discrete comparison used for the lower logarithm without floating-point rounding. The generator proposes the cutoff, and Lean checks the bit-length boundary comparisons and the rational guard in the original definition.
+
+The analytic module stores square-root bounds and a fixed scale for the rational values. Since several expressions are functions of the integer cutoff alone, adjacent original blocks with one cutoff can share the proofs of those expressions. The endpoint logarithms are still specific to each block. A theorem describing their placement is necessary to apply the common anchor.
+
+The first new segment has 21 cutoff families running from 96 to 116 inclusive. A list of twenty-one candidates would be insufficient without exact coverage of the corresponding schedule. The finite row theorem verifies the family choices and the integer range for each row. The supplied independent survey provides a separate numerical agreement check.
+For example, $a=1024$ gives $a^{1024}=2^{10240}$. The lower logarithm is exactly $10\cdot 6931471803/10^{10}$ under the pinned rational rule. Squaring and scaling gives a rational in $[96,97)$, so the pilot starts at cutoff 96. The source stores the integer rather than a decimal approximation.
+\src{\code{generate_chunk0.py}, family declarations and \code{generation.json}.}
+
+
+\topic{Design}{Three intervals and their endpoint controls}
+
+The three ranges contain 131,072, 262,144 and 524,288 moduli. Their
+scheduled block counts are 713, 712 and 711. The numbers of moduli
+and transitions measure different features. The width of a transition
+depends on the start of that transition, while each complete schedule
+must terminate at its own original upper endpoint. The first widths
+are 128, 256 and 512. The clipped final widths are 31, 62 and 626.
+
+The generator independently reconstructs the recurrence from the
+archived row triples $(a,b,x)$. It checks the exact integer cutoff
+and requires the end of each block to be the start of its successor.
+At the Lean stage, \code{linked} checks the actual list used by the
+proof. This second check is important because a generator could
+produce valid per-modulus evidence with the wrong interval endpoints.
+The field theorem has to establish the proposition stated by the
+upstream checker itself.
+
+The three independent schedules reuse the same formal linkage
+lemma. Each assembly has one explicit starting point and applies
+the original termination guard. The archive records the block
+tuples and their exact grouping so an independent reader can
+check those conventions before replaying any theorem.
+
+\src{Frozen surveys, \code{ChunkTools.lean}, and \code{LowerClosed1.lean} through \code{LowerClosed3.lean}.}
+
+
+\topic{Design}{Cutoff families and generator workload}
+
+The cutoff ranges are 277 through 311, 311 through 346 and 346
+through 384. There are 35, 36 and 39 adjacent families, respectively.
+A cutoff can occur in two successive fields. The family budgets and
+their endpoints remain specific to the field where they are used.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Field & Original blocks & Families & Pointwise & Shared\\
+\midrule
+1 & 713 & 35 & 650 & 670\\
+2 & 712 & 36 & 637 & 647\\
+3 & 711 & 39 & 658 & 673\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The pointwise column counts moduli whose charge is at least the
+original block threshold. The shared column counts moduli whose
+charge exceeds the integer budget certified for the family.
+Sharing reduces the number of analytic premises that have to be
+checked. It introduces 20, 10 and 15 distinct generator obligations.
+All 1,945 pointwise cases lie among the 1,990 shared cases.
+The three field intervals are disjoint, so totals can be formed by
+adding the rows. The later proof uses the shared criteria.
+
+Counts depend on the certified family budgets. They describe which
+proof branch this construction uses. They carry no statement about
+failure of the original checker, whose alternate branch is precisely
+the generator test.
+
+\src{\code{survey1.json} through \code{survey3.json}, and the schedule audit.}
+
+
+\topic{Design}{Why the divisor shortlist has repeated entries}
+
+The finite sieve branches on candidate prime divisors. Its
+intermediate output is a list. A modulus can satisfy more than
+one candidate factor condition and therefore appear on more
+than one path. The raw checked exception lists contain 1,789,
+2,414 and 2,036 entries across the three fields, while the
+numbers of distinct moduli are 670, 647 and 673.
+
+The Lean equality preserves the actual output list of the sieve.
+A separate map from $(q,x)$ to words supplies one certificate per
+modulus and cutoff. If a modulus appears twice, the proof can use
+the same theorem for both occurrences. This preserves multiplicity
+where it is part of the formal equality while avoiding redundant
+declarations. The generation harness checks that the exact frozen
+seed keys equal the distinct exception keys.
+
+The first generated candidate repeated declarations because it sent
+the raw list to the lift renderer. The generation audit exposed the
+difference between list length and number of keys before the proof
+build. The selected renderer deduplicates only the input to certificate
+construction. Its equality still uses the original list order.
+
+\src{\code{generate_remaining.py}, frozen surveys and the generator receipts.}
+
+
+\topic{Exact arithmetic}{Segmented checks of analytic sums}
+
+The rational divisor budget includes a Cesàro sum evaluated at a fixed cutoff. For a candidate cutoff family, the sums and prime weights are generated using the exact rational definitions. Lean checks them in segments so that one equality proof does not retain the entire reduction trace. The table of primes is linked to the pinned list by a proved equality in the earlier uniform-budget work.
+
+The fixed inputs for the family include the cutoff and square-root bounds, the scaled logarithms for the primes, the explicit sum and the rational slope. The generated family proofs maintain each comparison required by the analytic bridge. The original endpoints are inserted into the family data only after the appropriate size and logarithmic guards have been established.
+
+This design uses ordinary rational and integer inequalities as evidence. The fact that a generated value is consistent with an independent script is a useful numerical audit. For proof substitution from a generated certificate, the relevant step is Lean's theorem relating the segments to the pinned Cesàro expression and showing that the associated weights are admissible.
+\src{\code{familysrc} in \code{generate_chunk0.py}, \code{records/uniform/}.}
+
+
+\topic{Exact arithmetic}{The endpoint dependence of the divisor bound}
+
+For a family with cutoff $x$, fix all the cutoff-dependent fields of its budget data $d$. Write $L_b$ for the log upper bound stored in the anchor and $h$ for a block's log upper bound. The earlier bridge proves the exact identity
+\[
+ B_q(d;h)=B_q(d;L_b)+k_2(d)(L_b-h).
+\]
+Lean separately proves $k_2(d)\ge 0$ for the family. A proof of $h\le L_b$ now yields the same budget as a lower bound for every block in that family.
+
+A reversed comparison would be consequential: a budget above a row's true allowance can admit a divisor sum which fails the original checker. The last block endpoint is a convenient anchor because the upper log is monotone and every participating block ends at or before it. The proof uses this order along with the nonnegative slope to control the inequality in the safe direction.
+
+The data structure can move both endpoint bounds at once. The exact expression for $B_q$ depends on the upper bound as shown, and the lower bound enters the original guard. The construction checks separately that the family anchors satisfy the required side conditions and that a concrete block can use them.
+\src{\code{W03Uniform.bq_move}, \code{records/uniform/BudgetBridge.lean}.}
+
+
+\topic{Exact arithmetic}{Integer budgets and equality cases}
+
+The original divisor test is strict. For a scaled rational lower budget $S B$ and an integer sum $D$, it is convenient to certify $D\le c$ and $c+1\le S B$ for a nonnegative integer cap $c$. The first follows from the bounded search result. The second is a checked family inequality. Lean then gives $D<\lfloor S B\rfloor$ with the natural-number conversion justified by nonnegativity.
+
+Prime contributions are rounded in the opposite direction. The certified integer weight is an upper bound on the scaled rational contribution. Testing the upper weights against the lower budget composes the inequalities. If the budget is close to a threshold, the weaker integer comparison may fail even when the original comparison admits the row.
+
+The generation alternative handles these inconclusive cases. Its proof is evaluated using the same cutoff, membership and coprimality hypotheses. Routing a borderline case to a verified independent alternative is conservative and preserves the exact Boolean result. This explains why the shared-budget exception count can exceed a more expensive pointwise count.
+\src{\code{floor_budget}, \code{wListOK}, \code{FM06.C11.accepted_by}.}
+
+
+\topic{Exact arithmetic}{Weighted contributions from primes dividing a modulus}
+
+For fixed family weights $(p,w_p)$ the per-modulus integer statistic is obtained by adding the weights whose primes divide $q$. The pinned test uses a deterministic list of small primes and a bound on the corresponding rational contributions. The proof identifies the generated list with the one used by the support theorems in their stated conditions. Prime powers affect divisibility and the modulus group, while the weight list handles each prime through the original sum.
+
+For every certified family the scan evaluates this statistic over each integer in the proposed coverage. Its result is an ordered list of budget misses. The theorem \code{passes_or_mem} establishes that every integer in the scan lies either below the cap or in the exception list. It uses the definition of the filter and the exact range bounds. This provides a coverage argument independent of the numeric generator's choice of sorted presentation.
+
+Each exception is proved by a separate fallback certificate. The two exhaustive alternatives are combined only after the list and corresponding block are both validated. In particular the coverage lemma itself is about the actual integer inequality; it does not depend on the output of the search for generator words.
+\src{\code{Chunk0CRT.lean}, \code{sumDiv}, \code{wList}.}
+
+
+\topic{Exact arithmetic}{A proof with the full character of the shortlist}
+
+The function \code{FM06.Numeric.bad} follows the verified divisor
+sieve. It filters the proposed multiples using integer cost and the
+actual interval test. In the soundness theorem the alternative
+\[
+ {\rm sumDiv}(q,W,0)\le B \quad\text{or}\quad
+ q\in{\rm bad}(a,b,B,k,W)
+\]
+requires a proved count bound on the selected factors. The proof
+applies the earlier lemma with the verified bound of eight
+selected factors. Every branch used by the converse test checks
+the hypothesis it needs.
+
+For each family the exported proof establishes an equality
+between the computed bad list and the archived list. The
+certificate then provides \code{checkGen q x = true} for each
+listed value. Together these give the needed disjunction for
+every modulus in the family. The numerical search outside Lean
+could propose a shorter list, but Lean would reject the equality
+if a necessary entry were missing.
+
+This route checks a sufficient analytic bound and a finite
+list of exceptional generation outcomes. Even on these
+moderate ranges it avoids certifying a separate analytic
+proof at each of the 917,504 moduli.
+
+\src{\code{LowerNumeric.lean}, \code{LowerUnified.lean}, and the family proof sources.}
+
+
+\topic{Implementation}{Separating closed arithmetic from symbolic arguments}
+
+The generator emits separate modules for numerical calculations,
+CRT lifts and family arguments. The numerical modules evaluate
+the rational weights, budgets, row tests and exact bad lists.
+Their proof terms are used in family modules that also import
+the general correctness lemmas. The family modules assemble
+the block acceptance result with the CRT witnesses for their
+exceptional moduli. The final field module imports the assembled
+family lemmas.
+
+This division permits several independent numerical or lift
+modules to compile in parallel. Its output is easier to diagnose
+because a failed fixed equality has a smaller source context
+than a complete field proof. The arrangement also reduces the
+risk that a single long elaboration obscures the first failure.
+The first two cutoff families from each field compiled in this
+arrangement before the original full schedules were built.
+
+The proof remains one dependency graph. Serialization records
+the proof roots and their transitive axioms. A module compile
+does not itself exercise the export format or the independent
+checker, so the build and replay receipts are tracked
+separately.
+
+\src{Generation manifests, build receipts and \code{replay_remaining.py}.}
+
+
+\topic{CRT lifting}{Words in the allowed small primes}
+
+The pinned generator closure asks whether the multiplicative monoid started at the residue 1 reaches every unit of $\Z/q\Z$. Each finite word uses only letters from the original list \code{gensFor}. Since multiplication is taken modulo $q$, a particular word product witnesses one reachable residue. A proof of coverage assigns a word to every target unit.
+
+The earlier lifting code uses an intermediate invariant \code{Covers q gs m}. For any natural number $a$ coprime to $q$, it requires a word $w$ in allowed letters $gs$ whose product is coprime to $q$ and congruent to $a$ modulo $m$. The full modulus is retained in the coprimality condition even when the residue comparison is small. This prevents a local witness from using letters that are invalid at a different factor.
+
+At modulus one the empty word works, since every residue is congruent to 1. At the terminal stage $m=q$, an induction on the word shows that every original closure containing 1 contains the desired residue. The existing \code{check_of_cover} theorem gives precisely \code{checkGen q x = true} with the pinned \code{gensFor q x q}.
+\src{\code{records/chunk11/UnitLift.lean}, \code{SeedLift.lean}, \code{BFSComplete.lean}.}
+
+
+\topic{CRT lifting}{Choosing a correction on the next factor}
+
+Assume \code{Covers} for $m$ and let $n$ be the next prime-power factor of $q$, with $\gcd(m,n)=1$. For a target unit $a$ the previous stage supplies $w\equiv a\pmod m$. Because $w$ is a unit modulo $n$, it makes sense to ask for the correction $(w\bmod n)^{-1}(a\bmod n)$. Local coverage supplies a correction product $v$ having that residue.
+
+The input restriction on every correction word is $v\equiv1\pmod m$. It holds for products of such words, and hence $wv$ retains the desired residue modulo $m$. Its new residue modulo $n$ equals $a$ by the choice of correction. Since $m$ and $n$ are coprime, the two congruences yield $wv\equiv a\pmod{mn}$. Concatenating two allowed words preserves membership and coprimality at the full $q$.
+
+The certificate separates the search space into local stages without altering the original generator set. It may use a word of several small primes wherever the congruence-to-one restriction excludes individual primes with useful local residues. The proofs of membership, congruence, coprimality and local coverage bound exactly what the untrusted search may supply.
+\src{\code{enlarge_seeds}, \code{enlarge_with_mask}, \code{Nat.modEq_and_modEq_iff_modEq_mul}.}
+
+
+\topic{CRT lifting}{Proposal search and proof obligations}
+
+The generator factors each exceptional modulus and chooses short words whose products are congruent to one at the previous factor. The generator also selects a local proof form depending on the residue group and an estimate of mask work. A numerical search can use modular group structure and estimates aggressively because no search result is inserted into the proof as an axiom.
+
+For every selected word Lean independently verifies its individual letters, its full-modulus coprimality, and the identity required by the previous factor. A local theorem then proves coverage under a checked certificate. At the end the multiplication of stage factors, the original admissible primes and the exact cutoff are part of the proof of \code{checkGen}. A failed proposed property blocks construction of the corresponding theorem.
+
+For this reason generation success is weaker evidence than certification. The whole-tail generator can produce thousands of candidate stages without checking all of the surrounding Lean block proofs. A reproducibility report should identify which numerical data have been rebuilt byte for byte, which Lean declarations were checked and which selected proof exports were accepted independently.
+\src{\code{generate_chunk0.py}, \code{Chunk0Stage.lean}, \code{full-tail-generation.json}.}
+
+
+
+\topic{Implementation}{Checking words above the earlier cutoff range}
+
+The earlier chunk 0 certificate used a prime-table identity
+available below cutoff 300. The ranges of chunks 1--3 cross
+that boundary. The current implementation applies the earlier
+\code{FM06.Search.permitted} bridge, whose formal guards are
+$2000\le q$ and $x\le700$. Both guards hold for these ranges.
+For every certificate the kernel checks that the allowed list
+consists of primes from the pinned table, at most the cutoff
+and coprime to the modulus.
+
+For a CRT word the kernel additionally checks the product's
+residue modulo the accumulated factor and its coprimality
+with the target modulus. These are finite checks at concrete
+inputs. They ensure the local proof concerns a word in the
+global group generated by the permitted small primes.
+The cutoff expansion changes the admissibility route and does
+not change the statement \code{checkGen q x = true}.
+
+This choice lets the highest observed cutoff, 384, use a theorem
+whose proposed output already has a verified interpretation
+in the pinned generator list. The proof reads the pin at the
+same revision as used in other fields.
+
+\src{\code{UnitLift.lean}, the fixed Ankeny checker, and the generated lift files.}
+
+
+\topic{Local certificates}{Bitmasks on small factors}
+
+For a small local modulus $n$, a natural number encodes the admitted set of residues by its bits. The initial bit marks 1. A closure step takes admitted residues and their products by a specified generator and combines the corresponding bits. Since a union preserves admission of the existing elements, one or more sweeps give successive subsets of the reachable residues. The concrete final check requires all residues coprime to $n$ to be admitted.
+
+Soundness is proved before any particular factor is considered. A set of residues closed under the allowed multipliers and containing 1 must contain every marked residue, by induction on updates. Hence it must contain all local units when the bitmask test succeeds. Applying the pinned completeness theorem for reachability supplies the original fixed-point predicate, irrespective of the exact number of sweeps the proposal used.
+
+This checker is compact when the local factor and sweep count are small. Even with that bound, iterating the same computation in one declaration makes the reduction sensitive to the implementation of the independent checker. The first new pilot supplied a numerical instance where that sensitivity mattered.
+\src{\code{Mask.lean}, \code{Chunk0CRT.enlarge_with_mask}, \code{Chunk0Stage.lean}.}
+
+
+\topic{Local certificates}{A full-order witness at an odd prime power}
+
+Let the unit group of the local factor $n$ have size $N$. The order $d$ of an admitted unit $g$ divides $N$. If $d<N$, the ratio $N/d$ has a prime divisor $p$, so $d$ divides $N/p$. It follows that $g^{N/p}=1$. Thus the checks
+\[
+ g^{N/p}\not\equiv 1\pmod n \qquad(p\text{ prime},\ p\mid N)
+\]
+imply that $g$ has full order and its powers cover every unit. For an odd prime power a full-order residue can exist, and its witness may be a product of allowed primes.
+
+The computational proof verifies the cardinality identity, the prime divisors and the modular inequalities used in the argument. Checking only some of the prime divisors would not exclude every proper order. The calculated modular residue is also linked to the chosen generator word which preserved the previous factor. Both the full-order argument and this link are necessary to obtain local coverage for CRT lifting.
+
+The pilot uses this proof for 93 stages. One of the later probes finds a full-order element that is a product of two candidates whose individual orders are smaller. The existence and verification steps remain separate: the checker validates the proposed word and the order proof given to it.
+\src{\code{Chunk0Stage.lean}, Lean order bridge and worked order-test receipts.}
+
+
+\topic{Local certificates}{A checkpointed closure for larger even stages}
+
+The unit group of a high power of two need not have a single element of full order. For example, modulo 8 every odd residue squares to 1, while the group of units has four elements. Consequently a full-order witness is unavailable even when multiple admitted generators cover the whole group. A sequence of mask sweeps still provides a valid certificate.
+
+Write $M_i$ for the proposed mask after $i$ sweeps and $F$ for one sweep. The generated theorem proves $M_{i+1}=F(M_i)$ in a separate declaration, the initial mask agrees with the pinned initial state, and the last mask marks all units. A compositional lemma for iteration connects the successive equalities to the original closure iteration. Each expensive reduction only needs to check one computed step.
+
+This arrangement preserves the same reachability proof as an unbroken mask run. It caps the reduction concentrated in one declaration while allowing a larger supporting closure. Four of the first pilot's stages and ten of the subsequent width-four to width-seven tranche use the checkpoint route. The number depends on the chosen witness representation and the local work estimate.
+\src{\code{closeN_succ_right}, \code{Chunk0Stage.lean}, segment generation metadata.}
+
+
+\topic{Even prime powers}{Two words in place of a power-of-two mask}
+
+Suppose a local factor $n$ is divisible by four and its unit group has size $2N$. An allowed word residue $g$ has order $N$ when $N=2^{k+1}$, $g^{2^{k+1}}=1$ and $g^{2^k}\ne1$. Choose $g\equiv1\pmod 4$. Its cyclic subgroup stays in the residue class 1 modulo four, so any admitted $h\equiv3\pmod4$ lies outside that subgroup. The subgroup generated by $g$ and $h$ then has order strictly greater than $N$ and dividing $2N$. It is the full group. For the executable closure, Lean also proves that the generated monoid equals the generated subgroup because the ambient group is finite.
+
+At $n=1024$ the group size is 512, and $g=77$ or $g=13$ satisfies $g^{128}\equiv513$ and $g^{256}\equiv1\pmod {1024}$. The first $g$ comes from the word $[7,11]$ with $h=7$. The second comes from $[13]$ with $h=11$. Their original whole-modulus generation goals are respectively \code{checkGen 15360 185 = true} and \code{checkGen 107520 268 = true}. The remaining CRT stages in each proof use unchanged small masks.
+
+The Lean export checker accepted in 16.849 seconds. Verified con-ron accepted 9,580 declarations in 32.193 seconds. The 38,687,671-byte stream has SHA-256 \code{da2ae761c2462c1b3046d52800f178946bc09d97566ae01ac08580336f7c5393}. The exported theorem bodies and axiom inventory were independently scanned.
+
+A separate numerical survey found a proposed pair for 837 even stages with local modulus at least eight. This includes all 51 checkpoint stages in the survey from 2,048. In the two examples the new proof uses two exponent comparisons per large stage in place of 13 and 20 mask sweeps. The survey identifies where the proof can be tried. Exact full-block certification remains a separate step for every modulus in the survey.
+\src{\code{even-order/}, \code{evidence/even-order/}, \code{replay_even_order.py}.}
+
+
+\topic{Certificates}{The selection rule for odd prime powers}
+
+At an odd prime-power stage, a single word with full unit-group
+order can replace several expensive mask sweeps. The generator
+makes that choice when the cost proxy $n \cdot s \cdot g$ reaches
+512, where $n$ is the local modulus, $s$ the proposed sweep
+count and $g$ the number of local generator words with a minimum
+of one. This proxy controls representation choice and carries
+no measured runtime guarantee.
+
+A queue on residues proposes a full-order word if none of the
+original words already has full order. Every proposed word is
+a concatenation of approved constituent words. A Lean proof
+checks the requisite modular powers at the prime divisors of
+the group order. The kernel also checks the global word
+conditions before using the local slice. Thus the finite queue
+is a search heuristic. Its suggestions matter because the
+independent mathematical obligation has an inexpensive
+certificate.
+
+The checked schedules use 382, 352 and 409 newly rendered
+odd-order stages. Their streams also include the pre-existing
+proofs selected at the frontier. The report counts those
+uses separately so reuse is visible.
+
+\src{\code{generate_chunk0.py}, \code{render_order_stages.py}, and the field generation receipts.}
+
+
+\topic{Certificates}{Transferring the sixteen frontier proofs}
+
+The earlier frontier run proved sixteen exact local statements.
+It selected the saved stages with prime-power modulus at least
+529. The new generator checks the triple $(q,n,\mathbf r)$,
+where $\mathbf r$ is the literal tuple of generator residues.
+It then uses the corresponding theorem body from the earlier
+module. Sharing the same modulus alone would give insufficient
+information to justify a reuse.
+
+The three new fields use five, eight and three of these proofs.
+The largest factor is 961 in chunk 1, 2,197 in chunk 2, and
+1,331 in chunk 3. Two frontier examples had required a product
+certificate, for 1,369 and for 729. Those theorems already
+prove reachability for the original lists. The lift integrates
+them directly, without changing the saved words at those stages.
+
+The export audit looks for the named frontier declarations
+in the transitive proof stream of each field. Verification of
+their presence ensures the recorded reuse is present in
+the checked artifact. It also provides a stricter guard
+than matching the statement of the enclosing field.
+
+\src{\code{RemainingFrontier.lean}, \code{OrderProduct.lean}, and the stream inventories.}
+
+
+\topic{Controls}{Index-two order tests at the eighteen even stages}
+
+The original schedule proofs use seven, ten and one checkpointed
+mask stages at even prime powers. An independent representation
+control constructs a replacement pair of CRT words at each. If
+the first word is 1 modulo 4 with order $n/4$, its generated group
+has index two in the full unit group. A second word outside that
+subgroup supplies the other coset. This is the same criterion
+previously proved in the chunk 0 investigation.
+
+At the largest stage, $q=591360$ and $n=512$. The two residues
+are 13 and 19. Their roles are different: 13 generates the
+index-two subgroup and 19 is 3 modulo 4. For other stages the
+first word may be the product of two existing words. The product
+is still 1 modulo the previously covered factor, so its use as a
+candidate respects the CRT condition.
+
+Both export checkers accepted the eighteen local theorems. Verified con-ron accepted 9,392 declarations. Lean took 5.482 seconds and verified con-ron took 8.325 seconds.
+
+The measured field proofs retain their recorded checkpointed
+representations. The local comparison isolates a transfer of the
+earlier algebraic criterion. A full matched replacement of those
+stages would require new field streams and replay receipts.
+
+\src{\code{half-order-test-inputs.json}, \code{RemainingHalfOrder.lean}, and the control receipts.}
+
+
+\topic{Assembly}{Checking the width rule and terminal fuel}
+
+For each field \code{LowerClosed} combines all accepted family
+lists with a balanced append tree. Acceptance is closed under
+append because membership in a concatenated list belongs to
+one of the arguments. A separate \code{decide +kernel} proof
+checks both the length and the original linkage rule of the
+joined list. The original checker theorem \code{chunk_of_linked}
+then applies to the listed blocks.
+
+The final transition of the Boolean recursion requires positive
+fuel even if its argument has reached the upper endpoint. The
+initial counters are the interval lengths. After exactly 713,
+712 and 711 transitions the remaining counters are 130,359,
+261,432 and 523,577, respectively. The theorem checks the
+length inequality needed for the positive terminal case.
+
+This derivation keeps the schedule count separate from the
+modulus count, which makes an off-by-one change detectable
+before theorem composition. Soundness uses the pinned
+\code{LLS.Check.checkChunk_sound} and therefore has the exact
+same finite predicate as the upstream result.
+
+\src{Original C2 fields and the three generated \code{LowerClosed} modules.}
+
+
+\topic{Results}{Original checker equalities and finite soundness}
+
+\begin{center}\small\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Field & Export bytes & Lean (s) & Con-ron (s) & Declarations\\
+\midrule
+1 & 307,005,734 & 969.361 & 914.576 & 67,061\\
+2 & 312,161,778 & 959.543 & 957.853 & 67,889\\
+3 & 311,982,539 & 252.815 & 244.897 & 69,583\\
+\bottomrule\end{tabular}\end{center}
+
+Each field export includes four selected theorem bodies:
+\code{closed}, \code{sound}, \code{all_blocks} and \code{row_count}.
+The closed equalities carry the 1, 2 and 3 intervals with
+the original constants and their endpoints. Soundness gives
+\code{LLS.Good2 q} for every $q$ on the corresponding interval.
+
+Three proof roots per field depend on the standard three axioms.
+The row count is axiom-free. The serialized axiom declarations
+are exactly \code{propext}, \code{Classical.choice}, and
+\code{Quot.sound}. The theorem closure is assessed in the serialized
+stream as well as in the original kernel readback. Together
+these checks provide a source-to-proof correspondence for
+the result reported in the table.
+
+The declaration counts come from the verified con-ron verdict.
+They include imported lemmas required by the selected proof
+bodies. The Lean replay uses the same bytes and records its
+kernel verdict independently.
+
+\src{The three field replay directories and exact theorem transcripts.}
+
+
+\topic{Composition}{The all-input finite partition}
+
+The conditional consequence starts with a finite join that
+partitions $3\le q<2^{2500}$. For $q<2^{17}$ it uses the complete
+chunk 0. The next three branches terminate at $2^{18}$,
+$2^{19}$ and $2^{20}$ and use these new exact checker proofs.
+The later branches remain the finite replacements from the
+earlier studies. The original partition points and their order
+are retained.
+
+The source comparison starts from the published
+\code{Chunk0Consumers.lean}. It substitutes exactly three
+branch expressions. Each new certificate is also checked
+against an explicitly power-notation version of the original
+checker proposition. These type matches protect the connection
+to the pinned fields when source readback uses literal numeral
+endpoints. The exact statements and inventories are printed
+in the same Lean session as the older statements.
+
+The result establishes the specified finite predicate across
+the original finite range. The proof dependency uses analytical
+budget certificates and explicit generator proofs. No separate
+premise about any finite field is added to the consequence types.
+
+\src{\code{RemainingConsumers.lean}, source comparison, and its exact type and axiom readback.}
+
+
+\topic{Composition}{The fifteen original finite fields}
+
+The original schedules partition the finite modulus range. Every entry
+uses the same checker parameters $m=1024$ and $w=10$. The table counts
+the scheduled blocks before any alternate certificate split or grouping.
+The earlier records cover chunk 0 and chunks 4 through 14. The current
+experiment supplies the three intervening schedules.
+
+The intermediate endpoints $3\cdot 2^{20}$ and $3\cdot 2^{21}$
+occur in the pinned partition. The endpoint $2^{100}$ separates the
+last two fields and is part of their original statements. Using these
+exact boundaries ensures that each soundness theorem applies across
+its specified range, including the first modulus in every field.
+
+{\small\renewcommand{\arraystretch}{0.92}\centering\begin{tabular}{@{}rrrr@{}}
+\toprule Field & Lower endpoint & Upper endpoint & Original blocks\\ \midrule
+0 & 3 & $2^{17}$ & 6,579\\
+1 & $2^{17}$ & $2^{18}$ & 713\\
+2 & $2^{18}$ & $2^{19}$ & 712\\
+3 & $2^{19}$ & $2^{20}$ & 711\\
+4 & $2^{20}$ & $2^{21}$ & 711\\
+5 & $2^{21}$ & 3,145,728 & 416\\
+6 & 3,145,728 & $2^{22}$ & 295\\
+7 & $2^{22}$ & 6,291,456 & 416\\
+8 & 6,291,456 & $2^{23}$ & 295\\
+9 & $2^{23}$ & $2^{24}$ & 711\\
+10 & $2^{24}$ & $2^{25}$ & 711\\
+11 & $2^{25}$ & $2^{26}$ & 711\\
+12 & $2^{26}$ & $2^{27}$ & 711\\
+13 & $2^{27}$ & $2^{100}$ & 835\\
+14 & $2^{100}$ & $2^{2500}$ & 2,400\\
+\bottomrule\end{tabular}\par}
+
+The 16,927 blocks encode certified budgets and generation obligations
+over intervals. The upper endpoint in each row becomes the next lower
+endpoint. The finite join produces \code{LLS.Good2 q} throughout the
+union, and the analytic tail takes over at the last excluded endpoint.
+
+\src{\code{finite-range-manifest.json}, the original \code{Finite2.lean}, and the paired field verification matrix.}
+
+
+\topic{Composition}{Bach and Miller with the explicit premise}
+
+The conditional Bach theorem takes the Dirichlet nonvanishing
+premise and returns \code{Ankeny.BachSubgroupBound 2}. It splits
+off the case of modulus below 3, then applies the finite
+predicate and the pinned consequence lemma below $2^{2500}$.
+At and above that endpoint the analytic tail applies. The
+Miller conclusion follows from the pinned transformation
+\code{Miller.miller_of_bach}.
+
+Lean prints only \code{propext}, \code{Classical.choice}, and \code{Quot.sound} for the finite join and both new conditional theorems. The previous three native constants are absent from all three inventories.
+
+The premise is a hypothesis in each resulting theorem type.
+The list from \code{\#print axioms} records global constants
+on which the Lean declarations depend. These are distinct
+logical roles. The analytic discharge work remains a separate
+research obligation, with the same pinned GRH provider as
+in the earlier study. In particular the theorem types retain
+the stated witness domain for the unit-subgroup bound. Bach's
+reported sharp nonunit constant concerns another statement
+\cite{bach,lls}.
+
+\src{Full conditional theorem types, source comparison, and axiom inventories.}
+
+
+\topic{Verification}{What changes when a proof is exported}
+
+The source build establishes a Lean declaration. To exercise it independently the exporter must select precisely that declaration and include its proof body together with the transitive dependencies it uses. A missing requested root, wrong export namespace or placeholder can otherwise obscure the scope of a successful checker run. The independent scan examines the actual serialized roots and declarations rather than inferring success from the exporter invocation alone.
+
+The main segment stream has 277,645,629 bytes and SHA-256 \code{7d0132482e247bb343753648a210e0dfc46b15c9b4f093d3ddad93d351f4463b}. The subsequent width transition stream has 279,075,635 bytes and SHA-256 \code{fba3474a276d96532e4ff1b782877604dd47c037a70cdc88b587038a2e9a0c35}. The third is 284,175,009 bytes with SHA-256 \code{eedc65f247770e49d6d6780603a5a0fa60f70170f89af03cdb58dce591e128f0}.
+
+The streams share hundreds of megabytes of upstream dependency closure even when the studied range is narrow. Publishing the exact reproducible source, root selection and evidence hashes makes byte verification feasible without putting generated ephemeral streams into source control. The published commands rebuild those streams on the recorded toolchain and write the checker logs to a separate scratch directory.
+\src{\code{audit_stream.py}, \code{replay_segment.py}, per-segment \code{stream-audit.json}.}
+
+
+\topic{Verification}{Binding checker results to exact streams}
+
+A successful exporter invocation only establishes that a file
+was produced. The audit verifies the identities of the selected
+proof bodies and reads the serialized axiom inventory.
+Both checkers consume the same byte stream for each verified
+field. The Lean recheck invokes the default kernel on that
+stream. Verified con-ron independently installs and checks
+its declarations. This procedure tests different implementations
+against a common encoded theorem.
+
+The complete conditional declarations have passed Lean elaboration with the same-session axiom audit. The paired rechecks of their combined export are running at this edition's cutoff. The three separate field exports already have terminal verdicts from both checkers.
+
+The wall times describe the local execution. Multiple builds
+and replays overlapped, with worker counts recorded in the
+receipts. The streams retain common imported declarations
+and carry distinct local proof subsets. Consequently, the
+observed wall times measure the cost of those concrete
+runs. A meaningful comparison of certificate representations
+would hold worker allocation, toolchain, root selection and
+workload fixed.
+
+\src{Stream hashes, exact exporter arguments, and terminal checker receipts.}
+
+
+\topic{Reproduction}{Sources and movable build directories}
+
+The reproducibility package keeps the frozen factor-budget
+surveys, small-prime word inputs, generators and their selected
+proof sources. Regeneration checks the exact sources and data
+before Lean compilation. The replay commands require the
+recorded Lean and dependency pins and prior compiled support
+modules. The prerequisites are separated from the scratch
+directories that will contain the new exports.
+
+Module search order matters when different builds contain the
+same module name. The commands use the verified compact
+chunk 0 path for the downstream composition. The export
+audit requires the associated proof bodies, as well as each
+frontier theorem used by a new field. This keeps the actual
+artifact and its stated lineage aligned.
+
+The academic archive contains an editable LuaLaTeX source,
+the rendered report, the original cover mark, and the code and
+evidence needed to repeat the record checks. Large serialized
+streams are produced locally from the proof sources. Their byte
+sizes and SHA-256 values identify the measured runs.
+
+\src{\code{REPRODUCTION.md}, the file manifest, and archived checker receipts.}
+
+
+\topic{Limitations}{What the finite result leaves open}
+
+Completing all fifteen original finite fields replaces the finite
+native computation proofs in the selected conditional construction.
+It concerns the exact formal statements at the recorded LLS pin.
+The conditional conclusions still require the explicit Dirichlet
+nonvanishing premise. A verified theorem supplying that premise
+would be a further mathematical result outside this finite certificate
+experiment.
+
+The results also leave open the formal runtime refinement of the
+previous executable primality adapter and the question of the sharp
+upper bound in Bach's nonunit witness domain. These studies have
+different theorem targets and cannot be inferred from an axiom
+count. Within the finite certificate work, compact mathematical
+representations such as the index-two control are useful for
+reducing the size of some local checks. The control does not
+establish a global performance improvement across the entire
+finite join.
+
+The main conclusion remains the exact replacement of three
+original fields, alongside twelve earlier replacements, and
+the observed theorem-level change in the explicit conditional
+construction. The report records separate evidence for source
+elaboration, serialized axioms and each independent replay.
+
+\src{FM-06 research record, publication receipts and pinned theorem source.}
+\clearpage
+\markboth{References}{}
+\begin{thebibliography}{9}
+\bibitem{bach} Bach, E. (1990). Explicit bounds for primality testing and related problems. \emph{Mathematics of Computation, 55}(191), 355--380. \url{https://doi.org/10.1090/S0025-5718-1990-1023756-8}
+\bibitem{miller} Miller, G. L. (1976). Riemann's hypothesis and tests for primality. \emph{Journal of Computer and System Sciences, 13}(3), 300--317. \url{https://doi.org/10.1016/S0022-0000(76)80043-8}
+\bibitem{lls} \emph{lls-grh}. Git revision 649ccd812871bba1c41e7a9783ac267d4bdce574. \url{https://github.com/senamakel/lls-grh/tree/649ccd812871bba1c41e7a9783ac267d4bdce574}
+\bibitem{lean} Lean FRO. \emph{The Lean language reference}, Axioms. \url{https://lean-lang.org/doc/reference/latest/Axioms}
+\bibitem{ankeny} \emph{Ankeny checker}, exact recovered Git revision 129ad575cc65def1860a32a691e106dfe1601bd7. \url{https://github.com/senamakel/conjectures-lean/tree/129ad575cc65def1860a32a691e106dfe1601bd7}
+\bibitem{record} Candler, J., with Uriel. (2026). \emph{FM-06 source, evidence, and verification record}, proof and receipt checkpoint 76b5eb5c17258c9baa6c052e2f61a2584e1ab068. \url{https://github.com/nousentllc/riemann-hypothesis/commit/76b5eb5c17258c9baa6c052e2f61a2584e1ab068}
+\end{thebibliography}
+\end{document}

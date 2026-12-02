@@ -100,7 +100,8 @@ EVEN_FALLBACKS = {
 }
 
 
-def render_lifts(name, namespace, fams, primes, find_words, render_order, mask_only, reuse_even):
+def render_lifts(name, namespace, fams, primes, find_words, render_order, mask_only, reuse_even,
+                 *, wide=False, previous_stages=None):
     out = [
         "import Chunk0CRT", f"namespace {namespace}",
         "open LLS.Check Ankeny.Checker FM06.Search",
@@ -108,6 +109,8 @@ def render_lifts(name, namespace, fams, primes, find_words, render_order, mask_o
     ]
     witnesses = []
     order_rows = []
+    imports = set()
+    previous_stages = previous_stages or {}
     for family in fams:
         x = family["x"]
         for hit in family["hits"]:
@@ -121,6 +124,13 @@ def render_lifts(name, namespace, fams, primes, find_words, render_order, mask_o
             orders = []
             for stage in stages:
                 n, words = stage["n"], stage["words"]
+                residues = tuple(prod(word) % n for word in words)
+                previous = previous_stages.get((q, n, residues))
+                if previous:
+                    module, theorem = previous
+                    stage.update(method="prior-order", theorem=theorem, sweeps=0)
+                    imports.add(module)
+                    continue
                 states = mask_states(n, words)
                 stage["sweeps"] = len(states) - 1
                 stage["method"] = "mask"
@@ -139,7 +149,8 @@ def render_lifts(name, namespace, fams, primes, find_words, render_order, mask_o
                 f"namespace Q{q}", f"def allowed : List Nat := {allowed}",
                 f"abbrev gs := gensFor {q} {x} {q}",
                 "theorem ok : allowed ⊆ gs :=",
-                "  FM06.Chunk0.CRT.permitted (by decide) (by decide +kernel)",
+                ("  FM06.Search.permitted (by decide) (by decide) (by decide +kernel)" if wide else
+                 "  FM06.Chunk0.CRT.permitted (by decide) (by decide +kernel)"),
                 f"theorem level1 : Covers {q} gs 1 := initial_cover _ _",
             ]
             for stage in stages:
@@ -149,6 +160,9 @@ def render_lifts(name, namespace, fams, primes, find_words, render_order, mask_o
                 if stage["method"] == "order":
                     lift = f"lift_from_reaches (n:={n})"
                     check = f"FM06.OrderWitness.reaches_Q{q}_N{n}"
+                elif stage["method"] == "prior-order":
+                    lift = f"lift_from_reaches (n:={n})"
+                    check = stage["theorem"]
                 else:
                     lift = f"enlarge_with_mask (n:={n}) (rounds:={rounds})"
                     check = "(by decide +kernel)"
@@ -183,6 +197,7 @@ def render_lifts(name, namespace, fams, primes, find_words, render_order, mask_o
             out[1:1] = [line for line in order_source if not line.startswith("import ")]
         if any("reused_theorem" in row for row in witnesses):
             out.insert(1, "import Chunk0EvenProbe")
+        out[1:1] = [f"import {module}" for module in sorted(imports)]
     Path(f"{name}.lean").write_text("\n".join(out + [f"end {namespace}", ""]))
     archived = witnesses
     if mask_only:

@@ -10,7 +10,7 @@ These five PDF and LuaLaTeX pairs form the public Git edition dated 1 December 2
 | Bridging the Finite Range | Chunk 13 | [PDF](FM06-Bridging-the-Finite-Range.pdf) | [TeX](FM06-Bridging-the-Finite-Range.tex) |
 | Two Exceptional Moduli | Chunk 11 | [PDF](FM06-Two-Exceptional-Moduli.pdf) | [TeX](FM06-Two-Exceptional-Moduli.tex) |
 
-The newest technical checkpoint is [From Singleton Budgets to Prime-Power Certificates](../records/chunk0/REPORT.md). The [lower-schedule report](../records/lower/REPORT.md) and [chunk 4 report](../records/chunk4/REPORT.md) document the preceding closure work.
+The final finite checkpoint is [The Last Three Finite Schedules](../records/remaining/REPORT.md). Earlier closures are recorded in the [chunk 0](../records/chunk0/REPORT.md), [chunks 5–10](../records/lower/REPORT.md), and [chunk 4](../records/chunk4/REPORT.md) technical reports.
 
 To render an edition, run LuaLaTeX from this directory with the [original Nous logo](Nous%20Black.png) beside the source. Repeat until the table of contents stabilizes. [Build and evidence guide](../reproduction/README.md)
 
@@ -49,3 +49,12 @@ The scientific exposition revision documents the same verified checkpoint throug
 The earlier scientific edition covers the checkpoint through 98,385 and the then-disjoint family. [Archived PDF](https://github.com/nousentllc/riemann-hypothesis/blob/76b5eb5c17258c9baa6c052e2f61a2584e1ab068/research/uriel/experiments/fm06-dirichlet-grh/reports/FM06-From-Singleton-Budgets-to-Prime-Power-Certificates.pdf)
 
 The preceding edition of *From Singleton Budgets to Prime-Power Certificates* covers the linked prefix through 126,539. [Archived PDF](https://github.com/nousentllc/riemann-hypothesis/blob/5c3e7fe1eca69732ad39715c00aefa29f3326d26/research/uriel/experiments/fm06-dirichlet-grh/reports/FM06-From-Singleton-Budgets-to-Prime-Power-Certificates.pdf) · [Archived package](https://github.com/nousentllc/riemann-hypothesis/blob/5c3e7fe1eca69732ad39715c00aefa29f3326d26/research/uriel/experiments/fm06-dirichlet-grh/reports/FM06-From-Singleton-Budgets-to-Prime-Power-Certificates.zip)
+
+## The Last Three Finite Schedules
+
+This 34-page body covers chunks 1–3
+and the removal of the last three native computation axioms from
+conditional Bach and Miller. The technical record includes the
+combined export evidence.
+
+[PDF](FM06-The-Last-Three-Finite-Schedules.pdf) · [Editable LuaLaTeX](FM06-The-Last-Three-Finite-Schedules.tex) · [Reproducibility ZIP](FM06-The-Last-Three-Finite-Schedules.zip) · [Technical record](../records/remaining/REPORT.md)
