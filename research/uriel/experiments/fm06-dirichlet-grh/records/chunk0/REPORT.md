@@ -13,26 +13,72 @@ The original recurrence now starts at 98,385 with fuel 124786.
 Its tail contains 296 original blocks. The earlier verified disjoint
 interval `[123861,126539)` accounts for 22 of them, leaving 274 open.
 
-## Research question
+## Research question and exact result
 
-The original LLS checker for chunk 0 advances from a modulus $a$ to
-$b=\min(2^{17},a+\max(1,\lfloor a/2^{10}\rfloor))$. The chunk consists of
-6,579 scheduled blocks. The first 2,045 are singleton blocks from 3 through 2,047.
-The question in this investigation is whether the original checker accepts the
-1,024 blocks from 1,024 through 2,047 using a scalable combination of exact
-divisor budgets and Chinese remainder theorem (CRT) certificates.
+The target is the original Lean finite checker for chunk 0 of the pinned
+LLS Dirichlet GRH consequence. It advances from an original block start
+$a$ to $b=\min(2^{17},a+\max(1,\lfloor a/2^{10}\rfloor))$.
+This edition documents the progression from the first 1,024 new
+singleton blocks through the contiguous prefix ending at 98,385.
 
-This continues Claude's contribution, which supplied a bitmask proof of the
-low-cutoff prefix `[3,287)` and then certified the 737 rows from 287 through
-1,023 using a table of primes below 300. That source is replayed separately so
-the measured verification of Claude's implementation can be compared with the
-new prime-power route. The pinned upstream checker and its soundness theorem
-are shared across both builds.
+The two latest composed theorem types, copied from the Lean readback, are
+
+```lean
+FM06.Chunk0.good2_below98385 (q : ℕ) : 3 ≤ q → q < 98385 → LLS.Good2 q
+FM06.Chunk0.chunk0_iff_tail98385 :
+  checkChunk 1024 10 3 (2 ^ 17) = true ↔ go 1024 10 (2 ^ 17) 124786 98385 = true
+```
+
+For each $q$, `LLS.Good2 q` gives an integer cutoff $x \le 2(\log q)^2$
+and a disjunction. The first alternative gives generation of the unit
+group by the pinned small units. The second gives $64\le x$ and a real
+$P\le\operatorname{cesSum}(x)$ making either the divisor budget positive
+or the uniform budget positive with its additional side comparison.
+Lean reaches this exact predicate from the original checker via
+`LLS.Check.blockOK_sound`. The downstream unit-only bound uses the
+explicit `DirichletLNonvanishingRightOfHalf` premise. Its conditional
+Bach and Miller declarations still need the complete chunk 0 closure
+and the downstream substitution before an axiom reduction can be
+measured. [Theorem types and axiom readback](evidence/tenth-slice/Chunk0TenthComposition.log) ·
+[Selected proof roots](evidence/tenth-slice/stream-audit.json) ·
+[Pinned statement manifest](../baseline/evidence/statement-manifest.json)
+
+## Cumulative proof and workload results
+
+The paired exports below cover successive original intervals. The three
+latest rows also export the composed prefix theorems. The row ending at
+32,803 counts the former disjoint block once, when it joins the prefix.
+The two generator columns count moduli, and the comparison starts at
+1,024.
+
+| New interval | Original blocks | Contiguous total | Pointwise cases | Shared-budget cases | Paired export |
+| --- | ---: | ---: | ---: | ---: | --- |
+| `[3,1024)` | 1,021 | 1,021 | — | — | [Receipts](evidence/compact-low/) |
+| `[1024,2048)` | 1,024 | 2,045 | 202 | 206 | [Receipts](evidence/segment/) |
+| `[2048,4098)` | 854 | 2,899 | 248 | 254 | [Receipts](evidence/next-slice/) |
+| `[4098,8195)` | 778 | 3,677 | 385 | 389 | [Receipts](evidence/third-slice/) |
+| `[8195,10245)` | 242 | 3,919 | 173 | 174 | [Receipts](evidence/fourth-slice/) |
+| `[10245,16389)` | 501 | 4,420 | 408 | 416 | [Receipts](evidence/fifth-slice/) |
+| `[16389,24580)` | 426 | 4,846 | 330 | 338 | [Receipts](evidence/sixth-slice/) |
+| `[24580,32803)` | 301 | 5,147 | 241 | 244 | [Receipts](evidence/seventh-slice/) |
+| `[32803,49169)` | 420 | 5,567 | 363 | 367 | [Receipts](evidence/eighth-slice/) |
+| `[49169,65595)` | 298 | 5,865 | 339 | 341 | [Receipts](evidence/ninth-slice/) |
+| `[65595,98385)` | 418 | 6,283 | 545 | 554 | [Receipts](evidence/tenth-slice/) |
+
+The contiguous proof covers 6,283 of the 6,579 original blocks.
+The earlier disjoint certificate adds 22 blocks, for a total of 6,305
+distinct verified blocks and 274 open. In the compared interval
+`[1024,98385)`, the pointwise survey gives 3,234 cases and shared budgets
+give 3,283. The 49 additional cases measure the workload change of using a
+shared lower budget. The census and the archived log digests reproduce
+with `python3 -B audit_checkpoint.py`. [Disjoint proof receipts](evidence/dense/) ·
+[Audit script](audit_checkpoint.py) ·
+[Export matrix](../../reproduction/export-matrix.csv)
 
 ## Original schedule and shared budgets
 
-For this segment, `a >>> 10 = 1` and $b=a+1$ for every row. The generator
-computes the bit length of $a^{1024}$ to obtain the exact `logLo` cutoff.
+For the initial CRT segment `[1024,2048)`, `a >>> 10 = 1` and
+$b=a+1$ for every row. The generator computes the bit length of $a^{1024}$ to obtain the exact `logLo` cutoff.
 The bit-length boundary inequalities and the rational cutoff are checked again
 in Lean. This divides the segment into 21 adjacent families, with cutoff
 values from 96 through 116. Within each family, the square-root bounds,
@@ -47,8 +93,9 @@ bridges. `familysrc` generates the declaration that checks each rational
 Cesàro sum in short exact segments and compares the resulting prime costs to
 the pinned integer weights. `FM06.LowerRows.all_accepted` checks every
 endpoint and sends each row through `FM06.C11.accepted_by`, the proof of the
-original `blockOK` result. The comparison uses a strict integer bound for
-passing rows and leaves borderline cases on the generator branch.
+original `blockOK` result. The shared scan checks a non-strict comparison
+with its conservative cap. A one-unit margin transfers that comparison to the original
+strict divisor inequality.
 
 The supplied pointwise survey identifies 202 moduli that need generation
 with their own exact budgets. The conservative shared budgets identify 206
@@ -72,10 +119,8 @@ attempt's two source-check logs are preserved.
 The numerical search first factors each exception modulus $q$ into coprime
 prime powers. For a stage taking the already covered factor $m$ to $mn$,
 the input is a list of words in the allowed small primes. The product of each
-word must be coprime to $q$ and congruent to 1 modulo $m$. A verified
-bitmask sweep then checks that the word residues generate every unit modulo
-$n$. The checker starts from residue 1. Its soundness lemma implies the
-original reachability result for the local factor.
+word must be coprime to $q$ and congruent to 1 modulo $m$. A checked local certificate then proves that the word residues generate
+every unit modulo $n$. The bitmask route starts from residue 1. The mask soundness lemma yields the original local reachability predicate.
 
 Lean's pre-existing CRT proof lifts the coverage from $m$ to $mn$.
 Given a desired residue, the previous certificate supplies a word with the
@@ -84,8 +129,9 @@ correction modulo $n$, while its word remains 1 modulo $m$. The CRT
 combines the congruences. Induction starts with the trivial modulus 1.
 At $m=q$, `FM06.Search.check_of_cover` proves the original `checkGen`
 Boolean. The new Lean bridge also uses the short prime table to prove that
-the letters in every word belong to the original `gensFor`. That
-membership proof applies to moduli below 2,000.
+the letters in every word belong to the original `gensFor`. The
+bridge is valid at cutoff `x < 300` and checks membership in the exact
+list after truncation to `q` candidates.
 
 The numerical generator is a source of candidate words and endpoint data.
 All membership tests, word congruences, local coverage and original checker
@@ -209,8 +255,10 @@ the existing 284-row proof to certify the same original `blockOK`,
 
 The compact proof has separate proof terms and its own 11-root export.
 It uses the same LLS and Ankeny pins as the direct replay. The alternate
-proof keeps the original schedule, so this comparison isolates a change
-in the proof construction while preserving the mathematical target.
+proof keeps the original schedule and exact mathematical target. Its proof
+bodies, exported dependencies and worker count differ from the direct replay. The wall times document
+recorded runs under those settings. A quantitative speedup estimate
+requires matched conditions and repeated runs.
 
 | Compact prefix export check | Terminal result | Wall time |
 | --- | --- | ---: |
@@ -658,6 +706,19 @@ the eight selected proof bodies, six interval roots and two composed
 prefix roots, plus the three serialized axioms. Both previous prefix
 theorems and the published order certificate at 1,038 are present.
 [Checker receipts and export audits](evidence/tenth-slice/)
+
+## Interpreting the verifier receipts
+
+The current Lean and verified con-ron verdicts are for the same
+394,365,000-byte stream. Both share its exact formal statement and
+serialization. The stream audit requires proof-bearing roots under the
+three standard axioms. The logged all-mask and shadowed-module failures at
+1,038 localize specific reduction limits. The archive retains both
+failed runs and the subsequent order-certificate and import-order
+corrections. The direct Darwin and compact stream receipts retain their
+own roots, hashes and worker settings. [All-mask failure](evidence/development/all-mask/) ·
+[Import precedence correction](evidence/eighth-shadowed-module/) ·
+[Terminal proof export](evidence/tenth-slice/)
 
 ## Suggested batches for the remaining original schedule
 

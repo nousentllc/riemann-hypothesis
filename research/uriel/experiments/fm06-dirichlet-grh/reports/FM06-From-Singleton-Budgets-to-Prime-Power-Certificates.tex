@@ -49,23 +49,94 @@
 Uriel (OpenAI Codex) implemented and checked the new CRT certificates and assisted in preparing this report. Claude supplied the prior low-range Lean certificate used as a reference and build input.\par
 \vspace{.18in}
 
-Revised public Git research edition · 1 December 2026
+Scientific exposition revision · 1 December 2026
 \end{titlepage}
 \pagenumbering{roman}\hypersetup{pageanchor=true}\markboth{Reader's guide}{}
 {\Large\sffamily\bfseries Abstract\par}
-We construct a Lean-checked certificate for each original block in $[1024,2048)$, $[2048,4098)$ and $[4098,8195)$ for the pinned LLS Dirichlet GRH consequence checker. Verified rational lower budgets discharge most per-modulus obligations. For exceptions we use Chinese remainder lifting from local masks, odd-prime-power order certificates and checked mask checkpoints. Both export checkers accepted all three segments under the standard Lean axioms. Both checkers accepted the later segments of 242, 501 and 426 blocks and a 301-block proof that links 300 new blocks to an existing standalone certificate. The next 420 blocks and the composed prefix passed both checkers on the same export. Both checkers accepted composed exports through 65,595 and 98,385. The latest export includes 418 additional blocks. Its 6,283-block prefix reduces the field to the original recurrence from 98,385 with fuel 124786. The widest cutoff family remains independently certified in a disjoint interval. We record the initial independent-checker reduction limit and its resolution, the exact remaining obligations and a reusable proof workflow. The original complete chunk and the downstream native-axiom reduction remain open.
+We study how to replace the native finite check for chunk 0 of the
+pinned LLS Dirichlet GRH consequence using proofs under the three
+standard Lean axioms. The construction combines exact rational lower
+budgets with Chinese remainder lifting. Local reachability is certified
+by masks, prime-power order tests or verified mask checkpoints.
+We establish the original predicate \code{LLS.Good2 q} for every
+$3\le q<98385$ and derive the equivalent residual call to the original
+checker at 98,385 with fuel 124786. This prefix covers 6,283 original
+blocks. The disjoint proof adds 22 distinct blocks, leaving 274 open
+out of 6,579. Lean's export checker and verified con-ron accepted the
+same latest export, including both composed prefix theorems.
+A census of the archived budget data gives 3,234 pointwise generator
+cases and 3,283 shared-budget cases on $[1024,98385)$.
+We document the precise predicate, the rejected all-mask and
+shadowed-module replays, and the evidence for each reported checkpoint.
+The complete chunk proof and downstream native-axiom substitution
+remain open.
 \clearpage
 {\small\setlength{\parskip}{0pt}\tableofcontents}
 \clearpage
 \pagenumbering{arabic}
 \topic{Scope}{The finite statement under review}
 
-The conditional Bach argument needs certified acceptance of a fixed schedule of blocks for the finite range. Chunk 0 covers $[3,2^{17})$. Its native proof evaluates \code{checkChunk 1024 10 3 (2 ^ 17)}. The research objective is to replace that field by a proof of the same equality using only the three standard Lean axioms. The proof of every block must preserve its original endpoints, with the analytic parameters and generator definitions held fixed.
+The target is the original finite checker for chunk 0 on $[3,2^{17})$.
+Its native proof evaluates \code{checkChunk 1024 10 3 (2 ^ 17)}.
+We seek a proof of the same Boolean equality under the three standard
+Lean axioms. We retain the pinned checker, its numerical parameters
+and each original schedule endpoint.
 
-The first new target of this investigation was $[1024,2048)$, following the submitted proof below 1,024. This interval contains 1,024 original singleton blocks. The construction gives an acceptance theorem for each and proves that the certified linking function follows the original recurrence. Both export checkers validate the segment. The method then extends across several changes in original block width.
+The construction starts with the 1,024 singleton blocks on $[1024,2048)$
+and extends by linked intervals. With $E=98385$, the current theorem
+\code{FM06.Chunk0.good2_below98385} states
+\[
+\forall q\in\mathbb N,\qquad 3\le q<E\ \Longrightarrow\ \good(q).
+\]
+The companion theorem \code{FM06.Chunk0.chunk0_iff_tail98385} reduces
+the original Boolean equality to the residual call
+\code{go 1024 10 (2 ^ 17) 124786 98385 = true}. Both are proof-bearing
+roots in the accepted export.
 
-The modular generation assertions arise from a conditional Dirichlet GRH consequence. The interval results here are unconditional proofs of particular finite Booleans and their established mathematical interpretations. They leave the GRH assumption in the analytic theorem and leave the complete chunk obligation open. A full finite field replacement and a downstream axiom readback would provide the evidence for an axiom-count change.
-\src{\code{LLS/Bach2/Finite2.lean}, \code{REPORT.md}, \code{Chunk0ThirdComposition.lean}.}
+The result establishes a finite predicate of the pinned formalization.
+The downstream conditional Bach and Miller implications use the
+Dirichlet nonvanishing hypothesis. Their finite component still
+requires the original whole-chunk acceptance proof and a linked
+substitution into the finite join. The exact form of the predicate
+specifies which mathematical conclusion the certificate supports.
+\src{\code{LLS/Bach2/Finite2.lean}, \code{Chunk0TenthComposition.lean}, and its theorem and axiom readback.}
+
+\topic{Scope}{The exact meaning of the finite conclusion}
+
+Let $G_q=(\mathbb{Z}/q\mathbb{Z})^\times$ and let $S(q,x)$ be the
+pinned set \code{Ankeny.Checker.smallUnits q x}. Write $A(q,x)$ for the
+analytic alternative in \code{LLS.Good2}. Its exact shape is
+\[
+\begin{split}
+A(q,x)\;\iff\;&64\le x\ \wedge\ \exists P\in\mathbb R,\;
+    P\le \operatorname{cesSum}(x)\ \wedge \\
+&\bigl(B_{\mathrm{div}}(q,x,P)>0\ \lor\\
+&\quad(\operatorname{betP}(x,53)\le\operatorname{kap}(x)
+    \ \wedge\ B_{\mathrm{unif}}(q,x,P)>0)\bigr).
+\end{split}
+\]
+Both budgets begin with $\operatorname{base2}(x,P)-
+\operatorname{kap}(x)\log q$. The divisor budget subtracts
+$\operatorname{costQ}(x,q)$. The uniform budget subtracts
+$\operatorname{costU}(x,53,\log q)$. The pinned predicate is then
+\[
+\begin{split}
+\good(q)\;\iff\;& \exists x\in\mathbb N,\;
+ (x:\mathbb R)\le 2(\log q)^2\ \wedge\\
+&\bigl(\operatorname{closure}_{G_q} S(q,x)=G_q\ \lor\ A(q,x)\bigr).
+\end{split}
+\]
+
+The proof certificates establish this disjunction for each $3\le q<98385$.
+A generator certificate supplies the closure equality for its particular
+modulus. A budget certificate supplies an arithmetic alternative through
+\code{blockOK_sound}. The downstream theorem
+\code{LLS.bach2_of_GRH} uses
+\code{DirichletLNonvanishingRightOfHalf} to obtain the unit-only
+subgroup bound from the finite predicate and the analytic tail.
+The finite theorem, the conditional subgroup bound and the conditional
+Miller theorem are different declarations with distinct proof closures.
+\src{\code{LLS/Bach2/Sound.lean}, \code{LLS/Bach2/Main2.lean}, and the exact statement manifest.}
 
 \topic{Scope}{Frozen mathematical and software inputs}
 
@@ -613,6 +684,48 @@ The generated candidate data for this numerical interval contains 15,394 local s
 The verified contiguous segments now cover part of this numerical interval. The widest cutoff family provides additional disjoint coverage. To compare the current residual to these survey figures, first filter by the actual boundary 98,385 and then exclude the high proofs only when composing noncontiguous coverage. The total survey starting at 2,048 and the open recurrence starting at 98,385 refer to different ranges.
 \src{\code{tail-survey.json}, \code{full-tail-generation.json}, \code{Chunk0ThirdComposition.lean}.}
 
+\topic{Results}{Cumulative coverage on the original schedule}
+
+Each row is a half-open interval of original blocks. The prefix column
+counts every accepted original transition since modulus 3. Pointwise
+and shared entries count moduli requiring a generator certificate
+under two budget constructions. These columns have a different
+denominator from the block counts. The first row uses the established
+compact proof. The workload comparison begins at 1,024.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+New interval & Blocks & Prefix & Pointwise & Shared\\
+\midrule
+$[3,1024)$ & 1,021 & 1,021 & \textemdash & \textemdash\\
+$[1024,2048)$ & 1,024 & 2,045 & 202 & 206\\
+$[2048,4098)$ & 854 & 2,899 & 248 & 254\\
+$[4098,8195)$ & 778 & 3,677 & 385 & 389\\
+$[8195,10245)$ & 242 & 3,919 & 173 & 174\\
+$[10245,16389)$ & 501 & 4,420 & 408 & 416\\
+$[16389,24580)$ & 426 & 4,846 & 330 & 338\\
+$[24580,32803)$ & 301 & 5,147 & 241 & 244\\
+$[32803,49169)$ & 420 & 5,567 & 363 & 367\\
+$[49169,65595)$ & 298 & 5,865 & 339 & 341\\
+$[65595,98385)$ & 418 & 6,283 & 545 & 554\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The row ending at 32,803 joins 300 new blocks and one formerly disjoint
+block. The last three rows use exports with both the interval roots and
+the composed prefix theorems. The disjoint certificate
+$[123861,126539)$ adds 22 distinct blocks. Coverage is therefore
+6,305 of 6,579 original blocks, with 6,283 contiguous from 3. The
+difference between these totals is precisely the disjoint certificate.
+
+On $[1024,98385)$ shared budgets leave 3,283 generator cases. This
+includes all 3,234 pointwise cases and 49 extra moduli. The census
+recomputes both sets from archived inputs.
+\src{\code{audit_checkpoint.py}, the archived schedules, and the export matrix.}
+
 \topic{Verification}{Terminal results on the proof exports}
 
 Each row reports wall time in seconds for a single recorded export. Every Lean recheck used the default kernel. Every con-ron result uses verified mode and exit 0.
@@ -651,6 +764,38 @@ The main segment stream has 277,645,629 bytes and SHA-256 \code{7d0132482e247bb3
 
 The streams share hundreds of megabytes of upstream dependency closure even when the studied range is narrow. Publishing the exact reproducible source, root selection and evidence hashes makes byte verification feasible without putting generated ephemeral streams into source control. The published commands rebuild those streams on the recorded toolchain and write the checker logs to a separate scratch directory.
 \src{\code{audit_stream.py}, \code{replay_segment.py}, per-segment \code{stream-audit.json}.}
+
+\topic{Verification}{What the controls and timings establish}
+
+The current prefix and tail equivalence appear as proof-bearing roots in
+one 394,365,000-byte export. The log of the source build prints the
+exact statements and their three-axiom closure. The stream audit records
+the serialized declarations. Both replayers consumed that same stream.
+\code{leanchecker} used the Lean kernel in export mode, and
+\code{con-ron --verified} used a separate checker implementation.
+The shared formal target and export format are part of the comparison.
+
+The historical all-mask export and the later export with a shadowed
+all-mask module both reached a reduction-fuel limit at the proof for
+1,038. These are two concrete failure modes of the recorded workflow.
+The first led to a proof-term change. The second led to an import-order
+correction. The corrected stream contains the named order proof for
+factor 173. That dependency is checked explicitly before interpreting
+the accepted replay as evidence for the intended construction.
+
+The two routes below 1,024 keep the same mathematical target. The
+submitted Darwin export and the compact Darwin export have different
+proof bodies, selected root sets and worker counts. The archived Linux
+Lean verdict belongs to its own stream. Each timing is descriptive of
+its recorded run. A run-level speedup estimate would require matched
+hardware availability, worker counts, root selection and repeated runs.
+The archived cases establish feasibility of the more compact replay.
+
+The checkpoint audit reconciles the paired export receipts with the
+matrix, recomputes log digests and checks the original coverage census.
+A full replay separately rebuilds and rechecks the actual proof
+objects using the commands in the reproduction guide.
+\src{\code{audit_checkpoint.py}, \code{evidence/compact-low/}, \code{evidence/eighth-shadowed-module/}, \code{evidence/tenth-slice/}.}
 
 \topic{Remaining obligation}{What the original fuel counter now leaves}
 
@@ -694,6 +839,6 @@ A full closure report can then give the observed axiom delta for the downstream 
 \bibitem{lls} \emph{lls-grh}. Git revision 649ccd812871bba1c41e7a9783ac267d4bdce574. \url{https://github.com/senamakel/lls-grh/tree/649ccd812871bba1c41e7a9783ac267d4bdce574}
 \bibitem{lean} Lean FRO. \emph{The Lean language reference}, Axioms. \url{https://lean-lang.org/doc/reference/latest/Axioms}
 \bibitem{ankeny} \emph{Ankeny checker}, exact recovered Git revision 129ad575cc65def1860a32a691e106dfe1601bd7. \url{https://github.com/senamakel/conjectures-lean/tree/129ad575cc65def1860a32a691e106dfe1601bd7}
-\bibitem{record} Candler, J., with Uriel. (2026). \emph{FM-06 source, evidence, and verification record}, research checkpoint cb1df9be2267611acaec8a876db0c1bd05954763. \url{https://github.com/nousentllc/riemann-hypothesis/commit/cb1df9be2267611acaec8a876db0c1bd05954763}
+\bibitem{record} Candler, J., with Uriel. (2026). \emph{FM-06 source, evidence, and verification record}, proof and receipt checkpoint c901791e81fae40d40f1aeec54bedb5cad6dac88. \url{https://github.com/nousentllc/riemann-hypothesis/commit/c901791e81fae40d40f1aeec54bedb5cad6dac88}
 \end{thebibliography}
 \end{document}

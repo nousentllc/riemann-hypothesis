@@ -7,6 +7,12 @@ Use a built LLS checkout with the pinned packages, Lean command-line tools,
 `leanexport`, `leanchecker` and verified `con-ron`. Python 3.11 or later
 provides the hashing helper used by the replay scripts.
 
+For the archived checkpoint, `python3 -B audit_checkpoint.py` recomputes
+the original-block census and reconciles 12 paired export receipts with
+their proof-root inventories, log digests and export matrix. This audit
+uses archived data. The commands below rebuild and check the actual
+proof streams.
+
 Run from this record directory with an absolute directory for the existing
 Lean binaries (`lean_bin`) and an absolute path to the built pinned LLS
 checkout (`lls_checkout`). The scratch directory holds the exports, which
