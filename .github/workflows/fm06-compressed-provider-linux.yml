@@ -1,0 +1,34 @@
+name: FM-06 full Dirichlet provider on compressed storage
+on:
+  push:
+    branches: [experiments/fm06-two-provider-linux]
+    paths:
+      - '.github/workflows/fm06-compressed-provider-linux.yml'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/linux-full-provider-compressed/**'
+permissions: {}
+jobs:
+  compressed-replay:
+    if: github.repository == 'nousentllc/riemann-hypothesis' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Check the exact provider using transparent disk compression
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/fm06-compressed-provider"
+          cd "$RUNNER_TEMP/fm06-compressed-provider"
+          root="https://raw.githubusercontent.com/$GITHUB_REPOSITORY"
+          project="research/uriel/experiments/fm06-dirichlet-grh"
+          original="$root/ac232cc789cc6be3335b59cca6eff81bf759da0a/$project/linux-full-provider"
+          experiment="$root/$GITHUB_SHA/$project/linux-full-provider-compressed"
+          download() {
+            curl --proto '=https' --proto-redir '=https' --retry 4 -fsSL "$1/$2" -o "$2"
+            echo "$3  $2" | sha256sum --check
+          }
+          download "$original" inputs.json 6d183ef262441472e9276562046a7c89691394d1b528a60afcc3fb17962d9fd8
+          download "$original" full_provider.py a9a26523f7936a3b3ce615e0c6d91d7d8d488ded7cae853a5268a47006a514b6
+          download "$original" benchmark_helpers.py 84dea71a6873a9a1c5e7fe1696886c1bd766e13a36e9489e2bf3889cb2f84d4b
+          download "$experiment" replay.sh 06370b075c4d3cdd83ea5e5a820f6509b2a848e91949c06ced80c34cabc36fda
+          download "$experiment" observe.py 1a3c3fc11a0184508f4ca9bb3609789513c81b596ce177012db0f7a0ed551b47
+          bash replay.sh
