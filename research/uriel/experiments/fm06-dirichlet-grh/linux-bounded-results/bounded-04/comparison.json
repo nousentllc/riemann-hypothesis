@@ -1,0 +1,333 @@
+{
+  "provider": "507a75d91d131d627b380df4e32f6e9fb21dd067",
+  "group": {
+    "key": "bounded-04",
+    "names": [
+      "GlobalTheory.Published.chevalleyUnits'"
+    ],
+    "project_imports": 277,
+    "selection_sha256": "e404878a07ae8a813413745359e2888984ae5c773325c1fd9284bf93e7839224"
+  },
+  "ordered_targets": [
+    "GlobalTheory.Published.chevalleyUnits'"
+  ],
+  "exact_readback": "GlobalTheory.Published.chevalleyUnits' : GlobalTheory.Published.ChevalleyUnits\n'GlobalTheory.Published.chevalleyUnits'' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "previous_bounded": {
+    "log_sha256": "2fafb2d93eb04e5f43a50d0723cd871cf55a2978cad14c6d3533f49feb262d61",
+    "host": {
+      "architecture": "x86_64",
+      "kernel": "7.0.0-1020-azure",
+      "image": "20261122.23.1",
+      "runner": "github-hosted",
+      "cpu_count": 4,
+      "memtotal": "MemTotal:       16367500 kB",
+      "nofile": [
+        65536,
+        65536
+      ],
+      "kernel_file_max": "9223372036854775807",
+      "fs_total": 154894188544,
+      "fs_free": 90939297792
+    },
+    "binaries": {
+      "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "sha256": {
+        "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+        "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+        "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+        "con-ron": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+        "leantar": "06d613dffd2a6fd996b095bfd835c2bb720886f9eb7e13ed2adddd7df4507bf3"
+      }
+    },
+    "verified_declarations": 93016,
+    "stream": {
+      "bytes": 847680759,
+      "sha256": "92d60bf097be36372216cfdff842a8463f6551c770b796bcd87739a73d890517",
+      "roots": {
+        "GlobalTheory.bhattScholze_coeff": {
+          "kind": "thm",
+          "type_id": 6084112,
+          "value_id": 6095987
+        },
+        "GlobalTheory.Published.chebotarevDegreeOne'": {
+          "kind": "thm",
+          "type_id": 7557995,
+          "value_id": 14949348
+        },
+        "GlobalTheory.Published.cheb_holds": {
+          "kind": "thm",
+          "type_id": 7557997,
+          "value_id": 14949354
+        }
+      },
+      "axiom_declarations": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "setup_seconds": 92.111,
+    "stages": {
+      "owner-1": {
+        "wall_seconds": 21.02,
+        "max_rss_bytes": 5456547840,
+        "user_seconds": 19.831675,
+        "system_seconds": 0.766794,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 8192,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 83,
+        "denied_fd_samples": 2
+      },
+      "owner-2": {
+        "wall_seconds": 4.005,
+        "max_rss_bytes": 5403914240,
+        "user_seconds": 3.144989,
+        "system_seconds": 0.7112229999999999,
+        "sampled_process_fds": 11,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 16384,
+        "all_samples_max_fds": 11,
+        "readable_fd_samples": 15,
+        "denied_fd_samples": 2
+      },
+      "readback": {
+        "wall_seconds": 3.003,
+        "max_rss_bytes": 7686250496,
+        "user_seconds": 1.678662,
+        "system_seconds": 1.016795,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 12288,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 11,
+        "denied_fd_samples": 2
+      },
+      "export": {
+        "wall_seconds": 32.778,
+        "max_rss_bytes": 8362856448,
+        "user_seconds": 30.970565,
+        "system_seconds": 1.758013,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 847691776,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 130,
+        "denied_fd_samples": 2
+      },
+      "leanchecker": {
+        "wall_seconds": 224.204,
+        "max_rss_bytes": 1474609152,
+        "user_seconds": 223.616501,
+        "system_seconds": 0.43496199999999996,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 167936,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 896,
+        "denied_fd_samples": 1
+      },
+      "conron": {
+        "wall_seconds": 119.864,
+        "max_rss_bytes": 2391019520,
+        "user_seconds": 195.558378,
+        "system_seconds": 1.410872,
+        "sampled_process_fds": 4,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 12288,
+        "all_samples_max_fds": 4,
+        "readable_fd_samples": 479,
+        "denied_fd_samples": 1
+      }
+    },
+    "setup_disk": {
+      "free": 79107158016,
+      "workload_allocated_bytes": 11352158208
+    },
+    "job": {
+      "wall_seconds": 500.926,
+      "initial_free": 90939297792,
+      "minimum_free": 78259253248,
+      "final_free": 78259273728,
+      "disk_sample_seconds": 0.5,
+      "process_fd_sample_seconds": 0.25
+    },
+    "peak_working_disk_increase_bytes": 12680044544,
+    "max_stage_process_rss_bytes": 8362856448,
+    "export_and_check_seconds": 376.846
+  },
+  "bounded": {
+    "log_sha256": "34139233a3e3621b4860981d08134003f9812fc9698254a5074ff7848c962658",
+    "host": {
+      "architecture": "x86_64",
+      "kernel": "7.0.0-1018-aws",
+      "image": "20261122.23.1",
+      "runner": "github-hosted",
+      "cpu_count": 4,
+      "memtotal": "MemTotal:       16078396 kB",
+      "nofile": [
+        65536,
+        65536
+      ],
+      "kernel_file_max": "9223372036854775807",
+      "fs_total": 154894188544,
+      "fs_free": 94387728384
+    },
+    "binaries": {
+      "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "sha256": {
+        "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+        "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+        "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+        "con-ron": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+        "leantar": "06d613dffd2a6fd996b095bfd835c2bb720886f9eb7e13ed2adddd7df4507bf3"
+      }
+    },
+    "verified_declarations": 88661,
+    "stream": {
+      "bytes": 806658443,
+      "sha256": "72e830962432915faecb7b29e97e5b35e2e1b1f2d1165b3b3f9786e31b5e58a7",
+      "roots": {
+        "GlobalTheory.Published.chevalleyUnits'": {
+          "kind": "thm",
+          "type_id": 14235860,
+          "value_id": 14236053
+        }
+      },
+      "axiom_declarations": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "setup_seconds": 76.639,
+    "stages": {
+      "owner-1": {
+        "wall_seconds": 6.256,
+        "max_rss_bytes": 5429612544,
+        "user_seconds": 5.126139,
+        "system_seconds": 0.509212,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 8192,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 24,
+        "denied_fd_samples": 2
+      },
+      "readback": {
+        "wall_seconds": 2.253,
+        "max_rss_bytes": 7638544384,
+        "user_seconds": 1.590458,
+        "system_seconds": 0.621568,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 24576,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 9,
+        "denied_fd_samples": 1
+      },
+      "export": {
+        "wall_seconds": 35.285,
+        "max_rss_bytes": 8316710912,
+        "user_seconds": 33.960276,
+        "system_seconds": 1.133914,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 806674432,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 140,
+        "denied_fd_samples": 2
+      },
+      "leanchecker": {
+        "wall_seconds": 189.432,
+        "max_rss_bytes": 1445380096,
+        "user_seconds": 188.697661,
+        "system_seconds": 0.47797,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 28672,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 757,
+        "denied_fd_samples": 1
+      },
+      "conron": {
+        "wall_seconds": 111.604,
+        "max_rss_bytes": 2247344128,
+        "user_seconds": 188.377713,
+        "system_seconds": 1.420926,
+        "sampled_process_fds": 4,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 12288,
+        "all_samples_max_fds": 4,
+        "readable_fd_samples": 446,
+        "denied_fd_samples": 1
+      }
+    },
+    "setup_disk": {
+      "free": 82611900416,
+      "workload_allocated_bytes": 11295776768
+    },
+    "job": {
+      "wall_seconds": 425.903,
+      "initial_free": 94387728384,
+      "minimum_free": 81805160448,
+      "final_free": 81805160448,
+      "disk_sample_seconds": 0.5,
+      "process_fd_sample_seconds": 0.25
+    },
+    "peak_working_disk_increase_bytes": 12582567936,
+    "max_stage_process_rss_bytes": 8316710912,
+    "export_and_check_seconds": 336.321
+  },
+  "source_sha256": {
+    "Development.AbelianVarietyTheory.Proofs.InertiaEigenvalues.ChevalleyUnits": "7edcff8d6fac64b8af78a75ea726ac6b8b918bb3309ea33198a215ccf3f76852"
+  },
+  "module_overlap": {
+    "shared": 269,
+    "only_previous": 79,
+    "only_current": 8,
+    "union": 356
+  },
+  "source_documents": {
+    "owner": {
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/507a75d91d131d627b380df4e32f6e9fb21dd067/src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ChevalleyUnits.lean",
+      "git_blob": "fb0ea7bad15b78acc4b62c61f70e7e51eacddf74",
+      "sha256": "7edcff8d6fac64b8af78a75ea726ac6b8b918bb3309ea33198a215ccf3f76852"
+    },
+    "statement": {
+      "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/507a75d91d131d627b380df4e32f6e9fb21dd067/src/Development/AbelianVarietyTheory/PublishedTheorems/GaloisCohomology%E2%82%82/ChevalleyUnits.lean",
+      "git_blob": "440f8741b6f6f18056578db46df196df57cef89f",
+      "path": "src/Development/AbelianVarietyTheory/PublishedTheorems/GaloisCohomology₂/ChevalleyUnits.lean",
+      "sha256": "5d44af4e4b26c287b3ebf2c8bdea00bff8d15bf603f2b54e6c9b1e0e3a214942"
+    },
+    "ref": "507a75d91d131d627b380df4e32f6e9fb21dd067"
+  },
+  "job_url": "https://github.com/nousentllc/riemann-hypothesis/actions/runs/47009891143/job/143924699616",
+  "coverage": {
+    "schedule_total": 25,
+    "scheduled_checked_names": [
+      "GlobalTheory.BrauerZero.brauerDegreeZero",
+      "GlobalTheory.LogDerOneProof.logDerOne_holds",
+      "GlobalTheory.Published.GrothendieckDeformation.grothendieckMessing",
+      "GlobalTheory.Published.cheb_holds",
+      "GlobalTheory.Published.chebotarevDegreeOne'",
+      "GlobalTheory.Published.chevalleyUnits'",
+      "GlobalTheory.Published.grothendieckDeformation_of_lifting",
+      "GlobalTheory.QNorm.hasseNormSt",
+      "GlobalTheory.QNorm.landherr_and_landherrSt",
+      "GlobalTheory.bhattScholze_coeff",
+      "GlobalTheory.kudlaSplittingSplitUnitary",
+      "GlobalTheory.metaplecticRepresentation_holds",
+      "PositivityTheory.Stage1.PM.realMetaplecticRepresentation"
+    ],
+    "independently_checked_outside_schedule": [
+      "UpperTheory.Lit.linnik"
+    ],
+    "next_scheduled_group": "bounded-05"
+  },
+  "terminal_acceptance": {
+    "leanchecker": true,
+    "con-ron --verified": true
+  }
+}
