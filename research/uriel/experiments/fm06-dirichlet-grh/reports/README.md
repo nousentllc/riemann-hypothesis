@@ -63,6 +63,8 @@ The expanded edition also measures the pinned GRH provider's module dependencies
 
 ## From Finite Certification to the Dirichlet Provider
 
+**Full-provider Linux edition, December 3, 2026.** Sections 49–52 describe the exact theorem, the full-cache restore route, the matched mapping-limit control and the measured runner outcomes. [PDF](../linux-bounded-results/full-provider/paper/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.pdf) · [Editable TeX](../linux-bounded-results/full-provider/paper/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.tex) · [Reproducibility ZIP](../linux-bounded-results/full-provider/FM06-Full-Provider-Linux-Replay.zip)
+
 **Joint 25-declaration edition, December 3, 2026.** Sections 46–48 describe the joint input manifest, the two kernel checks and the resource measurements. [PDF](../linux-bounded-results/joint-25/paper/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.pdf) · [Editable TeX](../linux-bounded-results/joint-25/paper/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.tex) · [Reproducibility ZIP](../linux-bounded-results/joint-25/FM06-Joint-25-Linux-Replay.zip)
 
 **Bounded group 09 edition, December 2, 2026.** Sections 43–45 explain the weighted extension theorem, the measured replay against group 08 and the completed coverage of the selected declarations. [PDF](../linux-bounded-results/bounded-09/paper/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.pdf) · [Editable TeX](../linux-bounded-results/bounded-09/paper/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.tex) · [Reproducibility ZIP](../linux-bounded-results/bounded-09/FM06-Bounded-09-Linux-Replay.zip)
