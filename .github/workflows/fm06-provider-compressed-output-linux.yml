@@ -1,0 +1,35 @@
+name: FM-06 full Dirichlet provider with compressed proof output
+on:
+  push:
+    branches: [experiments/fm06-two-provider-linux]
+    paths:
+      - '.github/workflows/fm06-provider-compressed-output-linux.yml'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/linux-full-provider-output-only/**'
+permissions: {}
+jobs:
+  output-only-replay:
+    if: github.repository == 'nousentllc/riemann-hypothesis' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - name: Replay with ordinary imports and compressed proof output
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/fm06-provider-output-only"
+          cd "$RUNNER_TEMP/fm06-provider-output-only"
+          root="https://raw.githubusercontent.com/$GITHUB_REPOSITORY"
+          project="research/uriel/experiments/fm06-dirichlet-grh"
+          original="$root/ac232cc789cc6be3335b59cca6eff81bf759da0a/$project/linux-full-provider"
+          observation="$root/5973581f765e2661e9a0837a11c14467bab69441/$project/linux-full-provider-compressed"
+          experiment="$root/$GITHUB_SHA/$project/linux-full-provider-output-only"
+          download() {
+            curl --proto '=https' --proto-redir '=https' --retry 4 -fsSL "$1/$2" -o "$2"
+            echo "$3  $2" | sha256sum --check
+          }
+          download "$original" inputs.json 6d183ef262441472e9276562046a7c89691394d1b528a60afcc3fb17962d9fd8
+          download "$original" full_provider.py a9a26523f7936a3b3ce615e0c6d91d7d8d488ded7cae853a5268a47006a514b6
+          download "$original" benchmark_helpers.py 84dea71a6873a9a1c5e7fe1696886c1bd766e13a36e9489e2bf3889cb2f84d4b
+          download "$observation" observe.py 1a3c3fc11a0184508f4ca9bb3609789513c81b596ce177012db0f7a0ed551b47
+          download "$experiment" replay.sh 1cf7c8583f868e6780314623af1cee090e54c45007edca24df38ebefb0d442d2
+          bash replay.sh
