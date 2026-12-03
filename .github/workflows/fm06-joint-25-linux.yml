@@ -1,0 +1,27 @@
+name: FM-06 joint 25 Linux replay
+on:
+  push:
+    branches: [experiments/fm06-two-provider-linux]
+    paths:
+      - '.github/workflows/fm06-joint-25-linux.yml'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/linux-joint-25/**'
+permissions: {}
+jobs:
+  replay:
+    if: github.repository == 'nousentllc/riemann-hypothesis' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Replay the joint proof stream and measure resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          mkdir fm06-joint-25
+          cd fm06-joint-25
+          base="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/research/uriel/experiments/fm06-dirichlet-grh/linux-joint-25"
+          curl --retry 4 -fsSL "$base/inputs.json" -o inputs.json
+          curl --retry 4 -fsSL "$base/bounded.py" -o bounded.py
+          echo "9a38d0e89ce10cee28601916a2c721bcffc2a173241056db595f6138a9aedd3c  bounded.py" | sha256sum --check
+          echo "9349e1e3550db43a5864c5ff5ed6badfb4f54b53b192a47b3fad448f13020e07  inputs.json" | sha256sum --check
+          python3 -u bounded.py
