@@ -1,0 +1,367 @@
+{
+  "provider": "507a75d91d131d627b380df4e32f6e9fb21dd067",
+  "group": {
+    "key": "bounded-05",
+    "names": [
+      "CompanionTheory.LocalTateOrthogonality.Gcoh.top_locfin",
+      "GlobalTheory.globalArtinReciprocity_holds"
+    ],
+    "project_imports": 490,
+    "selection_sha256": "a980f573a920264a72b23d4d32db5f7a3f3cefdc97243dadaf8d66bd4cf05cd9"
+  },
+  "ordered_targets": [
+    "CompanionTheory.LocalTateOrthogonality.Gcoh.top_locfin",
+    "GlobalTheory.globalArtinReciprocity_holds"
+  ],
+  "exact_readback": "CompanionTheory.LocalTateOrthogonality.Gcoh.top_locfin : Formalism.GaloisCohomology.LocalFinitenessK\n'CompanionTheory.LocalTateOrthogonality.Gcoh.top_locfin' depends on axioms: [propext, Classical.choice, Quot.sound]\nGlobalTheory.globalArtinReciprocity_holds : GlobalTheory.Published.GlobalArtinReciprocity\n'GlobalTheory.globalArtinReciprocity_holds' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "previous_bounded": {
+    "log_sha256": "34139233a3e3621b4860981d08134003f9812fc9698254a5074ff7848c962658",
+    "host": {
+      "architecture": "x86_64",
+      "kernel": "7.0.0-1018-aws",
+      "image": "20261122.23.1",
+      "runner": "github-hosted",
+      "cpu_count": 4,
+      "memtotal": "MemTotal:       16078396 kB",
+      "nofile": [
+        65536,
+        65536
+      ],
+      "kernel_file_max": "9223372036854775807",
+      "fs_total": 154894188544,
+      "fs_free": 94387728384
+    },
+    "binaries": {
+      "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "sha256": {
+        "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+        "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+        "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+        "con-ron": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+        "leantar": "06d613dffd2a6fd996b095bfd835c2bb720886f9eb7e13ed2adddd7df4507bf3"
+      }
+    },
+    "verified_declarations": 88661,
+    "stream": {
+      "bytes": 806658443,
+      "sha256": "72e830962432915faecb7b29e97e5b35e2e1b1f2d1165b3b3f9786e31b5e58a7",
+      "roots": {
+        "GlobalTheory.Published.chevalleyUnits'": {
+          "kind": "thm",
+          "type_id": 14235860,
+          "value_id": 14236053
+        }
+      },
+      "axiom_declarations": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "setup_seconds": 76.639,
+    "stages": {
+      "owner-1": {
+        "wall_seconds": 6.256,
+        "max_rss_bytes": 5429612544,
+        "user_seconds": 5.126139,
+        "system_seconds": 0.509212,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 8192,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 24,
+        "denied_fd_samples": 2
+      },
+      "readback": {
+        "wall_seconds": 2.253,
+        "max_rss_bytes": 7638544384,
+        "user_seconds": 1.590458,
+        "system_seconds": 0.621568,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 24576,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 9,
+        "denied_fd_samples": 1
+      },
+      "export": {
+        "wall_seconds": 35.285,
+        "max_rss_bytes": 8316710912,
+        "user_seconds": 33.960276,
+        "system_seconds": 1.133914,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 806674432,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 140,
+        "denied_fd_samples": 2
+      },
+      "leanchecker": {
+        "wall_seconds": 189.432,
+        "max_rss_bytes": 1445380096,
+        "user_seconds": 188.697661,
+        "system_seconds": 0.47797,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 28672,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 757,
+        "denied_fd_samples": 1
+      },
+      "conron": {
+        "wall_seconds": 111.604,
+        "max_rss_bytes": 2247344128,
+        "user_seconds": 188.377713,
+        "system_seconds": 1.420926,
+        "sampled_process_fds": 4,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 12288,
+        "all_samples_max_fds": 4,
+        "readable_fd_samples": 446,
+        "denied_fd_samples": 1
+      }
+    },
+    "setup_disk": {
+      "free": 82611900416,
+      "workload_allocated_bytes": 11295776768
+    },
+    "job": {
+      "wall_seconds": 425.903,
+      "initial_free": 94387728384,
+      "minimum_free": 81805160448,
+      "final_free": 81805160448,
+      "disk_sample_seconds": 0.5,
+      "process_fd_sample_seconds": 0.25
+    },
+    "peak_working_disk_increase_bytes": 12582567936,
+    "max_stage_process_rss_bytes": 8316710912,
+    "export_and_check_seconds": 336.321
+  },
+  "bounded": {
+    "log_sha256": "c802f2cd42385d9348f630c39d10a6846bd54f3e21ef0365fa04cbd2f65856b5",
+    "host": {
+      "architecture": "x86_64",
+      "kernel": "7.0.0-1018-aws",
+      "image": "20261129.29.1",
+      "runner": "github-hosted",
+      "cpu_count": 4,
+      "memtotal": "MemTotal:       16078396 kB",
+      "nofile": [
+        65536,
+        65536
+      ],
+      "kernel_file_max": "9223372036854775807",
+      "fs_total": 154894188544,
+      "fs_free": 94458347520
+    },
+    "binaries": {
+      "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "sha256": {
+        "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+        "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+        "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+        "con-ron": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+        "leantar": "06d613dffd2a6fd996b095bfd835c2bb720886f9eb7e13ed2adddd7df4507bf3"
+      }
+    },
+    "verified_declarations": 106163,
+    "stream": {
+      "bytes": 1064327517,
+      "sha256": "3b8cace35d76480b7c444e20fa2cebf576cfc36c534dc9b2d572a53a12268e54",
+      "roots": {
+        "CompanionTheory.LocalTateOrthogonality.Gcoh.top_locfin": {
+          "kind": "thm",
+          "type_id": 10509574,
+          "value_id": 10572973
+        },
+        "GlobalTheory.globalArtinReciprocity_holds": {
+          "kind": "thm",
+          "type_id": 18833704,
+          "value_id": 18833727
+        }
+      },
+      "axiom_declarations": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "setup_seconds": 80.165,
+    "stages": {
+      "owner-1": {
+        "wall_seconds": 2.253,
+        "max_rss_bytes": 5401677824,
+        "user_seconds": 1.576997,
+        "system_seconds": 0.5216729999999999,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 8192,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 9,
+        "denied_fd_samples": 1
+      },
+      "owner-2": {
+        "wall_seconds": 2.253,
+        "max_rss_bytes": 5405024256,
+        "user_seconds": 1.5634839999999999,
+        "system_seconds": 0.464846,
+        "sampled_process_fds": 11,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 0,
+        "all_samples_max_fds": 11,
+        "readable_fd_samples": 8,
+        "denied_fd_samples": 2
+      },
+      "readback": {
+        "wall_seconds": 2.503,
+        "max_rss_bytes": 7766462464,
+        "user_seconds": 1.757993,
+        "system_seconds": 0.693635,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 16384,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 10,
+        "denied_fd_samples": 1
+      },
+      "export": {
+        "wall_seconds": 47.547,
+        "max_rss_bytes": 8537325568,
+        "user_seconds": 46.003212,
+        "system_seconds": 1.37675,
+        "sampled_process_fds": 11,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 1064333312,
+        "all_samples_max_fds": 11,
+        "readable_fd_samples": 189,
+        "denied_fd_samples": 2
+      },
+      "leanchecker": {
+        "wall_seconds": 349.603,
+        "max_rss_bytes": 1738686464,
+        "user_seconds": 348.499735,
+        "system_seconds": 0.865942,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 20480,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 1397,
+        "denied_fd_samples": 1
+      },
+      "conron": {
+        "wall_seconds": 178.429,
+        "max_rss_bytes": 2970542080,
+        "user_seconds": 308.316206,
+        "system_seconds": 2.295936,
+        "sampled_process_fds": 4,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 28672,
+        "all_samples_max_fds": 4,
+        "readable_fd_samples": 713,
+        "denied_fd_samples": 1
+      }
+    },
+    "setup_disk": {
+      "free": 82586845184,
+      "workload_allocated_bytes": 11391508480
+    },
+    "job": {
+      "wall_seconds": 668.483,
+      "initial_free": 94458347520,
+      "minimum_free": 81522434048,
+      "final_free": 81522434048,
+      "disk_sample_seconds": 0.5,
+      "process_fd_sample_seconds": 0.25
+    },
+    "peak_working_disk_increase_bytes": 12935913472,
+    "max_stage_process_rss_bytes": 8537325568,
+    "export_and_check_seconds": 575.579
+  },
+  "source_sha256": {
+    "CompanionTheory.AutomorphicTheory.PadicCyclotomicFields.GcohTop": "59c5964ea995cfce053e2a7f05c58d3251e01b2c5205ff5ae93fc2a65a63d4d7",
+    "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.GlobalArtinReciprocityHolds": "5772fd6f89558dd8705ae1f1ca153556e36ae2428c9ec70d0234726db308aa08"
+  },
+  "module_overlap": {
+    "shared": 11,
+    "only_previous": 266,
+    "only_current": 479,
+    "union": 756
+  },
+  "within_group_shared_modules": 105,
+  "source_documents": {
+    "ref": "507a75d91d131d627b380df4e32f6e9fb21dd067",
+    "modules": {
+      "CompanionTheory.AutomorphicTheory.PadicCyclotomicFields.GcohTop": {
+        "path": "src/CompanionTheory/AutomorphicTheory/PadicCyclotomicFields/GcohTop.lean",
+        "git_blob": "63180aa58093032f66a12b715a5b087a9534e64f",
+        "sha256": "59c5964ea995cfce053e2a7f05c58d3251e01b2c5205ff5ae93fc2a65a63d4d7",
+        "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/507a75d91d131d627b380df4e32f6e9fb21dd067/src/CompanionTheory/AutomorphicTheory/PadicCyclotomicFields/GcohTop.lean",
+        "owner": true
+      },
+      "Development.AbelianVarietyTheory.Proofs.IwasawaDecomposition.GlobalArtinReciprocityHolds": {
+        "path": "src/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/GlobalArtinReciprocityHolds.lean",
+        "git_blob": "ad65838bc4b3a58550534fb74098535200d7837f",
+        "sha256": "5772fd6f89558dd8705ae1f1ca153556e36ae2428c9ec70d0234726db308aa08",
+        "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/507a75d91d131d627b380df4e32f6e9fb21dd067/src/Development/AbelianVarietyTheory/Proofs/IwasawaDecomposition/GlobalArtinReciprocityHolds.lean",
+        "owner": true
+      },
+      "CompanionTheory.AutomorphicTheory.PadicCyclotomicFields.GcohFin": {
+        "path": "src/CompanionTheory/AutomorphicTheory/PadicCyclotomicFields/GcohFin.lean",
+        "git_blob": "0cc46b1aa6e0cde28ba8923af9bc9e533c2ecea8",
+        "sha256": "8faf66612b4e884d1e7f2aef688f6502f04e43c8b9d753c3bd486d42b3193445",
+        "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/507a75d91d131d627b380df4e32f6e9fb21dd067/src/CompanionTheory/AutomorphicTheory/PadicCyclotomicFields/GcohFin.lean",
+        "owner": false
+      },
+      "CompanionTheory.AutomorphicTheory.PlaceSeparation.IsOpenQuotientMapArt0": {
+        "path": "src/CompanionTheory/AutomorphicTheory/PlaceSeparation/IsOpenQuotientMapArt0.lean",
+        "git_blob": "f5d0937ca6395103dfbdfdbc600b1a8dbe361eec",
+        "sha256": "65a7f712ddfaa42428d9e85d57ed9485d3e0726d7ff5760f9ac97a62017f547a",
+        "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/507a75d91d131d627b380df4e32f6e9fb21dd067/src/CompanionTheory/AutomorphicTheory/PlaceSeparation/IsOpenQuotientMapArt0.lean",
+        "owner": false
+      },
+      "Development.AbelianVarietyTheory.PublishedTheorems.AutomorphicForms₂.ExistsUniqueHcharOfFiniteOrder": {
+        "path": "src/Development/AbelianVarietyTheory/PublishedTheorems/AutomorphicForms₂/ExistsUniqueHcharOfFiniteOrder.lean",
+        "git_blob": "c909bd73f5c73e704e45bb5d395ffa28abaad375",
+        "sha256": "74243f87345c6b839f9585cff19bf11e46741ec2caee684cf5efb8b7bda5d3ef",
+        "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/507a75d91d131d627b380df4e32f6e9fb21dd067/src/Development/AbelianVarietyTheory/PublishedTheorems/AutomorphicForms%E2%82%82/ExistsUniqueHcharOfFiniteOrder.lean",
+        "owner": false
+      },
+      "Formalism.GaloisCohomology.LocalTateDualityK": {
+        "path": "src/Formalism/GaloisCohomology/LocalTateDualityK.lean",
+        "git_blob": "fe12d91f0e9b3f13e51a47a29adc899e64959f7e",
+        "sha256": "fc010d73ad720922942080a78a2bb42c22cc70efe6895ef26c1031b22133d9ba",
+        "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/507a75d91d131d627b380df4e32f6e9fb21dd067/src/Formalism/GaloisCohomology/LocalTateDualityK.lean",
+        "owner": false
+      }
+    }
+  },
+  "job_url": "https://github.com/nousentllc/riemann-hypothesis/actions/runs/47026969958/job/143982154919",
+  "coverage": {
+    "schedule_total": 25,
+    "scheduled_checked_names": [
+      "CompanionTheory.LocalTateOrthogonality.Gcoh.top_locfin",
+      "GlobalTheory.BrauerZero.brauerDegreeZero",
+      "GlobalTheory.LogDerOneProof.logDerOne_holds",
+      "GlobalTheory.Published.GrothendieckDeformation.grothendieckMessing",
+      "GlobalTheory.Published.cheb_holds",
+      "GlobalTheory.Published.chebotarevDegreeOne'",
+      "GlobalTheory.Published.chevalleyUnits'",
+      "GlobalTheory.Published.grothendieckDeformation_of_lifting",
+      "GlobalTheory.QNorm.hasseNormSt",
+      "GlobalTheory.QNorm.landherr_and_landherrSt",
+      "GlobalTheory.bhattScholze_coeff",
+      "GlobalTheory.globalArtinReciprocity_holds",
+      "GlobalTheory.kudlaSplittingSplitUnitary",
+      "GlobalTheory.metaplecticRepresentation_holds",
+      "PositivityTheory.Stage1.PM.realMetaplecticRepresentation"
+    ],
+    "independently_checked_outside_schedule": [
+      "UpperTheory.Lit.linnik"
+    ],
+    "next_scheduled_group": "bounded-06"
+  },
+  "terminal_acceptance": {
+    "leanchecker": true,
+    "con-ron --verified": true
+  }
+}

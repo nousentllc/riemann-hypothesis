@@ -63,6 +63,8 @@ The expanded edition also measures the pinned GRH provider's module dependencies
 
 ## From Finite Certification to the Dirichlet Provider
 
+**Bounded group 05 edition, December 2, 2026.** Sections 31–33 explain the finite-coefficient cohomology result, the reciprocity map and its Frobenius convention, and the resource comparison with group 04. [PDF](../linux-bounded-results/bounded-05/paper/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.pdf) · [Editable TeX](../linux-bounded-results/bounded-05/paper/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.tex) · [Reproducibility ZIP](../linux-bounded-results/bounded-05/FM06-Bounded-05-Linux-Replay.zip)
+
 **Bounded group 04 edition, December 2, 2026.** Sections 28–30 explain the congruence theorem, its use of degree-one Chebotarev, and resource use compared with group 03. [PDF](../linux-bounded-results/bounded-04/paper/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.pdf) · [Editable TeX](../linux-bounded-results/bounded-04/paper/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.tex) · [Reproducibility ZIP](../linux-bounded-results/bounded-04/FM06-Bounded-04-Linux-Replay.zip)
 
 **Bounded group 03 edition, December 2, 2026.** Sections 25–27 describe the coefficient implication, the two Chebotarev statements and the measured comparison with group 02. [PDF](../linux-bounded-results/bounded-03/paper/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.pdf) · [Editable TeX](../linux-bounded-results/bounded-03/paper/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.tex) · [Reproducibility ZIP](../linux-bounded-results/bounded-03/FM06-Bounded-03-Linux-Replay.zip)
