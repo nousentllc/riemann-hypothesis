@@ -1,0 +1,552 @@
+{
+  "provider": "507a75d91d131d627b380df4e32f6e9fb21dd067",
+  "group": {
+    "key": "bounded-09",
+    "names": [
+      "GlobalTheory.l2ExtensionLogCanonical'"
+    ],
+    "project_imports": 409,
+    "selection_sha256": "aa7389f3bb02d5993a71708e59c1a37aab7b102c9463371e7d261b1cae6d25d3"
+  },
+  "ordered_targets": [
+    "GlobalTheory.l2ExtensionLogCanonical'"
+  ],
+  "exact_readback": "GlobalTheory.l2ExtensionLogCanonical' : GlobalTheory.Published.L2ExtensionLogCanonical\n'GlobalTheory.l2ExtensionLogCanonical'' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "previous_bounded": {
+    "log_sha256": "f8fb543c83b535570f45fbcefc7c1c059f1a11017c9aa2f329aa06a2ee0912af",
+    "host": {
+      "architecture": "x86_64",
+      "kernel": "7.0.0-1020-azure",
+      "image": "20261122.23.1",
+      "runner": "github-hosted",
+      "cpu_count": 4,
+      "memtotal": "MemTotal:       16367500 kB",
+      "nofile": [
+        65536,
+        65536
+      ],
+      "kernel_file_max": "9223372036854775807",
+      "fs_total": 154894188544,
+      "fs_free": 90939265024
+    },
+    "binaries": {
+      "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "sha256": {
+        "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+        "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+        "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+        "con-ron": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+        "leantar": "06d613dffd2a6fd996b095bfd835c2bb720886f9eb7e13ed2adddd7df4507bf3"
+      }
+    },
+    "verified_declarations": 94520,
+    "stream": {
+      "bytes": 941007949,
+      "sha256": "b026927269cf2de68a403d80806730d7d04bc37eefb62abf4550ead747585eba",
+      "roots": {
+        "GlobalTheory.Published.NadelVanishingPair": {
+          "kind": "def",
+          "type_id": 241,
+          "value_id": 7484363
+        },
+        "GlobalTheory.Published.CycleHeights.heightProjection": {
+          "kind": "thm",
+          "type_id": 9823250,
+          "value_id": 9823257
+        },
+        "GlobalTheory.Published.serreHolomorphicSections_holds": {
+          "kind": "thm",
+          "type_id": 16717607,
+          "value_id": 16726112
+        }
+      },
+      "axiom_declarations": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "setup_seconds": 94.546,
+    "stages": {
+      "owner-1": {
+        "wall_seconds": 8.256,
+        "max_rss_bytes": 5572091904,
+        "user_seconds": 7.108524,
+        "system_seconds": 0.76903,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 8192,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 33,
+        "denied_fd_samples": 1
+      },
+      "owner-2": {
+        "wall_seconds": 3.003,
+        "max_rss_bytes": 5508689920,
+        "user_seconds": 2.122398,
+        "system_seconds": 0.676445,
+        "sampled_process_fds": 11,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 16384,
+        "all_samples_max_fds": 11,
+        "readable_fd_samples": 11,
+        "denied_fd_samples": 2
+      },
+      "owner-3": {
+        "wall_seconds": 2.252,
+        "max_rss_bytes": 5503709184,
+        "user_seconds": 1.4564059999999999,
+        "system_seconds": 0.668727,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 0,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 8,
+        "denied_fd_samples": 2
+      },
+      "readback": {
+        "wall_seconds": 2.752,
+        "max_rss_bytes": 7830220800,
+        "user_seconds": 1.4506999999999999,
+        "system_seconds": 0.9678,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 16384,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 10,
+        "denied_fd_samples": 2
+      },
+      "export": {
+        "wall_seconds": 32.775,
+        "max_rss_bytes": 8532680704,
+        "user_seconds": 30.714095,
+        "system_seconds": 1.825781,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 941010944,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 130,
+        "denied_fd_samples": 2
+      },
+      "leanchecker": {
+        "wall_seconds": 296.223,
+        "max_rss_bytes": 1594552320,
+        "user_seconds": 295.385406,
+        "system_seconds": 0.736941,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 188416,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 1184,
+        "denied_fd_samples": 1
+      },
+      "conron": {
+        "wall_seconds": 116.847,
+        "max_rss_bytes": 2676097024,
+        "user_seconds": 197.389742,
+        "system_seconds": 1.557926,
+        "sampled_process_fds": 4,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 12288,
+        "all_samples_max_fds": 4,
+        "readable_fd_samples": 467,
+        "denied_fd_samples": 1
+      }
+    },
+    "setup_disk": {
+      "free": 78949294080,
+      "workload_allocated_bytes": 11510042624
+    },
+    "job": {
+      "wall_seconds": 561.013,
+      "initial_free": 90939265024,
+      "minimum_free": 78008037376,
+      "final_free": 78008078336,
+      "disk_sample_seconds": 0.5,
+      "process_fd_sample_seconds": 0.25
+    },
+    "peak_working_disk_increase_bytes": 12931227648,
+    "max_stage_process_rss_bytes": 8532680704,
+    "export_and_check_seconds": 445.845
+  },
+  "bounded": {
+    "log_sha256": "075b281fb9d0c1a9196f82812dc3f7588dbf0fb7533561f0d1be3ff66fa386fe",
+    "host": {
+      "architecture": "x86_64",
+      "kernel": "7.0.0-1018-aws",
+      "image": "20261129.29.1",
+      "runner": "github-hosted",
+      "cpu_count": 4,
+      "memtotal": "MemTotal:       16078392 kB",
+      "nofile": [
+        65536,
+        65536
+      ],
+      "kernel_file_max": "9223372036854775807",
+      "fs_total": 154894188544,
+      "fs_free": 94458327040
+    },
+    "binaries": {
+      "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "sha256": {
+        "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+        "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+        "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+        "con-ron": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+        "leantar": "06d613dffd2a6fd996b095bfd835c2bb720886f9eb7e13ed2adddd7df4507bf3"
+      }
+    },
+    "verified_declarations": 65336,
+    "stream": {
+      "bytes": 557873375,
+      "sha256": "cdbc07566455ea22bdc464db6dc0efed8a9b4a675213305ed527ae763e92705a",
+      "roots": {
+        "GlobalTheory.l2ExtensionLogCanonical'": {
+          "kind": "thm",
+          "type_id": 9925776,
+          "value_id": 9926925
+        }
+      },
+      "axiom_declarations": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "setup_seconds": 75.996,
+    "stages": {
+      "owner-1": {
+        "wall_seconds": 2.503,
+        "max_rss_bytes": 5381828608,
+        "user_seconds": 1.410782,
+        "system_seconds": 0.47727899999999995,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 0,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 9,
+        "denied_fd_samples": 2
+      },
+      "readback": {
+        "wall_seconds": 2.252,
+        "max_rss_bytes": 7631040512,
+        "user_seconds": 1.51702,
+        "system_seconds": 0.6205959999999999,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 8192,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 8,
+        "denied_fd_samples": 2
+      },
+      "export": {
+        "wall_seconds": 24.022,
+        "max_rss_bytes": 7932633088,
+        "user_seconds": 22.98451,
+        "system_seconds": 0.923917,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 557883392,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 95,
+        "denied_fd_samples": 2
+      },
+      "leanchecker": {
+        "wall_seconds": 100.09,
+        "max_rss_bytes": 982171648,
+        "user_seconds": 99.70747,
+        "system_seconds": 0.25698699999999997,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 12288,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 400,
+        "denied_fd_samples": 1
+      },
+      "conron": {
+        "wall_seconds": 68.05,
+        "max_rss_bytes": 1598455808,
+        "user_seconds": 116.993672,
+        "system_seconds": 0.590969,
+        "sampled_process_fds": 4,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 36864,
+        "all_samples_max_fds": 4,
+        "readable_fd_samples": 272,
+        "denied_fd_samples": 1
+      }
+    },
+    "setup_disk": {
+      "free": 82737135616,
+      "workload_allocated_bytes": 11241144320
+    },
+    "job": {
+      "wall_seconds": 276.25,
+      "initial_free": 94458327040,
+      "minimum_free": 82179190784,
+      "final_free": 82179203072,
+      "disk_sample_seconds": 0.5,
+      "process_fd_sample_seconds": 0.25
+    },
+    "peak_working_disk_increase_bytes": 12279136256,
+    "max_stage_process_rss_bytes": 7932633088,
+    "export_and_check_seconds": 192.162
+  },
+  "source_sha256": {
+    "Development.AbelianVarietyTheory.Proofs.DivisorProofs.L2ExtensionLogCanonical": "1c8a19e78e6351cb9b2c2c06e38790dd586be17a3a29fbc0491a4c53b603e929"
+  },
+  "module_overlap": {
+    "shared": 33,
+    "only_previous": 450,
+    "only_current": 376,
+    "union": 859
+  },
+  "source_documents": {
+    "ref": "507a75d91d131d627b380df4e32f6e9fb21dd067",
+    "modules": {
+      "Development.AbelianVarietyTheory.Proofs.DivisorProofs.L2ExtensionLogCanonical": {
+        "path": "src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/L2ExtensionLogCanonical.lean",
+        "git_blob": "af0c0683fe1c89e357d1519db6f8e4ad62346eb2",
+        "sha256": "1c8a19e78e6351cb9b2c2c06e38790dd586be17a3a29fbc0491a4c53b603e929",
+        "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/507a75d91d131d627b380df4e32f6e9fb21dd067/src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/L2ExtensionLogCanonical.lean",
+        "owner": true
+      },
+      "Development.AbelianVarietyTheory.PublishedTheorems.Divisors₂.L2ExtensionLogCanonical": {
+        "path": "src/Development/AbelianVarietyTheory/PublishedTheorems/Divisors₂/L2ExtensionLogCanonical.lean",
+        "git_blob": "e9923eea1574a458355a26f13e43a6b3d9a9d798",
+        "sha256": "3606a1b3ef05381c181d460a866e331abc706a479286d21c024d5399a5fd563b",
+        "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/507a75d91d131d627b380df4e32f6e9fb21dd067/src/Development/AbelianVarietyTheory/PublishedTheorems/Divisors%E2%82%82/L2ExtensionLogCanonical.lean",
+        "owner": false
+      },
+      "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsEtaleFrameOffFiniteZeroSetStatement": {
+        "path": "src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/ExistsEtaleFrameOffFiniteZeroSetStatement.lean",
+        "git_blob": "3c84c6a11c7c2b6b0b909468cd4db26ada2a1016",
+        "sha256": "ae29680d1e5822ac8664229956c39c4b4f866bfd232342379198ce693df1afeb",
+        "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/507a75d91d131d627b380df4e32f6e9fb21dd067/src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/ExistsEtaleFrameOffFiniteZeroSetStatement.lean",
+        "owner": false
+      },
+      "Development.AbelianVarietyTheory.Proofs.DivisorProofs.L2ExtensionEtaleCoordinatesFiniteZerosStatement": {
+        "path": "src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/L2ExtensionEtaleCoordinatesFiniteZerosStatement.lean",
+        "git_blob": "07a769254df4e6cad6b370130510067bb1e524c2",
+        "sha256": "2e2f7213959bd6e42435cc3cfe59b451f7bcf7da324ce71efa3c714c9568e551",
+        "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/507a75d91d131d627b380df4e32f6e9fb21dd067/src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/L2ExtensionEtaleCoordinatesFiniteZerosStatement.lean",
+        "owner": false
+      },
+      "Development.AbelianVarietyTheory.Proofs.DivisorProofs.ExistsEtaleFrameOffFiniteZeroSet": {
+        "path": "src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/ExistsEtaleFrameOffFiniteZeroSet.lean",
+        "git_blob": "6cca0f58ca5639b7479e51e566b1986e01a50843",
+        "sha256": "aff22d5e1e073a4a578a593ad4185cd16fa6ecf464ed49c195d3251816389a8a",
+        "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/507a75d91d131d627b380df4e32f6e9fb21dd067/src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/ExistsEtaleFrameOffFiniteZeroSet.lean",
+        "owner": false
+      },
+      "Development.AbelianVarietyTheory.Proofs.DivisorProofs.L2ExtensionEtaleCoordinatesFiniteZeros": {
+        "path": "src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/L2ExtensionEtaleCoordinatesFiniteZeros.lean",
+        "git_blob": "6e7115102ed1e90d0bf5a5eb6efc22f745520793",
+        "sha256": "54e8503c9145c997427b7d51b7bb1566021683e594ede3c9b19b08eecd1310fe",
+        "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/507a75d91d131d627b380df4e32f6e9fb21dd067/src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/L2ExtensionEtaleCoordinatesFiniteZeros.lean",
+        "owner": false
+      }
+    }
+  },
+  "job_url": "https://github.com/nousentllc/riemann-hypothesis/actions/runs/47038270529/job/144019865161",
+  "linnik_pilot": {
+    "group": "bounded-10",
+    "name": "UpperTheory.Lit.linnik",
+    "job_url": "https://github.com/nousentllc/riemann-hypothesis/actions/runs/46985702343/job/143838678955",
+    "stream_sha256": "c12f5a331819683dba47332e7fef1a04571cc673f15d3862269d61006dd24d69",
+    "verified_declarations": 80338,
+    "comparison_sha256": "4d8f7e478a5e3c4c8fc17a944ebd4ecca285c0e4f3fab5236ede0df5c691113b",
+    "log_sha256": "8e5b53bd6f0f59383fbec5e05e3b56e946992d6587509016bb1e581a21b3f04c"
+  },
+  "coverage": {
+    "schedule_total": 25,
+    "scheduled_checked_names": [
+      "CompanionTheory.LocalTateOrthogonality.Gcoh.top_locfin",
+      "GlobalTheory.AbLaw.principalPolarisation_unique_section",
+      "GlobalTheory.BrauerZero.brauerDegreeZero",
+      "GlobalTheory.LogDerOneProof.logDerOne_holds",
+      "GlobalTheory.Published.ArithHilbertSamuel.volNef",
+      "GlobalTheory.Published.CycleHeights.heightProjection",
+      "GlobalTheory.Published.GrothendieckDeformation.grothendieckMessing",
+      "GlobalTheory.Published.IsolatedNonKltDivisor",
+      "GlobalTheory.Published.NadelVanishingPair",
+      "GlobalTheory.Published.cheb_holds",
+      "GlobalTheory.Published.chebotarevDegreeOne'",
+      "GlobalTheory.Published.chevalleyUnits'",
+      "GlobalTheory.Published.chowFormExists_holds",
+      "GlobalTheory.Published.grothendieckDeformation_of_lifting",
+      "GlobalTheory.Published.serreHolomorphicSections_holds",
+      "GlobalTheory.QNorm.hasseNormSt",
+      "GlobalTheory.QNorm.landherr_and_landherrSt",
+      "GlobalTheory.abMulN_holds",
+      "GlobalTheory.bhattScholze_coeff",
+      "GlobalTheory.globalArtinReciprocity_holds",
+      "GlobalTheory.kudlaSplittingSplitUnitary",
+      "GlobalTheory.l2ExtensionLogCanonical'",
+      "GlobalTheory.metaplecticRepresentation_holds",
+      "PositivityTheory.Stage1.PM.realMetaplecticRepresentation"
+    ],
+    "independently_checked_outside_schedule": [
+      "UpperTheory.Lit.linnik"
+    ],
+    "uncovered_names": [],
+    "pending_standalone_group": "bounded-10",
+    "complete_joint_25_target_stream": false,
+    "root_receipt_inventory": {
+      "GlobalTheory.LogDerOneProof.logDerOne_holds": {
+        "kind": "thm",
+        "receipt": "historical-receipts/saved-first-3.json",
+        "receipt_sha256": "9034ed3fa23d40e99cb567c8349bbcb877597df70f63f3bceeeb0045c83892b8",
+        "stream_sha256": "bb8c59ac51d811b2a553eabf24acc61327d70624944483195b8bfee83feda052"
+      },
+      "PositivityTheory.Stage1.PM.realMetaplecticRepresentation": {
+        "kind": "thm",
+        "receipt": "historical-receipts/saved-first-3.json",
+        "receipt_sha256": "9034ed3fa23d40e99cb567c8349bbcb877597df70f63f3bceeeb0045c83892b8",
+        "stream_sha256": "bb8c59ac51d811b2a553eabf24acc61327d70624944483195b8bfee83feda052"
+      },
+      "GlobalTheory.metaplecticRepresentation_holds": {
+        "kind": "thm",
+        "receipt": "historical-receipts/saved-first-3.json",
+        "receipt_sha256": "9034ed3fa23d40e99cb567c8349bbcb877597df70f63f3bceeeb0045c83892b8",
+        "stream_sha256": "bb8c59ac51d811b2a553eabf24acc61327d70624944483195b8bfee83feda052"
+      },
+      "GlobalTheory.Published.GrothendieckDeformation.grothendieckMessing": {
+        "kind": "thm",
+        "receipt": "historical-receipts/bounded-01.json",
+        "receipt_sha256": "d63be12ec097961d665248cd1a914205fe6fdf4d0b9dd850e24d915628d2966e",
+        "stream_sha256": "b9c02f8705146c5d0656fccdccc9052614ddd4122feedf889e3608ec4a705454"
+      },
+      "GlobalTheory.Published.grothendieckDeformation_of_lifting": {
+        "kind": "thm",
+        "receipt": "historical-receipts/bounded-01.json",
+        "receipt_sha256": "d63be12ec097961d665248cd1a914205fe6fdf4d0b9dd850e24d915628d2966e",
+        "stream_sha256": "b9c02f8705146c5d0656fccdccc9052614ddd4122feedf889e3608ec4a705454"
+      },
+      "GlobalTheory.BrauerZero.brauerDegreeZero": {
+        "kind": "thm",
+        "receipt": "historical-receipts/bounded-01.json",
+        "receipt_sha256": "d63be12ec097961d665248cd1a914205fe6fdf4d0b9dd850e24d915628d2966e",
+        "stream_sha256": "b9c02f8705146c5d0656fccdccc9052614ddd4122feedf889e3608ec4a705454"
+      },
+      "GlobalTheory.QNorm.hasseNormSt": {
+        "kind": "thm",
+        "receipt": "historical-receipts/bounded-02.json",
+        "receipt_sha256": "77d2ae7788d7554f0997c516ac4c23fca5f8321c78503db6202349bdb7940308",
+        "stream_sha256": "a010770554d52e29bc061ce40c769dc050d511676946c1a88c507bbc3f6caf6b"
+      },
+      "GlobalTheory.QNorm.landherr_and_landherrSt": {
+        "kind": "thm",
+        "receipt": "historical-receipts/bounded-02.json",
+        "receipt_sha256": "77d2ae7788d7554f0997c516ac4c23fca5f8321c78503db6202349bdb7940308",
+        "stream_sha256": "a010770554d52e29bc061ce40c769dc050d511676946c1a88c507bbc3f6caf6b"
+      },
+      "GlobalTheory.kudlaSplittingSplitUnitary": {
+        "kind": "thm",
+        "receipt": "historical-receipts/bounded-02.json",
+        "receipt_sha256": "77d2ae7788d7554f0997c516ac4c23fca5f8321c78503db6202349bdb7940308",
+        "stream_sha256": "a010770554d52e29bc061ce40c769dc050d511676946c1a88c507bbc3f6caf6b"
+      },
+      "GlobalTheory.bhattScholze_coeff": {
+        "kind": "thm",
+        "receipt": "historical-receipts/bounded-03.json",
+        "receipt_sha256": "f5f4fbbfd24a9f3a06bb3d0d2322ad2d5fd27db2ff498446397b957554b945a4",
+        "stream_sha256": "92d60bf097be36372216cfdff842a8463f6551c770b796bcd87739a73d890517"
+      },
+      "GlobalTheory.Published.chebotarevDegreeOne'": {
+        "kind": "thm",
+        "receipt": "historical-receipts/bounded-03.json",
+        "receipt_sha256": "f5f4fbbfd24a9f3a06bb3d0d2322ad2d5fd27db2ff498446397b957554b945a4",
+        "stream_sha256": "92d60bf097be36372216cfdff842a8463f6551c770b796bcd87739a73d890517"
+      },
+      "GlobalTheory.Published.cheb_holds": {
+        "kind": "thm",
+        "receipt": "historical-receipts/bounded-03.json",
+        "receipt_sha256": "f5f4fbbfd24a9f3a06bb3d0d2322ad2d5fd27db2ff498446397b957554b945a4",
+        "stream_sha256": "92d60bf097be36372216cfdff842a8463f6551c770b796bcd87739a73d890517"
+      },
+      "GlobalTheory.Published.chevalleyUnits'": {
+        "kind": "thm",
+        "receipt": "historical-receipts/bounded-04.json",
+        "receipt_sha256": "b14f83aaf5a5b5998c63708374e0d3a05c3d0fde83e18611703ebc70e84b7de8",
+        "stream_sha256": "72e830962432915faecb7b29e97e5b35e2e1b1f2d1165b3b3f9786e31b5e58a7"
+      },
+      "CompanionTheory.LocalTateOrthogonality.Gcoh.top_locfin": {
+        "kind": "thm",
+        "receipt": "historical-receipts/bounded-05.json",
+        "receipt_sha256": "912699131f15cc6243b1d2cd470c13d47536f0dddbabc37c605cf3603152dabf",
+        "stream_sha256": "3b8cace35d76480b7c444e20fa2cebf576cfc36c534dc9b2d572a53a12268e54"
+      },
+      "GlobalTheory.globalArtinReciprocity_holds": {
+        "kind": "thm",
+        "receipt": "historical-receipts/bounded-05.json",
+        "receipt_sha256": "912699131f15cc6243b1d2cd470c13d47536f0dddbabc37c605cf3603152dabf",
+        "stream_sha256": "3b8cace35d76480b7c444e20fa2cebf576cfc36c534dc9b2d572a53a12268e54"
+      },
+      "GlobalTheory.Published.chowFormExists_holds": {
+        "kind": "thm",
+        "receipt": "historical-receipts/bounded-06.json",
+        "receipt_sha256": "c88ab73c9497f326abf43c6c2c78af3f6e0121583dc7fd1f616d67181fb46cd2",
+        "stream_sha256": "3f63075d43b5eb86703b36670027f33541cfe0c00ad03611d09f1a0e2bf6c1e5"
+      },
+      "GlobalTheory.Published.ArithHilbertSamuel.volNef": {
+        "kind": "thm",
+        "receipt": "historical-receipts/bounded-06.json",
+        "receipt_sha256": "c88ab73c9497f326abf43c6c2c78af3f6e0121583dc7fd1f616d67181fb46cd2",
+        "stream_sha256": "3f63075d43b5eb86703b36670027f33541cfe0c00ad03611d09f1a0e2bf6c1e5"
+      },
+      "GlobalTheory.Published.IsolatedNonKltDivisor": {
+        "kind": "def",
+        "receipt": "historical-receipts/bounded-06.json",
+        "receipt_sha256": "c88ab73c9497f326abf43c6c2c78af3f6e0121583dc7fd1f616d67181fb46cd2",
+        "stream_sha256": "3f63075d43b5eb86703b36670027f33541cfe0c00ad03611d09f1a0e2bf6c1e5"
+      },
+      "GlobalTheory.abMulN_holds": {
+        "kind": "thm",
+        "receipt": "historical-receipts/bounded-07.json",
+        "receipt_sha256": "916f79b3ecc208fd4f34a8a2139b7ccf7e47768868b06e32f96b84e04460265a",
+        "stream_sha256": "d5e84b00ba4bfb0e70bac3ef543c1ca80df9ca9f1043fec3f4efce9f317a9b62"
+      },
+      "GlobalTheory.AbLaw.principalPolarisation_unique_section": {
+        "kind": "thm",
+        "receipt": "historical-receipts/bounded-07.json",
+        "receipt_sha256": "916f79b3ecc208fd4f34a8a2139b7ccf7e47768868b06e32f96b84e04460265a",
+        "stream_sha256": "d5e84b00ba4bfb0e70bac3ef543c1ca80df9ca9f1043fec3f4efce9f317a9b62"
+      },
+      "GlobalTheory.Published.NadelVanishingPair": {
+        "kind": "def",
+        "receipt": "bounded-08-comparison.json",
+        "receipt_sha256": "b05ee6d117b74141688df7c5aa719424fd41d62f177e4797d3839f7ef78da248",
+        "stream_sha256": "b026927269cf2de68a403d80806730d7d04bc37eefb62abf4550ead747585eba"
+      },
+      "GlobalTheory.Published.CycleHeights.heightProjection": {
+        "kind": "thm",
+        "receipt": "bounded-08-comparison.json",
+        "receipt_sha256": "b05ee6d117b74141688df7c5aa719424fd41d62f177e4797d3839f7ef78da248",
+        "stream_sha256": "b026927269cf2de68a403d80806730d7d04bc37eefb62abf4550ead747585eba"
+      },
+      "GlobalTheory.Published.serreHolomorphicSections_holds": {
+        "kind": "thm",
+        "receipt": "bounded-08-comparison.json",
+        "receipt_sha256": "b05ee6d117b74141688df7c5aa719424fd41d62f177e4797d3839f7ef78da248",
+        "stream_sha256": "b026927269cf2de68a403d80806730d7d04bc37eefb62abf4550ead747585eba"
+      },
+      "GlobalTheory.l2ExtensionLogCanonical'": {
+        "kind": "thm",
+        "receipt": "group.log",
+        "receipt_sha256": "075b281fb9d0c1a9196f82812dc3f7588dbf0fb7533561f0d1be3ff66fa386fe",
+        "stream_sha256": "cdbc07566455ea22bdc464db6dc0efed8a9b4a675213305ed527ae763e92705a"
+      },
+      "UpperTheory.Lit.linnik": {
+        "kind": "thm",
+        "receipt": "linnik-pilot-comparison.json",
+        "receipt_sha256": "4d8f7e478a5e3c4c8fc17a944ebd4ecca285c0e4f3fab5236ede0df5c691113b",
+        "stream_sha256": "c12f5a331819683dba47332e7fef1a04571cc673f15d3862269d61006dd24d69"
+      }
+    }
+  },
+  "terminal_acceptance": {
+    "leanchecker": true,
+    "con-ron --verified": true
+  }
+}

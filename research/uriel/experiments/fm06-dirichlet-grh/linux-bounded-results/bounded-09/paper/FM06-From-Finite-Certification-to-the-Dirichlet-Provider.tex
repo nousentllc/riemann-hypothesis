@@ -1,0 +1,1495 @@
+\documentclass[12pt,oneside]{article}
+\usepackage[paperwidth=7.2in,paperheight=9.5in,inner=.83in,outer=.82in,top=.79in,bottom=.76in,headheight=15pt,headsep=.24in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,array,booktabs,tabularx,fancyhdr,xcolor,microtype}
+\PassOptionsToPackage{obeyspaces,spaces}{url}
+\usepackage{xurl}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={From Finite Certification to the Dirichlet Provider},pdfauthor={Justin Candler, independent researcher, Nous Enterprises},pdfsubject={FM-06 Dirichlet GRH consequence closure}}
+\definecolor{ink}{HTML}{142B3B}
+\definecolor{accent}{HTML}{136975}
+\linespread{1.105}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.76em}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.17}
+\setlength{\emergencystretch}{3em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily FM-06\enspace / \enspace DIRICHLET GRH}
+\fancyhead[R]{\footnotesize\sffamily \leftmark}
+\fancyfoot[L]{\footnotesize\sffamily Nous Enterprises\enspace · \enspace Technical report}
+\fancyfoot[R]{\sffamily\small\thepage}
+\newcommand{\topic}[2]{\clearpage\markboth{#1}{}\refstepcounter{section}\phantomsection\addcontentsline{toc}{section}{\protect\numberline{\thesection}#2}{\small\sffamily\color{accent}#1\par}\vspace{.18em}{\raggedright\LARGE\sffamily\bfseries\color{ink}\thesection\enspace #2\par}\vspace{.30em}}
+\newcommand{\src}[1]{\par\smallskip{\footnotesize\color{accent}\sffamily Evidence\enspace\textnormal{#1}\par}}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\newcommand{\U}{G_q}
+\newcommand{\Ax}{\ensuremath{\mathsf{A}_{\mathrm{Lean}}}}
+\newcommand{\good}{\operatorname{Good2}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\LLS}{\textsc{lls}}
+\newenvironment{measures}{\par\smallskip\begingroup\small\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.30\linewidth}>{\raggedright\arraybackslash}p{.64\linewidth}@{}}\toprule}{\bottomrule\end{tabular}\endgroup\par\smallskip}
+\newcommand{\rowv}[2]{#1 & #2\\}
+\pdfvariable suppressoptionalinfo 512
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{.43in}
+{\Large\sffamily\color{accent}Mathematics and Formal Systems\par}
+\vspace{.52in}
+{\Huge\bfseries\raggedright From Finite Certification to the Dirichlet Provider\par}
+\vspace{.19in}
+{\Large\raggedright Provider dependencies and nine measured Linux replays\par}
+\vspace{.17in}
+{\centering\includegraphics[width=1.72in,height=.92in,keepaspectratio]{Nous Black.png}\par}
+\vfill
+{\large Justin Candler\\Independent researcher, Nous Enterprises\par}
+\vspace{.14in}
+Justin Candler directed this investigation. Uriel (OpenAI Codex) conducted the dependency and replay experiments and assisted with the manuscript. The companion study incorporates Claude's previously supplied low-range Lean certificate.\par
+\vspace{.18in}
+
+Bounded group 09 edition · 2 December 2026
+\end{titlepage}
+\pagenumbering{roman}\hypersetup{pageanchor=true}\markboth{Reader's guide}{}
+{\Large\sffamily\bfseries Abstract\par}
+The conditional Bach subgroup bound and its Miller consequence already have independently replayed finite certificates. They take Dirichlet $L$-function nonvanishing as a premise. We investigated the separately pinned Lean development that supplies a candidate proof of this premise. We recovered the exact archive at the first failed import and found the theorem's stored value. Tracing its local value references identified 25 declarations whose candidate owner closures each contain at most 500 project modules. Lean resolved all 25 selected names and printed exactly the three standard axioms for each.
+
+For two theorem owners, compiling from the repository root reproduced the exact cached theorem types, proof terms and all six compiled file parts. The stock wrapper still requires a much larger development. Its main import reaches 149,395 provider modules. A stratified sample of 384 archives yields an estimated 70.80 GiB of expanded Lean objects. We report the sampling model, storage controls, and the boundary between dependency evidence and end-to-end replay. A complete independent replay of the provider and the discharged wrapper remains open.
+
+The ninth Linux replay verifies the weighted extension theorem for data on a finite common zero set. Both checkers accepted the stream, and verified con-ron counted 65,336 declarations. Including the separate Linnik pilot, checker receipts cover all 25 selected names across the bounded streams. The following 37 sections reproduce the preceding finite-certification study, with continuous numbering and an explicit historical label. Its separately issued edition preserves the original pages and receipts.
+
+\clearpage
+\makeatletter
+\renewcommand{\l@section}[2]{\addvspace{.36em}\@dottedtocline{1}{0em}{2.4em}{#1}{#2}}
+\makeatother
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\pagenumbering{arabic}
+\fancyfoot[L]{\footnotesize\sffamily FM-06\enspace · \enspace Provider investigation}
+\topic{Dirichlet nonvanishing}{Which mathematical premise remains?}
+
+Let $N$ be a positive integer, $\chi$ a complex Dirichlet character modulo $N$, and $s$ a complex number. Write $P$ for the following proposition, using the $L$-function and principal character of the pinned formal library:
+\[
+  \Re(s)>\tfrac12\ \land\ (\chi\ne 1\ \lor\ s\ne1)
+  \quad\Longrightarrow\quad L(s,\chi)\ne0 ,
+\]
+universally quantified over $N,\chi,s$. The strict boundary matters. The condition at $s=1$ removes the principal character's pole from the assertion. A statement restricted to primitive characters, or to zeros inside the critical strip, would require its own bridge to this interface.
+
+Two earlier certificates have types of the form $P\to B_2$ and $P\to M_2$, where $B_2$ is the pinned subgroup bound with a unit witness and $M_2$ is the corresponding Miller statement. Both certificates already passed two export checkers with precisely \code{propext}, \code{Classical.choice}, and \code{Quot.sound} in their serialized closure. The premise is a parameter in each function type. Its absence from an axiom inventory follows directly from that role.
+
+Here the object of study is a term $p:P$ in the separately pinned provider. Establishing its full proof and applying the two functions to it would supply a different pair of declarations, with types $B_2$ and $M_2$. The original library wrapper applies its own earlier conditional declarations. Those use the original finite computations. The two applications therefore require separate axiom readbacks, even where their conclusions coincide.
+
+\src{Provider \code{Statements.lean}, consumer \code{Erdos985.Statement}, pinned LLS \code{Unconditional/LLSUnconditional.lean}, and conditional export in the companion study.}
+
+\topic{Provenance}{Matching source and compiled input}
+
+The Dirichlet provider contains 149,396 Lean source files at Git revision \code{507a75d91d131d627b380df4e32f6e9fb21dd067}. Lean's import parser reaches 149,395 project modules from \code{Main}. It leaves out the separately distributed challenge specification. The previous study matched all source files against their Git blobs. Its independent comparison of the immutable cache map recovered the same 149,395 module names.
+
+The cache index names a different commit, \code{2e43e1406f4398c615e1e527eeb3334600726cc4}. Its source tree and build inputs agree with the requested revision \cite{provider}. The source tree, Lake manifest, Lake configuration, and toolchain together identify the inputs. The provider's Lean version is 4.36.0, compiler commit \code{611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9}. The consumer remains fixed at \code{649ccd812871bba1c41e7a9783ac267d4bdce574}.
+
+Each restored object starts with a module name selected from the immutable manifest. The experiment checks the archive SHA-256 before invoking the pinned extraction tool. It records hashes and sizes for the separate public, server, and private Lean objects whenever present. Intermediate-representation files are counted separately. This sequence lets a reader distinguish a mismatched download, a different representation of the same files, and an actual disagreement about a proof. The cryptographic checks establish file identity. A kernel replay determines the disposition of a mathematical declaration.
+
+\src{Provider input inventory, compressed manifest, Git-source comparison, \code{provider_restore.py}, and per-archive measurements.}
+
+\topic{Compiler experiment}{Moving the first failing import}
+
+We ran the pinned compiler on the original LLS wrapper. The source, compiler, compiled LLS library, and previously built class-number module were held fixed. A search directory contained only the provider modules supplied at that stage. Empty top-level namespace directories resolved Lean's name lookup to a specific missing file. They contained no declarations. The result of interest was the first missing module reported by the same compiler invocation.
+
+\begin{measures}
+\rowv{Provider modules supplied}{First missing module (name suffix)}
+\midrule
+\rowv{4}{\code{EveryCharacterOfLiteratureOfVWin}}
+\rowv{5}{\code{AdelicAnalysis.Imports}}
+\rowv{2,625}{\code{PadicCyclotomicFields.GcohTop}}
+\end{measures}
+
+The fifth archive was exactly 490,474 bytes. Its digest matched the manifest. Supplying it moved the failure into its own imports. We then restored the complete 2,620-module project closure of the newly reported child. On the next invocation the compiler advanced into another branch. Each of the three runs exited with status 1 during dependency loading. This gives a reproducible diagnosis of the first missing input under three controlled configurations.
+
+A continuation supplied 25,786 modules. Its next missing module, \code{VolGeOfHilbertSamuel}, has a 16,623-module project closure of which 2,448 were still absent. These counts measure standard imports under the stated search path.
+
+\src{Original wrapper SHA-256 \code{d0455ece9203cc5f868669a53d47302a2b2dbb8f376758f36ce3473f17920693}, ordered wrapper diagnostics, and restored-input manifests.}
+
+\topic{Dependency analysis}{Where the stored proof goes}
+
+The provider's public name for $p$ is \code{LFunction_ne_zero_of_half_lt_re}. Reading its stored value in the prior study found one directly used constant, \code{UpperTheory.FinalTheorems.everyCharacter}. Following the recorded proof-body references into the row construction reaches \code{UpperTheory.LiteratureTheorems.every_character_of_literature_of_vWin}. Its declaring file contains 614,479 source bytes and directly imports 5,308 distinct project modules. Its recursive project import closure contains 127,550 modules including the declaring file itself.
+
+Lean's module reader finds the type in the public and server parts. The private part contains its value. The type mentions three constants. The value mentions 28 distinct constants directly, including conjunction projections and several locally named results. We traversed value references inside this particular object, beginning at the theorem. The traversal reached 199 of its 204 distinct stored declarations and encountered 224 distinct names outside the object. Names outside include both mathematical declarations and language-level constituents.
+
+The source graph determines what a standard import must load. The value traversal shows which stored names appear as constants in a term, up to the explicit stopping rule at the module boundary. A value reference can point to a proposition definition, an instance, a projection, or a theorem with arguments. An exact path is evidence of syntactic use. A transitive axiom inventory and the mathematical interpretation of each named declaration require further examination.
+
+\src{Stock module reader \code{ReadModule.lean}, three-part readback, transitive local value-name catalog, and source import graph.}
+
+\topic{Branch selection}{Choosing tractable declarations}
+
+Starting with the 224 names encountered outside the restored object, we searched pinned sources for plausible owners. The search used declaration syntax and short names, excluded routine constructors, and intersected candidate owners with the object's direct project imports. This produced 263 name--owner pairs. Matching the last component of a name is a discovery procedure. The formal names displayed by Lean and the module in which each resides provide stronger checks of the association.
+
+For the branch experiment we selected names having a unique textual source candidate and an owner whose transitive project import closure contains at most 500 modules. There were 25 names and 23 distinct candidate owner modules. The largest selected closure contains 491 project modules and the smallest 11. The union contains 2,795 modules. This overlap permits one combined harness to import the branches and query their exact types and axiom readbacks.
+
+One recorded path runs from the literature theorem through \code{published_results_first} and \code{logDerivOne} to \code{GlobalTheory.LogDerOneProof.logDerOne_holds}. A second runs through the arithmetic collection and its local vanishing argument to \code{GlobalTheory.Published.NadelVanishingPair}. The latter declaration itself has type \code{Prop}. A definition naming a proposition leaves the question of its inhabitation open. Both examples preserve real links in the compiled term, and their different types determine what a successful replay can establish.
+
+\src{\code{locate_frontier.py}, branch-owner table, the individual value paths, and the Lean readback for the 25 requested names.}
+
+\topic{Statement audit}{Two mathematical branches in the formal source}
+
+The stored-object audit confirmed the fully qualified names in their actual owners. Across 23 owner modules it found 23 theorem declarations and two definitions of propositions. The distinct paths from the recovered local theorem to the 25 endpoints comprise 54 ordered value-reference edges. Some value subexpressions are themselves types. Thus even an exact edge can denote use of a proposition in a proof term without asserting it as an independent lemma.
+
+Consider \code{GlobalTheory.LogDerOneProof.logDerOne_holds}. Its result is the source proposition \code{LogDerOne}. This requires a real constant $C$ such that, for each $q>1$ and primitive complex Dirichlet character $\chi$ modulo $q$,
+\[
+  \left\| \frac{L'(1,\chi)}{L(1,\chi)} -
+     Z_\chi \right\| \le C\log(3q).
+\]
+Here $Z_\chi$ is specifically the stored expression \code{zsum} applied to $\chi$, $0$, $1$, and $\rho\mapsto1/(1-\rho)$. This local identification leaves the package's conventions for the zero sum intact.
+
+For \code{UpperTheory.Lit.linnik}, the result is the proposition \code{GlobalTheory.Published.Linnik}. It requires positive real constants $C,L$ such that, for all positive coprime integers $a,q$, the infimum of the primes $p\equiv a\bmod q$ is at most $Cq^L$. The source also states the equivalent formulation asserting the existence of such a bounded prime and proves nonemptiness in the coprime case. These examples explain what two selected declarations say. The other 23 retain exactly the quantified arguments in their own type readbacks.
+
+\src{Owner and proof-edge audit, exact source blobs for \code{LogDerOne} (line 16) and \code{Linnik} (line 13), and the selected theorem readbacks.}
+
+\topic{Interrupted experiment}{What did the second export actually reproduce?}
+
+The two attempts used the same compiled Lean harness and requested the same 25 declarations in the same order. The second attempt reached exactly the byte count of its predecessor. After the workstation restarted, we compared both files. Their common SHA-256 covered all 2,417,868,800 saved bytes. Each file contained 24 complete named declaration records and ended 42 bytes into another record. The final requested theorem, Linnik's, had no complete record. Neither exporter left a terminal success status.
+
+Shortly before the restart, a one-second sample recorded the exporter worker in Lean's reference-release routine in 44 of 47 observations. The other three observations reached the allocator's free routine. This identifies activity during the sample. It gives neither a bound on time to completion nor a cause for the restart.
+
+The original wrapper experiment was also interrupted. All 2,448 archives identified by the preceding ordinary-file diagnostic had been recovered against the pinned cache manifest. The new wrapper process left an empty output log. Archive recovery and successful elaboration of the consumer have separate evidentiary requirements.
+
+\src{Saved-stream index, restart observation, extraction manifest and byte-identical partial-export digests.}
+
+\topic{Bounded verification}{How can a smaller export preserve the claim?}
+
+The first three selected theorem bodies ended at byte 687,122,739 of the interrupted stream. Copying through that position retains a sequence of complete declarations together with their preceding dependencies. We checked the copied bytes against the original and independently required the three exact names, declaration kinds, types and value identifiers. The requested names include the logarithmic-derivative theorem and two metaplectic representation statements. The earlier two-theorem export overlaps at the logarithmic-derivative theorem.
+
+Stock Lean accepted the smaller stream in 173.213 seconds. Verified con-ron accepted it in 89.017 seconds. The complete axiom set again comprised propositional extensionality, classical choice and quotient soundness.
+
+We assigned the other 22 names to ten disjoint groups. Each has at most three specified roots and at most 500 provider modules in the union of their source imports. Common Mathlib dependencies remain present in multiple exports. We therefore count verified names by set union. Each verdict applies to the independently audited file given to its checker. The provider's final nonvanishing conclusion requires a separate proof. These bounded experiments preserve a useful intermediate result if the host stops during a later group.
+
+\src{Frozen provider groups, named-record inventory, three-root stream audit, and separate checker receipts.}
+
+\topic{Source reconstruction}{Recompiling two theorem owners}
+
+We rebuilt the owners of the logarithmic-derivative and least-prime theorems from their original sources. We checked both files against their Git blob identities and compiled them in a fresh directory using the pinned project options. Their dependencies came from verified archive objects. Each owner's own module lay outside the transitive closure of its imports. An earlier attempt stopped after a nested pretty-printer option was serialized as a dictionary. The measured run used the project's dotted option name.
+
+For each target, we read the theorem from its rebuilt object and the cached object. We compared its name, universe parameters, type, and proof. Strict expression equality includes binder names and annotations. We also tested alpha-equivalence. Comparing the type from one object with the proof from the other gave a negative control, which returned false in both cases.
+
+The two owners compiled in 123.005 and 160.128 wall seconds, respectively. For both targets the universe parameters and complete type expressions matched. Both pairs of proof expressions differed even under alpha-equivalence. Across the two owners, 0 of six file-part hashes matched.
+
+A changed proof expression can still inhabit the same type. Independent comparison of the fresh and cached closures requires each to be exported and submitted to the checkers.
+
+\src{Exact owner sources, \code{rebuild_two_owners.py}, \code{CompareTheorem.lean}, component hashes and expression comparisons.}
+
+\topic{Proof identity}{Private names and the source-root control}
+
+The first source build reproduced the two public theorem types, while its proof expressions differed from the archived terms. We compared their sets of referenced constants, then walked paired expressions to locate the first subexpression that differed under alpha-equivalence. In the logarithmic-derivative pair, each term used 375 distinct named constants. Three appeared only in the cached term and three only in the rebuilt term. In the least-prime pair each used 193 and the corresponding counts were two and two.
+
+In each pair the first divergence was a reference to a generated private proof helper. The cached name began with \code{_private.src.Development}, whereas the first reconstructed name began with \code{_private.Development}. Alpha-renaming bound variables does not identify differently named global constants. This gave a specific perturbation to test. We held the two sources, imports, toolchain and listed compilation options fixed while changing the source root used for module naming from the source directory to the repository directory.
+
+Using the repository as source root reproduced the exact cached types and proof expressions for both theorems. All six file-part digests matched. The controlled naming change therefore accounts for the observed discrepancy in these two owners.
+
+A separate export selected the first reconstructed pair of proof terms. Both checkers accepted its 731,120,730-byte stream under the three standard axioms. Lean took 386.735 wall seconds. Verified con-ron accepted 80,338 declarations in 359.656 seconds.
+
+\src{Term-shape comparison, first-divergence paths and constant inventories, source-root reconstruction control, and separate fresh-owner replay receipts.}
+
+\topic{Kernel evidence}{Reading the selected declarations}
+
+The harness imports the selected owner modules. For each fully qualified name it asks Lean for both its type and its transitive axiom list. All 25 names resolved. In the recorded run each axiom list contained exactly the three standard Lean axioms. The harness completed in 301.670 wall seconds. The child process used 6.338 user and 49.287 system CPU seconds and reached 1,834,614,784 bytes of resident memory. These timings describe this invocation on a shared workstation. An earlier timing wrapper could not read a host clock setting. The measured run recovered child usage from the operating system when the process exited.
+
+The result has to be read at the granularity of a declaration. For example, \code{grothendieckDeformation_of_lifting} takes premises for Abelian de Rham theory and lifting theory. A projection such as \code{ArithHilbertSamuel.volNef} takes a record of hypotheses. Five selected theorem signatures have explicit hypotheses. Their types retain these arguments. The proposition definitions selected in the same run exercise another part of the exporter. Both have a defining expression and a type identifier. Reading that expression back makes it possible to check the declared proposition without crediting the experiment with a proof that it holds.
+
+The Lean import and type readback establish the first checkpoint. At the cutoff for this edition, the paired export checkers have no joint terminal verdict for the selected roots. Acceptance requires independent readings of the exact exported types and values, a full axiom scan, and successful termination of each checker on the identical bytes.
+
+\src{Branch harness, root-by-root type and axiom output, command receipts, and statement-level export dispositions.}
+
+
+\topic{Measurement control}{Can both kernels accept an incomplete target list?}
+
+We used the same pinned toolchain to compile two elementary implications. The first returns its given proof of \(p\). The second takes proofs of \(p\) and \(q\) and returns the first. The exporter received the two fully qualified theorem names in that order. Both proof bodies use ordinary bound variables and introduce no axioms. Their simplicity lets us change the boundary of a short stream while holding its proof terms fixed.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+Stream boundary & Bytes & Lean exit & con-ron exit\\
+\midrule
+Both named proofs & 1,535 & 0 & 0\\
+After the first proof & 772 & 0 & 0\\
+Within the final record & 1,530 & 1 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Both kernels accepted the full export. We next retained the exact bytes through the first complete theorem record. Both kernels again exited successfully and printed their acceptance messages. The independent scan for the two requested names identified the absent second proof. Finally, we removed five bytes from the original stream, cutting inside the final theorem record. Lean and con-ron terminated with different nonzero statuses. The root scanner encountered a malformed declaration.
+
+These controls distinguish three observations available to a researcher. A checker can validate every declaration supplied to it. A parser can detect a damaged record. Comparing the declared names and their proof bodies against the experiment's requested list detects a complete, well-formed prefix that omits a target. We retain the requested list, the serialized type and value references, and both terminal checker records for the provider study.
+
+\src{Original two-theorem Lean control, all three byte streams, and six checker receipts in the reproduction package.}
+
+\topic{Sampling design}{How much space would an import require?}
+
+The full provider contains enough modules for storage to affect experimental design. We stratified the 149,395 modules in the \code{Main} closure by $h=\lfloor\log_2(s)\rfloor$, where $s$ is the module's source size in bytes. Within each stratum, a SHA-256 rank derived from a fixed seed, the provider revision, and the full module name determined the sample. We selected up to 32 per stratum. The design sampled all members of five small strata and 32 members of each of the other ten. The 384 unique selected archives totalled 43,876,033 bytes.
+
+Let $N_h$ and $n_h$ be the population and sample counts. For any measured size $y$, the estimate of the total and the associated finite-population variance estimate are
+\[
+ \widehat{T}=\sum_h N_h\bar y_h,\qquad
+ \widehat{V}=\sum_h N_h^2\,(1-n_h/N_h)\,s_h^2/n_h .
+\]
+Here $s_h^2$ denotes the within-stratum sample variance. The standard error is $\sqrt{\widehat{V}}$, interpreting hash ranks as exchangeable within strata. A census stratum contributes zero sampling variance.
+
+Compression is measured on the same modules and files as expansion. The shared sample removes an avoidable source of variation between representations. Neither the measurement nor its reported standard error covers directory metadata, copy-on-write allocation, other users of the disk, scratch space for export, or memory pressure. An unmeasured full run may also have costs unrelated to total artifact bytes.
+
+\src{Frozen sampling plan, provider source and import-header digests, sample-level measurements, and \code{estimate_storage.py}.}
+
+\topic{Resource results}{Archive bytes and working bytes}
+
+The first recovered archive contains 490,474 bytes. Extraction produced 966,384 bytes of Lean objects, including the 86,672-byte private part that contains the proof. All restored files together occupied 6,462,019 logical bytes.
+
+The table gives estimated totals and standard errors in GiB, each equal to $2^{30}$ bytes.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Representation & Estimated GiB & SE (GiB)\\\midrule
+Downloaded archives & 3.99 & 0.13\\
+Lean object parts & 70.80 & 3.37\\
+Lean parts and IR & 71.30 & 3.37\\
+All restored files & 76.16 & 3.42\\
+LZFSE per-file payload & 24.40 & 1.13\\
+LZMA per-file payload & 18.67 & 0.84\\
+\bottomrule\end{tabular}\end{center}
+
+\noindent The totals represent alternative layouts. During extraction a compressed archive can coexist with its expanded files. The per-file estimates retain the shorter representation whenever compression increases a file's size.
+
+A compressed read-only volume stored 18,340 verified files for one closure of 2,620 project modules. The 1,540,181,595-byte directory occupied 514,313,027 bytes as an image. Lean imported the child in 289.298 wall seconds from expanded files and 1,048.852 from the image. The workstation had 25.25 GiB available at a separate observation. The control establishes an operating method for this branch. Its full-provider peak remains unmeasured.
+
+\src{Stratified size estimates and compressed-volume import receipts.}
+
+
+\topic{Storage control}{When a successful copy loses the proof bytes}
+
+Our earlier disk-image experiment stored an entire import branch inside a read-only volume. For the next branch we tested compression at the level of individual files on APFS. Lean can continue to open the usual object paths if the operating system presents the original logical bytes. The experimental question was whether this approach both saved allocated blocks and preserved the objects Lean reads.
+
+We selected the largest proof-object total in the original stratified sample and tested its private object part. A default copy with compression requested returned success, preserved its digest and reported the same allocated-block count as the source. In a restricted execution environment, explicitly disabling cloning also returned success. That destination had compression attributes, but its ordinary data read as an empty file. Its SHA-256 was the digest of the empty byte sequence. The source remained available and intact.
+
+Repeating the no-clone operation on the host produced a readable compressed file. All 33,195,496 original bytes matched. We then restored the two previously studied theorem-owner archives into paired expanded and compressed locations. All 16 files matched. Pinned Lean read the stored declaration tables from each pair of owner objects and produced identical output digests for both owners.
+
+The installation procedure therefore compares relative filenames, byte lengths, and the SHA-256 of every logical file before making a new directory available to the wrapper. It records file-system allocation separately. An exit status, a compression flag and a matching filename were each insufficient to establish the property required by Lean.
+
+\src{Three single-file copy controls, paired theorem-owner inventories, and stored-declaration readbacks.}
+
+
+\topic{Wrapper continuation}{The measured cost of the next import}
+
+The unchanged wrapper first advanced from 12,126 supplied project modules to 16,870 after recovery of the semiabelian extension branch. Its next failure identified a vanishing theorem. Supplying that closure added 660 modules and exposed the join theorem as the next missing import. The union operation defining the next workload removed modules already supplied to this exact wrapper invocation.
+
+The join required 8,256 additional modules. The cache already contained 94. We paired the files from the remaining 8,162 archives. Every one of their 65,296 files matched by length and SHA-256. Allocated file blocks fell from 5.359 to 2.313 GiB, a measured reduction of 56.8\%. The allocation comparison uses the same files before and after installation. Each sum uses 512 bytes per block as reported by the operating system. Directory metadata, downloaded archives, other processes, and swap occupy additional space. A subset of small files remained uncompressed. Their measured blocks contribute to both totals.
+
+The case differs from the earlier stratified survey. The survey estimated a population total from selected source-size strata. Here the target was one concrete branch selected by a real compiler diagnostic. We recorded every new archive and compared all of its extracted files. The result measures the cost of that branch in the observed cache state. Its reduction factor cannot be applied directly to the full provider.
+
+The wrapper result is recorded separately from installation. A compact object with matching bytes resolves one storage question. The next stock import determines how far Lean traverses those files and identifies its next missing module, if any.
+
+\src{Pinned graph, preceding wrapper diagnostics, complete paired file inventory, storage summary, and wrapper log.}
+
+
+\topic{Compiler control}{What happened when Lean opened the larger branch?}
+
+The first import ended before Lean printed a diagnostic. The host recorded a bus error in the pinned executable. Its binary identifier and launch time matched the wrapper run. The original driver expected a missing-module diagnostic and failed to save a child status. We recorded that status directly in both subsequent runs.
+
+We held the modules, logical contents, LLS library, wrapper and command fixed. We expanded each compressed file, checked its length and digest, and hard-linked the remaining files. We ran Lean on the expanded directory first.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{lrrX}
+\toprule
+Input & Wall s & Exit & Observation\\
+\midrule
+Expanded files & 111.2 & 1 & Missing module \code{VolGeOfHilbertSamuel}\\
+Compact files & 249.2 & 1 & System-wide open-file error\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Both runs used 25,786 modules. Their order left cache residency and memory demand uncontrolled. Samples of the Lean children counted 7 to 8 open descriptors. These samples omit memory mappings and the host-wide peak. The original wrapper theorem still awaits verification.
+
+\src{Matched overlay inventory, process exit and timing receipts, normalized diagnostics, and the initial macOS termination observation.}
+
+\topic{Operating conditions}{Memory, disk, and open-file limits}
+
+The work ran on an arm64 Darwin host with 25,769,803,776 bytes (24 GiB) of physical memory. At one recorded observation the filesystem offered 27,115,520,000 bytes (25.25 GiB) to the caller. The sampled conventional expansion of the provider's Lean object parts alone was about 70.8 GiB. That comparison rules out planning an ordinary complete expanded copy on the basis of the observed free space. The per-file LZMA estimate is 18.67 GiB (standard error 0.84 GiB). Comparing this payload with the disk snapshot leaves 6.58 GiB before filesystem overhead, extraction, proof export, and any swap. LZMA was measured as individually compressed buffers. The mounted-volume experiment used Apple's LZFSE format (ULFO).
+
+The upstream wrapper's launch script attempts to raise the soft descriptor limit to the hard limit. It warns about limits below one million. Our process reported a soft limit of 1,048,575 while the Darwin kernel exposed 92,160 as \code{kern.maxfilesperproc}. These observations come from different interfaces. Neither value measures how many handles this exact wrapper would keep open at peak. The discrepancy warrants a direct peak-handle observation on a host capable of loading the entire import. The failed imports recorded here identify absent files. They did not return an exhaustion-of-descriptors diagnostic.
+
+For a larger run, the storage available for archives, expanded objects or a mounted image, the exported stream, and checker scratch data must be budgeted together. We would measure peak resident memory and available space serially across import, export and each checker. Consecutive observations on a shared machine are not independent timing trials.
+
+\src{Host resource observation, upstream \code{scripts/check-unconditional.sh}, sampling estimates, and exact wrapper diagnostics.}
+
+
+\topic{Linux replay}{Replaying two named theorems on Linux}
+Could an independent Linux runner reproduce the Mac result from public pinned inputs? We selected the same two declarations, in the original order, from provider commit \code{507a75d91d131d627b380df4e32f6e9fb21dd067}. The first has type \code{GlobalTheory.Mem.An.LogDerOne}. The second has type \code{GlobalTheory.Published.Linnik}. The selection covers 492 provider source modules. The dependency manifest also fixes the Mathlib revision. Both hosts compiled the two defining files from source against compiled imports, using the same Lean compiler commit.
+
+The Linux run compared the complete type and axiom readback with the Mac log, exported the two names together and located each theorem's type and proof identifiers in the stream. The stock Lean checker and verified con-ron each accepted it. Con-ron counted 80,338 declarations. Both roots depend on \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The export contained exactly the same bytes on both platforms. Its length was 731,120,730 bytes. The matching SHA-256 digest binds both named roots, their types and proof terms, and every serialized dependency.
+
+The source files and dependency versions fix the mathematical comparison. Host-specific binary hashes identify the executables used in each run. These two declarations test the replay procedure. A full verification of the provider and its linked Bach and Miller consumers still requires the remaining imports and their proofs.
+\src{\href{https://github.com/nousentllc/riemann-hypothesis/actions/runs/46985702343/job/143838678955}{GitHub Linux job and terminal verdicts}. The machine-readable comparison records the stream hashes, both named roots and the Mac receipts.}
+
+\topic{Resource comparison}{Time and memory by stage}
+Each row reports one execution on each host. Seconds are elapsed wall time. Memory is the maximum resident set of the timed child process, expressed in GiB. The Linux driver converted the kernel's KiB units to bytes before comparison. The checkers ran successively on the same saved export. Con-ron used two jobs on both platforms.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+& \multicolumn{2}{c}{Wall seconds} & \multicolumn{2}{c}{Peak GiB}\\
+& Mac & Linux & Mac & Linux\\\midrule
+First source file & 123.00 & 3.50 & 1.61 & 4.93 \\
+Second source file & 160.13 & 6.51 & 1.65 & 5.15 \\
+Readback & 283.05 & 3.00 & 1.83 & 7.23 \\
+Export & 625.50 & 34.28 & 1.90 & 7.87 \\
+Lean checker & 386.74 & 145.40 & 0.82 & 1.34 \\
+Verified con-ron & 359.66 & 92.08 & 1.09 & 1.89 \\
+\bottomrule\end{tabular}\end{center}
+
+The ratio of Mac to Linux elapsed time for the export and both checkers together was 5.05. Acquisition, cache restoration and monitoring overhead outside those three processes are excluded from this ratio. The Linux job spent 97.86 seconds preparing its inputs. Its driver recorded 387.02 seconds from the start of preparation through both verdicts. The Mac experiment recorded individual stages under its existing workload, so this comparison cannot isolate processor architecture, storage performance or cache warmth. A single replay on each machine establishes a reproducible example and supplies a baseline for testing larger groups.
+\src{Stage receipts in \code{comparison.json}. Each record gives the command, status, CPU time where available, wall time and memory units.}
+
+\topic{Capacity evidence}{What the bounded replay can size}
+The standard Linux runner exposed 4 logical CPUs and 15.61 GiB of RAM. Its working filesystem started with 84.77 GiB available. At the lowest sampled point it had 72.95 GiB available, a reduction of 11.82 GiB. After preparation, the pilot's working directory occupied 10.69 GiB on disk. The filesystem measurement also includes package caches outside that directory and any concurrent changes on the volume.
+
+The inherited soft and hard open-file limits were 65,536 and 65,536 per process. The initial attempt restored all pinned inputs but stopped when the monitor tried to enumerate a process's descriptors. The successful retry recorded restricted access and continued. The runner denied access to the per-process descriptor directory during 6 of the six stages. Counts from those stages are incomplete. The largest observed count was 12. Short-lived descriptors between samples can raise the true peak. The proof commands and immutable research inputs were identical across attempts. The earlier Mac run lacks contemporaneous per-stage descriptor counts and disk sampling, which prevents a matched comparison for those quantities.
+
+The two-root replay establishes a measured working set for this export. The full provider adds over one hundred thousand modules, and its remaining ordinary files alone were projected to require about 56.55 GiB before export scratch. A broader measured export would determine whether peak memory or simultaneous open files increase with the dependency closure. The disk requirement can already be budgeted separately for compiled objects, temporary working space and saved streams.
+\src{\code{comparison.json}, the first attempt's log, and the dated provider restore projection. The workflow uses the standard Ubuntu 24.04 x86-64 runner.}
+
+\topic{Group selection}{What the Hasse, Landherr and Kudla replay establishes}
+The frozen schedule placed three theorems in its second bounded group. The first yields \code{GlobalTheory.Published.HasseNormSt}. Its defining file treats the square case separately. In the remaining case it chooses a finite set of places and applies a global norm criterion to a unit satisfying the local conditions. The second theorem yields the conjunction \code{GlobalTheory.Published.Landherr} and \code{GlobalTheory.Published.LandherrSt}. Both components apply a previously formalized implication to the first theorem. Rebuilding the Hasse file before the Landherr file preserves that dependency.
+
+The third target yields \code{GlobalTheory.Published.KudlaSplittingSplitUnitary}. Its proof constructs a representation and draws on separate lemmas for smoothness, intertwining and preservation of the relevant function space. The source manifests count 122, 157 and 255 reachable provider modules for the three targets. Counting their union once gives 410 modules. These counts exclude Lean and Mathlib. The earlier two-theorem pilot required 492 provider modules.
+
+For each target, the Linux job compiled the immutable source file and checked its exact type and axiom readback against the archived Mac text. The joint export contained a theorem record with a proof value for every requested name. Both checkers accepted it. Verified con-ron counted 92,187 declarations. The export's axiom declarations were \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+\src{Frozen selection \code{bounded-02}, immutable owner-file hashes, six lines of type and axiom readback, and the joint stream receipt in \code{comparison.json}.}
+
+
+\topic{Matched comparison}{How the two Linux workloads compare}
+Both GitHub jobs used the same Linux Lean 4.36.0 release archive and produced matching hashes for Lean, its exporter and both checkers. Each exported its named targets together, then ran the stock checker followed by verified con-ron with two jobs. The workloads differ in their mathematical targets. This comparison therefore describes the two recorded jobs. It cannot isolate the effect of adding a theorem while holding the proof graph fixed.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+& \multicolumn{2}{c}{Wall seconds} & \multicolumn{2}{c}{Peak resident GiB}\\
+& Pilot & Group 02 & Pilot & Group 02\\\midrule
+Readback & 3.00 & 3.25 & 7.23 & 7.15 \\
+Export & 34.28 & 48.54 & 7.87 & 7.78 \\
+Stock checker & 145.40 & 263.98 & 1.34 & 1.40 \\
+Verified con-ron & 92.08 & 139.12 & 1.89 & 2.26 \\
+\bottomrule\end{tabular}\end{center}
+
+The three source compilations took 8.51 seconds in aggregate, compared with 10.01 seconds for two different source files in the pilot. The export and both verification processes took 451.63 seconds together, compared with 271.76 seconds, a ratio of 1.66. The full driver, including dependency preparation and export inspection, took 560.07 seconds against 387.02. All times come from monotonic clocks. The peak memory reported for each stage is the Linux kernel's maximum resident set for the direct child process. The run with 410 provider modules produced 875,069,526 bytes and 92,187 declarations, compared with 731,120,730 bytes and 80,338 declarations for the two-theorem pilot.
+\src{Normalized stage and resource receipts in \code{comparison.json}. The exact commands and terminal verdicts are retained in the archived GitHub logs.}
+
+
+\topic{Capacity and scope}{Disk occupancy, descriptors and the next group}
+The new job started with 84.77 GiB of available disk and reached a sampled minimum of 72.98 GiB. Its high-water increase in occupied space was 11.79 GiB, compared with 11.82 GiB for the pilot. The driver sampled available space on the working volume twice per second. That figure includes caches outside the working directory and any other changes to the same filesystem. The job's largest stage-level resident set was 7.78 GiB, compared with 7.87 GiB for the pilot.
+
+The soft and hard limits were 65,536 and 65,536 descriptors per process. Both runs sampled each timed child every quarter second. Under the pilot rule, sampling stopped after the first access denial for that child. This produced observed maxima of 12 descriptors in this group and 12 in the pilot. The new monitor also counted successful observations after temporary denials. The highest such observation across all stages was 12. Briefly opened files between samples may raise the true peak. File-descriptor counts and memory-mapped pages measure different resources.
+
+At the group 02 checkpoint, the saved prefix and first two scheduled groups covered nine distinct names in the 25-name schedule. The earlier two-theorem pilot separately covered Linnik, bringing the distinct named total with checker evidence to ten. At that checkpoint the next scheduled group, \code{bounded-03}, contained three targets across 348 provider modules. Sizing the full provider still requires measurements beyond these bounded exports, particularly the growth in working storage and the largest individual proof.
+\src{\href{https://github.com/nousentllc/riemann-hypothesis/actions/runs/46988229012/job/143847734627}{Successful Linux verification job}. The accompanying reproducibility archive includes both Linux job logs, the frozen selection, the comparison program, and the editable report.}
+
+
+\topic{Group 03}{Three targets in two source files}
+Group 03 brings together a change-of-coefficients argument and two presentations of a Chebotarev result. The first target, \code{bhattScholze_coeff} in namespace \code{GlobalTheory}, proves an implication. Its premise is the provider's integral Bhatt--Scholze statement. Its conclusion is the corresponding crystalline-lattices statement. The defining proof restricts scalars on a lattice over a finite extension, establishes the required finiteness and spanning properties, and applies the integral input. Kernel acceptance verifies that passage with its premise intact.
+
+The Chebotarev file supplies both remaining declarations. The proof of \code{chebotarevDegreeOne'} constructs a degree-one place outside a specified finite set and checks the Frobenius restriction. In the same file, \code{cheb_holds} obtains the provider's \code{GlobalTheory.TwSys.Cheb} formulation by applying one direction of an equivalence to that result. Their common source was compiled once. The exporter was asked for both names, and the stream audit located separate theorem records with proof values for each.
+
+The two owner closures have 266 and 269 provider modules. They share 187, giving 348 distinct modules before the separate Mathlib and Lean dependencies. The exact type and axiom readbacks for all three targets agreed with the preserved Mac readbacks. Both Linux checkers accepted their joint export, and verified con-ron counted 93,016 declarations.
+\src{Frozen \code{bounded-03} selection, source-file hashes and exact type strings in \code{inputs.json}. The machine-readable comparison gives each root's type and proof-value identifiers.}
+
+
+\topic{Matched Linux runs}{Checker time and resident memory}
+The groups used the same Linux verification driver, release archive, Lean compiler commit and checker binaries. Each job ran on a standard GitHub Ubuntu x86-64 runner with four logical CPUs. The runner image revisions differed: group 02 used 20261129.29.1 and group 03 used 20261122.23.1. The driver restored the pinned dependencies, compiled the owner files, checked the printed statements, exported the requested roots together and audited the stream. It then passed that same file to stock Lean and to verified con-ron with two jobs.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+& \multicolumn{2}{c}{Wall seconds} & \multicolumn{2}{c}{Peak resident GiB}\\
+& Group 02 & Group 03 & Group 02 & Group 03\\\midrule
+Readback & 3.25 & 3.00 & 7.15 & 7.16 \\
+Export & 48.54 & 32.78 & 7.78 & 7.79 \\
+Stock Lean & 263.98 & 224.20 & 1.40 & 1.37 \\
+Verified con-ron & 139.12 & 119.86 & 2.26 & 2.23 \\
+\bottomrule\end{tabular}\end{center}
+
+The two source compilations in group 03 took 25.02 seconds in total. Group 02's three compilations took 8.51 seconds. Setup took 92.11 and 89.07 seconds respectively. The export and both checks together took 376.85 seconds for group 03 and 451.63 for group 02. End to end, the drivers recorded 500.93 and 560.07 seconds. The stream contained 847,680,759 bytes, compared with 875,069,526 bytes for group 02. These are two workloads with different dependency graphs. A change in elapsed time alone cannot identify the cost of a particular lemma or establish a scaling law in the number of source modules.
+\src{The two complete GitHub job logs and the replayable comparison program give stage times in seconds, process memory in bytes and tool identities by SHA-256.}
+
+
+\topic{Capacity and coverage}{What group 03 adds to the provider audit}
+Group 03 began with 84.69 GiB of available disk. The minimum recorded on the working filesystem was 72.88 GiB. The resulting high-water increase in occupied space was 11.81 GiB, compared with 11.79 GiB in group 02. The driver sampled the whole working volume twice per second, including package caches. The largest measured resident set of a single timed child was 7.79 GiB in group 03 and 7.78 GiB in group 02. These measurements describe disk occupancy and process memory separately.
+
+The soft and hard per-process file limits were 65,536 and 65,536 for group 03. In group 02 they were 65,536 and 65,536. The highest observed descriptor counts were 12 and 12, respectively. The driver sampled each timed child at quarter-second intervals. A temporarily inaccessible process directory or a file opened and closed between observations can hide a peak. The comparison records both readable and denied samples for every stage.
+
+All three named declarations use \code{propext}, \code{Classical.choice} and \code{Quot.sound}. At the group 03 checkpoint, the saved prefix and groups 01--03 covered twelve names in the schedule. The independent Linnik replay brought the distinct count to thirteen. The next group contained the single \code{chevalleyUnits'} target. The full provider and its discharged Bach and Miller consumers remain open pending exports and terminal checker receipts for those declarations.
+\src{\href{https://github.com/nousentllc/riemann-hypothesis/actions/runs/46990461192/job/143855752551}{Group 03 GitHub job and verdicts}. \code{comparison.json} binds the resource measurements, stream digest, root identities and prior group receipt.}
+
+
+\topic{Chevalley units}{A single modulus for all units}
+Let \(E\) be a number field with ring of integers \(\mathcal O_E\), and let \(m,b\) be positive integers. The provider's Chevalley units theorem asserts that there exists a positive rational integer \(a\), coprime to \(b\), such that
+\[
+  u\in\mathcal O_E^\times,\qquad u\equiv1\pmod{a\mathcal O_E}
+  \quad\Longrightarrow\quad
+  u=v^m\ \text{for some }v\in\mathcal O_E^\times.
+\]
+One \(a\) works simultaneously for all such \(u\). The power root \(v\) may depend on \(u\). The divisibility test takes place in the ring of integers, while the coprimality of \(a\) and \(b\) is ordinary integer coprimality. For \(m=1\), the proof takes \(a=1\) and uses \(u\) itself for the root. Positivity excludes \(m=0\).
+
+The source handles a prime-power exponent first. It chooses an auxiliary cyclotomic field and a finite Galois extension containing suitable roots of units. For each element of the Galois group it uses the degree-one Chebotarev theorem to select a place away from the auxiliary exponent and \(b\), with a prescribed Frobenius restriction. The product of the selected place norms gives \(a\). The avoidance condition makes this product coprime to \(b\). A unit congruent to one modulo \(a\) satisfies a local condition at every selected place. The proof uses Frobenius fixation and descent to obtain a root in \(E\), then proves that both the root and its inverse are integral.
+\src{Provider revision \code{507a75d91d13}. The statement and proof are separate source files. The reproducibility archive lists both Git objects, SHA-256 digests and permanent links in \code{source-links.json}.}
+
+
+\topic{Proof composition}{How Chebotarev enters the replay}
+For coprime positive exponents \(m_1,m_2\), the proof multiplies their two admissible moduli. A unit congruent to one modulo the product then has representations \(u=v_1^{m_1}=v_2^{m_2}\). Choose integers \(s,t\) with \(m_1s+m_2t=1\). Because the unit group is abelian, the element \(v_2^s v_1^t\) raised to \(m_1m_2\) equals \(u^{m_1s+m_2t}=u\). The existing prime-power case and induction on the exponent establish the general assertion.
+
+The formal target is \code{GlobalTheory.Published.chevalleyUnits'}. Its printed type names the proposition \code{GlobalTheory.Published.ChevalleyUnits}. We inspected the definition of this proposition to determine the quantifier order and the ring in the congruence condition. The proof source explicitly invokes \code{chebotarevDegreeOne'}, a root previously checked in group 03. Of the 277 provider modules in group 04, 269 have identical archive records in group 03. Eight are unique to group 04 in this comparison, and 79 are unique to group 03. These counts describe provider imports before including Lean and Mathlib.
+
+The Linux runner restored the group's pinned archives, rebuilt the theorem owner and exported the Chevalley root. The proof stream contained 88,661 declarations according to verified con-ron. Stock Lean also accepted the same stream. The exported root had both a type and a proof value. Its axiom readback matched the Mac record exactly and listed \code{propext}, \code{Classical.choice} and \code{Quot.sound}. These checks establish the named dependency within the larger provider investigation.
+\src{\href{https://github.com/leanprover-community/riemann-hypothesis/blob/507a75d91d131d627b380df4e32f6e9fb21dd067/src/Development/AbelianVarietyTheory/Proofs/InertiaEigenvalues/ChevalleyUnits.lean}{Pinned proof source}. The workflow records the export SHA-256 and both terminal verdicts. The two input manifests permit a direct comparison of module archive identities.}
+
+
+\topic{Matched Linux runs}{Resource use for the Chevalley export}
+Both runs used the same pinned compiler, exporter and checker binaries on a standard four-CPU Ubuntu runner. Both reported image \code{20261122.23.1}. Each group ran once from a fresh restore. The group 04 proof stream contained 806,658,443 bytes compared with 847,680,759 in group 03.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+& \multicolumn{2}{c}{Wall seconds} & \multicolumn{2}{c}{Peak resident GiB}\\
+& Group 03 & Group 04 & Group 03 & Group 04\\\midrule
+Export & 32.78 & 35.28 & 7.79 & 7.75 \\
+Stock Lean & 224.20 & 189.43 & 1.37 & 1.35 \\
+Verified con-ron & 119.86 & 111.60 & 2.23 & 2.09 \\
+\bottomrule\end{tabular}\end{center}
+
+The entire driver took 425.90 seconds for group 04 and 500.93 for group 03, including setup and compilation. The largest resident set of any timed process was 7.75 GiB and 7.79 GiB, respectively. The highest observed increases in occupied disk were 11.72 and 11.81 GiB on the working filesystems. Disk sampling occurred twice per second. File descriptors were sampled every quarter second. Group 04 reached 12 observed open files and group 03 reached 12. Both soft and hard limits were 65,536 in group 04 and 65,536 in group 03. Short-lived open files may escape sampling.
+
+At the group 04 checkpoint, thirteen selected names had scheduled receipts. The independent Linnik replay brought the distinct total to fourteen of 25. Group 05 was next in the schedule. The full nonvanishing theorem and discharged Bach and Miller applications remain open.
+\src{\href{https://github.com/nousentllc/riemann-hypothesis/actions/runs/47009891143/job/143924699616}{Group 04 job and logs}. The archive pairs both original logs with an offline program that reconstructs the resource comparison and checks the theorem and axiom records.}
+
+
+\topic{Local cohomology}{Cohomological finiteness over a local field}
+Fix a prime \(\ell\) and a finite intermediate extension \(K\) of \(\mathbb Q_\ell\) inside the designated algebraic closure. Let \(r>0\), and let \(M\) be a finite discrete \(\mathbb Z/\ell^r\mathbb Z\)-module with a continuous action of the absolute Galois group of \(K\). The proposition \code{LocalFinitenessK} requires
+\[
+   H^i(K,M)\ \text{finite}\ (0\le i\le 2),\qquad
+   H^n(K,M)=0\ (n\ge 3).
+\]
+Lean expresses the second assertion by saying that each higher group is a subsingleton. Any two elements are equal, and the group contains zero. Finiteness in the lower degrees allows nontrivial cohomology.
+
+The selected declaration \code{top_locfin} applies \code{locfin_of} to the local-field data. That proof realizes \(M\) as a finite discrete representation in the comparison theory. Equivalences identify the provider's cohomology with that theory's groups in degrees zero, one and two. Finiteness transfers along those equivalences. For higher degrees a further comparison transfers the local-field subsingleton result. The source also declares a theorem called \code{top_tate}, with its own duality statement. The frozen selection requests \code{top_locfin} alone from this file.
+
+The local target and the global reciprocity target enter the provider through different sequences of proof references. The selection file records the path to the local target through the provider's local finiteness input. Seeing the local result in this context distinguishes this dependency from the full nonvanishing theorem that motivates the audit.
+\src{The frozen source index identifies the declaration in \code{GcohTop}, the comparison proof in \code{GcohFin}, and the definition of \code{LocalFinitenessK}.}
+
+
+\topic{Global reciprocity}{The Artin map and the inverse Frobenius convention}
+For a number field \(E\) and its algebraic closure \(\Omega\), the global target asserts the existence of a homomorphism from the idèles of \(E\) to the topological abelianization of its absolute Galois group. The provider specifies five properties. The map is an open quotient map. Its kernel is the closure of the subgroup generated by the diagonal image of \(E^\times\) and the embedded identity component at the infinite places. Three local conditions describe the images of units and uniformizers and the closure of the full local image.
+
+At a finite place, the images of local units are exactly the abelianized images of inertia elements. A local uniformizer maps to the image of the \emph{inverse} of a Frobenius lift for the residue norm, with the quantifiers taken over all such uniformizers and lifts. The closure of the image of the local multiplicative group is the abelianized image of the decomposition group. Thus the orientation of the Frobenius condition matters even when the source and target groups of two candidate reciprocity maps agree.
+
+The exported declaration \code{globalArtinReciprocity_holds} invokes \code{FamInh.globalArtin}. The latter supplies the pointwise inverse of an auxiliary homomorphism \code{art0}. The proof transports the open quotient property by inversion, preserves the kernel and matches the local clauses to the chosen normalization. The formal statement is existential. It supplies an Artin map satisfying those properties without asserting uniqueness in this declaration.
+\src{The source index links the definition of \code{IsGlobalArtin}, the proof of \code{isGlobalArtin_inv}, and the exported provider declaration at the pinned revision.}
+
+
+\topic{Matched Linux runs}{Two exported proofs and their resource use}
+The two owner closures contain 292 and 303 provider modules. Their union has 490 members, so 105 appear in both. Only eleven of the 490 also appear in group 04's manifest. The runner rebuilt both owners, matched both statement and axiom readbacks, and found both theorem records with proof values in the joint stream. Stock Lean accepted it. Verified con-ron counted 106,163 declarations. Both roots use \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+& \multicolumn{2}{c}{Wall seconds} & \multicolumn{2}{c}{Peak resident GiB}\\
+& Group 04 & Group 05 & Group 04 & Group 05\\\midrule
+Export & 35.28 & 47.55 & 7.75 & 7.95 \\
+Stock Lean & 189.43 & 349.60 & 1.35 & 1.62 \\
+Verified con-ron & 111.60 & 178.43 & 2.09 & 2.77 \\
+\bottomrule\end{tabular}\end{center}
+
+The driver took 425.90 seconds in group 04 and 668.48 in group 05. Peak process memory was 7.75 and 7.95 GiB. The maximum observed increases in working disk occupancy were 11.72 and 12.05 GiB. Disk was sampled twice per second and descriptors four times per second. Descriptor peaks observed were 12 and 12, with soft/hard limits of 65,536/65,536 and 65,536/65,536, respectively. Sampling can miss short-lived opens. The two checking stages account for 227.0 of the 242.6 extra seconds. Each group ran once with the same tools. The respective images were \code{20261122.23.1} and \code{20261129.29.1}.
+
+At the group 05 checkpoint, the scheduled replays covered fifteen names. The separate Linnik replay brought the total to sixteen. Each receipt establishes the roots in its named stream. The complete nonvanishing theorem and its discharged Bach and Miller applications remain open.
+\src{\href{https://github.com/nousentllc/riemann-hypothesis/actions/runs/47026969958/job/143982154919}{Group 05 job and checker logs}. The archive includes both raw job logs, the exact root readbacks, the stream digest and the comparison program.}
+
+
+\topic{Arithmetic geometry}{Chow forms and a conditional volume identity}
+The Chow form target quantifies over a field of characteristic zero and a homogeneous ideal in a polynomial ring. It assumes that extension of the ideal to the algebraic closure is prime and that the quotient has Krull dimension \(D+1\). Under those hypotheses there is a polynomial in \(D+1\) blocks of variables satisfying the provider's Chow form predicate at the Hilbert degree of the ideal. Every other polynomial satisfying that predicate is a nonzero scalar multiple of the chosen form. The selected theorem passes the geometric assumptions to the existence construction and uses the equivalence with the published proposition.
+
+The second root takes \(h\) of type \code{ArithHilbertSamuel}. The premise supplies eventual finiteness of small sections and an asymptotic for their log cardinalities after twisting by a Hermitian line bundle. Specializing to the trivial twist gives, with \(S_m\) the small sections of \(L^m\),
+\[
+  \frac{(D+1)!}{m^{D+1}}\log\lvert S_m\rvert \longrightarrow a .
+\]
+Eventual finiteness and the zero section identify the normalized counts with the extended-real expression defining the volume. Its limit superior equals the real self-intersection value \(a\) viewed in the extended reals.
+
+The exported theorem proves this implication for arithmetic varieties and the specified nef Hermitian line bundle with a self-intersection value. The replay verifies the derivation with its premise intact. To deduce the volume identity for a concrete instance via this theorem, one must also supply an inhabitant of \code{ArithHilbertSamuel}.
+\src{The archive's pinned source index identifies the Chow form statement, its proof file, the arithmetic Hilbert--Samuel premise and the definition of \code{VolNef}.}
+
+
+\topic{Declaration audit}{An isolated non-klt divisor as a proposition}
+The third selected root has type \code{Prop}. Its definition concerns a positive-dimensional integral, locally Noetherian, normal projective scheme over \(\mathbb C\). The input boundary is effective and Kawamata log terminal, abbreviated klt. The statement includes a closed point \(x\), a nef and big line bundle, a positive integer scale, lower intersection bounds on irreducible subvarieties through \(x\), and an upper bound on the sum of the dimension factors divided by the prescribed positive thresholds.
+
+The proposed conclusion supplies an effective Cartier divisor and a positive scaling integer. Complete curves test the required numerical relation. On an open neighbourhood of \(x\), the enlarged boundary is log canonical. It is klt away from \(x\) and fails to be klt at \(x\). In the export the root contains the definition body expressing this conclusion and its hypotheses. It supplies no inhabitant of the proposition. The checkout and both checkers thus support a claim about the defined statement's typing and dependencies. Any use of the existence conclusion still requires an actual proof.
+
+The earlier Linux audit expected a theorem record for every target. Group 06 uses the declarations identified in the frozen source audit to require two theorem records and one definition record, each with a type and a value. The runner also percent-encodes source download paths containing Unicode. It preserves the timed invocations and sampling code. The exact statement and axiom readbacks match the Mac reference. The joint stream's axiom inventory contains \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+\src{The pinned source index links the definition. A minimal audit control accepted the mixed root types and rejected an omitted or misclassified definition.}
+
+
+\topic{Matched Linux runs}{Resource use for two proofs and one definition}
+The 316-, 323- and 387-module provider closures have a 415-module union, including 239 modules common to all three. This archive manifest shares no provider modules with group 05's manifest. The Lean and Mathlib pins are shared. Both export checkers accepted group 06's stream, and verified con-ron counted 80,437 declarations.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+& \multicolumn{2}{c}{Wall seconds} & \multicolumn{2}{c}{Peak resident GiB}\\
+& Group 05 & Group 06 & Group 05 & Group 06\\\midrule
+Export & 47.55 & 38.03 & 7.95 & 7.88 \\
+Stock Lean & 349.60 & 250.23 & 1.62 & 1.35 \\
+Verified con-ron & 178.43 & 145.13 & 2.77 & 2.00 \\
+\bottomrule\end{tabular}\end{center}
+
+The checkers took 132.7 fewer seconds combined. The total saving was 104.4 seconds. Full-driver times were 668.48 and 564.13 seconds. Peak process RSS was 7.95 and 7.88 GiB. Occupied disk increased by up to 12.05 and 11.81 GiB in the half-second samples. Open-file counts peaked at 12 and 12 in the quarter-second samples, with soft/hard limits of 65,536/65,536 and 65,536/65,536. Short-lived descriptors may escape observation. Both used image \code{20261129.29.1} and the same tool binaries. The additional definition scan contributes to full-driver time outside the separately timed stages.
+
+At the group 06 checkpoint, the scheduled runs covered eighteen names. The separate Linnik run brought the total to nineteen of the 25 selected declarations, comprising eighteen theorem roots and one definition. These are bounded exports. The full provider and discharged Bach and Miller applications require their own terminal evidence.
+\src{\href{https://github.com/nousentllc/riemann-hypothesis/actions/runs/47030961200/job/143995411581}{Group 06 job and checker logs}. The comparison and its archived inputs preserve the underlying records and their checksums.}
+
+
+\topic{Abelian varieties}{Counting points killed by multiplication}
+Let \(A\) be an abelian variety of dimension \(g\) over an algebraically closed field \(K\). For a natural number \(n\) whose image in \(K\) is nonzero, the first result concerns the kernel of the multiplication map \([n]\) on \(K\)-points:
+\[
+ \#\{x\in A(K):[n]x=0\}=n^{2g}.
+\]
+The field hypothesis excludes multiples of the characteristic in positive characteristic. In the provider's multiplicative notation for the group object, a point consists of a map from the terminal object over \(\operatorname{Spec} K\). The kernel condition is \(x^n=1\). The root \code{abMulN_holds} supplies the previously established global-functions and rigidity inputs to the torsion-count theorem.
+
+The proof takes a symmetric very ample line bundle \(H\). The pullback \([n]^*H\) is identified with \(H^{\otimes n^2}\) through the cubical bundle argument. That identification helps prove finiteness of \([n]\). The nonzero image of \(n\) makes the tangent map invertible, and the source obtains that \([n]\) is étale. The finite étale kernel can then be counted by its rank over the base field.
+
+The final comparison uses the growth of section dimensions for powers of \(H\). If the exponent \(t\) is multiplied by \(n^2\), growth of order \(t^g\) produces the factor \((n^2)^g\). The Lean proof uses upper and lower shifted section-dimension inequalities and a separate growth lemma to recover the exact kernel size. The quantified statement requires the invertibility condition before the kernel comparison is applied.
+\src{The pinned source index identifies the proof of \code{card_torsion_points}, its statement wrapper and the exported root.}
+
+
+\topic{Principal polarisation}{Why the section space has dimension one}
+The second theorem quantifies over an algebraically closed field \(K\), and an object \(P\) of the provider's type \code{PolAV} over \(\operatorname{Spec} K\). For the bundle \(P.L\) on \(P.A\), the statement gives dimension one for the section module at exponent one. Its scalars are the global functions of the base object, canonically identified with \(K\). Hence every nonzero section spans the section space, and two nonzero sections differ by a nonzero scalar.
+
+The exported proof invokes a dimension equality assembled from two inequalities. The upper bound identifies the section module with global sections using pullback and linear equivalences. It then applies the bound on global section dimension. The lower bound starts with a nonzero section at a sufficiently high twist. A square exponent allows the proof to apply the cubical bundle's section equivalence. Nontriviality descends to the exponent-one module, and finite-dimensionality yields a strictly positive dimension. Antisymmetry gives equality with one.
+
+The Linux readback resolves \code{principalPolarisation_unique_section} to the named proposition \code{principalPolarisationOneSection}. The proposition records the dimension result. An actual choice of a generator would require selecting a nonzero section. That distinction matters because the proof is used as a dependency and the exported type determines what downstream callers receive.
+\src{The pinned definitions and the source files proving both dimension inequalities are indexed in \code{source-links.json}.}
+
+
+\topic{Matched Linux runs}{Independent replay of the two abelian variety roots}
+The 343- and 376-module owner closures share 264 provider modules, giving 455 in group 07. Groups 06 and 07 share 201 identical provider archive records. The Linux job rebuilt the two owners and checked the same stream with both checkers. Verified con-ron counted 89,671 declarations. The stream audit found both theorem proof values. Both axiom readbacks match the Mac reference and list \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+& \multicolumn{2}{c}{Wall seconds} & \multicolumn{2}{c}{Peak resident GiB}\\
+& Group 06 & Group 07 & Group 06 & Group 07\\\midrule
+Export & 38.03 & 46.79 & 7.88 & 8.06 \\
+Stock Lean & 250.23 & 438.17 & 1.35 & 2.73 \\
+Verified con-ron & 145.13 & 166.89 & 2.00 & 2.76 \\
+\bottomrule\end{tabular}\end{center}
+
+Full-driver times were 564.13 and 752.47 seconds. Peak process memory was 7.88 and 8.06 GiB. The highest sampled increases in disk occupancy were 11.81 and 12.18 GiB. Sampled descriptor maxima were 12 and 12, with soft/hard limits of 65,536/65,536 and 65,536/65,536. Disk and descriptor samples were taken every half and quarter second, respectively. Short-lived file opens can escape observation. The respective runner images were \code{20261129.29.1} and \code{20261122.23.1}. The driver and tool binaries were the same. Export bytes increased by 53.5\%, while the declaration count increased by 11.5\%.
+
+At the group 07 checkpoint, the separate Linnik replay brought the total to 21 of the 25 selected declarations. They comprised twenty theorem roots and one definition. This experiment verifies the selected proofs independently within their export. The full nonvanishing provider and the discharged Bach and Miller applications still require their own checker receipts.
+\src{\href{https://github.com/nousentllc/riemann-hypothesis/actions/runs/47033922329/job/144005268461}{Group 07 job and checker logs}. The bundle includes both logs, the stream digest, and the comparison program.}
+
+
+\topic{Declaration audit}{The vanishing statement and the height premise}
+The first requested declaration, \code{NadelVanishingPair}, defines a proposition over a normal, integral, locally Noetherian projective scheme over \(\mathbb C\). Its hypotheses include an effective rational boundary, a log-canonical multiple and a numerical equality on complete curves involving a nef and big line bundle. It asks for ideal-sheaf data whose support is the locus where the boundary fails to be Kawamata log terminal. The specified twist of the ideal module must then have subsingleton cohomology in every positive degree. In this setting subsingleton cohomology means the group is trivial. In the checked export, the value of this root is the formula expressing these conditions. An inhabitant of that proposition would establish the vanishing conclusion.
+
+The second root is a theorem with a premise \code{CycleHeights}. That premise bundles arithmetic intersection existence, a mixed formula and the height projection formula. The checked proof extracts the last component. In its conclusion let \(\pi:Y\to X\) be a morphism over the base and write \(\eta\) for the generic point of \(Y\). If the closure of \(\pi(\eta)\) has dimension \(e+1\), where \(e\) is the arithmetic-variety parameter for \(Y\), and the residue degree \(d_\pi(\eta)\) is nonzero, pulling back a Hermitian line bundle with height \(h\) yields the self-intersection value
+\[
+                    d_\pi(\eta)\, h(\pi(\eta)).
+\]
+The type retains the arithmetic-variety and height hypotheses. The selected proof uses the bundled premise to obtain the formula. The proposition definition and the conditional theorem consequently establish different kinds of dependencies.
+\src{The pinned source index links \code{NadelVanishingPair}, \code{HeightProjection}, and the projection from \code{CycleHeights}.}
+
+
+\topic{Holomorphic sections}{From complex evaluation back to algebraic sections}
+For a scheme smooth of relative dimension \(D\) and projective over \(\mathbb C\), the provider specifies an analytic reading \(R\) and a line bundle \(B\). The third root proves that evaluation on complex points takes algebraic sections of \(B\) bijectively to the holomorphic sections specified by \(R\). The target is a theorem with a proof value, and its frozen statement names \code{SerreHolomorphicSections}.
+
+Injectivity follows by testing equal evaluations chart by chart. Smoothness permits the proof to recover equality of the chart's algebraic sections from equality on its complex points. For surjectivity, the argument chooses affine neighbourhoods within the bundle charts and uses projectivity to obtain boundary functions. Compatibility and continuity of the holomorphic section give growth bounds there. A polynomial-growth lemma produces an algebraic numerator and a denominator on the chart, and the continuous quotient criterion provides an algebraic section with the desired evaluation. This local argument precedes the gluing step.
+
+On overlaps the local algebraic representatives evaluate to the same holomorphic section. The same equality criterion used for injectivity shows that they agree algebraically. The sheaf gluing lemma produces chart sections, and the transition relations are checked by evaluation. This proves surjectivity for exactly the analytic reading and line bundles in the named proposition. The checked statement concerns sections in degree zero. It supplies the comparison used downstream for the provider's \code{AnRead} evaluation map.
+\src{The pinned definition and proof of \code{serreHolomorphicSections_holds} are linked in \code{source-links.json}.}
+
+
+\topic{Matched Linux runs}{Three named roots and their verification cost}
+The three source closures have 483 provider modules in their union, with 357 common to all three. The manifest shares 207 identical archive records with group 07. Both checkers accepted the joint export, and verified con-ron counted 94,520 declarations. The two theorems and one definition matched the Mac readbacks and used \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+& \multicolumn{2}{c}{Wall seconds} & \multicolumn{2}{c}{Peak resident GiB}\\
+& Group 07 & Group 08 & Group 07 & Group 08\\\midrule
+Export & 46.79 & 32.77 & 8.06 & 7.95 \\
+Stock Lean & 438.17 & 296.22 & 2.73 & 1.49 \\
+Verified con-ron & 166.89 & 116.85 & 2.76 & 2.49 \\
+\bottomrule\end{tabular}\end{center}
+
+Full-driver times were 752.47 and 561.01 seconds. Peak process RSS was 8.06 and 7.95 GiB. The largest sampled increases in occupied disk were 12.18 and 12.04 GiB. The observed file descriptor maxima were 12 and 12, with soft/hard limits of 65,536/65,536 and 65,536/65,536. Disk and descriptor samples were taken every half and quarter second, respectively. Open files with short lifetimes can escape observation. Both runs reported image \code{20261122.23.1}. The driver and tools were identical. The stream had 17.2\% fewer bytes and 5.4\% more declarations.
+
+At the group 08 checkpoint, the separate Linnik replay brought coverage to 24 of 25 names, comprising 22 theorem roots and two definitions. Group 09 was the remaining selection. The full provider and its discharged applications still require independent replay.
+\src{\href{https://github.com/nousentllc/riemann-hypothesis/actions/runs/47036071093/job/144012462669}{Group 08 job and checker logs}. The archive preserves the two logs, proof stream digest and offline comparison.}
+
+
+\topic{Weighted extension}{Values on a finite common zero set}
+The final outstanding theorem in the selection uses a weighted atlas \(A\) of dimension \(n\geq 1\) on a compact, second-countable Hausdorff space \(Y\) with its Borel measurable structure. An atlas weight must have positive Levi form in each chart. The \(n\) specified sections \(s_k\) of weight \(L\) have a finite common zero set \(S\), and the selected Jacobian must be nonzero at every point of \(S\). The section tuple also satisfies the global squared-norm bound stated in the provider.
+
+The curvature condition requires a nonnegative Levi form for the potential of weight \(E\) plus \(\alpha\psi\) away from \(S\), for every \(1\leq\alpha\leq1+\delta\), with \(\delta>0\). Here \(\psi\) is the logarithmic potential attached to the section tuple. For any prescribed values \(f(P)\) on \(S\), the theorem supplies an atlas section \(F\) of weight \(\kappa+E\) attaining those values in the chosen charts. In notation suppressing the atlas arguments, the estimate is
+\[
+ \int_Y \frac{2^n\,\|F(y)\|^2 e^{-\psi(y)}}{1+\delta^2\psi(y)^2}\,d\mu_A(y)
+ \;\leq\; \frac{34}{\delta}\,c_n\sum_{P\in S} R_P(f(P)).
+\]
+Here \(\|F\|^2\) denotes the atlas squared norm, \(c_n\) the formal residue constant, and \(R_P\) the formal squared residue contribution for the value at \(P\). The Lean statement takes a nonnegative integral in the extended nonnegative reals using the atlas measure. The comparison preserves the specified constant and hypotheses.
+\src{Pinned statement \code{GlobalTheory.Published.L2ExtensionLogCanonical}. The source index links the original expression for the norm, measure and residue bound.}
+
+
+\topic{Proof composition}{Étale coordinates and extension across their complement}
+The exported theorem first uses the positive weight and finiteness of the zero set to obtain an auxiliary section \(\tau\), an étale coordinate map on its nonvanishing set, and a frame of the target weight there. The source builds \(\tau\) from products that include a coordinate denominator, a Jacobian section, a frame numerator and a linear combination of the original sections. The linear combination controls its size by the original tuple, while nonvanishing at a point in each connected component supplies density of the nonvanishing set. The theorem passes this coordinate and frame package to the finite-zero extension lemma.
+
+The latter proof uses local interpolation near the finite zero set, a smooth cutoff and a twisted estimate on the étale part. It then extends the corrected section across the auxiliary hypersurface and checks the prescribed values. The final nonnegative-integral estimate combines the bounds for the corrected part and the cutoff tail and rewrites their constants into the residue expression. The exported proof composes these verified steps. Its role in this study is to discharge one named dependency whose value is checked by both kernels.
+
+The audit records this declaration as a theorem with a proof term. The printed type and its three axioms match the frozen Mac readback. The full provider proof uses a larger dependency graph. A receipt for this named result establishes the result in its own export environment.
+\src{The two helper statements, their implementations, and the theorem that composes them are linked in the pinned source index.}
+
+
+\topic{Matched Linux runs}{Coverage of all 25 selected declarations}
+Group 09 uses 409 provider modules, with 33 hash-identical records shared with group 08. The job rebuilt the selected source and exported its proof. Stock Lean accepted the stream, and verified con-ron counted 65,336 declarations. The theorem and export used \code{propext}, \code{Classical.choice} and \code{Quot.sound}.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+& \multicolumn{2}{c}{Wall seconds} & \multicolumn{2}{c}{Peak resident GiB}\\
+& Group 08 & Group 09 & Group 08 & Group 09\\\midrule
+Export & 32.77 & 24.02 & 7.95 & 7.39 \\
+Stock Lean & 296.22 & 100.09 & 1.49 & 0.91 \\
+Verified con-ron & 116.85 & 68.05 & 2.49 & 1.49 \\
+\bottomrule\end{tabular}\end{center}
+
+Full-driver times were 561.01 and 276.25 seconds. Peak process RSS was 7.95 and 7.39 GiB. Sampled disk increases peaked at 12.04 and 11.44 GiB. Observed open-file maxima were 12 and 12, with soft/hard limits of 65,536/65,536 and 65,536/65,536. Disk and descriptors were sampled every half and quarter second, respectively. Images were \code{20261122.23.1} and \code{20261129.29.1}. The replay driver and binaries were identical.
+
+The schedule through group 09 has receipts for 24 names. The separate two-root Linnik pilot supplies the remaining name and passed both checkers. The offline audit rechecks that pilot's root, stream digest and verdicts. Together the receipts cover 23 theorem roots and two definitions. A joint stream for all 25 and the full nonvanishing theorem and its discharged applications remain open.
+\src{\href{https://github.com/nousentllc/riemann-hypothesis/actions/runs/47038270529/job/144019865161}{Group 09 runner logs} and \href{https://github.com/nousentllc/riemann-hypothesis/actions/runs/46985702343/job/143838678955}{Linnik pilot}. The archive preserves the comparison, three job logs and historical receipts.}
+
+\topic{Reproduction}{What would close the provider replay?}
+
+A full replay must fix the provider and consumer revisions, reproduce the exact theorem types, and issue verdicts on a proof stream whose roots and transitive axiom inventory are independently inspected. A completed import and a completed export answer different questions. The former tells us that the stock loader resolved all required modules. The latter gives independent checkers access to the terms submitted for rechecking. Both checker logs must be tied to the same stream by size and a cryptographic digest.
+
+The original wrapper and the conditional replacements from the finite investigation define two experiments. First, compile the original source unchanged, record the exact discharged Bach and Miller types and every axiom in their closures, and then export the named roots. This retains the original finite algorithm. Second, apply the already certified three-axiom conditional consequences to the very same provider proof. Export the resulting declarations and inspect which axioms remain. Agreement of the conclusions is expected by construction. The two axiom lists and checker dispositions still need direct observation.
+
+The complete provider theorem and both discharged constructions remain open in this experiment. The missing-module diagnostics localize a loader requirement. Selection of branches by small import size favors inexpensive dependencies and precludes interpreting the 25 roots as a percentage of the mathematical proof.
+
+The remainder reproduces the 37 numbered research sections of \emph{The Last Three Finite Schedules}, from the immediately preceding checkpoint \cite{prior}. Numbering continues across the two studies. References to remaining obligations in the historical text reflect that earlier cutoff. The original standalone report, source and verification archive retain their own permanent identities.
+
+\src{Pinned provider and LLS sources, branch-level receipts, earlier conditional proof-stream receipts, and the exact prior edition at its recorded Git revision.}
+
+\clearpage
+\fancyfoot[L]{\footnotesize\sffamily Companion study\enspace · \enspace Finite certification}
+
+\topic{Scope}{The three remaining native fields}
+
+The study asks whether the original checker propositions for chunks 1, 2
+and 3 can be proved under the three standard Lean axioms. Their union is
+$[2^{17},2^{20})$. In the previous edition, the corresponding native
+calculation axioms were the only ones remaining in the conditional Bach
+and Miller constructions. The statement being certified is the Boolean
+equality of the original checker. Its parameters are $m=1024$ and $w=10$,
+with the original lower and upper endpoints for each field.
+
+The proof starts from numerical witnesses for rejected divisor budgets.
+Lean checks the weights and bounds against the original block data.
+It also checks admissibility and local generation for the witnesses.
+The global proof applies the same finite checker soundness theorem
+to each accepted schedule. This sequence makes the exact axiom change
+testable at the downstream theorems. The Dirichlet nonvanishing
+proposition is an explicit parameter in those consequences.
+
+Earlier field replacements and the completed chunk 0 supply the
+rest of the original finite range. The closure described here uses
+those same dependencies and the analytic tail at $2^{2500}$. The
+study records both the logical statement and the limits of the
+verification run.
+
+The dependency audit matched 9,847 installed files against the six
+recorded upstream source archives, including Mathlib. It confirmed all
+198 entries in the earlier Git-blob source manifest independently of
+the archive comparison. The Lean, exporter, and checker receipts
+identify the exact Darwin arm64 executables.
+
+\src{\code{LLS/Compute2/C2_1.lean} through \code{C2_3.lean}, and the prior chunk 0 closure edition.}
+
+
+\topic{Scope}{The exact meaning of the finite conclusion}
+
+Let $G_q=(\mathbb{Z}/q\mathbb{Z})^\times$ and let $S(q,x)$ be the
+pinned set \code{Ankeny.Checker.smallUnits q x}. Write $A(q,x)$ for the
+analytic alternative in \code{LLS.Good2}. Its exact shape is
+\[
+\begin{split}
+A(q,x)\;\iff\;&64\le x\ \wedge\ \exists P\in\mathbb R,\;
+    P\le \operatorname{cesSum}(x)\ \wedge \\
+&\bigl(B_{\mathrm{div}}(q,x,P)>0\ \lor\\
+&\quad(\operatorname{betP}(x,53)\le\operatorname{kap}(x)
+    \ \wedge\ B_{\mathrm{unif}}(q,x,P)>0)\bigr).
+\end{split}
+\]
+Both budgets begin with $\operatorname{base2}(x,P)-
+\operatorname{kap}(x)\log q$. The divisor budget subtracts
+$\operatorname{costQ}(x,q)$. The uniform budget subtracts
+$\operatorname{costU}(x,53,\log q)$. The pinned predicate is then
+\[
+\begin{split}
+\good(q)\;\iff\;& \exists x\in\mathbb N,\;
+ (x:\mathbb R)\le 2(\log q)^2\ \wedge\\
+&\bigl(\operatorname{closure}_{G_q} S(q,x)=G_q\ \lor\ A(q,x)\bigr).
+\end{split}
+\]
+
+The earlier chunk 0 certificates and the proofs of the three new fields establish this disjunction on their recorded ranges.
+A generator certificate supplies the closure equality for its particular
+modulus. A budget certificate supplies an arithmetic alternative through
+\code{blockOK_sound}. The downstream theorem
+\code{LLS.bach2_of_GRH} uses
+\code{DirichletLNonvanishingRightOfHalf} to obtain the unit-only
+subgroup bound from the finite predicate and the analytic tail.
+The finite theorem, the conditional subgroup bound and the conditional
+Miller theorem are different declarations with distinct proof closures.
+\src{\code{LLS/Bach2/Sound.lean}, \code{LLS/Bach2/Main2.lean}, and the exact statement manifest.}
+
+
+\topic{Scope}{Frozen mathematical and software inputs}
+
+The LLS source is fixed at \code{649ccd812871bba1c41e7a9783ac267d4bdce574}. Lean 4.36.0 is identified by upstream compiler commit \code{611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9}. The finite generation code is taken from exact Ankeny revision \code{129ad575cc65def1860a32a691e106dfe1601bd7}. That revision is available through a public source tree, preserving the definitions used by the LLS checkout. Dependency and license manifests are in the reproduction record.
+
+The calculation relies on previously verified Lean supporting tables and on the word-lifting bridge in the earlier chunk-11 campaign. These are reusable because the mathematical form of the obligations is unchanged. At a new modulus we still need local generator membership, coprimality, coverage and the exact rational divisor budget. Those are checked for the case in which the pre-existing bridge is applied.
+
+The source and export proof are distinct reproducibility inputs. The source commit fixes the mathematical target and the infrastructure. Selected roots and a stream hash establish which concrete proof was checked. Python builds deterministic proposals and data files; no generated assertion becomes a trusted hypothesis of the theorem.
+\src{\code{records/baseline/evidence/dependency-license-manifest.json}, \code{REPRODUCTION.md}.}
+
+
+\topic{Schedule}{Original widths and half-open endpoints}
+
+Write $H=2^{17}$ and let $a$ be the start of an original block. Its endpoint is
+\[
+ b=\min\{H,a+\max(1,\lfloor a/2^{10}\rfloor)\}.
+\]
+The recurrence starts at 3. The schedule is ordered and the endpoint of one block is the start of the next. The first 2,045 blocks are singletons because all starts below 2,048 give a width of one. At start 2,048 the width becomes two. Width changes are evaluated at the start of the original half-open block.
+
+A proposed proof at an arbitrary split can be hard to compose if the split lies inside one original block. An accepted block ends at the prescribed endpoint even when the next integer threshold lies in its interior. The transition at 4,096 illustrates the issue. The last width-three block starts at 4,095 and ends at 4,098. The next certified segment therefore starts at 4,098.
+
+A high standalone test can establish an interval of original blocks even while intervening blocks remain open. Such a proof adds verified coverage inside the remaining schedule. The recursive tail begins where contiguous linkage ends and cannot skip a gap. The exact list of original starts, endpoints and widths is the common index for coverage accounting and reproduction.
+\src{\code{ChunkTools.lean}, exact schedule CSV and \code{tail-survey.json}.}
+
+
+\topic{Exact arithmetic}{Reconstructing each cutoff}
+
+The generator obtains an integer lower log from the bit length of $a^{1024}$. For an integer $u>0$, a claimed bit length $k+1$ gives $2^k\le u<2^{k+1}$. This supplies the discrete comparison used for the lower logarithm without floating-point rounding. The generator proposes the cutoff, and Lean checks the bit-length boundary comparisons and the rational guard in the original definition.
+
+The analytic module stores square-root bounds and a fixed scale for the rational values. Since several expressions are functions of the integer cutoff alone, adjacent original blocks with one cutoff can share the proofs of those expressions. The endpoint logarithms are still specific to each block. A theorem describing their placement is necessary to apply the common anchor.
+
+The first new segment has 21 cutoff families running from 96 to 116 inclusive. A list of twenty-one candidates would be insufficient without exact coverage of the corresponding schedule. The finite row theorem verifies the family choices and the integer range for each row. The supplied independent survey provides a separate numerical agreement check.
+For example, $a=1024$ gives $a^{1024}=2^{10240}$. The lower logarithm is exactly $10\cdot 6931471803/10^{10}$ under the pinned rational rule. Squaring and scaling gives a rational in $[96,97)$, so the pilot starts at cutoff 96. The source stores the integer rather than a decimal approximation.
+\src{\code{generate_chunk0.py}, family declarations and \code{generation.json}.}
+
+
+\topic{Design}{Three intervals and their endpoint controls}
+
+The three ranges contain 131,072, 262,144 and 524,288 moduli. Their
+scheduled block counts are 713, 712 and 711. The numbers of moduli
+and transitions measure different features. The width of a transition
+depends on the start of that transition, while each complete schedule
+must terminate at its own original upper endpoint. The first widths
+are 128, 256 and 512. The clipped final widths are 31, 62 and 626.
+
+The generator independently reconstructs the recurrence from the
+archived row triples $(a,b,x)$. It checks the exact integer cutoff
+and requires the end of each block to be the start of its successor.
+At the Lean stage, \code{linked} checks the actual list used by the
+proof. This second check is important because a generator could
+produce valid per-modulus evidence with the wrong interval endpoints.
+The field theorem has to establish the proposition stated by the
+upstream checker itself.
+
+The three independent schedules reuse the same formal linkage
+lemma. Each assembly has one explicit starting point and applies
+the original termination guard. The archive records the block
+tuples and their exact grouping so an independent reader can
+check those conventions before replaying any theorem.
+
+\src{Frozen surveys, \code{ChunkTools.lean}, and \code{LowerClosed1.lean} through \code{LowerClosed3.lean}.}
+
+
+\topic{Design}{Cutoff families and generator workload}
+
+The cutoff ranges are 277 through 311, 311 through 346 and 346
+through 384. There are 35, 36 and 39 adjacent families, respectively.
+A cutoff can occur in two successive fields. The family budgets and
+their endpoints remain specific to the field where they are used.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Field & Original blocks & Families & Pointwise & Shared\\
+\midrule
+1 & 713 & 35 & 650 & 670\\
+2 & 712 & 36 & 637 & 647\\
+3 & 711 & 39 & 658 & 673\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The pointwise column counts moduli whose charge is at least the
+original block threshold. The shared column counts moduli whose
+charge exceeds the integer budget certified for the family.
+Sharing reduces the number of analytic premises that have to be
+checked. It introduces 20, 10 and 15 distinct generator obligations.
+All 1,945 pointwise cases lie among the 1,990 shared cases.
+The three field intervals are disjoint, so totals can be formed by
+adding the rows. The later proof uses the shared criteria.
+
+Counts depend on the certified family budgets. They describe which
+proof branch this construction uses. They carry no statement about
+failure of the original checker, whose alternate branch is precisely
+the generator test.
+
+\src{\code{survey1.json} through \code{survey3.json}, and the schedule audit.}
+
+
+\topic{Design}{Why the divisor shortlist has repeated entries}
+
+The finite sieve branches on candidate prime divisors. Its
+intermediate output is a list. A modulus can satisfy more than
+one candidate factor condition and therefore appear on more
+than one path. The raw checked exception lists contain 1,789,
+2,414 and 2,036 entries across the three fields, while the
+numbers of distinct moduli are 670, 647 and 673.
+
+The Lean equality preserves the actual output list of the sieve.
+A separate map from $(q,x)$ to words supplies one certificate per
+modulus and cutoff. If a modulus appears twice, the proof can use
+the same theorem for both occurrences. This preserves multiplicity
+where it is part of the formal equality while avoiding redundant
+declarations. The generation harness checks that the exact frozen
+seed keys equal the distinct exception keys.
+
+The first generated candidate repeated declarations because it sent
+the raw list to the lift renderer. The generation audit exposed the
+difference between list length and number of keys before the proof
+build. The selected renderer deduplicates only the input to certificate
+construction. Its equality still uses the original list order.
+
+\src{\code{generate_remaining.py}, frozen surveys and the generator receipts.}
+
+
+\topic{Exact arithmetic}{Segmented checks of analytic sums}
+
+The rational divisor budget includes a Cesàro sum evaluated at a fixed cutoff. For a candidate cutoff family, the sums and prime weights are generated using the exact rational definitions. Lean checks them in segments so that one equality proof does not retain the entire reduction trace. The table of primes is linked to the pinned list by a proved equality in the earlier uniform-budget work.
+
+The fixed inputs for the family include the cutoff and square-root bounds, the scaled logarithms for the primes, the explicit sum and the rational slope. The generated family proofs maintain each comparison required by the analytic bridge. The original endpoints are inserted into the family data only after the appropriate size and logarithmic guards have been established.
+
+This design uses ordinary rational and integer inequalities as evidence. The fact that a generated value is consistent with an independent script is a useful numerical audit. For proof substitution from a generated certificate, the relevant step is Lean's theorem relating the segments to the pinned Cesàro expression and showing that the associated weights are admissible.
+\src{\code{familysrc} in \code{generate_chunk0.py}, \code{records/uniform/}.}
+
+
+\topic{Exact arithmetic}{The endpoint dependence of the divisor bound}
+
+For a family with cutoff $x$, fix all the cutoff-dependent fields of its budget data $d$. Write $L_b$ for the log upper bound stored in the anchor and $h$ for a block's log upper bound. The earlier bridge proves the exact identity
+\[
+ B_q(d;h)=B_q(d;L_b)+k_2(d)(L_b-h).
+\]
+Lean separately proves $k_2(d)\ge 0$ for the family. A proof of $h\le L_b$ now yields the same budget as a lower bound for every block in that family.
+
+A reversed comparison would be consequential: a budget above a row's true allowance can admit a divisor sum which fails the original checker. The last block endpoint is a convenient anchor because the upper log is monotone and every participating block ends at or before it. The proof uses this order along with the nonnegative slope to control the inequality in the safe direction.
+
+The data structure can move both endpoint bounds at once. The exact expression for $B_q$ depends on the upper bound as shown, and the lower bound enters the original guard. The construction checks separately that the family anchors satisfy the required side conditions and that a concrete block can use them.
+\src{\code{W03Uniform.bq_move}, \code{records/uniform/BudgetBridge.lean}.}
+
+
+\topic{Exact arithmetic}{Integer budgets and equality cases}
+
+The original divisor test is strict. For a scaled rational lower budget $S B$ and an integer sum $D$, it is convenient to certify $D\le c$ and $c+1\le S B$ for a nonnegative integer cap $c$. The first follows from the bounded search result. The second is a checked family inequality. Lean then gives $D<\lfloor S B\rfloor$ with the natural-number conversion justified by nonnegativity.
+
+Prime contributions are rounded in the opposite direction. The certified integer weight is an upper bound on the scaled rational contribution. Testing the upper weights against the lower budget composes the inequalities. If the budget is close to a threshold, the weaker integer comparison may fail even when the original comparison admits the row.
+
+The generation alternative handles these inconclusive cases. Its proof is evaluated using the same cutoff, membership and coprimality hypotheses. Routing a borderline case to a verified independent alternative is conservative and preserves the exact Boolean result. This explains why the shared-budget exception count can exceed a more expensive pointwise count.
+\src{\code{floor_budget}, \code{wListOK}, \code{FM06.C11.accepted_by}.}
+
+
+\topic{Exact arithmetic}{Weighted contributions from primes dividing a modulus}
+
+For fixed family weights $(p,w_p)$ the per-modulus integer statistic is obtained by adding the weights whose primes divide $q$. The pinned test uses a deterministic list of small primes and a bound on the corresponding rational contributions. The proof identifies the generated list with the one used by the support theorems in their stated conditions. Prime powers affect divisibility and the modulus group, while the weight list handles each prime through the original sum.
+
+For every certified family the scan evaluates this statistic over each integer in the proposed coverage. Its result is an ordered list of budget misses. The theorem \code{passes_or_mem} establishes that every integer in the scan lies either below the cap or in the exception list. It uses the definition of the filter and the exact range bounds. This provides a coverage argument independent of the numeric generator's choice of sorted presentation.
+
+Each exception is proved by a separate fallback certificate. The two exhaustive alternatives are combined only after the list and corresponding block are both validated. In particular the coverage lemma itself is about the actual integer inequality; it does not depend on the output of the search for generator words.
+\src{\code{Chunk0CRT.lean}, \code{sumDiv}, \code{wList}.}
+
+
+\topic{Exact arithmetic}{A proof with the full character of the shortlist}
+
+The function \code{FM06.Numeric.bad} follows the verified divisor
+sieve. It filters the proposed multiples using integer cost and the
+actual interval test. In the soundness theorem the alternative
+\[
+ {\rm sumDiv}(q,W,0)\le B \quad\text{or}\quad
+ q\in{\rm bad}(a,b,B,k,W)
+\]
+requires a proved count bound on the selected factors. The proof
+applies the earlier lemma with the verified bound of eight
+selected factors. Every branch used by the converse test checks
+the hypothesis it needs.
+
+For each family the exported proof establishes an equality
+between the computed bad list and the archived list. The
+certificate then provides \code{checkGen q x = true} for each
+listed value. Together these give the needed disjunction for
+every modulus in the family. The numerical search outside Lean
+could propose a shorter list, but Lean would reject the equality
+if a necessary entry were missing.
+
+This route checks a sufficient analytic bound and a finite
+list of exceptional generation outcomes. Even on these
+moderate ranges it avoids certifying a separate analytic
+proof at each of the 917,504 moduli.
+
+\src{\code{LowerNumeric.lean}, \code{LowerUnified.lean}, and the family proof sources.}
+
+
+\topic{Implementation}{Separating closed arithmetic from symbolic arguments}
+
+The generator emits separate modules for numerical calculations,
+CRT lifts and family arguments. The numerical modules evaluate
+the rational weights, budgets, row tests and exact bad lists.
+Their proof terms are used in family modules that also import
+the general correctness lemmas. The family modules assemble
+the block acceptance result with the CRT witnesses for their
+exceptional moduli. The final field module imports the assembled
+family lemmas.
+
+This division permits several independent numerical or lift
+modules to compile in parallel. Its output is easier to diagnose
+because a failed fixed equality has a smaller source context
+than a complete field proof. The arrangement also reduces the
+risk that a single long elaboration obscures the first failure.
+The first two cutoff families from each field compiled in this
+arrangement before the original full schedules were built.
+
+The proof remains one dependency graph. Serialization records
+the proof roots and their transitive axioms. A module compile
+does not itself exercise the export format or the independent
+checker, so the build and replay receipts are tracked
+separately.
+
+\src{Generation manifests, build receipts and \code{replay_remaining.py}.}
+
+
+\topic{CRT lifting}{Words in the allowed small primes}
+
+The pinned generator closure asks whether the multiplicative monoid started at the residue 1 reaches every unit of $\Z/q\Z$. Each finite word uses only letters from the original list \code{gensFor}. Since multiplication is taken modulo $q$, a particular word product witnesses one reachable residue. A proof of coverage assigns a word to every target unit.
+
+The earlier lifting code uses an intermediate invariant \code{Covers q gs m}. For any natural number $a$ coprime to $q$, it requires a word $w$ in allowed letters $gs$ whose product is coprime to $q$ and congruent to $a$ modulo $m$. The full modulus is retained in the coprimality condition even when the residue comparison is small. This prevents a local witness from using letters that are invalid at a different factor.
+
+At modulus one the empty word works, since every residue is congruent to 1. At the terminal stage $m=q$, an induction on the word shows that every original closure containing 1 contains the desired residue. The existing \code{check_of_cover} theorem gives precisely \code{checkGen q x = true} with the pinned \code{gensFor q x q}.
+\src{\code{records/chunk11/UnitLift.lean}, \code{SeedLift.lean}, \code{BFSComplete.lean}.}
+
+
+\topic{CRT lifting}{Choosing a correction on the next factor}
+
+Assume \code{Covers} for $m$ and let $n$ be the next prime-power factor of $q$, with $\gcd(m,n)=1$. For a target unit $a$ the previous stage supplies $w\equiv a\pmod m$. Because $w$ is a unit modulo $n$, it makes sense to ask for the correction $(w\bmod n)^{-1}(a\bmod n)$. Local coverage supplies a correction product $v$ having that residue.
+
+The input restriction on every correction word is $v\equiv1\pmod m$. It holds for products of such words, and hence $wv$ retains the desired residue modulo $m$. Its new residue modulo $n$ equals $a$ by the choice of correction. Since $m$ and $n$ are coprime, the two congruences yield $wv\equiv a\pmod{mn}$. Concatenating two allowed words preserves membership and coprimality at the full $q$.
+
+The certificate separates the search space into local stages without altering the original generator set. It may use a word of several small primes wherever the congruence-to-one restriction excludes individual primes with useful local residues. The proofs of membership, congruence, coprimality and local coverage bound exactly what the untrusted search may supply.
+\src{\code{enlarge_seeds}, \code{enlarge_with_mask}, \code{Nat.modEq_and_modEq_iff_modEq_mul}.}
+
+
+\topic{CRT lifting}{Proposal search and proof obligations}
+
+The generator factors each exceptional modulus and chooses short words whose products are congruent to one at the previous factor. The generator also selects a local proof form depending on the residue group and an estimate of mask work. A numerical search can use modular group structure and estimates aggressively because no search result is inserted into the proof as an axiom.
+
+For every selected word Lean independently verifies its individual letters, its full-modulus coprimality, and the identity required by the previous factor. A local theorem then proves coverage under a checked certificate. At the end the multiplication of stage factors, the original admissible primes and the exact cutoff are part of the proof of \code{checkGen}. A failed proposed property blocks construction of the corresponding theorem.
+
+For this reason generation success is weaker evidence than certification. The whole-tail generator can produce thousands of candidate stages without checking all of the surrounding Lean block proofs. A reproducibility report should identify which numerical data have been rebuilt byte for byte, which Lean declarations were checked and which selected proof exports were accepted independently.
+\src{\code{generate_chunk0.py}, \code{Chunk0Stage.lean}, \code{full-tail-generation.json}.}
+
+
+
+\topic{Implementation}{Checking words above the earlier cutoff range}
+
+The earlier chunk 0 certificate used a prime-table identity
+available below cutoff 300. The ranges of chunks 1--3 cross
+that boundary. The current implementation applies the earlier
+\code{FM06.Search.permitted} bridge, whose formal guards are
+$2000\le q$ and $x\le700$. Both guards hold for these ranges.
+For every certificate the kernel checks that the allowed list
+consists of primes from the pinned table, at most the cutoff
+and coprime to the modulus.
+
+For a CRT word the kernel additionally checks the product's
+residue modulo the accumulated factor and its coprimality
+with the target modulus. These are finite checks at concrete
+inputs. They ensure the local proof concerns a word in the
+global group generated by the permitted small primes.
+The cutoff expansion changes the admissibility route and does
+not change the statement \code{checkGen q x = true}.
+
+This choice lets the highest observed cutoff, 384, use a theorem
+whose proposed output already has a verified interpretation
+in the pinned generator list. The proof reads the pin at the
+same revision as used in other fields.
+
+\src{\code{UnitLift.lean}, the fixed Ankeny checker, and the generated lift files.}
+
+
+\topic{Local certificates}{Bitmasks on small factors}
+
+For a small local modulus $n$, a natural number encodes the admitted set of residues by its bits. The initial bit marks 1. A closure step takes admitted residues and their products by a specified generator and combines the corresponding bits. Since a union preserves admission of the existing elements, one or more sweeps give successive subsets of the reachable residues. The concrete final check requires all residues coprime to $n$ to be admitted.
+
+Soundness is proved before any particular factor is considered. A set of residues closed under the allowed multipliers and containing 1 must contain every marked residue, by induction on updates. Hence it must contain all local units when the bitmask test succeeds. Applying the pinned completeness theorem for reachability supplies the original fixed-point predicate, irrespective of the exact number of sweeps the proposal used.
+
+This checker is compact when the local factor and sweep count are small. Even with that bound, iterating the same computation in one declaration makes the reduction sensitive to the implementation of the independent checker. The first new pilot supplied a numerical instance where that sensitivity mattered.
+\src{\code{Mask.lean}, \code{Chunk0CRT.enlarge_with_mask}, \code{Chunk0Stage.lean}.}
+
+
+\topic{Local certificates}{A full-order witness at an odd prime power}
+
+Let the unit group of the local factor $n$ have size $N$. The order $d$ of an admitted unit $g$ divides $N$. If $d<N$, the ratio $N/d$ has a prime divisor $p$, so $d$ divides $N/p$. It follows that $g^{N/p}=1$. Thus the checks
+\[
+ g^{N/p}\not\equiv 1\pmod n \qquad(p\text{ prime},\ p\mid N)
+\]
+imply that $g$ has full order and its powers cover every unit. For an odd prime power a full-order residue can exist, and its witness may be a product of allowed primes.
+
+The computational proof verifies the cardinality identity, the prime divisors and the modular inequalities used in the argument. Checking only some of the prime divisors would not exclude every proper order. The calculated modular residue is also linked to the chosen generator word which preserved the previous factor. Both the full-order argument and this link are necessary to obtain local coverage for CRT lifting.
+
+The pilot uses this proof for 93 stages. One of the later probes finds a full-order element that is a product of two candidates whose individual orders are smaller. The existence and verification steps remain separate: the checker validates the proposed word and the order proof given to it.
+\src{\code{Chunk0Stage.lean}, Lean order bridge and worked order-test receipts.}
+
+
+\topic{Local certificates}{A checkpointed closure for larger even stages}
+
+The unit group of a high power of two need not have a single element of full order. For example, modulo 8 every odd residue squares to 1, while the group of units has four elements. Consequently a full-order witness is unavailable even when multiple admitted generators cover the whole group. A sequence of mask sweeps still provides a valid certificate.
+
+Write $M_i$ for the proposed mask after $i$ sweeps and $F$ for one sweep. The generated theorem proves $M_{i+1}=F(M_i)$ in a separate declaration, the initial mask agrees with the pinned initial state, and the last mask marks all units. A compositional lemma for iteration connects the successive equalities to the original closure iteration. Each expensive reduction only needs to check one computed step.
+
+This arrangement preserves the same reachability proof as an unbroken mask run. It caps the reduction concentrated in one declaration while allowing a larger supporting closure. Four of the first pilot's stages and ten of the subsequent width-four to width-seven tranche use the checkpoint route. The number depends on the chosen witness representation and the local work estimate.
+\src{\code{closeN_succ_right}, \code{Chunk0Stage.lean}, segment generation metadata.}
+
+
+\topic{Even prime powers}{Two words in place of a power-of-two mask}
+
+Suppose a local factor $n$ is divisible by four and its unit group has size $2N$. An allowed word residue $g$ has order $N$ when $N=2^{k+1}$, $g^{2^{k+1}}=1$ and $g^{2^k}\ne1$. Choose $g\equiv1\pmod 4$. Its cyclic subgroup stays in the residue class 1 modulo four, so any admitted $h\equiv3\pmod4$ lies outside that subgroup. The subgroup generated by $g$ and $h$ then has order strictly greater than $N$ and dividing $2N$. It is the full group. For the executable closure, Lean also proves that the generated monoid equals the generated subgroup because the ambient group is finite.
+
+At $n=1024$ the group size is 512, and $g=77$ or $g=13$ satisfies $g^{128}\equiv513$ and $g^{256}\equiv1\pmod {1024}$. The first $g$ comes from the word $[7,11]$ with $h=7$. The second comes from $[13]$ with $h=11$. Their original whole-modulus generation goals are respectively \code{checkGen 15360 185 = true} and \code{checkGen 107520 268 = true}. The remaining CRT stages in each proof use unchanged small masks.
+
+The Lean export checker accepted in 16.849 seconds. Verified con-ron accepted 9,580 declarations in 32.193 seconds. The 38,687,671-byte stream has SHA-256 \code{da2ae761c2462c1b3046d52800f178946bc09d97566ae01ac08580336f7c5393}. The exported theorem bodies and axiom inventory were independently scanned.
+
+A separate numerical survey found a proposed pair for 837 even stages with local modulus at least eight. This includes all 51 checkpoint stages in the survey from 2,048. In the two examples the new proof uses two exponent comparisons per large stage in place of 13 and 20 mask sweeps. The survey identifies where the proof can be tried. Exact full-block certification remains a separate step for every modulus in the survey.
+\src{\code{even-order/}, \code{evidence/even-order/}, \code{replay_even_order.py}.}
+
+
+\topic{Certificates}{The selection rule for odd prime powers}
+
+At an odd prime-power stage, a single word with full unit-group
+order can replace several expensive mask sweeps. The generator
+makes that choice when the cost proxy $n \cdot s \cdot g$ reaches
+512, where $n$ is the local modulus, $s$ the proposed sweep
+count and $g$ the number of local generator words with a minimum
+of one. This proxy controls representation choice and carries
+no measured runtime guarantee.
+
+A queue on residues proposes a full-order word if none of the
+original words already has full order. Every proposed word is
+a concatenation of approved constituent words. A Lean proof
+checks the requisite modular powers at the prime divisors of
+the group order. The kernel also checks the global word
+conditions before using the local slice. Thus the finite queue
+is a search heuristic. Its suggestions matter because the
+independent mathematical obligation has an inexpensive
+certificate.
+
+The checked schedules use 382, 352 and 409 newly rendered
+odd-order stages. Their streams also include the pre-existing
+proofs selected at the frontier. The report counts those
+uses separately so reuse is visible.
+
+\src{\code{generate_chunk0.py}, \code{render_order_stages.py}, and the field generation receipts.}
+
+
+\topic{Certificates}{Transferring the sixteen frontier proofs}
+
+The earlier frontier run proved sixteen exact local statements.
+It selected the saved stages with prime-power modulus at least
+529. The new generator checks the triple $(q,n,\mathbf r)$,
+where $\mathbf r$ is the literal tuple of generator residues.
+It then uses the corresponding theorem body from the earlier
+module. Sharing the same modulus alone would give insufficient
+information to justify a reuse.
+
+The three new fields use five, eight and three of these proofs.
+The largest factor is 961 in chunk 1, 2,197 in chunk 2, and
+1,331 in chunk 3. Two frontier examples had required a product
+certificate, for 1,369 and for 729. Those theorems already
+prove reachability for the original lists. The lift integrates
+them directly, without changing the saved words at those stages.
+
+The export audit looks for the named frontier declarations
+in the transitive proof stream of each field. Verification of
+their presence ensures the recorded reuse is present in
+the checked artifact. It also provides a stricter guard
+than matching the statement of the enclosing field.
+
+\src{\code{RemainingFrontier.lean}, \code{OrderProduct.lean}, and the stream inventories.}
+
+
+\topic{Controls}{Index-two order tests at the eighteen even stages}
+
+The original schedule proofs use seven, ten and one checkpointed
+mask stages at even prime powers. An independent representation
+control constructs a replacement pair of CRT words at each. If
+the first word is 1 modulo 4 with order $n/4$, its generated group
+has index two in the full unit group. A second word outside that
+subgroup supplies the other coset. This is the same criterion
+previously proved in the chunk 0 investigation.
+
+At the largest stage, $q=591360$ and $n=512$. The two residues
+are 13 and 19. Their roles are different: 13 generates the
+index-two subgroup and 19 is 3 modulo 4. For other stages the
+first word may be the product of two existing words. The product
+is still 1 modulo the previously covered factor, so its use as a
+candidate respects the CRT condition.
+
+Both export checkers accepted the eighteen local theorems. Verified con-ron accepted 9,392 declarations. Lean took 5.482 seconds and verified con-ron took 8.325 seconds.
+
+The measured field proofs retain their recorded checkpointed
+representations. The local comparison isolates a transfer of the
+earlier algebraic criterion. A full matched replacement of those
+stages would require new field streams and replay receipts.
+
+\src{\code{half-order-test-inputs.json}, \code{RemainingHalfOrder.lean}, and the control receipts.}
+
+
+\topic{Assembly}{Checking the width rule and terminal fuel}
+
+For each field \code{LowerClosed} combines all accepted family
+lists with a balanced append tree. Acceptance is closed under
+append because membership in a concatenated list belongs to
+one of the arguments. A separate \code{decide +kernel} proof
+checks both the length and the original linkage rule of the
+joined list. The original checker theorem \code{chunk_of_linked}
+then applies to the listed blocks.
+
+The final transition of the Boolean recursion requires positive
+fuel even if its argument has reached the upper endpoint. The
+initial counters are the interval lengths. After exactly 713,
+712 and 711 transitions the remaining counters are 130,359,
+261,432 and 523,577, respectively. The theorem checks the
+length inequality needed for the positive terminal case.
+
+This derivation keeps the schedule count separate from the
+modulus count, which makes an off-by-one change detectable
+before theorem composition. Soundness uses the pinned
+\code{LLS.Check.checkChunk_sound} and therefore has the exact
+same finite predicate as the upstream result.
+
+\src{Original C2 fields and the three generated \code{LowerClosed} modules.}
+
+
+\topic{Results}{Original checker equalities and finite soundness}
+
+\begin{center}\small\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Field & Export bytes & Lean (s) & Con-ron (s) & Declarations\\
+\midrule
+1 & 307,005,734 & 969.361 & 914.576 & 67,061\\
+2 & 312,161,778 & 959.543 & 957.853 & 67,889\\
+3 & 311,982,539 & 252.815 & 244.897 & 69,583\\
+\bottomrule\end{tabular}\end{center}
+
+Each field export includes four selected theorem bodies:
+\code{closed}, \code{sound}, \code{all_blocks} and \code{row_count}.
+The closed equalities carry the 1, 2 and 3 intervals with
+the original constants and their endpoints. Soundness gives
+\code{LLS.Good2 q} for every $q$ on the corresponding interval.
+
+Three proof roots per field depend on the standard three axioms.
+The row count is axiom-free. The serialized axiom declarations
+are exactly \code{propext}, \code{Classical.choice}, and
+\code{Quot.sound}. The theorem closure is assessed in the serialized
+stream as well as in the original kernel readback. Together
+these checks provide a source-to-proof correspondence for
+the result reported in the table.
+
+The declaration counts come from the verified con-ron verdict.
+They include imported lemmas required by the selected proof
+bodies. The Lean replay uses the same bytes and records its
+kernel verdict independently.
+
+\src{The three field replay directories and exact theorem transcripts.}
+
+
+\topic{Composition}{The all-input finite partition}
+
+The conditional consequence starts with a finite join that
+partitions $3\le q<2^{2500}$. For $q<2^{17}$ it uses the complete
+chunk 0. The next three branches terminate at $2^{18}$,
+$2^{19}$ and $2^{20}$ and use these new exact checker proofs.
+The later branches remain the finite replacements from the
+earlier studies. The original partition points and their order
+are retained.
+
+The source comparison starts from the published
+\code{Chunk0Consumers.lean}. It substitutes exactly three
+branch expressions. Each new certificate is also checked
+against an explicitly power-notation version of the original
+checker proposition. These type matches protect the connection
+to the pinned fields when source readback uses literal numeral
+endpoints. The exact statements and inventories are printed
+in the same Lean session as the older statements.
+
+The result establishes the specified finite predicate across
+the original finite range. The proof dependency uses analytical
+budget certificates and explicit generator proofs. No separate
+premise about any finite field is added to the consequence types.
+
+\src{\code{RemainingConsumers.lean}, source comparison, and its exact type and axiom readback.}
+
+
+\topic{Composition}{The fifteen original finite fields}
+
+The original schedules partition the finite modulus range. Every entry
+uses the same checker parameters $m=1024$ and $w=10$. The table counts
+the scheduled blocks before any alternate certificate split or grouping.
+The earlier records cover chunk 0 and chunks 4 through 14. The current
+experiment supplies the three intervening schedules.
+
+The intermediate endpoints $3\cdot 2^{20}$ and $3\cdot 2^{21}$
+occur in the pinned partition. The endpoint $2^{100}$ separates the
+last two fields and is part of their original statements. Using these
+exact boundaries ensures that each soundness theorem applies across
+its specified range, including the first modulus in every field.
+
+{\small\renewcommand{\arraystretch}{0.92}\centering\begin{tabular}{@{}rrrr@{}}
+\toprule Field & Lower endpoint & Upper endpoint & Original blocks\\ \midrule
+0 & 3 & $2^{17}$ & 6,579\\
+1 & $2^{17}$ & $2^{18}$ & 713\\
+2 & $2^{18}$ & $2^{19}$ & 712\\
+3 & $2^{19}$ & $2^{20}$ & 711\\
+4 & $2^{20}$ & $2^{21}$ & 711\\
+5 & $2^{21}$ & 3,145,728 & 416\\
+6 & 3,145,728 & $2^{22}$ & 295\\
+7 & $2^{22}$ & 6,291,456 & 416\\
+8 & 6,291,456 & $2^{23}$ & 295\\
+9 & $2^{23}$ & $2^{24}$ & 711\\
+10 & $2^{24}$ & $2^{25}$ & 711\\
+11 & $2^{25}$ & $2^{26}$ & 711\\
+12 & $2^{26}$ & $2^{27}$ & 711\\
+13 & $2^{27}$ & $2^{100}$ & 835\\
+14 & $2^{100}$ & $2^{2500}$ & 2,400\\
+\bottomrule\end{tabular}\par}
+
+The 16,927 blocks encode certified budgets and generation obligations
+over intervals. The upper endpoint in each row becomes the next lower
+endpoint. The finite join produces \code{LLS.Good2 q} throughout the
+union, and the analytic tail takes over at the last excluded endpoint.
+
+\src{\code{finite-range-manifest.json}, the original \code{Finite2.lean}, and the paired field verification matrix.}
+
+
+\topic{Composition}{Bach and Miller with the explicit premise}
+
+The conditional Bach theorem takes the Dirichlet nonvanishing
+premise and returns \code{Ankeny.BachSubgroupBound 2}. It splits
+off the case of modulus below 3, then applies the finite
+predicate and the pinned consequence lemma below $2^{2500}$.
+At and above that endpoint the analytic tail applies. The
+Miller conclusion follows from the pinned transformation
+\code{Miller.miller_of_bach}.
+
+Lean prints only \code{propext}, \code{Classical.choice}, and \code{Quot.sound} for the finite join and both new conditional theorems. The previous three native constants are absent from all three inventories.
+
+The premise is a hypothesis in each resulting theorem type.
+The list from \code{\#print axioms} records global constants
+on which the Lean declarations depend. These are distinct
+logical roles. The analytic discharge work remains a separate
+research obligation, with the same pinned GRH provider as
+in the earlier study. In particular the theorem types retain
+the stated witness domain for the unit-subgroup bound. Bach's
+reported sharp nonunit constant concerns another statement
+\cite{bach,lls}.
+
+\src{Full conditional theorem types, source comparison, and axiom inventories.}
+
+
+\topic{Verification}{What changes when a proof is exported}
+
+The source build establishes a Lean declaration. To exercise it independently the exporter must select precisely that declaration and include its proof body together with the transitive dependencies it uses. A missing requested root, wrong export namespace or placeholder can otherwise obscure the scope of a successful checker run. The independent scan examines the actual serialized roots and declarations rather than inferring success from the exporter invocation alone.
+
+The main segment stream has 277,645,629 bytes and SHA-256 \code{7d0132482e247bb343753648a210e0dfc46b15c9b4f093d3ddad93d351f4463b}. The subsequent width transition stream has 279,075,635 bytes and SHA-256 \code{fba3474a276d96532e4ff1b782877604dd47c037a70cdc88b587038a2e9a0c35}. The third is 284,175,009 bytes with SHA-256 \code{eedc65f247770e49d6d6780603a5a0fa60f70170f89af03cdb58dce591e128f0}.
+
+The streams share hundreds of megabytes of upstream dependency closure even when the studied range is narrow. Publishing the exact reproducible source, root selection and evidence hashes makes byte verification feasible without putting generated ephemeral streams into source control. The published commands rebuild those streams on the recorded toolchain and write the checker logs to a separate scratch directory.
+\src{\code{audit_stream.py}, \code{replay_segment.py}, per-segment \code{stream-audit.json}.}
+
+
+\topic{Verification}{Binding checker results to exact streams}
+
+A successful exporter invocation only establishes that a file
+was produced. The audit verifies the identities of the selected
+proof bodies and reads the serialized axiom inventory.
+Both checkers consume the same byte stream for each verified
+field. The Lean recheck invokes the default kernel on that
+stream. Verified con-ron independently installs and checks
+its declarations. This procedure tests different implementations
+against a common encoded theorem.
+
+The combined conditional export has 1,010,030,680 bytes. Lean accepted it in 3515.436 seconds. Verified con-ron accepted 347,891 declarations in 22208.648 seconds. Its serialized axiom inventory contains exactly the three standard axioms. The stream contains the original chunk 0 proof and the new replacements for chunks 1 through 3. An earlier concurrent attempt ended after con-ron reported 251,000 of 346,646 records. Neither kernel issued a verdict in that attempt. The reported acceptance times belong to sequential replays, each starting at the beginning of the identical export. The macOS process counters give lower bounds of 15,571.988 core-seconds for con-ron and 3,027.190 for Lean. The record gives the last observation before each process exited.
+
+The wall times describe the local execution. Multiple builds
+and replays overlapped, with worker counts recorded in the
+receipts. The original conditional export contained 598,805,484 bytes. The joined proof stream adds 411,225,196 bytes across its selected roots. Both totals include shared imported declarations. Consequently, the
+observed wall times measure the cost of those concrete
+runs. A meaningful comparison of certificate representations
+would hold worker allocation, toolchain, root selection and
+workload fixed.
+
+\src{Stream hashes, exact exporter arguments, and terminal checker receipts.}
+
+
+\topic{Reproduction}{Sources and movable build directories}
+
+The reproducibility package keeps the frozen factor-budget
+surveys, small-prime word inputs, generators and their selected
+proof sources. Regeneration checks the exact sources and data
+before Lean compilation. The replay commands require the
+recorded Lean and dependency pins and prior compiled support
+modules. The prerequisites are separated from the scratch
+directories that will contain the new exports.
+
+Module search order matters when different builds contain the
+same module name. The commands use the verified compact
+chunk 0 path for the downstream composition. The export
+audit requires the associated proof bodies, as well as each
+frontier theorem used by a new field. This keeps the actual
+artifact and its stated lineage aligned.
+
+The academic archive contains an editable LuaLaTeX source,
+the rendered report, the original cover mark, and the code and
+evidence needed to repeat the record checks. Large serialized
+streams are produced locally from the proof sources. Their byte
+sizes and SHA-256 values identify the measured runs.
+
+\src{\code{REPRODUCTION.md}, the file manifest, and archived checker receipts.}
+
+
+\topic{Provider}{What it would take to supply the premise}
+
+The unmodified LLS wrapper imports two modules from a separate provider
+repository, its main theorem module and a specific module for the class
+number formula. Its third import is LLS. The compiler must load each
+import's dependencies even when a particular declaration uses only a
+small part of them. Counting the source files by directory would give no
+way to tell how much of the provider the wrapper actually loads.
+
+We compared all 149,396 Lean sources in the provider archive to their
+blobs at the exact Git revision. We gave the complete text of each file
+to the header parser used by Lake in Lean 4.36.0. Following the resulting
+imports from \code{Main} reached 149,395 provider modules and 725,379
+distinct internal directed edges. These modules contain 872,021,066 bytes
+of Lean source. Their headers name 355 distinct external modules
+directly. The class-number root reaches six provider modules, all of
+which are already in the main closure. Removing that explicit import
+would therefore save zero provider modules while \code{Main} remains.
+
+As an independent inventory check, we compared the provider's public
+compiled-module manifest with the release's immutable Lake map. All
+149,395 names matched provider source modules. The one source outside the
+map was the challenge specification. We downloaded the two
+wrapper-root archives and checked their SHA-256 values. Those checks
+establish the identity of available artifacts. Acceptance of the
+provider's main theorem requires its own proof replay.
+
+\src{Pinned provider Git tree, Lake header inventory and public cache map in \code{provider-interface/}.}
+
+
+\topic{Interface}{The exact premise and the class-number import}
+
+The consumer and the provider use different Lean constants for their
+Dirichlet nonvanishing propositions. Both quantify over a positive
+modulus, a Dirichlet character and a complex argument with real part
+strictly greater than one half. The principal character and the pole
+at one are handled through the same disjunction. A change in any of
+these details could prevent the provider's theorem from filling the
+consumer's premise.
+
+We compiled both original statement sources and proved equality of
+their propositions by reflexivity. The second theorem sends any proof
+of the provider proposition directly to the consumer. In a separate
+control we changed the lower threshold to one. Lean rejected the same
+reflexivity argument for the altered proposition. This tests the
+criterion of definitional equality. Logical equivalence would require
+a separate argument. Both kernels accepted the premise export. Verified con-ron checked 51,927 declarations. Both kernels also accepted both supporting class-number results in a separate export of 541,432,409 bytes. Both kernels accepted the original class-number declaration in isolation. Stock Lake built the original LLS library in 12,739.796 wall seconds after its numerical prerequisites were available. A second check with building disabled succeeded in 21.295 seconds. All 151 pinned project files matched the source archive before and after the build.
+
+The class-number branch supplies ancillary analytic facts. An ideal-class
+point and an identity involving a Dirichlet $L$-value enter the wrapper
+through this branch. Its six source modules can be built using the
+pinned Mathlib installation. The full Dirichlet nonvanishing proof
+remains the mathematical input needed to remove the conditional
+hypothesis from Bach and Miller.
+
+\src{\code{ProviderPremise.lean}, the changed-threshold control, and the provider-interface build and export receipts.}
+
+
+\topic{Dependency analysis}{The first proof dependency of the provider theorem}
+
+The public cache makes it possible to distinguish two questions about a
+large formal development. Which modules must a standard source import load?
+Which declarations occur directly in the proof of a particular theorem?
+For the first question, we traced the imports parsed from pinned source.
+For the second, we used Lean's module reader on the compiled artifacts
+selected by the immutable cache manifest. The reader inspected the public,
+server and private parts in order. It recorded constants appearing in the
+theorem's type separately from those in its stored proof body.
+
+The recorded inspection gives one direct proof constant for the Dirichlet nonvanishing theorem, \code{UpperTheory.FinalTheorems.everyCharacter}. Its declaring module reaches 149,390 provider modules in the source import graph. Importing this declaration directly would remove only five of the 149,395 modules reached from Main. After restoring the two small auxiliary modules and the immediate theorem module, the first missing branch reaches 127,550 project modules. Determining how many declarations are reachable through proof terms requires a separate transitive traversal. Retrying the original wrapper with the newly built LLS object and the same four provider cache objects produced the same first missing provider module.
+
+The wrapper experiment used the unmodified source on each attempt. We
+supplied the rebuilt class-number branch and the compiled statement, then
+varied which additional provider objects were available. Strictly adding
+objects allowed the import to proceed to a later dependency. A missing
+import at line one precedes elaboration of the target theorem. Such a
+failure measures what that local environment could load. Testing the
+mathematical proof requires the declarations reached from its body and
+an independent kernel verdict on the resulting export.
+
+\src{Manifest-bound wrapper probes, stored proof edges and the Lean object reader in \code{provider-interface/}.}
+
+
+\topic{Limitations}{What the finite result leaves open}
+
+Completing all fifteen original finite fields replaces the finite
+native computation proofs in the selected conditional construction.
+It concerns the exact formal statements at the recorded LLS pin.
+The conditional conclusions still require the explicit Dirichlet
+nonvanishing premise. A verified theorem supplying that premise
+would be a further mathematical result outside this finite certificate
+experiment.
+
+The results also leave open the formal runtime refinement of the
+previous executable primality adapter and the question of the sharp
+upper bound in Bach's nonunit witness domain. These studies have
+different theorem targets and cannot be inferred from an axiom
+count. Within the finite certificate work, compact mathematical
+representations such as the index-two control are useful for
+reducing the size of some local checks. The control does not
+establish a global performance improvement across the entire
+finite join.
+
+The main conclusion remains the exact replacement of three
+original fields, alongside twelve earlier replacements, and
+the observed theorem-level change in the explicit conditional
+construction. The report records separate evidence for source
+elaboration, serialized axioms and each independent replay.
+
+\src{FM-06 research record, publication receipts and pinned theorem source.}
+\clearpage
+\markboth{References}{}
+
+\begin{thebibliography}{9}
+\bibitem{bach} Bach, E. (1990). Explicit bounds for primality testing and related problems. \emph{Mathematics of Computation, 55}(191), 355--380. \url{https://doi.org/10.1090/S0025-5718-1990-1023756-8}
+\bibitem{miller} Miller, G. L. (1976). Riemann's hypothesis and tests for primality. \emph{Journal of Computer and System Sciences, 13}(3), 300--317. \url{https://doi.org/10.1016/S0022-0000(76)80043-8}
+\bibitem{lls} \emph{lls-grh}. Git revision 649ccd812871bba1c41e7a9783ac267d4bdce574. \url{https://github.com/senamakel/lls-grh/tree/649ccd812871bba1c41e7a9783ac267d4bdce574}
+\bibitem{lean} Lean FRO. \emph{The Lean language reference}, Axioms. \url{https://lean-lang.org/doc/reference/latest/Axioms}
+\bibitem{ankeny} \emph{Ankeny checker}, exact recovered Git revision 129ad575cc65def1860a32a691e106dfe1601bd7. \url{https://github.com/senamakel/conjectures-lean/tree/129ad575cc65def1860a32a691e106dfe1601bd7}
+\bibitem{record} Candler, J., with Uriel. (2026). \emph{FM-06 source, evidence, and verification record}, proof and receipt checkpoint 76b5eb5c17258c9baa6c052e2f61a2584e1ab068. \url{https://github.com/nousentllc/riemann-hypothesis/commit/76b5eb5c17258c9baa6c052e2f61a2584e1ab068}
+\bibitem{provider} \emph{riemann-hypothesis}. Provider source and verification documentation, exact Git revision 507a75d91d131d627b380df4e32f6e9fb21dd067. \url{https://github.com/leanprover-community/riemann-hypothesis/tree/507a75d91d131d627b380df4e32f6e9fb21dd067}
+\bibitem{prior} Candler, J., with Uriel. (2026). \emph{The Last Three Finite Schedules}. FM-06 finite-certification edition, including the initial provider-interface audit. \url{https://github.com/nousentllc/riemann-hypothesis/commit/1cec44e584b68d956d777ea627f257b8ad49a6f5}
+\end{thebibliography}
+\end{document}

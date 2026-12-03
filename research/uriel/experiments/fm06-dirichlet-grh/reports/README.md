@@ -63,6 +63,8 @@ The expanded edition also measures the pinned GRH provider's module dependencies
 
 ## From Finite Certification to the Dirichlet Provider
 
+**Bounded group 09 edition, December 2, 2026.** Sections 43–45 explain the weighted extension theorem, the measured replay against group 08 and the completed coverage of the selected declarations. [PDF](../linux-bounded-results/bounded-09/paper/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.pdf) · [Editable TeX](../linux-bounded-results/bounded-09/paper/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.tex) · [Reproducibility ZIP](../linux-bounded-results/bounded-09/FM06-Bounded-09-Linux-Replay.zip)
+
 **Bounded group 08 edition, December 2, 2026.** Sections 40–42 explain the mixed declaration types, the Serre comparison proof and the measured replay against group 07. [PDF](../linux-bounded-results/bounded-08/paper/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.pdf) · [Editable TeX](../linux-bounded-results/bounded-08/paper/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.tex) · [Reproducibility ZIP](../linux-bounded-results/bounded-08/FM06-Bounded-08-Linux-Replay.zip)
 
 **Bounded group 07 edition, December 2, 2026.** Sections 37–39 explain torsion enumeration, the dimension-one section result and the resource comparison with group 06. [PDF](../linux-bounded-results/bounded-07/paper/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.pdf) · [Editable TeX](../linux-bounded-results/bounded-07/paper/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.tex) · [Reproducibility ZIP](../linux-bounded-results/bounded-07/FM06-Bounded-07-Linux-Replay.zip)
