@@ -2,7 +2,7 @@
 
 This human–AI research project studies the finite computations in the pinned LLS proofs of a conditional Bach subgroup bound and Miller primality statement. Both checkers accepted standard-axiom certificates for all 15 original finite fields covering `[3,2^2500)`.
 
-**Dirichlet provider replay.** Both Linux checkers accepted the local cohomological finiteness and global Artin reciprocity declarations in group 05. The scheduled prefix and groups 01–05 cover fifteen of 25 selected names. The separate Linnik replay brings the distinct total to sixteen. The full provider and discharged Bach and Miller applications remain open. [Linux comparison, updated report and receipts](linux-bounded-results/bounded-05/README.md) · [Original provider study](records/provider-replay/README.md)
+**Dirichlet provider replay.** Both Linux checkers accepted two theorem proofs and one proposition definition in arithmetic geometry in group 06. The scheduled prefix and groups 01–06 cover eighteen of 25 selected names. The separate Linnik replay brings the distinct total to nineteen. The full provider and discharged Bach and Miller applications remain open. [Linux comparison, updated report and receipts](linux-bounded-results/bounded-06/README.md) · [Original provider study](records/provider-replay/README.md)
 
 **Chunks 1–3 closed.** Both export checkers accepted the exact checker equalities and soundness for all 2,136 original blocks in `[2^17,2^20)`. Lean verified that the conditional Bach and Miller closures each dropped from three native axioms to zero. Both export checkers accepted the joined proof. The Dirichlet nonvanishing premise remains an explicit theorem parameter. [The Last Three Finite Schedules](records/remaining/REPORT.md) · [PDF, editable TeX, and reproducibility ZIP](reports/README.md#the-last-three-finite-schedules)
 
@@ -26,7 +26,7 @@ The full academic reports explain the divisor sieve, certificate construction, r
 | Chunk 0 | [6,579 original blocks and both checker receipts](records/chunk0/evidence/twelfth-slice/) |
 | Chunks 1–3 | [2,136 original blocks and the final finite axiom change](records/remaining/REPORT.md) |
 | Dirichlet provider dependencies | [Exact source owners, two checker verdicts and the next missing import](records/provider-replay/README.md) |
-| Linux provider replays | [Two-theorem baseline](linux-runner-results/README.md) · [Three-theorem Hasse, Landherr and Kudla group](linux-bounded-results/bounded-02/README.md) · [Bhatt–Scholze and Chebotarev group](linux-bounded-results/bounded-03/README.md) · [Chevalley units group](linux-bounded-results/bounded-04/README.md) · [Local finiteness and global Artin reciprocity](linux-bounded-results/bounded-05/README.md) |
+| Linux provider replays | [Two-theorem baseline](linux-runner-results/README.md) · [Three-theorem Hasse, Landherr and Kudla group](linux-bounded-results/bounded-02/README.md) · [Bhatt–Scholze and Chebotarev group](linux-bounded-results/bounded-03/README.md) · [Chevalley units group](linux-bounded-results/bounded-04/README.md) · [Local finiteness and global Artin reciprocity](linux-bounded-results/bounded-05/README.md) · [Chow forms, nef volume and the non-klt divisor statement](linux-bounded-results/bounded-06/README.md) |
 | Earlier factor-budget survey | [12,981 scheduled rows across chunks 0–11](records/factor-scout/factor-rows.csv) |
 | Chunk 11 | [Original 711 blocks, two generation fallbacks and the general search characterization](records/chunk11/REPORT.md) |
 
