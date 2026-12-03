@@ -41,7 +41,9 @@ def run(*args, cwd=WORK, **kwargs):
 def download(url, target, expected):
     target.parent.mkdir(parents=True, exist_ok=True)
     run('curl', '--proto', '=https', '--proto-redir', '=https', '-fsSL',
-        '--retry', '3', '--max-time', '300', '-o', target, url)
+        '--retry', '5', '--retry-all-errors', '--retry-max-time', '240',
+        '--connect-timeout', '12', '--speed-limit', '512', '--speed-time', '30',
+        '--max-time', '120', '-o', target, url)
     if digest(target) != expected:
         raise ValueError(f'Hash mismatch for {target.name}')
 
@@ -134,7 +136,9 @@ def prepare():
     libpaths=subprocess.check_output(['lake','env','printenv','LEAN_PATH'],cwd=MATH,text=True).strip()
     os.environ['LEAN_PATH']=os.pathsep.join(map(str,[WORK,OVERLAY,*[(MATH/p).resolve() for p in libpaths.split(os.pathsep) if p]]))
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as executor:
-        list(executor.map(restore, PINS['modules']))
+        for count, _ in enumerate(executor.map(restore, PINS['modules']), 1):
+            if count % 250 == 0 or count == len(PINS['modules']):
+                print(f'FM06_RESTORE {count}/{len(PINS["modules"])}',flush=True)
     for owner, source in PINS['owners'].items():
         dest=WORK/source['path']
         download('https://raw.githubusercontent.com/leanprover-community/riemann-hypothesis/'+PINS['provider']+'/'+quote(source['path']),dest,source['sha256'])
