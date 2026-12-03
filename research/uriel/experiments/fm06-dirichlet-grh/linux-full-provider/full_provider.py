@@ -22,6 +22,8 @@ OVERLAY=WORK/'provider-olean'
 PARTS=('.olean','.olean.private','.olean.server','.ir','.ir.sig')
 BATCH_SIZE=480
 DOWNLOAD_PARALLELISM=8
+MAP_LIMIT=Path('/proc/sys/vm/max_map_count')
+MAP_RETEST=1048576
 
 def cgroup_files():
     entries=Path('/proc/self/cgroup').read_text().splitlines()
@@ -41,7 +43,7 @@ def bootstrap():
               runner=os.environ.get('RUNNER_ENVIRONMENT'),cpu_count=len(os.sched_getaffinity(0)),
               memtotal=Path('/proc/meminfo').read_text().splitlines()[0],nofile=resource.getrlimit(resource.RLIMIT_NOFILE),
               kernel_file_max=Path('/proc/sys/fs/file-max').read_text().strip(),fs_total=disk.total,fs_free=disk.free,
-              cgroup=cgroup_snapshot())
+              cgroup=cgroup_snapshot(),vm_max_map_count=int(MAP_LIMIT.read_text()))
     report('host',host)
     assert host['architecture']=='x86_64' and host['runner']=='github-hosted'
     asset=WORK/'lean.tar.zst'
@@ -169,13 +171,30 @@ def audit(stream, target, axioms):
     assert set(roots)=={target} and sorted(seen)==axioms
     return dict(bytes=stream.stat().st_size,sha256=digest(stream),roots=roots,axiom_declarations=sorted(seen))
 
-def replay():
+def readback_full():
     target=PINS['target']
     module=PINS['module']
     (WORK/'ProviderReadback.lean').write_text(f'import {module}\n#check {target}\n#print axioms {target}\n')
-    if measure('readback',['lean','-j1','ProviderReadback.lean']):
-        raise RuntimeError('Exact Main import or theorem readback failed')
-    text=(WORK/'readback.log').read_text()
+    argv=['lean','-j1','ProviderReadback.lean']
+    before=int(MAP_LIMIT.read_text())
+    if measure('readback-default',argv)==0:
+        report('map_limit',dict(initial=before,used=before,changed=False))
+        return (WORK/'readback-default.log').read_text()
+    error=(WORK/'readback-default.log').read_text()
+    if before>=MAP_RETEST or 'failed to read file' not in error:
+        raise RuntimeError('Readback failed outside the matched map-count criterion')
+    run('sudo','sysctl','-w',f'vm.max_map_count={MAP_RETEST}')
+    after=int(MAP_LIMIT.read_text())
+    assert after==MAP_RETEST
+    report('map_limit',dict(initial=before,used=after,changed=True))
+    if measure('readback',argv):
+        raise RuntimeError('Exact Main import or theorem readback failed after increasing the map limit')
+    return (WORK/'readback.log').read_text()
+
+def replay():
+    target=PINS['target']
+    module=PINS['module']
+    text=readback_full()
     assert re.search(r'^'+re.escape(target)+r'\s*:\s*'+re.escape(PINS["type_name"])+r'\s*$',text,re.M)
     match=re.search(r"^'"+re.escape(target)+r"' depends on axioms:\s*\[([^\]]*)\]",text,re.M)
     if match:

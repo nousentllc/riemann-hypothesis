@@ -44,6 +44,9 @@ def measure(name, command, output=None):
     fd_access_denied = False
     all_samples_max = None
     readable_samples = denied_samples = 0
+    maps_peak = None
+    maps_samples = 0
+    next_map_sample = 0
     started = time.monotonic()
     print('FM06_STAGE '+name,flush=True)
     with (output or WORK / f'{name}.log').open('wb') as out, (WORK / f'{name}.err').open('wb') as err:
@@ -61,6 +64,16 @@ def measure(name, command, output=None):
                 denied_samples += 1
             except FileNotFoundError:
                 pass
+            if name.startswith('readback') and time.monotonic() >= next_map_sample:
+                next_map_sample = time.monotonic() + 1
+                try:
+                    with open(f'/proc/{proc.pid}/maps', 'rb') as maps:
+                        seen=sum(chunk.count(b'\n') for chunk in iter(lambda: maps.read(65536), b''))
+                    if seen:
+                        maps_peak=max(maps_peak or 0,seen)
+                        maps_samples+=1
+                except (FileNotFoundError, PermissionError, ProcessLookupError):
+                    pass
             pid, status, usage = os.wait4(proc.pid, os.WNOHANG)
             if pid:
                 proc.returncode = os.waitstatus_to_exitcode(status)
@@ -72,7 +85,7 @@ def measure(name, command, output=None):
                   max_rss_bytes=usage.ru_maxrss*1024, sampled_process_fds=fds,
                   fd_sampling_permission_denied=fd_access_denied,
                   all_samples_max_fds=all_samples_max, readable_fd_samples=readable_samples,
-                  denied_fd_samples=denied_samples,
+                  denied_fd_samples=denied_samples,peak_sampled_maps=maps_peak,map_samples=maps_samples,
                   disk_free_start=before, disk_free_min=min(low, available()), disk_free_end=available())
     STAGES[name] = record
     report(name, record)

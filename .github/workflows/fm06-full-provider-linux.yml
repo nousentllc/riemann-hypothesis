@@ -22,7 +22,7 @@ jobs:
           curl --retry 4 -fsSL "$base/inputs.json" -o inputs.json
           echo "6d183ef262441472e9276562046a7c89691394d1b528a60afcc3fb17962d9fd8  inputs.json" | sha256sum --check
           curl --retry 4 -fsSL "$base/full_provider.py" -o full_provider.py
-          echo "959bd9619191830d4112da693364818fef104b8e2aa79d3305d69f47f1b491fd  full_provider.py" | sha256sum --check
+          echo "a9a26523f7936a3b3ce615e0c6d91d7d8d488ded7cae853a5268a47006a514b6  full_provider.py" | sha256sum --check
           curl --retry 4 -fsSL "$base/benchmark_helpers.py" -o benchmark_helpers.py
-          echo "5f51accd0f747eb12072440a420b8dcc3c4757d2eaed0c66297e30d196cec316  benchmark_helpers.py" | sha256sum --check
+          echo "84dea71a6873a9a1c5e7fe1696886c1bd766e13a36e9489e2bf3889cb2f84d4b  benchmark_helpers.py" | sha256sum --check
           python3 -u full_provider.py
