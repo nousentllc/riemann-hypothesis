@@ -1,0 +1,398 @@
+{
+  "provider": "507a75d91d131d627b380df4e32f6e9fb21dd067",
+  "group": {
+    "key": "bounded-08",
+    "names": [
+      "GlobalTheory.Published.NadelVanishingPair",
+      "GlobalTheory.Published.CycleHeights.heightProjection",
+      "GlobalTheory.Published.serreHolomorphicSections_holds"
+    ],
+    "project_imports": 483,
+    "selection_sha256": "9186c02b1c3bc23bafb58a0cad28afb5944216f16b6b8bc56c002bb5072e89e5"
+  },
+  "ordered_targets": [
+    "GlobalTheory.Published.NadelVanishingPair",
+    "GlobalTheory.Published.CycleHeights.heightProjection",
+    "GlobalTheory.Published.serreHolomorphicSections_holds"
+  ],
+  "exact_readback": "GlobalTheory.Published.NadelVanishingPair : Prop\n'GlobalTheory.Published.NadelVanishingPair' depends on axioms: [propext, Classical.choice, Quot.sound]\nGlobalTheory.Published.CycleHeights.heightProjection (H : GlobalTheory.Published.CycleHeights) :\n  GlobalTheory.Published.HeightProjection\n'GlobalTheory.Published.CycleHeights.heightProjection' depends on axioms: [propext, Classical.choice, Quot.sound]\nGlobalTheory.Published.serreHolomorphicSections_holds : GlobalTheory.Published.SerreHolomorphicSections\n'GlobalTheory.Published.serreHolomorphicSections_holds' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "previous_bounded": {
+    "log_sha256": "c9970809d35f46e6a13a172195ee667ddf04f3602683ecc4dd98489d444f43b2",
+    "host": {
+      "architecture": "x86_64",
+      "kernel": "7.0.0-1018-aws",
+      "image": "20261122.23.1",
+      "runner": "github-hosted",
+      "cpu_count": 4,
+      "memtotal": "MemTotal:       16078384 kB",
+      "nofile": [
+        65536,
+        65536
+      ],
+      "kernel_file_max": "9223372036854775807",
+      "fs_total": 154894188544,
+      "fs_free": 94387585024
+    },
+    "binaries": {
+      "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "sha256": {
+        "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+        "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+        "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+        "con-ron": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+        "leantar": "06d613dffd2a6fd996b095bfd835c2bb720886f9eb7e13ed2adddd7df4507bf3"
+      }
+    },
+    "verified_declarations": 89671,
+    "stream": {
+      "bytes": 1135913807,
+      "sha256": "d5e84b00ba4bfb0e70bac3ef543c1ca80df9ca9f1043fec3f4efce9f317a9b62",
+      "roots": {
+        "GlobalTheory.abMulN_holds": {
+          "kind": "thm",
+          "type_id": 18211712,
+          "value_id": 18211716
+        },
+        "GlobalTheory.AbLaw.principalPolarisation_unique_section": {
+          "kind": "thm",
+          "type_id": 20424062,
+          "value_id": 20424063
+        }
+      },
+      "axiom_declarations": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "setup_seconds": 88.276,
+    "stages": {
+      "owner-1": {
+        "wall_seconds": 2.002,
+        "max_rss_bytes": 5437804544,
+        "user_seconds": 1.442741,
+        "system_seconds": 0.461883,
+        "sampled_process_fds": 11,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 0,
+        "all_samples_max_fds": 11,
+        "readable_fd_samples": 8,
+        "denied_fd_samples": 1
+      },
+      "owner-2": {
+        "wall_seconds": 2.002,
+        "max_rss_bytes": 5436121088,
+        "user_seconds": 1.393399,
+        "system_seconds": 0.453128,
+        "sampled_process_fds": 11,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 0,
+        "all_samples_max_fds": 11,
+        "readable_fd_samples": 7,
+        "denied_fd_samples": 2
+      },
+      "readback": {
+        "wall_seconds": 2.253,
+        "max_rss_bytes": 7782789120,
+        "user_seconds": 1.58725,
+        "system_seconds": 0.648176,
+        "sampled_process_fds": 11,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 16384,
+        "all_samples_max_fds": 11,
+        "readable_fd_samples": 9,
+        "denied_fd_samples": 1
+      },
+      "export": {
+        "wall_seconds": 46.79,
+        "max_rss_bytes": 8652963840,
+        "user_seconds": 45.19902,
+        "system_seconds": 1.381114,
+        "sampled_process_fds": 11,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 1135919104,
+        "all_samples_max_fds": 11,
+        "readable_fd_samples": 186,
+        "denied_fd_samples": 2
+      },
+      "leanchecker": {
+        "wall_seconds": 438.174,
+        "max_rss_bytes": 2934636544,
+        "user_seconds": 435.955368,
+        "system_seconds": 2.007905,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 32768,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 1751,
+        "denied_fd_samples": 1
+      },
+      "conron": {
+        "wall_seconds": 166.888,
+        "max_rss_bytes": 2961850368,
+        "user_seconds": 295.80556,
+        "system_seconds": 1.916937,
+        "sampled_process_fds": 4,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 8192,
+        "all_samples_max_fds": 4,
+        "readable_fd_samples": 667,
+        "denied_fd_samples": 1
+      }
+    },
+    "setup_disk": {
+      "free": 82441711616,
+      "workload_allocated_bytes": 11465830400
+    },
+    "job": {
+      "wall_seconds": 752.469,
+      "initial_free": 94387585024,
+      "minimum_free": 81305739264,
+      "final_free": 81307803648,
+      "disk_sample_seconds": 0.5,
+      "process_fd_sample_seconds": 0.25
+    },
+    "peak_working_disk_increase_bytes": 13081845760,
+    "max_stage_process_rss_bytes": 8652963840,
+    "export_and_check_seconds": 651.852
+  },
+  "bounded": {
+    "log_sha256": "f8fb543c83b535570f45fbcefc7c1c059f1a11017c9aa2f329aa06a2ee0912af",
+    "host": {
+      "architecture": "x86_64",
+      "kernel": "7.0.0-1020-azure",
+      "image": "20261122.23.1",
+      "runner": "github-hosted",
+      "cpu_count": 4,
+      "memtotal": "MemTotal:       16367500 kB",
+      "nofile": [
+        65536,
+        65536
+      ],
+      "kernel_file_max": "9223372036854775807",
+      "fs_total": 154894188544,
+      "fs_free": 90939265024
+    },
+    "binaries": {
+      "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "sha256": {
+        "lean": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00",
+        "leanexport": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5",
+        "leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+        "con-ron": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef",
+        "leantar": "06d613dffd2a6fd996b095bfd835c2bb720886f9eb7e13ed2adddd7df4507bf3"
+      }
+    },
+    "verified_declarations": 94520,
+    "stream": {
+      "bytes": 941007949,
+      "sha256": "b026927269cf2de68a403d80806730d7d04bc37eefb62abf4550ead747585eba",
+      "roots": {
+        "GlobalTheory.Published.NadelVanishingPair": {
+          "kind": "def",
+          "type_id": 241,
+          "value_id": 7484363
+        },
+        "GlobalTheory.Published.CycleHeights.heightProjection": {
+          "kind": "thm",
+          "type_id": 9823250,
+          "value_id": 9823257
+        },
+        "GlobalTheory.Published.serreHolomorphicSections_holds": {
+          "kind": "thm",
+          "type_id": 16717607,
+          "value_id": 16726112
+        }
+      },
+      "axiom_declarations": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "setup_seconds": 94.546,
+    "stages": {
+      "owner-1": {
+        "wall_seconds": 8.256,
+        "max_rss_bytes": 5572091904,
+        "user_seconds": 7.108524,
+        "system_seconds": 0.76903,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 8192,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 33,
+        "denied_fd_samples": 1
+      },
+      "owner-2": {
+        "wall_seconds": 3.003,
+        "max_rss_bytes": 5508689920,
+        "user_seconds": 2.122398,
+        "system_seconds": 0.676445,
+        "sampled_process_fds": 11,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 16384,
+        "all_samples_max_fds": 11,
+        "readable_fd_samples": 11,
+        "denied_fd_samples": 2
+      },
+      "owner-3": {
+        "wall_seconds": 2.252,
+        "max_rss_bytes": 5503709184,
+        "user_seconds": 1.4564059999999999,
+        "system_seconds": 0.668727,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 0,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 8,
+        "denied_fd_samples": 2
+      },
+      "readback": {
+        "wall_seconds": 2.752,
+        "max_rss_bytes": 7830220800,
+        "user_seconds": 1.4506999999999999,
+        "system_seconds": 0.9678,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 16384,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 10,
+        "denied_fd_samples": 2
+      },
+      "export": {
+        "wall_seconds": 32.775,
+        "max_rss_bytes": 8532680704,
+        "user_seconds": 30.714095,
+        "system_seconds": 1.825781,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 941010944,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 130,
+        "denied_fd_samples": 2
+      },
+      "leanchecker": {
+        "wall_seconds": 296.223,
+        "max_rss_bytes": 1594552320,
+        "user_seconds": 295.385406,
+        "system_seconds": 0.736941,
+        "sampled_process_fds": 12,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 188416,
+        "all_samples_max_fds": 12,
+        "readable_fd_samples": 1184,
+        "denied_fd_samples": 1
+      },
+      "conron": {
+        "wall_seconds": 116.847,
+        "max_rss_bytes": 2676097024,
+        "user_seconds": 197.389742,
+        "system_seconds": 1.557926,
+        "sampled_process_fds": 4,
+        "fd_sampling_permission_denied": true,
+        "sampled_disk_increase_bytes": 12288,
+        "all_samples_max_fds": 4,
+        "readable_fd_samples": 467,
+        "denied_fd_samples": 1
+      }
+    },
+    "setup_disk": {
+      "free": 78949294080,
+      "workload_allocated_bytes": 11510042624
+    },
+    "job": {
+      "wall_seconds": 561.013,
+      "initial_free": 90939265024,
+      "minimum_free": 78008037376,
+      "final_free": 78008078336,
+      "disk_sample_seconds": 0.5,
+      "process_fd_sample_seconds": 0.25
+    },
+    "peak_working_disk_increase_bytes": 12931227648,
+    "max_stage_process_rss_bytes": 8532680704,
+    "export_and_check_seconds": 445.845
+  },
+  "source_sha256": {
+    "Development.AbelianVarietyTheory.PublishedTheorems.Divisors₂.IsLogCanonicalMultipleCanonical": "84ebb5cec2cf0da50778279528fc8276500db44180c0a21ef7c85d4b1b1e8783",
+    "Development.AbelianVarietyTheory.PublishedTheorems.Divisors₂.ResidueDegreeOfIsClosedImmersion": "ecf82f7b5e54c88d59eb4a2dd8c06c97f568e312ad26f91e62c967c400ea560a",
+    "Development.AbelianVarietyTheory.Proofs.DivisorProofs.SerreHolomorphicSectionsHolds": "16b63fafc1221f8e0e11e9179a64c00ea4becaf7880fa683755c73990717e53b"
+  },
+  "module_overlap": {
+    "shared": 207,
+    "only_previous": 248,
+    "only_current": 276,
+    "union": 731
+  },
+  "within_group_shared_modules": 357,
+  "source_documents": {
+    "ref": "507a75d91d131d627b380df4e32f6e9fb21dd067",
+    "modules": {
+      "Development.AbelianVarietyTheory.PublishedTheorems.Divisors₂.IsLogCanonicalMultipleCanonical": {
+        "path": "src/Development/AbelianVarietyTheory/PublishedTheorems/Divisors₂/IsLogCanonicalMultipleCanonical.lean",
+        "git_blob": "d4797d55c6db6336af3cceeea619352193a52334",
+        "sha256": "84ebb5cec2cf0da50778279528fc8276500db44180c0a21ef7c85d4b1b1e8783",
+        "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/507a75d91d131d627b380df4e32f6e9fb21dd067/src/Development/AbelianVarietyTheory/PublishedTheorems/Divisors%E2%82%82/IsLogCanonicalMultipleCanonical.lean",
+        "owner": true
+      },
+      "Development.AbelianVarietyTheory.PublishedTheorems.Divisors₂.ResidueDegreeOfIsClosedImmersion": {
+        "path": "src/Development/AbelianVarietyTheory/PublishedTheorems/Divisors₂/ResidueDegreeOfIsClosedImmersion.lean",
+        "git_blob": "e83cb505a477c0717cd80e2c0f9a564112ba2042",
+        "sha256": "ecf82f7b5e54c88d59eb4a2dd8c06c97f568e312ad26f91e62c967c400ea560a",
+        "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/507a75d91d131d627b380df4e32f6e9fb21dd067/src/Development/AbelianVarietyTheory/PublishedTheorems/Divisors%E2%82%82/ResidueDegreeOfIsClosedImmersion.lean",
+        "owner": true
+      },
+      "Development.AbelianVarietyTheory.Proofs.DivisorProofs.SerreHolomorphicSectionsHolds": {
+        "path": "src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/SerreHolomorphicSectionsHolds.lean",
+        "git_blob": "d45370b79104f1a203ca7ac18dd2df7270c98348",
+        "sha256": "16b63fafc1221f8e0e11e9179a64c00ea4becaf7880fa683755c73990717e53b",
+        "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/507a75d91d131d627b380df4e32f6e9fb21dd067/src/Development/AbelianVarietyTheory/Proofs/DivisorProofs/SerreHolomorphicSectionsHolds.lean",
+        "owner": true
+      },
+      "Development.AbelianVarietyTheory.PublishedTheorems.Divisors₂.SerreHolomorphicSections": {
+        "path": "src/Development/AbelianVarietyTheory/PublishedTheorems/Divisors₂/SerreHolomorphicSections.lean",
+        "git_blob": "7e657c080633b08060e55934c038cd662f34307a",
+        "sha256": "67aa0b8f07d63cc6f1a50844d3832a931608f1a79f6e652d6bc4d2840ade1295",
+        "url": "https://github.com/leanprover-community/riemann-hypothesis/blob/507a75d91d131d627b380df4e32f6e9fb21dd067/src/Development/AbelianVarietyTheory/PublishedTheorems/Divisors%E2%82%82/SerreHolomorphicSections.lean",
+        "owner": false
+      }
+    }
+  },
+  "job_url": "https://github.com/nousentllc/riemann-hypothesis/actions/runs/47036071093/job/144012462669",
+  "coverage": {
+    "schedule_total": 25,
+    "scheduled_checked_names": [
+      "CompanionTheory.LocalTateOrthogonality.Gcoh.top_locfin",
+      "GlobalTheory.AbLaw.principalPolarisation_unique_section",
+      "GlobalTheory.BrauerZero.brauerDegreeZero",
+      "GlobalTheory.LogDerOneProof.logDerOne_holds",
+      "GlobalTheory.Published.ArithHilbertSamuel.volNef",
+      "GlobalTheory.Published.CycleHeights.heightProjection",
+      "GlobalTheory.Published.GrothendieckDeformation.grothendieckMessing",
+      "GlobalTheory.Published.IsolatedNonKltDivisor",
+      "GlobalTheory.Published.NadelVanishingPair",
+      "GlobalTheory.Published.cheb_holds",
+      "GlobalTheory.Published.chebotarevDegreeOne'",
+      "GlobalTheory.Published.chevalleyUnits'",
+      "GlobalTheory.Published.chowFormExists_holds",
+      "GlobalTheory.Published.grothendieckDeformation_of_lifting",
+      "GlobalTheory.Published.serreHolomorphicSections_holds",
+      "GlobalTheory.QNorm.hasseNormSt",
+      "GlobalTheory.QNorm.landherr_and_landherrSt",
+      "GlobalTheory.abMulN_holds",
+      "GlobalTheory.bhattScholze_coeff",
+      "GlobalTheory.globalArtinReciprocity_holds",
+      "GlobalTheory.kudlaSplittingSplitUnitary",
+      "GlobalTheory.metaplecticRepresentation_holds",
+      "PositivityTheory.Stage1.PM.realMetaplecticRepresentation"
+    ],
+    "independently_checked_outside_schedule": [
+      "UpperTheory.Lit.linnik"
+    ],
+    "next_scheduled_group": "bounded-09"
+  },
+  "terminal_acceptance": {
+    "leanchecker": true,
+    "con-ron --verified": true
+  }
+}

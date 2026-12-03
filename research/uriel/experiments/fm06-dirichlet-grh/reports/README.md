@@ -63,6 +63,8 @@ The expanded edition also measures the pinned GRH provider's module dependencies
 
 ## From Finite Certification to the Dirichlet Provider
 
+**Bounded group 08 edition, December 2, 2026.** Sections 40–42 explain the mixed declaration types, the Serre comparison proof and the measured replay against group 07. [PDF](../linux-bounded-results/bounded-08/paper/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.pdf) · [Editable TeX](../linux-bounded-results/bounded-08/paper/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.tex) · [Reproducibility ZIP](../linux-bounded-results/bounded-08/FM06-Bounded-08-Linux-Replay.zip)
+
 **Bounded group 07 edition, December 2, 2026.** Sections 37–39 explain torsion enumeration, the dimension-one section result and the resource comparison with group 06. [PDF](../linux-bounded-results/bounded-07/paper/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.pdf) · [Editable TeX](../linux-bounded-results/bounded-07/paper/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.tex) · [Reproducibility ZIP](../linux-bounded-results/bounded-07/FM06-Bounded-07-Linux-Replay.zip)
 
 **Bounded group 06 edition, December 2, 2026.** Sections 34–36 explain the proof of Chow form existence, the conditional nef volume formula, the non-klt divisor definition and the resource comparison with group 05. [PDF](../linux-bounded-results/bounded-06/paper/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.pdf) · [Editable TeX](../linux-bounded-results/bounded-06/paper/FM06-From-Finite-Certification-to-the-Dirichlet-Provider.tex) · [Reproducibility ZIP](../linux-bounded-results/bounded-06/FM06-Bounded-06-Linux-Replay.zip)
