@@ -1,0 +1,27 @@
+name: FM-06 bounded-07 Linux replay
+on:
+  push:
+    branches: [experiments/fm06-two-provider-linux]
+    paths:
+      - '.github/workflows/fm06-bounded-07-linux.yml'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/linux-bounded-07/**'
+permissions: {}
+jobs:
+  replay:
+    if: github.repository == 'nousentllc/riemann-hypothesis' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Replay pinned proofs and measure the runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          mkdir fm06-pilot
+          cd fm06-pilot
+          base="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/research/uriel/experiments/fm06-dirichlet-grh/linux-bounded-07"
+          curl --retry 4 -fsSL "$base/inputs.json" -o inputs.json
+          curl --retry 4 -fsSL "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/9f92d264971fd69ed97ce50ec7a8c419dd4ca221/research/uriel/experiments/fm06-dirichlet-grh/linux-bounded-06/bounded.py" -o bounded.py
+          echo "7c9f508f772b4d6943eb4e4f086f5c6887e2bb46790e3bd8f0df5f1ffddd8f8d  bounded.py" | sha256sum --check
+          echo "51d058746f035cba90c6d06530b1ef163fadc1d758a53ec108461b261ac64f48  inputs.json" | sha256sum --check
+          python3 -u bounded.py
