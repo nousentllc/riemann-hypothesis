@@ -1,0 +1,4468 @@
+{
+  "both_implementation_families_accepted": false,
+  "historical_edition": {
+    "commit": "23e84e7828e07be3e90e4b5b653bc45353b00d57",
+    "file_sha256": {
+      "checkpoints/audited-stream.json": "0d080bc9ebe0b50cb5504b1e74d1861e5bd6f8ec75d10ffa0fe440aa31dadd2e",
+      "checkpoints/conron-source-verdict.json": "1f07d2ac87e5c0f1589fc0c6f7aa38eb8b423ac6bf3aa84a3f93c39072211bfa",
+      "checkpoints/provider-readback.json": "2a2bdae8556c8500c129cdc598b57809a0b67c4734b4d4ff200b737eba2e3672",
+      "conron-source.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "conron-source.log": "1b7685325aa9b03d2de600e8f86c7ba712800ba84fc2e1de151a503e3717502f",
+      "inputs.json": "6d183ef262441472e9276562046a7c89691394d1b528a60afcc3fb17962d9fd8"
+    }
+  },
+  "independent_local_control_rerun_sha256": "fbfe76dd5ee796b1a8e358720eeadad0e14d952e2650c04b68606311f2c93d01",
+  "matched_windows": {
+    "anchor_status": "not-bracketed",
+    "cpu_matched": null,
+    "frozen_utc": "2026-12-04T06:39:09.893994+00:00",
+    "historical": {
+      "leanchecker": {
+        "cpu_delta_seconds": 1237.22,
+        "major_fault_delta": 0,
+        "start_cpu_seconds": 25559.04,
+        "wall_seconds": 1332.382916
+      },
+      "leanchecker-tuned": {
+        "cpu_delta_seconds": 128.44,
+        "major_fault_delta": 2830191,
+        "start_cpu_seconds": 15893.89,
+        "wall_seconds": 1332.382916
+      }
+    },
+    "protocol_sha256": "63305b78557cc89e0e919c876df656c9e060ba82a600cd13a480122306cb03cd",
+    "wall_matched": null
+  },
+  "operational_evidence": {
+    "censoring": {
+      "cause": "Google Cloud Spot preemption",
+      "last_wrapper_utc": "2026-12-04T07:30:09.359699+00:00",
+      "last_wrapper_wall_seconds": 781.311,
+      "seconds_to_preemption_finish": 74.64,
+      "seconds_to_preemption_start": 62.64,
+      "stock_checker_exit_observed": false
+    },
+    "deletion_operation": {
+      "finished_utc": "2026-12-04T07:31:24Z",
+      "initiator": "system",
+      "source_sha256": "8a4ea1c23c2b19590a3323f8d096215daebeac85c68e4e6db77c2703401fbd46",
+      "started_utc": "2026-12-04T07:31:12Z",
+      "status": "DONE",
+      "type": "Instance preempted"
+    },
+    "observed_setup": {
+      "action": "DELETE",
+      "boot_disk_delete": true,
+      "cpu_platform": "AMD Milan",
+      "created_utc": "2026-12-04T06:25:53Z",
+      "disk_gb": 200,
+      "disk_type": "pd-balanced",
+      "expected_automatic_delete_utc": "2026-12-04T17:25:53Z",
+      "kernel_policy": {
+        "additional_disks": 0,
+        "boot_disk_free_bytes": 130466725888,
+        "host_visible_ram_bytes": 304090763264,
+        "max_map_count": 1048576,
+        "reserve_bytes_allocated": 68719476736,
+        "reserve_swap_kib_reported": 67108860,
+        "reserve_used_kib": 0,
+        "swappiness_after": 1,
+        "swappiness_before": 60,
+        "utc": "2026-12-04T06:28:44.073987+00:00"
+      },
+      "linux_allocator_control": {
+        "binary_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+        "fixture_bytes": 1535,
+        "fixture_lines": 27,
+        "fixture_sha256": "885dce1a5cccbd4b6bd0f236364170a4e97fdcc10236f9f3a5267440d9ff71b1",
+        "observations": [
+          {
+            "condition": "default",
+            "diagnostic_lines": [
+              "option 'generic_collect': 10000 "
+            ],
+            "environment": {
+              "LEAN_NUM_THREADS": "1",
+              "MIMALLOC_VERBOSE": "1"
+            },
+            "exit": 0,
+            "generic_collect": 10000,
+            "stderr_sha256": "c8ec6b5c6efb218a909aab7c17abac645f62a7ee0c222131bb9b3cf3b98e89f2",
+            "stdout": "Lean default kernel accepts the solution\n"
+          },
+          {
+            "condition": "tuned",
+            "diagnostic_lines": [
+              "option 'generic_collect': 1000000 "
+            ],
+            "environment": {
+              "LEAN_NUM_THREADS": "1",
+              "MIMALLOC_GENERIC_COLLECT": "1000000",
+              "MIMALLOC_VERBOSE": "1"
+            },
+            "exit": 0,
+            "generic_collect": 1000000,
+            "stderr_sha256": "613475bb8ce19cd69aa92f69d908f8370952597464172640a516de9aacfa07a8",
+            "stdout": "Lean default kernel accepts the solution\n"
+          }
+        ],
+        "source_sha256": "d0fb412444ac4e2589500597e71666b0434521fb27dff7c73e51700cd65d90db",
+        "utc": "2026-12-04T06:41:35.438712+00:00"
+      },
+      "machine_family": "n2d",
+      "max_duration_hours": 11,
+      "model": "Spot",
+      "prelaunch_memory_baseline": {
+        "cgroup_limits": {
+          "parent": {
+            "memory.high": "max",
+            "memory.max": "max",
+            "memory.swap.current": "0",
+            "memory.swap.max": "max"
+          },
+          "service": {
+            "memory.high": "max",
+            "memory.max": "max",
+            "memory.swap.current": "0",
+            "memory.swap.max": "max"
+          }
+        },
+        "full_checker_count": 0,
+        "memory_bytes": {
+          "MemAvailable": 301200375808,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "source_sha256": "ef99fcf602651f941c1a40943e9562511dd242da6f2e7749a0f6513712c11d2e",
+        "swappiness": 1,
+        "utc": "2026-12-04T06:36:51.037932+00:00",
+        "vmstat": {
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        }
+      },
+      "provisioned_ram_gib": 288.0,
+      "vcpus": 8
+    },
+    "resource_inventory": {
+      "disk": {
+        "evidence_sha256": "a1ab75812c503ae1fb9f29d7dda9d4afa0604b3c857a28163f8756fc58944817",
+        "matching_resources": 0,
+        "method": "successful_inventory_read",
+        "observed_utc": "2026-12-04T07:34:05.998Z"
+      },
+      "instance": {
+        "evidence_sha256": "fa60c0e710134617817c2cf24af7fa53c46aa7264f4536157238611f9ef0d4ee",
+        "matching_resources": 0,
+        "method": "successful_inventory_read",
+        "observed_utc": "2026-12-04T07:34:11.419Z"
+      },
+      "snapshots": {
+        "evidence_sha256": "5b340dd7df524b336dfe929ad01ca8cdc66bc02a8fa2766a6f96034e05552fee",
+        "matching_resources": 0,
+        "method": "successful_inventory_read",
+        "observed_utc": "2026-12-04T07:34:11.419Z"
+      }
+    },
+    "transfer": {
+      "bytes": 9641778149,
+      "elapsed_seconds": 2559.565366,
+      "finished_utc": "2026-12-04T07:10:31.746215+00:00",
+      "source_sha256": "70d860c2b54611eca4f542e8a7f63b58226d70a291959b15ae37fcccfd1e78a5",
+      "started_utc": "2026-12-04T06:27:52.180849+00:00"
+    }
+  },
+  "operational_source_sha256": [
+    "5b340dd7df524b336dfe929ad01ca8cdc66bc02a8fa2766a6f96034e05552fee",
+    "69355d80c136bc42210f0aec89f63a41ec37a8a5d19d614015a4af78bcf6dd60",
+    "70d860c2b54611eca4f542e8a7f63b58226d70a291959b15ae37fcccfd1e78a5",
+    "8a4ea1c23c2b19590a3323f8d096215daebeac85c68e4e6db77c2703401fbd46",
+    "8d0b32edb7b58f8bf95bd1ed5585e181bed5ae1b474e7ca4b60ba1ccb4b81ff4",
+    "a1ab75812c503ae1fb9f29d7dda9d4afa0604b3c857a28163f8756fc58944817",
+    "b7a762b05d791cebe8bed495787ef10de70fb54db3741b62ff01fa8be51e08bc",
+    "d0fb412444ac4e2589500597e71666b0434521fb27dff7c73e51700cd65d90db",
+    "ef99fcf602651f941c1a40943e9562511dd242da6f2e7749a0f6513712c11d2e",
+    "fa60c0e710134617817c2cf24af7fa53c46aa7264f4536157238611f9ef0d4ee"
+  ],
+  "process_sampler": {
+    "clock_ticks_per_second": 100,
+    "local_markers": [
+      {
+        "local_utc": "2026-12-04T07:30:57.882347+00:00",
+        "phase": "sample-unavailable",
+        "reason": "RuntimeError"
+      },
+      {
+        "local_utc": "2026-12-04T07:31:35.919091+00:00",
+        "phase": "sample-unavailable",
+        "reason": "RuntimeError"
+      },
+      {
+        "local_utc": "2026-12-04T07:32:13.954048+00:00",
+        "phase": "sample-unavailable",
+        "reason": "RuntimeError"
+      },
+      {
+        "local_utc": "2026-12-04T07:32:51.987270+00:00",
+        "phase": "sample-unavailable",
+        "reason": "RuntimeError"
+      },
+      {
+        "local_utc": "2026-12-04T07:33:30.020844+00:00",
+        "phase": "sample-unavailable",
+        "reason": "RuntimeError"
+      },
+      {
+        "local_utc": "2026-12-04T07:34:08.047836+00:00",
+        "phase": "sample-unavailable",
+        "reason": "RuntimeError"
+      },
+      {
+        "local_utc": "2026-12-04T07:34:46.086022+00:00",
+        "phase": "sample-unavailable",
+        "reason": "RuntimeError"
+      },
+      {
+        "local_utc": "2026-12-04T07:35:24.109911+00:00",
+        "phase": "sample-unavailable",
+        "reason": "RuntimeError"
+      }
+    ],
+    "page_bytes": 4096,
+    "rows": [
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14937,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900689920",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 129818157056,
+        "host_memory_bytes": {
+          "MemAvailable": 301242257408,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 389832,
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T06:31:08.998809+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14937,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900689920",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 129614729216,
+        "host_memory_bytes": {
+          "MemAvailable": 301204287488,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 407057,
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T06:32:09.656663+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14937,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900689920",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 129393999872,
+        "host_memory_bytes": {
+          "MemAvailable": 301141475328,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 419089,
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T06:33:10.330281+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14937,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900689920",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 129111797760,
+        "host_memory_bytes": {
+          "MemAvailable": 301174693888,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 435388,
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T06:34:11.024160+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14937,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900689920",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 128827760640,
+        "host_memory_bytes": {
+          "MemAvailable": 301202706432,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 453873,
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T06:35:11.726608+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14937,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900689920",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 128554733568,
+        "host_memory_bytes": {
+          "MemAvailable": 301225377792,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 465767,
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T06:36:12.433044+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14937,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900689920",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 128276463616,
+        "host_memory_bytes": {
+          "MemAvailable": 301183328256,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 483164,
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T06:37:13.138215+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14937,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900689920",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 128080244736,
+        "host_memory_bytes": {
+          "MemAvailable": 301181554688,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 500584,
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T06:38:13.845960+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14937,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900689920",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 127833305088,
+        "host_memory_bytes": {
+          "MemAvailable": 301204553728,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 512528,
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T06:39:14.515605+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14937,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900689920",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 127593963520,
+        "host_memory_bytes": {
+          "MemAvailable": 301207932928,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 525180,
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T06:40:15.253447+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14937,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900689920",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 127283449856,
+        "host_memory_bytes": {
+          "MemAvailable": 301180706816,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 543823,
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T06:41:15.977650+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14937,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900689920",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 127049089024,
+        "host_memory_bytes": {
+          "MemAvailable": 301160464384,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 566362,
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T06:42:16.696600+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14937,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900689920",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 126629916672,
+        "host_memory_bytes": {
+          "MemAvailable": 301052162048,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 680447,
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T06:43:17.493343+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14937,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900689920",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 126386249728,
+        "host_memory_bytes": {
+          "MemAvailable": 301103288320,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 697720,
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T06:44:18.319402+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14938,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900694016",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 126133542912,
+        "host_memory_bytes": {
+          "MemAvailable": 301109010432,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 711349,
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T06:45:19.007853+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14938,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900694016",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 125854355456,
+        "host_memory_bytes": {
+          "MemAvailable": 301111111680,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 723876,
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T06:46:19.744969+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14938,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900694016",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 125620387840,
+        "host_memory_bytes": {
+          "MemAvailable": 301105061888,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 744007,
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T06:47:20.508730+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14938,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900694016",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 125397434368,
+        "host_memory_bytes": {
+          "MemAvailable": 301061570560,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 755874,
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T06:48:21.348068+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14938,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900694016",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 125219823616,
+        "host_memory_bytes": {
+          "MemAvailable": 301068103680,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 768494,
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T06:49:22.275137+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14938,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900694016",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 125036711936,
+        "host_memory_bytes": {
+          "MemAvailable": 301117108224,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 785904,
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T06:50:23.476792+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14938,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900694016",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 124852162560,
+        "host_memory_bytes": {
+          "MemAvailable": 301149454336,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 798239,
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T06:51:25.527121+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14938,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900694016",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 124648734720,
+        "host_memory_bytes": {
+          "MemAvailable": 301127270400,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 810728,
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T06:52:27.080143+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14938,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900694016",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 124478599168,
+        "host_memory_bytes": {
+          "MemAvailable": 301151436800,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 827929,
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T06:53:27.934226+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14938,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900694016",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 124308336640,
+        "host_memory_bytes": {
+          "MemAvailable": 301097041920,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 839980,
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T06:54:28.671946+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14938,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900694016",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 124172148736,
+        "host_memory_bytes": {
+          "MemAvailable": 301106704384,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 854039,
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T06:55:29.389022+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14938,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900694016",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 123926257664,
+        "host_memory_bytes": {
+          "MemAvailable": 301110448128,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 870031,
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T06:56:30.114613+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14938,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900694016",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 123720204288,
+        "host_memory_bytes": {
+          "MemAvailable": 301094502400,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 886043,
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T06:57:30.807918+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14938,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900694016",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 123488595968,
+        "host_memory_bytes": {
+          "MemAvailable": 301080629248,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 898755,
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T06:58:31.506670+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14938,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900694016",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 123261972480,
+        "host_memory_bytes": {
+          "MemAvailable": 301092831232,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 910533,
+          "pgmajfault": 2498,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T06:59:32.216205+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14938,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900694016",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 122984570880,
+        "host_memory_bytes": {
+          "MemAvailable": 301130354688,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1286770,
+          "pgmajfault": 2513,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T07:00:32.908222+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14938,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900694016",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 122742087680,
+        "host_memory_bytes": {
+          "MemAvailable": 301139267584,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1299420,
+          "pgmajfault": 2513,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T07:01:33.587959+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14938,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900694016",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 122470891520,
+        "host_memory_bytes": {
+          "MemAvailable": 301073928192,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1311408,
+          "pgmajfault": 2513,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T07:02:34.282227+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14938,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900694016",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 122200748032,
+        "host_memory_bytes": {
+          "MemAvailable": 301124939776,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1328681,
+          "pgmajfault": 2513,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T07:03:34.980592+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14938,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900694016",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 121986445312,
+        "host_memory_bytes": {
+          "MemAvailable": 301051953152,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1341546,
+          "pgmajfault": 2513,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T07:04:35.676760+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14938,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900694016",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 121769385984,
+        "host_memory_bytes": {
+          "MemAvailable": 301052272640,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1353585,
+          "pgmajfault": 2513,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T07:05:36.670291+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14938,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900694016",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 121585750016,
+        "host_memory_bytes": {
+          "MemAvailable": 301079404544,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1370869,
+          "pgmajfault": 2513,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T07:06:37.634149+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14938,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900694016",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 121415618560,
+        "host_memory_bytes": {
+          "MemAvailable": 301114867712,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1383499,
+          "pgmajfault": 2516,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T07:07:38.407582+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14938,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900694016",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 121291882496,
+        "host_memory_bytes": {
+          "MemAvailable": 301102735360,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1395522,
+          "pgmajfault": 2516,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T07:08:39.705205+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14938,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900694016",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 121172467712,
+        "host_memory_bytes": {
+          "MemAvailable": 301091880960,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1412685,
+          "pgmajfault": 2516,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T07:09:40.459643+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 14938,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "900694016",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "915038208",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 121030389760,
+        "host_memory_bytes": {
+          "MemAvailable": 301068845056,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1429356,
+          "pgmajfault": 2516,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T07:10:41.233621+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 18064,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "6394953728",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "6395047936",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 115710820352,
+        "host_memory_bytes": {
+          "MemAvailable": 297755643904,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1460783,
+          "pgmajfault": 2516,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T07:11:42.141223+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 18065,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "18720280576",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "18720493568",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 103741440000,
+        "host_memory_bytes": {
+          "MemAvailable": 293730803712,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1488548,
+          "pgmajfault": 2516,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T07:12:42.834524+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 18097,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "35069718528",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "35069972480",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 87861792768,
+        "host_memory_bytes": {
+          "MemAvailable": 293013118976,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1517813,
+          "pgmajfault": 2516,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T07:13:43.796018+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 18097,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "47559192576",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "47559446528",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 75731853312,
+        "host_memory_bytes": {
+          "MemAvailable": 291597873152,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1546321,
+          "pgmajfault": 2516,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T07:14:44.647220+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 18103,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "64352550912",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "64353099776",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 59416158208,
+        "host_memory_bytes": {
+          "MemAvailable": 290086240256,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1572120,
+          "pgmajfault": 2516,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T07:15:45.352468+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 18103,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "64352550912",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "64353099776",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 59416141824,
+        "host_memory_bytes": {
+          "MemAvailable": 293212078080,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1601024,
+          "pgmajfault": 2516,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 0,
+        "utc": "2026-12-04T07:16:46.188505+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 23768,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "66199244800",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "66199244800",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 59416113152,
+        "host_memory_bytes": {
+          "MemAvailable": 293582184448,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1635997,
+          "pgmajfault": 2516,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 1,
+        "target": {
+          "additional_programs": {},
+          "cpu_seconds": 39.34,
+          "extra_visible_checkers": 0,
+          "majflt": 0,
+          "memory_bytes": {
+            "VmHWM": 1940176896,
+            "VmRSS": 1940176896,
+            "VmSwap": 0
+          },
+          "minflt": 5650,
+          "stime_ticks": 66,
+          "threads": 4,
+          "utime_ticks": 3868
+        },
+        "utc": "2026-12-04T07:17:47.412827+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 25076,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "68255019008",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "68255019008",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 59416104960,
+        "host_memory_bytes": {
+          "MemAvailable": 292739485696,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1657325,
+          "pgmajfault": 2516,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 1,
+        "target": {
+          "additional_programs": {},
+          "cpu_seconds": 85.23,
+          "extra_visible_checkers": 0,
+          "majflt": 0,
+          "memory_bytes": {
+            "VmHWM": 3993513984,
+            "VmRSS": 3993513984,
+            "VmSwap": 0
+          },
+          "minflt": 6957,
+          "stime_ticks": 135,
+          "threads": 4,
+          "utime_ticks": 8388
+        },
+        "utc": "2026-12-04T07:18:33.309409+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 27055,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "70610604032",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "70610604032",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 59416096768,
+        "host_memory_bytes": {
+          "MemAvailable": 291526737920,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1678623,
+          "pgmajfault": 2516,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 1,
+        "target": {
+          "additional_programs": {},
+          "cpu_seconds": 131.07,
+          "extra_visible_checkers": 0,
+          "majflt": 0,
+          "memory_bytes": {
+            "VmHWM": 6341484544,
+            "VmRSS": 6341484544,
+            "VmSwap": 0
+          },
+          "minflt": 8854,
+          "stime_ticks": 214,
+          "threads": 4,
+          "utime_ticks": 12893
+        },
+        "utc": "2026-12-04T07:19:19.149689+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 29015,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "74506260480",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "74506522624",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 59416092672,
+        "host_memory_bytes": {
+          "MemAvailable": 288727060480,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1701340,
+          "pgmajfault": 2516,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 1,
+        "target": {
+          "additional_programs": {},
+          "cpu_seconds": 177.39,
+          "extra_visible_checkers": 0,
+          "majflt": 0,
+          "memory_bytes": {
+            "VmHWM": 10229825536,
+            "VmRSS": 10229825536,
+            "VmSwap": 0
+          },
+          "minflt": 10811,
+          "stime_ticks": 309,
+          "threads": 4,
+          "utime_ticks": 17430
+        },
+        "utc": "2026-12-04T07:20:05.475902+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 30368,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "75380105216",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "75380105216",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 59416084480,
+        "host_memory_bytes": {
+          "MemAvailable": 288857460736,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1722761,
+          "pgmajfault": 2516,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 1,
+        "target": {
+          "additional_programs": {},
+          "cpu_seconds": 225.97,
+          "extra_visible_checkers": 0,
+          "majflt": 0,
+          "memory_bytes": {
+            "VmHWM": 11102543872,
+            "VmRSS": 11102543872,
+            "VmSwap": 0
+          },
+          "minflt": 12163,
+          "stime_ticks": 377,
+          "threads": 4,
+          "utime_ticks": 22220
+        },
+        "utc": "2026-12-04T07:20:54.066080+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 31361,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "77144698880",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "77144698880",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 59416072192,
+        "host_memory_bytes": {
+          "MemAvailable": 287512379392,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1743724,
+          "pgmajfault": 2516,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 1,
+        "target": {
+          "additional_programs": {},
+          "cpu_seconds": 272.01,
+          "extra_visible_checkers": 0,
+          "majflt": 0,
+          "memory_bytes": {
+            "VmHWM": 12866670592,
+            "VmRSS": 12866670592,
+            "VmSwap": 0
+          },
+          "minflt": 13155,
+          "stime_ticks": 448,
+          "threads": 4,
+          "utime_ticks": 26753
+        },
+        "utc": "2026-12-04T07:21:40.106204+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 32339,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "78980603904",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "78980603904",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 59416068096,
+        "host_memory_bytes": {
+          "MemAvailable": 285923893248,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1764690,
+          "pgmajfault": 2517,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 1,
+        "target": {
+          "additional_programs": {},
+          "cpu_seconds": 317.86,
+          "extra_visible_checkers": 0,
+          "majflt": 0,
+          "memory_bytes": {
+            "VmHWM": 14699474944,
+            "VmRSS": 14699474944,
+            "VmSwap": 0
+          },
+          "minflt": 14133,
+          "stime_ticks": 510,
+          "threads": 4,
+          "utime_ticks": 31276
+        },
+        "utc": "2026-12-04T07:22:25.957877+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 35312,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "82794967040",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "84503392256",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 59416059904,
+        "host_memory_bytes": {
+          "MemAvailable": 282176999424,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1787671,
+          "pgmajfault": 2517,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 1,
+        "target": {
+          "additional_programs": {},
+          "cpu_seconds": 363.76,
+          "extra_visible_checkers": 0,
+          "majflt": 0,
+          "memory_bytes": {
+            "VmHWM": 20210851840,
+            "VmRSS": 18506018816,
+            "VmSwap": 0
+          },
+          "minflt": 17105,
+          "stime_ticks": 620,
+          "threads": 4,
+          "utime_ticks": 35756
+        },
+        "utc": "2026-12-04T07:23:11.869913+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 36289,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "84633743360",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "84633743360",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 59416051712,
+        "host_memory_bytes": {
+          "MemAvailable": 280364294144,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1808682,
+          "pgmajfault": 2517,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 1,
+        "target": {
+          "additional_programs": {},
+          "cpu_seconds": 409.57,
+          "extra_visible_checkers": 0,
+          "majflt": 0,
+          "memory_bytes": {
+            "VmHWM": 20341248000,
+            "VmRSS": 20341248000,
+            "VmSwap": 0
+          },
+          "minflt": 18082,
+          "stime_ticks": 691,
+          "threads": 4,
+          "utime_ticks": 40266
+        },
+        "utc": "2026-12-04T07:23:57.676782+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 37259,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "86489718784",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "86489718784",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 59416047616,
+        "host_memory_bytes": {
+          "MemAvailable": 278523179008,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1829518,
+          "pgmajfault": 2517,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 1,
+        "target": {
+          "additional_programs": {},
+          "cpu_seconds": 455.36,
+          "extra_visible_checkers": 0,
+          "majflt": 0,
+          "memory_bytes": {
+            "VmHWM": 22193258496,
+            "VmRSS": 22193258496,
+            "VmSwap": 0
+          },
+          "minflt": 19052,
+          "stime_ticks": 765,
+          "threads": 4,
+          "utime_ticks": 44771
+        },
+        "utc": "2026-12-04T07:24:43.484317+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 38689,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "88238256128",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "88238256128",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 59416039424,
+        "host_memory_bytes": {
+          "MemAvailable": 276781694976,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1850941,
+          "pgmajfault": 2517,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 1,
+        "target": {
+          "additional_programs": {},
+          "cpu_seconds": 501.25,
+          "extra_visible_checkers": 0,
+          "majflt": 0,
+          "memory_bytes": {
+            "VmHWM": 23937978368,
+            "VmRSS": 23937978368,
+            "VmSwap": 0
+          },
+          "minflt": 20482,
+          "stime_ticks": 877,
+          "threads": 4,
+          "utime_ticks": 49248
+        },
+        "utc": "2026-12-04T07:25:29.368655+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 39555,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "89887600640",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "89887600640",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 59416023040,
+        "host_memory_bytes": {
+          "MemAvailable": 275128549376,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1872085,
+          "pgmajfault": 2517,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 1,
+        "target": {
+          "additional_programs": {},
+          "cpu_seconds": 547.13,
+          "extra_visible_checkers": 0,
+          "majflt": 0,
+          "memory_bytes": {
+            "VmHWM": 25584443392,
+            "VmRSS": 25584443392,
+            "VmSwap": 0
+          },
+          "minflt": 21348,
+          "stime_ticks": 961,
+          "threads": 4,
+          "utime_ticks": 53752
+        },
+        "utc": "2026-12-04T07:26:15.260808+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 40516,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "91661897728",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "91661897728",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 59416018944,
+        "host_memory_bytes": {
+          "MemAvailable": 273371512832,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1899021,
+          "pgmajfault": 2517,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 1,
+        "target": {
+          "additional_programs": {},
+          "cpu_seconds": 592.99,
+          "extra_visible_checkers": 0,
+          "majflt": 0,
+          "memory_bytes": {
+            "VmHWM": 27352555520,
+            "VmRSS": 27352555520,
+            "VmSwap": 0
+          },
+          "minflt": 22307,
+          "stime_ticks": 1061,
+          "threads": 4,
+          "utime_ticks": 58238
+        },
+        "utc": "2026-12-04T07:27:01.125655+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 41473,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "93351444480",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "93351444480",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 59416010752,
+        "host_memory_bytes": {
+          "MemAvailable": 271705870336,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1920059,
+          "pgmajfault": 2517,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 1,
+        "target": {
+          "additional_programs": {},
+          "cpu_seconds": 638.93,
+          "extra_visible_checkers": 0,
+          "majflt": 0,
+          "memory_bytes": {
+            "VmHWM": 29041065984,
+            "VmRSS": 29041065984,
+            "VmSwap": 0
+          },
+          "minflt": 23266,
+          "stime_ticks": 1162,
+          "threads": 4,
+          "utime_ticks": 62731
+        },
+        "utc": "2026-12-04T07:27:47.071141+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 42324,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "95030616064",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "95030616064",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 59416002560,
+        "host_memory_bytes": {
+          "MemAvailable": 270059626496,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1941070,
+          "pgmajfault": 2517,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 1,
+        "target": {
+          "additional_programs": {},
+          "cpu_seconds": 684.85,
+          "extra_visible_checkers": 0,
+          "majflt": 0,
+          "memory_bytes": {
+            "VmHWM": 30716899328,
+            "VmRSS": 30716899328,
+            "VmSwap": 0
+          },
+          "minflt": 24116,
+          "stime_ticks": 1254,
+          "threads": 4,
+          "utime_ticks": 67231
+        },
+        "utc": "2026-12-04T07:28:32.989224+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 46814,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "104383406080",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "104383909888",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 59415998464,
+        "host_memory_bytes": {
+          "MemAvailable": 260717150208,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1965661,
+          "pgmajfault": 2517,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 1,
+        "target": {
+          "additional_programs": {},
+          "cpu_seconds": 730.69,
+          "extra_visible_checkers": 0,
+          "majflt": 0,
+          "memory_bytes": {
+            "VmHWM": 40051417088,
+            "VmRSS": 40051417088,
+            "VmSwap": 0
+          },
+          "minflt": 28606,
+          "stime_ticks": 1416,
+          "threads": 4,
+          "utime_ticks": 71653
+        },
+        "utc": "2026-12-04T07:29:18.847372+00:00"
+      },
+      {
+        "cgroup_fault_and_reclaim": {
+          "pgfault": 47625,
+          "pgmajfault": 14,
+          "pgscan": 0,
+          "pgsteal": 0,
+          "workingset_refault_anon": 0,
+          "workingset_refault_file": 0
+        },
+        "cgroup_limits": {
+          "memory.high": "max",
+          "memory.max": "max",
+          "memory.swap.max": "max"
+        },
+        "cgroup_observation": {
+          "memory.current": "101524295680",
+          "memory.events": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.events.local": {
+            "high": 0,
+            "low": 0,
+            "max": 0,
+            "oom": 0,
+            "oom_group_kill": 0,
+            "oom_kill": 0
+          },
+          "memory.peak": "104383909888",
+          "memory.swap.current": "0",
+          "memory.swap.peak": "0"
+        },
+        "disk_free_bytes": 59415990272,
+        "host_memory_bytes": {
+          "MemAvailable": 263581986816,
+          "MemTotal": 304090763264,
+          "SwapFree": 68719472640,
+          "SwapTotal": 68719472640
+        },
+        "host_vmstat": {
+          "oom_kill": 0,
+          "pgfault": 1986447,
+          "pgmajfault": 2517,
+          "pswpin": 0,
+          "pswpout": 0
+        },
+        "observed_checker_count": 1,
+        "target": {
+          "additional_programs": {},
+          "cpu_seconds": 776.66,
+          "extra_visible_checkers": 0,
+          "majflt": 0,
+          "memory_bytes": {
+            "VmHWM": 40051392512,
+            "VmRSS": 37197303808,
+            "VmSwap": 0
+          },
+          "minflt": 29416,
+          "stime_ticks": 1494,
+          "threads": 4,
+          "utime_ticks": 76172
+        },
+        "utc": "2026-12-04T07:30:04.817981+00:00"
+      }
+    ],
+    "samples": 63,
+    "source_bytes": 161712,
+    "source_sha256": "ea0561b0a19119e2fc48571218d48b45cc1966fc8fcbe5e6e79af6f9c00ac4fa",
+    "target_samples": 17
+  },
+  "solo": {
+    "files": {
+      "FM06-solo-stock-runner.tar.gz": "3e7bf25aa0e9c5ccf904d86524bad2e12396aa80ff78ac82f158e67bd314ec97",
+      "checking-archive.json": "2dd9717059a4e9a31629b9354d2bc49f6f2aa1756556bc953829e4e7bd8961b9",
+      "expanding.json": "dae1505542a939d06075689c148d72d25850d31dad39fc375d995dd28a8c004b",
+      "leanchecker.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "leanchecker.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local-controls.json": "fbfe76dd5ee796b1a8e358720eeadad0e14d952e2650c04b68606311f2c93d01",
+      "plot_solo.py": "018e95eb477a2f197f3aff510ff75331cfc0fd97cc9cabbae73897cb8f55a072",
+      "preflight.json": "71d435f193505af8979793b65b2461c8e99df7c2dcc9c94410109ab4d5bf669c",
+      "preparing.json": "469ed84928bc049872116cf57d798fdcaea8f528b8cf36b68bc2fbf30744fefe",
+      "runtime-ready.json": "197ab32281bc7e41ae2b408e3944d04f9d6080333f15fe7e213f56d083b76132",
+      "sample_faults_guest.py": "68764731cc042bd02151f8f6900eb878f2f66d08dade2bd36da9c5df19eafb65",
+      "started.json": "fa86c610f060b7f4c2d7fbfeafcc2d77ce4c945a7e981734cbdaf8b3b93decf9",
+      "summarize_fault_samples.py": "b03188ec06a54461b2a8d4ca3f4f519d6d437256e0a2bbcaa191c28cacd18ad8",
+      "waiting-for-archive.json": "cb71cac36a852aff4d800eaaa5ce5aecf162e51890c6e517fc591dec9bd16120",
+      "window-protocol.json": "63305b78557cc89e0e919c876df656c9e060ba82a600cd13a480122306cb03cd"
+    },
+    "phases": {
+      "checking-archive": {
+        "expected_sha256": "40471f4fa530ac59e19b2906c177be4428c039935f47982c01aba4fa7bb35aa2",
+        "phase": "checking-archive",
+        "source_sha256": "69051bb2d84861b2e30fd6401fc9465889f86f9fc241a176bdd032cc1b2b6561",
+        "utc": "2026-12-04T07:10:48.978353+00:00"
+      },
+      "expanding": {
+        "compressed_bytes": 9641778149,
+        "compressed_digest_seconds": 21.433,
+        "compressed_sha256": "40471f4fa530ac59e19b2906c177be4428c039935f47982c01aba4fa7bb35aa2",
+        "phase": "expanding",
+        "source_sha256": "e981731d069ef9c2159b3b4df5305f3182d14c5469e6fd70368ce4158aea5554",
+        "utc": "2026-12-04T07:11:10.411448+00:00"
+      },
+      "preflight": {
+        "binary_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+        "compressed_bytes": 9641778149,
+        "compressed_sha256": "40471f4fa530ac59e19b2906c177be4428c039935f47982c01aba4fa7bb35aa2",
+        "expansion_seconds": 357.631,
+        "measurement": {
+          "MemAvailable_bytes": 294168403968,
+          "MemTotal_bytes": 304090763264,
+          "SwapFree_bytes": 68719472640,
+          "SwapTotal_bytes": 68719472640,
+          "cgroup": {
+            "memory.current": "64336809984",
+            "memory.events": {
+              "high": 0,
+              "low": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_group_kill": 0,
+              "oom_kill": 0
+            },
+            "memory.max": "max",
+            "memory.peak": "64353099776",
+            "memory.swap.current": "0",
+            "memory.swap.max": "max",
+            "memory.swap.peak": "0",
+            "pids.current": "1"
+          },
+          "disk_free_bytes": 59416137728
+        },
+        "phase": "preflight",
+        "source_sha256": "bce3924c7176bd40fb67a87ded599bb82fddc89e965e3247a32dc6afb70f45d3",
+        "stream_bytes": 61614167571,
+        "stream_sha256": "d9fe9955551735cbfc294f37e44350cedc26b142e44609aa9fff56622bbe2d88",
+        "utc": "2026-12-04T07:17:08.047063+00:00"
+      },
+      "preparing": {
+        "architecture": "x86_64",
+        "kernel_name": "Linux",
+        "kernel_release": "6.12.118+deb13-cloud-amd64",
+        "measurement": {
+          "MemAvailable_bytes": 301622521856,
+          "MemTotal_bytes": 304090763264,
+          "SwapFree_bytes": 0,
+          "SwapTotal_bytes": 0,
+          "cgroup": {
+            "memory.current": "8323072",
+            "memory.events": {
+              "high": 0,
+              "low": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_group_kill": 0,
+              "oom_kill": 0
+            },
+            "memory.max": "max",
+            "memory.peak": "8491008",
+            "memory.swap.current": "0",
+            "memory.swap.max": "max",
+            "memory.swap.peak": "0",
+            "pids.current": "1"
+          },
+          "disk_free_bytes": 200199868416
+        },
+        "os_release": {
+          "ID": "debian",
+          "PRETTY_NAME": "Debian GNU/Linux 13 (trixie)",
+          "VERSION_ID": "13"
+        },
+        "phase": "preparing",
+        "release_sha256": "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb",
+        "source_sha256": "8ccebacf0e49a70def5cc719c5dd3e949a6e75aea6b30cc9e23af83b68909531",
+        "utc": "2026-12-04T06:28:03.816484+00:00",
+        "vm_max_map_count": "1048576"
+      },
+      "runtime-ready": {
+        "binary_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+        "phase": "runtime-ready",
+        "release_sha256": "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb",
+        "resolved_library_sha256_by_basename": {
+          "ld-linux-x86-64.so.2": "8642358c60bdf4579911381070c69cc7b1a447809b73d483ce799c4421609d21",
+          "libInit_shared.so": "eeedc97ceed1a50fbc88d1fbbae0a50e4771b2187aa55730937f82dee9985dcc",
+          "libLake_shared.so": "bab1384f844ad17262c9fa103aff93038026a2efb97e5c0fc868a5b0c10cea64",
+          "libc.so.6": "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662",
+          "libdl.so.2": "295fa521a03cd2faa99974f378c9e23dd622021ec7d32bcad4f8ea61aec8a872",
+          "libleanshared.so": "e2c403b411497bbc325d0a26bf57ba0132271750bf6d84e32cd61a9db4777252",
+          "libleanshared_1.so": "9950455d80c620fcacc4e22a4c3490a78020f1880a1fd4f88bc39cf187ec5be8",
+          "libleanshared_2.so": "f98feef07ea4ae2ea88295ae465d6d640a443880d1255a0b25acdf7567ccf060",
+          "libm.so.6": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3",
+          "libpthread.so.0": "85e21f7dba0394411d00959176fd18b470e575b0b05f1f4f41e5636802ce0500",
+          "librt.so.1": "7b7b84d1aedda0e0b2bdfc68844362782132180b8f02be1300e21e77572e514b"
+        },
+        "runtime_files": {
+          "bin/leanchecker": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+          "lib/lean/libInit_shared.so": "eeedc97ceed1a50fbc88d1fbbae0a50e4771b2187aa55730937f82dee9985dcc",
+          "lib/lean/libLake_shared.so": "bab1384f844ad17262c9fa103aff93038026a2efb97e5c0fc868a5b0c10cea64",
+          "lib/lean/libleanshared.so": "e2c403b411497bbc325d0a26bf57ba0132271750bf6d84e32cd61a9db4777252",
+          "lib/lean/libleanshared_1.so": "9950455d80c620fcacc4e22a4c3490a78020f1880a1fd4f88bc39cf187ec5be8",
+          "lib/lean/libleanshared_2.so": "f98feef07ea4ae2ea88295ae465d6d640a443880d1255a0b25acdf7567ccf060"
+        },
+        "smoke_exit": 0,
+        "smoke_sha256": "885dce1a5cccbd4b6bd0f236364170a4e97fdcc10236f9f3a5267440d9ff71b1",
+        "smoke_stderr": "",
+        "smoke_stdout": "Lean default kernel accepts the solution\n",
+        "source_sha256": "7d0b23cc21e0bf5f673f83a097eace10e286b215f1c2999f23f156a35c82df31",
+        "utc": "2026-12-04T06:28:18.684148+00:00"
+      },
+      "started": {
+        "LEAN_NUM_THREADS": "1",
+        "MIMALLOC_GENERIC_COLLECT": "1000000",
+        "argv": [
+          "leanchecker",
+          "--from-export",
+          "provider.ndjson"
+        ],
+        "binary_sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798",
+        "fd_limits": [
+          1048576,
+          1048576
+        ],
+        "phase": "started",
+        "source_sha256": "f9c67d9cf8e80aa89310c4f60c0b6e9d9cefb8b7688b85add3bd55aefe2ed3b3",
+        "stream_bytes": 61614167571,
+        "stream_sha256": "d9fe9955551735cbfc294f37e44350cedc26b142e44609aa9fff56622bbe2d88",
+        "utc": "2026-12-04T07:17:08.049387+00:00"
+      },
+      "waiting-for-archive": {
+        "expects_bytes": 9641778149,
+        "phase": "waiting-for-archive",
+        "source_sha256": "4d18f05829cb4ab6363587aff5dd7eca66c284a95ed22f73367f315990c0f995",
+        "utc": "2026-12-04T07:10:18.973001+00:00"
+      }
+    },
+    "progress": [
+      {
+        "measurement": {
+          "MemAvailable_bytes": 294168662016,
+          "MemTotal_bytes": 304090763264,
+          "SwapFree_bytes": 68719472640,
+          "SwapTotal_bytes": 68719472640,
+          "VmHWM_bytes": 4689920,
+          "VmRSS_bytes": 4689920,
+          "VmSwap_bytes": 0,
+          "cgroup": {
+            "memory.current": "64338112512",
+            "memory.events": {
+              "high": 0,
+              "low": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_group_kill": 0,
+              "oom_kill": 0
+            },
+            "memory.max": "max",
+            "memory.peak": "64353099776",
+            "memory.swap.current": "0",
+            "memory.swap.max": "max",
+            "memory.swap.peak": "0",
+            "pids.current": "2"
+          },
+          "cpu_seconds_sampled": 0.0,
+          "disk_free_bytes": 59416129536,
+          "open_fds": 3
+        },
+        "utc": "2026-12-04T07:17:08.051723+00:00",
+        "wall_seconds": 0.003
+      },
+      {
+        "measurement": {
+          "MemAvailable_bytes": 293137272832,
+          "MemTotal_bytes": 304090763264,
+          "SwapFree_bytes": 68719472640,
+          "SwapTotal_bytes": 68719472640,
+          "VmHWM_bytes": 3007729664,
+          "VmRSS_bytes": 3007729664,
+          "VmSwap_bytes": 0,
+          "cgroup": {
+            "memory.current": "67267289088",
+            "memory.events": {
+              "high": 0,
+              "low": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_group_kill": 0,
+              "oom_kill": 0
+            },
+            "memory.max": "max",
+            "memory.peak": "67267289088",
+            "memory.swap.current": "0",
+            "memory.swap.max": "max",
+            "memory.swap.peak": "0",
+            "pids.current": "5"
+          },
+          "cpu_seconds_sampled": 60.08,
+          "disk_free_bytes": 59416109056,
+          "open_fds": 12
+        },
+        "utc": "2026-12-04T07:18:08.151448+00:00",
+        "wall_seconds": 60.102
+      },
+      {
+        "measurement": {
+          "MemAvailable_bytes": 291754803200,
+          "MemTotal_bytes": 304090763264,
+          "SwapFree_bytes": 68719472640,
+          "SwapTotal_bytes": 68719472640,
+          "VmHWM_bytes": 5887410176,
+          "VmRSS_bytes": 5887410176,
+          "VmSwap_bytes": 0,
+          "cgroup": {
+            "memory.current": "70154731520",
+            "memory.events": {
+              "high": 0,
+              "low": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_group_kill": 0,
+              "oom_kill": 0
+            },
+            "memory.max": "max",
+            "memory.peak": "70154731520",
+            "memory.swap.current": "0",
+            "memory.swap.max": "max",
+            "memory.swap.peak": "0",
+            "pids.current": "5"
+          },
+          "cpu_seconds_sampled": 120.18,
+          "disk_free_bytes": 59416100864,
+          "open_fds": 12
+        },
+        "utc": "2026-12-04T07:19:08.252364+00:00",
+        "wall_seconds": 120.203
+      },
+      {
+        "measurement": {
+          "MemAvailable_bytes": 289724579840,
+          "MemTotal_bytes": 304090763264,
+          "SwapFree_bytes": 68719472640,
+          "SwapTotal_bytes": 68719472640,
+          "VmHWM_bytes": 10229723136,
+          "VmRSS_bytes": 9306959872,
+          "VmSwap_bytes": 0,
+          "cgroup": {
+            "memory.current": "73580994560",
+            "memory.events": {
+              "high": 0,
+              "low": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_group_kill": 0,
+              "oom_kill": 0
+            },
+            "memory.max": "max",
+            "memory.peak": "74506522624",
+            "memory.swap.current": "0",
+            "memory.swap.max": "max",
+            "memory.swap.peak": "0",
+            "pids.current": "5"
+          },
+          "cpu_seconds_sampled": 180.26,
+          "disk_free_bytes": 59416088576,
+          "open_fds": 12
+        },
+        "utc": "2026-12-04T07:20:08.348673+00:00",
+        "wall_seconds": 180.3
+      },
+      {
+        "measurement": {
+          "MemAvailable_bytes": 288537341952,
+          "MemTotal_bytes": 304090763264,
+          "SwapFree_bytes": 68719472640,
+          "SwapTotal_bytes": 68719472640,
+          "VmHWM_bytes": 11635286016,
+          "VmRSS_bytes": 11635286016,
+          "VmSwap_bytes": 0,
+          "cgroup": {
+            "memory.current": "75910950912",
+            "memory.events": {
+              "high": 0,
+              "low": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_group_kill": 0,
+              "oom_kill": 0
+            },
+            "memory.max": "max",
+            "memory.peak": "75910950912",
+            "memory.swap.current": "0",
+            "memory.swap.max": "max",
+            "memory.swap.peak": "0",
+            "pids.current": "5"
+          },
+          "cpu_seconds_sampled": 240.36,
+          "disk_free_bytes": 59416084480,
+          "open_fds": 12
+        },
+        "utc": "2026-12-04T07:21:08.449083+00:00",
+        "wall_seconds": 240.4
+      },
+      {
+        "measurement": {
+          "MemAvailable_bytes": 286527606784,
+          "MemTotal_bytes": 304090763264,
+          "SwapFree_bytes": 68719472640,
+          "SwapTotal_bytes": 68719472640,
+          "VmHWM_bytes": 13998944256,
+          "VmRSS_bytes": 13998944256,
+          "VmSwap_bytes": 0,
+          "cgroup": {
+            "memory.current": "78278729728",
+            "memory.events": {
+              "high": 0,
+              "low": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_group_kill": 0,
+              "oom_kill": 0
+            },
+            "memory.max": "max",
+            "memory.peak": "78278729728",
+            "memory.swap.current": "0",
+            "memory.swap.max": "max",
+            "memory.swap.peak": "0",
+            "pids.current": "5"
+          },
+          "cpu_seconds_sampled": 300.45,
+          "disk_free_bytes": 59416068096,
+          "open_fds": 12
+        },
+        "utc": "2026-12-04T07:22:08.548734+00:00",
+        "wall_seconds": 300.5
+      },
+      {
+        "measurement": {
+          "MemAvailable_bytes": 282307330048,
+          "MemTotal_bytes": 304090763264,
+          "SwapFree_bytes": 68719472640,
+          "SwapTotal_bytes": 68719472640,
+          "VmHWM_bytes": 20210851840,
+          "VmRSS_bytes": 18378076160,
+          "VmSwap_bytes": 0,
+          "cgroup": {
+            "memory.current": "82667003904",
+            "memory.events": {
+              "high": 0,
+              "low": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_group_kill": 0,
+              "oom_kill": 0
+            },
+            "memory.max": "max",
+            "memory.peak": "84503392256",
+            "memory.swap.current": "0",
+            "memory.swap.max": "max",
+            "memory.swap.peak": "0",
+            "pids.current": "5"
+          },
+          "cpu_seconds_sampled": 360.55,
+          "disk_free_bytes": 59416059904,
+          "open_fds": 12
+        },
+        "utc": "2026-12-04T07:23:08.647134+00:00",
+        "wall_seconds": 360.598
+      },
+      {
+        "measurement": {
+          "MemAvailable_bytes": 279931195392,
+          "MemTotal_bytes": 304090763264,
+          "SwapFree_bytes": 68719472640,
+          "SwapTotal_bytes": 68719472640,
+          "VmHWM_bytes": 20792193024,
+          "VmRSS_bytes": 20792193024,
+          "VmSwap_bytes": 0,
+          "cgroup": {
+            "memory.current": "85085941760",
+            "memory.events": {
+              "high": 0,
+              "low": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_group_kill": 0,
+              "oom_kill": 0
+            },
+            "memory.max": "max",
+            "memory.peak": "85085941760",
+            "memory.swap.current": "0",
+            "memory.swap.max": "max",
+            "memory.swap.peak": "0",
+            "pids.current": "5"
+          },
+          "cpu_seconds_sampled": 420.64,
+          "disk_free_bytes": 59416051712,
+          "open_fds": 12
+        },
+        "utc": "2026-12-04T07:24:08.745472+00:00",
+        "wall_seconds": 420.696
+      },
+      {
+        "measurement": {
+          "MemAvailable_bytes": 277539225600,
+          "MemTotal_bytes": 304090763264,
+          "SwapFree_bytes": 68719472640,
+          "SwapTotal_bytes": 68719472640,
+          "VmHWM_bytes": 23187103744,
+          "VmRSS_bytes": 23187103744,
+          "VmSwap_bytes": 0,
+          "cgroup": {
+            "memory.current": "87485644800",
+            "memory.events": {
+              "high": 0,
+              "low": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_group_kill": 0,
+              "oom_kill": 0
+            },
+            "memory.max": "max",
+            "memory.peak": "87485644800",
+            "memory.swap.current": "0",
+            "memory.swap.max": "max",
+            "memory.swap.peak": "0",
+            "pids.current": "5"
+          },
+          "cpu_seconds_sampled": 480.73,
+          "disk_free_bytes": 59416039424,
+          "open_fds": 12
+        },
+        "utc": "2026-12-04T07:25:08.842494+00:00",
+        "wall_seconds": 480.793
+      },
+      {
+        "measurement": {
+          "MemAvailable_bytes": 275375538176,
+          "MemTotal_bytes": 304090763264,
+          "SwapFree_bytes": 68719472640,
+          "SwapTotal_bytes": 68719472640,
+          "VmHWM_bytes": 25347436544,
+          "VmRSS_bytes": 25347436544,
+          "VmSwap_bytes": 0,
+          "cgroup": {
+            "memory.current": "89650356224",
+            "memory.events": {
+              "high": 0,
+              "low": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_group_kill": 0,
+              "oom_kill": 0
+            },
+            "memory.max": "max",
+            "memory.peak": "89650356224",
+            "memory.swap.current": "0",
+            "memory.swap.max": "max",
+            "memory.swap.peak": "0",
+            "pids.current": "5"
+          },
+          "cpu_seconds_sampled": 540.83,
+          "disk_free_bytes": 59416031232,
+          "open_fds": 12
+        },
+        "utc": "2026-12-04T07:26:08.951563+00:00",
+        "wall_seconds": 540.902
+      },
+      {
+        "measurement": {
+          "MemAvailable_bytes": 273104539648,
+          "MemTotal_bytes": 304090763264,
+          "SwapFree_bytes": 68719472640,
+          "SwapTotal_bytes": 68719472640,
+          "VmHWM_bytes": 27652493312,
+          "VmRSS_bytes": 27652493312,
+          "VmSwap_bytes": 0,
+          "cgroup": {
+            "memory.current": "91960250368",
+            "memory.events": {
+              "high": 0,
+              "low": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_group_kill": 0,
+              "oom_kill": 0
+            },
+            "memory.max": "max",
+            "memory.peak": "91960250368",
+            "memory.swap.current": "0",
+            "memory.swap.max": "max",
+            "memory.swap.peak": "0",
+            "pids.current": "5"
+          },
+          "cpu_seconds_sampled": 600.93,
+          "disk_free_bytes": 59416014848,
+          "open_fds": 12
+        },
+        "utc": "2026-12-04T07:27:09.051857+00:00",
+        "wall_seconds": 601.003
+      },
+      {
+        "measurement": {
+          "MemAvailable_bytes": 270945345536,
+          "MemTotal_bytes": 304090763264,
+          "SwapFree_bytes": 68719472640,
+          "SwapTotal_bytes": 68719472640,
+          "VmHWM_bytes": 29831790592,
+          "VmRSS_bytes": 29831790592,
+          "VmSwap_bytes": 0,
+          "cgroup": {
+            "memory.current": "94144126976",
+            "memory.events": {
+              "high": 0,
+              "low": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_group_kill": 0,
+              "oom_kill": 0
+            },
+            "memory.max": "max",
+            "memory.peak": "94144126976",
+            "memory.swap.current": "0",
+            "memory.swap.max": "max",
+            "memory.swap.peak": "0",
+            "pids.current": "5"
+          },
+          "cpu_seconds_sampled": 661.02,
+          "disk_free_bytes": 59416010752,
+          "open_fds": 12
+        },
+        "utc": "2026-12-04T07:28:09.158028+00:00",
+        "wall_seconds": 661.109
+      },
+      {
+        "measurement": {
+          "MemAvailable_bytes": 260729856000,
+          "MemTotal_bytes": 304090763264,
+          "SwapFree_bytes": 68719472640,
+          "SwapTotal_bytes": 68719472640,
+          "VmHWM_bytes": 40051417088,
+          "VmRSS_bytes": 40051417088,
+          "VmSwap_bytes": 0,
+          "cgroup": {
+            "memory.current": "104383668224",
+            "memory.events": {
+              "high": 0,
+              "low": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_group_kill": 0,
+              "oom_kill": 0
+            },
+            "memory.max": "max",
+            "memory.peak": "104383909888",
+            "memory.swap.current": "0",
+            "memory.swap.max": "max",
+            "memory.swap.peak": "0",
+            "pids.current": "5"
+          },
+          "cpu_seconds_sampled": 721.12,
+          "disk_free_bytes": 59416002560,
+          "open_fds": 12
+        },
+        "utc": "2026-12-04T07:29:09.259424+00:00",
+        "wall_seconds": 721.21
+      },
+      {
+        "measurement": {
+          "MemAvailable_bytes": 263431532544,
+          "MemTotal_bytes": 304090763264,
+          "SwapFree_bytes": 68719472640,
+          "SwapTotal_bytes": 68719472640,
+          "VmHWM_bytes": 40051392512,
+          "VmRSS_bytes": 37350416384,
+          "VmSwap_bytes": 0,
+          "cgroup": {
+            "memory.current": "101677912064",
+            "memory.events": {
+              "high": 0,
+              "low": 0,
+              "max": 0,
+              "oom": 0,
+              "oom_group_kill": 0,
+              "oom_kill": 0
+            },
+            "memory.max": "max",
+            "memory.peak": "104383909888",
+            "memory.swap.current": "0",
+            "memory.swap.max": "max",
+            "memory.swap.peak": "0",
+            "pids.current": "5"
+          },
+          "cpu_seconds_sampled": 781.2,
+          "disk_free_bytes": 59415990272,
+          "open_fds": 12
+        },
+        "utc": "2026-12-04T07:30:09.359699+00:00",
+        "wall_seconds": 781.311
+      }
+    ],
+    "progress_prefix_bytes": 12285,
+    "progress_prefix_sha256": "8669bd2f53ae080549f6673d95aaca02a14b8bdfb0675d4a87ec3748100fde9f",
+    "status": "censored"
+  }
+}

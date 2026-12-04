@@ -1,0 +1,21 @@
+{
+  "altered_archive_digest_refused": true,
+  "binary_sha256": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092",
+  "duplicate_approval_refused": true,
+  "fixture_sha256": "885dce1a5cccbd4b6bd0f236364170a4e97fdcc10236f9f3a5267440d9ff71b1",
+  "negative": {
+    "accepted": false,
+    "exit": 1,
+    "stderr": "",
+    "stdout": "Lean default kernel rejects the solution: while replaying declaration 'FM06.ExportCoverageControl.retainLeft':\n(kernel) declaration type mismatch, 'FM06.ExportCoverageControl.retainLeft' has type\n  Type\nbut it is expected to have type\n  \u2200 (p q : Prop), p \u2192 q \u2192 p",
+    "verdict": null
+  },
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "positive": {
+    "accepted": true,
+    "exit": 0,
+    "stderr": "",
+    "stdout": "Lean default kernel accepts the solution",
+    "verdict": "Lean default kernel accepts the solution"
+  }
+}
