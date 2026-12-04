@@ -1,0 +1,94 @@
+{
+  "time_unix": 1796351625.9179738,
+  "value": {
+    "accepted": false,
+    "argv": [
+      "/srv/fm06/lean-4.36.0-linux/bin/nanoda_bin",
+      "/usr/local/lib/fm06-iowa-nanoda.json"
+    ],
+    "binary_sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8",
+    "cgroup_at_launch": {
+      "cpu.max": "400000 100000",
+      "cpu.weight": "10",
+      "memory.current": "12894208",
+      "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+      "memory.high": "max",
+      "memory.max": "98784247808",
+      "memory.peak": "12894208",
+      "memory.swap.max": "0"
+    },
+    "checker_finished_unix": 1796351625.9042428,
+    "checking_workers": 4,
+    "config": {
+      "export_file_path": "provider.ndjson",
+      "nat_extension": true,
+      "num_threads": 4,
+      "permitted_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "print_axioms": false,
+      "print_success_message": true,
+      "string_extension": true,
+      "unpermitted_axiom_hard_error": true,
+      "unsafe_permit_all_axioms": false,
+      "use_stdin": false
+    },
+    "config_sha256": "80849ba4e386fcfd3c7e65b405ef6a29efad88b90d0a3402f2ef6b5cd1429aff",
+    "cutoff_unix": 1796363220.0,
+    "declarations": null,
+    "diagnostic_stderr_tail": "",
+    "diagnostic_stdout_tail": "",
+    "exit": -15,
+    "launch_unix": 1796343892.4778025,
+    "measurement": {
+      "argv": [
+        "/srv/fm06/lean-4.36.0-linux/bin/nanoda_bin",
+        "/usr/local/lib/fm06-iowa-nanoda.json"
+      ],
+      "cgroup": {
+        "cpu.max": "400000 100000",
+        "cpu.weight": "10",
+        "memory.current": "4067328",
+        "memory.events": "low 0\nhigh 4247\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+        "memory.high": "53687091200",
+        "memory.max": "98784247808",
+        "memory.peak": "67643379712",
+        "memory.swap.max": "21474836480"
+      },
+      "disk_free_end": 56230256640,
+      "disk_free_min": 56230256640,
+      "disk_free_start": 90641231872,
+      "exit": -15,
+      "fd_access_denied_samples": 13,
+      "fd_samples": 15347,
+      "host_memory_floor_bytes": 12884901888,
+      "max_rss_bytes": 67500056576,
+      "minimum_host_available_bytes": 12559446016,
+      "sampled_process_fds_max": 4,
+      "stop_reason": "low_host_memory",
+      "system_seconds": 510.561007,
+      "terminated_at_cutoff": false,
+      "user_seconds": 23965.144156,
+      "wall_seconds": 7733.38
+    },
+    "nice": 15,
+    "nofile_limits": [
+      65536,
+      65536
+    ],
+    "postcheck_digest_completed": false,
+    "postcheck_digest_seconds": 0.003,
+    "role": "supplementary independent kernel",
+    "sha256": null,
+    "source_commit": "4c544ed4099c8227f07d5de77ad1e69fb0740a27",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stream_bytes": 61614167571,
+    "stream_identity_stable": true,
+    "stream_sha256": "d9fe9955551735cbfc294f37e44350cedc26b142e44609aa9fff56622bbe2d88",
+    "verdict": null,
+    "version": "nanoda_bin 0.4.17"
+  }
+}
