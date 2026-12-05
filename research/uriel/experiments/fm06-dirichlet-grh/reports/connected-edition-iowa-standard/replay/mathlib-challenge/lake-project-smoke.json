@@ -1,0 +1,63 @@
+{
+  "commands": [
+    [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/BoundStatements.olean",
+      "BoundStatements.lean"
+    ],
+    [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/ClosedChallenge.olean",
+      "ClosedChallenge.lean"
+    ],
+    [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/ConditionalChallenge.olean",
+      "ConditionalChallenge.lean"
+    ],
+    [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/ReaderBounds.olean",
+      "ReaderBounds.lean"
+    ],
+    [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/RoundEndpoints.olean",
+      "RoundEndpoints.lean"
+    ],
+    [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/StrictCutoff.olean",
+      "StrictCutoff.lean"
+    ]
+  ],
+  "exit": 0,
+  "scope": "Fresh project, nine clean detached checkouts at manifest pins, cached Mathlib objects; all six source modules independently elaborated",
+  "seconds": 37.78707804100122,
+  "manifest": "30afb90753ceee95f353bb9f7e51635a465046abfbb03d623e32285395d8301a",
+  "log_sha256": "23774cfd97e8286668be177ff899ee575ecd8e6e6212865005e4f09b525d0ba1"
+}

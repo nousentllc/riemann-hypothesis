@@ -1,10 +1,16 @@
 # The Finite Proof and the Open Premise, on-demand Iowa edition
 
-Source-built con-ron accepted all 1,758,793 declarations in the two-root Bach and Miller proof. The entire stream contains exactly the three standard axioms. The Mac reconstructed the complete stream with the same SHA-256. Stock Lean was running at 2026-12-05T06:42:51.504177+00:00. The VM and disk were active at this checkpoint.
+Levent Alpöge supplied the formal Dirichlet nonvanishing development through its pinned community port. The upstream LLS, Ankeny and Miller projects supply the conditional reductions. FM-06 contributes the finite certificates, the explicit composition and its verification records. Cinna Davis shared her own related Git finding with this investigation.
+
+Source-built con-ron accepted all 1,758,793 declarations in the two-root Bach and Miller proof. The entire stream contains exactly the three standard axioms. The Mac reconstructed the complete stream with the same SHA-256. Stock Lean was running at 2026-12-05T08:05:38.718108+00:00. The VM and disk were active at this checkpoint.
 
 The operator stopped stock Lean after sustained paging and before a kernel verdict, then reassigned the same VM to the Bach and Miller applications. Chapter 11 connects the preserved provider, the stock Linux replay, and the separate Bach and Miller application experiment. Chapters 9 and 10 document the earlier concurrent and preempted runs.
 
 Chapters 12 and 13 connect the Miller loop to its executable Lean reference. At the odd input 96,685,482,341,217 the floating-point cutoff would omit base 2,074. The shipped Python adapter and Lean reference return 2,074. All 3,935 integer cutoff levels through 2^64 were bracketed, and both proof kernels accepted the finite-precision results. Chapter 14 constructs a separate terminating exact-cutoff reference and proves its output for every input at least two. [Sources, results and replay instructions](replay/executable-miller/README.md)
+
+Sutherland’s stock Lean checker used 82.6 GiB peak resident memory on the earlier five-theorem export in both runs. His verification page gives no CPU model, installed RAM, host OS specification or total core count for the checker machines. Single-threaded elapsed time was 48 h 03 min 08 s by default and 9 h 07 min 51 s with the allocator setting. [Source measurements and log hashes](replay/mathlib-challenge/sutherland-stock.json) · [MIT verification page](https://math.mit.edu/~drew/grh/)
+
+Chapter 15 gives the Mathlib-only challenge for both bounds, the separate closed and conditional comparison records, and the independent mathematical formulations. [Challenge sources and receipts](replay/mathlib-challenge/README.md)
 
 [Technical report](FM06-The-Finite-Proof-and-the-Open-Premise.pdf) · [Editable LuaLaTeX source](FM06-The-Finite-Proof-and-the-Open-Premise.tex) · [Reproducibility archive](FM06-On-Demand-Iowa-Reproducibility.zip) · [Provider evidence](replay/provider-result.json) · [Measurements](replay/on-demand-observations.csv)
 

@@ -1,0 +1,20 @@
+{
+  "command": [
+    "lean",
+    "-j1",
+    "--run",
+    "CheckScope.lean",
+    "ChangedBach.ndjson",
+    "closed-statement-records.ndjson",
+    "FM06.ProviderReplay"
+  ],
+  "exit": 1,
+  "meets_expectation": true,
+  "expected_rejection": "Ankeny.BachSubgroupBound",
+  "challenge_sha256": "9f40844ea35a2a06099e31aadd66e472fbcf85b18d26ec2c5fa427a410d07c65",
+  "solution_view_sha256": "73b920fa7b0c9c62cc3b5dd23f6e1e5955f0325f0d2d33839663fa9ad1f33a4e",
+  "log_sha256": "9be9d5a4bad5d68e30826999a0160d27f3df7a37e1e7983a1f76c84dd8f6929c",
+  "comparator_source_sha256": "0281630a33b8f08a9f3f40f229cd843c02441a0cd4d8a6d8548dc2bb8ded4c68",
+  "driver_sha256": "ebcf635848c39cd08fbd02891367ae9f1b0bc94ea6634e47b874ff0ee6626f4f",
+  "wall_seconds": 39.30077975001768
+}
