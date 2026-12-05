@@ -1,0 +1,60 @@
+\chapter{From a witness bound to an executable Miller test}\label{ch:executable-miller}
+
+The Miller statement in Chapter~\ref{ch:standard} bounds the size of a base that witnesses compositeness. A program needs three additional decisions. It must turn the real bound into an integer, choose which bases to inspect, and compute the strong probable-prime predicate at each base. Small errors at any of these interfaces can affect the answer even when the witness theorem holds. For example, the final square is decisive at modulus five and base two. An implementation that stops one square early rejects a prime at that base.
+
+Our earlier exact-cutoff theorem accepted an integer supplied by a caller. The local Python implementation produced that integer using a finite rational series; the earlier report gave a mathematical account of its tail. We have now checked a Lean model of the computation, including the case in which the finite series gives too little precision. These experiments used the operator's Mac while the Iowa VM ran its separate application replay. The resource measurements below belong to the local proof exports.
+
+\section{Which computation does the theorem describe?}
+
+Write the odd input as \(n=1+2^s d\), where \(d\) is odd. For each admissible base \(a\), the pinned predicate examines \(a^d\bmod n\) and searches for a residue \(-1\) at the exponents \(2^r d\), \(0\le r<s\). Its executable definition computes each selected modular power directly. The Python program obtains \(x=a^d\bmod n\) once and uses \(x\leftarrow x^2\bmod n\) to reach successive terms. It rejects a nonunit base immediately. It accepts when the initial residue equals one or minus one, and otherwise searches the remaining \(s-1\) positions.
+
+The induction in \code{scan\_iff} attaches a mathematical meaning to a loop with any number of steps. For a starting residue \(x<n\), a successful scan of length \(t\) is equivalent to the existence of \(r<t\) for which \(x^{2^r}=-1\) in \(\mathbb Z/n\mathbb Z\). At the inductive step, reducing \(x^2\) before casting into this ring gives the same element as squaring after the cast. The equality \((x^2)^{2^r}=x^{2^{r+1}}\) advances the exponent index by one. In particular the \(r=0\) branch is the current comparison. Keeping it separate makes the endpoint of the search explicit.
+
+The gcd guard follows from a second argument. If a positive power of an element is \(1\) or \(-1\) in the residue ring, that power is a unit, and the element itself is a unit. For \(n>1\), the odd part \(d\) is positive. Thus the pinned test already rejects each nonunit for an odd \(n>1\). Returning false immediately at the gcd guard preserves its answer. The theorem \code{guardedBase\_eq\_pinned} quantifies over every natural base at such a modulus. The Python entry point restricts callers further to \(1\le a<n\).
+
+The outer loop starts at base two, while the pinned range includes one. The missing base contributes true because \(1^d=1\). At integer bound \(B\), the last permitted base is \(\min(n-1,B)\); when this is zero or one the shortened list is empty. The branches for inputs below two, for two, and for larger even inputs precede the base loop. The theorem \code{withBound\_eq} establishes equality of the two decision bits at every pair of natural inputs \((n,B)\), including those empty ranges. This part of the result is independent of every analytic hypothesis.
+
+\section{Certifying the integer cutoff}
+
+A floating-point evaluation of \(2(\log n)^2\) cannot by itself certify its floor near an integer boundary. The program writes \(k=\lfloor\log_2 n\rfloor\), \(p=2^k\), and \(t=(n-p)/(n+p)\). It evaluates \(\log 2\) with parameter \(1/3\) and \(\log(n/p)\) with parameter \(t\). For \(0\le t<1\) its rational lower approximation and error allowance are
+\[
+ L_m(t)=2\sum_{j=0}^{m-1}\frac{t^{2j+1}}{2j+1},\qquad
+ E_m(t)=\frac{2t^{2m+1}}{(2m+1)(1-t^2)} .
+\]
+Mathlib supplies convergence of the odd-power series to \(\log(1+t)-\log(1-t)\). Every omitted term is nonnegative. For the upper estimate, bound the denominator at index \(m+j\) below by \(2m+1\), keep its leading power \(t^{2m+1}\), and sum the geometric series in \(t^2\). This gives the exact rational expression \(E_m\) used by the code. The proof includes \(t=0\), which occurs at every power of two. The accumulator theorem separately identifies both quantities carried by the loop after \(m\) iterations: its partial sum and the next odd power.
+
+The identity \((1+t)/(1-t)=n/p\) now converts the two enclosures into rational bounds \(0\le L\le\log n\le U\). Squaring preserves order on this interval. Whenever \(\lfloor2L^2\rfloor=\lfloor2U^2\rfloor\), monotonicity of the floor proves that common integer equals \(\lfloor2(\log n)^2\rfloor\). The theorem needs only \(2^k\le n\) for the enclosure to be sound. Taking the binary logarithm also makes the series efficient by keeping its argument small. The default precision schedule doubles from eight through 1,024 terms. If every attempt is inconclusive, the Lean model returns \code{none}, corresponding to the precision exception in the Python exact mode.
+
+\section{What a returned answer establishes}
+
+The final implication has two explicit premises. Supply the Bach subgroup statement at constant two, and suppose that the exact-mode model returns a Boolean \(v\) at input \(n\). Then \(v\) is true if and only if \(n\) is prime. At odd inputs the floor certificate supplies the missing argument of the earlier deterministic Miller theorem. The proof makes no assumption about a uniform separation between \(2(\log n)^2\) and its nearest integer. It consequently makes no assertion that the fixed precision schedule resolves every input. Returning a Boolean decides primality under the stated premise. Exhausting the schedule supplies no primality verdict.
+
+The application proof in Chapter~\ref{ch:standard} and this adapter proof answer different replay questions. The local adapter export quantifies over the Bach premise. It does not import the multi-gigabyte Iowa proof. Applying the locally checked adapter theorem to the discharged Bach term would select a new combined export. The two recorded digests identify the actual boundaries of the experiments. We also distinguish an arithmetic model from the Python interpreter, its big-integer arithmetic, its exception mechanism, and its diagnostic strings. The finite comparison below exercises the unchanged Python implementation across that boundary.
+
+\section{Controls and reproduction}
+
+The executable comparison covered 16,319 admissible base--modulus pairs. The gcd was nontrivial in 3,031 cases. Among unit bases, 6,331 passed and 6,957 failed. For the composite 2,047, base two passed and base three failed. This control distinguishes a single-base result from a final primality decision. Five invalid-domain Python calls raised the specified exception. Every admitted pair had the same verdict in the pinned Lean predicate, the optimized Lean model and the unchanged Python base routine.
+
+We compared both rational endpoints at 78 combinations of input and precision, including powers of two and adjacent integers. The two implementations agreed on all 156 exact fractions. At 25 individual precisions the endpoints straddled an integer floor and the model declined a cutoff. We deliberately sought integers close to a floor transition to exercise precision doubling. Floating point selected candidates. We then recomputed every endpoint using exact rationals. At inputs 1,246,274, 1,834,358, 3,795,237 and 4,053,633, eight terms did not determine the floor; sixteen terms returned 394, 416, 459 and 463 respectively. The unchanged Python routine with an eight-term cap raised its unresolved-precision exception on all four. Two of these inputs are even; the logarithm routine was exercised directly, while the full adapter handles their parity first.
+
+On 525 complete inputs the default exact-mode Lean result agreed with the Python program and with direct trial division. There were 98 primes in this selected corpus. Trial division supplied a separate finite oracle independent of the witness bound. Agreement on this corpus complements the quantified arithmetic proof.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{llrrr}\toprule
+Stream & Stage & Wall (s) & CPU (s) & Peak RSS (GiB)\\\midrule
+Base arithmetic & export & 68.46 & 17.18 & 4.773\\
+Base arithmetic & stock & 4.04 & 3.40 & 0.102\\
+Base arithmetic & con-ron & 6.53 & 7.81 & 0.176\\
+Exact-mode model & export & 14.10 & 11.59 & 5.097\\
+Exact-mode model & stock & 21.50 & 21.09 & 0.298\\
+Exact-mode model & con-ron & 13.78 & 36.43 & 0.619\\
+\bottomrule\end{tabular}
+\caption{Local Mac replay on the pinned Darwin arm64 toolchain. CPU is the sum of child user and system time. The two exports ran at different points in the build sequence, with uncontrolled filesystem-cache state, so their wall times do not measure the cost of adding the arithmetic lemmas.}\end{table}
+
+The base-arithmetic stream contains 5 named proof roots and 29,878,894 bytes. Both kernels accepted it, and con-ron counted 7,047 declarations. Both post-check digests matched \nolinkurl{2ff5869bc99c4acde71ab837a60950dd49bc85b2d76c372f7926d4e58241f274}.
+
+The exact-mode stream contains 8 named proof roots and 162,119,623 bytes. Both kernels accepted it, and con-ron counted 28,607 declarations. Both post-check digests matched \nolinkurl{a830b2df0e509db15f423b80f951d5058ac3bbb17727bd32144cfc4dfcce55ea}.
+
+The larger replay includes the conditional primality implication, the supplied-bound equivalence, the analytic enclosure, the integer-floor certificate and the precision-search argument. Its only axiom declarations are \code{propext}, \code{Classical.choice} and \code{Quot.sound}. The earlier local exporter attempt selected an incompatible system installation and failed before it wrote a proof stream. The successful driver puts the pinned binaries first and fixes the Lean system root. All measured stages, executable identities, axiom readbacks, accepted outputs and test rows accompany the edition.
+
+The repeated-squaring algorithm, the Miller criterion and the logarithm series have established prior art. The contribution here is the checked connection between these particular interfaces and the pinned FM-06 program model, together with explicit successful and inconclusive cutoff cases. An implementation-level verification of the Python runtime and a uniform bound on the precision schedule would require separate arguments.

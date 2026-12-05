@@ -1,0 +1,147 @@
+{
+  "utc": "2026-12-05T05:52:27.932227+00:00",
+  "settings": [
+    10,
+    50,
+    10
+  ],
+  "warmup_seconds": 10,
+  "interval_seconds": 120,
+  "pid": 68634,
+  "observations": [
+    {
+      "setting": 10,
+      "before": {
+        "utc": "2026-12-05T05:46:07.929677+00:00",
+        "clock": 43818.356520776,
+        "user": 1010139,
+        "system": 198997,
+        "fault": 127052229,
+        "disk": 0,
+        "allocstall_normal": 1708,
+        "allocstall_movable": 243941,
+        "pgsteal_kswapd": 132000302,
+        "pgsteal_direct": 99122300,
+        "pgscan_kswapd": 364251058,
+        "pgscan_direct": 312701322
+      },
+      "after": {
+        "utc": "2026-12-05T05:48:07.930148+00:00",
+        "clock": 43938.356977835,
+        "user": 1013630,
+        "system": 207505,
+        "fault": 133611619,
+        "disk": 0,
+        "allocstall_normal": 1766,
+        "allocstall_movable": 256630,
+        "pgsteal_kswapd": 137826228,
+        "pgsteal_direct": 100442118,
+        "pgscan_kswapd": 386089024,
+        "pgscan_direct": 314294472
+      },
+      "delta": {
+        "clock": 120.00045705900266,
+        "user": 3491,
+        "system": 8508,
+        "fault": 6559390,
+        "disk": 0,
+        "allocstall_normal": 58,
+        "allocstall_movable": 12689,
+        "pgsteal_kswapd": 5825926,
+        "pgsteal_direct": 1319818,
+        "pgscan_kswapd": 21837966,
+        "pgscan_direct": 1593150
+      }
+    },
+    {
+      "setting": 50,
+      "before": {
+        "utc": "2026-12-05T05:48:17.930731+00:00",
+        "clock": 43948.357559512,
+        "user": 1013939,
+        "system": 208196,
+        "fault": 134178955,
+        "disk": 0,
+        "allocstall_normal": 1766,
+        "allocstall_movable": 257460,
+        "pgsteal_kswapd": 138316439,
+        "pgsteal_direct": 100541991,
+        "pgscan_kswapd": 387248136,
+        "pgscan_direct": 314407585
+      },
+      "after": {
+        "utc": "2026-12-05T05:50:17.931200+00:00",
+        "clock": 44068.358030068,
+        "user": 1017066,
+        "system": 217067,
+        "fault": 140347608,
+        "disk": 0,
+        "allocstall_normal": 13203,
+        "allocstall_movable": 277642,
+        "pgsteal_kswapd": 144175475,
+        "pgsteal_direct": 102899490,
+        "pgscan_kswapd": 406956004,
+        "pgscan_direct": 317243356
+      },
+      "delta": {
+        "clock": 120.00047055599862,
+        "user": 3127,
+        "system": 8871,
+        "fault": 6168653,
+        "disk": 0,
+        "allocstall_normal": 11437,
+        "allocstall_movable": 20182,
+        "pgsteal_kswapd": 5859036,
+        "pgsteal_direct": 2357499,
+        "pgscan_kswapd": 19707868,
+        "pgscan_direct": 2835771
+      }
+    },
+    {
+      "setting": 10,
+      "before": {
+        "utc": "2026-12-05T05:50:27.931693+00:00",
+        "clock": 44078.358520918,
+        "user": 1017414,
+        "system": 217720,
+        "fault": 141106905,
+        "disk": 0,
+        "allocstall_normal": 13203,
+        "allocstall_movable": 277643,
+        "pgsteal_kswapd": 144666323,
+        "pgsteal_direct": 102900549,
+        "pgscan_kswapd": 407523044,
+        "pgscan_direct": 317244572
+      },
+      "after": {
+        "utc": "2026-12-05T05:52:27.932146+00:00",
+        "clock": 44198.358974008,
+        "user": 1020977,
+        "system": 226156,
+        "fault": 148492218,
+        "disk": 0,
+        "allocstall_normal": 13236,
+        "allocstall_movable": 286842,
+        "pgsteal_kswapd": 150343440,
+        "pgsteal_direct": 103903149,
+        "pgscan_kswapd": 436858262,
+        "pgscan_direct": 318604240
+      },
+      "delta": {
+        "clock": 120.00045308999688,
+        "user": 3563,
+        "system": 8436,
+        "fault": 7385313,
+        "disk": 0,
+        "allocstall_normal": 33,
+        "allocstall_movable": 9199,
+        "pgsteal_kswapd": 5677117,
+        "pgsteal_direct": 1002600,
+        "pgscan_kswapd": 29335218,
+        "pgscan_direct": 1359668
+      }
+    }
+  ],
+  "selected": 10,
+  "disposition": "Candidate failed the prespecified joint improvement criterion"
+}
