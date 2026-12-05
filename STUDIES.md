@@ -4,6 +4,10 @@ The fork opens on `main`, which holds the formalization and its build instructio
 
 **42 experiment branches and 13 related editions.** [Current research catalog, map, and verification notes](https://github.com/nousentllc/riemann-hypothesis/tree/research/uriel/research/uriel/portfolio) · [Research branch](https://github.com/nousentllc/riemann-hypothesis/tree/research/uriel) · [Older package downloads](https://github.com/nousentllc/riemann-hypothesis/tree/research/uriel/research/uriel/portfolio/legacy-packages)
 
+## Dirichlet nonvanishing and primality testing
+
+[The Finite Proof and the Open Premise](https://github.com/nousentllc/riemann-hypothesis/blob/d76e4577a3d58bfd85e9f872e201e3de100c9a1a/research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-cutoff-and-paging/FM06-The-Finite-Proof-and-the-Open-Premise-Cutoff-and-Paging.pdf) (cutoff and paging edition, 5 December 2026). Chapter 11 measures the stock Lean replay. Chapter 13 counts 4,185,541 upward cutoff errors under one final binary64 rounding, including 2,092,750 at odd inputs. The archive contains the integer-arithmetic check, paging observations and manuscript build. [FM-06 study and earlier editions](https://github.com/nousentllc/riemann-hypothesis/blob/d76e4577a3d58bfd85e9f872e201e3de100c9a1a/research/uriel/experiments/fm06-dirichlet-grh/README.md) · [Download the reproducibility ZIP](https://github.com/nousentllc/riemann-hypothesis/blob/d76e4577a3d58bfd85e9f872e201e3de100c9a1a/research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-cutoff-and-paging/FM06-Cutoff-and-Paging-Reproducibility.zip)
+
 ## Earlier papers and completed experiments
 
 The [publication archive](https://github.com/nousentllc/riemann-hypothesis/tree/32babcca9df1b672cf013625156870bc6947020a/research/uriel/portfolio/publication-archive) contains the restored manuscripts, editable sources, earlier and corrected ZIPs, and findings that were previously filed in the workspace or Drive-era collection. The archive index links every section and records each file's checksum.
