@@ -1,6 +1,6 @@
 # FM-06 · Dirichlet GRH consequence closure
 
-**Terminating Miller reference.** The premise-free Lean primality theorem was exported in 62,119,065,622 bytes. Stock Lean and verified con-ron each reached the local 12 GiB memory limit before a full-file verdict. Both checkers accepted the separate exact-bound application control. A four-run matched Linux experiment measured a 1.051 peak-RSS ratio for transparent huge pages on the smaller proof. [PDF](reports/connected-edition-closed-primality/FM06-The-Finite-Proof-and-the-Open-Premise.pdf) · [Editable TeX](reports/connected-edition-closed-primality/FM06-The-Finite-Proof-and-the-Open-Premise.tex) · [Reproducibility ZIP](reports/connected-edition-closed-primality/FM06-Closed-Primality-Reproducibility.zip) · [Checker results](reports/connected-edition-closed-primality/replay/receipts/outcomes.json)
+**The Finite Proof and the Open Premise, evidence review.** Correctness of the terminating Miller reference follows from two separately checked results with a matched Bach premise. The linked 62,119,065,622-byte stream still awaits a full kernel verdict. The current report documents all three cutoff examples, the Mac module hashes and the pointwise fallback counts. [PDF](reports/connected-edition-evidence-review/FM06-The-Finite-Proof-and-the-Open-Premise.pdf) · [Editable TeX](reports/connected-edition-evidence-review/FM06-The-Finite-Proof-and-the-Open-Premise.tex) · [Historical application package](reports/connected-edition-closed-primality/FM06-Closed-Primality-Reproducibility.zip) · [Checker results](reports/connected-edition-closed-primality/replay/receipts/outcomes.json)
 
 This human–AI research project studies the finite computations in the pinned LLS proofs of a conditional Bach subgroup bound and Miller primality statement. Both checkers accepted standard-axiom certificates for all 15 original finite fields covering `[3,2^2500)`.
 
@@ -45,7 +45,7 @@ The full academic reports explain the divisor sieve, certificate construction, r
 | Solo stock Lean replay of the complete provider export | [Chapter 10, checker outcome and measured resource use](reports/connected-edition-iowa-solo/README.md) |
 | On-demand solo provider replay and application investigation | [Chapter 11 and reproducibility records](reports/connected-edition-iowa-standard/README.md) |
 | Discharged Bach and Miller bounds, independent statements and mutation tests | [Chapter 15, checker receipts and concrete examples](reports/connected-edition-iowa-standard/replay/mathlib-challenge/README.md) |
-| Premise-free terminating Miller reference and matched Linux huge-page test | [Application export, four memory controls and per-checker outcomes](reports/connected-edition-closed-primality/README.md) |
+| Linked primality candidate and matched Linux huge-page test | [Application export, four memory controls and per-checker outcomes](reports/connected-edition-closed-primality/README.md) |
 | Earlier factor-budget survey | [12,981 scheduled rows across chunks 0–11](records/factor-scout/factor-rows.csv) |
 | Chunk 11 | [Original 711 blocks, two generation fallbacks and the general search characterization](records/chunk11/REPORT.md) |
 

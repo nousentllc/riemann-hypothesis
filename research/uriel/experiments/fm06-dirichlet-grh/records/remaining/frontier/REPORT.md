@@ -10,7 +10,7 @@ Both checkers accepted the same 36,629,908-byte stream. Verified con-ron accepte
 
 ## Reproduce from a fresh copy of this directory
 
-Use the absolute-path variables in the [lower-schedule reproduction guide](../lower/REPORT.md) for the pinned toolchain and prior builds. The order module directory is the completed chunk-4 order replay containing both `OrderPrimitive.olean` and `OrderWitness.olean`. Set `FM06_LIGHT_BUILD` to that directory and `FM06_LOWER_BUILD` to the prior certified lower build. The driver accepts `FM06_LEAN_BIN`, `FM06_LLS_CHECKOUT` and the earlier `FM06_CHUNK11_BUILD` through `FM06_CHUNK14_BUILD` paths.
+Use the absolute-path variables in the [lower-schedule reproduction guide](../../lower/REPORT.md) for the pinned toolchain and prior builds. The order module directory is the completed chunk-4 order replay containing both `OrderPrimitive.olean` and `OrderWitness.olean`. Set `FM06_LIGHT_BUILD` to that directory and `FM06_LOWER_BUILD` to the prior certified lower build. The driver accepts `FM06_LEAN_BIN`, `FM06_LLS_CHECKOUT` and the earlier `FM06_CHUNK11_BUILD` through `FM06_CHUNK14_BUILD` paths.
 
 ```sh
 python3 select_frontier.py "$FM06_SEED_RECORD"

@@ -22,4 +22,15 @@ The earlier connected edition is preserved at Git commit `9a06fb97e91e8b0edceaf3
 
 The application sources identify the selected upstream and replacement statements separately. The control modules take the nonvanishing proposition as an argument. The joint export selects all four roots. The two-root export selects `FM06.ProviderReplay.bach` and `FM06.ProviderReplay.miller`. Its receipts are under `replay/applications/three-axiom/`. Each verdict refers to one stream digest. The application memory CSV gives one row per observed worker per sample. Host memory and swap fields repeat when two workers were present. The process state T marks a suspended worker. The on-demand measurements CSV is indexed by elapsed hours from checker launch. The file offset counts bytes read. It does not measure the fraction of kernel replay completed.
 
+### Application-memory target labels
+
+The target column identifies the solution stream opened by each checker. Five con-ron samples on 5 December 2026 lacked an input name in the original CSV. The checkout assigns those samples by matching their worker name, timestamp and cumulative CPU time to the run receipts.
+
+| PID | Samples (UTC) | Solution stream and evidence |
+| --- | --- | --- |
+| 56934 | Four, 00:40:29–00:43:33 | The four-root proof-only run read `applications.ndjson`. The sampled CPU times track the elapsed seconds since launch, derived from the recorded end time and wall duration. [Command and timing](replay/applications/receipts/conron.json) |
+| 97073 | One, 08:39:30 | The compare-mode run opened `challenge.ndjson` and the solution `three-axiom.ndjson`. Its 20.50 CPU seconds fall between the comparison service's adjacent con-ron readings of 11.20 and 42.18 seconds. [Launch command](replay/mathlib-challenge/cloud-exact-started.json) · [Service samples](replay/mathlib-challenge/cloud-exact-samples.jsonl) |
+
+For proof-only con-ron statistics on the two-root stream, select PID 63805. PID 97073 belongs to the separate statement comparison. The five edits affect only the target field. The edition ZIP preserves its original CSV and internal checksums. Its original CSV SHA-256 is `09ef28768b9bf121634a30061a43cc902b8424cef12e7a0ccb37a86ebfdaddd1`. The adjacent checkout manifests identify the corrected file.
+
 To build the PDF, install the LuaLaTeX packages used by the source, including xurl. Run `python3 build.py --verify-copy` with LuaHBTeX 1.24.0. The base edition supplies all figure assets in the archive.
