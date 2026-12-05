@@ -1,0 +1,20 @@
+{
+  "command": [
+    "lean",
+    "-j1",
+    "--run",
+    "CheckScope.lean",
+    "BachHalf.ndjson",
+    "closed-statement-records.ndjson",
+    "FM06.ProviderReplay"
+  ],
+  "exit": 1,
+  "meets_expectation": true,
+  "expected_rejection": "Challenge and solution theorem statement do not match: 'FM06.ProviderReplay.bach'",
+  "challenge_sha256": "b237ef5608c66460d643bacb3bb6e450234001281f3052c6d9c26d5a20e777ce",
+  "solution_view_sha256": "73b920fa7b0c9c62cc3b5dd23f6e1e5955f0325f0d2d33839663fa9ad1f33a4e",
+  "log_sha256": "72f68c0a56c14eb747a8770c1d4130ee5cc077f6c36dea94cd983328efe83a18",
+  "comparator_source_sha256": "0281630a33b8f08a9f3f40f229cd843c02441a0cd4d8a6d8548dc2bb8ded4c68",
+  "driver_sha256": "ebcf635848c39cd08fbd02891367ae9f1b0bc94ea6634e47b874ff0ee6626f4f",
+  "wall_seconds": 352.04311587501434
+}

@@ -1,0 +1,98 @@
+{
+  "roots": {
+    "FM06.Instances.top_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FM06.Instances.bach_half_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FM06.Instances.miller_quarter_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FM06.Instances.bach_halved_original": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FM06.Instances.bach_three_positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FM06.Instances.example2047": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FM06.Instances.example5455590801": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "declarations": 27006,
+  "bytes": 154516601,
+  "sha256": "0e12d9abd8ad4804b34cef4b114ca36dec6fa17eab03e55ead0845af4ac54a08",
+  "source_sha256": "b97865da202afd7e05270926829806fa1aa2cba46a5bec79d903d19e6a77e724",
+  "stages": {
+    "elaborate": {
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "MutationInstances.olean",
+        "MutationInstances.lean"
+      ],
+      "exit": 0,
+      "wall_seconds": 234.2170675410016,
+      "stdout_sha256": "8bb4055744e4296a50bfca689fb41df8824adeac7d854db1c002777689c54082",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "export": {
+      "command": [
+        "leanexport",
+        "MutationInstances",
+        "--",
+        "FM06.Instances.top_counterexample",
+        "FM06.Instances.bach_half_counterexample",
+        "FM06.Instances.miller_quarter_counterexample",
+        "FM06.Instances.bach_halved_original",
+        "FM06.Instances.bach_three_positive",
+        "FM06.Instances.example2047",
+        "FM06.Instances.example5455590801"
+      ],
+      "exit": 0,
+      "wall_seconds": 494.8718834579922,
+      "stdout_sha256": "0e12d9abd8ad4804b34cef4b114ca36dec6fa17eab03e55ead0845af4ac54a08",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stock": {
+      "command": [
+        "leanchecker",
+        "--from-export",
+        "MutationInstances.ndjson"
+      ],
+      "exit": 0,
+      "wall_seconds": 36.949006332986755,
+      "stdout_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "conron": {
+      "command": [
+        "con-ron",
+        "--verified",
+        "MutationInstances.ndjson"
+      ],
+      "exit": 0,
+      "wall_seconds": 38.25964862498222,
+      "stdout_sha256": "7a0f1c3e0e155607faae60750c8238434aa227dc4501c6798c0ca2ecf9821b30",
+      "stderr_sha256": "b765c67dc18be0dc15dcc90598f61f229ab4784e48fadf939807cea16858ae8c"
+    }
+  }
+}

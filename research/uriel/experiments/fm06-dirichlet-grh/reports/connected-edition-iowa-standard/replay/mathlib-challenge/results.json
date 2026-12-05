@@ -17,13 +17,18 @@
     "ChangedBachDomain",
     "ChangedMillerDrop",
     "RestoredBachPremise",
-    "RestoredMillerPremise"
+    "RestoredMillerPremise",
+    "BachHalf",
+    "MillerHalf",
+    "MillerQuarter",
+    "BachWithoutProper"
   ],
+  "mutation_proof_sha256": "0e12d9abd8ad4804b34cef4b114ca36dec6fa17eab03e55ead0845af4ac54a08",
   "endpoint_proof_sha256": {
     "RoundEndpoints": "27c1a4382a50c909368cf14dd2e863fad87611a4302ae43f9b8f099c83b51b16",
     "StrictCutoff": "de3ffa9c12c52d836502bbbd6cd148dc5a93e3bf2a762fb3dc47385af03c5669"
   },
-  "full_closed_conron_compare": "no complete compare receipt",
+  "full_closed_conron_compare": "accepted",
   "source_sha256": {
     "BoundStatements.lean": "2eb6bc86fe9485dad9c326071b3b3ad42e2539e1ac8f2c84cb6cea5aa8b85bfc",
     "ClosedChallenge.lean": "d023ad8f0b962e11c431f535bd4e0bdf980af80d85b8e4c22e518c3740419a10",
@@ -56,7 +61,18 @@
     "cloud_compare.py": "d8330abab7d60cbee29d97ceae14fa7c1418b835ebdb7900a1506bc19c6c7a2b",
     "RoundEndpoints.lean": "334e7c757ef725a14f3dd0743b24eb7643fa202f752e53784f1b2eccae3b4266",
     "StrictCutoff.lean": "516ac842183a011f71836468dc0aaf7d2d753551ccdd6db9c9a3b9b7bb3d3e0e",
-    "check_endpoints.py": "2408539a272950d7702ffb94815f294b21f1b2a3973976dcf7ba3064adb5cad1"
+    "check_endpoints.py": "2408539a272950d7702ffb94815f294b21f1b2a3973976dcf7ba3064adb5cad1",
+    "BachHalf.lean": "a9311aef6358c561a64f7d0437fbf4312175a71f47196c09b562cc8fe6da0597",
+    "MillerHalf.lean": "188500c315c438ecd6e781d2a2e9e79d64ea670ef795e9eff56eac8fd78e874a",
+    "MillerQuarter.lean": "42605ce08dcd68937f2e389a68064fe594d0b13e91a50fdff5b6a6ca9f1d534b",
+    "BachWithoutProper.lean": "18fca4b67a65fbe20e8b3d7985024dd596b0d733cc1a5648ca63e92cc25cf506",
+    "compare_mutations.py": "04256ed54a050e6713440af9514aa5acac478e758082d721a805af72c0aedd73",
+    "TotalBachInterface.lean": "fedd71b62702718c11338dd6c09f12f8f8dd6614e97767e15ba98d6b42867768",
+    "validate_total_interface.py": "05610a265a07d649274bf87387f5067908601f7e4b9d94ee7e0742f45ec05f04",
+    "MutationInstances.lean": "b97865da202afd7e05270926829806fa1aa2cba46a5bec79d903d19e6a77e724",
+    "check_instances.py": "946223f5158429c3d6d91a06695957053d8c4d92abcf9ef92faca9ebab7a7e65",
+    "survey_half.py": "f925dfdbe19d2a19ea2d1aa051f77fd856045f3f1a4c7b9e4389373338d86696",
+    "guest_compare_resources.py": "728b8c835f723f13279b5bc554f0a2eaefe706e566f32e025fa16f5d6ee78a29"
   },
   "reader_equivalences": [
     "FM06.Reader.naturalBach_iff",

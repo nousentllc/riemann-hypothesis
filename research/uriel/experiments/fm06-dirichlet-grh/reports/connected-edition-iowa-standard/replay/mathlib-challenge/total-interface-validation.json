@@ -1,0 +1,17 @@
+{
+  "elaboration_and_readback_verified": true,
+  "roots": {
+    "FM06.TotalInterface.sameBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FM06.TotalInterface.reference_of_ankeny": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "scope": "Elaboration only, with a supplied Bach premise.",
+  "initial_parser_observation": "The initial parser expected an empty axiom list for sameBound. Lean actually reports the three standard axioms for both roots. The original receipt and stdout are preserved."
+}

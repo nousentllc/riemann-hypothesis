@@ -13,7 +13,7 @@ SLUG="FM06-The-Finite-Proof-and-the-Open-Premise"
 
 def build(directory,engine):
     env=dict(os.environ)
-    env.update(SOURCE_DATE_EPOCH=str(int(datetime(2026,12,4,tzinfo=timezone.utc).timestamp())),
+    env.update(SOURCE_DATE_EPOCH=str(int(datetime(2026,12,5,tzinfo=timezone.utc).timestamp())),
                FORCE_SOURCE_DATE="1",TZ="UTC")
     for _ in range(3):
         with (directory/"build-latest.log").open("wb") as output:
@@ -29,7 +29,7 @@ def main():
     a=p.parse_args()
     digest=build(a.directory,a.engine)
     report=dict(edition=SLUG,compiler=subprocess.check_output([a.engine,"--version"],text=True).splitlines()[0],
-                pdf_sha256=digest,source_date_utc="2026-12-04T00:00:00Z")
+                pdf_sha256=digest,source_date_utc="2026-12-05T00:00:00Z")
     if a.verify_copy:
         with TemporaryDirectory() as copy_path:
             copied=Path(copy_path)

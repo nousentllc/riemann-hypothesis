@@ -1,0 +1,5 @@
+FM06.TotalInterface.sameBound (c : ℝ) : Ankeny.BachSubgroupBound c = Miller.BachSubgroupBound c
+'FM06.TotalInterface.sameBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.TotalInterface.reference_of_ankeny (h : Ankeny.BachSubgroupBound 2) (n : ℕ) :
+  LogGap.unlimitedMiller n = true ↔ Nat.Prime n
+'FM06.TotalInterface.reference_of_ankeny' depends on axioms: [propext, Classical.choice, Quot.sound]
