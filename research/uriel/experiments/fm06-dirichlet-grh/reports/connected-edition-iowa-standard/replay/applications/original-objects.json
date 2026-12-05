@@ -1,0 +1,3765 @@
+{
+  "archive_bytes": 68489700,
+  "archive_sha256": "1c4676e444d2379306ef102ed4f0f0c3d728e313ccdbe6f16b46641d93e05710",
+  "modules": {
+    "Ankeny.Character": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib"
+      ],
+      "parts": {
+        "Ankeny/Character.olean": {
+          "bytes": 80400,
+          "sha256": "132393cd0840d50132d9a27c35b791554139b172247a481aa9d99b803d891fbd"
+        }
+      }
+    },
+    "Ankeny.Checker": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib",
+        "AnkenyCheck"
+      ],
+      "parts": {
+        "Ankeny/Checker.olean": {
+          "bytes": 171192,
+          "sha256": "2a821230bcdf7f9eda17e75a932564fefa80c6c628740fbacf5c98711345146d"
+        }
+      }
+    },
+    "Ankeny.Finite": {
+      "imports": [
+        "Init",
+        "Init",
+        "Ankeny.Statement",
+        "Ankeny.Checker"
+      ],
+      "parts": {
+        "Ankeny/Finite.olean": {
+          "bytes": 288792,
+          "sha256": "735e01f57cc6e559c94faffef4f857d044722a2e4367706c610e3e44c65cd20f"
+        }
+      }
+    },
+    "Ankeny.LeastNonresidue": {
+      "imports": [
+        "Init",
+        "Init",
+        "Ankeny.Statement"
+      ],
+      "parts": {
+        "Ankeny/LeastNonresidue.olean": {
+          "bytes": 72128,
+          "sha256": "b9f02d3847e9e7be16f7266b8fc7c2c157d864bfd73257ae9bfe0e30f3b95e84"
+        }
+      }
+    },
+    "Ankeny.Statement": {
+      "imports": [
+        "Init",
+        "Init",
+        "Erdos985.Statement"
+      ],
+      "parts": {
+        "Ankeny/Statement.olean": {
+          "bytes": 20440,
+          "sha256": "a34fc239fc514dfbf04940bc059676254a567ee447b3094eef0282aa1e278016"
+        }
+      }
+    },
+    "AnkenyCheck": {
+      "imports": [
+        "Init",
+        "Init"
+      ],
+      "parts": {
+        "AnkenyCheck.olean": {
+          "bytes": 139872,
+          "sha256": "e742193a777b9ba2aae4779b3d8bd187f2c56082890caef272372bff39d9d0ed"
+        }
+      }
+    },
+    "Erdos985.Analytic.Constants": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib",
+        "Erdos985.Analytic.Digamma",
+        "Erdos985.Analytic.Constants.VonMangoldt"
+      ],
+      "parts": {
+        "Erdos985/Analytic/Constants.olean": {
+          "bytes": 295056,
+          "sha256": "0ba1e76080cadc293700bd64ddacd0f89755146995b35b4c417cdf1c8e92b255"
+        }
+      }
+    },
+    "Erdos985.Analytic.Constants.VonMangoldt": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib",
+        "Erdos985.Analytic.Digamma.EulerMascheroni"
+      ],
+      "parts": {
+        "Erdos985/Analytic/Constants/VonMangoldt.olean": {
+          "bytes": 3893888,
+          "sha256": "7d49913efdb7927f9c06e05de757456c7f3a1757d81c534c8249b48d580454d1"
+        }
+      }
+    },
+    "Erdos985.Analytic.Digamma": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib",
+        "Erdos985.Analytic.Digamma.EulerMascheroni"
+      ],
+      "parts": {
+        "Erdos985/Analytic/Digamma.olean": {
+          "bytes": 439904,
+          "sha256": "c95e0ac39be559921025fa504226638e05bcd51c4a5b5d22a8be4f60affb5fc6"
+        }
+      }
+    },
+    "Erdos985.Analytic.Digamma.EulerMascheroni": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib"
+      ],
+      "parts": {
+        "Erdos985/Analytic/Digamma/EulerMascheroni.olean": {
+          "bytes": 632328,
+          "sha256": "9920e3a585ee9f03aefd8965341423be278c93ac79afa969930505d738184539"
+        }
+      }
+    },
+    "Erdos985.Analytic.ExplicitFormula": {
+      "imports": [
+        "Init",
+        "Init",
+        "Erdos985.Analytic.ExplicitFormula.Identity",
+        "Erdos985.Analytic.ExplicitFormula.Bounds",
+        "Erdos985.Analytic.ExplicitFormula.ZeroSum"
+      ],
+      "parts": {
+        "Erdos985/Analytic/ExplicitFormula.olean": {
+          "bytes": 531296,
+          "sha256": "effe9f30ec04764e17ccbb3152e72495d3b45d4af77075998ed6e9dd6dd9cd17"
+        }
+      }
+    },
+    "Erdos985.Analytic.ExplicitFormula.Basic": {
+      "imports": [
+        "Init",
+        "Init",
+        "Erdos985.Bach",
+        "Erdos985.Analytic.Hadamard",
+        "Erdos985.Analytic.Perron.Weighted",
+        "Erdos985.Analytic.Perron.Residue",
+        "Erdos985.Analytic.Perron",
+        "Erdos985.Analytic.Constants",
+        "Erdos985.Analytic.Digamma"
+      ],
+      "parts": {
+        "Erdos985/Analytic/ExplicitFormula/Basic.olean": {
+          "bytes": 24848,
+          "sha256": "e167b4eada129d473b2a8cfee9dc4128f809963173b7d688e6424ca07e252ba2"
+        }
+      }
+    },
+    "Erdos985.Analytic.ExplicitFormula.Bounds": {
+      "imports": [
+        "Init",
+        "Init",
+        "Erdos985.Analytic.ExplicitFormula.Basic",
+        "Erdos985.Analytic.ExplicitFormula.Bounds.ZeroTerm",
+        "Erdos985.Analytic.ExplicitFormula.Bounds.LogDeriv",
+        "Erdos985.Analytic.ExplicitFormula.Bounds.GammaPart"
+      ],
+      "parts": {
+        "Erdos985/Analytic/ExplicitFormula/Bounds.olean": {
+          "bytes": 25144,
+          "sha256": "70fa4fd80a4e8c26bcd934dd6401f67e3fdbbac20657500cbd0970d06c594d31"
+        }
+      }
+    },
+    "Erdos985.Analytic.ExplicitFormula.Bounds.DigammaSeries": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib"
+      ],
+      "parts": {
+        "Erdos985/Analytic/ExplicitFormula/Bounds/DigammaSeries.olean": {
+          "bytes": 771056,
+          "sha256": "849fbc47ed3841128199f5813946195df6f03289d83d4ff8ff1c27a1a241771b"
+        }
+      }
+    },
+    "Erdos985.Analytic.ExplicitFormula.Bounds.GammaPart": {
+      "imports": [
+        "Init",
+        "Init",
+        "Erdos985.Analytic.ExplicitFormula.Basic",
+        "Erdos985.Analytic.ExplicitFormula.Bounds.DigammaSeries",
+        "Erdos985.Analytic.ExplicitFormula.Bounds.GammaSum"
+      ],
+      "parts": {
+        "Erdos985/Analytic/ExplicitFormula/Bounds/GammaPart.olean": {
+          "bytes": 1159096,
+          "sha256": "ea270dc77b1b2f698d3bf33cfe07cfeb6fe60abbc053d1c5234ad28e6bc2bdeb"
+        }
+      }
+    },
+    "Erdos985.Analytic.ExplicitFormula.Bounds.GammaSum": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib"
+      ],
+      "parts": {
+        "Erdos985/Analytic/ExplicitFormula/Bounds/GammaSum.olean": {
+          "bytes": 1909888,
+          "sha256": "06e6078ff7f68363fc743fddc857dcebcc51d659dc83e757f20a048b15bf8d29"
+        }
+      }
+    },
+    "Erdos985.Analytic.ExplicitFormula.Bounds.LogDeriv": {
+      "imports": [
+        "Init",
+        "Init",
+        "Erdos985.Analytic.ExplicitFormula.Basic"
+      ],
+      "parts": {
+        "Erdos985/Analytic/ExplicitFormula/Bounds/LogDeriv.olean": {
+          "bytes": 1074560,
+          "sha256": "e45f96430ba3dadca31308b8b7c156e4628d367c41e6e7881503e846066575d7"
+        }
+      }
+    },
+    "Erdos985.Analytic.ExplicitFormula.Bounds.ZeroTerm": {
+      "imports": [
+        "Init",
+        "Init",
+        "Erdos985.Analytic.ExplicitFormula.Basic"
+      ],
+      "parts": {
+        "Erdos985/Analytic/ExplicitFormula/Bounds/ZeroTerm.olean": {
+          "bytes": 434720,
+          "sha256": "81a6e2d708997f4c6ad36623dc912eb6237fe299d9cad7114126b2a9fe826a61"
+        }
+      }
+    },
+    "Erdos985.Analytic.ExplicitFormula.Identity": {
+      "imports": [
+        "Init",
+        "Init",
+        "Erdos985.Analytic.ExplicitFormula.StepA",
+        "Erdos985.Analytic.ExplicitFormula.Identity.Zeros",
+        "Erdos985.Analytic.ExplicitFormula.Identity.Terms"
+      ],
+      "parts": {
+        "Erdos985/Analytic/ExplicitFormula/Identity.olean": {
+          "bytes": 661160,
+          "sha256": "ad30d9d1bcdabf88d6d0bb582f5c99d48360e9ef0118036be73d8eca5eec39a0"
+        }
+      }
+    },
+    "Erdos985.Analytic.ExplicitFormula.Identity.Terms": {
+      "imports": [
+        "Init",
+        "Init",
+        "Erdos985.Analytic.ExplicitFormula.Basic"
+      ],
+      "parts": {
+        "Erdos985/Analytic/ExplicitFormula/Identity/Terms.olean": {
+          "bytes": 493056,
+          "sha256": "6abe551e8c5f21321685d23b45f8ccb5451731f2a26e947947e244de930f3b69"
+        }
+      }
+    },
+    "Erdos985.Analytic.ExplicitFormula.Identity.Zeros": {
+      "imports": [
+        "Init",
+        "Init",
+        "Erdos985.Analytic.ExplicitFormula.Basic",
+        "Erdos985.Analytic.XiGrowth"
+      ],
+      "parts": {
+        "Erdos985/Analytic/ExplicitFormula/Identity/Zeros.olean": {
+          "bytes": 199064,
+          "sha256": "5a9580a0227e2f30c585791059bdf37eb8ff1c062bedfc560542d537dda1c670"
+        }
+      }
+    },
+    "Erdos985.Analytic.ExplicitFormula.StepA": {
+      "imports": [
+        "Init",
+        "Init",
+        "Erdos985.Analytic.ExplicitFormula.StepA.GammaFactor"
+      ],
+      "parts": {
+        "Erdos985/Analytic/ExplicitFormula/StepA.olean": {
+          "bytes": 225872,
+          "sha256": "fd04e548d55afc19be074a05b7c1b81cbc4b17ab5b184240fd599834603e12b9"
+        }
+      }
+    },
+    "Erdos985.Analytic.ExplicitFormula.StepA.GammaFactor": {
+      "imports": [
+        "Init",
+        "Init",
+        "Erdos985.Analytic.ExplicitFormula.Basic"
+      ],
+      "parts": {
+        "Erdos985/Analytic/ExplicitFormula/StepA/GammaFactor.olean": {
+          "bytes": 346128,
+          "sha256": "6e6b03605f8622330094ab330ae79fc0ff02dcb7c7b04ae2009b8b1706cdd253"
+        }
+      }
+    },
+    "Erdos985.Analytic.ExplicitFormula.ZeroSum": {
+      "imports": [
+        "Init",
+        "Init",
+        "Erdos985.Analytic.ExplicitFormula.StepA",
+        "Erdos985.Analytic.ExplicitFormula.ZeroSum.Bounds",
+        "Erdos985.Analytic.ExplicitFormula.ZeroSum.FuncEq",
+        "Erdos985.Analytic.XiGrowth"
+      ],
+      "parts": {
+        "Erdos985/Analytic/ExplicitFormula/ZeroSum.olean": {
+          "bytes": 465696,
+          "sha256": "fd43cfcd41aff05a2c5680af8e9ba3e1d43a7d76284bf458e5d16b24bc332035"
+        }
+      }
+    },
+    "Erdos985.Analytic.ExplicitFormula.ZeroSum.Bounds": {
+      "imports": [
+        "Init",
+        "Init",
+        "Erdos985.Analytic.ExplicitFormula.StepA"
+      ],
+      "parts": {
+        "Erdos985/Analytic/ExplicitFormula/ZeroSum/Bounds.olean": {
+          "bytes": 473544,
+          "sha256": "c58e419103e75839e5fef90e8247279d80e920edfd06bfc694a237e4c0d375d7"
+        }
+      }
+    },
+    "Erdos985.Analytic.ExplicitFormula.ZeroSum.FuncEq": {
+      "imports": [
+        "Init",
+        "Init",
+        "Erdos985.Analytic.ExplicitFormula.StepA"
+      ],
+      "parts": {
+        "Erdos985/Analytic/ExplicitFormula/ZeroSum/FuncEq.olean": {
+          "bytes": 530784,
+          "sha256": "6a8f6aab7cd39759ac0fe9fcd0a3ce99f54a621d9633f25e9a5666c83d12d8e6"
+        }
+      }
+    },
+    "Erdos985.Analytic.Hadamard": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.HadamardFactorization.Order",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Calculus.Deriv.Polynomial",
+        "Erdos985.Analytic.Hadamard.Fiber"
+      ],
+      "parts": {
+        "Erdos985/Analytic/Hadamard.olean": {
+          "bytes": 201392,
+          "sha256": "c9ed2f1bbd87620f086333372df1539473e8a1ddf7129d9878a129152f4fb001"
+        }
+      }
+    },
+    "Erdos985.Analytic.Hadamard.Fiber": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.HadamardFactorization.Order"
+      ],
+      "parts": {
+        "Erdos985/Analytic/Hadamard/Fiber.olean": {
+          "bytes": 365192,
+          "sha256": "0dac0047e6bee5cc379132e77c7a8592ba705fb83ecb2f308508a921469d4a20"
+        }
+      }
+    },
+    "Erdos985.Analytic.Perron": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib",
+        "Erdos985.Analytic.Perron.Mellin",
+        "Erdos985.Analytic.Perron.Bounds",
+        "Erdos985.Analytic.Perron.Residue"
+      ],
+      "parts": {
+        "Erdos985/Analytic/Perron.olean": {
+          "bytes": 277400,
+          "sha256": "a0b64ab6d14103dc267cb795b97c2a9fa4bd6271dd6e089f7cbef2d490199803"
+        }
+      }
+    },
+    "Erdos985.Analytic.Perron.Bounds": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib"
+      ],
+      "parts": {
+        "Erdos985/Analytic/Perron/Bounds.olean": {
+          "bytes": 858448,
+          "sha256": "2a8ff9dcf940c32bd1499a3bed57477f852d9bda4677066db2a30f751d7edb7f"
+        }
+      }
+    },
+    "Erdos985.Analytic.Perron.Kernel": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib"
+      ],
+      "parts": {
+        "Erdos985/Analytic/Perron/Kernel.olean": {
+          "bytes": 372920,
+          "sha256": "e10f265ad4ffeddb195d34fdd3003d1c3c150fbdf5252e4de6d28be6ef58d8a2"
+        }
+      }
+    },
+    "Erdos985.Analytic.Perron.Mellin": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib"
+      ],
+      "parts": {
+        "Erdos985/Analytic/Perron/Mellin.olean": {
+          "bytes": 336248,
+          "sha256": "9f204ebb7bf4c4aa75781c27e1449af9f2e65e5b67597e592b51d8f541c2cc8e"
+        }
+      }
+    },
+    "Erdos985.Analytic.Perron.Residue": {
+      "imports": [
+        "Init",
+        "Init",
+        "Erdos985.Analytic.Perron.Kernel"
+      ],
+      "parts": {
+        "Erdos985/Analytic/Perron/Residue.olean": {
+          "bytes": 567496,
+          "sha256": "69b5326dacdc3a572730305ad65b9c861f6ff480c9bc45990400b16d85e3e047"
+        }
+      }
+    },
+    "Erdos985.Analytic.Perron.Weighted": {
+      "imports": [
+        "Init",
+        "Init",
+        "Erdos985.Analytic.Perron.Kernel"
+      ],
+      "parts": {
+        "Erdos985/Analytic/Perron/Weighted.olean": {
+          "bytes": 422208,
+          "sha256": "cd238a20ca219c7876b76e22e48163dbd2b1cd18c26909abec897918bbe8e33f"
+        }
+      }
+    },
+    "Erdos985.Analytic.Principal": {
+      "imports": [
+        "Init",
+        "Init",
+        "Erdos985.Analytic.Principal.Identity",
+        "Erdos985.Analytic.Principal.Bounds"
+      ],
+      "parts": {
+        "Erdos985/Analytic/Principal.olean": {
+          "bytes": 542152,
+          "sha256": "23e06bf0fc26959eb46ef918a4c3b8ee66cc97fc9e04c7cffac8a8fb65907af4"
+        }
+      }
+    },
+    "Erdos985.Analytic.Principal.Bounds": {
+      "imports": [
+        "Init",
+        "Init",
+        "Erdos985.Analytic.ExplicitFormula",
+        "Erdos985.Analytic.XiGrowth",
+        "Erdos985.Analytic.Principal.Bounds.Gamma",
+        "Erdos985.Analytic.Principal.Bounds.Xi"
+      ],
+      "parts": {
+        "Erdos985/Analytic/Principal/Bounds.olean": {
+          "bytes": 33032,
+          "sha256": "24b78a8271440901b70c56ce16b1387205c767e47175314b154c1e6ba31244a7"
+        }
+      }
+    },
+    "Erdos985.Analytic.Principal.Bounds.Gamma": {
+      "imports": [
+        "Init",
+        "Init",
+        "Erdos985.Analytic.ExplicitFormula.Bounds.GammaPart",
+        "Erdos985.Analytic.ExplicitFormula.Bounds.LogDeriv"
+      ],
+      "parts": {
+        "Erdos985/Analytic/Principal/Bounds/Gamma.olean": {
+          "bytes": 394432,
+          "sha256": "3e5648336766c163bd0bf440cc2bb520c844b70e00a35fcd55485a8c56247d2b"
+        }
+      }
+    },
+    "Erdos985.Analytic.Principal.Bounds.Numerics": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib"
+      ],
+      "parts": {
+        "Erdos985/Analytic/Principal/Bounds/Numerics.olean": {
+          "bytes": 1118160,
+          "sha256": "d29b7557cd8b0386c02576d9e5924eaa53476fd3dbef2bd2077fd11aac70b246"
+        }
+      }
+    },
+    "Erdos985.Analytic.Principal.Bounds.Xi": {
+      "imports": [
+        "Init",
+        "Init",
+        "Erdos985.Analytic.XiGrowth",
+        "Erdos985.Analytic.Hadamard",
+        "Erdos985.Statement",
+        "Erdos985.Analytic.Principal.Bounds.Numerics"
+      ],
+      "parts": {
+        "Erdos985/Analytic/Principal/Bounds/Xi.olean": {
+          "bytes": 587576,
+          "sha256": "2b1b30319ce840d80389d025358f8461fdf62bb78e21eaf425fcebc12ead9687"
+        }
+      }
+    },
+    "Erdos985.Analytic.Principal.Identity": {
+      "imports": [
+        "Init",
+        "Init",
+        "Erdos985.Analytic.ExplicitFormula",
+        "Erdos985.Analytic.XiGrowth",
+        "Erdos985.Analytic.Principal.Identity.Zeros"
+      ],
+      "parts": {
+        "Erdos985/Analytic/Principal/Identity.olean": {
+          "bytes": 1030872,
+          "sha256": "650b40704a4cb9442329595076b79ebf3d924562da2724b2aeee732e2e45ae1d"
+        }
+      }
+    },
+    "Erdos985.Analytic.Principal.Identity.Zeros": {
+      "imports": [
+        "Init",
+        "Init",
+        "Erdos985.Analytic.ExplicitFormula.StepA",
+        "Erdos985.Analytic.ExplicitFormula.Identity.Zeros",
+        "Erdos985.Analytic.XiGrowth"
+      ],
+      "parts": {
+        "Erdos985/Analytic/Principal/Identity/Zeros.olean": {
+          "bytes": 345632,
+          "sha256": "322a26c57e534399010ea87b18f34cb8e0de4c694567107256c77c5412dab506"
+        }
+      }
+    },
+    "Erdos985.Analytic.XiGrowth": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib",
+        "Erdos985.Analytic.XiOrder.Completed"
+      ],
+      "parts": {
+        "Erdos985/Analytic/XiGrowth.olean": {
+          "bytes": 540800,
+          "sha256": "f740a5410b019378309f968b0bc08d6fa0354f6fa4924bd636e8f031935efd56"
+        }
+      }
+    },
+    "Erdos985.Analytic.XiOrder.Completed": {
+      "imports": [
+        "Init",
+        "Init",
+        "Erdos985.Analytic.XiOrder.MellinBound"
+      ],
+      "parts": {
+        "Erdos985/Analytic/XiOrder/Completed.olean": {
+          "bytes": 348664,
+          "sha256": "f622d71875fc2d23053d47fa95fb377bd871636fa868a5961cc1cb084eefecbc"
+        }
+      }
+    },
+    "Erdos985.Analytic.XiOrder.LogGrowth": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib"
+      ],
+      "parts": {
+        "Erdos985/Analytic/XiOrder/LogGrowth.olean": {
+          "bytes": 537360,
+          "sha256": "cf13f4d3aa4565339aaa816ae7b41265f3588d78f247f995a0be8ea27017e999"
+        }
+      }
+    },
+    "Erdos985.Analytic.XiOrder.MellinBound": {
+      "imports": [
+        "Init",
+        "Init",
+        "Erdos985.Analytic.XiOrder.LogGrowth"
+      ],
+      "parts": {
+        "Erdos985/Analytic/XiOrder/MellinBound.olean": {
+          "bytes": 562008,
+          "sha256": "d3d99cc05a6505a06b75cecec1fe5d776f4c5aa71d23000cab059f713229e980"
+        }
+      }
+    },
+    "Erdos985.Bach": {
+      "imports": [
+        "Init",
+        "Init",
+        "Erdos985.Statement"
+      ],
+      "parts": {
+        "Erdos985/Bach.olean": {
+          "bytes": 24456,
+          "sha256": "c89ddc19d7d71a8d0d6802c969c7ca3541fbe7eecb112cc835c66032702c5174"
+        }
+      }
+    },
+    "Erdos985.Statement": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib"
+      ],
+      "parts": {
+        "Erdos985/Statement.olean": {
+          "bytes": 20808,
+          "sha256": "f808073159363301caa1b2ef6591e1bddd71aeb5e3c7a2e0e6cb237540aad920"
+        }
+      }
+    },
+    "LLS": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Statement",
+        "LLS.Main",
+        "LLS.Nonresidue",
+        "LLS.L1.Final",
+        "LLS.ClassNumber",
+        "LLS.ClassNumberAll",
+        "LLS.Bach2.Main2",
+        "LLS.Sharp.Final",
+        "LLS.Sharp.ClassNumber",
+        "LLS.Thm11.Main",
+        "LLS.Thm14.Main"
+      ],
+      "parts": {
+        "LLS.olean": {
+          "bytes": 2528,
+          "sha256": "1dfecfcf4a297f1e1dc4350192372834736c37edce014b7768a8465a4ef10189"
+        }
+      }
+    },
+    "LLS.Analytic.Log.Gamma": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Analytic.Log.Perron"
+      ],
+      "parts": {
+        "LLS/Analytic/Log/Gamma.olean": {
+          "bytes": 1474936,
+          "sha256": "93eefa0049e7636904e534ba8cdf505c724c3405776a3b9208660c48cd038f2d"
+        }
+      }
+    },
+    "LLS.Analytic.Log.Identity": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Analytic.Log.Gamma"
+      ],
+      "parts": {
+        "LLS/Analytic/Log/Identity.olean": {
+          "bytes": 948896,
+          "sha256": "f6161a5aa35a9c23e3ef934473c93dd8d79000b0f15a97e53531637d113d8825"
+        }
+      }
+    },
+    "LLS.Analytic.Log.Perron": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Defs"
+      ],
+      "parts": {
+        "LLS/Analytic/Log/Perron.olean": {
+          "bytes": 1179312,
+          "sha256": "fcd22404a368d93bf1f8045bc46db01b531c8da0e0b4d4c6533f64ea5f06a6eb"
+        }
+      }
+    },
+    "LLS.Analytic.LogFormula": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Defs",
+        "LLS.Analytic.Log.Identity"
+      ],
+      "parts": {
+        "LLS/Analytic/LogFormula.olean": {
+          "bytes": 291088,
+          "sha256": "094094ee27b0133dd8f75d2868c0952a16149ef4e77bfd31b37d235d204782ce"
+        }
+      }
+    },
+    "LLS.Analytic.Mertens": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Defs"
+      ],
+      "parts": {
+        "LLS/Analytic/Mertens.olean": {
+          "bytes": 756488,
+          "sha256": "8c8d0e06b2955d5a2e41cca7ff6296bfcf6a1a0ae98e942917bb7225bb167275"
+        }
+      }
+    },
+    "LLS.Analytic.Principal": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Defs"
+      ],
+      "parts": {
+        "LLS/Analytic/Principal.olean": {
+          "bytes": 1668944,
+          "sha256": "620a059ce7dba35afc1b4adaa2867e432c560788e006003af8efedd176a8a8be"
+        }
+      }
+    },
+    "LLS.Analytic.Shift.Gamma": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Defs"
+      ],
+      "parts": {
+        "LLS/Analytic/Shift/Gamma.olean": {
+          "bytes": 855336,
+          "sha256": "20f786c97b8992e9205f9b1b92efc33362c06bb64a97d49e8a539ee43db04cc6"
+        }
+      }
+    },
+    "LLS.Analytic.Shift.Identity": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Analytic.Shift.Gamma"
+      ],
+      "parts": {
+        "LLS/Analytic/Shift/Identity.olean": {
+          "bytes": 803864,
+          "sha256": "d18c641ecae9e0705c328c46c6e7553d52ebd0136e70f39299f8fdf915429143"
+        }
+      }
+    },
+    "LLS.Analytic.Shift.ZeroPart": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Analytic.Shift.Identity"
+      ],
+      "parts": {
+        "LLS/Analytic/Shift/ZeroPart.olean": {
+          "bytes": 773512,
+          "sha256": "cd2b313c15b0360bfc50ac62aee65bdb7c378f0c3c3f4e850fa1c630b50aefdd"
+        }
+      }
+    },
+    "LLS.Analytic.ShiftFormula": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Defs",
+        "LLS.Analytic.Shift.ZeroPart"
+      ],
+      "parts": {
+        "LLS/Analytic/ShiftFormula.olean": {
+          "bytes": 282256,
+          "sha256": "da191f4b3ecd4fac3cd1548f04d7acfc59cdfcead1ddd1b27527acfe5de7c6e7"
+        }
+      }
+    },
+    "LLS.Analytic.ZeroSum": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Defs"
+      ],
+      "parts": {
+        "LLS/Analytic/ZeroSum.olean": {
+          "bytes": 299816,
+          "sha256": "e4b26e2fa2b4fb3f36db0e60f93f0c2a36da9705f1a2986891550a365c8c92ed"
+        }
+      }
+    },
+    "LLS.Bach114": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.BachCore",
+        "LLS.Numerics.Intervals114",
+        "LLS.Numerics.Tail114"
+      ],
+      "parts": {
+        "LLS/Bach114.olean": {
+          "bytes": 24376,
+          "sha256": "433741329d7930040a298339fca24e64c9ed8d428e9f669154d75a52b89ff0f2"
+        }
+      }
+    },
+    "LLS.Bach2.Budget": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Bach2.KeyP",
+        "LLS.Numerics.Budget"
+      ],
+      "parts": {
+        "LLS/Bach2/Budget.olean": {
+          "bytes": 1421848,
+          "sha256": "81faf02127fceb6f2e47f37c0bff05a45cbd1ff7a4951b22112597a5d966b2a5"
+        }
+      }
+    },
+    "LLS.Bach2.Core": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Bach2.Sound",
+        "LLS.Bach2.Tail2",
+        "LLS.BachCore",
+        "Ankeny.Finite"
+      ],
+      "parts": {
+        "LLS/Bach2/Core.olean": {
+          "bytes": 181872,
+          "sha256": "224aabb8c08c9aa45ba15d39059778d6f01cfd585006eef8d9f17953b6a2a173"
+        }
+      }
+    },
+    "LLS.Bach2.Finite2": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Bach2.Sound",
+        "LLS.Compute2.C2_0",
+        "LLS.Compute2.C2_1",
+        "LLS.Compute2.C2_2",
+        "LLS.Compute2.C2_3",
+        "LLS.Compute2.C2_4",
+        "LLS.Compute2.C2_5",
+        "LLS.Compute2.C2_6",
+        "LLS.Compute2.C2_7",
+        "LLS.Compute2.C2_8",
+        "LLS.Compute2.C2_9",
+        "LLS.Compute2.C2_10",
+        "LLS.Compute2.C2_11",
+        "LLS.Compute2.C2_12",
+        "LLS.Compute2.C2_13",
+        "LLS.Compute2.C2_14"
+      ],
+      "parts": {
+        "LLS/Bach2/Finite2.olean": {
+          "bytes": 31016,
+          "sha256": "7b16ef1bb1d2f1f2eb4576df944445e77b5c37b42cb5dee52a53ed4cf9d119d9"
+        }
+      }
+    },
+    "LLS.Bach2.KeyP": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Key"
+      ],
+      "parts": {
+        "LLS/Bach2/KeyP.olean": {
+          "bytes": 689232,
+          "sha256": "bd9f69a079de276cf0ee94331a4895d73c5c161605ef308b5f34c9dbdbe070b2"
+        }
+      }
+    },
+    "LLS.Bach2.Main2": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Bach2.Core",
+        "LLS.Bach2.Finite2",
+        "Ankeny.LeastNonresidue",
+        "Miller.Reduction"
+      ],
+      "parts": {
+        "LLS/Bach2/Main2.olean": {
+          "bytes": 46760,
+          "sha256": "918b28ac5f9a8cae725351285851e2bc4b49d083655b3809cd18593199cc2ab5"
+        }
+      }
+    },
+    "LLS.Bach2.Sound": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Bach2.SoundBounds",
+        "Ankeny.Checker"
+      ],
+      "parts": {
+        "LLS/Bach2/Sound.olean": {
+          "bytes": 983808,
+          "sha256": "9cef212f2e4e7a2c3631063e355aa2a35426482e67124e80c5fb01244dd7ec1c"
+        }
+      }
+    },
+    "LLS.Bach2.SoundBasic": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLSCheck",
+        "LLS.Bach2.Budget",
+        "LLS.Numerics.Interval",
+        "LLS.Analytic.Mertens"
+      ],
+      "parts": {
+        "LLS/Bach2/SoundBasic.olean": {
+          "bytes": 361160,
+          "sha256": "57555923117f1e0837d10ab04509fc46250c4fc3e4501a82aa182555f6862777"
+        }
+      }
+    },
+    "LLS.Bach2.SoundBounds": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Bach2.SoundBasic"
+      ],
+      "parts": {
+        "LLS/Bach2/SoundBounds.olean": {
+          "bytes": 1775856,
+          "sha256": "c95815c7bb14dd6ffbb4586d6ed2e4c78744fea1c988ab914021fa45e5821163"
+        }
+      }
+    },
+    "LLS.Bach2.Tail2": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Numerics.Tail"
+      ],
+      "parts": {
+        "LLS/Bach2/Tail2.olean": {
+          "bytes": 3226832,
+          "sha256": "02d6a3cdfa05e3624ed952d8b2041c8c72258b6cca266fa1ff0eaba934ac9925"
+        }
+      }
+    },
+    "LLS.BachCore": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Numerics.Good",
+        "Ankeny.Statement",
+        "Ankeny.Character"
+      ],
+      "parts": {
+        "LLS/BachCore.olean": {
+          "bytes": 123536,
+          "sha256": "977f0d7272ee5064250d45307e344690f39ee60bde190491436868d68341be93"
+        }
+      }
+    },
+    "LLS.ClassNumber": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.L1.Final",
+        "LLS.Statement2"
+      ],
+      "parts": {
+        "LLS/ClassNumber.olean": {
+          "bytes": 559592,
+          "sha256": "a7eef2b0ac48e00dbc8b42e056f9471c9d11ff4c985697115497b171721695f5"
+        }
+      }
+    },
+    "LLS.ClassNumberAll": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.ClassNumber",
+        "LLS.FundamentalDiscr",
+        "LLS.Kronecker",
+        "LLS.Statement3"
+      ],
+      "parts": {
+        "LLS/ClassNumberAll.olean": {
+          "bytes": 481800,
+          "sha256": "afa47ec37f00e7f1ca01ce3e2d8db109ed90c110029096b9edefe7d658367ab2"
+        }
+      }
+    },
+    "LLS.Compute.C114_0": {
+      "imports": [
+        "Init",
+        "Init",
+        "AnkenyCheck"
+      ],
+      "parts": {
+        "LLS/Compute/C114_0.olean": {
+          "bytes": 6736,
+          "sha256": "032e30e3a908fe2c99133c9807c499a754c51cab311b7767632ac6d1db33596a"
+        }
+      }
+    },
+    "LLS.Compute.C114_1": {
+      "imports": [
+        "Init",
+        "Init",
+        "AnkenyCheck"
+      ],
+      "parts": {
+        "LLS/Compute/C114_1.olean": {
+          "bytes": 6728,
+          "sha256": "cc902aadaa66b9be13588913f1dab4f686b8cdcdf8bf38bd7f3bc7c52f103722"
+        }
+      }
+    },
+    "LLS.Compute.C114_10": {
+      "imports": [
+        "Init",
+        "Init",
+        "AnkenyCheck"
+      ],
+      "parts": {
+        "LLS/Compute/C114_10.olean": {
+          "bytes": 6872,
+          "sha256": "405e4e260cf1178da298f80aedd0d9370c66407b00bc155f33f9f5935c6eefa0"
+        }
+      }
+    },
+    "LLS.Compute.C114_11": {
+      "imports": [
+        "Init",
+        "Init",
+        "AnkenyCheck"
+      ],
+      "parts": {
+        "LLS/Compute/C114_11.olean": {
+          "bytes": 6872,
+          "sha256": "765db7dc23358536c8429b8a173e01d00b1960b3f769d094d6fd9c89e42aac8b"
+        }
+      }
+    },
+    "LLS.Compute.C114_12": {
+      "imports": [
+        "Init",
+        "Init",
+        "AnkenyCheck"
+      ],
+      "parts": {
+        "LLS/Compute/C114_12.olean": {
+          "bytes": 6872,
+          "sha256": "ec18fcab76e57479e0f3291acfbd197adecc27c9bbdce7d8f63127b29fe30672"
+        }
+      }
+    },
+    "LLS.Compute.C114_13": {
+      "imports": [
+        "Init",
+        "Init",
+        "AnkenyCheck"
+      ],
+      "parts": {
+        "LLS/Compute/C114_13.olean": {
+          "bytes": 6872,
+          "sha256": "072515750d640df68ec09ea58ee39a1558cb4f6ef92816956be31b5af8a0ea25"
+        }
+      }
+    },
+    "LLS.Compute.C114_14": {
+      "imports": [
+        "Init",
+        "Init",
+        "AnkenyCheck"
+      ],
+      "parts": {
+        "LLS/Compute/C114_14.olean": {
+          "bytes": 6872,
+          "sha256": "d2f9f6f5e74b9175bdc90597a2d8b3e98db62451bf61670bdb6da511330e7469"
+        }
+      }
+    },
+    "LLS.Compute.C114_15": {
+      "imports": [
+        "Init",
+        "Init",
+        "AnkenyCheck"
+      ],
+      "parts": {
+        "LLS/Compute/C114_15.olean": {
+          "bytes": 6872,
+          "sha256": "9b08861071b27ba08dc1bfe7d209eadb740f03be0fd2f4e90b293da646a1d599"
+        }
+      }
+    },
+    "LLS.Compute.C114_2": {
+      "imports": [
+        "Init",
+        "Init",
+        "AnkenyCheck"
+      ],
+      "parts": {
+        "LLS/Compute/C114_2.olean": {
+          "bytes": 6864,
+          "sha256": "7e129a2b1165c5bb3e8e3046ea2599a5e11c3546e5ce3b072a473c3ee7a0bfca"
+        }
+      }
+    },
+    "LLS.Compute.C114_3": {
+      "imports": [
+        "Init",
+        "Init",
+        "AnkenyCheck"
+      ],
+      "parts": {
+        "LLS/Compute/C114_3.olean": {
+          "bytes": 6864,
+          "sha256": "877fae0c2a6af4bb305727240d113db49e67699ac7feae17f35577bba541b91f"
+        }
+      }
+    },
+    "LLS.Compute.C114_4": {
+      "imports": [
+        "Init",
+        "Init",
+        "AnkenyCheck"
+      ],
+      "parts": {
+        "LLS/Compute/C114_4.olean": {
+          "bytes": 6864,
+          "sha256": "b847e5e7a1cbee011d53b14f70ee7d0c74a9bbd7e42ed30a8c6318f045b24377"
+        }
+      }
+    },
+    "LLS.Compute.C114_5": {
+      "imports": [
+        "Init",
+        "Init",
+        "AnkenyCheck"
+      ],
+      "parts": {
+        "LLS/Compute/C114_5.olean": {
+          "bytes": 6864,
+          "sha256": "bf3ef934db91521f3f4bb9eb443cf3a3af42fdf1e6fc6fcd8e464796f395681f"
+        }
+      }
+    },
+    "LLS.Compute.C114_6": {
+      "imports": [
+        "Init",
+        "Init",
+        "AnkenyCheck"
+      ],
+      "parts": {
+        "LLS/Compute/C114_6.olean": {
+          "bytes": 6864,
+          "sha256": "af71b4dcf5e7f68c35b92c11b622d8f96dd3e98e15ade27d17cf10f3da3fbafe"
+        }
+      }
+    },
+    "LLS.Compute.C114_7": {
+      "imports": [
+        "Init",
+        "Init",
+        "AnkenyCheck"
+      ],
+      "parts": {
+        "LLS/Compute/C114_7.olean": {
+          "bytes": 6864,
+          "sha256": "24b146ed6b602297ff0c169e7ff9f495fb33d90d0a95bfd9eec91b98fce63102"
+        }
+      }
+    },
+    "LLS.Compute.C114_8": {
+      "imports": [
+        "Init",
+        "Init",
+        "AnkenyCheck"
+      ],
+      "parts": {
+        "LLS/Compute/C114_8.olean": {
+          "bytes": 6864,
+          "sha256": "2b86cd7b24cb3bb786dee5eac35aba4b85137c8059e675702a94ad256481eae8"
+        }
+      }
+    },
+    "LLS.Compute.C114_9": {
+      "imports": [
+        "Init",
+        "Init",
+        "AnkenyCheck"
+      ],
+      "parts": {
+        "LLS/Compute/C114_9.olean": {
+          "bytes": 6864,
+          "sha256": "ff4af9b79b753df3c24c0c3676279482e64bf92a6fafd379a86ccbf79faa05bb"
+        }
+      }
+    },
+    "LLS.Compute2.C2_0": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLSCheck"
+      ],
+      "parts": {
+        "LLS/Compute2/C2_0.olean": {
+          "bytes": 8296,
+          "sha256": "50ea71583d9dfe8bb846fd96efb431c5b13284a89fd5441c03f04e0b16d62ff8"
+        }
+      }
+    },
+    "LLS.Compute2.C2_1": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLSCheck"
+      ],
+      "parts": {
+        "LLS/Compute2/C2_1.olean": {
+          "bytes": 8328,
+          "sha256": "55b3005b67885cb348e7cd4d3ef30922b7dd2807196082d4e1f30a35371bb804"
+        }
+      }
+    },
+    "LLS.Compute2.C2_10": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLSCheck"
+      ],
+      "parts": {
+        "LLS/Compute2/C2_10.olean": {
+          "bytes": 8328,
+          "sha256": "ba3470c2283533ec05fb3158f7cc3a39eb9d4580b768f7fa090369db0fa60a7d"
+        }
+      }
+    },
+    "LLS.Compute2.C2_11": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLSCheck"
+      ],
+      "parts": {
+        "LLS/Compute2/C2_11.olean": {
+          "bytes": 8328,
+          "sha256": "850ab24945b19d0933f4a48b87a82fbaf13b9aa1a1db87d961709ad1126d62ca"
+        }
+      }
+    },
+    "LLS.Compute2.C2_12": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLSCheck"
+      ],
+      "parts": {
+        "LLS/Compute2/C2_12.olean": {
+          "bytes": 8328,
+          "sha256": "70a79a8afa2e90c4bcc5d179d3e3e5ee4547afc81b7f8127bd186729fb8233d2"
+        }
+      }
+    },
+    "LLS.Compute2.C2_13": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLSCheck"
+      ],
+      "parts": {
+        "LLS/Compute2/C2_13.olean": {
+          "bytes": 8328,
+          "sha256": "e8f27756971874a8ff4312fb5f1cd761e6add1c1fd1706555784ead70b92522f"
+        }
+      }
+    },
+    "LLS.Compute2.C2_14": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLSCheck"
+      ],
+      "parts": {
+        "LLS/Compute2/C2_14.olean": {
+          "bytes": 8336,
+          "sha256": "14cd0b849c85561340df71637e8ac838fc6e54795da4d174eddb41d9e2c61705"
+        }
+      }
+    },
+    "LLS.Compute2.C2_2": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLSCheck"
+      ],
+      "parts": {
+        "LLS/Compute2/C2_2.olean": {
+          "bytes": 8328,
+          "sha256": "ced9921a663e83e1273725b4b1224f528a524ce71e809ecfba3feb3d0a1dec86"
+        }
+      }
+    },
+    "LLS.Compute2.C2_3": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLSCheck"
+      ],
+      "parts": {
+        "LLS/Compute2/C2_3.olean": {
+          "bytes": 8328,
+          "sha256": "aab3fe83637a4d715286c04f0c0188877c9ec34cee01a70c4c44bb9e61e54b7d"
+        }
+      }
+    },
+    "LLS.Compute2.C2_4": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLSCheck"
+      ],
+      "parts": {
+        "LLS/Compute2/C2_4.olean": {
+          "bytes": 8328,
+          "sha256": "d64a7f7c938a9a613bd6b14020c14824f0c114c380cd5c67a76a150fa84c2985"
+        }
+      }
+    },
+    "LLS.Compute2.C2_5": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLSCheck"
+      ],
+      "parts": {
+        "LLS/Compute2/C2_5.olean": {
+          "bytes": 8296,
+          "sha256": "8d7babe705e18cf8d2db1b73ae3c3ec008a558ce3120137fc38ca46063e27ed9"
+        }
+      }
+    },
+    "LLS.Compute2.C2_6": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLSCheck"
+      ],
+      "parts": {
+        "LLS/Compute2/C2_6.olean": {
+          "bytes": 8296,
+          "sha256": "81f689b417d5e57ff75759487cec810c5a337643afbd089941eec3bc1b1178f0"
+        }
+      }
+    },
+    "LLS.Compute2.C2_7": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLSCheck"
+      ],
+      "parts": {
+        "LLS/Compute2/C2_7.olean": {
+          "bytes": 8296,
+          "sha256": "c88d5f910df9de0de3e0ae7cb04755a66efb10975d9a9182cf6817b1c5dc32e8"
+        }
+      }
+    },
+    "LLS.Compute2.C2_8": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLSCheck"
+      ],
+      "parts": {
+        "LLS/Compute2/C2_8.olean": {
+          "bytes": 8296,
+          "sha256": "d3bac2ed60e82ba5dc0d3d84c94ba58dd2ff27f09796e0464f65d296ac23c46c"
+        }
+      }
+    },
+    "LLS.Compute2.C2_9": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLSCheck"
+      ],
+      "parts": {
+        "LLS/Compute2/C2_9.olean": {
+          "bytes": 8328,
+          "sha256": "3f22fd6d10faf25dfb94f9f85ae6d26cd856372d7b22b0a57256ae135cd318a5"
+        }
+      }
+    },
+    "LLS.Defs": {
+      "imports": [
+        "Init",
+        "Init",
+        "Erdos985.Analytic.ExplicitFormula",
+        "Erdos985.Analytic.Principal"
+      ],
+      "parts": {
+        "LLS/Defs.olean": {
+          "bytes": 39104,
+          "sha256": "c6f5d819b197004a7ab2175d6c041deaf9539975f251cd4e4c77824d1ee01216"
+        }
+      }
+    },
+    "LLS.Finite114": {
+      "imports": [
+        "Init",
+        "Init",
+        "Ankeny.Finite",
+        "LLS.Compute.C114_0",
+        "LLS.Compute.C114_1",
+        "LLS.Compute.C114_2",
+        "LLS.Compute.C114_3",
+        "LLS.Compute.C114_4",
+        "LLS.Compute.C114_5",
+        "LLS.Compute.C114_6",
+        "LLS.Compute.C114_7",
+        "LLS.Compute.C114_8",
+        "LLS.Compute.C114_9",
+        "LLS.Compute.C114_10",
+        "LLS.Compute.C114_11",
+        "LLS.Compute.C114_12",
+        "LLS.Compute.C114_13",
+        "LLS.Compute.C114_14",
+        "LLS.Compute.C114_15"
+      ],
+      "parts": {
+        "LLS/Finite114.olean": {
+          "bytes": 319936,
+          "sha256": "3d75d3a1e2731c8388205d2b483194fd2d0591865c03bfa9a8b8fb202b9f78b4"
+        }
+      }
+    },
+    "LLS.FundamentalDiscr": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib"
+      ],
+      "parts": {
+        "LLS/FundamentalDiscr.olean": {
+          "bytes": 227752,
+          "sha256": "daf3d8373e749242cad84fa6a13069d4f2114b905f26771bbe35666d58a61881"
+        }
+      }
+    },
+    "LLS.Key": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Analytic.ZeroSum",
+        "LLS.Analytic.LogFormula",
+        "LLS.Analytic.ShiftFormula",
+        "LLS.Analytic.Principal",
+        "LLS.Analytic.Mertens",
+        "LLS.Losses"
+      ],
+      "parts": {
+        "LLS/Key.olean": {
+          "bytes": 887752,
+          "sha256": "220f2a0955cfebe897e871d6fb8f9ba97deee4a0a7be32df8965fa2bd1c265db"
+        }
+      }
+    },
+    "LLS.Kronecker": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib"
+      ],
+      "parts": {
+        "LLS/Kronecker.olean": {
+          "bytes": 591008,
+          "sha256": "472a143c10fd5db6670092edc4d572112b0343f66076149555f6dce71b3db8cd"
+        }
+      }
+    },
+    "LLS.L1.Assembly": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.L1.Integrate",
+        "LLS.L1.CesLower",
+        "LLS.L1.Principal",
+        "LLS.Analytic.ZeroSum",
+        "LLS.Analytic.ShiftFormula",
+        "LLS.Key"
+      ],
+      "parts": {
+        "LLS/L1/Assembly.olean": {
+          "bytes": 737592,
+          "sha256": "afa4a0812ff0736a1b08ead751470195b48a4ba649eff15a89bc7b46ee63886c"
+        }
+      }
+    },
+    "LLS.L1.CesLower": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.L1.Defs",
+        "LLS.Analytic.ShiftFormula"
+      ],
+      "parts": {
+        "LLS/L1/CesLower.olean": {
+          "bytes": 1124912,
+          "sha256": "aa67d0719060457aaa3d4b6a6af41d5b27269e76e2f2117dfd7fefea62172999"
+        }
+      }
+    },
+    "LLS.L1.Defs": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Defs"
+      ],
+      "parts": {
+        "LLS/L1/Defs.olean": {
+          "bytes": 22480,
+          "sha256": "45f85588c670cadab24d832def923f6d1788ba5c9359de124f7e4d0c94f94903"
+        }
+      }
+    },
+    "LLS.L1.Final": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.L1.Weak",
+        "LLS.Numerics.Interval"
+      ],
+      "parts": {
+        "LLS/L1/Final.olean": {
+          "bytes": 4025648,
+          "sha256": "00b3c62d59fb1f2d11edbecb8e0a93c218cf371004220eb92b4dbc130ca3c0e9"
+        }
+      }
+    },
+    "LLS.L1.Integrate": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.L1.Shift"
+      ],
+      "parts": {
+        "LLS/L1/Integrate.olean": {
+          "bytes": 1073592,
+          "sha256": "4b17aa2289e459724f0d7af9088cde3c0920bfb7e70d0eb3cd3922b604cc7de4"
+        }
+      }
+    },
+    "LLS.L1.PrinAux.Ces": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Analytic.Mertens"
+      ],
+      "parts": {
+        "LLS/L1/PrinAux/Ces.olean": {
+          "bytes": 546432,
+          "sha256": "b00d5f65c5ee00695b0f620a2052bef3351e3627503e5b8f04b16d36e4092b62"
+        }
+      }
+    },
+    "LLS.L1.PrinAux.Mertens": {
+      "imports": [
+        "Init",
+        "Init",
+        "Robin.Mertens.Identity",
+        "Robin.RH.Psi1",
+        "LLS.Numerics.Budget"
+      ],
+      "parts": {
+        "LLS/L1/PrinAux/Mertens.olean": {
+          "bytes": 1018784,
+          "sha256": "e5957887aa9cb9f0aba26ef8802396bb8c4827db8f0fe84d6bd410fa9e7b8533"
+        }
+      }
+    },
+    "LLS.L1.Principal": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.L1.Defs",
+        "LLS.L1.PrinAux.Ces",
+        "LLS.L1.PrinAux.Mertens",
+        "Robin.RH.Bach"
+      ],
+      "parts": {
+        "LLS/L1/Principal.olean": {
+          "bytes": 769168,
+          "sha256": "4dcb232f2dfbcc914afc6c1e116cb07d3f6b0830b9dbb705423278dac49d41d5"
+        }
+      }
+    },
+    "LLS.L1.Shift": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.L1.Defs",
+        "LLS.L1.ShiftAux.Identity"
+      ],
+      "parts": {
+        "LLS/L1/Shift.olean": {
+          "bytes": 1241592,
+          "sha256": "64c8333b74440878c23743a8115c2c514db47bb8f33ff54f05c7c878c5142f2e"
+        }
+      }
+    },
+    "LLS.L1.ShiftAux.Deriv": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Analytic.Log.Identity",
+        "LLS.Analytic.Shift.ZeroPart"
+      ],
+      "parts": {
+        "LLS/L1/ShiftAux/Deriv.olean": {
+          "bytes": 845104,
+          "sha256": "501096b83838a03583a34f88efccb61737d2e8803de6499ef9ed2258659d51d0"
+        }
+      }
+    },
+    "LLS.L1.ShiftAux.Identity": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.L1.ShiftAux.Deriv"
+      ],
+      "parts": {
+        "LLS/L1/ShiftAux/Identity.olean": {
+          "bytes": 1058928,
+          "sha256": "8777cd4d7fb322a622a1a081be56ea5545427066a323c6d241cd0a7defc65752"
+        }
+      }
+    },
+    "LLS.L1.Weak": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.L1.Assembly"
+      ],
+      "parts": {
+        "LLS/L1/Weak.olean": {
+          "bytes": 1081984,
+          "sha256": "3e0b590e084a7c8cd8e3969ba70e4a2b713437d11c202934f4834ba5768a008b"
+        }
+      }
+    },
+    "LLS.Losses": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib"
+      ],
+      "parts": {
+        "LLS/Losses.olean": {
+          "bytes": 281096,
+          "sha256": "55ab5c25c356b7dcdddd90ecd6e46089f5674bebcc918e37ed8f3905072cc17d"
+        }
+      }
+    },
+    "LLS.Main": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Bach114",
+        "LLS.Finite114",
+        "Ankeny.LeastNonresidue",
+        "Miller.Reduction"
+      ],
+      "parts": {
+        "LLS/Main.olean": {
+          "bytes": 28056,
+          "sha256": "efbeada32c4e21d74f03dc6bfb62645129351c2a2321474795ff319081814f5e"
+        }
+      }
+    },
+    "LLS.Nonresidue": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.NonresidueCert",
+        "LLS.Numerics.IntervalsP",
+        "LLS.Numerics.TailP",
+        "LLS.Statement",
+        "Ankeny.Character"
+      ],
+      "parts": {
+        "LLS/Nonresidue.olean": {
+          "bytes": 642088,
+          "sha256": "dd225ea8218f14a734b987ff244f9b11319f676009d85fb283f3a282f5dfe133"
+        }
+      }
+    },
+    "LLS.NonresidueCert": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Numerics.Interval"
+      ],
+      "parts": {
+        "LLS/NonresidueCert.olean": {
+          "bytes": 5923648,
+          "sha256": "646bea71c2b106d01309cbd59972dbcfa0da1c98748888559310c7440d37951d"
+        }
+      }
+    },
+    "LLS.Numerics.Budget": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Key"
+      ],
+      "parts": {
+        "LLS/Numerics/Budget.olean": {
+          "bytes": 2215016,
+          "sha256": "8f64615156b920f6751258fbdd59e58c9ead9327bde2d47671cca8a395536752"
+        }
+      }
+    },
+    "LLS.Numerics.Good": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Numerics.Interval"
+      ],
+      "parts": {
+        "LLS/Numerics/Good.olean": {
+          "bytes": 203216,
+          "sha256": "f453889a6e9e8a5ff5a87e9d56d17c07f2b6b7e50dbf4578f3dbfcd42b637b81"
+        }
+      }
+    },
+    "LLS.Numerics.Interval": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Numerics.Budget"
+      ],
+      "parts": {
+        "LLS/Numerics/Interval.olean": {
+          "bytes": 2073048,
+          "sha256": "19f22ddc6f157ec0992bd83081e3891bd523ee383adcbae7da8463995308849f"
+        }
+      }
+    },
+    "LLS.Numerics.Intervals114": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Numerics.Good"
+      ],
+      "parts": {
+        "LLS/Numerics/Intervals114.olean": {
+          "bytes": 12389648,
+          "sha256": "e415d82153d2c23a98110498a81d1fa7a43cd2ba090fb338bef22df65ed98c87"
+        }
+      }
+    },
+    "LLS.Numerics.IntervalsP": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Numerics.Prime"
+      ],
+      "parts": {
+        "LLS/Numerics/IntervalsP.olean": {
+          "bytes": 17981024,
+          "sha256": "34b3190a3b9072c329d028acc4464991993dc46af0bb09dc53e2c8cf349c8759"
+        }
+      }
+    },
+    "LLS.Numerics.Prime": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Numerics.Good"
+      ],
+      "parts": {
+        "LLS/Numerics/Prime.olean": {
+          "bytes": 1771408,
+          "sha256": "366a6f92a25682179b1e7e359bdde52d512c070a66d423e5aab7c1e5fd0e0c1d"
+        }
+      }
+    },
+    "LLS.Numerics.Tail": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Numerics.Good"
+      ],
+      "parts": {
+        "LLS/Numerics/Tail.olean": {
+          "bytes": 4380672,
+          "sha256": "f31bf7f06f9a3b67c9339a68f365f2852e379b0d236a58ba8670cc5e0801da9b"
+        }
+      }
+    },
+    "LLS.Numerics.Tail114": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Numerics.Tail"
+      ],
+      "parts": {
+        "LLS/Numerics/Tail114.olean": {
+          "bytes": 3469472,
+          "sha256": "84871b7e8e47f421333b115327b9f3a9521114dccf9087709d41ad20b14f9216"
+        }
+      }
+    },
+    "LLS.Numerics.TailP": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Numerics.Prime",
+        "LLS.Numerics.Tail"
+      ],
+      "parts": {
+        "LLS/Numerics/TailP.olean": {
+          "bytes": 2214696,
+          "sha256": "6070c055f692b8fd949e0e48a3a5aaa2df9fcc59e301b8cbf203e622ee693781"
+        }
+      }
+    },
+    "LLS.Sharp.Assembly": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Sharp.Defs",
+        "LLS.Sharp.AssemblyAux.Gamma",
+        "LLS.Sharp.AssemblyAux.Shift"
+      ],
+      "parts": {
+        "LLS/Sharp/Assembly.olean": {
+          "bytes": 1602816,
+          "sha256": "1d225893caa5cfba2a559a4344d498d345bb8331990aaabc640b5d969e9aa933"
+        }
+      }
+    },
+    "LLS.Sharp.AssemblyAux.Conj": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Sharp.Defs"
+      ],
+      "parts": {
+        "LLS/Sharp/AssemblyAux/Conj.olean": {
+          "bytes": 145608,
+          "sha256": "0a267f91d659a2f02cc2d36111af203e1c4c2b65ed6c320f50e873c733abb543"
+        }
+      }
+    },
+    "LLS.Sharp.AssemblyAux.Gamma": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Sharp.Defs"
+      ],
+      "parts": {
+        "LLS/Sharp/AssemblyAux/Gamma.olean": {
+          "bytes": 1265960,
+          "sha256": "f02ddde70eaaf1eb5d09f85b1a3a1019e270819cd67bccfe5f4b0684dffcb87e"
+        }
+      }
+    },
+    "LLS.Sharp.AssemblyAux.Shift": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Sharp.AssemblyAux.Conj"
+      ],
+      "parts": {
+        "LLS/Sharp/AssemblyAux/Shift.olean": {
+          "bytes": 649688,
+          "sha256": "08a6cf470c644d0bb5bf90c2966bac0a7b214b06fc3413a5c2c86215067440c0"
+        }
+      }
+    },
+    "LLS.Sharp.ClassNumber": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Sharp.Final",
+        "LLS.ClassNumberAll",
+        "LLS.Statement2"
+      ],
+      "parts": {
+        "LLS/Sharp/ClassNumber.olean": {
+          "bytes": 359288,
+          "sha256": "28607bdaa4772de620276f5bc22092233999cb1352312e72f82f95c19dbd0970"
+        }
+      }
+    },
+    "LLS.Sharp.Defs": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.L1.Final"
+      ],
+      "parts": {
+        "LLS/Sharp/Defs.olean": {
+          "bytes": 27336,
+          "sha256": "56e994e08dcd0f9a039609bfbd9272735b872959db997f39298cf8b47cf71d48"
+        }
+      }
+    },
+    "LLS.Sharp.Final": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Sharp.Assembly",
+        "LLS.Sharp.Principal",
+        "LLS.Sharp.Lemma51",
+        "LLS.Sharp.NumL",
+        "LLS.L1.Final",
+        "LLS.Statement"
+      ],
+      "parts": {
+        "LLS/Sharp/Final.olean": {
+          "bytes": 6265888,
+          "sha256": "aac76c71c35738f724361cae69b0e382b5b552e53180dc0b3fd3b2f21544e4ea"
+        }
+      }
+    },
+    "LLS.Sharp.Lemma51": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Sharp.Defs",
+        "LLS.Sharp.Lemma51Aux.Basic"
+      ],
+      "parts": {
+        "LLS/Sharp/Lemma51.olean": {
+          "bytes": 592480,
+          "sha256": "a09873ca5b5efaea566c3f4493a63f4a5ed5d6f54f02c7a5c5ecc9e97d803913"
+        }
+      }
+    },
+    "LLS.Sharp.Lemma51Aux.Basic": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Sharp.Defs",
+        "Robin.Mertens.Abelian.Zeta"
+      ],
+      "parts": {
+        "LLS/Sharp/Lemma51Aux/Basic.olean": {
+          "bytes": 1212856,
+          "sha256": "4c8a37b0595d6ed4d0e7a747438ae60b2bad826c3b7b50bbf3d12bdd26c5997f"
+        }
+      }
+    },
+    "LLS.Sharp.NumBasic": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Sharp.Defs"
+      ],
+      "parts": {
+        "LLS/Sharp/NumBasic.olean": {
+          "bytes": 2466536,
+          "sha256": "acd82dd08ed78a055249094422f21d2c0586a32bb0e7da8133c149c2b1a52fe8"
+        }
+      }
+    },
+    "LLS.Sharp.NumL": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Sharp.NumU"
+      ],
+      "parts": {
+        "LLS/Sharp/NumL.olean": {
+          "bytes": 4137920,
+          "sha256": "1e859164d35e8b4d6d9cf7259231c73520df0f115e5984e38715863a4d4e7de7"
+        }
+      }
+    },
+    "LLS.Sharp.NumU": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Sharp.NumBasic"
+      ],
+      "parts": {
+        "LLS/Sharp/NumU.olean": {
+          "bytes": 3089912,
+          "sha256": "5ec65019a5ebd430077ef7fa4ad9d3c295eac806e1fed87fbd7bfc8822611459"
+        }
+      }
+    },
+    "LLS.Sharp.Principal": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Sharp.Defs",
+        "LLS.L1.Principal",
+        "LLS.L1.Assembly",
+        "LLS.Sharp.Principal.Repr"
+      ],
+      "parts": {
+        "LLS/Sharp/Principal.olean": {
+          "bytes": 1656928,
+          "sha256": "6f3e1e8f89d333083ce3b18616a2024a68e4d26bc5c1cdd21f1e261db95e2df7"
+        }
+      }
+    },
+    "LLS.Sharp.Principal.Laurent": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib"
+      ],
+      "parts": {
+        "LLS/Sharp/Principal/Laurent.olean": {
+          "bytes": 193720,
+          "sha256": "04ebbdac79fb6aa92c8f47de29585274238a1baa552007e44807993edd71f56a"
+        }
+      }
+    },
+    "LLS.Sharp.Principal.Mellin": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Sharp.Principal.Laurent",
+        "Robin.Main.Tail"
+      ],
+      "parts": {
+        "LLS/Sharp/Principal/Mellin.olean": {
+          "bytes": 702616,
+          "sha256": "54cbf0f297959514064355b3312a4da372d74203897b87cbfa45970a427b3471"
+        }
+      }
+    },
+    "LLS.Sharp.Principal.Repr": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Sharp.Principal.Mellin"
+      ],
+      "parts": {
+        "LLS/Sharp/Principal/Repr.olean": {
+          "bytes": 1080536,
+          "sha256": "739cbfea0d4feef1bf63701d49b98a4699965fe875249fb08ae8a1d3f512fa77"
+        }
+      }
+    },
+    "LLS.Statement": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib",
+        "Erdos985.Statement"
+      ],
+      "parts": {
+        "LLS/Statement.olean": {
+          "bytes": 49520,
+          "sha256": "060cbad51c63a14cc460c4f450d0d9abf79fdc7213a1c493425e2d7beb6b962f"
+        }
+      }
+    },
+    "LLS.Statement2": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib"
+      ],
+      "parts": {
+        "LLS/Statement2.olean": {
+          "bytes": 36432,
+          "sha256": "309e21838aa7f96373d64e862c7b58029ad54ed1787f4667d2123d28349a4398"
+        }
+      }
+    },
+    "LLS.Statement3": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib"
+      ],
+      "parts": {
+        "LLS/Statement3.olean": {
+          "bytes": 22656,
+          "sha256": "a640a22f0532490ef7f81eea51195093986cb036dc576dfb3d1397a4cd10336d"
+        }
+      }
+    },
+    "LLS.Thm11.Boxes": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Thm11.NumCore"
+      ],
+      "parts": {
+        "LLS/Thm11/Boxes.olean": {
+          "bytes": 4784344,
+          "sha256": "30b7c98298d48c13da18ac947454e4fe0a79d5352c34a8b6d58d1693fcb92647"
+        }
+      }
+    },
+    "LLS.Thm11.Budget": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Bach2.Budget",
+        "LLS.Sharp.Principal",
+        "LLS.Thm11.Common"
+      ],
+      "parts": {
+        "LLS/Thm11/Budget.olean": {
+          "bytes": 2985824,
+          "sha256": "4c916cdd352009f858e14dd5b8f4a84122ae54eb68daf544002bae0206e0f67e"
+        }
+      }
+    },
+    "LLS.Thm11.Common": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Numerics.Budget",
+        "Ankeny.Character"
+      ],
+      "parts": {
+        "LLS/Thm11/Common.olean": {
+          "bytes": 323248,
+          "sha256": "679e38326ae2c346fa1ddcd2d9d51e04c0be2a08a2c5e8591c56f0da9676dc8f"
+        }
+      }
+    },
+    "LLS.Thm11.Elim": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Thm11.Budget"
+      ],
+      "parts": {
+        "LLS/Thm11/Elim.olean": {
+          "bytes": 2375520,
+          "sha256": "662a44e44511d746361da97c01f483d743649be95e22df153fc7c0439f81b82e"
+        }
+      }
+    },
+    "LLS.Thm11.IntervalsR": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Numerics.Prime"
+      ],
+      "parts": {
+        "LLS/Thm11/IntervalsR.olean": {
+          "bytes": 562536,
+          "sha256": "04a3f044695b01690c2b8e29fd80d51fd39361e8524c0342db6b6a4ddace4a10"
+        }
+      }
+    },
+    "LLS.Thm11.Main": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Thm11.Boxes",
+        "LLS.Thm11.Tail",
+        "LLS.Thm11.Rough",
+        "LLS.Statement"
+      ],
+      "parts": {
+        "LLS/Thm11/Main.olean": {
+          "bytes": 473896,
+          "sha256": "e1bd5ff5201d944d1a86c5492bf1e0a2cf522647f4d786609c656534aa20d58e"
+        }
+      }
+    },
+    "LLS.Thm11.NumCore": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Thm11.Elim",
+        "LLS.Numerics.Interval",
+        "LLS.Sharp.NumBasic"
+      ],
+      "parts": {
+        "LLS/Thm11/NumCore.olean": {
+          "bytes": 12348120,
+          "sha256": "7241bda40f9e7bc0ef9399546e8157f59fc9551df329e97f268c5be1e586b1de"
+        }
+      }
+    },
+    "LLS.Thm11.Rough": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Thm11.Common",
+        "LLS.Thm11.IntervalsR",
+        "LLS.Numerics.IntervalsP",
+        "LLS.Numerics.TailP",
+        "LLS.Statement"
+      ],
+      "parts": {
+        "LLS/Thm11/Rough.olean": {
+          "bytes": 769984,
+          "sha256": "01cacea120bdbb308eee3c0d82cdfd81e3c69e3b56d0f1d2900037275675c108"
+        }
+      }
+    },
+    "LLS.Thm11.Tail": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Thm11.NumCore"
+      ],
+      "parts": {
+        "LLS/Thm11/Tail.olean": {
+          "bytes": 5048624,
+          "sha256": "8bd170a796ebaed2f3b4f06bf97e8cc23d9f4d183739160f7390072f4c0a7bc4"
+        }
+      }
+    },
+    "LLS.Thm14.Assembly": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Thm14.PerChar",
+        "LLS.Thm14.Orth",
+        "LLS.Thm14.PsiUp",
+        "LLS.Thm14.Squares",
+        "LLS.Key"
+      ],
+      "parts": {
+        "LLS/Thm14/Assembly.olean": {
+          "bytes": 899680,
+          "sha256": "d275dbd3df430832592828df481c574946fe6a38a1c2486076146f5af70e7d70"
+        }
+      }
+    },
+    "LLS.Thm14.CellCore": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Thm14.Reduce"
+      ],
+      "parts": {
+        "LLS/Thm14/CellCore.olean": {
+          "bytes": 851184,
+          "sha256": "9696bbb8f2b5aedf734b14df86f76d97dfae65cba7cad1991de66f91eb8a4be6"
+        }
+      }
+    },
+    "LLS.Thm14.Cells": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Thm14.CellCore"
+      ],
+      "parts": {
+        "LLS/Thm14/Cells.olean": {
+          "bytes": 1282312,
+          "sha256": "17e0a2c48b41c00e7de66e95ea26bfa262e3bf6be441df893b2d81cd96035bed"
+        }
+      }
+    },
+    "LLS.Thm14.Elim": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Thm14.Cells",
+        "LLS.Thm14.Tails"
+      ],
+      "parts": {
+        "LLS/Thm14/Elim.olean": {
+          "bytes": 2793248,
+          "sha256": "059fb8218117531a5138f6f0abb546b052f8d8ecd74d94664e6ac5a91d279be7"
+        }
+      }
+    },
+    "LLS.Thm14.Gamma": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Sharp.NumBasic",
+        "LLS.Sharp.AssemblyAux.Gamma"
+      ],
+      "parts": {
+        "LLS/Thm14/Gamma.olean": {
+          "bytes": 1676768,
+          "sha256": "2e601b80c85227976a9353d50f79a0fcea2c267c67f597a9c2a64503e037c9a6"
+        }
+      }
+    },
+    "LLS.Thm14.Main": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Thm14.Elim",
+        "LLS.Statement"
+      ],
+      "parts": {
+        "LLS/Thm14/Main.olean": {
+          "bytes": 1696696,
+          "sha256": "68be98fd4b17edc4930a55848410ce0f658ef1f331286b12fd465b46b4faa183"
+        }
+      }
+    },
+    "LLS.Thm14.Orth": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib"
+      ],
+      "parts": {
+        "LLS/Thm14/Orth.olean": {
+          "bytes": 323120,
+          "sha256": "b968bd25bb7f79371f456e79091a8c6322f70ee26fb89f17b9f1e74be7953d41"
+        }
+      }
+    },
+    "LLS.Thm14.PerChar": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Thm14.Prim",
+        "LLS.Numerics.Budget",
+        "LLS.Numerics.Interval",
+        "LLS.L1.Principal",
+        "LLS.Sharp.Principal"
+      ],
+      "parts": {
+        "LLS/Thm14/PerChar.olean": {
+          "bytes": 3953328,
+          "sha256": "2cbbfba56acb9473cf10b64209d905634d29571d62c9017120b985e50138c8eb"
+        }
+      }
+    },
+    "LLS.Thm14.Prim": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Thm14.Gamma",
+        "LLS.Analytic.LogFormula",
+        "LLS.Sharp.AssemblyAux.Shift",
+        "LLS.L1.Assembly"
+      ],
+      "parts": {
+        "LLS/Thm14/Prim.olean": {
+          "bytes": 1134312,
+          "sha256": "c2e9d7ffc057ed2a678bddd5b0fdd093c3cac7c72781f04b3cea8aaf52005787"
+        }
+      }
+    },
+    "LLS.Thm14.PsiUp": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Analytic.Principal"
+      ],
+      "parts": {
+        "LLS/Thm14/PsiUp.olean": {
+          "bytes": 925480,
+          "sha256": "e565c4ae017904ea18b73b8f6e8b622814f179f8dc96d2863d7d80733bb1e1d6"
+        }
+      }
+    },
+    "LLS.Thm14.Reduce": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Thm14.Assembly"
+      ],
+      "parts": {
+        "LLS/Thm14/Reduce.olean": {
+          "bytes": 3276048,
+          "sha256": "a34ac5fdc28f112445affa2e4df68d3b9af52df49c5ab7cae7607846fb2242a4"
+        }
+      }
+    },
+    "LLS.Thm14.Squares": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Key"
+      ],
+      "parts": {
+        "LLS/Thm14/Squares.olean": {
+          "bytes": 505264,
+          "sha256": "32fd2a1cf10f74eeb576262509e9e925edc4f7f281acf0a9a769eb0510738914"
+        }
+      }
+    },
+    "LLS.Thm14.Tails": {
+      "imports": [
+        "Init",
+        "Init",
+        "LLS.Thm14.CellCore"
+      ],
+      "parts": {
+        "LLS/Thm14/Tails.olean": {
+          "bytes": 3085688,
+          "sha256": "08b85be1519433b14e01594cf69c9d68e027f13eb0d43564638842fcee45799e"
+        }
+      }
+    },
+    "LLSCheck": {
+      "imports": [
+        "Init",
+        "Init",
+        "AnkenyCheck"
+      ],
+      "parts": {
+        "LLSCheck.olean": {
+          "bytes": 433952,
+          "sha256": "0082a75284a6b17074964b25af688da32c222e790a5e8149b3efa9dc32572e98"
+        }
+      }
+    },
+    "Miller.Basic": {
+      "imports": [
+        "Init",
+        "Init",
+        "Miller.Statement"
+      ],
+      "parts": {
+        "Miller/Basic.olean": {
+          "bytes": 240672,
+          "sha256": "c06009f7aab9fa6840a10f4309dbcf2dcd2657741eb3c98b85d7b8ce87d01e4f"
+        }
+      }
+    },
+    "Miller.Liars": {
+      "imports": [
+        "Init",
+        "Init",
+        "Miller.Basic"
+      ],
+      "parts": {
+        "Miller/Liars.olean": {
+          "bytes": 664928,
+          "sha256": "69c23a03c7b6858e08751f951047cf65a9b1e4f66af4f8960167de75d7aec1be"
+        }
+      }
+    },
+    "Miller.Reduction": {
+      "imports": [
+        "Init",
+        "Init",
+        "Miller.Liars"
+      ],
+      "parts": {
+        "Miller/Reduction.olean": {
+          "bytes": 65312,
+          "sha256": "0f213d6a76ae5b02a489ca35a70121c376a304bdbb1693efe38fda89145b12d8"
+        }
+      }
+    },
+    "Miller.Statement": {
+      "imports": [
+        "Init",
+        "Init",
+        "Erdos985.Statement"
+      ],
+      "parts": {
+        "Miller/Statement.olean": {
+          "bytes": 29624,
+          "sha256": "2bd9cb40ce07d36643ed5f9634dd51f2ba0afb961566ca7657008bf1f9bed032"
+        }
+      }
+    },
+    "Robin.Defs": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib"
+      ],
+      "parts": {
+        "Robin/Defs.olean": {
+          "bytes": 23360,
+          "sha256": "bca70de5d590c9c109e206badda5f35a8182bb39cf41ee0a149d3f1300eb3bae"
+        }
+      }
+    },
+    "Robin.Main.Tail": {
+      "imports": [
+        "Init",
+        "Init",
+        "Robin.RH.Psi1",
+        "Robin.Mertens.Identity"
+      ],
+      "parts": {
+        "Robin/Main/Tail.olean": {
+          "bytes": 2856624,
+          "sha256": "ae29cb45cd77eaff1966328d06c83450d86edfdd294f10323359cb981fa67543"
+        }
+      }
+    },
+    "Robin.Mertens.Abelian": {
+      "imports": [
+        "Init",
+        "Init",
+        "Robin.Defs",
+        "Robin.Mertens.Abelian.Limit",
+        "Robin.Mertens.Abelian.Zeta"
+      ],
+      "parts": {
+        "Robin/Mertens/Abelian.olean": {
+          "bytes": 147200,
+          "sha256": "5b0d5d23a34ae80206a82db279eee5e572b0b36f06410582623720729d52b1da"
+        }
+      }
+    },
+    "Robin.Mertens.Abelian.Limit": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib"
+      ],
+      "parts": {
+        "Robin/Mertens/Abelian/Limit.olean": {
+          "bytes": 512864,
+          "sha256": "f1d2bf2f616e079fb2725c622cc46610d470da597c7fa7df175c7f36da1840a6"
+        }
+      }
+    },
+    "Robin.Mertens.Abelian.Mellin": {
+      "imports": [
+        "Init",
+        "Init",
+        "Robin.Defs"
+      ],
+      "parts": {
+        "Robin/Mertens/Abelian/Mellin.olean": {
+          "bytes": 427608,
+          "sha256": "766992a687011869a18f1c9490e2273465e90b3b3ba42c30b945ea37f0531c89"
+        }
+      }
+    },
+    "Robin.Mertens.Abelian.Zeta": {
+      "imports": [
+        "Init",
+        "Init",
+        "Robin.Mertens.Abelian.Mellin"
+      ],
+      "parts": {
+        "Robin/Mertens/Abelian/Zeta.olean": {
+          "bytes": 429296,
+          "sha256": "4b03e609c4db7e81ef5a68d7663b27c030973532139a1292674598461be7020f"
+        }
+      }
+    },
+    "Robin.Mertens.Identity": {
+      "imports": [
+        "Init",
+        "Init",
+        "Robin.Mertens.Abelian",
+        "Robin.Mertens.Identity.Abel"
+      ],
+      "parts": {
+        "Robin/Mertens/Identity.olean": {
+          "bytes": 195840,
+          "sha256": "50b6672260e16a7d834eb06ab413646b8bece032e29c4b45abe1238c49755187"
+        }
+      }
+    },
+    "Robin.Mertens.Identity.Abel": {
+      "imports": [
+        "Init",
+        "Init",
+        "Robin.Defs"
+      ],
+      "parts": {
+        "Robin/Mertens/Identity/Abel.olean": {
+          "bytes": 1215984,
+          "sha256": "72be7115556e19ddb911ed56ea3a21a31e8eb9cbd7ccf6d3f2d06fd8ed357762"
+        }
+      }
+    },
+    "Robin.RH.Bach": {
+      "imports": [
+        "Init",
+        "Init",
+        "Erdos985.Analytic.Principal",
+        "Robin.RH.Psi1"
+      ],
+      "parts": {
+        "Robin/RH/Bach.olean": {
+          "bytes": 823664,
+          "sha256": "1a49ea342c0357c650af9b860df7d3662b50bbf0cab9ae89c61a23af2ac815a0"
+        }
+      }
+    },
+    "Robin.RH.Psi1": {
+      "imports": [
+        "Init",
+        "Init",
+        "Robin.Defs"
+      ],
+      "parts": {
+        "Robin/RH/Psi1.olean": {
+          "bytes": 1979768,
+          "sha256": "bf1caf8702dcf07c375ab2603896b7e5d94f8e645ad08d68b275682cfce7cabe"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Calculus.Deriv.Polynomial": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib.Analysis.Calculus.Deriv.Polynomial",
+        "Mathlib.Analysis.Calculus.LogDeriv",
+        "Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Calculus/Deriv/Polynomial.ir": {
+          "bytes": 2000,
+          "sha256": "60a5ae7db830617cf54188aa36838631a449fee9a3981166f0d69ff70b7f5afd"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Calculus/Deriv/Polynomial.ir.sig": {
+          "bytes": 176,
+          "sha256": "0ee05cb6b52274ec5d73fff93199365daf26c1ed19c4a8c7df92ff294e398556"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Calculus/Deriv/Polynomial.olean": {
+          "bytes": 13720,
+          "sha256": "9ae315b68d8ff171be4945be43e7169fefbb19b1bee15e03c8fbef920fa675b6"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Calculus/Deriv/Polynomial.olean.private": {
+          "bytes": 82616,
+          "sha256": "b9684c44f4ac5670842d1dbb5847b8ffe4453cabf7e2c3596ac2e8ed05749716"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Calculus/Deriv/Polynomial.olean.server": {
+          "bytes": 2328,
+          "sha256": "795ba3c49900997e60c8f99972e1105b90fef56121b67048ad51b6abdc6e2b9e"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.AbsMax": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib.Analysis.Complex.AbsMax"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/AbsMax.ir": {
+          "bytes": 1576,
+          "sha256": "340848c24075b79aa746154b60a523c8f8d2ca15e98ea0f2ee0bb7a0251b4c37"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/AbsMax.ir.sig": {
+          "bytes": 176,
+          "sha256": "b27aac32160482232dc2e24ea740339004282ab48755599fbe0ef0d19532e4fc"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/AbsMax.olean": {
+          "bytes": 15408,
+          "sha256": "1e482ceddeb374fd81831f5506f49460de3f87986ddd2b3701558d6973de0aef"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/AbsMax.olean.private": {
+          "bytes": 19952,
+          "sha256": "54a0290570a599fa794ec173cedf7245a06b30a3006fc83343d7cd39356e4c83"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/AbsMax.olean.server": {
+          "bytes": 1616,
+          "sha256": "a91082904a35833838a6e885fa868d5288ac9c79a167819d787f52fc094294be"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.BorelCaratheodory": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib.Analysis.Complex.BorelCaratheodory"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/BorelCaratheodory.ir": {
+          "bytes": 1592,
+          "sha256": "f2a9f17c126064b840c0e9ac178724fc818e9f8d22e7b99ecccde5ebd038621f"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/BorelCaratheodory.ir.sig": {
+          "bytes": 176,
+          "sha256": "7ce83fd6de01d6c0f88ba8a64689b95f09b92a75c3d25245d2424807dc8150d0"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/BorelCaratheodory.olean": {
+          "bytes": 15192,
+          "sha256": "1c757b671f9d6f3dbd9102af43f9d32eb5943d1df888e0a9b69edcca406905e5"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/BorelCaratheodory.olean.private": {
+          "bytes": 115256,
+          "sha256": "d1362043536801a7acf7f885ab3e1c2ca68956eb1df215224976528fe3d6dda8"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/BorelCaratheodory.olean.server": {
+          "bytes": 1616,
+          "sha256": "65c0c354dd5ff4d4d090d6587abb61fa845d4b0d3b1264d637527f266314b2aa"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.CanonicalProduct": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib.Analysis.Analytic.Order",
+        "Mathlib.Analysis.Calculus.LogDerivUniformlyOn",
+        "Mathlib.Analysis.Complex.LocallyUniformLimit",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.WeierstrassFactor"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CanonicalProduct.ir": {
+          "bytes": 2424,
+          "sha256": "5d737645d3caa175540f674027fec03a18f95b0f6f4bfa5c94a32190d575108f"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CanonicalProduct.ir.sig": {
+          "bytes": 176,
+          "sha256": "a84edb1e821b24fc7fdd4e39a48d90ae14d8c57f0783dade8d8c9347ab977540"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CanonicalProduct.olean": {
+          "bytes": 37792,
+          "sha256": "af0b50b2075943b217c3d0c8f014e1c5c5d3d2dcf4b279f29e73e088fbd2e57f"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CanonicalProduct.olean.private": {
+          "bytes": 233464,
+          "sha256": "1abc7b521128fc954b41e3e67a5756b22a26742791f9ef8355e808babb89c259"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CanonicalProduct.olean.server": {
+          "bytes": 7944,
+          "sha256": "ca8b90afcf3d0b9eb2f15beb557dab60427851cee1b29009b11bc8d1b0d10ec3"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.CartanBound": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib.MeasureTheory.Integral.Average",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Integral",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "Mathlib.Analysis.SpecialFunctions.Integrability.Basic",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Log.PosLog"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanBound.ir": {
+          "bytes": 2952,
+          "sha256": "202a4f1874655575072121d21e7b77a08c4c24a4cba95346cfab366aa75429fe"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanBound.ir.sig": {
+          "bytes": 176,
+          "sha256": "cbeb5804795c0687eb6c83927276fc6d15683d0f75cf54a58ace70c8a391d83d"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanBound.olean": {
+          "bytes": 55536,
+          "sha256": "1632259ee2b615390f321e7d18d433d4e0978ff699cf815e6a59d794eb5cb4d2"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanBound.olean.private": {
+          "bytes": 874872,
+          "sha256": "47dce324a19439286796e15adfd679591b5c9967416d9c01c91251cf19e5c0ba"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanBound.olean.server": {
+          "bytes": 13496,
+          "sha256": "2cd765c22d5f5a71d05874ff77841436e47a5bca941722177f0c961bf79dff22"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.CartanInverseFactorBound": {
+      "imports": [
+        "Init",
+        "Init",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.CartanBound",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.WeierstrassFactor"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanInverseFactorBound.ir": {
+          "bytes": 1936,
+          "sha256": "83db20b9dd5f0c6754d5ca50d72cb829e2e516f25008313551ecf16786813209"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanInverseFactorBound.ir.sig": {
+          "bytes": 176,
+          "sha256": "1655aa7a86e2adcab7f1f2e584edcec4b576ec0afe5580c3ec52fc9e7353bf38"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanInverseFactorBound.olean": {
+          "bytes": 16840,
+          "sha256": "0c5475edaf4d188515879dc4589b1d6ec7bba285e9d15f43efbd2d628944b404"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanInverseFactorBound.olean.private": {
+          "bytes": 283096,
+          "sha256": "b3ad2d9dbd9ca5f82d9d12d5bceb65a92e3bfb83cd8e4e6ed453626aa0acbb42"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanInverseFactorBound.olean.server": {
+          "bytes": 2968,
+          "sha256": "d02bb55628fee5b34c3428ee040ec67f424f72a6d5fa5267d032e37eee14c2fe"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.CartanMajorantBound": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib.Topology.Algebra.InfiniteSum.Group",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.Divisor",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.CartanBound"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanMajorantBound.ir": {
+          "bytes": 2288,
+          "sha256": "192abb0d868d105dfb9e949ba96902bb126ee4e50826eda8d6068baf588a7ced"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanMajorantBound.ir.sig": {
+          "bytes": 176,
+          "sha256": "38a45e7ed2003741fc1e0573b95f653f2ce3e5fc3a585898f239af6e2f9ffd92"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanMajorantBound.olean": {
+          "bytes": 49296,
+          "sha256": "801fec4b824aff8ab5f3b6915002e07444060701bcdb4b8bc49b257cb299a644"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanMajorantBound.olean.private": {
+          "bytes": 660296,
+          "sha256": "c13370c672896387b06bb1cc2d5cbe26f9adc9f9dcb69f5fd64e0ba5495fff8e"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanMajorantBound.olean.server": {
+          "bytes": 6624,
+          "sha256": "4aec2b7c190b2c9805b0a26ab25da0d97e021377bf60ad6fa64c1d8e6117551f"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.CartanProductBound": {
+      "imports": [
+        "Init",
+        "Init",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.Norm",
+        "Mathlib.Analysis.SpecialFunctions.Exp",
+        "Mathlib.Topology.Algebra.InfiniteSum.Order"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanProductBound.ir": {
+          "bytes": 2400,
+          "sha256": "dd8ba0051d528db83574b4bc2200a876f0fb92ff3c55fdb2eaaa8b7013aa487e"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanProductBound.ir.sig": {
+          "bytes": 176,
+          "sha256": "0de3b8b8018a16428dcbb9e0928365ad4f9d647284a58bd73b4141b1f0c1a68d"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanProductBound.olean": {
+          "bytes": 18008,
+          "sha256": "c46feeaaf4b53d92c37a1b0442115cd93a54f39e07cd6d7df185f7ce7ff07d81"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanProductBound.olean.private": {
+          "bytes": 45192,
+          "sha256": "c96b4931571910b324f7e6a38cc275cd38c5cbb6cc0674e6b0c956b525e56172"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanProductBound.olean.server": {
+          "bytes": 2720,
+          "sha256": "aa2b99965a1a77c0b73776b5e1154eb202b5441467ef5a979028a6a00d210080"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.Divisor": {
+      "imports": [
+        "Init",
+        "Init",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorQuotientRemovable"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/Divisor.ir": {
+          "bytes": 1832,
+          "sha256": "ecfed9e85eef63d46713ed2422ed147a2e0a5b1b846320d365c5ad5c6e06ac4d"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/Divisor.ir.sig": {
+          "bytes": 176,
+          "sha256": "752240f563b7e938cc8794875e400a1b2261cacc7409d02075cb3252f5bb98f7"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/Divisor.olean": {
+          "bytes": 42880,
+          "sha256": "828b7f24701d8b112c42c0c1f1af8557d54b1bbb1912cf953bdfc06a9b7ac967"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/Divisor.olean.private": {
+          "bytes": 141136,
+          "sha256": "6ff9adc3cadc14bd80a6ecf4dfc56cfee192ec953f07f0fd1a8eebe4578812a1"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/Divisor.olean.server": {
+          "bytes": 8496,
+          "sha256": "0e63ea8768858f1690208d845fe057fb54e9bd413ffe60dfeadc1c587da37bba"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorComplement": {
+      "imports": [
+        "Init",
+        "Init",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorConvergence",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorFiber"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorComplement.ir": {
+          "bytes": 1936,
+          "sha256": "8a001afb5a637efed373d1a1363c18a83bcebd4faf8195938862a362487533f1"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorComplement.ir.sig": {
+          "bytes": 176,
+          "sha256": "0079dc599c55efd6f481dbe7cb9d5567b8845ed049d8cb07f7d8e058b4bad12f"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorComplement.olean": {
+          "bytes": 51840,
+          "sha256": "e232d8ebc2dd79e13cec16054abd73bcf84b946fed56799a3a992083adf37967"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorComplement.olean.private": {
+          "bytes": 402768,
+          "sha256": "86645fc64a936b9bdb05bf5b68e5c582e2516551d351ce4c86b16c0271816604"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorComplement.olean.server": {
+          "bytes": 8384,
+          "sha256": "3a994879b13ee9fd8861f7e59a5e981c7d957c5e77ffee19ffb57f1045728a58"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorConvergence": {
+      "imports": [
+        "Init",
+        "Init",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorIndex",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.LocallyUniformLimit",
+        "Mathlib.Analysis.Calculus.LogDerivUniformlyOn",
+        "Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorConvergence.ir": {
+          "bytes": 2464,
+          "sha256": "569c0e2695d2a1d447e11ae85e9b0602a946937737bec9adb8ffcae172f9b32f"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorConvergence.ir.sig": {
+          "bytes": 176,
+          "sha256": "204c6dac7b0c01440031c2e6dab7d9a3634c4715d264b246b020eaf93e4d9c0b"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorConvergence.olean": {
+          "bytes": 32864,
+          "sha256": "6b30913e25c92a4f4a03c0be1942baa0e0211abba2a9cbca343a4f91091e22b5"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorConvergence.olean.private": {
+          "bytes": 488496,
+          "sha256": "dcffd881980b3c73fa9a68df3a55796fa5295ce771b3bbb8920988ad33b5d869"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorConvergence.olean.server": {
+          "bytes": 5072,
+          "sha256": "115d418d396d9c4142d9cc4acdb4f81b8de5b63fc19a9fdc03b84d0cc4d55db4"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorFiber": {
+      "imports": [
+        "Init",
+        "Init",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorConvergence",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorUnits",
+        "Mathlib.Analysis.Meromorphic.Divisor",
+        "Mathlib.Analysis.Meromorphic.Order",
+        "Mathlib.Analysis.Analytic.Order"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorFiber.ir": {
+          "bytes": 2432,
+          "sha256": "45a6ffb87e107f28b2c4785904dd25c3a1c748832e81a3dca622aadaa83ff451"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorFiber.ir.sig": {
+          "bytes": 176,
+          "sha256": "bf7abaa915c9cf187833f128d04373bd0e8d3344009a30a372d02cc630e70284"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorFiber.olean": {
+          "bytes": 34808,
+          "sha256": "6d61ee589d1d3718871742ecc1b749a9d7934a9aadcd51af7171e01d9678ef23"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorFiber.olean.private": {
+          "bytes": 122968,
+          "sha256": "9ef41590b53adc27e7ab266336f6daa508b2d57c5337c8f704c95285e53c89f1"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorFiber.olean.server": {
+          "bytes": 4688,
+          "sha256": "e76593af329e128aeb086a88f9a3c2993b7708b883094f1fb2407ae92b3d6d61"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorIndex": {
+      "imports": [
+        "Init",
+        "Init",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.CanonicalProduct",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Meromorphic.DivisorSupport"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorIndex.ir": {
+          "bytes": 3712,
+          "sha256": "89ba00457a323ef636e523244a0c03b8952ab84cc24f0b689a777d8731b60148"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorIndex.ir.sig": {
+          "bytes": 176,
+          "sha256": "1dda4db6518e414df38664f1b7519f546f895a3fd38ed871bff77b5b2afceb77"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorIndex.olean": {
+          "bytes": 39776,
+          "sha256": "e48fc78fa1f5b5b1ed38f6eebc2e43c2030910db884bbbc03c92c1fc1f8df0d2"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorIndex.olean.private": {
+          "bytes": 32368,
+          "sha256": "9c499ac899243fef8a0efe10630ae28fc0d823e259da2b236626e8a1030539ff"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorIndex.olean.server": {
+          "bytes": 5512,
+          "sha256": "18c2e592e6d08069efc66e7a7968fe9d96190baba0d423df4c0fc3c772ad8936"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorPartialProductFactor": {
+      "imports": [
+        "Init",
+        "Init",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorComplement",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorFiber",
+        "Mathlib.Analysis.Analytic.Order",
+        "Mathlib.Analysis.Analytic.Uniqueness"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorPartialProductFactor.ir": {
+          "bytes": 2296,
+          "sha256": "675c1efc1f4adec5eee9d043d67e3d28ad88dc2568c27800be90263855d8016f"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorPartialProductFactor.ir.sig": {
+          "bytes": 176,
+          "sha256": "79a88bcceb068d33f18c5568cb49c44ec1cbd6cb6da34d76afa2044351019b44"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorPartialProductFactor.olean": {
+          "bytes": 23040,
+          "sha256": "59c01a43b92164b4840ef4bbead5491b0f71ccf19f1515d280d2ab56f7148563"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorPartialProductFactor.olean.private": {
+          "bytes": 117696,
+          "sha256": "3f5693bca03385210ff1925c50dc6c47b0e93e0c22d003d40419054a5aae982a"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorPartialProductFactor.olean.server": {
+          "bytes": 3568,
+          "sha256": "1487ad86d3790579d1242144b59baaa5177fc7cbb455c20b8f2381544f0d0f1b"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorQuotientConvergence": {
+      "imports": [
+        "Init",
+        "Init",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorPartialProductFactor"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorQuotientConvergence.ir": {
+          "bytes": 1832,
+          "sha256": "447ac662251bdb4c9d6f9d5d0bdafffb660d1e905b4a8c5ca1f0975d5d4a513d"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorQuotientConvergence.ir.sig": {
+          "bytes": 176,
+          "sha256": "ff130cc93b83ad38454a76464d1af5b1e26d33fff4f40b4a9990ac4ef25032e1"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorQuotientConvergence.olean": {
+          "bytes": 37488,
+          "sha256": "0850e9b1bc9a081a6686ece7081cd256b3cf936d3eb136db888b691509c18ab5"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorQuotientConvergence.olean.private": {
+          "bytes": 467208,
+          "sha256": "c7469caeca33185f6ba9be4f28b53caee090db9a1e28be6fe39c989eecd8533c"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorQuotientConvergence.olean.server": {
+          "bytes": 6128,
+          "sha256": "ea483aab3035b87d2cf4bf3a5b193556553c6ff88d72a15a0aedcdeb57ffa513"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorQuotientRemovable": {
+      "imports": [
+        "Init",
+        "Init",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorQuotientConvergence",
+        "Mathlib.Analysis.Complex.RemovableSingularity"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorQuotientRemovable.ir": {
+          "bytes": 2048,
+          "sha256": "5fa0bce96b8b0c7cb35337cdb628bb13421b405fa2eb178dea648489037ca634"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorQuotientRemovable.ir.sig": {
+          "bytes": 176,
+          "sha256": "a761cc230206d9732d11bdd973f5654f6d96785507731a6626c018a071921c0e"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorQuotientRemovable.olean": {
+          "bytes": 31568,
+          "sha256": "8008acc2ee161056fa0c99a12f85f6f590762bfd8d596487e6af4365044e477b"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorQuotientRemovable.olean.private": {
+          "bytes": 201888,
+          "sha256": "1fc8e85b4101e625813be827def9b835b5bf15eb9c418275e997db42bb0783a7"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorQuotientRemovable.olean.server": {
+          "bytes": 4552,
+          "sha256": "e4d492ecd65f6d849bf6745c4f054d7250b397be456ac2510a0be43d963c34d5"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorUnits": {
+      "imports": [
+        "Init",
+        "Init",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorIndex",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.WeierstrassFactor"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorUnits.ir": {
+          "bytes": 1936,
+          "sha256": "e991463473e58656a331cee1a8b58221be629257a0458343d436f7ea1aa6fbde"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorUnits.ir.sig": {
+          "bytes": 176,
+          "sha256": "8d07ba259cbdb4656b6433fd64c852b61d56516a2e0c0defad83b8d4e6b71bcf"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorUnits.olean": {
+          "bytes": 17104,
+          "sha256": "f3831e94179396c389309e661abd2a9a08554a6ddac9638bdcf9f93606e540d7"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorUnits.olean.private": {
+          "bytes": 26664,
+          "sha256": "85bc0b55b20274f0203ccfa36d28623e2854cfd4ec3444e2abf33140f0f890d3"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/DivisorUnits.olean.server": {
+          "bytes": 1808,
+          "sha256": "7d250f7eee0d1812fce36d2391b214fc905375e33e6c81a28f3773b09fba8745"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.ExpPoly": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib.Analysis.Complex.HasPrimitives",
+        "Mathlib.Analysis.Complex.Liouville",
+        "Mathlib.Analysis.Complex.TaylorSeries",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.Calculus.IteratedDeriv.Defs",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.BorelCaratheodory"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ExpPoly.ir": {
+          "bytes": 2784,
+          "sha256": "aa2662c41760578c1a0bcb524f10ca23ecdd2b53243a7d29af401797bbda40f4"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ExpPoly.ir.sig": {
+          "bytes": 176,
+          "sha256": "375b1377886967bd29ec9515054ce582f5650ed947e7d73b02ebb523b1ae1af4"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ExpPoly.olean": {
+          "bytes": 17720,
+          "sha256": "da19156fcc407e3016e77f8ad5ce1dbb7318323a7eaccd0784cc60e09c5257fa"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ExpPoly.olean.private": {
+          "bytes": 642352,
+          "sha256": "6d7f9e5c5a3ce405d613cceb2cca82e0f17d59a259da63b52c4ebd21c6363a9d"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ExpPoly.olean.server": {
+          "bytes": 2008,
+          "sha256": "caabacb9a41362158c5f0ca3bd32325dba061fb51ee67b6cb7f14bd1ce694be1"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.ExpPoly.Growth": {
+      "imports": [
+        "Init",
+        "Init",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.ExpPoly",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Log.ExpGrowth"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ExpPoly/Growth.ir": {
+          "bytes": 2080,
+          "sha256": "5d3bd84c629779ef3ba1dbd394392c2cf64533778f8bfdc613a7a61664143bb6"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ExpPoly/Growth.ir.sig": {
+          "bytes": 176,
+          "sha256": "1bcd872b11b9f77da81e66be9064f7f24872ad2a2505a76a06de60e6b17676f7"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ExpPoly/Growth.olean": {
+          "bytes": 12792,
+          "sha256": "dd2e0248f55ac94d984a7d655fad735c0dd36633c9d6da86913eab08b14aeb76"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ExpPoly/Growth.olean.private": {
+          "bytes": 504192,
+          "sha256": "5ea9d5eeb24933762c53df3e92b30988052a1592e2c55875c6e8e6ee2005c4e1"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ExpPoly/Growth.olean.server": {
+          "bytes": 4080,
+          "sha256": "a2d76ebe16b110237947ce3e3096bc4a97aebeaea4a44a802f0c9585dfc0e22d"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.HadamardFactorization": {
+      "imports": [
+        "Init",
+        "Init",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.Divisor",
+        "Mathlib.Analysis.Convex.Contractible",
+        "Mathlib.Analysis.Meromorphic.NormalForm",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Topology.MetricSpace.Annulus"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization.ir": {
+          "bytes": 2512,
+          "sha256": "473c73395a3af2aa930fe44dc747941b32591ea98d4d5b976d8cdbdee2a61889"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization.ir.sig": {
+          "bytes": 176,
+          "sha256": "58a363d21178ecac760b38d3f4f6d4ef9c9c00c0d393faa68753a2e2745ffc2d"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization.olean": {
+          "bytes": 39944,
+          "sha256": "6dd3727bcb57b7b58bdf0d25ebf728e239b3fe35aaf7eda6c025384652d3a788"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization.olean.private": {
+          "bytes": 280408,
+          "sha256": "7f408533acc4e007e7078e9163e1721617c138050555e3b7f0fe95939516bcce"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization.olean.server": {
+          "bytes": 6560,
+          "sha256": "a7a593dca3b211a58b4eb6cbdc0fb1c0536ce64b11699af875b70f00a6ef55ad"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.HadamardFactorization.Growth": {
+      "imports": [
+        "Init",
+        "Init",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.HadamardFactorization.Summability",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Log.ExpGrowth",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.AbsMax",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorConvergence",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.CartanBound",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.CartanInverseFactorBound",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.CartanMajorantBound",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.CartanProductBound",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.ExpPoly.Growth"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization/Growth.ir": {
+          "bytes": 3056,
+          "sha256": "22aecfa41a8b7436de871e0dd86745461722792515e8cf43a362c1345eded0b0"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization/Growth.ir.sig": {
+          "bytes": 176,
+          "sha256": "ba87e7a11d3acbe3e420f4a49ab225ca8f19929fa6403c81f43befdbc5edc205"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization/Growth.olean": {
+          "bytes": 53632,
+          "sha256": "3f141010e569e88dcd6d06ad7dbcecdc501c304d8c2f0f0e7bd1fa094782ef01"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization/Growth.olean.private": {
+          "bytes": 489552,
+          "sha256": "c5a33edbf527b4a346b839d21a4a39e560f653b0ce7868288c5c2ad4f6918af0"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization/Growth.olean.server": {
+          "bytes": 4896,
+          "sha256": "f4cbfda2b8c78b3cb6d7a37e935712fbbdd9c2ae882ce00e98da3d28084ca47d"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.HadamardFactorization.Order": {
+      "imports": [
+        "Init",
+        "Init",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.HadamardFactorization.Growth"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization/Order.ir": {
+          "bytes": 1896,
+          "sha256": "92800ccf5eda9eb05367f0e6d555d15a58583cdd2bccd8a2784b44bdb6473f76"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization/Order.ir.sig": {
+          "bytes": 176,
+          "sha256": "d7f3f6e7bd5172ba276541e49606829f93ab7a00e66c78350b57f66aecc3a9d9"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization/Order.olean": {
+          "bytes": 49016,
+          "sha256": "b74743d674690d7579deedfaa8f40fb36adb783e310ec5141a3e5902e1996afd"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization/Order.olean.private": {
+          "bytes": 218968,
+          "sha256": "3c0f0b0c4cf6ddea6722816e967e7f9bdb92ac23219f50896b005e57353128e8"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization/Order.olean.server": {
+          "bytes": 8816,
+          "sha256": "38efa6ae44510e5e56380bfe4689c40c664d87ab13af7cc8fc75a9bcd0d7afa4"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.HadamardFactorization.Summability": {
+      "imports": [
+        "Init",
+        "Init",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.HadamardFactorization",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Growth",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Meromorphic.DivisorHolomorphic",
+        "Mathlib.Analysis.Meromorphic.TrailingCoefficient",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Log.Dyadic",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Log.PosLog",
+        "Mathlib.Analysis.SpecialFunctions.Log.Summable"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization/Summability.ir": {
+          "bytes": 3056,
+          "sha256": "d03bee43d7d28fa1e1d024f877b3b211f04499b4989d0f7bfc2f30d4929209fe"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization/Summability.ir.sig": {
+          "bytes": 176,
+          "sha256": "a93472da436f989bbca30f3d1b71874bc32b99c1b7c359f3e82a1bbc7553bce9"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization/Summability.olean": {
+          "bytes": 57256,
+          "sha256": "52ccc7c4081dec7cc742187216f58f7eb1d858f0b951136c90538e3fedd6e477"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization/Summability.olean.private": {
+          "bytes": 348176,
+          "sha256": "ae19d8d80faac7cc9f4c316d2e0acd1b61b55c17236d91759430ce3fc1985c99"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization/Summability.olean.server": {
+          "bytes": 7096,
+          "sha256": "efab15875e78e7e1c19e8182cbc72befbed1e21135a4da22137bed5d2a20a81d"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.LocallyUniformLimit": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib.Analysis.Complex.LocallyUniformLimit"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/LocallyUniformLimit.ir": {
+          "bytes": 1592,
+          "sha256": "51deb41fcda9fb4be4352dd06ff9e11443d0d98d43188f6b7ea28fa09d8028dc"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/LocallyUniformLimit.ir.sig": {
+          "bytes": 176,
+          "sha256": "86bdb0a64dd91514424ee9d742a0d5301894782ff25920cac9c23f83c1e12c04"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/LocallyUniformLimit.olean": {
+          "bytes": 10040,
+          "sha256": "8f0847ef7948e464d0103ff6db77362ab87404ee858ecca6bf10001a69be3bed"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/LocallyUniformLimit.olean.private": {
+          "bytes": 72304,
+          "sha256": "be4c4862882aa1c85f8a1c6ccdbc0d1015bbb17f332e1c900046905d5080af8c"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/LocallyUniformLimit.olean.server": {
+          "bytes": 1600,
+          "sha256": "eb6ce37112e8e8e327d4a29510ccd6814eefd7f4ed4c7979183fd7541397755a"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.Norm": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib.Analysis.Complex.Norm"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/Norm.ir": {
+          "bytes": 1576,
+          "sha256": "107c2508966bbe6088b6c9b55823e3b38d0283383e20aa83753072ffd55a3ab3"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/Norm.ir.sig": {
+          "bytes": 176,
+          "sha256": "8eff1ec096dc5f4f90c6947cb684fc2e66d9aba7fe9e96516a6115fe0408c71b"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/Norm.olean": {
+          "bytes": 15088,
+          "sha256": "90a0f492046cdc3660f9ed288cb61bd92d2c4434cbaba4a1e4fdbde623b4233e"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/Norm.olean.private": {
+          "bytes": 89344,
+          "sha256": "04b8f81936402a87a943bcd29b64b98e65aeed997e21a940c932dba4e774c9f7"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/Norm.olean.server": {
+          "bytes": 3528,
+          "sha256": "98fc51bdbc888ffab99b58f02628a5e72a5847347e8f943cdc9b1a9946a0c6b3"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Basic": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib.Analysis.Complex.CauchyIntegral",
+        "Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Basic"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ValueDistribution/LogCounting/Basic.ir": {
+          "bytes": 1856,
+          "sha256": "22bd950b65b4e5a626c508076fe24cc9e1c1d51542856f410ef58a2c8fce2607"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ValueDistribution/LogCounting/Basic.ir.sig": {
+          "bytes": 176,
+          "sha256": "d9a79714b66a1f91fb67f024d6dd424fc2305e967944709c36ed013bbbd5405a"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ValueDistribution/LogCounting/Basic.olean": {
+          "bytes": 59760,
+          "sha256": "fc2f017f75bf31651a7b8d8f3e443391c08bb5d2d5a39274d7004d950d413459"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ValueDistribution/LogCounting/Basic.olean.private": {
+          "bytes": 96240,
+          "sha256": "3efe123bbbc63e7f85105b4f69f313a11633a27ad210933270f4c7ef1e0bbfc6"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ValueDistribution/LogCounting/Basic.olean.server": {
+          "bytes": 4136,
+          "sha256": "b30f1aa4660be88c3ce17100a6ac9f6a5e9a23c4d6aaeb7f7676b235bdbb8919"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Growth": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib.Analysis.Complex.CauchyIntegral",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Integrability.Log",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Log.ExpGrowth",
+        "Mathlib.MeasureTheory.Integral.CircleAverage"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ValueDistribution/LogCounting/Growth.ir": {
+          "bytes": 2904,
+          "sha256": "7a573c15d90b2ee428f60b196d874394f7c0201b6d157c1f917b719297e76386"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ValueDistribution/LogCounting/Growth.ir.sig": {
+          "bytes": 176,
+          "sha256": "840130c20f20318eb0878a52847c9897f8d53c31a79a8904465a58872e14877d"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ValueDistribution/LogCounting/Growth.olean": {
+          "bytes": 39584,
+          "sha256": "164ab29a5908113d914859b9e4bd410a5766a2d0f98323dde93379eece782d43"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ValueDistribution/LogCounting/Growth.olean.private": {
+          "bytes": 317072,
+          "sha256": "3f4327416d3acfbbdcd275f0aa4026698cdc46ce18d4f83b0cca0a5584deb879"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/ValueDistribution/LogCounting/Growth.olean.server": {
+          "bytes": 2712,
+          "sha256": "934634122083e5fb58fa4a7868d93293e7f370ba05db591f043a739241ec4288"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.WeierstrassFactor": {
+      "imports": [
+        "Init",
+        "Init",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Complex.LogBounds",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.Norm",
+        "Mathlib.Analysis.Analytic.Order",
+        "Mathlib.Analysis.Complex.CauchyIntegral",
+        "Mathlib.Analysis.Normed.Group.Bounded",
+        "Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/WeierstrassFactor.ir": {
+          "bytes": 3016,
+          "sha256": "9e9c9fcf219ace33468597745f2c2812bfee767c85e2aca9731fa78c027965d2"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/WeierstrassFactor.ir.sig": {
+          "bytes": 176,
+          "sha256": "fb5f7f718bac2782ab2bec359b2ac53c14f82f6a36657c46dd516ef7e7724993"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/WeierstrassFactor.olean": {
+          "bytes": 60008,
+          "sha256": "c507d5e827e35f832781f332a8972f8d661e3b1e612ffb735b204d691fceedd0"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/WeierstrassFactor.olean.private": {
+          "bytes": 498016,
+          "sha256": "8a6d74ca3ff4e2d733949c26a5f23568ba4ca7edcadd60a606cd52f49ef35b86"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/WeierstrassFactor.olean.server": {
+          "bytes": 11640,
+          "sha256": "b5f8cff49fffc491657eb21608a0c44e8eb7903d5060ed76a6853cd29fdd6b34"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Meromorphic.DivisorHolomorphic": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib.Analysis.Complex.CauchyIntegral",
+        "Mathlib.Analysis.Meromorphic.Divisor"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Meromorphic/DivisorHolomorphic.ir": {
+          "bytes": 1768,
+          "sha256": "fcfb2cf88abf294b2df02c7121542a55bc6902816fbf46e6e225439956f2ac38"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Meromorphic/DivisorHolomorphic.ir.sig": {
+          "bytes": 176,
+          "sha256": "4a2e56d45d25aa3e4df78fff938587b721e350998607deeb383a94d8a2a941b3"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Meromorphic/DivisorHolomorphic.olean": {
+          "bytes": 14464,
+          "sha256": "4ee5170b1830b2bed914786ba8eee63655da21649a9e9ca40e5c039167bbc10e"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Meromorphic/DivisorHolomorphic.olean.private": {
+          "bytes": 3448,
+          "sha256": "26b19c68a60c65c63eeba23dd61f14b6a0fe4d9733240a083c8a79246da704c3"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Meromorphic/DivisorHolomorphic.olean.server": {
+          "bytes": 1624,
+          "sha256": "d05ba557c5a77fa8f3fc1685bd0dca8d98ca13dd5b6e06478e4662df6678df3b"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.Meromorphic.DivisorSupport": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib.Analysis.Meromorphic.Divisor",
+        "Mathlib.Data.Set.Countable",
+        "Mathlib.Data.Set.Finite.Basic",
+        "Mathlib.Topology.Compactness.Compact",
+        "Mathlib.Topology.Compactness.Lindelof"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Meromorphic/DivisorSupport.ir": {
+          "bytes": 2392,
+          "sha256": "07227f19b0954542199e71c9b049aec32d7d0f9337ee9acda785a22ba62e19d8"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Meromorphic/DivisorSupport.ir.sig": {
+          "bytes": 176,
+          "sha256": "da203c43d6a487e82490084908a4b199cd79c2bea2a07159dc8504f36e7ab1d9"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Meromorphic/DivisorSupport.olean": {
+          "bytes": 28008,
+          "sha256": "d61b13afed53620230f14c79a6cf7c7cec9dec9f2d970b0d611da227cdb02418"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Meromorphic/DivisorSupport.olean.private": {
+          "bytes": 94280,
+          "sha256": "9c0d643b78bd6967c298380bf7507445c02eafca63b830c0121bc8c7ed426d36"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/Meromorphic/DivisorSupport.olean.server": {
+          "bytes": 3672,
+          "sha256": "5aab576e40ccbda08e60d4e722f838ae3500b5fc48f588ec5b8111b245d62753"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Complex.LogBounds": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib.Analysis.SpecialFunctions.Complex.LogBounds"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Complex/LogBounds.ir": {
+          "bytes": 1672,
+          "sha256": "828b4b168ae7b981a14966f181a7a99435dc063e5ca3596243070c9b3e27a0ae"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Complex/LogBounds.ir.sig": {
+          "bytes": 176,
+          "sha256": "0544b5bacf24afa067289aaff9865836c7701aae0b558c7d93c35b747140a4a1"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Complex/LogBounds.olean": {
+          "bytes": 39264,
+          "sha256": "2568be61a739c5ee14545f7e0e77081dd00d37b6ca044fda8aff8c87adc1f86c"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Complex/LogBounds.olean.private": {
+          "bytes": 446472,
+          "sha256": "57ba43e1b4b4696389637d30b6c1defa8a5b1823158fcd8a3ad1580820d35e3d"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Complex/LogBounds.olean.server": {
+          "bytes": 6576,
+          "sha256": "6d4f68bcbbccb8cf2f2f3d7fe3b237f8a996da5679b1bc9f05eeb65e04633949"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Exp": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib.Analysis.SpecialFunctions.Exp"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Exp.ir": {
+          "bytes": 1592,
+          "sha256": "0c15512f8bb3c88866937f41402dd199fd90ce611f7e539a0daf3ca781666c3c"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Exp.ir.sig": {
+          "bytes": 176,
+          "sha256": "3a9945c5129fbc04eba3c4e42a7d45a86d2a3cdb16bbca284a5e5f8addb3241b"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Exp.olean": {
+          "bytes": 11184,
+          "sha256": "692159192ed62c08ea48f66854fd7ef0e47fb2f255e1b2b1579ff2401fea0f07"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Exp.olean.private": {
+          "bytes": 78080,
+          "sha256": "33eb24c8084346ed57e39a64090f96f52520aa53cee9aa8498a38d5696f83bcd"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Exp.olean.server": {
+          "bytes": 2208,
+          "sha256": "b277060d800cf86a43f1d3bfdd8186cba038fab8c093338ac6c28c2eebd03290"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Log.Dyadic": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib.Analysis.SpecialFunctions.Log.Base",
+        "Mathlib.Topology.Algebra.InfiniteSum.Order"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Log/Dyadic.ir": {
+          "bytes": 2000,
+          "sha256": "8a9828c10ee91545e9a94ace305e327a54b5fd29aa7b111c9fded928d7bfc974"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Log/Dyadic.ir.sig": {
+          "bytes": 176,
+          "sha256": "67d3b18aa8b2e1fe48f345c7b312ba2e8eb348d2e99f26cf151cd8e7e8852d8f"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Log/Dyadic.olean": {
+          "bytes": 36416,
+          "sha256": "4358277a888f4498caed8ed89fd350f5076111a1d048fb237548e1f8b88d2269"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Log/Dyadic.olean.private": {
+          "bytes": 352736,
+          "sha256": "ded78190767423f9cff8b1a9be390e3f44258b63c3b3a302f887b3a2898cbb91"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Log/Dyadic.olean.server": {
+          "bytes": 6056,
+          "sha256": "1cdda5986d2cf9027e8a7702a2ff98eb9f3a9cfbf74e6736ca076e7d3fc76041"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Log.ExpGrowth": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib.Algebra.Order.Floor.Semiring",
+        "Mathlib.Analysis.Complex.Basic",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Log.PosLog",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Exp"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Log/ExpGrowth.ir": {
+          "bytes": 2776,
+          "sha256": "76825b5bbb685234405c58abb2a3db4a20975ea58e3a312a8a794dab04a1c41a"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Log/ExpGrowth.ir.sig": {
+          "bytes": 176,
+          "sha256": "51f7874ad9c00cea68bdcd949261fb80204faab0c2454b8cbc54ac29e84c62e1"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Log/ExpGrowth.olean": {
+          "bytes": 39416,
+          "sha256": "311b8655411d1f7c885f8bc67d9336b2d370f0ca6a248eea516d946695c4d135"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Log/ExpGrowth.olean.private": {
+          "bytes": 304136,
+          "sha256": "5c913ff230e6393777437f1f95409e12f982e5896d35afa43ce5a1d075fc0c79"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Log/ExpGrowth.olean.server": {
+          "bytes": 6504,
+          "sha256": "376f1f485c895fb66017296d5e13c80d7dae871648c4be70bc2a43e5ebfd2636"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Analysis.SpecialFunctions.Log.PosLog": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib.Analysis.SpecialFunctions.Log.PosLog"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Log/PosLog.ir": {
+          "bytes": 1664,
+          "sha256": "01b783532bc4fa31b0248d1de4858bab0086498636d1c147a5df25a60e84e9e0"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Log/PosLog.ir.sig": {
+          "bytes": 176,
+          "sha256": "4880637125e92c5f91fc2f114de3b76300fe19564bcd217a38584eb777d34d49"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Log/PosLog.olean": {
+          "bytes": 10168,
+          "sha256": "39dfdf68339ab7d513390ca4ae8231068b578462b946b483a7b842027987c7a6"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Log/PosLog.olean.private": {
+          "bytes": 99992,
+          "sha256": "9338a7a61bf6fce1a34df0e274e80d2fe5f3a96a0c46be7414ded9acebf07145"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Log/PosLog.olean.server": {
+          "bytes": 2568,
+          "sha256": "30af0122f54400d0bebf66e7b0f1b4cff8d6c1a35ab2ba27b2368ce214659866"
+        }
+      }
+    },
+    "Vendor.PNT.PrimeNumberTheoremAnd.Mathlib.Topology.MetricSpace.Annulus": {
+      "imports": [
+        "Init",
+        "Init",
+        "Mathlib.Order.SuccPred.Nat",
+        "Mathlib.Order.Interval.Set.LinearOrder",
+        "Mathlib.Order.SuccPred.IntervalSucc",
+        "Mathlib.Topology.MetricSpace.Basic"
+      ],
+      "parts": {
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Topology/MetricSpace/Annulus.ir": {
+          "bytes": 10792,
+          "sha256": "508090a034ae5f5b4f13aaf1078d8d262148289880808dca23442b5ecf20716f"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Topology/MetricSpace/Annulus.ir.sig": {
+          "bytes": 176,
+          "sha256": "7b6e86311bd8c63c0e9d3c20eaaa669a0746a2090461cf4d7d97e43f3df5e0ef"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Topology/MetricSpace/Annulus.olean": {
+          "bytes": 122032,
+          "sha256": "74a3a542b0f9290c1631a6d25c05d30aeda4dcc7f2dd9c50488946f278b40c63"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Topology/MetricSpace/Annulus.olean.private": {
+          "bytes": 172824,
+          "sha256": "a980c052290cc75b0614cc21be0f7c54dc264a2f795cae526e3c97750f1d8fb1"
+        },
+        "Vendor/PNT/PrimeNumberTheoremAnd/Mathlib/Topology/MetricSpace/Annulus.olean.server": {
+          "bytes": 20488,
+          "sha256": "1e67492710600fd89086f75bce2261098bc63c92f03813d3c67d19951d3ec56b"
+        }
+      }
+    }
+  },
+  "root": "LLS"
+}

@@ -1,0 +1,20 @@
+con-ron: reading /srv/fm06-applications/applications.ndjson
+con-ron: parse done: 1758829 fold records — the file's 1758829, 0 built-in prelude records synthesised; store 1073361329 expression, 22466 level, 14991306 name nodes t=375.205s (parse 375.205s)
+con-ron: checking: 1758829 declarations on 4 workers t=375.205s
+con-ron: check 5000 (0%) t=375.345s
+con-ron: check 10000 (0%) t=375.494s
+con-ron: check 15000 (0%) t=375.653s
+con-ron: check 20000 (1%) t=375.837s
+con-ron: check 25000 (1%) t=376.085s
+con-ron: check 30000 (1%) t=376.345s
+con-ron: check 35000 (1%) t=376.615s
+con-ron: check 40000 (2%) t=377.036s
+con-ron: check 45000 (2%) t=377.500s
+con-ron: check 50000 (2%) t=377.897s
+con-ron: check 55000 (3%) t=378.420s
+con-ron: check 60000 (3%) t=378.783s
+con-ron: check 65000 (3%) t=379.361s
+con-ron: check 70000 (3%) t=380.082s
+con-ron: check failed at fold position 72942 t=380.687s (check 5.482s)
+con-ron: done: parse 375.205s, check 5.482s, 4 workers t=380.687s
+con-ron: declined: non-standard axiom (LLS.chunk2_ok_0._native.native_decide.ax_1_1), apparently added by the `native_decide` tactic; con-leche does not support such axioms at the moment [at axiom LLS.chunk2_ok_0._native.native_decide.ax_1_1, fold position 72942] (--verified) t=380.696s

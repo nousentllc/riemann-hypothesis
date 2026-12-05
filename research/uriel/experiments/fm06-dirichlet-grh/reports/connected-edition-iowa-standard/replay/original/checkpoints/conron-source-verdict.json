@@ -1,0 +1,52 @@
+{
+  "time_unix": 1796343780.248264,
+  "value": {
+    "accepted": true,
+    "argv": [
+      "/srv/fm06/conron-source-build/target/release/con-ron",
+      "--verified",
+      "--jobs=2",
+      "provider.ndjson"
+    ],
+    "binary_sha256": "0e1c67897098eba513f88b16305e24dfd64b35693e7a880f6a2d90c3006cc41b",
+    "checker_disposition": "accepted",
+    "checker_finished_unix": 1796343724.534361,
+    "commit": "3f22699b8fd370f97fa9a784f7df7c5decf8e100",
+    "declarations": 1483048,
+    "diagnostic_stderr_tail": "",
+    "diagnostic_stdout_tail": "con-ron: accepted 1483048 declarations (--verified)\n",
+    "exit": 0,
+    "measurement": {
+      "all_samples_max_fds": 4,
+      "argv": [
+        "/srv/fm06/conron-source-build/target/release/con-ron",
+        "--verified",
+        "--jobs=2",
+        "provider.ndjson"
+      ],
+      "denied_fd_samples": 3,
+      "disk_free_end": 90642079744,
+      "disk_free_min": 90640564224,
+      "disk_free_start": 90670170112,
+      "exit": 0,
+      "fd_sampling_permission_denied": true,
+      "map_samples": 0,
+      "max_rss_bytes": 44956512256,
+      "peak_sampled_maps": null,
+      "readable_fd_samples": 17370,
+      "sampled_process_fds": 4,
+      "system_seconds": 81.015853,
+      "user_seconds": 7998.472379,
+      "wall_seconds": 4347.325
+    },
+    "postcheck_digest_seconds": 55.713,
+    "sha256": "d9fe9955551735cbfc294f37e44350cedc26b142e44609aa9fff56622bbe2d88",
+    "started_unix": 1796339377.2087169,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "1b7685325aa9b03d2de600e8f86c7ba712800ba84fc2e1de151a503e3717502f",
+    "stream_bytes": 61614167571,
+    "stream_identity_stable": true,
+    "stream_sha256": "d9fe9955551735cbfc294f37e44350cedc26b142e44609aa9fff56622bbe2d88",
+    "verdict": "con-ron: accepted 1483048 declarations (--verified)"
+  }
+}
