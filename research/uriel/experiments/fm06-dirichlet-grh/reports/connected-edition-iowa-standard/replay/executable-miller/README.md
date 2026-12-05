@@ -18,3 +18,32 @@ The checker driver records the exact binary identities, wall time, user and syst
 The first export attempt used the pinned exporter with another Lean installation still visible on its executable search path. The exporter refused the incompatible Init object before producing a proof stream. The replay driver selects the pinned executable directory and system root before it invokes the exporter. The preserved first-attempt receipt identifies its exit and empty output. Later proof streams have separate identities.
 
 The admitted base corpus includes all base–modulus pairs with odd modulus from 3 through 255 and 63 additional pairs at nine larger moduli. The cutoff corpus records exact rational numerators and denominators. Four cases were selected near an integer using floating point as a discovery aid. The measured results use rational arithmetic throughout. Inputs that exhaust the precision schedule return an explicit unresolved result. This experiment supplies no uniform complexity bound on the number of terms needed to decide a floor.
+
+## Precision limits, executable reference and transition survey
+
+After the first two proof groups have been built, run the following in the same disposable directory.
+
+```sh
+FM06_MODULE=AdaptivePrecision python3 -B check_export.py
+FM06_MODULE=AdaptivePrecision python3 -B edge_tests.py
+FM06_MODULE=AdaptivePrecision python3 -B boundary_survey.py
+python3 -B finite_width_experiment.py
+python3 -B find_gcd_control.py
+python3 -B reference.py cutoff 96685482341217
+python3 -B reference.py base 2047 2
+python3 -B reference.py exact 5455590801
+```
+
+The third export checks the finite-schedule limitation, conditional eventual resolution at a fixed input and the total conservative model under the Bach premise. The Lean reference runs the arithmetic model on individual inputs. The comparison scripts use that reference for deliberate domain and gcd cases and every cutoff transition from 2 through 2^64. At the odd input 96,685,482,341,217 the certified floor is 2,074. The platform floating-point expression gave 2,073. This difference concerns the cutoff and does not establish a wrong primality verdict. The shipped Python program uses exact fractions. The comparative measurements supply finite implementation evidence. The quantified theorems refer to the Lean arithmetic model.
+
+## An exact, terminating alternative in Lean
+
+The independent alternative proves a strict floor gap at every natural input at least two using the analytic approximation lemma for the two roots of an integer quadratic. The resulting unbounded rational doubling search is executable and returns the exact floor. Its Boolean primality characterization still takes the Bach witness bound as a premise. The shipped Python implementation retains its finite cap. No worst-case precision estimate is claimed for the unlimited implementation.
+
+```sh
+FM06_MODULE=UnlimitedCutoff python3 -B check_export.py
+FM06_MODULE=UnlimitedCutoff python3 -B unlimited_comparison.py
+python3 -B highlighted_boundary.py
+```
+
+The comparison uses the previous transition-survey input and output. It also runs the unlimited reference on a complete-decision corpus, comparing with the exact-mode Python adapter and trial division. The highlighted example script records the actual adapter verdict, a small factor, the binary64 value, and exact rational bounds on the distance from 2,074.

@@ -1,0 +1,350 @@
+{
+  "adapter_sha256": "cad4aee8247ec51877e4179a4fac95efb22c72f2d854bd36f17168e7bfd7f09f",
+  "input_sha256": "f7363962e288bb0e9feb8a8ec464d41d5c6b17c5681ada1cee1866209423cc4e",
+  "lean_rows_sha256": "bf04777ec7f1fb6e5338f7b5450a22af2bee735a204f713d70b701d7751a3215",
+  "cases": [
+    {
+      "command": "base 1 1",
+      "label": "modulus one",
+      "expected": "invalid-input",
+      "status": 2
+    },
+    {
+      "command": "base 2 1",
+      "label": "modulus two",
+      "expected": "invalid-input",
+      "status": 2
+    },
+    {
+      "command": "base 12 5",
+      "label": "even modulus",
+      "expected": "invalid-input",
+      "status": 2
+    },
+    {
+      "command": "base -1 1",
+      "label": "negative modulus",
+      "expected": "invalid-input",
+      "status": 2
+    },
+    {
+      "command": "base 9 -1",
+      "label": "negative base",
+      "expected": "invalid-input",
+      "status": 2
+    },
+    {
+      "command": "base 9 0",
+      "label": "zero residue",
+      "expected": "invalid-input",
+      "status": 2
+    },
+    {
+      "command": "base 9 9",
+      "label": "base equals modulus",
+      "expected": "invalid-input",
+      "status": 2
+    },
+    {
+      "command": "base 9 10",
+      "label": "outside plus one",
+      "expected": "invalid-input",
+      "status": 2
+    },
+    {
+      "command": "base 9 17",
+      "label": "outside minus one",
+      "expected": "invalid-input",
+      "status": 2
+    },
+    {
+      "command": "base 9 18",
+      "label": "multiple of modulus",
+      "expected": "invalid-input",
+      "status": 2
+    },
+    {
+      "command": "base 9 1",
+      "label": "unit plus one",
+      "expected": "passes-base",
+      "status": 0
+    },
+    {
+      "command": "base 9 8",
+      "label": "unit minus one",
+      "expected": "passes-base",
+      "status": 0
+    },
+    {
+      "command": "base 5 2",
+      "label": "square reaches minus one at final index",
+      "expected": "passes-base",
+      "status": 0
+    },
+    {
+      "command": "base 9 3",
+      "label": "nonunit repeated prime power",
+      "expected": "compositeness-witness",
+      "status": 0
+    },
+    {
+      "command": "base 15 5",
+      "label": "nonunit proper factor",
+      "expected": "compositeness-witness",
+      "status": 0
+    },
+    {
+      "command": "base 2047 2",
+      "label": "strong liar at two",
+      "expected": "passes-base",
+      "status": 0
+    },
+    {
+      "command": "base 2047 3",
+      "label": "witness at three",
+      "expected": "compositeness-witness",
+      "status": 0
+    },
+    {
+      "command": "base 5455590801 2",
+      "label": "gcd control passes base two",
+      "expected": "passes-base",
+      "status": 0
+    },
+    {
+      "command": "base 5455590801 3",
+      "label": "gcd control rejects base three",
+      "expected": "compositeness-witness",
+      "status": 0
+    },
+    {
+      "command": "exact 0",
+      "label": "below_two",
+      "expected": "not-prime",
+      "status": 0
+    },
+    {
+      "command": "exact 1",
+      "label": "below_two",
+      "expected": "not-prime",
+      "status": 0
+    },
+    {
+      "command": "exact 2",
+      "label": "two",
+      "expected": "prime-under-Bach",
+      "status": 0
+    },
+    {
+      "command": "exact 4",
+      "label": "even",
+      "expected": "not-prime",
+      "status": 0
+    },
+    {
+      "command": "exact 12",
+      "label": "even",
+      "expected": "not-prime",
+      "status": 0
+    },
+    {
+      "command": "exact 3",
+      "label": "conditional_on_witness_bound",
+      "expected": "prime-under-Bach",
+      "status": 0
+    },
+    {
+      "command": "exact 101",
+      "label": "conditional_on_witness_bound",
+      "expected": "prime-under-Bach",
+      "status": 0
+    },
+    {
+      "command": "exact 2047",
+      "label": "strong_witness",
+      "expected": "not-prime",
+      "status": 0
+    },
+    {
+      "command": "exact 5455590801",
+      "label": "gcd",
+      "expected": "not-prime",
+      "status": 0
+    }
+  ],
+  "outer_trace": [
+    {
+      "n": 0,
+      "reason": "below_two",
+      "accept": false,
+      "strong_bases_called": [],
+      "stop_base": null,
+      "factor": null,
+      "cutoff": null
+    },
+    {
+      "n": 1,
+      "reason": "below_two",
+      "accept": false,
+      "strong_bases_called": [],
+      "stop_base": null,
+      "factor": null,
+      "cutoff": null
+    },
+    {
+      "n": 2,
+      "reason": "two",
+      "accept": true,
+      "strong_bases_called": [],
+      "stop_base": null,
+      "factor": null,
+      "cutoff": null
+    },
+    {
+      "n": 4,
+      "reason": "even",
+      "accept": false,
+      "strong_bases_called": [],
+      "stop_base": null,
+      "factor": 2,
+      "cutoff": null
+    },
+    {
+      "n": 12,
+      "reason": "even",
+      "accept": false,
+      "strong_bases_called": [],
+      "stop_base": null,
+      "factor": 2,
+      "cutoff": null
+    },
+    {
+      "n": 3,
+      "reason": "conditional_on_witness_bound",
+      "accept": true,
+      "strong_bases_called": [
+        2
+      ],
+      "stop_base": null,
+      "factor": null,
+      "cutoff": 2
+    },
+    {
+      "n": 101,
+      "reason": "conditional_on_witness_bound",
+      "accept": true,
+      "strong_bases_called": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "stop_base": null,
+      "factor": null,
+      "cutoff": 42
+    },
+    {
+      "n": 2047,
+      "reason": "strong_witness",
+      "accept": false,
+      "strong_bases_called": [
+        2,
+        3
+      ],
+      "stop_base": 3,
+      "factor": null,
+      "cutoff": 116
+    },
+    {
+      "n": 5455590801,
+      "reason": "gcd",
+      "accept": false,
+      "strong_bases_called": [
+        2
+      ],
+      "stop_base": 3,
+      "factor": 3,
+      "cutoff": 1005
+    }
+  ],
+  "cli": [
+    {
+      "command": [
+        "base",
+        "2047",
+        "2"
+      ],
+      "stdout": "passes-base",
+      "exit": 0
+    },
+    {
+      "command": [
+        "base",
+        "9",
+        "9"
+      ],
+      "stdout": "invalid-input",
+      "exit": 2
+    },
+    {
+      "command": [
+        "exact",
+        "5455590801"
+      ],
+      "stdout": "not-prime",
+      "exit": 0
+    },
+    {
+      "command": [
+        "cutoff",
+        "3795237"
+      ],
+      "stdout": "16,459",
+      "exit": 0
+    }
+  ],
+  "invalid_python_types": [
+    "negative integer",
+    "True",
+    "float",
+    "string"
+  ],
+  "match": true
+}

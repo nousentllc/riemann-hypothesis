@@ -1,0 +1,28 @@
+base 1 1	invalid-input	2
+base 2 1	invalid-input	2
+base 12 5	invalid-input	2
+base -1 1	invalid-input	2
+base 9 -1	invalid-input	2
+base 9 0	invalid-input	2
+base 9 9	invalid-input	2
+base 9 10	invalid-input	2
+base 9 17	invalid-input	2
+base 9 18	invalid-input	2
+base 9 1	passes-base	0
+base 9 8	passes-base	0
+base 5 2	passes-base	0
+base 9 3	compositeness-witness	0
+base 15 5	compositeness-witness	0
+base 2047 2	passes-base	0
+base 2047 3	compositeness-witness	0
+base 5455590801 2	passes-base	0
+base 5455590801 3	compositeness-witness	0
+exact 0	not-prime	0
+exact 1	not-prime	0
+exact 2	prime-under-Bach	0
+exact 4	not-prime	0
+exact 12	not-prime	0
+exact 3	prime-under-Bach	0
+exact 101	prime-under-Bach	0
+exact 2047	not-prime	0
+exact 5455590801	not-prime	0

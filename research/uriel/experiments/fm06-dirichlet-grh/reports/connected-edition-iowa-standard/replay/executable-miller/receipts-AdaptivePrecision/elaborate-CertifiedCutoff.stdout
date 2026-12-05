@@ -1,0 +1,4 @@
+'FM06.millerWithCutoff_iff_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.exactCutoff_iff_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.exactCutoff_iff_prime (h : Miller.BachSubgroupBound 2) (n : ℕ) :
+  millerWithCutoff n ⌊2 * Real.log ↑n ^ 2⌋₊ = true ↔ Nat.Prime n

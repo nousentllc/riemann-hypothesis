@@ -1,10 +1,10 @@
 # The Finite Proof and the Open Premise, on-demand Iowa edition
 
-Source-built con-ron accepted all 1,758,793 declarations in the two-root Bach and Miller proof. The entire stream contains exactly the three standard axioms. The Mac reconstructed the complete stream with the same SHA-256. Stock Lean was running at 2026-12-05T06:13:18.854861+00:00. The VM and disk were active at this checkpoint.
+Source-built con-ron accepted all 1,758,793 declarations in the two-root Bach and Miller proof. The entire stream contains exactly the three standard axioms. The Mac reconstructed the complete stream with the same SHA-256. Stock Lean was running at 2026-12-05T06:42:51.504177+00:00. The VM and disk were active at this checkpoint.
 
 The operator stopped stock Lean after sustained paging and before a kernel verdict, then reassigned the same VM to the Bach and Miller applications. Chapter 11 connects the preserved provider, the stock Linux replay, and the separate Bach and Miller application experiment. Chapters 9 and 10 document the earlier concurrent and preempted runs.
 
-Chapter 12 checks the arithmetic of the exact-mode Miller adapter, from rational rounding to repeated squaring. Both export checkers accepted the two local model exports. [Sources, results and replay instructions](replay/executable-miller/README.md)
+Chapters 12 and 13 connect the Miller loop to its executable Lean reference. At the odd input 96,685,482,341,217 the floating-point cutoff would omit base 2,074. The shipped Python adapter and Lean reference return 2,074. All 3,935 integer cutoff levels through 2^64 were bracketed, and both proof kernels accepted the finite-precision results. Chapter 14 constructs a separate terminating exact-cutoff reference and proves its output for every input at least two. [Sources, results and replay instructions](replay/executable-miller/README.md)
 
 [Technical report](FM06-The-Finite-Proof-and-the-Open-Premise.pdf) · [Editable LuaLaTeX source](FM06-The-Finite-Proof-and-the-Open-Premise.tex) · [Reproducibility archive](FM06-On-Demand-Iowa-Reproducibility.zip) · [Provider evidence](replay/provider-result.json) · [Measurements](replay/on-demand-observations.csv)
 

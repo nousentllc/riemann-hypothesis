@@ -23,7 +23,19 @@ CLOSURE = ["FM06.SquareLoop.withBound_eq", "FM06.SquareLoop.withBound_iff_prime"
            "FM06.LogInterval.enclosure", "FM06.LogInterval.endpoints_spec",
            "FM06.LogInterval.candidate_sound", "FM06.LogInterval.seriesState_spec",
            "FM06.LogInterval.search_sound", "FM06.LogInterval.exactMode_sound"]
-ROOTS = CLOSURE if MODULE=="AdapterClosure" else ["FM06.SquareLoop." + n for n in TARGETS[MODULE]]
+PRECISION = ["FM06.LogInterval."+n for n in ("endpoint_width","coeff_bound","default_width",
+    "fixed_schedule_unresolved","exactMode_unresolved","conservativeMode_iff_prime",
+    "remainder_tendsto","endpoints_tendsto","eventually_resolves")]
+UNLIMITED = ["FM06.LogGap."+name for name in ("floor_lt","eventually_resolves_all","resolves_on_doubling",
+    "minimal_precision","unlimitedCutoff_spec","unlimitedMiller_iff_prime")]
+if MODULE=="UnlimitedCutoff":
+    ROOTS=UNLIMITED
+elif MODULE=="AdaptivePrecision":
+    ROOTS=PRECISION
+elif MODULE=="AdapterClosure":
+    ROOTS=CLOSURE
+else:
+    ROOTS=["FM06.SquareLoop."+n for n in TARGETS[MODULE]]
 LIBS = [WORK, LLS / ".lake/build/lib/lean"]
 LIBS += [p / ".lake/build/lib/lean" for p in sorted((LLS / ".lake/packages").iterdir())]
 ENV = dict(os.environ, PATH=str(LEAN_BIN)+os.pathsep+os.environ["PATH"], LEAN_SYSROOT=str(LEAN_BIN.parent), LEAN_PATH=os.pathsep.join(map(str, LIBS)), LEAN_NUM_THREADS="1")
@@ -100,8 +112,14 @@ def main():
     if shutil.disk_usage(PRIVATE).free<8*2**30:
         raise ValueError("Insufficient local disk for the bounded export")
     modules=["SquareLoop"] if MODULE=="SquareLoop" else ["SquareLoop","PythonBase"]
-    if MODULE=="AdapterClosure":
+    if MODULE in ("AdapterClosure","AdaptivePrecision","UnlimitedCutoff"):
         modules+=["CertifiedCutoff","SuppliedBound","LogInterval","ExactFloor","AdapterClosure"]
+    if MODULE in ("AdaptivePrecision","UnlimitedCutoff"):
+        modules+=["FinitePrecision","AdaptivePrecision"]
+    if MODULE=="AdaptivePrecision":
+        modules+=["ReferenceInterface"]
+    if MODULE=="UnlimitedCutoff":
+        modules+=["LogGap","UnlimitedCutoff","UnlimitedReference"]
     record("platform",dict(system=platform.system(),architecture=platform.machine(),python=platform.python_version(),
         lean=subprocess.check_output([LEAN_BIN/"lean","--version"],text=True).strip(),
         sources={n+".lean":digest(WORK/(n+".lean")) for n in modules}))
