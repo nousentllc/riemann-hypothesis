@@ -1,0 +1,156 @@
+{
+  "edition": "FM-06 cutoff and paging review edition, 5 December 2026",
+  "status": "Local author review",
+  "pdf": {
+    "filename": "FM06-The-Finite-Proof-and-the-Open-Premise-Cutoff-and-Paging.pdf",
+    "bytes": 1008033,
+    "sha256": "69f5418176569eeea8e487ebb64a7e6ced822938017b7037cd7d024cf28ff040"
+  },
+  "tex": {
+    "filename": "FM06-The-Finite-Proof-and-the-Open-Premise-Cutoff-and-Paging.tex",
+    "bytes": 473270,
+    "sha256": "07b9eedb79e8ed0a7259655f9de9e33c967c9284290ee59ab967bbaaee7f4a0f"
+  },
+  "zip": {
+    "filename": "FM06-Cutoff-and-Paging-Reproducibility.zip",
+    "bytes": 1674778,
+    "sha256": "0d07498fa349137dde4d7416a67db19f1d3e6a0a0e07416db483ccae54b5d7be"
+  },
+  "zip_member_count": 90,
+  "manifest_entries": 89,
+  "pages": 160,
+  "numbered_chapters": 17,
+  "technical_appendices": 1,
+  "legacy_files_verified": {
+    "deposited_pdf": "fdd330ae064d9f62e411f5402a6e152169c42574c17a495abf79a3c90dab0e9a",
+    "deposited_tex": "cdb4a64580dbeeb68aaa90df7beb7c65fa44a3360f644bb12d7e5ac9368e6012",
+    "deposited_zip": "d2c26b067623c6ff0b5c2623e282d9f09fc00e1cebde474c8f0d799a7a8f880a",
+    "local_historical_pdf": "038efdce717f1a748bef5b99221bc60871f990c291086877e457afc40fc2b146",
+    "local_historical_tex": "79ec56bbee406c1dc1727c11219548642711ac06b8b5faeaee792040b536514a",
+    "previous_review_pdf": "0eca55bd6b3b8c4ae56b339f7ad65f1204ce18eba04ebe795d799861c5da09fd",
+    "previous_review_tex": "cf30a56f473b2c9619f527268d07ce4a54959d2f65345d4230909797189aa16f",
+    "previous_review_zip": "422ad1d5c3efc5b93a57c5577340ac82751eab052efa9b8c0bce97b2c3dbdca3"
+  },
+  "verified_public_urls": 122,
+  "pdf_hyperlink_targets": 97,
+  "internal_destinations_checked": 138,
+  "named_destinations": 460,
+  "all_original_labels_preserved": true,
+  "receipt_source_commit": "e6e55f29e46ad42bc6a61d632184b71f22ecfc92",
+  "large_proofs_replayed_in_this_revision": false,
+  "verified_git_evidence_files": 33,
+  "chapter_locations": {
+    "sec:paging-window": {
+      "printed_page": 108,
+      "pdf_page": 114
+    },
+    "sec:binary64-count": {
+      "printed_page": 122,
+      "pdf_page": 128
+    },
+    "tab:binary64-pair": {
+      "printed_page": 123,
+      "pdf_page": 129
+    }
+  },
+  "freshly_extracted_archive_checks": {
+    "verified_manifest_entries": 89,
+    "analyses": {
+      "cutoffs_and_fallbacks": "matches archived numeric fields",
+      "iowa_memory": "matches archived numeric fields",
+      "binary64_integer_check": {
+        "levels_checked": 3935,
+        "nonempty_intervals": 1748,
+        "misfloored_integer_inputs": 4185541,
+        "misfloored_odd_inputs": 2092750,
+        "upper_endpoint": 18446744073709551616,
+        "series_terms": 64,
+        "scale_bits": 192
+      },
+      "paging_window": {
+        "samples": 422,
+        "wall_hours": 3.5084593060943816,
+        "system_fraction": 0.748910881674762,
+        "read_gib": 2693.81095123291,
+        "written_gib": 2858.4197120666504
+      }
+    },
+    "omission_control": {
+      "binary_sha256": {
+        "leanchecker": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092",
+        "con-ron": "7465bff67f9fdb1313bae4ad3cd32a876b8271bd09143e28c78ed452649fa6b3"
+      },
+      "cases": {
+        "complete.ndjson": {
+          "bytes": 1535,
+          "sha256": "885dce1a5cccbd4b6bd0f236364170a4e97fdcc10236f9f3a5267440d9ff71b1",
+          "complete_named_proofs": [
+            "FM06.ExportCoverageControl.retain",
+            "FM06.ExportCoverageControl.retainLeft"
+          ],
+          "well_formed": true,
+          "checks": {
+            "leanchecker": {
+              "exit": 0,
+              "output": "Lean default kernel accepts the solution"
+            },
+            "con-ron": {
+              "exit": 0,
+              "output": "con-ron: accepted 2 declarations (--verified)"
+            }
+          }
+        },
+        "one-complete-root.ndjson": {
+          "bytes": 772,
+          "sha256": "823c0848fcd29bc413a2d8b418c9c6a3d137241d96bb882c2f68288b47998a73",
+          "complete_named_proofs": [
+            "FM06.ExportCoverageControl.retain"
+          ],
+          "well_formed": true,
+          "checks": {
+            "leanchecker": {
+              "exit": 0,
+              "output": "Lean default kernel accepts the solution"
+            },
+            "con-ron": {
+              "exit": 0,
+              "output": "con-ron: accepted 1 declarations (--verified)"
+            }
+          }
+        },
+        "incomplete-final-record.ndjson": {
+          "bytes": 1530,
+          "sha256": "a12a8399fcce9ee366b3cd9bf177ef7b70a142c9ddf0889adc56f34d594f90b4",
+          "complete_named_proofs": [
+            "FM06.ExportCoverageControl.retain"
+          ],
+          "well_formed": false,
+          "checks": {
+            "leanchecker": {
+              "exit": 1,
+              "output": "uncaught exception: Invalid JSON: offset 62: unexpected end of input"
+            },
+            "con-ron": {
+              "exit": 3,
+              "output": "con-ron: incomplete-final-record.ndjson:27: expected a decimal number (byte 62)"
+            }
+          }
+        }
+      }
+    },
+    "byte_identical_pdf_sha256": "69f5418176569eeea8e487ebb64a7e6ced822938017b7037cd7d024cf28ff040"
+  },
+  "integer_boundary_mutation_control": {
+    "level": 3935,
+    "changed_field": "start (count adjusted consistently)",
+    "change": 1,
+    "verified_exit": 0,
+    "mutant_exit": 1,
+    "diagnostic": "AssertionError: 18356404974692344888"
+  },
+  "observed_non_zram_read_delta": {
+    "operations": 417,
+    "bytes": 13041664
+  },
+  "archive_crc_and_all_member_digests_checked": true
+}
