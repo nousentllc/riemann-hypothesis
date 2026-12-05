@@ -1,0 +1,24 @@
+Linux (none) 6.12.117+deb13-arm64 #1 SMP Debian 6.12.117-1 (2026-11-12) aarch64 GNU/Linux
+console=hvc0 rdinit=/fm06-init panic=-1 quiet
+MemTotal:        2982812 kB
+SwapTotal:             0 kB
+Hugepagesize:       2048 kB
+KernelPageSize:        4 kB
+[always] madvise never
+always defer defer+madvise [madvise] never
+/sys/kernel/mm/transparent_hugepage/hugepages-1024kB/enabled always inherit madvise [never]
+/sys/kernel/mm/transparent_hugepage/hugepages-128kB/enabled always inherit madvise [never]
+/sys/kernel/mm/transparent_hugepage/hugepages-16kB/enabled always inherit madvise [never]
+/sys/kernel/mm/transparent_hugepage/hugepages-2048kB/enabled always [inherit] madvise never
+/sys/kernel/mm/transparent_hugepage/hugepages-256kB/enabled always inherit madvise [never]
+/sys/kernel/mm/transparent_hugepage/hugepages-32kB/enabled always inherit madvise [never]
+/sys/kernel/mm/transparent_hugepage/hugepages-512kB/enabled always inherit madvise [never]
+/sys/kernel/mm/transparent_hugepage/hugepages-64kB/enabled always inherit madvise [never]
+WARM 4683e113851e1c800dc7b0d563e7a3eff3acba7dc58e2c5d951cc35048c79260  /study/proof.ndjson
+a9c9e6e08e0070bdee5235a5426a5911ef2572cc0dd6c8d77911e3152a6c7a06  /study/bin/leanchecker
+RUN 1 always [always] madvise never
+thp_fault_alloc 0
+thp_collapse_alloc 0
+thp_split_pmd 0
+sleep: invalid number '0.1'
+END_FM06 FAILED

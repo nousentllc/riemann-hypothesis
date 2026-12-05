@@ -1,0 +1,5 @@
+# Closing the terminating Miller reference
+
+The target is `FM06.Primality.decidesPrime (n : ℕ) : FM06.LogGap.unlimitedMiller n = true ↔ n.Prime`. Its proof applies `FM06.LogGap.unlimitedMiller_iff_prime` to the existing theorem `FM06.ProviderReplay.bach`. Use the pinned Lean 4.36.0, provider, finite and reference artifacts from the 5 December connected edition. No change to the cutoff or Python port is part of this experiment.
+
+The full-export criterion requires a proof-bearing target with no caller-supplied bound, the original proof-bearing Bach theorem, exactly the three permitted global axioms, and a replayable SHA-256 for the entire stream. Record the default Lean checker and source-built verified con-ron receipts separately on those same bytes. A local interface fixture only supports elaboration of the application. A checker result on a smaller control is separate from a verdict on the full export. Preserve errors, measurement limits and any missing verdict. Use local resources within available memory and disk. Obtain authorization before renting a VM.

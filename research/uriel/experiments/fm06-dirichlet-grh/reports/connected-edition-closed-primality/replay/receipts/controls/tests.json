@@ -1,0 +1,85 @@
+{
+  "scope": "Small linked True-and-True theorem and ill-typed mutation",
+  "checks": {
+    "joined/stock": {
+      "checker": "stock",
+      "input_sha256": "a1794abf3a66b2f162e6c5c4e896432efae2c78bbe452c164ee850c3d8566ad2",
+      "input_bytes": 5022,
+      "binary_sha256": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092",
+      "command": [
+        "leanchecker",
+        "--from-export",
+        "joined.ndjson"
+      ],
+      "exit": 0,
+      "accepted": true,
+      "wall_seconds": 0.11416387499775738,
+      "peak_rss_bytes": 55771136,
+      "user_seconds": 0.056761,
+      "system_seconds": 0.017091,
+      "declarations": null,
+      "stdout_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "joined/con-ron": {
+      "checker": "con-ron",
+      "input_sha256": "a1794abf3a66b2f162e6c5c4e896432efae2c78bbe452c164ee850c3d8566ad2",
+      "input_bytes": 5022,
+      "binary_sha256": "7465bff67f9fdb1313bae4ad3cd32a876b8271bd09143e28c78ed452649fa6b3",
+      "command": [
+        "con-ron",
+        "--verified",
+        "joined.ndjson"
+      ],
+      "exit": 0,
+      "accepted": true,
+      "wall_seconds": 0.030963500001234934,
+      "peak_rss_bytes": 13729792,
+      "user_seconds": 0.006683,
+      "system_seconds": 0.006686999999999999,
+      "declarations": 4,
+      "stdout_sha256": "3e9cba3e20032fc482e5b429e86912ad024877e799f79a447e7074bb98078421",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "mutant/stock": {
+      "checker": "stock",
+      "input_sha256": "23cf2e6be699bfdb2f32b9b80f1ed0b2c7c45dca603d6f9a713adf5c8ee2be03",
+      "input_bytes": 5022,
+      "binary_sha256": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092",
+      "command": [
+        "leanchecker",
+        "--from-export",
+        "mutant.ndjson"
+      ],
+      "exit": 1,
+      "accepted": false,
+      "wall_seconds": 0.14211058299406432,
+      "peak_rss_bytes": 57163776,
+      "user_seconds": 0.054574,
+      "system_seconds": 0.016685,
+      "declarations": null,
+      "stdout_sha256": "a1e955080e4e7086a601f1e281d41dfa6a07dab24c0ef1594e0f3fa0563c58cd",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "mutant/con-ron": {
+      "checker": "con-ron",
+      "input_sha256": "23cf2e6be699bfdb2f32b9b80f1ed0b2c7c45dca603d6f9a713adf5c8ee2be03",
+      "input_bytes": 5022,
+      "binary_sha256": "7465bff67f9fdb1313bae4ad3cd32a876b8271bd09143e28c78ed452649fa6b3",
+      "command": [
+        "con-ron",
+        "--verified",
+        "mutant.ndjson"
+      ],
+      "exit": 1,
+      "accepted": false,
+      "wall_seconds": 0.022268750006332994,
+      "peak_rss_bytes": 13680640,
+      "user_seconds": 0.006790999999999999,
+      "system_seconds": 0.005578,
+      "declarations": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "675f19af81fbbfd575c4fc3f73fc2a9c326a6573af7c1fd0f1043cad79d227a2"
+    }
+  }
+}

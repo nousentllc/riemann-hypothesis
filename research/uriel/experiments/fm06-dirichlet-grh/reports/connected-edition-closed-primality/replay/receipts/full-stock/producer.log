@@ -1,0 +1,10 @@
+zstd: Recovered 4294967296
+Recovered 8589934592
+Traceback (most recent call last):
+  File "<workspace>/FM06_W05_ClosedPrimality_2026-12-05/recover_and_link.py", line 94, in <module>
+    main(p.parse_args())
+    ~~~~^^^^^^^^^^^^^^^^
+  File "<workspace>/FM06_W05_ClosedPrimality_2026-12-05/recover_and_link.py", line 51, in main
+    sys.stdout.buffer.write(chunk)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe

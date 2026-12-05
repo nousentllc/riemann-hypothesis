@@ -1,0 +1,139 @@
+{
+  "target": "FM06.Primality.decidesPrime",
+  "full_sha256": "48c75d500cf19b14b90143e69b4e812f724dcb86c6a7fa83790840def4ceaf67",
+  "suffix_sha256": "7e06cce86bc082a59e96907ebee86d2e09370726fb7f91bb358ae0c8853bb95c",
+  "base_index_zstd_sha256": "4fbb645122a6f1aba8d86c1d4a695fa124a187de9288adc9040c4cd18b1bb9ed",
+  "theorem_record": {
+    "all": [
+      14992502
+    ],
+    "levelParams": [],
+    "name": 14992502,
+    "type": 1072963171,
+    "value": 1072963503
+  },
+  "identical_to_lean_export": true,
+  "resolved": {
+    "type": {
+      "forallE": {
+        "name": "n",
+        "binderInfo": "default",
+        "type": {
+          "const": {
+            "name": "Nat",
+            "us": []
+          }
+        },
+        "body": {
+          "app": {
+            "fn": {
+              "app": {
+                "fn": {
+                  "const": {
+                    "name": "Iff",
+                    "us": []
+                  }
+                },
+                "arg": {
+                  "app": {
+                    "fn": {
+                      "app": {
+                        "fn": {
+                          "app": {
+                            "fn": {
+                              "const": {
+                                "name": "Eq",
+                                "us": [
+                                  {
+                                    "succ": "zero"
+                                  }
+                                ]
+                              }
+                            },
+                            "arg": {
+                              "const": {
+                                "name": "Bool",
+                                "us": []
+                              }
+                            }
+                          }
+                        },
+                        "arg": {
+                          "app": {
+                            "fn": {
+                              "const": {
+                                "name": "FM06.LogGap.unlimitedMiller",
+                                "us": []
+                              }
+                            },
+                            "arg": {
+                              "bvar": 0
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "arg": {
+                      "const": {
+                        "name": "Bool.true",
+                        "us": []
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "arg": {
+              "app": {
+                "fn": {
+                  "const": {
+                    "name": "Nat.Prime",
+                    "us": []
+                  }
+                },
+                "arg": {
+                  "bvar": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "value": {
+      "lam": {
+        "name": "n",
+        "binderInfo": "default",
+        "type": {
+          "const": {
+            "name": "Nat",
+            "us": []
+          }
+        },
+        "body": {
+          "app": {
+            "fn": {
+              "app": {
+                "fn": {
+                  "const": {
+                    "name": "FM06.LogGap.unlimitedMiller_iff_prime",
+                    "us": []
+                  }
+                },
+                "arg": {
+                  "const": {
+                    "name": "FM06.ProviderReplay.bach",
+                    "us": []
+                  }
+                }
+              }
+            },
+            "arg": {
+              "bvar": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}

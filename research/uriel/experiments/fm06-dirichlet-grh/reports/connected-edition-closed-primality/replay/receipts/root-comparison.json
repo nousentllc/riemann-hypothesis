@@ -1,0 +1,251 @@
+{
+  "identical_type": true,
+  "identical_proof_body": true,
+  "scope": "Names and universes resolved structurally; binder names, indices and applicative structure retained.",
+  "left": {
+    "type": {
+      "forallE": {
+        "binderInfo": "default",
+        "body": {
+          "app": {
+            "arg": {
+              "app": {
+                "arg": {
+                  "bvar": 0
+                },
+                "fn": {
+                  "const": {
+                    "name": "Nat.Prime",
+                    "us": []
+                  }
+                }
+              }
+            },
+            "fn": {
+              "app": {
+                "arg": {
+                  "app": {
+                    "arg": {
+                      "const": {
+                        "name": "Bool.true",
+                        "us": []
+                      }
+                    },
+                    "fn": {
+                      "app": {
+                        "arg": {
+                          "app": {
+                            "arg": {
+                              "bvar": 0
+                            },
+                            "fn": {
+                              "const": {
+                                "name": "FM06.LogGap.unlimitedMiller",
+                                "us": []
+                              }
+                            }
+                          }
+                        },
+                        "fn": {
+                          "app": {
+                            "arg": {
+                              "const": {
+                                "name": "Bool",
+                                "us": []
+                              }
+                            },
+                            "fn": {
+                              "const": {
+                                "name": "Eq",
+                                "us": [
+                                  {
+                                    "succ": "zero"
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "fn": {
+                  "const": {
+                    "name": "Iff",
+                    "us": []
+                  }
+                }
+              }
+            }
+          }
+        },
+        "name": "n",
+        "type": {
+          "const": {
+            "name": "Nat",
+            "us": []
+          }
+        }
+      }
+    },
+    "value": {
+      "lam": {
+        "binderInfo": "default",
+        "body": {
+          "app": {
+            "arg": {
+              "bvar": 0
+            },
+            "fn": {
+              "app": {
+                "arg": {
+                  "const": {
+                    "name": "FM06.ProviderReplay.bach",
+                    "us": []
+                  }
+                },
+                "fn": {
+                  "const": {
+                    "name": "FM06.LogGap.unlimitedMiller_iff_prime",
+                    "us": []
+                  }
+                }
+              }
+            }
+          }
+        },
+        "name": "n",
+        "type": {
+          "const": {
+            "name": "Nat",
+            "us": []
+          }
+        }
+      }
+    }
+  },
+  "right": {
+    "type": {
+      "forallE": {
+        "binderInfo": "default",
+        "body": {
+          "app": {
+            "arg": {
+              "app": {
+                "arg": {
+                  "bvar": 0
+                },
+                "fn": {
+                  "const": {
+                    "name": "Nat.Prime",
+                    "us": []
+                  }
+                }
+              }
+            },
+            "fn": {
+              "app": {
+                "arg": {
+                  "app": {
+                    "arg": {
+                      "const": {
+                        "name": "Bool.true",
+                        "us": []
+                      }
+                    },
+                    "fn": {
+                      "app": {
+                        "arg": {
+                          "app": {
+                            "arg": {
+                              "bvar": 0
+                            },
+                            "fn": {
+                              "const": {
+                                "name": "FM06.LogGap.unlimitedMiller",
+                                "us": []
+                              }
+                            }
+                          }
+                        },
+                        "fn": {
+                          "app": {
+                            "arg": {
+                              "const": {
+                                "name": "Bool",
+                                "us": []
+                              }
+                            },
+                            "fn": {
+                              "const": {
+                                "name": "Eq",
+                                "us": [
+                                  {
+                                    "succ": "zero"
+                                  }
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "fn": {
+                  "const": {
+                    "name": "Iff",
+                    "us": []
+                  }
+                }
+              }
+            }
+          }
+        },
+        "name": "n",
+        "type": {
+          "const": {
+            "name": "Nat",
+            "us": []
+          }
+        }
+      }
+    },
+    "value": {
+      "lam": {
+        "binderInfo": "default",
+        "body": {
+          "app": {
+            "arg": {
+              "bvar": 0
+            },
+            "fn": {
+              "app": {
+                "arg": {
+                  "const": {
+                    "name": "FM06.ProviderReplay.bach",
+                    "us": []
+                  }
+                },
+                "fn": {
+                  "const": {
+                    "name": "FM06.LogGap.unlimitedMiller_iff_prime",
+                    "us": []
+                  }
+                }
+              }
+            }
+          }
+        },
+        "name": "n",
+        "type": {
+          "const": {
+            "name": "Nat",
+            "us": []
+          }
+        }
+      }
+    }
+  }
+}

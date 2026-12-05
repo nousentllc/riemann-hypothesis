@@ -1,0 +1,13 @@
+{
+  "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+  "language_standard": "C++20",
+  "simdjson": "3.10.1",
+  "public_source_sha256": "b3e4e0422edfc23e926e0bb60e9815dde39fb79da48e3ec79082050e8e06954a",
+  "executed_binaries": {
+    "strict full-stream comparison": "0acad9bb110bd7e67d31c7c7f9bda94f0513b57749ec80efaf20488f30c09d23",
+    "binder-name-insensitive full-stream comparison": "8aa508bcc5cd0d5e07da1565d66cf1b975ac73382f9e41f609fc0a0c3ef028a3",
+    "declaration metadata comparison": "970eefd463e0d8ae934b5b8a7c43ab0c438f185d6df36630b17f2b2e22b1ad19"
+  },
+  "rebuild_command": "c++ -O3 -std=c++20 -I<simdjson-include> overlap.cc -L<simdjson-lib> -Wl,-rpath,<simdjson-lib> -lsimdjson -o overlap",
+  "scope": "The first binary implements strict comparison. The second adds local-binder-name erasure. The third adds header comparison. The public source contains all three modes."
+}

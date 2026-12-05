@@ -1,0 +1,120 @@
+{
+  "provider": "FM06.LinkTest.seed",
+  "provider_record": {
+    "all": [
+      10
+    ],
+    "levelParams": [],
+    "name": 10,
+    "type": 1,
+    "value": 5
+  },
+  "target": "FM06.LinkTest.result",
+  "root_record": {
+    "thm": {
+      "all": [
+        18
+      ],
+      "levelParams": [],
+      "name": 18,
+      "type": 57,
+      "value": 62
+    }
+  },
+  "root_structure": {
+    "type": {
+      "app": {
+        "arg": {
+          "const": {
+            "name": "True",
+            "us": []
+          }
+        },
+        "fn": {
+          "app": {
+            "arg": {
+              "const": {
+                "name": "True",
+                "us": []
+              }
+            },
+            "fn": {
+              "const": {
+                "name": "And",
+                "us": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "value": {
+      "app": {
+        "arg": {
+          "const": {
+            "name": "FM06.LinkTest.seed",
+            "us": []
+          }
+        },
+        "fn": {
+          "app": {
+            "arg": {
+              "const": {
+                "name": "FM06.LinkTest.seed",
+                "us": []
+              }
+            },
+            "fn": {
+              "app": {
+                "arg": {
+                  "const": {
+                    "name": "True",
+                    "us": []
+                  }
+                },
+                "fn": {
+                  "app": {
+                    "arg": {
+                      "const": {
+                        "name": "True",
+                        "us": []
+                      }
+                    },
+                    "fn": {
+                      "const": {
+                        "name": "And.intro",
+                        "us": []
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "base_axioms": [],
+  "appended_axioms": [],
+  "added_declarations": [
+    "And",
+    "And.intro",
+    "And.rec",
+    "FM06.LinkTest.result"
+  ],
+  "base_counts": {
+    "expressions": 14,
+    "bytes": 1749
+  },
+  "counts": {
+    "names": 8,
+    "visited_expressions": 57,
+    "expressions": 49,
+    "levels": 1,
+    "inductive": 1,
+    "thm": 1
+  },
+  "suffix_bytes": 3273,
+  "suffix_sha256": "21fa02839231fe3a35122e4d4abc8c72b46605f9813880127dda06c771b73694"
+}

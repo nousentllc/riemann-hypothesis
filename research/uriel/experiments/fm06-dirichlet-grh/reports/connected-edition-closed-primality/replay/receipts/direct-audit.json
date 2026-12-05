@@ -1,0 +1,351 @@
+{
+  "provider": "FM06.ProviderReplay.bach",
+  "provider_record": {
+    "all": [
+      14991098
+    ],
+    "levelParams": [],
+    "name": 14991098,
+    "type": 17567188,
+    "value": 1072862045
+  },
+  "target": "FM06.Primality.decidesPrime",
+  "root_record": {
+    "thm": {
+      "all": [
+        14992502
+      ],
+      "levelParams": [],
+      "name": 14992502,
+      "type": 1072963171,
+      "value": 1072963503
+    }
+  },
+  "root_structure": {
+    "type": {
+      "forallE": {
+        "binderInfo": "default",
+        "body": {
+          "app": {
+            "arg": {
+              "app": {
+                "arg": {
+                  "bvar": 0
+                },
+                "fn": {
+                  "const": {
+                    "name": "Nat.Prime",
+                    "us": []
+                  }
+                }
+              }
+            },
+            "fn": {
+              "app": {
+                "arg": {
+                  "app": {
+                    "arg": {
+                      "const": {
+                        "name": "Bool.true",
+                        "us": []
+                      }
+                    },
+                    "fn": {
+                      "app": {
+                        "arg": {
+                          "app": {
+                            "arg": {
+                              "bvar": 0
+                            },
+                            "fn": {
+                              "const": {
+                                "name": "FM06.LogGap.unlimitedMiller",
+                                "us": []
+                              }
+                            }
+                          }
+                        },
+                        "fn": {
+                          "app": {
+                            "arg": {
+                              "const": {
+                                "name": "Bool",
+                                "us": []
+                              }
+                            },
+                            "fn": {
+                              "const": {
+                                "name": "Eq",
+                                "us": [
+                                  1
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "fn": {
+                  "const": {
+                    "name": "Iff",
+                    "us": []
+                  }
+                }
+              }
+            }
+          }
+        },
+        "name": "n",
+        "type": {
+          "const": {
+            "name": "Nat",
+            "us": []
+          }
+        }
+      }
+    },
+    "value": {
+      "lam": {
+        "binderInfo": "default",
+        "body": {
+          "app": {
+            "arg": {
+              "bvar": 0
+            },
+            "fn": {
+              "app": {
+                "arg": {
+                  "const": {
+                    "name": "FM06.ProviderReplay.bach",
+                    "us": []
+                  }
+                },
+                "fn": {
+                  "const": {
+                    "name": "FM06.LogGap.unlimitedMiller_iff_prime",
+                    "us": []
+                  }
+                }
+              }
+            }
+          }
+        },
+        "name": "n",
+        "type": {
+          "const": {
+            "name": "Nat",
+            "us": []
+          }
+        }
+      }
+    }
+  },
+  "base_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "appended_axioms": [],
+  "added_declarations": [
+    "FM06.LogGap.floor_lt._proof_1_1",
+    "Polynomial.sumIDeriv._proof_1",
+    "Polynomial.sumIDeriv._proof_2",
+    "Polynomial.derivativeFinsupp._proof_1",
+    "Polynomial.derivativeFinsupp._proof_2",
+    "Polynomial.derivativeFinsupp._proof_3",
+    "Polynomial.derivativeFinsupp",
+    "Polynomial.sumIDeriv",
+    "_private.Mathlib.NumberTheory.Transcendental.Lindemann.AnalyticalPart.0.LindemannWeierstrass.P",
+    "dvd_add_self_left",
+    "dvd_add_self_left._simp_1",
+    "_private.Mathlib.NumberTheory.Transcendental.Lindemann.AnalyticalPart.0.LindemannWeierstrass.exp_polynomial_approx._simp_1_1",
+    "Multiset.toFinset_nonempty._simp_1",
+    "Polynomial.iterate_derivative_eq_sum",
+    "Polynomial.iterate_derivative_eq_factorial_smul_sum",
+    "Polynomial.exists_iterate_derivative_eq_factorial_smul",
+    "_private.Mathlib.Algebra.Polynomial.SumIteratedDerivative.0.Polynomial.aeval_iterate_derivative_of_ge._simp_1_1",
+    "_private.Mathlib.Algebra.Polynomial.SumIteratedDerivative.0.Polynomial.aeval_iterate_derivative_of_ge._simp_1_2",
+    "Polynomial.aeval_iterate_derivative_of_ge",
+    "Polynomial.support_derivativeFinsupp_subset_range",
+    "Polynomial.support_derivativeFinsupp_subset_range._simp_1",
+    "Polynomial.sumIDeriv_apply",
+    "_private.Mathlib.Algebra.Polynomial.SumIteratedDerivative.0.Polynomial.aeval_iterate_derivative_of_lt._simp_1_1",
+    "_private.Mathlib.Algebra.Polynomial.SumIteratedDerivative.0.Polynomial.aeval_iterate_derivative_of_lt._simp_1_2",
+    "_private.Mathlib.Algebra.Polynomial.SumIteratedDerivative.0.Polynomial.aeval_iterate_derivative_of_lt._simp_1_3",
+    "Polynomial.aeval_iterate_derivative_of_lt",
+    "_private.Mathlib.Algebra.Polynomial.SumIteratedDerivative.0.Polynomial.aeval_iterate_derivative_self._simp_1_1",
+    "Polynomial.aeval_iterate_derivative_self",
+    "Polynomial.aeval_sumIDeriv_of_pos",
+    "Polynomial.eval_sumIDeriv_of_pos",
+    "Int.Prime.dvd_pow",
+    "Int.Prime.dvd_pow'",
+    "_private.Mathlib.Algebra.Polynomial.SumIteratedDerivative.0.Polynomial.aeval_sumIDeriv.match_1_1",
+    "Polynomial.aeval_sumIDeriv",
+    "Polynomial.sumIDeriv_apply_of_le",
+    "Polynomial.sumIDeriv_map",
+    "Polynomial.aeval_sumIDeriv_eq_eval",
+    "_private.Mathlib.NumberTheory.Transcendental.Lindemann.AnalyticalPart.0.LindemannWeierstrass.P_algebraMap",
+    "Polynomial.sumIDeriv_eq_self_add",
+    "_private.Mathlib.NumberTheory.Transcendental.Lindemann.AnalyticalPart.0.LindemannWeierstrass.hasDerivAt_cexp_mul_sumIDeriv",
+    "_private.Mathlib.NumberTheory.Transcendental.Lindemann.AnalyticalPart.0.LindemannWeierstrass.integral_exp_mul_eval",
+    "_private.Mathlib.NumberTheory.Transcendental.Lindemann.AnalyticalPart.0.LindemannWeierstrass.P.eq_1",
+    "_private.Mathlib.NumberTheory.Transcendental.Lindemann.AnalyticalPart.0.LindemannWeierstrass.P_eq_integral_exp_mul_eval",
+    "_private.Mathlib.NumberTheory.Transcendental.Lindemann.AnalyticalPart.0.LindemannWeierstrass.P_le_aux._simp_1_1",
+    "_private.Mathlib.NumberTheory.Transcendental.Lindemann.AnalyticalPart.0.LindemannWeierstrass.P_le_aux",
+    "_private.Mathlib.NumberTheory.Transcendental.Lindemann.AnalyticalPart.0.LindemannWeierstrass.P_le",
+    "_private.Mathlib.NumberTheory.Transcendental.Lindemann.AnalyticalPart.0.LindemannWeierstrass.exp_polynomial_approx_aux",
+    "LindemannWeierstrass.exp_polynomial_approx",
+    "_private.LogGap.0.FM06.LogGap.no_quadratic_log._proof_1_1",
+    "_private.LogGap.0.FM06.LogGap.no_quadratic_log._proof_1_2",
+    "_private.LogGap.0.FM06.LogGap.no_quadratic_log._proof_1_3",
+    "_private.LogGap.0.FM06.LogGap.trace_int._proof_1_1",
+    "_private.LogGap.0.FM06.LogGap.trace_int",
+    "_private.LogGap.0.FM06.LogGap.no_quadratic_log",
+    "FM06.LogGap.floor_lt",
+    "FM06.LogInterval.seriesState.match_1",
+    "FM06.LogInterval.seriesState._f",
+    "FM06.LogInterval.seriesState",
+    "FM06.LogInterval.series",
+    "FM06.LogInterval.parameter",
+    "FM06.LogInterval.runCandidate",
+    "FM06.LogInterval.term",
+    "FM06.LogInterval.lower",
+    "FM06.LogInterval.remainder",
+    "FM06.LogInterval.upper",
+    "FM06.LogInterval.endpoints",
+    "FM06.LogInterval.remainder_tendsto._proof_1_1",
+    "FM06.LogInterval.remainder_nonneg",
+    "FM06.LogInterval.remainder_tendsto",
+    "_private.LogInterval.0.FM06.LogInterval.realTerm._proof_1",
+    "_private.LogInterval.0.FM06.LogInterval.realTerm",
+    "_private.LogInterval.0.FM06.LogInterval.real_series",
+    "FM06.LogInterval.enclosure._proof_1_4",
+    "FM06.LogInterval.enclosure",
+    "FM06.LogInterval.ratio_bounds",
+    "FM06.LogInterval.endpoints_spec",
+    "FM06.LogInterval.endpoints_tendsto",
+    "FM06.LogInterval.candidate",
+    "FM06.LogInterval.seriesState.eq_2",
+    "FM06.LogInterval.seriesState_spec._proof_1_3",
+    "FM06.LogInterval.seriesState_spec",
+    "FM06.LogInterval.series_spec",
+    "FM06.LogInterval.runCandidate_eq",
+    "FM06.LogInterval.eventually_resolves",
+    "FM06.LogGap.eventually_resolves_all._proof_1_1",
+    "FM06.LogGap.eventually_resolves_all",
+    "FM06.LogGap.trial",
+    "FM06.LogGap.resolves_on_doubling._proof_1_1",
+    "FM06.LogGap.resolves_on_doubling._proof_1_3",
+    "FM06.LogGap.resolves_on_doubling",
+    "FM06.LogGap.firstPrecision",
+    "FM06.LogGap.minimal_precision",
+    "FM06.LogGap.unlimitedCutoff",
+    "FM06.LogGap.unlimitedCutoff.eq_1",
+    "FM06.LogInterval.candidate_sound._proof_1_1",
+    "FM06.LogInterval.candidate_sound",
+    "FM06.LogGap.unlimitedCutoff_spec._proof_1_3",
+    "FM06.LogGap.unlimitedCutoff_spec",
+    "FM06.SquareLoop.splitTwo._proof_1",
+    "FM06.SquareLoop.splitTwo",
+    "Miller.powMod._unary._proof_1",
+    "Miller.powMod._unary",
+    "Miller.powMod",
+    "FM06.SquareLoop.scan.match_1",
+    "FM06.SquareLoop.scan._f",
+    "FM06.SquareLoop.scan",
+    "FM06.SquareLoop.guardedBase",
+    "FM06.SquareLoop.withBound",
+    "FM06.LogGap.unlimitedMiller",
+    "FM06.LogGap.unlimitedMiller_iff_prime._proof_1_1",
+    "FM06.LogGap.unlimitedMiller_iff_prime._simp_1_2",
+    "FM06.LogGap.unlimitedMiller_iff_prime._proof_1_3",
+    "Miller.twoVal._proof_1",
+    "Miller.twoVal",
+    "Miller.sppBool",
+    "FM06.millerWithCutoff",
+    "FM06.SquareLoop.withBound_eq._proof_1_1",
+    "FM06.SquareLoop.withBound_eq._proof_1_2",
+    "Miller.sppBool.eq_1",
+    "Miller.twoVal.eq_def",
+    "Miller.twoVal.eq_1",
+    "Miller.twoVal_eq._proof_1_2",
+    "Miller.twoVal_eq._proof_1_3",
+    "Miller.twoVal_eq._proof_1_4",
+    "Miller.twoVal_eq._proof_1_5",
+    "Miller.twoVal_eq",
+    "Miller.sppBool_iff._simp_1_2",
+    "Miller.sppBool_iff._simp_1_3",
+    "Miller.sppBool_iff._simp_1_4",
+    "Miller.powMod._unary.eq_def",
+    "Miller.powMod.eq_def",
+    "Miller.powMod.eq_1",
+    "Miller.powMod_cast._proof_1_2",
+    "Miller.powMod_cast._proof_1_3",
+    "Miller.powMod_cast._proof_1_4",
+    "Miller.powMod_cast._proof_1_5",
+    "Miller.powMod_cast",
+    "Miller.sppBool_iff",
+    "FM06.SquareLoop.withBound_eq._proof_1_3",
+    "FM06.SquareLoop.strongCore",
+    "FM06.SquareLoop.strongCore_iff._simp_1_1",
+    "FM06.SquareLoop.scan_iff._proof_1_1",
+    "FM06.SquareLoop.scan.eq_2",
+    "FM06.SquareLoop.scan_iff._proof_1_4",
+    "FM06.SquareLoop.scan_iff._proof_1_5",
+    "FM06.SquareLoop.scan_iff._proof_1_6",
+    "FM06.SquareLoop.scan_iff",
+    "FM06.SquareLoop.strongCore_iff._simp_1_2",
+    "FM06.SquareLoop.strongCore_iff",
+    "FM06.SquareLoop.strongCore_eq_pinned",
+    "FM06.SquareLoop.guardedBase_eq_pinned._proof_1_1",
+    "FM06.SquareLoop.splitTwo.eq_def",
+    "FM06.SquareLoop.splitTwo.eq_1",
+    "FM06.SquareLoop.splitTwo_spec._proof_1_2",
+    "FM06.SquareLoop.splitTwo_spec",
+    "FM06.SquareLoop.guardedBase_eq_pinned._proof_1_4",
+    "FM06.SquareLoop.coprime_of_strong._proof_1_1",
+    "FM06.SquareLoop.coprime_of_strong",
+    "FM06.SquareLoop.guardedBase_eq_pinned._proof_1_5",
+    "FM06.SquareLoop.guardedBase_eq_pinned",
+    "FM06.SquareLoop.withBound_eq",
+    "FM06.millerWithCutoff_iff_prime._proof_1_1",
+    "FM06.millerWithCutoff_iff_prime._proof_1_2",
+    "FM06.millerWithCutoff_iff_prime._proof_1_3",
+    "FM06.millerWithCutoff_iff_prime._proof_1_4",
+    "FM06.millerWithCutoff_iff_prime._simp_1_5",
+    "FM06.millerWithCutoff_iff_prime._proof_1_6",
+    "FM06.millerWithCutoff_iff_prime._proof_1_7",
+    "FM06.millerWithCutoff_iff_prime._proof_1_8",
+    "Miller.isStrongProbablePrime_of_prime._proof_1_1",
+    "Miller.eq_one_or_pow_eq_neg_one.match_1_1",
+    "Miller.eq_one_or_pow_eq_neg_one._proof_1_3",
+    "Miller.eq_one_or_pow_eq_neg_one._proof_1_4",
+    "Miller.eq_one_or_pow_eq_neg_one._f",
+    "Miller.eq_one_or_pow_eq_neg_one",
+    "Miller.isStrongProbablePrime_of_prime",
+    "Miller.prime_iff_of_bach",
+    "FM06.millerWithCutoff_iff_prime._proof_1_9",
+    "FM06.millerWithCutoff_iff_prime._proof_1_10",
+    "FM06.millerWithCutoff_iff_prime",
+    "FM06.SquareLoop.withBound_iff_prime",
+    "FM06.LogGap.unlimitedMiller_iff_prime._proof_1_4",
+    "FM06.LogGap.unlimitedMiller_iff_prime",
+    "FM06.Primality.decidesPrime"
+  ],
+  "base_counts": {
+    "expressions": 1072873501,
+    "bytes": 62113469673
+  },
+  "counts": {
+    "levels": 1755,
+    "visited_expressions": 4604195,
+    "expressions": 90003,
+    "names": 1269,
+    "thm": 149,
+    "def": 35
+  },
+  "suffix_bytes": 5595949,
+  "suffix_sha256": "7e06cce86bc082a59e96907ebee86d2e09370726fb7f91bb358ae0c8853bb95c"
+}

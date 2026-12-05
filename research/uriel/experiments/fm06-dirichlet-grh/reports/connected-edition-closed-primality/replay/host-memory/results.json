@@ -1,0 +1,130 @@
+{
+  "prior_iowa_samples": [
+    {
+      "sample": "armed",
+      "source_sha256": "419299a7cc3f3d49964d8d720a206e1836fec364d611b8a5f07dea9b337cc5ce",
+      "utc": "2026-12-05T08:18:48.963485+00:00",
+      "process": {
+        "VmRSS": 172518520,
+        "VmHWM": 240082256,
+        "VmSwap": 184513640,
+        "RssAnon": 172516020,
+        "THP_enabled": 1,
+        "HugetlbPages": 0
+      },
+      "machine": {
+        "AnonHugePages": 42708992,
+        "MemAvailable": 632428,
+        "Hugepagesize": 2048,
+        "ShmemHugePages": 0,
+        "FileHugePages": 0
+      }
+    },
+    {
+      "sample": "before",
+      "source_sha256": "2b76431b1e577f95fea9f97e85a49cf07ce8465b98d46c380d56aa085de8078a",
+      "utc": "2026-12-05T08:30:01.069725+00:00",
+      "process": {
+        "VmRSS": 169650504,
+        "VmHWM": 240082256,
+        "VmSwap": 191418412,
+        "RssAnon": 169649432,
+        "THP_enabled": 1,
+        "HugetlbPages": 0
+      },
+      "machine": {
+        "AnonHugePages": 42987520,
+        "MemAvailable": 0,
+        "Hugepagesize": 2048,
+        "ShmemHugePages": 0,
+        "FileHugePages": 0
+      }
+    },
+    {
+      "sample": "stop",
+      "source_sha256": "61eac4d52c423800bc9ff149b4116dbbba2eaacccd955245f1842a52f8ecf814",
+      "utc": "2026-12-05T08:30:01.939410+00:00",
+      "process": {
+        "VmRSS": 169653436,
+        "VmHWM": 240082256,
+        "VmSwap": 191420732,
+        "RssAnon": 169652364,
+        "THP_enabled": 1,
+        "HugetlbPages": 0
+      },
+      "machine": {
+        "AnonHugePages": 42987520,
+        "MemAvailable": 0,
+        "Hugepagesize": 2048,
+        "ShmemHugePages": 0,
+        "FileHugePages": 0
+      }
+    }
+  ],
+  "prior_units": "kibibytes except THP_enabled",
+  "iowa_global_enabled_policy": null,
+  "iowa_checker_smaps_anon_huge_kib": null,
+  "guest_kernel": "Linux (none) 6.12.117+deb13-arm64 #1 SMP Debian 6.12.117-1 (2026-11-12) aarch64 GNU/Linux",
+  "guest_input_sha256": "4683e113851e1c800dc7b0d563e7a3eff3acba7dc58e2c5d951cc35048c79260",
+  "guest_verdicts": [
+    {
+      "run": 1,
+      "policy": "always",
+      "wall_seconds": 69.88,
+      "user_seconds": 65.17,
+      "sys_seconds": 4.71,
+      "peak_rss_kib": 462676,
+      "major_faults": 0,
+      "minor_faults": 29812,
+      "peak_sampled_anon_huge_kib": 344064,
+      "samples": 69,
+      "accepted": true
+    },
+    {
+      "run": 2,
+      "policy": "never",
+      "wall_seconds": 70.68,
+      "user_seconds": 67.57,
+      "sys_seconds": 3.1,
+      "peak_rss_kib": 449400,
+      "major_faults": 0,
+      "minor_faults": 131304,
+      "peak_sampled_anon_huge_kib": 0,
+      "samples": 70,
+      "accepted": true
+    },
+    {
+      "run": 3,
+      "policy": "never",
+      "wall_seconds": 67.49,
+      "user_seconds": 61.75,
+      "sys_seconds": 5.71,
+      "peak_rss_kib": 429484,
+      "major_faults": 0,
+      "minor_faults": 130111,
+      "peak_sampled_anon_huge_kib": 0,
+      "samples": 66,
+      "accepted": true
+    },
+    {
+      "run": 4,
+      "policy": "always",
+      "wall_seconds": 62.17,
+      "user_seconds": 57.02,
+      "sys_seconds": 5.15,
+      "peak_rss_kib": 460648,
+      "major_faults": 0,
+      "minor_faults": 31128,
+      "peak_sampled_anon_huge_kib": 327680,
+      "samples": 61,
+      "accepted": true
+    }
+  ],
+  "guest_peak_rss_mean_kib": {
+    "always": 461662,
+    "never": 439442
+  },
+  "guest_always_over_never_rss_ratio": 1.0505641245033475,
+  "console_sha256": "3d5ef0594154f3647240ac0245d3ac18568734fbc213a280dd42e62f665bf0ce",
+  "scope": "AArch64 Grothendieck–Messing control. Full-stream performance and the Iowa host policy are unresolved."
+}

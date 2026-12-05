@@ -1,0 +1,194 @@
+{
+  "proven_bach_type_matches_source_fixture": true,
+  "full_archived_proof_id": 1072862045,
+  "full_archived_type_id": 17567188,
+  "resolved_bach_type": {
+    "app": {
+      "arg": {
+        "app": {
+          "arg": {
+            "app": {
+              "arg": {
+                "app": {
+                  "arg": {
+                    "app": {
+                      "arg": {
+                        "app": {
+                          "arg": {
+                            "app": {
+                              "arg": {
+                                "natVal": "0"
+                              },
+                              "fn": {
+                                "const": {
+                                  "name": "instOfNatNat",
+                                  "us": []
+                                }
+                              }
+                            }
+                          },
+                          "fn": {
+                            "app": {
+                              "arg": {
+                                "natVal": "0"
+                              },
+                              "fn": {
+                                "app": {
+                                  "arg": {
+                                    "const": {
+                                      "name": "Nat",
+                                      "us": []
+                                    }
+                                  },
+                                  "fn": {
+                                    "const": {
+                                      "name": "OfNat.ofNat",
+                                      "us": [
+                                        "zero"
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "fn": {
+                        "const": {
+                          "name": "Nat.instNeZeroSucc",
+                          "us": []
+                        }
+                      }
+                    }
+                  },
+                  "fn": {
+                    "app": {
+                      "arg": {
+                        "app": {
+                          "arg": {
+                            "app": {
+                              "arg": {
+                                "natVal": "1"
+                              },
+                              "fn": {
+                                "const": {
+                                  "name": "instOfNatNat",
+                                  "us": []
+                                }
+                              }
+                            }
+                          },
+                          "fn": {
+                            "app": {
+                              "arg": {
+                                "natVal": "1"
+                              },
+                              "fn": {
+                                "app": {
+                                  "arg": {
+                                    "const": {
+                                      "name": "Nat",
+                                      "us": []
+                                    }
+                                  },
+                                  "fn": {
+                                    "const": {
+                                      "name": "OfNat.ofNat",
+                                      "us": [
+                                        "zero"
+                                      ]
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "fn": {
+                        "const": {
+                          "name": "Nat.instAtLeastTwoHAddOfNat",
+                          "us": []
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "fn": {
+                "app": {
+                  "arg": {
+                    "const": {
+                      "name": "Real.instNatCast",
+                      "us": []
+                    }
+                  },
+                  "fn": {
+                    "app": {
+                      "arg": {
+                        "natVal": "2"
+                      },
+                      "fn": {
+                        "app": {
+                          "arg": {
+                            "const": {
+                              "name": "Real",
+                              "us": []
+                            }
+                          },
+                          "fn": {
+                            "const": {
+                              "name": "instOfNatAtLeastTwo",
+                              "us": [
+                                "zero"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "fn": {
+            "app": {
+              "arg": {
+                "natVal": "2"
+              },
+              "fn": {
+                "app": {
+                  "arg": {
+                    "const": {
+                      "name": "Real",
+                      "us": []
+                    }
+                  },
+                  "fn": {
+                    "const": {
+                      "name": "OfNat.ofNat",
+                      "us": [
+                        "zero"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "fn": {
+        "const": {
+          "name": "Ankeny.BachSubgroupBound",
+          "us": []
+        }
+      }
+    }
+  },
+  "control": "FM06.Primality.referenceOfExactBachType",
+  "control_sha256": "072ace52e6483aadcac31c42b4e7b04fd5faa6916ea3f88f0b730ffcea8b528b",
+  "control_bytes": 265790279
+}

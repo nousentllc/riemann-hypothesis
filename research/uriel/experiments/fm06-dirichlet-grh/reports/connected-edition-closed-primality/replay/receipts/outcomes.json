@@ -1,0 +1,185 @@
+{
+  "public_summary": "The premise-free Lean primality theorem was exported in 62,119,065,622 bytes. Stock Lean and verified con-ron each reached the local 12 GiB memory limit before a full-file verdict. Both checkers accepted the separate exact-bound application control. A four-run matched Linux experiment measured a 1.051 peak-RSS ratio for transparent huge pages on the smaller proof.",
+  "target": "FM06.Primality.decidesPrime",
+  "full_input": {
+    "base_sha256": "622184b4e2dd53b619a7d1ad1e0e6f50b833fafac08a4586c22254d2599d5717",
+    "base_bytes": 62113469673,
+    "suffix_sha256": "7e06cce86bc082a59e96907ebee86d2e09370726fb7f91bb358ae0c8853bb95c",
+    "suffix_bytes": 5595949,
+    "sha256": "48c75d500cf19b14b90143e69b4e812f724dcb86c6a7fa83790840def4ceaf67",
+    "bytes": 62119065622,
+    "seconds": 766.9044385419984
+  },
+  "proof_assembly": "Immutable two-root prefix with a linked arithmetic extension",
+  "global_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "full_checker_attempts": {
+    "stock": {
+      "checker": "stock",
+      "binary_sha256": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092",
+      "expected_sha256": "48c75d500cf19b14b90143e69b4e812f724dcb86c6a7fa83790840def4ceaf67",
+      "expected_bytes": 62119065622,
+      "memory_limit_bytes": 12884901888,
+      "disk_reserve_bytes": 6442450944,
+      "peak_sampled_rss": 4681809920,
+      "peak_sampled_footprint": 12887451392,
+      "max_observed_file_offset": 8899497984,
+      "minimum_disk_free": 14417920000,
+      "command": [
+        "leanchecker",
+        "--from-export",
+        "stream.ndjson"
+      ],
+      "buffer_refills": 0,
+      "status": "local memory guard",
+      "exit": -15,
+      "accepted": false,
+      "whole_input_delivered": false,
+      "streamed_bytes": 9705619456,
+      "streamed_prefix_sha256": "27b18b4290eb9e743c22ddec4a954bfd61c75736aad7a45a4b18ccbc366afb99",
+      "wall_seconds": 378.76791654198314,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "con-ron": {
+      "checker": "con-ron",
+      "binary_sha256": "6dcaaedd9795c49f3c0aec79c5d51c2dee82693cf0e650a48c3da8feeee525b8",
+      "expected_sha256": "48c75d500cf19b14b90143e69b4e812f724dcb86c6a7fa83790840def4ceaf67",
+      "expected_bytes": 62119065622,
+      "memory_limit_bytes": 12884901888,
+      "disk_reserve_bytes": 6442450944,
+      "peak_sampled_rss": 5108973568,
+      "peak_sampled_footprint": 12885880952,
+      "max_observed_file_offset": 16630415360,
+      "minimum_disk_free": 11100160000,
+      "command": [
+        "con-ron",
+        "--verified",
+        "--jobs=1",
+        "--progress=60s",
+        "stream.ndjson"
+      ],
+      "buffer_refills": 0,
+      "status": "local memory guard",
+      "exit": -15,
+      "accepted": false,
+      "whole_input_delivered": false,
+      "streamed_bytes": 17435721728,
+      "streamed_prefix_sha256": "9339657f8fef3aa9f99ec48283e1fc90dd2a07d7114eec87eddbbdacbc3a82bf",
+      "wall_seconds": 903.3728225829836,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3640a318498ba85a0df2345defcd8502e668cae8d70698a5a6ca7724854e71a8"
+    }
+  },
+  "explicit_miller_bound_control": {
+    "stock": {
+      "checker": "stock",
+      "input_sha256": "62987f5c189ad76b6fdcd8b5f9c35a9af32ad5d4272c1d162024467b7adb7784",
+      "input_bytes": 265805237,
+      "binary_sha256": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092",
+      "command": [
+        "leanchecker",
+        "--from-export",
+        "explicit.ndjson"
+      ],
+      "exit": 0,
+      "accepted": true,
+      "wall_seconds": 54.26231587500661,
+      "peak_rss_bytes": 470990848,
+      "user_seconds": 42.889625,
+      "system_seconds": 3.071776,
+      "declarations": null,
+      "stdout_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "con-ron": {
+      "checker": "con-ron",
+      "input_sha256": "62987f5c189ad76b6fdcd8b5f9c35a9af32ad5d4272c1d162024467b7adb7784",
+      "input_bytes": 265805237,
+      "binary_sha256": "6dcaaedd9795c49f3c0aec79c5d51c2dee82693cf0e650a48c3da8feeee525b8",
+      "command": [
+        "con-ron",
+        "--verified",
+        "explicit.ndjson"
+      ],
+      "exit": 0,
+      "accepted": true,
+      "wall_seconds": 5.495943499990972,
+      "peak_rss_bytes": 372965376,
+      "user_seconds": 14.746109,
+      "system_seconds": 0.7521589999999999,
+      "declarations": 42948,
+      "stdout_sha256": "c5eb00e003b4373cc9f2593d7c7cfadb1630ab6bd1601c60a2b1398ef502173c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "exact_ankeny_bound_control": {
+    "stock": {
+      "checker": "stock",
+      "input_sha256": "072ace52e6483aadcac31c42b4e7b04fd5faa6916ea3f88f0b730ffcea8b528b",
+      "input_bytes": 265790279,
+      "binary_sha256": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092",
+      "command": [
+        "leanchecker",
+        "--from-export",
+        "exact-bound.ndjson"
+      ],
+      "exit": 0,
+      "accepted": true,
+      "wall_seconds": 54.175675042002695,
+      "peak_rss_bytes": 484884480,
+      "user_seconds": 49.086327,
+      "system_seconds": 1.380538,
+      "declarations": null,
+      "stdout_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "con-ron": {
+      "checker": "con-ron",
+      "input_sha256": "072ace52e6483aadcac31c42b4e7b04fd5faa6916ea3f88f0b730ffcea8b528b",
+      "input_bytes": 265790279,
+      "binary_sha256": "6dcaaedd9795c49f3c0aec79c5d51c2dee82693cf0e650a48c3da8feeee525b8",
+      "command": [
+        "con-ron",
+        "--verified",
+        "exact-bound.ndjson"
+      ],
+      "exit": 0,
+      "accepted": true,
+      "wall_seconds": 5.2814654169778805,
+      "peak_rss_bytes": 362151936,
+      "user_seconds": 14.931310999999999,
+      "system_seconds": 0.43823999999999996,
+      "declarations": 42949,
+      "stdout_sha256": "3037ef9c5f9e1ded0733a92898cfa5684aa59ce8caece5204175ba02b65f8f8b",
+      "stderr_sha256": "7d5914578867f7566e2fb88af36272824c6aa40b8e4828cfcea23485a4fa693c"
+    }
+  },
+  "verified_root_shape": true,
+  "verified_archived_bach_type": true,
+  "prior_prefix_conron_accepted": true,
+  "full_dual_acceptance": false,
+  "local_guest_always_vs_never_peak_rss_ratio": 1.0505641245033475,
+  "shared_declaration_audit": {
+    "common_declarations": 44684,
+    "identical_declarations": 43201,
+    "different_groups": 1413,
+    "binder_name_insensitive_matches": 44606,
+    "binder_name_insensitive_differing_groups": 78,
+    "header_matches": 44684,
+    "exact_appended_declarations": 184,
+    "direct_reused_names": 1608,
+    "direct_intersection": [
+      "Std.instLawfulBEqOrdOfLawfulOrderOrdOfLawfulOrderBEq"
+    ],
+    "direct_residual_type_identical": true,
+    "direct_residual_value_identical": false,
+    "direct_residual_body_differences": 6,
+    "direct_residual_difference_fields": [
+      "binderInfo"
+    ]
+  }
+}

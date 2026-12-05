@@ -1,0 +1,3 @@
+theorem FM06.Primality.decidesPrime : ∀ (n : ℕ), LogGap.unlimitedMiller n = true ↔ Nat.Prime n :=
+fun n => LogGap.unlimitedMiller_iff_prime ProviderReplay.bach n
+'FM06.Primality.decidesPrime' depends on axioms: [propext, Classical.choice, Quot.sound, ProviderReplay.bach]
