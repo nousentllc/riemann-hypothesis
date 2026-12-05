@@ -38,6 +38,7 @@
 \newcommand{\rowv}[2]{#1 & #2\\}
 \begin{document}
 \frontmatter
+\hypersetup{pageanchor=false}
 \begin{titlepage}
 \thispagestyle{empty}\centering
 \vspace*{.68in}
@@ -52,19 +53,20 @@
 {\Large Justin Candler\par}
 {\large Independent researcher, Nous Enterprises\par}
 \vspace{.26in}
-{\normalsize Evidence review of the terminating Miller reference\par}
+{\normalsize The terminating Miller reference and the Iowa memory measurements\par}
 {\small 5 December 2026\par}
 \end{titlepage}
+\hypersetup{pageanchor=true}
 \chapter*{Abstract}
 Levent Alpöge supplied the formal Dirichlet nonvanishing result through its community-maintained Lean port \cite{provider}. The LLS, Ankeny and Miller projects supplied the conditional reductions \cite{lls,ankeny,miller}. We certify their finite range under Lean's three standard axioms and check what follows when the nonvanishing proof is supplied. We thank Cinna Davis for sharing her related Git finding.
 
 For every proper subgroup of the units modulo $q>0$, the Bach statement gives a unit outside the subgroup with least residue at most $2(\log q)^2$. The Miller statement gives every odd composite $n>1$ a positive strong compositeness witness at most $2(\log n)^2$. We replaced fifteen native computations covering 16,927 scheduled blocks. Both export checkers accepted the resulting conditional proofs.
 
-Lean compiled the two applications to the nonvanishing proof. Each uses only \code{propext}, \code{Classical.choice}, and \code{Quot.sound}. On the full two-root export, source-built con-ron checked 1,758,793 declarations and justified both independently written Mathlib specifications. Its comparison took 30 minutes 40 seconds and peaked at 41.93 GiB. We stopped the stock replay after 6 hours 7 minutes of sustained memory pressure, before a kernel verdict. On a separate four-root export containing the historical reductions, source-built con-ron declined an upstream native axiom.
+Lean compiled the two applications to the nonvanishing proof. Each uses only \code{propext}, \code{Classical.choice}, and \code{Quot.sound}. On the full two-root export, source-built con-ron checked 1,758,793 declarations and justified both independently written Mathlib specifications. Its comparison took 30 minutes 40 seconds and peaked at 41.93 GiB. We stopped the stock replay after 6 hours 7 minutes of sustained memory pressure, before a kernel verdict. Across the two Iowa stock traces, memory growth accelerated from about 11 to 56--57 MiB per process CPU second across samples with zero reported process swap. On a separate four-root export containing the historical reductions, source-built con-ron declined an upstream native axiom.
 
 The executable studies distinguish a precision-limited procedure from a terminating exact reference and relate each to the Bach bound. Three odd inputs illustrate how rounding near an integer can omit the last required base, preserve the exact cutoff, or add an extra base. The independent statement controls distinguish a changed expression from a false claim, including a subgroup counterexample at modulus three.
 
-Chapter~\ref{ch:closed-primality} matches the bound required by the terminating Miller reference to the bound proved in Iowa. The all-input primality conclusion follows by modus ponens from separately checked artifacts. We also linked a candidate stream for this conclusion. Neither export checker completed its replay on the Mac. On one matched Linux proof, enabling transparent huge pages increased mean peak RSS by 5.1\%.
+Chapter~\ref{ch:closed-primality} matches the bound required by the terminating Miller reference to the bound proved in Iowa. The all-input primality conclusion follows by modus ponens from separately checked artifacts. We also linked a candidate stream for this conclusion. Neither export checker completed its replay on the Mac. On one matched Linux proof, enabling transparent huge pages increased mean peak RSS by 5.1\%. Justin Candler directed the human--AI collaboration. Contributor roles, verification methods and author responsibility appear on page~\pageref{app:author-roles}.
 
 \tableofcontents
 \mainmatter
@@ -2437,7 +2439,7 @@ The con-ron-source process on \code{three-axiom.ndjson} appeared in 33 samples. 
 
 The leanchecker process on \code{three-axiom.ndjson} appeared in 356 samples. Its sampled peak resident set was 228.80 GiB. The last observation at 2026-12-05 08:31:23 UTC recorded 6.110 process CPU hours and 711,705,584 cumulative major faults. Samples from a stopped process retain its resident memory and CPU counter.
 
-In 5 observations of con-ron-source, the sampler could identify the process but could not bind it to a proof file. We exclude these observations from the per-stream comparison.
+The sampler originally left the target blank or unidentified on five con-ron readings. Later reconciliation assigned four to the four-root proof-only process (PID 56934) and one to the two-root challenge comparison (PID 97073). The 33 two-root proof-only observations above belong to PID 63805. The reconciliation changed five target labels among 658 rows. All numerical fields, including every observation of the stock checker, matched the earlier CSV.\src{\href{https://github.com/nousentllc/riemann-hypothesis/blob/9f0cd1867fd84225e0431ed808b4d1bcaba5d4e6/research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-iowa-standard/README.md}{Process identifications, timing evidence and CSV provenance}.}
 
 Across the application-worker sampling window, the largest observed uncompressed amount represented in zram was 194.25 GiB. The largest observed physical allocation of zram was 91.24 GiB. Disk swap reached 0.00 GiB. These three maxima can occur at different times. The CSV reports simultaneous values; repeated host readings for concurrent workers describe the same machine.
 
@@ -2468,22 +2470,26 @@ At 2026-12-05T08:30:01.069725+00:00 we retained a final process sample and then 
 The two Iowa stock runs reached 2.92 and 2.77 times the peak resident memory of the earlier MIT stock replay. Table~\ref{tab:fm06peak} keeps the number of selected roots, the checker operation and its disposition attached to each measurement. Peak RSS measures a process during the observed run. For an interrupted run it gives a lower bound on the maximum that a continuation of that run could have reached.
 
 \begin{table}[htbp]\centering\small
-\caption{Process high-water marks. Solution sizes are decimal GB. Memory is binary GiB. MIT's comparison additionally reads a challenge stream.}\label{tab:fm06peak}
-\begin{tabular}{@{}llrrl@{}}\toprule
-Solution & Checker and operation & GB & GiB & Disposition\\\midrule
-MIT, five roots & Stock, default & 61.571 & 82.62 & Accepted\\
-MIT, same roots & Stock, tuned & 61.571 & 82.62 & Accepted\\
-Iowa, provider & Stock, tuned & 61.614 & 241.20 & Interrupted\\
-Iowa, Bach and Miller & Stock, tuned & 62.113 & 228.96 & Interrupted\\
-MIT, five roots & Source-built con-ron, compare & 61.571 & 44.56 & Accepted\\
-Iowa, Bach and Miller & Source-built con-ron, proof only & 62.113 & 41.93 & Accepted\\
-Iowa, Bach and Miller & Source-built con-ron, compare & 62.113 & 41.93 & Accepted\\
+\caption{Peak resident set (RSS) and largest observed simultaneous resident-plus-swapped amount (paired), in GiB. Solution sizes are decimal GB. A dash denotes a quantity unreported here. The MIT and Iowa compare runs also read a challenge.}\label{tab:fm06peak}
+\begin{tabular}{@{}llrrrl@{}}\toprule
+Stream & Checker & GB & RSS & Paired & Outcome\\\midrule
+MIT, five roots & Stock, default & 61.571 & 82.62 & --- & Accepted\\
+MIT, five roots & Stock, tuned & 61.571 & 82.62 & --- & Accepted\\
+Iowa, provider & Stock, tuned & 61.614 & 241.20 & 256.13 & Interrupted\\
+Iowa, Bach--Miller & Stock, tuned & 62.113 & 228.96 & 344.34 & Interrupted\\
+MIT, five roots & con-ron, compare & 61.571 & 44.56 & --- & Accepted\\
+Iowa, Bach--Miller & con-ron, proof only & 62.113 & 41.93 & --- & Accepted\\
+Iowa, Bach--Miller & con-ron, compare & 62.113 & 41.93 & --- & Accepted\\
 \bottomrule\end{tabular}\end{table}
 
-Both studies used the Lean 4.36.0 stock checker. Sutherland's two runs used the same binary and proof as each other. His timed Rust comparison used the same source revision as Iowa's independent checker, with 64 workers against Iowa's four. The proximity of the Rust peaks is informative, although the proof roots, statement comparison, and execution environments differ. Sutherland does not specify installed RAM or CPU model. Elapsed time for his tuned stock run was 9 h 07 min 51 s. A machine-sizing forecast for Iowa would require an experiment on its own proof.
-\src{\href{https://math.mit.edu/~drew/grh/}{MIT experiment}, \href{https://math.mit.edu/~drew/grh/con-ron-compare.log}{MIT comparison log}, and the Iowa exit receipts distributed with this edition.}
+At 10,628.23 process CPU seconds the provider held 240.58 GiB resident and 15.55 GiB in process swap. Bach--Miller's last regular sample with both fields gave 344.11 GiB at 21,873.98 CPU seconds. The separate stop receipt, at 08:30:01 UTC, recorded 161.79 GiB resident and 182.55 GiB in swap, or 344.34 GiB combined. It carries no CPU timestamp. The later 21,997.04-second sample carries no memory reading. Adding a run's peak RSS to a swap measurement taken later would overstate the simultaneous footprint.
 
-The last sample immediately before the two-root stock process was stopped recorded 711,653,265 cumulative major faults. Its lifetime receipt gives 12,130.24 user CPU seconds over 22,011.03 elapsed seconds, about 55.1\%. A percentage from a late paging interval answers a different question. The compressed-device byte counters earlier in this chapter count repeated logical reads and the interval over which they accrued. Treating those reads as disk traffic or adding them to peak RSS would overstate the physical resources consumed.
+Process swap counts the logical size of displaced pages, including pages compressed in RAM. The paired figures bound the largest observed process footprint from below. They do not establish how much physical RAM would suffice for completion. Comparing 344.34 GiB with MIT's 82.62 GiB gives 4.17 numerically, but MIT reported only peak RSS. The comparable Bach--Miller resident-memory ratio is 2.77.
+
+Sutherland's two stock checks used the same Lean 4.36.0 binary and solution. The default run reached 86,637,124 KiB in 48:03:08 and the tuned run reached 86,637,080 KiB in 9:07:51. Peak RSS differed by only 44 KiB while elapsed time differed by a factor of 5.26. On this artifact the allocator setting changed runtime substantially with essentially the same measured peak. Two runs cannot partition that peak into live proof objects, retained allocator pages and other allocations. MIT's Rust comparison used the same source revision as Iowa with 64 workers against four for the application. The MIT verification page does not specify installed RAM or CPU model.
+\src{\href{https://math.mit.edu/~drew/grh/lean-default-kernel.log}{MIT default stock log}, \href{https://math.mit.edu/~drew/grh/lean-default-kernel-tuned.log}{tuned stock log}, \href{https://math.mit.edu/~drew/grh/con-ron-compare.log}{comparison log}, and the Iowa stop receipt and regular samples in the accompanying archive.}
+
+The last sample immediately before the two-root stock process was stopped recorded 711,653,265 cumulative major faults. Its lifetime receipt gives 12,130.24 user CPU seconds over 22,011.03 elapsed seconds, about 55.1\%. System CPU added 9,869.46 seconds. The sum was almost one CPU second per elapsed second, including time spent on memory management. It gives no count of declarations checked. A percentage from a late paging interval answers a different question. The compressed-device byte counters earlier in this chapter count repeated logical reads and the interval over which they accrued. Treating those reads as disk traffic or adding them to peak RSS would overstate the physical resources consumed.
 
 On the same Iowa solution, the four-worker proof-only check took 34.09 minutes and the later challenge comparison took 30.66 minutes. Their peak process memory differed by 7.8 MiB. The comparison additionally read the Mathlib challenge and justified its two named conclusions. These were separate invocations with different cache histories. Their timings alone cannot isolate the cost of comparing statements.
 
@@ -2491,6 +2497,8 @@ On the same Iowa solution, the four-worker proof-only check took 34.09 minutes a
 MIT compiled the original proof with Lean 4.33.1 and exported it using standalone \code{lean4export} revision \code{15f6055e}. Iowa compiled the community port at \code{507a75d} and exported through the bundled Lean 4.36.0 tool. Different sharing or ordering of serialized expressions could change the heap a checker constructs. A second explanation is the changed proof closure, including the dependencies of the computation introduced by the finite certificates. A third is the host's allocation and reclaim behavior. Hash-table activity alone does not identify a responsible declaration. Absolute proof size and number of named roots do not isolate any of these effects.
 
 A matched experiment would freeze one moderate root, its compiled module closure, checker binary, thread count, allocator settings and host. It would alternate export streams across fresh checker processes, record peak RSS, elapsed time, major faults, node counts, byte digests and verdicts, then repeat on a second root. A revision comparison must keep the selected mathematical statement fixed and itemize changes to its dependencies. A reproducible difference on a small root would justify a larger trial. Estimating the full Iowa requirement would still require a measurement at that scale.
+
+A full historical control would replay the exact five-root MIT solution on a host configured like Iowa, using the same stock checker binary and allocator setting as the Iowa trial. Recover or reproduce the 61,570,595,788-byte solution and check its digest against the MIT manifest before timing. The \href{https://github.com/leanprover-community/riemann-hypothesis/tree/40e56bab026552e089d7afcfeff08d2defb9c005}{original Lean sources} are preserved at \code{40e56bab}. Record kernel, page policy, cgroup limits, swap configuration and memory over process CPU time. A peak near 82.6 GiB would show that the Iowa configuration can reproduce the low footprint on that input. A similar rise on the MIT bytes would show that the port is unnecessary to produce the symptom on that host. The next source comparison should hold theorem roots fixed, since the MIT and Iowa solutions also differ in their selections and declaration order. This full historical control remains prospective.
 
 There is direct source evidence about the proposed sharing change. We compared the two writers' index lookup and emission routine, and the contiguous code from expression serialization through dependency serialization and metadata construction. After normalizing the Lean visibility modifier, the 432-byte and 10,183-byte passages respectively had identical SHA-256 digests across revisions. Both writers consult a map of previously seen expressions before assigning an index. This narrows the exporter hypothesis to differences elsewhere, including the compiler, the imported environment and the order in which the writer receives its inputs. The archived script records the exact source spans and hashes.
 \src{\href{https://github.com/leanprover/lean4export/blob/15f6055e299ad5b89345e533cc2192f4cc00f659/Export.lean}{Standalone writer}; \href{https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/LeanExport/Basic.lean}{bundled writer}.}
@@ -2936,11 +2944,247 @@ Discharged Bach--Miller & 67.19 GiB & 94.6--95.7 & 56.6\\\bottomrule
 \end{tikzpicture}
 \caption{Sampled process RSS over the first 175 minutes on the launch clock of each checker. The shaded interval supplies the baseline median. Both curves rise well after the initial increase and fall. The application enters the growth phase first. The original \href{https://github.com/nousentllc/riemann-hypothesis/blob/de62e596b4265f8d9f9d501cb0caedad2194e478/research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-iowa-standard/replay/on-demand-observations.csv}{provider observations} and \href{https://github.com/nousentllc/riemann-hypothesis/blob/de62e596b4265f8d9f9d501cb0caedad2194e478/research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-iowa-standard/replay/applications/application-memory.csv}{application observations} provide the plotted values, rounded to 0.01 minute and 0.01 GiB for display.}
 \end{figure}
-A 1 GiB threshold places the first sustained crossing at 99.6--100.4 and 88.6--89.6 minutes, respectively. Restricting the fit to 100--180 GiB gives 56.6 and 56.9 MiB/s. The shape and rates agree closely across these two different proofs. The rise begins roughly eleven minutes earlier on the application. The time series carry no declaration identifiers. Shared dependencies, replay order and allocations retained across successive declarations could all contribute.
+A 1 GiB threshold places the first sustained crossing at 99.6--100.4 and 88.6--89.6 minutes, respectively. Restricting the fit to 100--180 GiB gives 56.6 and 56.9 MiB/s. The shape and rates agree closely across these two different proofs. The rise begins roughly eleven minutes earlier on the application. These crossings measure a fixed increase over the wall-time baseline. A model on the process CPU clock locates changes in the growth rate independently.
+
+\subsection*{Two rates of growth before paging}
+For each checker we selected observations after 4,000 process CPU seconds with a simultaneous RSS-plus-swap reading below 200 GiB. Every selected sample reported zero swap. We fitted a continuous curve in three pieces: a constant $P$ until $t_1$, a line of slope $s_1$ until $t_2$, and a line of slope $s_2$ thereafter. Least squares gives each retained observation equal weight. Time here means accumulated user plus system CPU seconds. The observer sampled at intervals, so the fitted times need not coincide with any one recorded sample.
+
+\begin{table}[htbp]\centering\small
+\caption{CPU-time fits to the two stock checker processes. Slopes are MiB per CPU second. Residuals are root-mean-square vertical errors in GiB.}\label{tab:cpufit}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Stream & Samples & $P$ (GiB) & $t_1$ (s) & $s_1$ & $t_2$ (s) & $s_2$ & Residual\\\midrule
+Provider & 110 & 66.67 & 5,914 & 10.49 & 6,665 & 55.98 & 0.96\\
+Bach--Miller & 70 & 67.32 & 5,254 & 10.92 & 6,012 & 57.01 & 0.39\\\bottomrule
+\end{tabular}\end{table}
+
+The provider gained 7.71 GiB during its 752-second slow ramp. Bach--Miller gained 8.08 GiB over 758 seconds. The estimated start and switch occurred respectively 659 and 654 CPU seconds earlier on the application. Both the 1 GiB and 5 GiB thresholds are smaller than the fitted gain over the ramp. A threshold crossing and a change of slope answer different questions. The earlier transient overshoots also make a memory threshold an unreliable marker for the end of parsing.
+
+The supplied nonlinear fit and an independent search over segment assignments reproduced the same displayed breakpoints and slopes. As a sensitivity check we refitted below 150 and 175 GiB. Across all three upper cutoffs the provider's fast slope ranged from 55.98 to 58.04 MiB per CPU second and the application's from 57.01 to 57.54. The largest shift in the estimated second breakpoint was 31 CPU seconds. A simpler plateau followed by just one rising line gave errors of 1.61 and 1.45 GiB on the 200-GiB selection, compared with 0.96 and 0.39 GiB for the three-piece fits. These are descriptive comparisons on the same serially correlated samples. The extra slopes were selected retrospectively and the proofs share dependencies.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[font=\scriptsize]
+\begin{scope}[xshift=0.0cm]
+\node[anchor=west] at (0,3.3) {\strut The slow ramp};
+\draw[gray!35] (0,0.207)--(5.15,0.207); \node[left] at (0,0.207) {0};
+\draw[gray!35] (0,1.241)--(5.15,1.241); \node[left] at (0,1.241) {10};
+\draw[gray!35] (0,2.276)--(5.15,2.276); \node[left] at (0,2.276) {20};
+\node[below] at (1.104,0) {0};
+\node[below] at (2.943,0) {500};
+\node[below] at (4.782,0) {1000};
+\draw (0,3)--(0,0)--(5.15,0);\begin{scope}\clip (0,0) rectangle (5.15,3);
+\fill[blue!60!black] (0.158,0.243) circle (.65pt);
+\fill[blue!60!black] (0.326,0.251) circle (.65pt);
+\fill[blue!60!black] (0.494,0.204) circle (.65pt);
+\fill[blue!60!black] (0.662,0.227) circle (.65pt);
+\fill[blue!60!black] (0.830,0.223) circle (.65pt);
+\fill[blue!60!black] (0.998,0.202) circle (.65pt);
+\fill[blue!60!black] (1.166,0.219) circle (.65pt);
+\fill[blue!60!black] (1.334,0.270) circle (.65pt);
+\fill[blue!60!black] (1.502,0.319) circle (.65pt);
+\fill[blue!60!black] (1.671,0.363) circle (.65pt);
+\fill[blue!60!black] (1.839,0.408) circle (.65pt);
+\fill[blue!60!black] (2.007,0.474) circle (.65pt);
+\fill[blue!60!black] (2.175,0.516) circle (.65pt);
+\fill[blue!60!black] (2.343,0.560) circle (.65pt);
+\fill[blue!60!black] (2.513,0.606) circle (.65pt);
+\fill[blue!60!black] (2.681,0.680) circle (.65pt);
+\fill[blue!60!black] (2.849,0.737) circle (.65pt);
+\fill[blue!60!black] (3.017,0.778) circle (.65pt);
+\fill[blue!60!black] (3.185,0.818) circle (.65pt);
+\fill[blue!60!black] (3.354,0.860) circle (.65pt);
+\fill[blue!60!black] (3.523,0.897) circle (.65pt);
+\fill[blue!60!black] (3.691,0.939) circle (.65pt);
+\fill[blue!60!black] (3.862,0.975) circle (.65pt);
+\fill[blue!60!black] (4.030,1.030) circle (.65pt);
+\fill[blue!60!black] (4.198,1.432) circle (.65pt);
+\fill[blue!60!black] (4.366,1.549) circle (.65pt);
+\fill[blue!60!black] (4.534,1.841) circle (.65pt);
+\fill[blue!60!black] (4.702,2.142) circle (.65pt);
+\fill[blue!60!black] (4.870,2.434) circle (.65pt);
+\fill[blue!60!black] (5.038,2.715) circle (.65pt);
+\draw[blue!60!black,solid,line width=.65pt] (0.000,0.207)--(1.104,0.207)--(3.870,1.004)--(5.150,2.972);
+\draw[orange!70!black] (0.209,0.231) circle (.65pt);
+\draw[orange!70!black] (0.433,0.248) circle (.65pt);
+\draw[orange!70!black] (0.656,0.213) circle (.65pt);
+\draw[orange!70!black] (0.879,0.232) circle (.65pt);
+\draw[orange!70!black] (1.102,0.197) circle (.65pt);
+\draw[orange!70!black] (1.325,0.269) circle (.65pt);
+\draw[orange!70!black] (1.548,0.340) circle (.65pt);
+\draw[orange!70!black] (1.771,0.401) circle (.65pt);
+\draw[orange!70!black] (1.995,0.482) circle (.65pt);
+\draw[orange!70!black] (2.218,0.538) circle (.65pt);
+\draw[orange!70!black] (2.441,0.601) circle (.65pt);
+\draw[orange!70!black] (2.664,0.687) circle (.65pt);
+\draw[orange!70!black] (2.887,0.757) circle (.65pt);
+\draw[orange!70!black] (3.111,0.812) circle (.65pt);
+\draw[orange!70!black] (3.334,0.868) circle (.65pt);
+\draw[orange!70!black] (3.557,0.925) circle (.65pt);
+\draw[orange!70!black] (3.780,1.015) circle (.65pt);
+\draw[orange!70!black] (4.003,1.110) circle (.65pt);
+\draw[orange!70!black] (4.226,1.473) circle (.65pt);
+\draw[orange!70!black] (4.449,1.856) circle (.65pt);
+\draw[orange!70!black] (4.672,2.230) circle (.65pt);
+\draw[orange!70!black] (4.895,2.599) circle (.65pt);
+\draw[orange!70!black] (5.118,2.967) circle (.65pt);
+\draw[orange!70!black,dashed,line width=.65pt] (0.000,0.207)--(1.104,0.207)--(3.890,1.042)--(5.150,3.015);
+\end{scope}\end{scope}
+\begin{scope}[xshift=6.3cm]
+\node[anchor=west] at (0,3.3) {\strut The subsequent acceleration};
+\draw[gray!35] (0,0.105)--(5.15,0.105); \node[left] at (0,0.105) {0};
+\draw[gray!35] (0,0.944)--(5.15,0.944); \node[left] at (0,0.944) {40};
+\draw[gray!35] (0,1.783)--(5.15,1.783); \node[left] at (0,1.783) {80};
+\draw[gray!35] (0,2.622)--(5.15,2.622); \node[left] at (0,2.622) {120};
+\node[below] at (0.441,0) {0};
+\node[below] at (1.913,0) {1000};
+\node[below] at (3.384,0) {2000};
+\node[below] at (4.856,0) {3000};
+\draw (0,3)--(0,0)--(5.15,0);\begin{scope}\clip (0,0) rectangle (5.15,3);
+\fill[blue!60!black] (0.063,0.112) circle (.65pt);
+\fill[blue!60!black] (0.130,0.114) circle (.65pt);
+\fill[blue!60!black] (0.198,0.104) circle (.65pt);
+\fill[blue!60!black] (0.265,0.109) circle (.65pt);
+\fill[blue!60!black] (0.332,0.108) circle (.65pt);
+\fill[blue!60!black] (0.399,0.104) circle (.65pt);
+\fill[blue!60!black] (0.466,0.107) circle (.65pt);
+\fill[blue!60!black] (0.534,0.118) circle (.65pt);
+\fill[blue!60!black] (0.601,0.128) circle (.65pt);
+\fill[blue!60!black] (0.668,0.137) circle (.65pt);
+\fill[blue!60!black] (0.736,0.146) circle (.65pt);
+\fill[blue!60!black] (0.803,0.159) circle (.65pt);
+\fill[blue!60!black] (0.870,0.168) circle (.65pt);
+\fill[blue!60!black] (0.937,0.177) circle (.65pt);
+\fill[blue!60!black] (1.005,0.186) circle (.65pt);
+\fill[blue!60!black] (1.073,0.201) circle (.65pt);
+\fill[blue!60!black] (1.140,0.212) circle (.65pt);
+\fill[blue!60!black] (1.207,0.221) circle (.65pt);
+\fill[blue!60!black] (1.274,0.229) circle (.65pt);
+\fill[blue!60!black] (1.342,0.237) circle (.65pt);
+\fill[blue!60!black] (1.409,0.245) circle (.65pt);
+\fill[blue!60!black] (1.476,0.253) circle (.65pt);
+\fill[blue!60!black] (1.545,0.261) circle (.65pt);
+\fill[blue!60!black] (1.612,0.272) circle (.65pt);
+\fill[blue!60!black] (1.679,0.353) circle (.65pt);
+\fill[blue!60!black] (1.746,0.377) circle (.65pt);
+\fill[blue!60!black] (1.813,0.436) circle (.65pt);
+\fill[blue!60!black] (1.881,0.497) circle (.65pt);
+\fill[blue!60!black] (1.948,0.557) circle (.65pt);
+\fill[blue!60!black] (2.015,0.613) circle (.65pt);
+\fill[blue!60!black] (2.082,0.670) circle (.65pt);
+\fill[blue!60!black] (2.150,0.726) circle (.65pt);
+\fill[blue!60!black] (2.218,0.784) circle (.65pt);
+\fill[blue!60!black] (2.285,0.840) circle (.65pt);
+\fill[blue!60!black] (2.352,0.895) circle (.65pt);
+\fill[blue!60!black] (2.419,0.951) circle (.65pt);
+\fill[blue!60!black] (2.487,1.007) circle (.65pt);
+\fill[blue!60!black] (2.554,1.062) circle (.65pt);
+\fill[blue!60!black] (2.621,1.114) circle (.65pt);
+\fill[blue!60!black] (2.688,1.166) circle (.65pt);
+\fill[blue!60!black] (2.756,1.276) circle (.65pt);
+\fill[blue!60!black] (2.823,1.261) circle (.65pt);
+\fill[blue!60!black] (2.890,1.307) circle (.65pt);
+\fill[blue!60!black] (2.957,1.356) circle (.65pt);
+\fill[blue!60!black] (3.025,1.414) circle (.65pt);
+\fill[blue!60!black] (3.092,1.473) circle (.65pt);
+\fill[blue!60!black] (3.160,1.531) circle (.65pt);
+\fill[blue!60!black] (3.227,1.585) circle (.65pt);
+\fill[blue!60!black] (3.294,1.640) circle (.65pt);
+\fill[blue!60!black] (3.361,1.698) circle (.65pt);
+\fill[blue!60!black] (3.429,1.756) circle (.65pt);
+\fill[blue!60!black] (3.496,1.814) circle (.65pt);
+\fill[blue!60!black] (3.563,1.868) circle (.65pt);
+\fill[blue!60!black] (3.631,1.925) circle (.65pt);
+\fill[blue!60!black] (3.698,1.981) circle (.65pt);
+\fill[blue!60!black] (3.766,2.036) circle (.65pt);
+\fill[blue!60!black] (3.833,2.091) circle (.65pt);
+\fill[blue!60!black] (3.900,2.140) circle (.65pt);
+\fill[blue!60!black] (3.968,2.189) circle (.65pt);
+\fill[blue!60!black] (4.036,2.236) circle (.65pt);
+\fill[blue!60!black] (4.103,2.287) circle (.65pt);
+\fill[blue!60!black] (4.171,2.334) circle (.65pt);
+\fill[blue!60!black] (4.238,2.378) circle (.65pt);
+\fill[blue!60!black] (4.305,2.427) circle (.65pt);
+\fill[blue!60!black] (4.372,2.474) circle (.65pt);
+\fill[blue!60!black] (4.439,2.517) circle (.65pt);
+\fill[blue!60!black] (4.507,2.559) circle (.65pt);
+\fill[blue!60!black] (4.574,2.603) circle (.65pt);
+\fill[blue!60!black] (4.641,2.643) circle (.65pt);
+\fill[blue!60!black] (4.709,2.689) circle (.65pt);
+\fill[blue!60!black] (4.776,2.734) circle (.65pt);
+\fill[blue!60!black] (4.843,2.783) circle (.65pt);
+\fill[blue!60!black] (4.910,2.830) circle (.65pt);
+\fill[blue!60!black] (4.978,2.872) circle (.65pt);
+\draw[blue!60!black,solid,line width=.65pt] (0.000,0.105)--(0.441,0.105)--(1.548,0.267)--(4.978,2.940);
+\draw[orange!70!black] (0.084,0.110) circle (.65pt);
+\draw[orange!70!black] (0.173,0.113) circle (.65pt);
+\draw[orange!70!black] (0.262,0.106) circle (.65pt);
+\draw[orange!70!black] (0.352,0.110) circle (.65pt);
+\draw[orange!70!black] (0.441,0.103) circle (.65pt);
+\draw[orange!70!black] (0.530,0.117) circle (.65pt);
+\draw[orange!70!black] (0.619,0.132) circle (.65pt);
+\draw[orange!70!black] (0.709,0.144) circle (.65pt);
+\draw[orange!70!black] (0.798,0.161) circle (.65pt);
+\draw[orange!70!black] (0.887,0.172) circle (.65pt);
+\draw[orange!70!black] (0.976,0.185) circle (.65pt);
+\draw[orange!70!black] (1.066,0.202) circle (.65pt);
+\draw[orange!70!black] (1.155,0.217) circle (.65pt);
+\draw[orange!70!black] (1.244,0.228) circle (.65pt);
+\draw[orange!70!black] (1.333,0.239) circle (.65pt);
+\draw[orange!70!black] (1.423,0.251) circle (.65pt);
+\draw[orange!70!black] (1.512,0.269) circle (.65pt);
+\draw[orange!70!black] (1.601,0.288) circle (.65pt);
+\draw[orange!70!black] (1.690,0.362) circle (.65pt);
+\draw[orange!70!black] (1.780,0.439) circle (.65pt);
+\draw[orange!70!black] (1.869,0.515) circle (.65pt);
+\draw[orange!70!black] (1.958,0.590) circle (.65pt);
+\draw[orange!70!black] (2.047,0.665) circle (.65pt);
+\draw[orange!70!black] (2.137,0.739) circle (.65pt);
+\draw[orange!70!black] (2.226,0.812) circle (.65pt);
+\draw[orange!70!black] (2.315,0.883) circle (.65pt);
+\draw[orange!70!black] (2.404,0.955) circle (.65pt);
+\draw[orange!70!black] (2.494,1.032) circle (.65pt);
+\draw[orange!70!black] (2.583,1.091) circle (.65pt);
+\draw[orange!70!black] (2.672,1.159) circle (.65pt);
+\draw[orange!70!black] (2.761,1.270) circle (.65pt);
+\draw[orange!70!black] (2.851,1.298) circle (.65pt);
+\draw[orange!70!black] (2.940,1.368) circle (.65pt);
+\draw[orange!70!black] (3.029,1.441) circle (.65pt);
+\draw[orange!70!black] (3.118,1.512) circle (.65pt);
+\draw[orange!70!black] (3.207,1.583) circle (.65pt);
+\draw[orange!70!black] (3.297,1.655) circle (.65pt);
+\draw[orange!70!black] (3.386,1.729) circle (.65pt);
+\draw[orange!70!black] (3.475,1.801) circle (.65pt);
+\draw[orange!70!black] (3.564,1.873) circle (.65pt);
+\draw[orange!70!black] (3.654,1.945) circle (.65pt);
+\draw[orange!70!black] (3.743,2.018) circle (.65pt);
+\draw[orange!70!black] (3.832,2.090) circle (.65pt);
+\draw[orange!70!black] (3.921,2.162) circle (.65pt);
+\draw[orange!70!black] (4.011,2.231) circle (.65pt);
+\draw[orange!70!black] (4.100,2.305) circle (.65pt);
+\draw[orange!70!black] (4.189,2.368) circle (.65pt);
+\draw[orange!70!black] (4.278,2.435) circle (.65pt);
+\draw[orange!70!black] (4.368,2.504) circle (.65pt);
+\draw[orange!70!black] (4.457,2.573) circle (.65pt);
+\draw[orange!70!black] (4.546,2.638) circle (.65pt);
+\draw[orange!70!black] (4.635,2.706) circle (.65pt);
+\draw[orange!70!black] (4.725,2.774) circle (.65pt);
+\draw[orange!70!black] (4.814,2.840) circle (.65pt);
+\draw[orange!70!black,dashed,line width=.65pt] (0.000,0.105)--(0.441,0.105)--(1.556,0.274)--(4.814,2.860);
+\end{scope}\end{scope}
+\node[rotate=90] at (-.87,1.55) {GiB above fitted plateau};
+\node at (5.75,-.68) {Process CPU seconds relative to each fitted ramp start};
+\end{tikzpicture}
+\caption{Iowa process measurements aligned at the first fitted breakpoint. The left panel enlarges the first 1,100 seconds after onset. The right panel shows the faster subsequent rise. Filled points and a solid line denote the provider. Open points and a dashed line denote Bach--Miller. Vertical and horizontal alignment removes the differences in baseline and onset reported in Table~\ref{tab:cpufit}.}\label{fig:cpu-memory}
+\end{figure}
+
+\paragraph{What would a 512 GiB replay tell us?}
+At the provider switch the fitted footprint was 74.38 GiB. Extending the measured fast slope until the process itself reached 512 GiB would take $(512-74.38)\,1024/55.98\simeq8{,}005$ additional CPU seconds after the switch. This calculation assumes a constant slope well beyond the fitted interval. The later Bach--Miller trace illustrates why the extrapolation is fragile. On 196 paired samples with process swap above 30 GiB, an ordinary least-squares line gave only 7.02 MiB of additional resident-plus-swapped memory per CPU second. That interval ran from 9,622 to 21,874 CPU seconds under heavy reclaim. The change in rate also cannot predict what would happen on a machine with more physical RAM and less reclaim. The two interrupted runs therefore give no assurance that 512 GiB would complete the proof. Identifying what the checker was doing during the rise has greater diagnostic value than extrapolating to another machine size.
+
+\paragraph{Which kernel operation, if any, spans the rise?}
+The time series contain no declaration identifiers. A long-running kernel call, allocations retained across a sequence of calls, and work outside those calls make different predictions for a log aligned with the memory curve. A roughly flat early trace followed by two localized changes of slope argues against uniform accumulation throughout the entire replay. It leaves accumulation during the rising interval open.
 
 We built a diagnostic driver from the pinned \code{Lean/Replay.lean} and \code{LeanChecker.lean}. It records parse completion, the names passed to each kernel \code{addDeclCore} call, a timestamp before and after that call, and the later constructor, recursor and quotient phases. Stock Lean and the diagnostic driver accepted the same small proof and rejected its ill-typed mutation. The last entry on the mutation names \code{FM06.LinkTest.result}, precisely the changed declaration. The accepted control reached the quotient post-check. Each input was 5,022 bytes.
 
-A full diagnostic trial would align these events with RSS sampled on the same monotonic clock. A rise during one long call and a rise accumulated over many short calls imply different next investigations. Flushing a log at every boundary perturbs timing, and the declarations in an inductive group enter the kernel together. The small control establishes that the driver can identify the active call. The identity of any declaration associated with the Iowa rise remains unknown.
+A full diagnostic trial should log cumulative process CPU as well as monotonic wall time at the operation boundaries and sample resident and swapped memory on the same clocks. The first search windows are 5,914--6,665 CPU seconds on the provider and 5,254--6,012 on the application, extending into the fast phase in each case. One entry with a delayed return would support a single expensive call. Many completed calls across that interval would favor retention across operations. Growth between timed calls would direct investigation to replay bookkeeping or allocation behavior. A control using the uninstrumented checker on identical bytes would measure the effect of event logging. A rise during one long call and a rise accumulated over many short calls imply different next investigations. Flushing a log at every boundary perturbs timing, and the declarations in an inductive group enter the kernel together. The small control establishes that the driver can identify the active call. The identity of any declaration associated with the Iowa rise remains unknown.
 \section{Do transparent huge pages explain the stock checker footprint?}
 Sutherland's five-theorem stream contains 61,570,595,788 bytes. Our earlier single-provider stream contains 61,614,167,571 bytes, a difference of 0.071\% relative to his. The linked primality candidate is 0.891\% larger than his. Total bytes constrain I/O volume but leave open the number of live kernel objects, their sharing, the allocator's page occupancy and the effect of concurrent pressure. On the five-theorem stream, Sutherland recorded 82.6 GiB peak RSS for each of two completed stock checks. Source-built con-ron peaked at 44.56 GiB in Sutherland's 64-worker comparison and at 41.87 GiB in Iowa's two-worker provider check. Those peaks are close despite different inputs and worker counts. They provide no controlled measurement of the allocator used by stock Lean. His verification page gives neither the kernel version nor the huge-page setting of the verification host. The earlier matched-exporter experiment produced identical bytes on one selected declaration. Generalizing that control to a different set of theorem roots would require another measurement.
 
@@ -2990,12 +3234,12 @@ To review a provider run, use its job ID and outcome in \code{linux-run-inventor
 \bibitem{prior} Candler, J., with Uriel. (2026). \emph{The Last Three Finite Schedules}. FM-06 finite-certification edition, including the initial provider-interface audit. \url{https://github.com/nousentllc/riemann-hypothesis/commit/1cec44e584b68d956d777ea627f257b8ad49a6f5}
 \bibitem{lake-compare} Lean FRO. \emph{Lake statement comparison}, Lean 4.36.0, revision 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9. \url{https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/lake/Lake/Check/Compare.lean}
 \end{thebibliography}
-\chapter{Human--AI Collaboration and Author Responsibility}
+\chapter{Human--AI Collaboration and Author Responsibility}\label{app:author-roles}
 Justin Candler directed the research, selected the finite schedules and independent verification questions, and set the limits for the Iowa replays. He supplied the Bach paper, passed the low-modulus certificate and subsequent technical reviews into the investigation, and decided which claims and revisions to take forward.
 
 The work used Uriel, a project-level research harness developed through this collaboration and configured within OpenAI's ChatGPT environment. Uriel brings together project instructions, retained research materials, retrieval rules, and documented tool and verification workflows. For this study, OpenAI's models assisted through Codex with Lean proof development, certificate generation, export and checker runs, analysis of the recorded results, and manuscript drafting. The research session records identify \code{gpt-6-astra}, \code{gpt-6.2-astra} and \code{gpt-6.2-sol}. The working materials included pinned Lean sources, the original finite schedules, witness tables, exported declarations and checker logs.
 
-Anthropic's Claude supplied the initial low-range certificate discussed in Chapter~\ref{ch:finite}. Its later advisory review of the manuscript and research records prompted checks of the three cutoff examples, the installed Mac module hashes and the chunk-zero fallback distribution. Through Uriel, we compared the cutoff floors with saved Lean output, evaluated rational enclosures, hashed the installed files and counted moduli in the original survey. Google's Gemini reviewed the reported Iowa results and suggested isolating resource contention. The subsequent solo trials recorded process memory and paging during replay. Exact model versions for the Claude and Gemini contributions were unrecorded in the materials available for this edition.
+Anthropic's Claude supplied the initial low-range certificate discussed in Chapter~\ref{ch:finite}. Its later advisory review of the manuscript and research records prompted checks of the three cutoff examples, the installed Mac module hashes and the chunk-zero fallback distribution. Through Uriel, we compared the cutoff floors with saved Lean output, evaluated rational enclosures, hashed the installed files and counted moduli in the original survey. Google's Gemini reviewed the reported Iowa results and suggested isolating resource contention. The subsequent solo trials recorded process memory and paging during replay. For the later memory review the contributor identified the model as Claude Opus 5.5 (\code{claude-opus-5-5}). That review supplied the two-breakpoint hypothesis and its fitting script. We replayed the script on the pinned records, fitted the traces independently, checked sensitivity to the fitting interval and reconciled the peak with the stop receipt. Earlier Claude and Gemini contributions have no recorded model identifier in the available materials.
 
 Stock Lean and verified con-ron supplied the kernel verdicts identified for each proof artifact. The study's Git repository holds the pinned inputs and checker receipts. The evidence links beside Tables~\ref{tab:six-routing} and~\ref{tab:odd-cutoff} identify the fallback and cutoff records used in this revision. The Mac object identities and the scope of the Linux comparison appear with Table~\ref{tab:installed-modules}. The linked all-input primality stream remains without a full kernel verdict. Justin Candler retains responsibility for contributor attribution, interpretation, the final claims, and release.
 \end{document}
