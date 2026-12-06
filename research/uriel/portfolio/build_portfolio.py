@@ -67,6 +67,8 @@ def write_markdown():
         "[Older research ZIPs](legacy-packages/README.md) · "
         "[Publication archive](publication-archive/README.md)",
         "",
+        "**FM-06 · December 5, 2026.** Both kernels accepted the 15 finite schedules covering 16,927 blocks. The two discharged bounds have independent con-ron verdicts. Stock Lean’s full replays remain open. The new edition identifies the declaration active during the faster memory rise and compares Bach and Huelsbergen’s printed table with Bach’s errata and the complete record sequence through ten million. [168-page paper](https://github.com/nousentllc/riemann-hypothesis/blob/a8bf5cd2a4b4abc7b3eb8e06057f50113e34c371/research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-table1-review/edition/manuscript/FM06-The-Finite-Proof-and-the-Open-Premise-Table-1-Review.pdf) · [Editable TeX](https://github.com/nousentllc/riemann-hypothesis/blob/a8bf5cd2a4b4abc7b3eb8e06057f50113e34c371/research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-table1-review/edition/manuscript/FM06-The-Finite-Proof-and-the-Open-Premise-Table-1-Review.tex) · [Reproducibility ZIP](https://github.com/nousentllc/riemann-hypothesis/blob/a8bf5cd2a4b4abc7b3eb8e06057f50113e34c371/research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-table1-review/FM06-Table-1-Review-Reproducibility.zip) · [Companion notes and replay guide](https://github.com/nousentllc/riemann-hypothesis/blob/a8bf5cd2a4b4abc7b3eb8e06057f50113e34c371/research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-table1-review/README.md)",
+        "",
         "## Where to start",
         "",
         "- To understand the common analytic observable, read the "
@@ -94,6 +96,8 @@ def write_markdown():
         "## Local-density results",
         "",
         DENSITY_SUMMARY,
+        "",
+        "**Published dyadic paper.** [Exact dyadic densities for a ramified Gram fiber](../publications/ramified-gram-fiber-densities/README.md) includes the PDF, single LuaLaTeX source and full reproduction package. It adds a short residue-count derivation while retaining the original-measure proofs and chart controls.",
         "",
         f"[Fourth edition, arbitrary-unit classification and ZIP]({study_url(UNIT_CLASSES)}) · "
         f"[Third edition, companion proof and ZIP]({study_url(COMPANION)}) · "
@@ -242,6 +246,9 @@ footer { border-top:1px solid var(--line); padding-top:1rem; }
 <a href="@GITINDEX@/declaration-graph">Declaration route to rank-one normalization</a> ·
 <a href="@GITINDEX@/ramified-companion">Ramified companion checkpoint</a></p>
 </header>
+<section aria-label="Dirichlet GRH consequence study"><h2>The Finite Proof and the Open Premise</h2>
+<p>Both kernels accepted the 15 finite schedules covering 16,927 blocks. The two discharged bounds have independent con-ron verdicts. Stock Lean’s full replays remain open. The new edition identifies the declaration active during the faster memory rise and compares Bach and Huelsbergen’s printed table with Bach’s errata and the complete record sequence through ten million.</p>
+<p><a href="https://github.com/nousentllc/riemann-hypothesis/blob/a8bf5cd2a4b4abc7b3eb8e06057f50113e34c371/research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-table1-review/edition/manuscript/FM06-The-Finite-Proof-and-the-Open-Premise-Table-1-Review.pdf">Read the 168-page study</a> · <a href="https://github.com/nousentllc/riemann-hypothesis/blob/a8bf5cd2a4b4abc7b3eb8e06057f50113e34c371/research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-table1-review/README.md">Editable source, companion notes and reproducibility files</a></p></section>
 <aside class="latest">
 <h2>Ramified Gram-fiber masses at valuation 4k</h2>
 <p>@DENSITYSUMMARY@</p>
