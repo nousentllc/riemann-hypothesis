@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\pdfvariable suppressoptionalinfo 512
+\usepackage{microtype}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.25em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Zm}{(\mathbb{Z}/m\mathbb{Z})^{*}}
+\newcommand{\one}{\mathbf{1}}
+\title{The Best Constant in Theorem~3 of Bach (1990) Is $2/\log^2 3$\\ \large (assuming ERH)}
+\author{\includegraphics[height=.8in,width=1.15in,keepaspectratio]{Nous Black.png}\\[6pt]Justin Candler\\ \small Nous Enterprises LLC \quad \texttt{JCandler@nous-enterprises.com}}
+\date{5 December 2026 \quad (correspondence edition; independent interval checks)}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+At the end of \S6 of [Bach90], Bach notes that the constant in Theorem~2 can be lowered to $2/\log^2 3$, and that ``possibly this is also true of Theorem~3, but no attempt has been made to verify such a claim.'' We give a computer-assisted argument for the sharp weak inequality under ERH. Assuming ERH, for every $m\ge 3$ and every proper subgroup $G$ of $\Zm$, the least positive unit outside $G$ is at most $(2/\log^2 3)\log^2 m$, with equality only for $m=3$. The proof splits into three ranges. Exact computation covers $m\le 10^7$. An explicit-formula inequality in the style of [Bach90, \S4], checked on 18 intervals with outward-rounded arithmetic, covers $10^7<m\le e^{100}$. A theorem of Lamzouri, Li and Soundararajan covers $m\ge e^{100}$.
+\end{abstract}
+
+\section{Statement}
+Write $c:=2/\log^2 3=1.6570709\ldots$. Let $G(m)$ be the largest, over proper subgroups $G$ of $\Zm$, of the least positive integer $x$ with $(x,m)=1$ and $x\bmod m\notin G$. Equivalently, $G(m)$ is the least $y$ such that the primes $p\le y$ with $p\nmid m$ generate $\Zm$. The least unit outside $G$ is always prime, since some prime factor of it also lies outside $G$.
+
+\begin{theorem}\label{thm}
+Assume ERH (the Riemann Hypothesis for $\zeta$ and for all Dirichlet $L$-functions). Then
+\[
+G(m)\ \le\ c\,\log^2 m\qquad\text{for every } m\ge 3,
+\]
+with equality only for $m=3$. Thus $2/\log^2 3$ is the minimum coefficient in the weak witness inequality. It is the infimum for a strict inequality at every modulus, since equality occurs at $m=3$.
+\end{theorem}
+
+\noindent The three ranges are as follows.
+\begin{itemize}
+\item[(I)] $3\le m\le 10^7$: unconditional exact computation (\S2).
+\item[(II)] $10^7<m\le e^{100}\approx 2.69\times 10^{43}$: an explicit inequality (Proposition~\ref{prop:main}), checked on 18 intervals of $\log m$ (\S3).
+\item[(III)] $m\ge e^{100}$: [LLS15, Theorem~1.1(1)] together with Robin's bound for $\omega(m)$ (\S4).
+\end{itemize}
+
+\section{Range I: \texorpdfstring{$m\le 10^7$}{m <= 10^7}}
+$G(m)$ was computed exactly for all $m\le 10^7$, as described in the companion note on [BH93]. The method uses characters: for each prime $\ell$ dividing the exponent of $\Zm$, it tracks the $\mathbb{F}_\ell$-span of the images of the primes $p\nmid m$. The values were cross-checked against brute-force subgroup generation for $m\le 2\times10^4$. The maximum of $G(m)/\log^2m$ over $3\le m\le 10^7$ is exactly $c$, attained only at $m=3$ (where $G(3)=2$). The next largest value is $1.5610$, at $m=4$. For $10^6\le m\le 10^7$ the maximum is $97/\log^2(5{,}053{,}620)\approx0.4071213122$.
+
+\emph{Second coverage.} Proposition~\ref{prop:main} below can also be applied modulus by modulus, using the actual prime divisors of $m$, $\log m$ in bins of width $0.01$, and double precision. Applied this way it covers every $m$ with $2\times10^4<m\le10^7$ except $m=30030=2\cdot3\cdot5\cdot7\cdot11\cdot13$. For that modulus, direct subgroup closure confirms that the primes $\le c\log^2m$ generate. So every $m\le10^7$ is checked by two independent methods. This second check assumes ERH; Range~I itself does not.
+
+\section{Range II: an explicit inequality}
+\subsection{Reduction to a primitive character}
+Let $x>1$. If the primes $p<x$ with $p\nmid m$ do not generate $\Zm$, there is a nontrivial character $\chi\bmod m$ with $\chi(p)=1$ for all such $p$. This character is induced by a primitive $\chi^*$ of conductor $f\mid m$, with $f\ge 3$, and we write $\kappa\in\{0,1\}$ for its parity. So:
+\begin{center}
+\textbf{H}$(x)$:\quad $\chi^*(p)=1$ for every prime $p<x$ with $p\nmid m$.
+\end{center}
+It suffices to show that \textbf{H}$(x)$ is impossible for some $x\le c\log^2 m$. From here on we write $\chi$ for $\chi^*$.
+
+\subsection{The explicit formula}
+Fix $0<a<1$, put $\sigma=1+a$, and write $\ell=\log x$. Let $\psi=\Gamma'/\Gamma$. For $\chi$ primitive (or $\chi=1$, meaning $\zeta$), shifting the contour in $\frac1{2\pi i}\int_{(2)}-\frac{L'}{L}(s,\chi)\frac{x^s}{(s+a)^2}\,ds$ gives the kernel of [Bach90, Lemma~4.4]:
+\begin{multline}\label{eq:EF}
+S_\chi(x):=\sum_{n<x}\Lambda(n)\chi(n)\Bigl(\frac nx\Bigr)^{a}\log\frac xn
+=\delta_\chi\frac{x}{(1+a)^2}-\sum_\rho\frac{x^\rho}{(\rho+a)^2}-T^{\rm triv}_\chi\\
+-x^{-a}\Bigl[\Bigl(\frac{L'}{L}\Bigr)'(-a,\chi)+\frac{L'}{L}(-a,\chi)\,\ell\Bigr].
+\end{multline}
+Here $\delta_\chi=1$ only for $\chi=1$. The trivial-zero term is $T^{\rm triv}_\chi=\sum_k x^{-k}/(k-a)^2$, with $k$ running over $\kappa,\kappa+2,\dots$ for $\chi\ne1$ and over $2,4,\dots$ for $\zeta$; it is positive.
+
+\textit{Subtracting.} Subtract the real part of \eqref{eq:EF} for $\chi$ from \eqref{eq:EF} for $\zeta$. The left sides combine to
+\[
+P:=\sum_{n<x}\Lambda(n)\bigl(1-\operatorname{Re}\chi(n)\bigr)(n/x)^a\log(x/n).
+\]
+
+\textit{Zero sums.} Under ERH, $|\sum_\rho x^\rho(\rho+a)^{-2}|\le\sqrt x\sum_\rho|\rho+a|^{-2}$. For $\operatorname{Re}\rho=\frac12$ we have
+\[
+|\rho+a|^{-2}=\tfrac{2}{2a+1}\operatorname{Re}\,(1+a-\rho)^{-1}.
+\]
+The Hadamard products evaluate the resulting sums:
+\[
+\sum_\rho\operatorname{Re}\tfrac1{\sigma-\rho}=\operatorname{Re}\tfrac{L'}{L}(\sigma,\chi)+\tfrac12\log\tfrac f\pi+\tfrac12\psi\bigl(\tfrac{\sigma+\kappa}2\bigr)
+\]
+and, for $\zeta$,
+\[
+\tfrac{\zeta'}{\zeta}(\sigma)+\tfrac1{\sigma-1}+\tfrac12\psi\bigl(\tfrac\sigma2+1\bigr)-\tfrac12\log\pi
+\]
+[Dav, Ch.~12]. We use $\tfrac12\psi(\tfrac\sigma2+1)=\tfrac12\psi(\tfrac{1+a}{2})+\tfrac1{1+a}$.
+
+\textit{The point $s=-a$.} The functional equation gives
+\[
+\frac{L'}{L}(-a,\chi)=-\log\frac f\pi-\tfrac12\psi\bigl(\tfrac{\kappa-a}2\bigr)-\tfrac12\psi\bigl(\tfrac{1+a+\kappa}2\bigr)-\frac{L'}{L}(1+a,\bar\chi),
+\]
+and differentiating it gives the corresponding formula with $\mp\frac14\psi'$.
+
+\textit{Assembly.} Put $K_z=2\sqrt x/(2a+1)$, $K_e=x^{-a}$, and $t_n=\operatorname{Re}\chi(n)$. For every primitive $\chi$ (no hypothesis yet),
+\begin{multline}\label{eq:star}
+\frac{x}{(1+a)^2}\le P+K_z\Bigl[\tfrac12\log f-\log\pi+\tfrac1{1+a}+\tfrac1a+\tfrac12\psi(\tfrac{1+a}2)+\tfrac12\psi(\tfrac{1+a+\kappa}2)-\sum_n\tfrac{\Lambda(n)(1+t_n)}{n^\sigma}\Bigr]\\
++T^{\rm triv}_\zeta-T^{\rm triv}_\chi+K_e\Bigl[\bigl(\tfrac{\zeta'}{\zeta}\bigr)'(-a)+\tfrac{\zeta'}{\zeta}(-a)\,\ell\Bigr]
++K_e\Bigl[\tfrac14\psi'(\tfrac{\kappa-a}2)-\tfrac14\psi'(\tfrac{1+a+\kappa}2)-\sum_n\tfrac{\Lambda(n)t_n\log n}{n^\sigma}\\
++\Bigl(\log\tfrac f\pi+\tfrac12\psi(\tfrac{\kappa-a}2)+\tfrac12\psi(\tfrac{1+a+\kappa}2)-\sum_n\tfrac{\Lambda(n)t_n}{n^\sigma}\Bigr)\ell\Bigr].
+\end{multline}
+The only inequality used so far is the bound on the zero sums. The term $-T^{\rm triv}_\chi$ is kept: for $\kappa=0$ it contains $-1/a^2$, which nearly cancels $\frac14K_e\psi'(-a/2)$.
+
+\subsection{Using the hypothesis}
+Every $n$-dependent term in \eqref{eq:star} has the form $\Lambda(n)g_n(t_n)$, where
+\[
+g_n(t)=-K_z(1+t)n^{-\sigma}-K_e(\log n+\ell)\,t\,n^{-\sigma}+\one[n<x](1-t)(n/x)^a\log(x/n)
+\]
+is linear in $t\in[-1,1]$. Under \textbf{H}$(x)$ the values $t_n$ are as follows.
+\begin{itemize}
+\item $t_{p^k}=1$ for every $k$ when $p<x$ and $p\nmid m$.
+\item $t_{p^k}=0$ when $p\mid f$.
+\item $t_{p^k}=\cos k\theta_p$ when $p\mid m$, $p\nmid f$, $p<x$.
+\item For $p\ge x$, $g_n$ is decreasing in $t$, so $t=-1$ is the worst case.
+\end{itemize}
+Define
+\begin{gather*}
+\Phi_1=\sum_{p<x}\frac{\log p}{p^\sigma-1},\qquad \Phi_2=\sum_{p<x}\frac{p^\sigma\log^2p}{(p^\sigma-1)^2},\\
+Z_1=-\frac{\zeta'}{\zeta}(\sigma),\qquad Z_2=\Bigl(\frac{\zeta'}{\zeta}\Bigr)'(\sigma),\qquad c_f=\tfrac12K_z+K_e\ell,
+\end{gather*}
+and for each prime $p<x$ and $k\ge1$
+\[
+C_{p,k}=\log p\Bigl[\bigl(K_z+K_e(k\log p+\ell)\bigr)p^{-k\sigma}+\one[p^k<x]\,(p^k/x)^a\log(x/p^k)\Bigr].
+\]
+Then put
+\[
+\Delta^F_p=\sum_{k\ge1}C_{p,k},\qquad \Delta^Q_p=\sup_\theta\sum_{k\ge1}(1-\cos k\theta)\,C_{p,k},\qquad
+\mathrm{cost}_p=\max\bigl(\Delta^F_p,\ \Delta^Q_p-c_f\log p\bigr),
+\]
+and
+\begin{align*}
+B_\kappa&=K_z\Bigl[-\log\pi+\tfrac1{1+a}+\tfrac1a+\tfrac12\psi(\tfrac{1+a}2)+\tfrac12\psi(\tfrac{1+a+\kappa}2)-2\Phi_1\Bigr]\\
+&\quad+K_e\Bigl[\bigl(\tfrac{\zeta'}{\zeta}\bigr)'(-a)+\tfrac{\zeta'}{\zeta}(-a)\,\ell+\tfrac14\psi'(\tfrac{\kappa-a}2)-\tfrac14\psi'(\tfrac{1+a+\kappa}2)\\
+&\qquad\quad+\bigl(-\log\pi+\tfrac12\psi(\tfrac{\kappa-a}2)+\tfrac12\psi(\tfrac{1+a+\kappa}2)\bigr)\ell+Z_2-2\Phi_2+(Z_1-2\Phi_1)\ell\Bigr]\\
+&\quad+T^{\rm triv}_\zeta-T^{\rm triv}_\chi.
+\end{align*}
+
+\begin{proposition}[ERH]\label{prop:main}
+Assume \textbf{H}$(x)$. Let $F$ be the set of primes $p<x$ dividing $f$, and $Q$ the set of primes $p<x$ dividing $m$ but not $f$. Then
+\[
+\frac{x}{(1+a)^2}\ \le\ B_\kappa+c_f\log m+\sum_{p\in F\cup Q}\mathrm{cost}_p .
+\]
+\end{proposition}
+\begin{proof}
+Insert the values of $t_n$ into \eqref{eq:star}. The primes $p<x$ with $p\nmid m$, and the tail $p\ge x$ taken at $t=-1$, give $B_\kappa$ plus $c_f\log f$. Changing a prime from $t=1$ to its actual status adds $(1-t)C_{p,k}$ for each $k$. This totals $\Delta^F_p$ for $p\in F$ and at most $\Delta^Q_p$ for $p\in Q$. Finally, $f\prod_{p\in Q}p$ divides $m$, so $\log f\le\log m-\sum_{p\in Q}\log p$.
+\end{proof}
+
+\subsection{Certification}
+\begin{lemma}\label{lem:cert}
+Let $L_0<L_1$, $0<a<1$, $x=cL_0^2$, and let $k$ be the largest integer with $p_1\cdots p_k\le e^{L_1}$. Suppose that for $\kappa=0$ and $\kappa=1$,
+\[
+\frac{x}{(1+a)^2}-B_\kappa-c_fL_1-\bigl(\text{sum of the $k$ largest }\mathrm{cost}_p,\ p<x\bigr)\ >\ 0 .
+\]
+Then $G(m)<c\log^2m$ for every $m$ with $\log m\in[L_0,L_1]$.
+\end{lemma}
+\begin{proof}
+$|F\cup Q|\le\omega(m)\le k$, $\log m\le L_1$, and $x\le c\log^2m$, so Proposition~\ref{prop:main} rules out \textbf{H}$(x)$.
+\end{proof}
+
+Table~\ref{tab:cert} lists 18 certificates covering $\log m\in[\log10^7,\,100]$. Each margin is evaluated at 30 significant digits (mpmath), using $\zeta$ and its derivatives, $\psi$, $\psi'$, and finite prime sums. The supremum in $\Delta^Q_p$ is bounded above by a grid of 4097 points in $[0,\pi]$ plus a Lipschitz term. In every certificate, the $k$ largest costs come from the branch $p\mid f$ ($\Delta^F_p$). The smallest margin is $4.49$, for odd characters at $m\approx10^7$, against a left side of about $202$.
+
+\input{cert_table.tex}
+
+\paragraph{Independent interval certificate.} An independent program read only the 18 pairs of logarithmic endpoints, the smoothing parameters and the proposed primorial counts. It recomputed the counts, the zeta and gamma terms, and the available prime costs using 160-bit Arb balls. Write $F=\sum_{j\ge1}C_{p,j}$. The bound $\Delta_p^Q\le2F$ already gives positive lower margins for both parities on every interval, with minimum $0.010932376228$. For a larger margin put $u=\cos\theta$. The first two terms in $\Delta_p^Q$ are
+\[
+ C_{p,1}(1-u)+2C_{p,2}(1-u^2),\qquad -1\le u\le1 .
+\]
+Their maximum equals $2C_{p,1}$ when $C_{p,1}\ge4C_{p,2}$ and $C_{p,1}+2C_{p,2}+C_{p,1}^2/(8C_{p,2})$ otherwise. The remaining terms contribute at most $2(F-C_{p,1}-C_{p,2})$. We rounded each prime cost upwards before sorting and the final margins downwards. Over all 18 intervals the resulting certified lower margins are $17.119683352655$ for even characters and $4.082923055379$ for odd characters. This calculation uses no angular mesh. The first interval starts below $\log(10^7+1)$, and consecutive written endpoints coincide. Thus every integer in Range II is covered.
+
+\section{Range III: \texorpdfstring{$m\ge e^{100}$}{m >= e^100}}
+[LLS15, Theorem~1.1(1)] assumes GRH and $q\ge3000$. It states that the least prime $\ell\nmid q$ outside a proper subgroup $H$ satisfies $\ell\le(\log q+B(q))^2$, where
+\[
+B(q)\le 2\log\log q+3+2\omega(q)(\log\log q)^2/\log q.
+\]
+The 2017 correction to [LLS15] concerns its Theorems~1.2 and~1.3, not Theorem~1.1. By [Rob83], $\omega(q)\le1.38402\log q/\log\log q$ for $q\ge3$, so $B(q)\le4.76804\log\log q+3$. The required inequality $\log q+B(q)\le\sqrt c\log q$ follows from
+\[
+h(L)=(\sqrt c-1)L-4.76804\log L-3\ \ge\ 0,\qquad L=\log q .
+\]
+Now $h(100)=3.77>0$, and $h$ is increasing for $L>16.6$.
+
+\section{Checks}
+\begin{itemize}
+\item \textbf{Explicit formula for $\zeta$.} We checked \eqref{eq:EF} for $\zeta$ against the first 400 zeros at $x\in\{30,100,300\}$ and $a\in\{0.15,0.5,0.85\}$. Every residual is below $1.4\%$ of the truncation error.
+\item \textbf{Explicit formula for $L$-functions.} For the real primitive characters of discriminants $-4,5,-3,8,-7$, we located zeros up to height 60; the counts match $N(T)$. The residuals are below $4\%$ of the truncation error, while flipping the sign of the $s=-a$ term would exceed it.
+\item \textbf{Hadamard identity for $L$.} For the characters of discriminants $-4,5,-3,8$, we summed $\operatorname{Re}1/(\sigma-\rho)$ over zeros up to height 100 and added a tail estimate. This reproduces $\operatorname{Re}\frac{L'}{L}(\sigma)+\frac12\log\frac f\pi+\frac12\psi(\frac{\sigma+\kappa}2)$ to within $5\times10^{-4}$ relative, for $\sigma\in\{1.2,1.5,1.9\}$. It checks the cancellation $\operatorname{Re}B(\chi)=-\sum_\rho\operatorname{Re}1/\rho$.
+\item \textbf{Functional-equation formula.} The formula for $L'/L(-a)$ and its derivative agrees with direct evaluation to $10^{-17}$, for real and complex characters with conductor $\le13$.
+\item \textbf{Bounding step.} For real characters with conductors 311, 479 and 1559, and for moduli $m=f\cdot\{1,6,10,210\}$ at which \textbf{H}$(x)$ actually holds, the right side of Proposition~\ref{prop:main} exceeds the exact right side of \eqref{eq:star} in all 18 cases.
+\item \textbf{Falsification.} At $x=G(m)$ some character does satisfy \textbf{H}$(x)$. We tested 485{,}911 moduli: every $m\le2\times10^5$, and every $m\le10^7$ with $G(m)\ge31$. For none of them does the inequality rule out both parities at $x=G(m)$. The closest approach is a margin of $-0.73$.
+\item \textbf{Independent re-evaluation.} A second program evaluated the right side in the unrearranged form \eqref{eq:star}, by explicit summation over prime powers for the worst configuration. It reproduces all 36 certified margins to within $1.3\times10^{-11}$.
+\end{itemize}
+One tooling hazard turned up. In mpmath~1.4.1, \texttt{dirichlet(s,chi,2)} returns $L(s,\chi)$ rather than $L''(s,\chi)$. The checks therefore compute $L$-function derivatives from Hurwitz-zeta derivatives. The certification itself never calls \texttt{dirichlet}.
+
+\section{Scope and limits}
+\begin{itemize}
+\item The result depends on ERH: RH for $\zeta$, and GRH for $L(s,\chi)$ with $\chi$ primitive of conductor $f\mid m$. Range~III also uses [LLS15], which assumes GRH. Range~I is unconditional.
+\item The original table uses 30-digit floating point. The separate Arb calculation encloses a conservative upper bound for the same 36 tests. Its smallest certified margin exceeds $4.08$. The analytic derivation is given in conventional mathematical form and remains available for independent review. The sharp coefficient has no Lean kernel receipt.
+\item Strictness: in Ranges~II and~III the inequality $G(m)<c\log^2m$ is strict, so equality occurs only at $m=3$.
+\item As for slack, the bound is far from the truth: Bach and Huelsbergen's heuristic puts $G(m)$ near $\log m\log\log m/\log2$. The tightest case for the method is odd characters with $2\cdot3\cdots17\cdot89$ (or $\cdots19$) dividing $m$, near $m=10^7$.
+\end{itemize}
+
+\paragraph{Reproduction.} Run \texttt{python validate.py}, \texttt{python scan.py}, \texttt{python recheck.py} and \texttt{python lls\_tail.py} in \texttt{thm3/}. These need Python~3 with mpmath, numpy and scipy, and take a few minutes. \texttt{SHA256SUMS} fixes the outputs.
+
+\paragraph{Human--AI collaboration and author responsibility.} Justin Candler selected the question in [Bach90, \S6], supplied the original papers and directed the checks. Anthropic’s Claude developed the explicit-formula argument and the first numerical implementation. Uriel, the project research harness in OpenAI’s ChatGPT environment, used Codex to independently reproduce the finite table and the interval inequalities. The companion reproducibility materials give the inputs, checks and bounds. Justin Candler retains responsibility for interpretation, attribution and release.
+
+\begin{thebibliography}{9}
+\bibitem[Bach90]{Bach90} E.~Bach, Explicit bounds for primality testing and related problems, \emph{Math.\ Comp.}\ \textbf{55} (1990), 355--380. \url{https://doi.org/10.1090/s0025-5718-1990-1023756-8}
+\bibitem[BH93]{BH93} E.~Bach and L.~Huelsbergen, Statistical evidence for small generating sets, \emph{Math.\ Comp.}\ \textbf{61} (1993), 69--82. \url{https://doi.org/10.1090/s0025-5718-1993-1195432-5}
+\bibitem[Dav]{Dav} H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., Springer GTM 74, 2000, Chs.~9, 12.
+\bibitem[LLS15]{LLS15} Y.~Lamzouri, X.~Li and K.~Soundararajan, Conditional bounds for the least quadratic non-residue and related problems, \emph{Math.\ Comp.}\ \textbf{84} (2015), 2391--2412; corrigendum \textbf{86} (2017), 2551--2554. \url{https://doi.org/10.1090/s0025-5718-2015-02925-1}
+\bibitem[Rob83]{Rob83} G.~Robin, Estimation de la fonction de Tchebychef $\theta$ sur le $k$-i\`eme nombre premier et grandes valeurs de la fonction $\omega(n)$ nombre de diviseurs premiers de $n$, \emph{Acta Arith.}\ \textbf{42} (1983), 367--389 (Th\'eor\`eme~11).
+\end{thebibliography}
+\end{document}
