@@ -10,12 +10,12 @@
 \newcommand{\Zn}{(\mathbb{Z}/n\mathbb{Z})^{*}}
 \title{A Note on Table~1 of Bach and Huelsbergen,\\ ``Statistical Evidence for Small Generating Sets'' (1993)}
 \author{\includegraphics[height=.8in,width=1.15in,keepaspectratio]{Nous Black.png}\\[6pt]Justin Candler\\ \small Nous Enterprises LLC \quad \texttt{JCandler@nous-enterprises.com}}
-\date{5 December 2026 (correspondence edition)}
+\date{5 December 2026 (independent table replay edition)}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Table~1 of Bach and Huelsbergen [BH93] lists 23 proposed record values of $G(n)$ for $n\le10^9$. We recomputed $G(n)$ exactly for every $n\le 10^7$. An independent brute-force program confirms every value for $n\le 2\times10^4$. Separate Smith normal form checks reproduce $G(n)$ at all 23 printed moduli. However, the record sequence omits four records below $10^7$: $n=70, 714, 2706, 164220$, with $G=19,31,43,71$. As a consequence, six listed rows are not records: $n=120,780,920,6090,205608,249690$. Above these the table agrees with our computation, from $n=2225685$ to $10^7$. The finite discrepancies concern record status. We have not repeated the exhaustive computation through $10^9$. The range of the ratio $a'(n)$ is unchanged, and the corrected number of records below $10^9$ (21, if the four rows above $10^7$ are complete) is closer to the extreme-value prediction $\log 10^9+\gamma\approx 21.3$ than the printed 23.
+Table~1 of Bach and Huelsbergen [BH93] lists 23 proposed record values of $G(n)$ for $n\le10^9$. We recomputed $G(n)$ exactly for every $n\le 10^7$. Separately implemented Python and C++ character-method programs agree byte for byte through $10^7$ (SHA-256 \texttt{112ba04d}\ldots\texttt{4c2fa7}). Direct subgroup enumeration also agrees through $2\times10^4$. Separate Smith normal form checks reproduce $G(n)$ at all 23 printed moduli. However, the record sequence omits four records below $10^7$: $n=70, 714, 2706, 164220$, with $G=19,31,43,71$. As a consequence, six listed rows are not records: $n=120,780,920,6090,205608,249690$. Above these the table agrees with our computation, from $n=2225685$ to $10^7$. The finite discrepancies concern record status. We have not repeated the exhaustive computation through $10^9$. The range of the ratio $a'(n)$ is unchanged, and the corrected number of records below $10^9$ (21, if the four rows above $10^7$ are complete) is closer to the extreme-value prediction $\log 10^9+\gamma\approx 21.3$ than the printed 23.
 \end{abstract}
 
 \section{Definition and conventions}
@@ -24,7 +24,7 @@ For $n\ge 3$ let $G(n)$ be the least $x$ such that the primes $p\le x$ with $p\n
 \item \textbf{$\le$ versus $<$.} The abstract of [BH93] uses ``$\le x$''. Section~1 writes ``$<x$''. The tabulated values match the ``$\le$'' reading; for example, $G(24)=13$.
 \item \textbf{Units instead of primes.} Equivalently, $G(n)$ is the least $x$ such that the units $a\le x$ generate $\Zn$. The least unit outside a proper subgroup $H$ is always prime: if it factored, its factors would be smaller units, hence in $H$, and so would their product. Hence $G(n)=\max_H \min\{a\in\Zn\setminus H\}$ over proper subgroups $H$, which is the quantity in Bach's Theorem~3 [Bach90]. The same $G(n)$ appears as OEIS A232928 (Finch, 2013) and A285512 (2017).
 \end{itemize}
-A \emph{record} is an $n$ with $G(n)>G(m)$ for every $3\le m<n$. This is the definition used for Table~1: ``values of $n$ for which $G(n)$ exceeds all previous values'' [BH93, \S7].
+A \emph{record} is an $n$ with $G(n)>G(m)$ for every $3\le m<n$. The Table~1 heading on printed p.~77 specifies $n\le10^9$. The accompanying text defines the records as ``values of $n$ for which $G(n)$ exceeds all previous values'' [BH93, \S7].
 
 \section{The smallest discrepancy, checked by hand}
 For $n=70$ we have $\Zn\cong(\mathbb{Z}/5)^*\times(\mathbb{Z}/7)^*\cong C_4\times C_6$. Its $2$-Sylow subgroup is $C_4\times C_2$, so the Frattini quotient $A/2A$ has dimension $2$ over $\mathbb{F}_2$. It is detected by the quadratic characters $(\cdot\,|\,5)$ and $(\cdot\,|\,7)$, which is the method of [BH93, \S6]. The primes not dividing $70$ give the following vectors, writing $0$ for $+1$ and $1$ for $-1$:
@@ -40,7 +40,9 @@ The primes $3,11,13,17$ span only the line through $(1,1)$, so their images in t
 Since $70<120$ and $19>17=G(120)$, the row $n=120$ of Table~1 cannot be a record, and the exhaustive scan confirms that $n=70$ is itself a strict record.
 
 \section{Method}
-We computed $G(n)$ for all $3\le n\le 10^7$ by the character method, and independently by brute force for $n\le 2\times10^4$.
+Two independent implementations, one in Python and one in C++17, use the character criterion for all $3\le n\le10^7$. Both returned identical thresholds at all 9,999,998 moduli. Each entry is $G(n)$. The 10,000,001-byte arrays include three leading zero sentinels. Their common SHA-256 is
+\begin{center}\small\texttt{112ba04db001786c759d3ee06f1b0dbd}\\\texttt{287de02fc896408557d0fba0ac4c2fa7}.\end{center}
+We also used the mathematically different method of direct subgroup closure through $2\times10^4$. A Smith normal form calculation checked the indices immediately before and at each of the 23 printed thresholds. Before each final prime the index was two. With that prime it was one.
 \begin{enumerate}
 \item \textbf{Brute force} ($n\le 2\times 10^4$). Starting from $H=\{1\}$, adjoin units $a=2,3,\dots$ one at a time, closing $H\langle a\rangle$ by repeated coset multiplication, until $|H|=\varphi(n)$.
 \item \textbf{Character method} ($n\le 10^7$). This follows [BH93, \S6]. Decompose $\Zn$ by CRT into cyclic components. These are generated by a primitive root mod $p^e$ for odd $p$, and by $-1$ and $5$ mod $2^e$. For each prime $\ell\mid\varphi(n)$, compute coordinates in $A/\ell A$ as discrete logarithms mod~$\ell$. Adjoin primes $q\nmid n$ in increasing order, keeping an echelon basis over $\mathbb{F}_\ell$, until every $\ell$-rank is attained. When $\ell$ divides only one component order, a zero/nonzero test suffices.
@@ -105,13 +107,13 @@ Section~6 of [Bach90] notes that in Theorem~2 the constant $2$ may be replaced b
 \item $G(n)>\log^2 n$ only for $n\in\{3,4,6,8,12,20,24,70\}$;
 \item For $10^6\le n\le10^7$, the maximum is $97/\log^2(5{,}053{,}620)\approx0.4071213122$, hence the ratio is below $0.4072$.
 \end{itemize}
-So, within this range, $2/\log^2 3$ is also the best constant for Theorem~3.
+These finite conclusions are unconditional. The companion note, \emph{The Best Constant in Theorem~3 of Bach (1990)}, gives a computer-assisted argument under ERH for all $m\ge3$. Its Section~3 proves the interval inequalities with outward-rounded arithmetic, conditional on the explicit-formula reduction in its Proposition~1.
 
 \section{Scope and reproduction}
 \begin{itemize}
 \item \textbf{Not checked.} We did not scan the full interval $10^7<n\le10^9$, so we cannot say whether further records are missing there. Our corrections are complete up to $10^7$.
 \item \textbf{Cause.} The calculation at $70$ uses the character method described in the original paper. Establishing how the omissions arose would require evidence about the historical calculation or preparation of the table.
-\item \textbf{Code and data.} The companion archive contains both threshold implementations, the record list and the full table through $10^7$ encoded as one byte per index. The table has SHA-256 prefix \texttt{112ba04d} and suffix \texttt{4c2fa7}. The manifest gives its complete digest.
+\item \textbf{Code and data.} In \texttt{Bach-Certificate-Replay.zip}, run \texttt{python replay\_bach.py --full} to rebuild the C++17 threshold table, compare every byte with the Python table, and repeat all 23 Smith normal form checks. The archive contains both implementations, the record list and the full table through $10^7$ encoded as one byte per index. The table has SHA-256 prefix \texttt{112ba04d} and suffix \texttt{4c2fa7}. The manifest gives its complete digest.
 \end{itemize}
 
 \paragraph{Human--AI collaboration and author responsibility.} Justin Candler supplied the papers, directed the investigation and selected the checks. Anthropic’s Claude developed the first record reconstruction. Uriel, the project research harness in OpenAI’s ChatGPT environment, used Codex to repeat the full character-method computation in a separate implementation and to check the 23 printed values by Smith normal form. The companion working records identify the two algorithms and the integer table digest. Justin Candler retains responsibility for interpretation, attribution and release.

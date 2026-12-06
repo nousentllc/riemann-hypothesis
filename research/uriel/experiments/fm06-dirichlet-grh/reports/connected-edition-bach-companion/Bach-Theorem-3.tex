@@ -16,7 +16,7 @@
 \newcommand{\one}{\mathbf{1}}
 \title{The Best Constant in Theorem~3 of Bach (1990) Is $2/\log^2 3$\\ \large (assuming ERH)}
 \author{\includegraphics[height=.8in,width=1.15in,keepaspectratio]{Nous Black.png}\\[6pt]Justin Candler\\ \small Nous Enterprises LLC \quad \texttt{JCandler@nous-enterprises.com}}
-\date{5 December 2026 \quad (correspondence edition; independent interval checks)}
+\date{5 December 2026 \quad (Arb certificate edition for correspondence)}
 \begin{document}
 \maketitle
 
@@ -43,7 +43,7 @@ with equality only for $m=3$. Thus $2/\log^2 3$ is the minimum coefficient in th
 \end{itemize}
 
 \section{Range I: \texorpdfstring{$m\le 10^7$}{m <= 10^7}}
-$G(m)$ was computed exactly for all $m\le 10^7$, as described in the companion note on [BH93]. The method uses characters: for each prime $\ell$ dividing the exponent of $\Zm$, it tracks the $\mathbb{F}_\ell$-span of the images of the primes $p\nmid m$. The values were cross-checked against brute-force subgroup generation for $m\le 2\times10^4$. The maximum of $G(m)/\log^2m$ over $3\le m\le 10^7$ is exactly $c$, attained only at $m=3$ (where $G(3)=2$). The next largest value is $1.5610$, at $m=4$. For $10^6\le m\le 10^7$ the maximum is $97/\log^2(5{,}053{,}620)\approx0.4071213122$.
+$G(m)$ was computed exactly for all $m\le 10^7$, as described in the companion note on [BH93]. The method uses characters: for each prime $\ell$ dividing the exponent of $\Zm$, it tracks the $\mathbb{F}_\ell$-span of the images of the primes $p\nmid m$. Two separately implemented character-method programs (Python and C++17) produced byte-identical tables on all 9,999,998 moduli, with SHA-256 prefix \texttt{112ba04d} and suffix \texttt{4c2fa7}. The three leading zero bytes are sentinels for indices 0--2. The finite-group method was cross-checked against direct subgroup generation for $m\le 2\times10^4$. The maximum of $G(m)/\log^2m$ over $3\le m\le 10^7$ is exactly $c$, attained only at $m=3$ (where $G(3)=2$). The next largest value is $1.5610$, at $m=4$. For $10^6\le m\le 10^7$ the maximum is $97/\log^2(5{,}053{,}620)\approx0.4071213122$.
 
 \emph{Second coverage.} Proposition~\ref{prop:main} below can also be applied modulus by modulus, using the actual prime divisors of $m$, $\log m$ in bins of width $0.01$, and double precision. Applied this way it covers every $m$ with $2\times10^4<m\le10^7$ except $m=30030=2\cdot3\cdot5\cdot7\cdot11\cdot13$. For that modulus, direct subgroup closure confirms that the primes $\le c\log^2m$ generate. So every $m\le10^7$ is checked by two independent methods. This second check assumes ERH; Range~I itself does not.
 
@@ -154,15 +154,14 @@ Then $G(m)<c\log^2m$ for every $m$ with $\log m\in[L_0,L_1]$.
 $|F\cup Q|\le\omega(m)\le k$, $\log m\le L_1$, and $x\le c\log^2m$, so Proposition~\ref{prop:main} rules out \textbf{H}$(x)$.
 \end{proof}
 
-Table~\ref{tab:cert} lists 18 certificates covering $\log m\in[\log10^7,\,100]$. Each margin is evaluated at 30 significant digits (mpmath), using $\zeta$ and its derivatives, $\psi$, $\psi'$, and finite prime sums. The supremum in $\Delta^Q_p$ is bounded above by a grid of 4097 points in $[0,\pi]$ plus a Lipschitz term. In every certificate, the $k$ largest costs come from the branch $p\mid f$ ($\Delta^F_p$). The smallest margin is $4.49$, for odd characters at $m\approx10^7$, against a left side of about $202$.
-
-\input{cert_table.tex}
-
-\paragraph{Independent interval certificate.} An independent program read only the 18 pairs of logarithmic endpoints, the smoothing parameters and the proposed primorial counts. It recomputed the counts, the zeta and gamma terms, and the available prime costs using 160-bit Arb balls. Write $F=\sum_{j\ge1}C_{p,j}$. The bound $\Delta_p^Q\le2F$ already gives positive lower margins for both parities on every interval, with minimum $0.010932376228$. For a larger margin put $u=\cos\theta$. The first two terms in $\Delta_p^Q$ are
+\paragraph{Outward-rounded proof of the numerical hypotheses.} An independent program read only the 18 pairs of logarithmic endpoints, the smoothing parameters and the proposed primorial counts. It recomputed the counts, the zeta and gamma terms, and the prime costs using 160-bit Arb balls. Write $F=\sum_{j\ge1}C_{p,j}$. The bound $\Delta_p^Q\le2F$ already gives positive lower margins for both parities on every interval, with minimum $0.010932376228$. For a larger margin put $u=\cos\theta$. The first two terms in $\Delta_p^Q$ are
 \[
  C_{p,1}(1-u)+2C_{p,2}(1-u^2),\qquad -1\le u\le1 .
 \]
-Their maximum equals $2C_{p,1}$ when $C_{p,1}\ge4C_{p,2}$ and $C_{p,1}+2C_{p,2}+C_{p,1}^2/(8C_{p,2})$ otherwise. The remaining terms contribute at most $2(F-C_{p,1}-C_{p,2})$. We rounded each prime cost upwards before sorting and the final margins downwards. Over all 18 intervals the resulting certified lower margins are $17.119683352655$ for even characters and $4.082923055379$ for odd characters. This calculation uses no angular mesh. The first interval starts below $\log(10^7+1)$, and consecutive written endpoints coincide. Thus every integer in Range II is covered.
+Their maximum equals $2C_{p,1}$ when $C_{p,1}\ge4C_{p,2}$ and $C_{p,1}+2C_{p,2}+C_{p,1}^2/(8C_{p,2})$ otherwise. The remaining terms contribute at most $2(F-C_{p,1}-C_{p,2})$. We rounded each prime cost upwards before sorting and the final margins downwards. Over all 18 intervals the resulting certified lower margins are $17.119683352655$ for even characters and $4.082923055379$ for odd characters. This calculation uses no angular mesh. The first interval starts below $\log(10^7+1)$, and consecutive written endpoints coincide. Table~\ref{tab:cert} gives a downward-rounded lower bound for each margin. Both columns are positive on every row. Lemma~\ref{lem:cert} therefore excludes \textbf{H}$(x)$ for every integer in Range II, conditional on Proposition~\ref{prop:main} and ERH.
+\input{cert_table.tex}
+
+\paragraph{Exploratory arithmetic.} The original 30-digit calculation used a grid of 4,097 angles and a Lipschitz allowance to select candidate intervals. Its smallest estimated margin was about $4.49$. The proof above uses the certified Arb bounds in Table~\ref{tab:cert}.
 
 \section{Range III: \texorpdfstring{$m\ge e^{100}$}{m >= e^100}}
 [LLS15, Theorem~1.1(1)] assumes GRH and $q\ge3000$. It states that the least prime $\ell\nmid q$ outside a proper subgroup $H$ satisfies $\ell\le(\log q+B(q))^2$, where
@@ -183,19 +182,19 @@ Now $h(100)=3.77>0$, and $h$ is increasing for $L>16.6$.
 \item \textbf{Functional-equation formula.} The formula for $L'/L(-a)$ and its derivative agrees with direct evaluation to $10^{-17}$, for real and complex characters with conductor $\le13$.
 \item \textbf{Bounding step.} For real characters with conductors 311, 479 and 1559, and for moduli $m=f\cdot\{1,6,10,210\}$ at which \textbf{H}$(x)$ actually holds, the right side of Proposition~\ref{prop:main} exceeds the exact right side of \eqref{eq:star} in all 18 cases.
 \item \textbf{Falsification.} At $x=G(m)$ some character does satisfy \textbf{H}$(x)$. We tested 485{,}911 moduli: every $m\le2\times10^5$, and every $m\le10^7$ with $G(m)\ge31$. For none of them does the inequality rule out both parities at $x=G(m)$. The closest approach is a margin of $-0.73$.
-\item \textbf{Independent re-evaluation.} A second program evaluated the right side in the unrearranged form \eqref{eq:star}, by explicit summation over prime powers for the worst configuration. It reproduces all 36 certified margins to within $1.3\times10^{-11}$.
+\item \textbf{Independent re-evaluation.} A second program evaluated the right side in the unrearranged form \eqref{eq:star}, by explicit summation over prime powers for the worst configuration. It reproduces all 36 exploratory grid margins to within $1.3\times10^{-11}$.
 \end{itemize}
 One tooling hazard turned up. In mpmath~1.4.1, \texttt{dirichlet(s,chi,2)} returns $L(s,\chi)$ rather than $L''(s,\chi)$. The checks therefore compute $L$-function derivatives from Hurwitz-zeta derivatives. The certification itself never calls \texttt{dirichlet}.
 
 \section{Scope and limits}
 \begin{itemize}
-\item The result depends on ERH: RH for $\zeta$, and GRH for $L(s,\chi)$ with $\chi$ primitive of conductor $f\mid m$. Range~III also uses [LLS15], which assumes GRH. Range~I is unconditional.
-\item The original table uses 30-digit floating point. The separate Arb calculation encloses a conservative upper bound for the same 36 tests. Its smallest certified margin exceeds $4.08$. The analytic derivation is given in conventional mathematical form and remains available for independent review. The sharp coefficient has no Lean kernel receipt.
+\item The result assumes RH for $\zeta$, and GRH for $L(s,\chi)$ with $\chi$ primitive of conductor $f\mid m$. Range~III also uses [LLS15], which assumes GRH. Range~I is unconditional.
+\item Arb encloses the right-hand side from above and the left-hand side from below for all 36 inequalities. The differences are rigorous lower bounds for the margins. The smallest exceeds $4.08$. As of this edition, no independent specialist review of the derivation of Proposition~\ref{prop:main} has been recorded. The sharper coefficient has no Lean kernel receipt.
 \item Strictness: in Ranges~II and~III the inequality $G(m)<c\log^2m$ is strict, so equality occurs only at $m=3$.
 \item As for slack, the bound is far from the truth: Bach and Huelsbergen's heuristic puts $G(m)$ near $\log m\log\log m/\log2$. The tightest case for the method is odd characters with $2\cdot3\cdots17\cdot89$ (or $\cdots19$) dividing $m$, near $m=10^7$.
 \end{itemize}
 
-\paragraph{Reproduction.} Run \texttt{python validate.py}, \texttt{python scan.py}, \texttt{python recheck.py} and \texttt{python lls\_tail.py} in \texttt{thm3/}. These need Python~3 with mpmath, numpy and scipy, and take a few minutes. \texttt{SHA256SUMS} fixes the outputs.
+\paragraph{Reproduction.} Extract \texttt{Bach-Certificate-Replay.zip} and run \texttt{python replay\_bach.py --full} from its root with Python 3, python-flint 0.9.0, SymPy 1.13.3 and a C++17 compiler. The driver checks the complete manifest, re-evaluates the 36 Arb inequalities, regenerates the printed certificate table, runs the 23 Smith normal form tests, and rebuilds the integer table through $10^7$. The original scan and explicit-formula cross-checks are included with their inputs inside \texttt{bach-inputs.zip}. Commands and expected digests are given in the package README.
 
 \paragraph{Human--AI collaboration and author responsibility.} Justin Candler selected the question in [Bach90, \S6], supplied the original papers and directed the checks. Anthropic’s Claude developed the explicit-formula argument and the first numerical implementation. Uriel, the project research harness in OpenAI’s ChatGPT environment, used Codex to independently reproduce the finite table and the interval inequalities. The companion reproducibility materials give the inputs, checks and bounds. Justin Candler retains responsibility for interpretation, attribution and release.
 
