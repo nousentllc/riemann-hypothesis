@@ -55,7 +55,7 @@ The full academic reports explain the divisor sieve, certificate construction, r
 | Earlier factor-budget survey | [12,981 scheduled rows across chunks 0–11](records/factor-scout/factor-rows.csv) |
 | Chunk 11 | [Original 711 blocks, two generation fallbacks and the general search characterization](records/chunk11/REPORT.md) |
 | Exact primality cutoff and stock Lean paging | [Chapters 11 and 13, reproduction package and checks](reports/README.md) |
-| Stock Lean declaration trace on the full provider | [Active declaration and measured growth](records/provider-declaration-logging/REPORT.md) · [Earlier checkpoint](records/provider-declaration-logging/README.md) |
+| Stock Lean declaration trace on the full provider | [Expanded technical report, 46 pages](records/provider-declaration-logging/expanded-edition/FM06-Inside-One-Lean-Kernel-Call-Expanded.pdf) · [Original brief and trace](records/provider-declaration-logging/REPORT.md) · [Earlier checkpoint](records/provider-declaration-logging/README.md) |
 
 ## Research status
 

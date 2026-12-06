@@ -1,5 +1,7 @@
 # Provider declaration logging on the Iowa 128 GiB replay
 
+[Expanded technical report, 46 pages](expanded-edition/FM06-Inside-One-Lean-Kernel-Call-Expanded.pdf) · [Reproducibility files and source](expanded-edition/README.md)
+
 Lean remained in one call to `GlobalTheory.CompanionTheory.SegFine2.not_isSubquotient_dec` while RSS grew from 66.69 to 89.84 GiB. The operator stopped the diagnostic after it captured both growth phases. [Named outcome, plot and evidence](REPORT.md)
 
 ## Preserved interim observation
