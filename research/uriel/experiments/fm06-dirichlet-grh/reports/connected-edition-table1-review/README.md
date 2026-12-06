@@ -1,5 +1,7 @@
 # The Finite Proof and the Open Premise
 
+**Archived edition.** [Archived Zenodo v2, 168 pages and 187-file main-paper ZIP](https://doi.org/10.5281/zenodo.24884548). The unpacked “Author review” guide and this edition’s ZIP preserve the December 5 review checkpoint. The [current Git edition](../connected-edition-proof-and-replay/README.md) includes the revised conclusion and the new executable cutoff comparison.
+
 **Conditional Replay and Provider Trace Edition, with the revised Table 1 comparison · December 5, 2026.** The 168-page edition brings together the conditional Bach–Miller verification, the declaration-level stock Lean trace and the record-table comparison in Chapter 17. Bach’s errata credits Steven Finch. Both ten-million computations retain two original records omitted from the errata, `G(2,225,685) = 73` and `G(3,442,296) = 79`.
 
 [168-page paper](edition/manuscript/FM06-The-Finite-Proof-and-the-Open-Premise-Table-1-Review.pdf) · [Editable TeX](edition/manuscript/FM06-The-Finite-Proof-and-the-Open-Premise-Table-1-Review.tex) · [Reproducibility ZIP](FM06-Table-1-Review-Reproducibility.zip) · [Table 1 companion](edition/companions/Bach-Huelsbergen-Table-1.pdf)

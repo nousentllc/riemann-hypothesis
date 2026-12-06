@@ -1,0 +1,63 @@
+{
+  "binary_sha256": {
+    "leanchecker": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092",
+    "con-ron": "7465bff67f9fdb1313bae4ad3cd32a876b8271bd09143e28c78ed452649fa6b3"
+  },
+  "cases": {
+    "complete.ndjson": {
+      "bytes": 1535,
+      "sha256": "885dce1a5cccbd4b6bd0f236364170a4e97fdcc10236f9f3a5267440d9ff71b1",
+      "complete_named_proofs": [
+        "FM06.ExportCoverageControl.retain",
+        "FM06.ExportCoverageControl.retainLeft"
+      ],
+      "well_formed": true,
+      "checks": {
+        "leanchecker": {
+          "exit": 0,
+          "output": "Lean default kernel accepts the solution"
+        },
+        "con-ron": {
+          "exit": 0,
+          "output": "con-ron: accepted 2 declarations (--verified)"
+        }
+      }
+    },
+    "one-complete-root.ndjson": {
+      "bytes": 772,
+      "sha256": "823c0848fcd29bc413a2d8b418c9c6a3d137241d96bb882c2f68288b47998a73",
+      "complete_named_proofs": [
+        "FM06.ExportCoverageControl.retain"
+      ],
+      "well_formed": true,
+      "checks": {
+        "leanchecker": {
+          "exit": 0,
+          "output": "Lean default kernel accepts the solution"
+        },
+        "con-ron": {
+          "exit": 0,
+          "output": "con-ron: accepted 1 declarations (--verified)"
+        }
+      }
+    },
+    "incomplete-final-record.ndjson": {
+      "bytes": 1530,
+      "sha256": "a12a8399fcce9ee366b3cd9bf177ef7b70a142c9ddf0889adc56f34d594f90b4",
+      "complete_named_proofs": [
+        "FM06.ExportCoverageControl.retain"
+      ],
+      "well_formed": false,
+      "checks": {
+        "leanchecker": {
+          "exit": 1,
+          "output": "uncaught exception: Invalid JSON: offset 62: unexpected end of input"
+        },
+        "con-ron": {
+          "exit": 3,
+          "output": "con-ron: incomplete-final-record.ndjson:27: expected a decimal number (byte 62)"
+        }
+      }
+    }
+  }
+}

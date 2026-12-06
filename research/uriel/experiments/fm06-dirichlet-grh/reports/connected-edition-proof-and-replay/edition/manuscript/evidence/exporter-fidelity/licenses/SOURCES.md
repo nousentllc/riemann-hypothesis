@@ -1,0 +1,1 @@
+The exporter module derives from Lean 4.36.0 at 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9. The modified module retains its upstream attribution to Lean FRO and Henrik Böving. Claude’s supplied patch changes the two cache keys. The Mathlib roots are from fc4f59e577feb1a4956671bc04ac18aaaf8cd842. The accompanying license files are copied from those pinned source trees.

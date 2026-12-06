@@ -1,0 +1,48 @@
+{
+  "repository": "https://github.com/nousentllc/riemann-hypothesis",
+  "data_commit": "9f0cd1867fd84225e0431ed808b4d1bcaba5d4e6",
+  "inputs": {
+    "on-demand-observations.csv": {
+      "repo_path": "research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-iowa-standard/replay/on-demand-observations.csv",
+      "sha256": "a911bf7ddb69e5640911f903390154f263e2f177f019d5f16281b91f0ef2f384"
+    },
+    "application-memory.csv": {
+      "repo_path": "research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-iowa-standard/replay/applications/application-memory.csv",
+      "sha256": "d7db207165d7dc85bd4830fe902ed29123c98ac0b7bfdeb885962d8cb662ce39"
+    },
+    "sutherland-stock.json": {
+      "repo_path": "research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-iowa-standard/replay/mathlib-challenge/sutherland-stock.json",
+      "sha256": "fcf447b6cbbcc1583de7954046bebc886deb2d5b4bcf42822f635861032b2b12"
+    },
+    "stock-handoff.json": {
+      "repo_path": "research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-iowa-standard/replay/applications/three-axiom/stock-handoff.json",
+      "sha256": "a092708d3fffeb58ff6e8c9daa3f861d918f68d69fcee6d130e80038b2ea4c6c"
+    },
+    "pure-stock-started.json": {
+      "repo_path": "research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-iowa-standard/replay/applications/three-axiom/pure-stock-started.json",
+      "sha256": "26010eefd6991c21a4f9ec93aa130faa58291e74277f31d27279d7e723eabb2a"
+    },
+    "pure-stock-verdict.json": {
+      "repo_path": "research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-iowa-standard/replay/applications/three-axiom/pure-stock-verdict.json",
+      "sha256": "45693284e8c58716c2392f40a5c5a53dc5734091bcbb6ecad8e163df3c522096"
+    }
+  },
+  "supplied_archive_sha256": "36c55e127c27bfcd6b9717e1da8caef68d903b0d93f60eda530ee4aed4edcaef",
+  "supplied_script_sha256": "a377e86a38e77239e532885dd8db93980500b344db10d258e3f4df61440f4174",
+  "supplied_result_sha256": "8c0850c961e80584939a4fc37699869e6fa250032321a4f67666ceb98aee828f",
+  "regenerated_result_sha256": "8f34d509bbbb28ef4b287617e5110b6e5097430402182f3d5d4a0b85166d0f6d",
+  "unchanged_script_command": "python analyze_runaway.py <repo>/research/uriel/experiments/fm06-dirichlet-grh/reports <output>",
+  "replay_environment": {
+    "python": "3.12.9",
+    "numpy": "2.2.4",
+    "pandas": "2.3.1",
+    "scipy": "1.18.0",
+    "matplotlib": "3.11.2",
+    "platform": "macOS arm64"
+  },
+  "compared_result_fields": 67,
+  "largest_absolute_numeric_difference": 9.757577572599985e-07,
+  "field_with_largest_difference": ".offsets_cpu_s.ramp_start",
+  "independent_driver": "python3 -B audit_memory.py",
+  "model_attribution": "Claude Opus 5.5 (claude-opus-5-5), self-identified for this critique."
+}

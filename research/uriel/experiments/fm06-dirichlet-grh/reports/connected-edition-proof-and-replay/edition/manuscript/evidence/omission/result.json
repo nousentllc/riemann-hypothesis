@@ -1,0 +1,61 @@
+{
+  "source_sha256": "ef2c0cd7b52a42353e29b8ef8a9a87a1ea83af29c3ec722d1f31a33ada4007a7",
+  "compile_exit": 0,
+  "tool_sha256": {
+    "lean": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+    "leanexport": "f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897",
+    "leanchecker": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092",
+    "con-ron": "7465bff67f9fdb1313bae4ad3cd32a876b8271bd09143e28c78ed452649fa6b3"
+  },
+  "requested_roots": [
+    "FM06.ExportCoverageControl.retain",
+    "FM06.ExportCoverageControl.retainLeft"
+  ],
+  "cases": {
+    "complete.ndjson": {
+      "bytes": 1535,
+      "sha256": "885dce1a5cccbd4b6bd0f236364170a4e97fdcc10236f9f3a5267440d9ff71b1",
+      "requested_root_coverage": "both requested proof bodies present",
+      "checkers": {
+        "leanchecker": {
+          "exit": 0,
+          "acceptance_message_and_exit_zero": true
+        },
+        "con-ron": {
+          "exit": 0,
+          "acceptance_message_and_exit_zero": true
+        }
+      }
+    },
+    "one-complete-root.ndjson": {
+      "bytes": 772,
+      "sha256": "823c0848fcd29bc413a2d8b418c9c6a3d137241d96bb882c2f68288b47998a73",
+      "requested_root_coverage": "second requested proof body absent",
+      "checkers": {
+        "leanchecker": {
+          "exit": 0,
+          "acceptance_message_and_exit_zero": true
+        },
+        "con-ron": {
+          "exit": 0,
+          "acceptance_message_and_exit_zero": true
+        }
+      }
+    },
+    "incomplete-final-record.ndjson": {
+      "bytes": 1530,
+      "sha256": "a12a8399fcce9ee366b3cd9bf177ef7b70a142c9ddf0889adc56f34d594f90b4",
+      "requested_root_coverage": "malformed JSON declaration",
+      "checkers": {
+        "leanchecker": {
+          "exit": 1,
+          "acceptance_message_and_exit_zero": false
+        },
+        "con-ron": {
+          "exit": 3,
+          "acceptance_message_and_exit_zero": false
+        }
+      }
+    }
+  }
+}

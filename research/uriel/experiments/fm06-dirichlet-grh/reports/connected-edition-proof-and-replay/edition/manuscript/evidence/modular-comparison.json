@@ -1,0 +1,174 @@
+{
+  "bound_source_sha256": "2eb6bc86fe9485dad9c326071b3b3ad42e2539e1ac8f2c84cb6cea5aa8b85bfc",
+  "conron_sha256": "6dcaaedd9795c49f3c0aec79c5d51c2dee82693cf0e650a48c3da8feeee525b8",
+  "lean_sha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+  "exporter_sha256": "f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897",
+  "artifacts": {
+    "Bridge": {
+      "solution_bytes": 265790279,
+      "solution_sha256": "072ace52e6483aadcac31c42b4e7b04fd5faa6916ea3f88f0b730ffcea8b528b",
+      "source_sha256": "4e9519f23a7b6034f1e6621bd354fcea250439a4f99e533025d986cbb9def614",
+      "bound_definition_body_sha256": "63c6b4c96b28c50e19bd93413f303a156e2fa21530f173777803f3ec57655090",
+      "compile": {
+        "exit": 0,
+        "seconds": 81.27970029201242,
+        "command": [
+          "lean",
+          "-j1",
+          "-o",
+          "Bridge.olean",
+          "Bridge.lean"
+        ],
+        "stdout_sha256": "8d8db116054e412b86239099342786b70efde7780351082fdb9b256ab6554375",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "export": {
+        "exit": 0,
+        "seconds": 60.178921375016216,
+        "command": [
+          "leanexport",
+          "Bridge",
+          "--",
+          "FM06.Primality.referenceOfExactBachType"
+        ],
+        "stdout_sha256": "46d13db9ee02c94cc8f7a39f37cc6aadabc1471acd5e5bda65d75b58fbd78287",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compare": {
+        "exit": 0,
+        "seconds": 24.52689854099299,
+        "command": [
+          "con-ron",
+          "--verified",
+          "--jobs=2",
+          "--compare",
+          "--",
+          "Bridge.ndjson",
+          "exact-bound.ndjson"
+        ],
+        "stdout_sha256": "78edae6c7b43850b8c7dfcbb9fc73afd6c1514ebdc8b4761535a0cf6a81e6b50",
+        "stderr_sha256": "7d5914578867f7566e2fb88af36272824c6aa40b8e4828cfcea23485a4fa693c"
+      },
+      "justified": [
+        "FM06.Primality.referenceOfExactBachType",
+        "FM06.LogGap.unlimitedMiller"
+      ],
+      "counts": [
+        15623,
+        2,
+        42949
+      ],
+      "expected_outcome_observed": true,
+      "challenge_sha256": "46d13db9ee02c94cc8f7a39f37cc6aadabc1471acd5e5bda65d75b58fbd78287",
+      "post_solution_sha256": "072ace52e6483aadcac31c42b4e7b04fd5faa6916ea3f88f0b730ffcea8b528b"
+    },
+    "Mutation": {
+      "solution_bytes": 265790279,
+      "solution_sha256": "072ace52e6483aadcac31c42b4e7b04fd5faa6916ea3f88f0b730ffcea8b528b",
+      "source_sha256": "0cfac33bd697c79f8aaecca9a6192e0e1a3b88d4d483c104ac941fb81d8d1f46",
+      "bound_definition_body_sha256": "63c6b4c96b28c50e19bd93413f303a156e2fa21530f173777803f3ec57655090",
+      "compile": {
+        "exit": 0,
+        "seconds": 66.82269208400976,
+        "command": [
+          "lean",
+          "-j1",
+          "-o",
+          "Mutation.olean",
+          "Mutation.lean"
+        ],
+        "stdout_sha256": "1bfc00bd2f15bd9b747462b8c80c62bf4c5cf95dab44d43b51b752aa66e33716",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "export": {
+        "exit": 0,
+        "seconds": 14.935448707983596,
+        "command": [
+          "leanexport",
+          "Mutation",
+          "--",
+          "FM06.Primality.referenceOfExactBachType"
+        ],
+        "stdout_sha256": "93b168e0487e98601d42a69b1f0618ba308ba287798c5ddd648f0e242afa3c62",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compare": {
+        "exit": 1,
+        "seconds": 34.68005249998532,
+        "command": [
+          "con-ron",
+          "--verified",
+          "--jobs=2",
+          "--compare",
+          "--",
+          "Mutation.ndjson",
+          "exact-bound.ndjson"
+        ],
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "ede1625a0ba87e03c640407df919730cf49df40a8029d6c16f58c7549d8936f2"
+      },
+      "justified": [],
+      "expected_outcome_observed": true,
+      "challenge_sha256": "93b168e0487e98601d42a69b1f0618ba308ba287798c5ddd648f0e242afa3c62",
+      "post_solution_sha256": "072ace52e6483aadcac31c42b4e7b04fd5faa6916ea3f88f0b730ffcea8b528b"
+    },
+    "Arithmetic": {
+      "solution_bytes": 265804673,
+      "solution_sha256": "cde003c86ed230781afe65e087043c6f7b1c1e24b0b9b604f42a8713bc588b43",
+      "source_sha256": "984fe4c08c7603563f30d9be8903489c52d5b2a03782a59ebdef9fd825dcc5d4",
+      "bound_definition_body_sha256": "63c6b4c96b28c50e19bd93413f303a156e2fa21530f173777803f3ec57655090",
+      "compile": {
+        "exit": 0,
+        "seconds": 118.65809387501213,
+        "command": [
+          "lean",
+          "-j1",
+          "-o",
+          "Arithmetic.olean",
+          "Arithmetic.lean"
+        ],
+        "stdout_sha256": "748ace910c6aa9eb37f9d2d6fe86b0a78665482c620743d3bb80631be6a1f329",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "export": {
+        "exit": 0,
+        "seconds": 33.700662292016204,
+        "command": [
+          "leanexport",
+          "Arithmetic",
+          "--",
+          "FM06.LogGap.unlimitedMiller_iff_prime"
+        ],
+        "stdout_sha256": "a1da68c3eee353ce26e10cc8002668c72f23efaaa2c3f6829c2eb621bd35676d",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "compare": {
+        "exit": 0,
+        "seconds": 23.442825624981197,
+        "command": [
+          "con-ron",
+          "--verified",
+          "--jobs=2",
+          "--compare",
+          "--",
+          "Arithmetic.ndjson",
+          "UnlimitedCutoff.ndjson"
+        ],
+        "stdout_sha256": "282c74b22066a122571d3e5003b405c8f7c7f0d2370ab38b5d4144f390fd3a53",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "justified": [
+        "FM06.LogGap.unlimitedMiller_iff_prime",
+        "FM06.LogGap.unlimitedMiller"
+      ],
+      "counts": [
+        15623,
+        2,
+        42947
+      ],
+      "expected_outcome_observed": true,
+      "challenge_sha256": "a1da68c3eee353ce26e10cc8002668c72f23efaaa2c3f6829c2eb621bd35676d",
+      "post_solution_sha256": "cde003c86ed230781afe65e087043c6f7b1c1e24b0b9b604f42a8713bc588b43"
+    }
+  }
+}
