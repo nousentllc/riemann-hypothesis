@@ -1,5 +1,7 @@
 # riemann-hypothesis
 
+**Nous Enterprises research:** [Dirichlet GRH, subgroup bounds and primality (FM-06)](research/uriel/experiments/fm06-dirichlet-grh/README.md) · [Research portfolio](research/uriel/README.md).
+
 [![checks](https://github.com/leanprover-community/riemann-hypothesis/actions/workflows/checks.yml/badge.svg)](https://github.com/leanprover-community/riemann-hypothesis/actions/workflows/checks.yml)
 
 A [Comparator](https://github.com/leanprover/comparator) setup and community build cache for the Lean formalization that

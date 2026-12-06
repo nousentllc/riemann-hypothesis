@@ -1,0 +1,23 @@
+# Research records
+
+These materials support the mathematical and computational studies in [The Finite Proof and the Open Premise](../reports/README.md). Start with the manuscript for the argument and use the links below to examine individual results.
+
+## Finite certificates
+
+| Study | Materials |
+| --- | --- |
+| Original statements and source dependencies | [Baseline](baseline/) |
+| Initial small-modulus and analytic controls | [Modulus eight](block8/README.md) · [Analytic report](analytic/REPORT.md) |
+| Chunk 12, 14 and 13 | [Chunk 12](uniform/REPORT.md) · [Chunk 14](dyadic/REPORT.md) · [Chunk 13](chunk13/REPORT.md) |
+| Chunks 11 and 4–10 | [Chunk 11](chunk11/) · [Chunks 5–10](lower/REPORT.md) · [Chunk 4](chunk4/REPORT.md) |
+| Final finite closure | [Chunk 0](chunk0/REPORT.md) · [Chunks 1–3](remaining/REPORT.md) |
+
+## Consequences and arithmetic
+
+[Conditional Bach and Miller theorems](conditional-challenge-final/README.md) · [Subgroup witness lifting](witness-lifting/README.md) · [Record-table computations](subgroup-record-history/README.md) · [Integration](integration/)
+
+## Proof verification and computational performance
+
+[Provider dependencies](provider-replay/README.md) · [Two-theorem Linux comparison](../linux-runner-results/README.md) · [Joint 25-declaration replay](../linux-bounded-results/joint-25/README.md) · [Full-provider replay](../linux-bounded-results/full-provider/README.md) · [Declaration-level memory study](provider-declaration-logging/expanded-edition/README.md)
+
+The original run directories and filenames are retained for reproducibility. For replay instructions, see the [reproduction guide](../reproduction/README.md).

@@ -18,7 +18,7 @@ The ramified study now classifies the original lattice mass of every unit target
 
 ## Dirichlet GRH consequence closure
 
-FM-06 gives standard-axiom proofs for eleven original finite fields in the conditional Bach and Miller formalization. The pinned research record covers chunks 4–14 and the remaining finite obligations. [FM-06 research, reports and verification](experiments/fm06-dirichlet-grh/README.md)
+FM-06 connects Dirichlet nonvanishing to explicit subgroup bounds and a terminating exact-cutoff Miller test. All fifteen original finite schedules have been certified. The current 171-page manuscript presents the mathematical argument, independent proof checks, and computational experiments. [Read the paper and browse the research](experiments/fm06-dirichlet-grh/README.md).
 
 ## Baselines
 

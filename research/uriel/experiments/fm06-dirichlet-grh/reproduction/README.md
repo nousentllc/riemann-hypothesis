@@ -1,17 +1,18 @@
-# Reproducing the FM-06 results
+# Reproducing FM-06
 
-[Current 171-page manuscript and reproducibility package](../reports/README.md)
+For the current paper, begin with the [171-page manuscript and its reproducibility package](../reports/README.md). The package contains the evidence referenced in the paper and the instructions for rebuilding its source materials.
 
-**Archived 169-page edition.** [169-page PDF](../reports/Legacy%20Reports/connected-edition-proof-and-replay/edition/manuscript/FM06-The-Finite-Proof-and-the-Open-Premise-Proof-and-Replay.pdf) · [Editable TeX](../reports/Legacy%20Reports/connected-edition-proof-and-replay/edition/manuscript/FM06-The-Finite-Proof-and-the-Open-Premise-Proof-and-Replay.tex) · [217-file main-paper ZIP](../reports/Legacy%20Reports/connected-edition-proof-and-replay/FM06-Proof-and-Replay-Reproducibility.zip) · [Proof objects and checker outcomes](../reports/Legacy%20Reports/connected-edition-proof-and-replay/edition/PROOF-OBJECTS.csv) · [Reader guide](../reports/Legacy%20Reports/connected-edition-proof-and-replay/edition/README.md)
+Choose the route that matches your question:
 
-With a Lean 4.36.0 binary directory, [replay the shipped exporter proofs](../reports/Legacy%20Reports/connected-edition-proof-and-replay/edition/manuscript/evidence/exporter-fidelity/README.md). To [build the modulus-eight proof](../reports/Legacy%20Reports/connected-edition-proof-and-replay/edition/modulus-eight/README.md), use its fresh source-setup helper and check the three proof-bearing roots. For a full Iowa stream, use the third route in the [resource and replay guide](../reports/Legacy%20Reports/connected-edition-proof-and-replay/edition/README.md). The historical matrix below covers 52 earlier exports. The new object index links later evidence to its exact checker mode.
+| Goal | Where to start |
+| --- | --- |
+| Explore the mathematical examples | [Bounded witness lifting](../records/witness-lifting/README.md) and [subgroup record computations](../records/subgroup-record-history/README.md) |
+| Rebuild finite certificates | The source instructions below |
+| Inspect independent proof checks | [Conditional Bach and Miller replay](../records/conditional-challenge-final/README.md) and [export matrix](export-matrix.csv) |
+| Investigate large-export resource use | [Joint 25-declaration replay](../linux-bounded-results/joint-25/README.md) and [full-provider measurements](../linux-bounded-results/full-provider/README.md) |
+| Reproduce an earlier manuscript | [Legacy Reports](../reports/Legacy%20Reports/README.md) |
 
-[Archived Zenodo v2, 168 pages and 187-file main-paper ZIP](https://doi.org/10.5281/zenodo.24884548) · [Historical 229-file Git ZIP including both Bach notes](../reports/Legacy%20Reports/connected-edition-table1-review/FM06-Table-1-Review-Reproducibility.zip)
-
-For the archived 168-page Git edition, download the [229-file reproducibility ZIP](../reports/Legacy%20Reports/connected-edition-table1-review/FM06-Table-1-Review-Reproducibility.zip). The [edition guide](../reports/Legacy%20Reports/connected-edition-table1-review/edition/README.md) gives separate commands for the table comparison, the archived checker measurements and the document rebuild.
-
-The [completed conditional Mathlib comparison](../records/conditional-challenge-final/README.md) identifies a later export than the historical direct-checker matrix. Reproduce the [witness-lifting examples](../records/witness-lifting/README.md), inspect the [one-million subgroup sweep](../records/subgroup-record-history/README.md), or rebuild the [reviewed 46-page declaration trace](../records/provider-declaration-logging/expanded-edition/README.md). The [empty-suffix recovery receipt](../records/integration/empty-suffix-recovery.json) measures recovery of the 62,113,469,673-byte base by itself. The linked primality candidate has its own nonempty suffix, digest, and [checker results](../reports/Legacy%20Reports/connected-edition-closed-primality/replay/receipts/outcomes.json).
-
+The [historical replay notes](HISTORICAL-REPLAY.md) retain the previous edition-specific paths and context.
 
 Start in the experiment directory. Python 3.11 or later runs the numerical controls and the certificate drivers. `shasum -a 256 -c SHA256SUMS` verifies the distributed files.
 
