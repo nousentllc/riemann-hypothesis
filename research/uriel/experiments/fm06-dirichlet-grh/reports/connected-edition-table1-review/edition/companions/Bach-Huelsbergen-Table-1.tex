@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\pdfvariable suppressoptionalinfo 512
+\usepackage{microtype}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.25em}
+\newcommand{\Zn}{(\mathbb{Z}/n\mathbb{Z})^{*}}
+\title{A Note on Table~1 of Bach and Huelsbergen,\\ ``Statistical Evidence for Small Generating Sets'' (1993)}
+\author{\includegraphics[height=.8in,width=1.15in,keepaspectratio]{Nous Black.png}\\[6pt]Justin Candler\\ \small Nous Enterprises LLC \quad \texttt{JCandler@nous-enterprises.com}}
+\date{5 December 2026 (comparison with Bach’s published errata)}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Eric Bach’s published errata credit Steven Finch with pointing out errors in Table~1 of Bach and Huelsbergen (1993). We compare the printed table (p.~77), Bach’s replacement (p.~5 of the errata), and an exhaustive reconstruction for $3\le n\le10^7$. All four records restored in the errata are confirmed. Two strict records in the original table are absent from the replacement: $G(2{,}225{,}685)=73$ and $G(3{,}442{,}296)=79$. The preceding maxima are 71 and 73, respectively. The replacement therefore lists 15 of the 17 strict records through $10^7$. Two implementations agree on all 9,999,998 thresholds in this range. At the two disputed moduli we also enumerate the generated subgroups directly. Smith normal form checks recover the threshold at each of the 23 original printed moduli. Above $10^7$ our checks establish values at the four printed moduli only.
+\end{abstract}
+
+\section{Definition and conventions}
+For $n\ge 3$ let $G(n)$ be the least $x$ such that the primes $p\le x$ with $p\nmid n$ generate $\Zn$. Two remarks on conventions:
+\begin{itemize}
+\item \textbf{$\le$ versus $<$.} The abstract of [BH93] uses ``$\le x$''. Section~1 writes ``$<x$''. The tabulated values match the ``$\le$'' reading; for example, $G(24)=13$.
+\item \textbf{Units instead of primes.} Equivalently, $G(n)$ is the least $x$ such that the units $a\le x$ generate $\Zn$. The least unit outside a proper subgroup $H$ is always prime: if it factored, its factors would be smaller units, hence in $H$, and so would their product. Hence $G(n)=\max_H \min\{a\in\Zn\setminus H\}$ over proper subgroups $H$, which is the quantity in Bach's Theorem~3 [Bach90]. The same $G(n)$ appears as OEIS A232928 (Finch, 2013) and A285512 (2017).
+\end{itemize}
+A \emph{record} is an $n$ with $G(n)>G(m)$ for every $3\le m<n$. The Table~1 heading on printed p.~77 specifies $n\le10^9$. The accompanying text defines the records as ``values of $n$ for which $G(n)$ exceeds all previous values'' [BH93, \S7].
+
+Bach’s replacement table \cite[p.~5]{BachErrata} credits Steven Finch with identifying errors in the original list. We use that public acknowledgment for attribution. Throughout this note, ``printed'' refers to the 1993 paper and ``errata'' to Bach’s replacement table dated 20 February 2023.
+
+\section{The smallest restored record, checked by hand}
+For $n=70$ we have $\Zn\cong(\mathbb{Z}/5)^*\times(\mathbb{Z}/7)^*\cong C_4\times C_6$. Its $2$-Sylow subgroup is $C_4\times C_2$, so the Frattini quotient $A/2A$ has dimension $2$ over $\mathbb{F}_2$. It is detected by the quadratic characters $(\cdot\,|\,5)$ and $(\cdot\,|\,7)$, which is the method of [BH93, \S6]. The primes not dividing $70$ give the following vectors, writing $0$ for $+1$ and $1$ for $-1$:
+\[
+\begin{array}{c|ccccc}
+q & 3 & 11 & 13 & 17 & 19\\\hline
+(q\,|\,5) & 1 & 0 & 1 & 1 & 0\\
+(q\,|\,7) & 1 & 0 & 1 & 1 & 1
+\end{array}
+\]
+The primes $3,11,13,17$ span only the line through $(1,1)$, so their images in the elementary quotient span a subgroup of index~2. Moreover $3$ has order $4$ modulo $5$ and order $6$ modulo $7$, hence order $12$ in the unit group of order $24$. Thus the subgroup generated before $19$ has exactly index~2. The prime $19$ supplies $(0,1)$ and completes the span. The $3$-part is generated already by $3$, a primitive root mod~$7$. Therefore $G(70)=19$.
+
+Since $70<120$ and $19>17=G(120)$, the row $n=120$ of Table~1 cannot be a record, and the exhaustive scan confirms that $n=70$ is itself a strict record.
+
+\section{Method}
+Two independent implementations, one in Python and one in C++17, use the character criterion for all $3\le n\le10^7$. Both returned identical thresholds at all 9,999,998 moduli. Each entry is $G(n)$. The 10,000,001-byte arrays include three leading zero sentinels. Their common SHA-256 is
+\begin{center}\small\texttt{112ba04db001786c759d3ee06f1b0dbd}\\\texttt{287de02fc896408557d0fba0ac4c2fa7}.\end{center}
+We also used the mathematically different method of direct subgroup closure through $2\times10^4$. A Smith normal form calculation checked the indices immediately before and at each of the 23 printed thresholds. Before each final prime the index was two. With that prime it was one.
+\begin{enumerate}
+\item \textbf{Brute force} ($n\le 2\times 10^4$). Starting from $H=\{1\}$, adjoin units $a=2,3,\dots$ one at a time, closing $H\langle a\rangle$ by repeated coset multiplication, until $|H|=\varphi(n)$.
+\item \textbf{Character method} ($n\le 10^7$). This follows [BH93, \S6]. Decompose $\Zn$ by CRT into cyclic components. These are generated by a primitive root mod $p^e$ for odd $p$, and by $-1$ and $5$ mod $2^e$. For each prime $\ell\mid\varphi(n)$, compute coordinates in $A/\ell A$ as discrete logarithms mod~$\ell$. Adjoin primes $q\nmid n$ in increasing order, keeping an echelon basis over $\mathbb{F}_\ell$, until every $\ell$-rank is attained. When $\ell$ divides only one component order, a zero/nonzero test suffices.
+\end{enumerate}
+The two programs agree on all $19{,}998$ values $3\le n\le 20000$. Selected values were rechecked by direct subgroup closure, including every row in dispute (\S4). OEIS A232928 and A285512 independently list $G(70)=19$. The run to $10^7$ took about four minutes in Python.
+
+\section{Results}
+\begin{center}\small
+\textbf{Reconstructed records and their source tables.}\\[3pt]
+\begin{tabular}{rrrrl}\toprule
+$n$ & $G(n)$ & $a(n)$ & $a'(n)$ & Listed in\\\midrule
+3 & 2 & 13.417211 & 1.000000 & original and errata\\
+4 & 3 & 4.592292 & 1.000000 & original and errata\\
+6 & 5 & 3.316650 & 1.666667 & original and errata\\
+12 & 7 & 2.145161 & 1.400000 & original and errata\\
+20 & 11 & 2.319711 & 1.571429 & original and errata\\
+24 & 13 & 2.452159 & 1.857143 & original and errata\\
+\textbf{70} & \textbf{19} & 2.142920 & 1.461538 & errata only\\
+\textbf{714} & \textbf{31} & 1.736978 & 1.347826 & errata only\\
+1364 & 37 & 1.797547 & 1.275862 & original and errata\\
+\textbf{2706} & \textbf{43} & 1.824282 & 1.387097 & errata only\\
+26220 & 47 & 1.380249 & 1.093023 & original and errata\\
+53570 & 53 & 1.412988 & 1.127660 & original and errata\\
+67044 & 59 & 1.528140 & 1.113208 & original and errata\\
+\textbf{164220} & \textbf{71} & 1.648685 & 1.203390 & errata only\\
+2225685 & 73 & 1.290801 & 1.000000 & original only\\
+3442296 & 79 & 1.341717 & 1.082192 & original only\\
+5053620 & 97 & 1.591658 & 1.227848 & original and errata\\\midrule
+60369855 & 101 & 1.354115 & 1.041237 & original and errata\\
+191895456 & 103 & 1.269674 & 1.000000 & original and errata\\
+475528443 & 107 & 1.239532 & 1.000000 & original and errata\\
+715236599 & 109 & 1.229120 & 1.000000 & original and errata\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent{\small Rows above the rule are exact and complete for $n\le 10^7$. For the four rows below the rule we verified the values by Smith normal form. Their status as successive records above $10^7$ remains open in this reconstruction. Here $a(n)=G(n)\log 2/(\log n\log\log n)$ and $a'(n)=G(n)/p_{\lfloor\log_2 n\rfloor}$, as in [BH93]. Our values reproduce all 23 printed $a(n)$ and $a'(n)$ to six decimals.}
+
+\paragraph{Two original rows omitted from the errata.}
+Bach’s replacement table moves from $(164{,}220,71)$ directly to $(5{,}053{,}620,97)$. The intervening rows are already in the 1993 paper. To check their values without discrete logarithms, start with the identity and adjoin the primes coprime to $n$ in ascending order. At each step enumerate the cosets of the subgroup generated so far. The two middle columns below count actual residue classes. At each modulus the final prime doubles the size to $\varphi(n)$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$n$ & Final prime & Before & After $=\varphi(n)$ & Largest earlier $G$\\\midrule
+2,225,685 & 73 & 441,600 & 883,200 & 71\\
+3,442,296 & 79 & 445,440 & 890,880 & 73\\\bottomrule
+\end{tabular}
+\end{center}
+For the last column we take the maximum of $G(m)$ over all $3\le m<n$ in the archived threshold table. In each row that maximum is strictly smaller than the current threshold. Together these two tests establish the values at the individual moduli and their places in the sequence of records. The sequence in this interval is $71,73,79,97$.
+
+The six rows that appear in [BH93] but are not records are listed below with their correct values and the earlier record that supersedes each.
+
+\begin{center}\small
+\begin{tabular}{rrr}\toprule
+Printed row $n$ & $G(n)$, correct as printed & superseded by \\\midrule
+120 & 17 & $70$ ($G=19$)\\
+780 & 23 & $714$ ($G=31$)\\
+920 & 29 & $714$ ($G=31$)\\
+6090 & 41 & $2706$ ($G=43$)\\
+205608 & 61 & $164220$ ($G=71$)\\
+249690 & 67 & $164220$ ($G=71$)\\\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Effect on the conclusions of [BH93]}
+\begin{itemize}
+\item \textbf{Range of $a'(n)$.} Unchanged: $1\le a'(n)\le 1.857143$, with the maximum at $n=24$. The mean over the 21 rows displayed here is $1.231$, compared with $1.187$ printed. The four records restored by Bach have $a'(n)$ between $1.20$ and $1.46$, within the stated range.
+\item \textbf{Number of records.} Through $10^7$ the original lists 19 rows, the errata list 15, and the exhaustive scan gives 17 strict records. Below $10^9$ the corrected count is $21$, provided the four printed rows above $10^7$ are complete. This is closer to the Gumbel estimate $\log 10^9+\gamma\approx 21.30$ cited in [BH93, \S7] than the printed $23$.
+\item \textbf{Conjectures.} The conjecture $\limsup G(n)/(\log n\log\log n)=1/\log 2$ and the average-value results do not depend on the record list. The reported mean $13.032$ for $n<10^9$ comes from a separate computation, which we did not re-run.
+\end{itemize}
+
+\section{A related observation on Theorem~3 of [Bach90]}
+Section~6 of [Bach90] notes that in Theorem~2 the constant $2$ may be replaced by $2/\log^2 3=1.657071\dots$, the best possible, and that this ``possibly'' also holds for Theorem~3, which had not been checked. Our values are exactly the Theorem~3 quantity. For all $3\le n\le 10^7$:
+\begin{itemize}
+\item $\max G(n)/\log^2 n = 2/\log^2 3$, attained only at $n=3$;
+\item $G(n)>\log^2 n$ only for $n\in\{3,4,6,8,12,20,24,70\}$;
+\item For $10^6\le n\le10^7$, the maximum is $97/\log^2(5{,}053{,}620)\approx0.4071213122$, hence the ratio is below $0.4072$.
+\end{itemize}
+These finite conclusions are unconditional. The companion note, \emph{The Best Constant in Theorem~3 of Bach (1990)}, gives a computer-assisted argument under ERH for all $m\ge3$. Its Section~3 proves the interval inequalities with outward-rounded arithmetic, conditional on the explicit-formula reduction in its Proposition~1.
+
+\section{Scope and reproduction}
+\begin{itemize}
+\item \textbf{Not checked.} We did not scan the full interval $10^7<n\le10^9$, so we cannot say whether further records are missing there. The exhaustive record comparison ends at $10^7$.
+\item \textbf{Cause.} The calculation at $70$ uses the character method described in the original paper. Establishing how the omissions arose would require evidence about the historical calculation or preparation of the table.
+\item \textbf{Code and data.} In this edition’s reproducibility ZIP run \texttt{python replay\_errata.py} to compare the three lists, enumerate the two subgroups, and recompute the preceding maxima. Run \texttt{python replay\_bach.py --full} to rebuild the C++17 threshold table, compare every byte with the Python table, and repeat all 23 Smith normal form checks. The archive contains both implementations, the record list and the full table through $10^7$ encoded as one byte per index. The table has SHA-256 prefix \texttt{112ba04d} and suffix \texttt{4c2fa7}. The manifest gives its complete digest.
+\end{itemize}
+
+\paragraph{Human--AI collaboration and author responsibility.} Justin Candler supplied the papers, directed the investigation and selected the checks. Anthropic’s Claude developed the first record reconstruction. Uriel, the project research harness in OpenAI’s ChatGPT environment, used Codex to repeat the full character-method computation in a separate implementation and to check the 23 printed values by Smith normal form. For this revision Codex compared the original and errata tables with the archived sweep and independently enumerated the two subgroups at issue. The companion working records identify the two algorithms and the integer table digest. Justin Candler retains responsibility for interpretation, attribution and release.
+
+\begin{thebibliography}{9}
+\bibitem[Bach23]{BachErrata} E.~Bach, \emph{Errata and Addenda to Published Papers}, University of Wisconsin, 20 February 2023, p.~5. \href{https://pages.cs.wisc.edu/~bach/errata.pdf\#page=5}{Replacement Table~1 and acknowledgment of Steven Finch}.
+\bibitem[BH93]{BH93} E.~Bach and L.~Huelsbergen, Statistical evidence for small generating sets, \emph{Math.\ Comp.}\ \textbf{61} (1993), 69--82. \url{https://doi.org/10.1090/s0025-5718-1993-1195432-5}
+\bibitem[Bach90]{Bach90} E.~Bach, Explicit bounds for primality testing and related problems, \emph{Math.\ Comp.}\ \textbf{55} (1990), 355--380. \url{https://doi.org/10.1090/s0025-5718-1990-1023756-8}
+\bibitem[OEIS]{OEIS} OEIS Foundation, sequences A232928 (S.~Finch, 2013) and A285512, \url{https://oeis.org}.
+\end{thebibliography}
+\end{document}

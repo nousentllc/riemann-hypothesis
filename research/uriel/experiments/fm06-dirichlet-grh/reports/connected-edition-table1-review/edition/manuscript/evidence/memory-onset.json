@@ -1,0 +1,76 @@
+{
+  "source_sha256": {
+    "on-demand-observations.csv": "a911bf7ddb69e5640911f903390154f263e2f177f019d5f16281b91f0ef2f384",
+    "application-memory.csv": "09ef28768b9bf121634a30061a43cc902b8424cef12e7a0ccb37a86ebfdaddd1",
+    "pure-stock-started.json": "26010eefd6991c21a4f9ec93aa130faa58291e74277f31d27279d7e723eabb2a"
+  },
+  "clock": "wall minutes since checker launch",
+  "onset": "first of three consecutive above-threshold samples after minute 80, bracketed by the previous observation",
+  "fit": "ordinary least squares on samples from first crossing lower RSS threshold after minute 80 through first crossing upper threshold",
+  "provider": {
+    "samples": 312,
+    "baseline_25_to_80_min": {
+      "n": 72,
+      "median_GiB": 66.58128356933594,
+      "range_GiB": [
+        66.54924774169922,
+        67.61297225952148
+      ]
+    },
+    "crossing_plus_1_GiB_min": [
+      99.61399368333333,
+      100.37595286666667
+    ],
+    "crossing_plus_5_GiB_min": [
+      105.71848935,
+      106.4791418
+    ],
+    "growth": {
+      "90-200": {
+        "samples": 46,
+        "start_min": 116.39547133333335,
+        "end_min": 150.72099490000002,
+        "MiB_per_second": 55.075202658262945
+      },
+      "100-180": {
+        "samples": 33,
+        "start_min": 119.45149055,
+        "end_min": 143.85956675,
+        "MiB_per_second": 56.63414706871221
+      }
+    }
+  },
+  "bach_and_miller": {
+    "samples": 354,
+    "baseline_25_to_80_min": {
+      "n": 54,
+      "median_GiB": 67.1946964263916,
+      "range_GiB": [
+        67.1535415649414,
+        68.29849243164062
+      ]
+    },
+    "crossing_plus_1_GiB_min": [
+      88.58173513333332,
+      89.59295143333334
+    ],
+    "crossing_plus_5_GiB_min": [
+      94.64955493333333,
+      95.66107565
+    ],
+    "growth": {
+      "90-200": {
+        "samples": 34,
+        "start_min": 104.75874066666667,
+        "end_min": 138.1217609,
+        "MiB_per_second": 56.59352252860368
+      },
+      "100-180": {
+        "samples": 25,
+        "start_min": 107.79204546666666,
+        "end_min": 132.05599335,
+        "MiB_per_second": 56.92007315323251
+      }
+    }
+  }
+}

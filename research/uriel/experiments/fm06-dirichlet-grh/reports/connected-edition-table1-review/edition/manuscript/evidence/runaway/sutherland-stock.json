@@ -1,0 +1,35 @@
+{
+  "source": "https://math.mit.edu/~drew/grh/",
+  "scope": "Sutherland original five-theorem export, stock Lean 4.36.0, one thread, same binary and export",
+  "tuned_setting": "MIMALLOC_GENERIC_COLLECT=1000000",
+  "measurements": {
+    "default": {
+      "log": "https://math.mit.edu/~drew/grh/lean-default-kernel.log",
+      "sha256": "cfddc7b7b353317660833da04233200f39d4157eea8c8cb7dda498a95025d48c",
+      "wall_seconds": 172988,
+      "elapsed": "48:03:08",
+      "peak_rss_kib": 86637124,
+      "peak_rss_gib": 82.62360000610352,
+      "major_faults": 0,
+      "exit": 0
+    },
+    "tuned": {
+      "log": "https://math.mit.edu/~drew/grh/lean-default-kernel-tuned.log",
+      "sha256": "311d4a04e6778a3c717eb486d3ce6c6b10b93ff1da34f85af1ff2556d6d7e67f",
+      "wall_seconds": 32871,
+      "elapsed": "9:07:51",
+      "peak_rss_kib": 86637080,
+      "peak_rss_gib": 82.6235580444336,
+      "major_faults": 0,
+      "exit": 0
+    }
+  },
+  "reported_speed_ratio": 5.2626327157676975,
+  "machine_inventory": {
+    "cpu_model": null,
+    "installed_ram": null,
+    "verification_host_os_version": null,
+    "total_cores": null
+  },
+  "interpretation": "Null means not specified by this verification page for the checker machine. Maximum RSS is a process measurement."
+}

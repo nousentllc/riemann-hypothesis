@@ -1,0 +1,33 @@
+{
+  "replay_source_sha256": "251ed00e1cedd95c5d1fc4104ac191beb1de618abbc2fc49319ff0e37d139329",
+  "checker_source_sha256": "4a406b8ed95da0377206600b7b00a03bedc05102c0fadad641ffe0bfdb95122f",
+  "instrumented_source_sha256": "b6fa87a0f7265a4d2176a41141533d64ed6bf947f3b6f9643797afa01679022e",
+  "lean_sha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e",
+  "stock_sha256": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092",
+  "tests": {
+    "good": {
+      "stock": 0,
+      "probe": 0,
+      "events": 13,
+      "input_sha256": "a1794abf3a66b2f162e6c5c4e896432efae2c78bbe452c164ee850c3d8566ad2",
+      "last_event": {
+        "monotonic_ms": 224126946,
+        "names": [],
+        "phase": "quotient-postcheck"
+      }
+    },
+    "bad": {
+      "stock": 1,
+      "probe": 1,
+      "events": 7,
+      "input_sha256": "23cf2e6be699bfdb2f32b9b80f1ed0b2c7c45dca603d6f9a713adf5c8ee2be03",
+      "last_event": {
+        "monotonic_ms": 224129467,
+        "names": [
+          "FM06.LinkTest.result"
+        ],
+        "phase": "enter"
+      }
+    }
+  }
+}

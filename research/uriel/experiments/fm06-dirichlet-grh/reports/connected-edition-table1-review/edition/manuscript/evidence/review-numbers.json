@@ -1,0 +1,98 @@
+{
+  "host": "Darwin arm64",
+  "python": "3.13.2",
+  "cutoff_examples": [
+    {
+      "n": 96685482341217,
+      "level": 2074,
+      "exact_floor": 2074,
+      "first_terms": 32,
+      "signed_gap_endpoints_rounded": [
+        "3.2463099719848E-14",
+        "3.2463099719848E-14"
+      ],
+      "host_float_floor": 2073
+    },
+    {
+      "n": 8569357659484690477,
+      "level": 3801,
+      "exact_floor": 3801,
+      "first_terms": 32,
+      "signed_gap_endpoints_rounded": [
+        "2.3279020686229E-19",
+        "2.3279020686229E-19"
+      ],
+      "host_float_floor": 3801
+    },
+    {
+      "n": 13372804019132971549,
+      "level": 3879,
+      "exact_floor": 3878,
+      "first_terms": 32,
+      "signed_gap_endpoints_rounded": [
+        "-3.9111720989088E-20",
+        "-3.9111720989088E-20"
+      ],
+      "host_float_floor": 3879
+    }
+  ],
+  "closest_odd": {
+    "above": {
+      "n": 8569357659484690477,
+      "level": 3801,
+      "distance": "2.327902068623E-19"
+    },
+    "below": {
+      "n": 13372804019132971549,
+      "level": 3879,
+      "distance": "3.911172098909E-20"
+    }
+  },
+  "fallback": {
+    "interval": [
+      1024,
+      131072
+    ],
+    "population": 130048,
+    "fallback": 3599,
+    "multiples_of_six": 21675,
+    "flagged_fallback": 3448,
+    "flagged_other": 18227,
+    "unflagged_fallback": 151,
+    "unflagged_other": 108222,
+    "odd_fallback": [
+      1155,
+      1365
+    ],
+    "strict_divisor_records": [
+      1260,
+      1680,
+      2520,
+      5040,
+      7560,
+      10080,
+      15120,
+      20160,
+      25200,
+      27720,
+      45360,
+      50400,
+      55440,
+      83160,
+      110880
+    ],
+    "records_in_fallback": 15
+  },
+  "mathlib_public": {
+    "bytes": 331544,
+    "sha256": "8afdb8bcbcd34ef03d9de16bf095111a37d0a986750971628c02ebeb1ead0e89"
+  },
+  "mathlib_private": {
+    "bytes": 143624,
+    "sha256": "c30e14397a73122679834f5aadb6ad68dc5bc689948233a89c2a612d34df3364"
+  },
+  "core_fin": {
+    "bytes": 530816,
+    "sha256": "4bd7269c1f2616a42bdcd9262ce5ddee5b9f8f1f0c8a828c8d69843c2d567a59"
+  }
+}

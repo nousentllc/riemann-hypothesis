@@ -1,0 +1,126 @@
+{
+  "edition": "Conditional Replay and Provider Trace Edition",
+  "source_sha256": "5054f3f4cf275dbbce783f86be4dbe0bbaeb8ca400c13be1900e7d9f86e65f98",
+  "pdf_sha256": "e0e21eb46f008efc1d84d9f6a037a73b75ec9465e9f46313cd8ff6e9fed2a2bf",
+  "edition_parent_commit": "178395781bdbb4514de2e8ef2c35839525018acb",
+  "parent_edition_sha256": {
+    "FM06-The-Finite-Proof-and-the-Open-Premise-Bach-Companion.pdf": "a3c9aeac00fb5a6560e8905fae83a244437ee1e92160ccf6b53e54e076a54195",
+    "FM06-The-Finite-Proof-and-the-Open-Premise-Bach-Companion.tex": "903ec9a394dc756acc4c14a34faaf9567e4c18ede519d921a32c67e9994ca832",
+    "FM06-Bach-Companion-Reproducibility.zip": "8991e49afd169057e26168238c225dcb767c612e4e0512da90f8afc4a44a09d1"
+  },
+  "linked_research_commit": "a4dc64830a00b6578d18c7add304f63c49b90fa9",
+  "primary_pdf_pages": 168,
+  "chapters": 17,
+  "all_pages_rendered": 168,
+  "all_previous_labels_preserved": true,
+  "section_guide_entries": 167,
+  "internal_link_destinations_checked": 149,
+  "new_public_evidence_urls_returning_http_200": [
+    "https://github.com/nousentllc/riemann-hypothesis/tree/a4dc64830a00b6578d18c7add304f63c49b90fa9/research/uriel/experiments/fm06-dirichlet-grh/records/conditional-challenge-final",
+    "https://github.com/nousentllc/riemann-hypothesis/tree/a4dc64830a00b6578d18c7add304f63c49b90fa9/research/uriel/experiments/fm06-dirichlet-grh/records/provider-declaration-logging/expanded-edition",
+    "https://github.com/nousentllc/riemann-hypothesis/tree/a4dc64830a00b6578d18c7add304f63c49b90fa9/research/uriel/experiments/fm06-dirichlet-grh/records/subgroup-record-history",
+    "https://github.com/nousentllc/riemann-hypothesis/tree/a4dc64830a00b6578d18c7add304f63c49b90fa9/research/uriel/experiments/fm06-dirichlet-grh/records/witness-lifting",
+    "https://github.com/nousentllc/riemann-hypothesis/blob/a4dc64830a00b6578d18c7add304f63c49b90fa9/research/uriel/experiments/fm06-dirichlet-grh/records/integration/empty-suffix-recovery.json"
+  ],
+  "edition_replay": {
+    "proofs": {
+      "direct_conditional_sha256": "257c937e031e15f7eea5664721fac0bb2b1b93fb25c0c48fa7dffb48e80bf651",
+      "conditional_solution_sha256": "9e86e87cf9da083cc19bd4439a3028dcbfc94f916127bbfda9d58a97f09ea91f",
+      "conditional_challenge_sha256": "64d90ba6afb361c722ab97b35a0866007917a1825a043752bcc9b75bfee04b86",
+      "conditional_exports_rehashed": true,
+      "provider_sha256": "d9fe9955551735cbfc294f37e44350cedc26b142e44609aa9fff56622bbe2d88",
+      "discharged_pair_sha256": "622184b4e2dd53b619a7d1ad1e0e6f50b833fafac08a4586c22254d2599d5717",
+      "linked_candidate_sha256": "48c75d500cf19b14b90143e69b4e812f724dcb86c6a7fa83790840def4ceaf67"
+    },
+    "finite": {
+      "moduli_tested_for_lifts": [
+        119,
+        1202759
+      ],
+      "matched_historical_thresholds": 999998
+    },
+    "provider_trace": "Verified 4645 samples, 798 paired with the active call, and 3 curve fits."
+  },
+  "bach_certificate_replay": {
+    "arb_intervals": 18,
+    "parity_margins": 36,
+    "smith_rows": 23,
+    "printed_table_matches": true,
+    "independent_table": {
+      "moduli_compared": 9999998,
+      "bytes_compared": 10000001,
+      "table_sha256": "112ba04db001786c759d3ee06f1b0dbd287de02fc896408557d0fba0ac4c2fa7"
+    }
+  },
+  "archived_compact_analyses_checked": [
+    "cutoffs_and_fallbacks",
+    "iowa_memory",
+    "exporter_fidelity",
+    "binary64_integer_check",
+    "paging_window"
+  ],
+  "omission_fixture_checks": {
+    "binary_sha256": {
+      "leanchecker": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092",
+      "con-ron": "7465bff67f9fdb1313bae4ad3cd32a876b8271bd09143e28c78ed452649fa6b3"
+    },
+    "cases": {
+      "complete.ndjson": {
+        "bytes": 1535,
+        "sha256": "885dce1a5cccbd4b6bd0f236364170a4e97fdcc10236f9f3a5267440d9ff71b1",
+        "complete_named_proofs": [
+          "FM06.ExportCoverageControl.retain",
+          "FM06.ExportCoverageControl.retainLeft"
+        ],
+        "well_formed": true,
+        "checks": {
+          "leanchecker": {
+            "exit": 0,
+            "output": "Lean default kernel accepts the solution"
+          },
+          "con-ron": {
+            "exit": 0,
+            "output": "con-ron: accepted 2 declarations (--verified)"
+          }
+        }
+      },
+      "one-complete-root.ndjson": {
+        "bytes": 772,
+        "sha256": "823c0848fcd29bc413a2d8b418c9c6a3d137241d96bb882c2f68288b47998a73",
+        "complete_named_proofs": [
+          "FM06.ExportCoverageControl.retain"
+        ],
+        "well_formed": true,
+        "checks": {
+          "leanchecker": {
+            "exit": 0,
+            "output": "Lean default kernel accepts the solution"
+          },
+          "con-ron": {
+            "exit": 0,
+            "output": "con-ron: accepted 1 declarations (--verified)"
+          }
+        }
+      },
+      "incomplete-final-record.ndjson": {
+        "bytes": 1530,
+        "sha256": "a12a8399fcce9ee366b3cd9bf177ef7b70a142c9ddf0889adc56f34d594f90b4",
+        "complete_named_proofs": [
+          "FM06.ExportCoverageControl.retain"
+        ],
+        "well_formed": false,
+        "checks": {
+          "leanchecker": {
+            "exit": 1,
+            "output": "uncaught exception: Invalid JSON: offset 62: unexpected end of input"
+          },
+          "con-ron": {
+            "exit": 3,
+            "output": "con-ron: incomplete-final-record.ndjson:27: expected a decimal number (byte 62)"
+          }
+        }
+      }
+    }
+  },
+  "scope": "New local numerical and document replays, reread terminal checker receipts, and fresh hashes of the two retained conditional exports. The full provider and linked primality proof were not rerun for this revision."
+}

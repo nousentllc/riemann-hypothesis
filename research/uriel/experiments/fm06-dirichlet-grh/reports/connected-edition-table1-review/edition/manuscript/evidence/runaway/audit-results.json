@@ -1,0 +1,120 @@
+{
+  "units": "GiB; rates in MiB per cumulative process CPU second",
+  "streams": {
+    "provider": {
+      "raw_rows": 312,
+      "paired_rows": 312,
+      "last_logged_cpu": 10628.23,
+      "highest_regular_paired": {
+        "cpu": 10628.23,
+        "rss": 240.58402633666992,
+        "swap": 15.55019760131836,
+        "total": 256.1342239379883
+      },
+      "fits_by_cap": {
+        "150": {
+          "n": 88,
+          "plateau": 66.6743400210426,
+          "ramp_cpu": 5913.527415293386,
+          "ramp_mib": 10.492892714225377,
+          "switch_cpu": 6696.359920313083,
+          "fast_mib": 58.03881554671968,
+          "ramp_gain_gib": 8.021657703496077,
+          "rms": 0.43932113859163396,
+          "one_knot_rms": 1.5684976102667518,
+          "max_swap_in_fit": 0.0
+        },
+        "175": {
+          "n": 98,
+          "plateau": 66.6743400210426,
+          "ramp_cpu": 5913.527415293386,
+          "ramp_mib": 10.492892714225377,
+          "switch_cpu": 6694.833765334919,
+          "fast_mib": 57.932600158600806,
+          "ramp_gain_gib": 8.00601924602424,
+          "rms": 0.4424307662943222,
+          "one_knot_rms": 1.4990080941250667,
+          "max_swap_in_fit": 0.0
+        },
+        "200": {
+          "n": 110,
+          "plateau": 66.6743400210426,
+          "ramp_cpu": 5913.527415293386,
+          "ramp_mib": 10.492892714225377,
+          "switch_cpu": 6665.481016965291,
+          "fast_mib": 55.98138536203501,
+          "ramp_gain_gib": 7.705242644940099,
+          "rms": 0.9584659996709793,
+          "one_knot_rms": 1.6081765473241258,
+          "max_swap_in_fit": 0.0
+        }
+      }
+    },
+    "bach_miller": {
+      "raw_rows": 356,
+      "paired_rows": 354,
+      "last_logged_cpu": 21997.04,
+      "highest_regular_paired": {
+        "cpu": 21873.98,
+        "rss": 161.66160583496094,
+        "swap": 182.44372177124023,
+        "total": 344.1053276062012
+      },
+      "fits_by_cap": {
+        "150": {
+          "n": 55,
+          "plateau": 67.32204927716937,
+          "ramp_cpu": 5254.272798047236,
+          "ramp_mib": 10.916839825088694,
+          "switch_cpu": 6019.336132767937,
+          "fast_mib": 57.53917375652753,
+          "ramp_gain_gib": 8.156322149603616,
+          "rms": 0.34206510526405354,
+          "one_knot_rms": 1.6163710018929849,
+          "max_swap_in_fit": 0.0
+        },
+        "175": {
+          "n": 62,
+          "plateau": 67.32204927716937,
+          "ramp_cpu": 5254.272798047236,
+          "ramp_mib": 10.916839825088694,
+          "switch_cpu": 6018.896065468513,
+          "fast_mib": 57.494119273265966,
+          "ramp_gain_gib": 8.151630602513709,
+          "rms": 0.32315446847954793,
+          "one_knot_rms": 1.5275649416753954,
+          "max_swap_in_fit": 0.0
+        },
+        "200": {
+          "n": 70,
+          "plateau": 67.32204927716937,
+          "ramp_cpu": 5254.272798047236,
+          "ramp_mib": 10.916839825088694,
+          "switch_cpu": 6011.807079494224,
+          "fast_mib": 57.00622398858373,
+          "ramp_gain_gib": 8.076055090400803,
+          "rms": 0.3879254948413326,
+          "one_knot_rms": 1.4455571524671966,
+          "max_swap_in_fit": 0.0
+        }
+      }
+    }
+  },
+  "bach_miller_swap_above_30_gib": {
+    "samples": 196,
+    "first_cpu": 9622.1,
+    "last_cpu": 21873.98,
+    "mib_per_cpu_second": 7.019326159684847
+  },
+  "handoff": {
+    "utc": "2026-12-05T08:30:01.069725+00:00",
+    "total": 344.3421516418457,
+    "peak_rss": 228.9602813720703
+  },
+  "mit": {
+    "delta_peak_kib": 44,
+    "elapsed_ratio": 5.2626327157676975,
+    "iowa_logical_to_mit_resident": 4.167602555395449
+  },
+  "additional_cpu_to_512_at_unchanged_rate": 8004.862767364421
+}

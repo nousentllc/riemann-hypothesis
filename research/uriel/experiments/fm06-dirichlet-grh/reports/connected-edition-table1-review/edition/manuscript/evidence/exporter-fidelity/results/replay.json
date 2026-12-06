@@ -1,0 +1,426 @@
+{
+  "host": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "checker_hashes": {
+    "leanchecker": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092",
+    "con-ron": "7465bff67f9fdb1313bae4ad3cd32a876b8271bd09143e28c78ed452649fa6b3"
+  },
+  "cases": [
+    {
+      "case": "forward",
+      "exporter": "stock",
+      "bytes": 36252,
+      "sha256": "cbd39e40d05361aa92b257a46bdcbd304bced5e3f96fd72d0485aab021536ee1",
+      "export_seconds": 0.8336833750072401,
+      "root_fields_changed": 7,
+      "submitted_hash_match": true,
+      "declarations": 42,
+      "fields": 62,
+      "structurally_different_fields": 11,
+      "declarations_affected": 6,
+      "stock_lean": {
+        "exit": 0,
+        "message": "Lean default kernel accepts the solution"
+      },
+      "verified_con_ron": {
+        "exit": 0,
+        "message": "con-ron: accepted 27 declarations (--verified)"
+      }
+    },
+    {
+      "case": "forward",
+      "exporter": "patched",
+      "bytes": 37338,
+      "sha256": "a0ed87265296f0af8d366eeb1f30b67442569efe12f1f3aabb5ac4f014a8f3f2",
+      "export_seconds": 2.8206309999804944,
+      "root_fields_changed": 0,
+      "submitted_hash_match": true,
+      "declarations": 42,
+      "fields": 62,
+      "structurally_different_fields": 0,
+      "declarations_affected": 0,
+      "stock_lean": {
+        "exit": 0,
+        "message": "Lean default kernel accepts the solution"
+      },
+      "verified_con_ron": {
+        "exit": 0,
+        "message": "con-ron: accepted 27 declarations (--verified)"
+      }
+    },
+    {
+      "case": "reverse",
+      "exporter": "stock",
+      "bytes": 36287,
+      "sha256": "2486ee4891a53977fa58193ac72295f2004fd0f251e8f7a1b3cfd32b21004243",
+      "export_seconds": 0.6938843750103842,
+      "root_fields_changed": 7,
+      "submitted_hash_match": true,
+      "declarations": 42,
+      "fields": 62,
+      "structurally_different_fields": 11,
+      "declarations_affected": 6,
+      "stock_lean": {
+        "exit": 0,
+        "message": "Lean default kernel accepts the solution"
+      },
+      "verified_con_ron": {
+        "exit": 0,
+        "message": "con-ron: accepted 27 declarations (--verified)"
+      }
+    },
+    {
+      "case": "reverse",
+      "exporter": "patched",
+      "bytes": 37355,
+      "sha256": "48ca3f8e14783eb10e7f291538bd68f83341ef10b88c2f3a5a53eed62fe54e0e",
+      "export_seconds": 0.7168032079935074,
+      "root_fields_changed": 0,
+      "submitted_hash_match": true,
+      "declarations": 42,
+      "fields": 62,
+      "structurally_different_fields": 0,
+      "declarations_affected": 0,
+      "stock_lean": {
+        "exit": 0,
+        "message": "Lean default kernel accepts the solution"
+      },
+      "verified_con_ron": {
+        "exit": 0,
+        "message": "con-ron: accepted 27 declarations (--verified)"
+      }
+    },
+    {
+      "case": "alone_addExplicit",
+      "exporter": "stock",
+      "bytes": 28881,
+      "sha256": "770ce98db6beb510d8d99ffe14f43fd268273eed788611b629c0233ddc99111b",
+      "export_seconds": 0.782713207998313,
+      "root_fields_changed": 1,
+      "submitted_hash_match": true,
+      "declarations": 29,
+      "fields": 42,
+      "structurally_different_fields": 5,
+      "declarations_affected": 3,
+      "stock_lean": {
+        "exit": 0,
+        "message": "Lean default kernel accepts the solution"
+      },
+      "verified_con_ron": {
+        "exit": 0,
+        "message": "con-ron: accepted 18 declarations (--verified)"
+      }
+    },
+    {
+      "case": "alone_addExplicit",
+      "exporter": "patched",
+      "bytes": 29185,
+      "sha256": "47945ced732ca0d9cc456623aac4dc0eb3c1d258082703b594bf546f4230faa4",
+      "export_seconds": 0.6758044580055866,
+      "root_fields_changed": 0,
+      "submitted_hash_match": true,
+      "declarations": 29,
+      "fields": 42,
+      "structurally_different_fields": 0,
+      "declarations_affected": 0,
+      "stock_lean": {
+        "exit": 0,
+        "message": "Lean default kernel accepts the solution"
+      },
+      "verified_con_ron": {
+        "exit": 0,
+        "message": "con-ron: accepted 18 declarations (--verified)"
+      }
+    },
+    {
+      "case": "alone_addImplicit",
+      "exporter": "stock",
+      "bytes": 28882,
+      "sha256": "1825565ae5fce2db842cfd5c13315a6742b1b16b677b38913604024b59727b69",
+      "export_seconds": 0.7119302500213962,
+      "root_fields_changed": 1,
+      "submitted_hash_match": true,
+      "declarations": 29,
+      "fields": 42,
+      "structurally_different_fields": 5,
+      "declarations_affected": 3,
+      "stock_lean": {
+        "exit": 0,
+        "message": "Lean default kernel accepts the solution"
+      },
+      "verified_con_ron": {
+        "exit": 0,
+        "message": "con-ron: accepted 18 declarations (--verified)"
+      }
+    },
+    {
+      "case": "alone_addImplicit",
+      "exporter": "patched",
+      "bytes": 29187,
+      "sha256": "24e8d3cd351f5afabb5accb651b5aca182db72e344394cf550c0000c3d2c5a42",
+      "export_seconds": 0.6805767090118024,
+      "root_fields_changed": 0,
+      "submitted_hash_match": true,
+      "declarations": 29,
+      "fields": 42,
+      "structurally_different_fields": 0,
+      "declarations_affected": 0,
+      "stock_lean": {
+        "exit": 0,
+        "message": "Lean default kernel accepts the solution"
+      },
+      "verified_con_ron": {
+        "exit": 0,
+        "message": "con-ron: accepted 18 declarations (--verified)"
+      }
+    },
+    {
+      "case": "alone_reflX",
+      "exporter": "stock",
+      "bytes": 7049,
+      "sha256": "ce1eb5b3e78b26d7b7c8e8885c831b20cf1edaf6e2e12a2f67278a6a4d3a10ee",
+      "export_seconds": 0.7011490000004414,
+      "root_fields_changed": 0,
+      "submitted_hash_match": true,
+      "declarations": 9,
+      "fields": 11,
+      "structurally_different_fields": 0,
+      "declarations_affected": 0,
+      "stock_lean": {
+        "exit": 0,
+        "message": "Lean default kernel accepts the solution"
+      },
+      "verified_con_ron": {
+        "exit": 0,
+        "message": "con-ron: accepted 4 declarations (--verified)"
+      }
+    },
+    {
+      "case": "alone_reflX",
+      "exporter": "patched",
+      "bytes": 7049,
+      "sha256": "ce1eb5b3e78b26d7b7c8e8885c831b20cf1edaf6e2e12a2f67278a6a4d3a10ee",
+      "export_seconds": 0.7024025419959798,
+      "root_fields_changed": 0,
+      "submitted_hash_match": true,
+      "declarations": 9,
+      "fields": 11,
+      "structurally_different_fields": 0,
+      "declarations_affected": 0,
+      "stock_lean": {
+        "exit": 0,
+        "message": "Lean default kernel accepts the solution"
+      },
+      "verified_con_ron": {
+        "exit": 0,
+        "message": "con-ron: accepted 4 declarations (--verified)"
+      }
+    },
+    {
+      "case": "alone_reflY",
+      "exporter": "stock",
+      "bytes": 7049,
+      "sha256": "cbd1080eccdf636b4f4db166ae9b66880b76bfd59730a71ad724ca0bed3b4288",
+      "export_seconds": 0.7866527090081945,
+      "root_fields_changed": 0,
+      "submitted_hash_match": true,
+      "declarations": 9,
+      "fields": 11,
+      "structurally_different_fields": 0,
+      "declarations_affected": 0,
+      "stock_lean": {
+        "exit": 0,
+        "message": "Lean default kernel accepts the solution"
+      },
+      "verified_con_ron": {
+        "exit": 0,
+        "message": "con-ron: accepted 4 declarations (--verified)"
+      }
+    },
+    {
+      "case": "alone_reflY",
+      "exporter": "patched",
+      "bytes": 7049,
+      "sha256": "cbd1080eccdf636b4f4db166ae9b66880b76bfd59730a71ad724ca0bed3b4288",
+      "export_seconds": 0.7498303329921328,
+      "root_fields_changed": 0,
+      "submitted_hash_match": true,
+      "declarations": 9,
+      "fields": 11,
+      "structurally_different_fields": 0,
+      "declarations_affected": 0,
+      "stock_lean": {
+        "exit": 0,
+        "message": "Lean default kernel accepts the solution"
+      },
+      "verified_con_ron": {
+        "exit": 0,
+        "message": "con-ron: accepted 4 declarations (--verified)"
+      }
+    },
+    {
+      "case": "alone_idInst",
+      "exporter": "stock",
+      "bytes": 3760,
+      "sha256": "276edb48ddf37ce0bd7451fa2121706ea62708f017d5f1db858363e9a0391da2",
+      "export_seconds": 0.7868810409854632,
+      "root_fields_changed": 0,
+      "submitted_hash_match": true,
+      "declarations": 5,
+      "fields": 7,
+      "structurally_different_fields": 0,
+      "declarations_affected": 0,
+      "stock_lean": {
+        "exit": 0,
+        "message": "Lean default kernel accepts the solution"
+      },
+      "verified_con_ron": {
+        "exit": 0,
+        "message": "con-ron: accepted 3 declarations (--verified)"
+      }
+    },
+    {
+      "case": "alone_idInst",
+      "exporter": "patched",
+      "bytes": 3760,
+      "sha256": "276edb48ddf37ce0bd7451fa2121706ea62708f017d5f1db858363e9a0391da2",
+      "export_seconds": 0.6794651669915766,
+      "root_fields_changed": 0,
+      "submitted_hash_match": true,
+      "declarations": 5,
+      "fields": 7,
+      "structurally_different_fields": 0,
+      "declarations_affected": 0,
+      "stock_lean": {
+        "exit": 0,
+        "message": "Lean default kernel accepts the solution"
+      },
+      "verified_con_ron": {
+        "exit": 0,
+        "message": "con-ron: accepted 3 declarations (--verified)"
+      }
+    },
+    {
+      "case": "alone_idDefault",
+      "exporter": "stock",
+      "bytes": 3753,
+      "sha256": "bd4bbf61b3493304f6b28e183e886b083148f21ebaf035c137612a5e9b15118a",
+      "export_seconds": 0.7206893749826122,
+      "root_fields_changed": 0,
+      "submitted_hash_match": true,
+      "declarations": 5,
+      "fields": 7,
+      "structurally_different_fields": 0,
+      "declarations_affected": 0,
+      "stock_lean": {
+        "exit": 0,
+        "message": "Lean default kernel accepts the solution"
+      },
+      "verified_con_ron": {
+        "exit": 0,
+        "message": "con-ron: accepted 3 declarations (--verified)"
+      }
+    },
+    {
+      "case": "alone_idDefault",
+      "exporter": "patched",
+      "bytes": 3753,
+      "sha256": "bd4bbf61b3493304f6b28e183e886b083148f21ebaf035c137612a5e9b15118a",
+      "export_seconds": 0.7960354580136482,
+      "root_fields_changed": 0,
+      "submitted_hash_match": true,
+      "declarations": 5,
+      "fields": 7,
+      "structurally_different_fields": 0,
+      "declarations_affected": 0,
+      "stock_lean": {
+        "exit": 0,
+        "message": "Lean default kernel accepts the solution"
+      },
+      "verified_con_ron": {
+        "exit": 0,
+        "message": "con-ron: accepted 3 declarations (--verified)"
+      }
+    },
+    {
+      "case": "galois",
+      "exporter": "stock",
+      "bytes": 648144,
+      "sha256": "4d7fbc1aadb39466dd895270475bb26a5943f6ce1a21a3f94671231038f9ee0d",
+      "export_seconds": 4.324067665991606,
+      "submitted_hash_match": true,
+      "declarations": 421,
+      "fields": 686,
+      "structurally_different_fields": 97,
+      "declarations_affected": 62,
+      "stock_lean": {
+        "exit": 0,
+        "message": "Lean default kernel accepts the solution"
+      },
+      "verified_con_ron": {
+        "exit": 0,
+        "message": "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\ncon-ron: accepted 312 declarations (--verified)"
+      }
+    },
+    {
+      "case": "galois",
+      "exporter": "patched",
+      "bytes": 686740,
+      "sha256": "b586e659d7dd8a0fcf2633599705a96ba73bb4f80daf386207c6a2fda4aaa119",
+      "export_seconds": 2.0910304579883814,
+      "submitted_hash_match": true,
+      "declarations": 421,
+      "fields": 686,
+      "structurally_different_fields": 0,
+      "declarations_affected": 0,
+      "stock_lean": {
+        "exit": 0,
+        "message": "Lean default kernel accepts the solution"
+      },
+      "verified_con_ron": {
+        "exit": 0,
+        "message": "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\ncon-ron: accepted 312 declarations (--verified)"
+      }
+    },
+    {
+      "case": "prime",
+      "exporter": "stock",
+      "bytes": 1027872,
+      "sha256": "01ae51d0109dc894bb58e01aac9219ebc383c81a1b03409193c98de786eff318",
+      "export_seconds": 3.7538711669913027,
+      "submitted_hash_match": true,
+      "declarations": 670,
+      "fields": 1111,
+      "structurally_different_fields": 152,
+      "declarations_affected": 99,
+      "stock_lean": {
+        "exit": 0,
+        "message": "Lean default kernel accepts the solution"
+      },
+      "verified_con_ron": {
+        "exit": 0,
+        "message": "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\ncon-ron: accepted 513 declarations (--verified)"
+      }
+    },
+    {
+      "case": "prime",
+      "exporter": "patched",
+      "bytes": 1083477,
+      "sha256": "3a70dbc02870ed14ef8b12fd87e51b7d4e4e35d9431334bf44d8862262a76ddc",
+      "export_seconds": 2.239328708004905,
+      "submitted_hash_match": true,
+      "declarations": 670,
+      "fields": 1111,
+      "structurally_different_fields": 0,
+      "declarations_affected": 0,
+      "stock_lean": {
+        "exit": 0,
+        "message": "Lean default kernel accepts the solution"
+      },
+      "verified_con_ron": {
+        "exit": 0,
+        "message": "con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)\ncon-ron: accepted 513 declarations (--verified)"
+      }
+    }
+  ]
+}

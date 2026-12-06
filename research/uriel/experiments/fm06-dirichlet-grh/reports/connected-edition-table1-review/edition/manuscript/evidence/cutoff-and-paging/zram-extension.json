@@ -1,0 +1,42 @@
+{
+  "method": "second compressed swap device on the same VM",
+  "before": {
+    "utc": "2026-12-05T06:14:14.113728+00:00",
+    "devices": {
+      "zram0": {
+        "original_bytes": 111260188672,
+        "physical_bytes": 42263752704,
+        "logical_capacity": 137438953472
+      },
+      "zram1": {
+        "original_bytes": 0,
+        "physical_bytes": 0,
+        "logical_capacity": 103079215104
+      }
+    },
+    "disk_swap_bytes": 0,
+    "available_bytes": 529793024
+  },
+  "after": {
+    "utc": "2026-12-05T06:14:14.412442+00:00",
+    "devices": {
+      "zram0": {
+        "original_bytes": 111407755264,
+        "physical_bytes": 42324746240,
+        "logical_capacity": 137438953472
+      },
+      "zram1": {
+        "original_bytes": 4096,
+        "physical_bytes": 20480,
+        "logical_capacity": 103079215104
+      }
+    },
+    "disk_swap_bytes": 0,
+    "available_bytes": 531570688
+  },
+  "priority": 90,
+  "algorithm": "lz4",
+  "requested_algorithm": "zstd",
+  "initial_error": "zram: Cannot initialise zstd compressing backend",
+  "incremental_ratio": 2.6325203408042355
+}

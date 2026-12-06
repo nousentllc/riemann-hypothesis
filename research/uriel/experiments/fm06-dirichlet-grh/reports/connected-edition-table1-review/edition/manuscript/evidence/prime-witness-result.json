@@ -1,0 +1,78 @@
+{
+  "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "source_sha256": "83192c30aed8f92cb7346bc82e686e68b9f6a45b192e6ced440c06277a31bd48",
+  "checker_receipts": {
+    "stock": {
+      "command": [
+        "leanchecker",
+        "--from-export",
+        "prime-witness.ndjson"
+      ],
+      "seconds": 2.3686181670054793,
+      "exit": 0,
+      "binary_sha256": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092",
+      "accepted": true,
+      "post_sha256": "b3d271a6d33ef886524b062e30deebf01aa4add448bfc24d91c8cb969bed54df",
+      "stdout_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "con-ron": {
+      "command": [
+        "con-ron",
+        "--verified",
+        "--jobs=1",
+        "prime-witness.ndjson"
+      ],
+      "seconds": 0.8262334169994574,
+      "exit": 0,
+      "binary_sha256": "6dcaaedd9795c49f3c0aec79c5d51c2dee82693cf0e650a48c3da8feeee525b8",
+      "accepted": true,
+      "post_sha256": "b3d271a6d33ef886524b062e30deebf01aa4add448bfc24d91c8cb969bed54df",
+      "stdout_sha256": "745e0641e1f674aeb3b73173791e22bffd5af6d7c7334fac1b76a160bd3c9b82",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "declarations": 6534
+    }
+  },
+  "elaboration": {
+    "command": [
+      "lean",
+      "-j1",
+      "-o",
+      "PrimeWitness.olean",
+      "PrimeWitness.lean"
+    ],
+    "seconds": 45.67459645800409,
+    "exit": 0,
+    "binary_sha256": "a4c5d3dfc1672faf014e59bd17724035259ff0d22a4ffbdf5a75e142f564817e"
+  },
+  "export": {
+    "command": [
+      "leanexport",
+      "PrimeWitness",
+      "--",
+      "FM06.PrimeWitness.prime_factor_outside",
+      "FM06.PrimeWitness.bounded_unit_iff_coprime_prime"
+    ],
+    "seconds": 2.5873764579882845,
+    "exit": 0,
+    "binary_sha256": "f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897"
+  },
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "roots": {
+    "FM06.PrimeWitness.prime_factor_outside": {
+      "type": 466830,
+      "proof": 466912
+    },
+    "FM06.PrimeWitness.bounded_unit_iff_coprime_prime": {
+      "type": 471353,
+      "proof": 472267
+    }
+  },
+  "bytes": 27512495,
+  "sha256": "b3d271a6d33ef886524b062e30deebf01aa4add448bfc24d91c8cb969bed54df"
+}

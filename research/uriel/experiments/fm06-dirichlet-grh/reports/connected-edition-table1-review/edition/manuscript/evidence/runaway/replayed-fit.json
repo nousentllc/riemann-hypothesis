@@ -1,0 +1,97 @@
+{
+  "inputs": {
+    "provider": {
+      "path": "connected-edition-iowa-standard/replay/on-demand-observations.csv",
+      "sha256": "a911bf7ddb69e5640911f903390154f263e2f177f019d5f16281b91f0ef2f384"
+    },
+    "bach_miller": {
+      "path": "connected-edition-iowa-standard/replay/applications/application-memory.csv",
+      "sha256": "d7db207165d7dc85bd4830fe902ed29123c98ac0b7bfdeb885962d8cb662ce39"
+    },
+    "sutherland": {
+      "path": "connected-edition-iowa-standard/replay/mathlib-challenge/sutherland-stock.json",
+      "sha256": "fcf447b6cbbcc1583de7954046bebc886deb2d5b4bcf42822f635861032b2b12"
+    }
+  },
+  "bach_miller_pid": 68634,
+  "fits": {
+    "provider": {
+      "n_samples_fit": 110,
+      "parse_end_cpu_s": 896.04,
+      "plateau_gib": 66.67434002245409,
+      "plateau_gib_se": 0.15137486167721625,
+      "ramp_start_cpu_s": 5913.527415625426,
+      "ramp_start_se": 48.27116642522953,
+      "ramp_rate_mib_s": 10.492892722483171,
+      "ramp_rate_se": 1.086426841794522,
+      "switch_cpu_s": 6665.481017087228,
+      "switch_se": 12.0661962387758,
+      "fast_rate_mib_s": 55.98138536288378,
+      "fast_rate_se": 0.20883524246166907,
+      "ramp_duration_cpu_s": 751.9536014618016,
+      "ramp_gib": 7.705242648851121,
+      "check_cpu_before_ramp": 5017.487415625426,
+      "rms_gib": 0.9584659996709797,
+      "params": [
+        66.67434002245409,
+        5913.527415625426,
+        0.010246965549299972,
+        6665.481017087228,
+        0.05466932164344119
+      ]
+    },
+    "bach_miller": {
+      "n_samples_fit": 70,
+      "parse_end_cpu_s": 885.94,
+      "plateau_gib": 67.32204927765424,
+      "plateau_gib_se": 0.08784782575360355,
+      "ramp_start_cpu_s": 5254.27279830523,
+      "ramp_start_se": 24.63767956458061,
+      "ramp_rate_mib_s": 10.916839833101767,
+      "ramp_rate_se": 0.5681949283390646,
+      "switch_cpu_s": 6011.807079599062,
+      "switch_se": 5.951535230953274,
+      "fast_rate_mib_s": 57.0062239893245,
+      "fast_rate_se": 0.1046538199214221,
+      "ramp_duration_cpu_s": 757.5342812938316,
+      "ramp_gib": 8.076055094695917,
+      "check_cpu_before_ramp": 4368.3327983052295,
+      "rms_gib": 0.3879254948413318,
+      "params": [
+        67.32204927765424,
+        5254.27279830523,
+        0.010660976399513444,
+        6011.807079599062,
+        0.05567014061457471
+      ]
+    }
+  },
+  "offsets_cpu_s": {
+    "ramp_start": 659.2546173201963,
+    "switch": 653.6739374881663
+  },
+  "bach_miller_swap_era": {
+    "growth_mib_per_cpu_s": 7.019326159684846,
+    "cpu_per_wall": 0.9990201071617983,
+    "peak_mem_gib": 344.1053276062012,
+    "final_cpu_s": 21997.04,
+    "final_wall_h": 6.103482591944444,
+    "completed": false
+  },
+  "bach_miller_growth_above_plateau_gib": 276.78327832854694,
+  "provider_final": {
+    "cpu_s": 10628.23,
+    "mem_gib": 256.1342239379883
+  },
+  "sutherland": {
+    "default_peak_kib": 86637124,
+    "tuned_peak_kib": 86637080,
+    "peak_diff_kib": 44,
+    "wall_ratio": 5.2626327157676975,
+    "excess_over_plateau_plus_ramp_gib": 8.243975373128379
+  },
+  "projection_512gib": {
+    "fast_phase_cpu_s_to_fill": 8004.862767145697,
+    "note": "time in fast phase before 512 GiB RAM is full, at the provider fast rate"
+  }
+}

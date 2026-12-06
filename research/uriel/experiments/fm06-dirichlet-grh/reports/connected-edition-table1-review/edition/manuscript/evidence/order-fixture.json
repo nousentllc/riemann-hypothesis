@@ -1,0 +1,202 @@
+{
+  "source_sha256": "7503648498a5854a1024d91ac7c7a0b1854d3503f7c44ca596588fe5a245bb26",
+  "object_sha256": "7ca74f0a6c670ca6f74f8e96b234e6315ee6d66ecc1a1cf94fab8c68be03bf42",
+  "exporter_sha256": "f636fac376b5e32381aa32aa90e4a51e4092176b2a9ad28bc7d7c74d61237897",
+  "runs": {
+    "forward": {
+      "ordered_roots": [
+        "FM06.Traversal.visible",
+        "FM06.Traversal.hidden"
+      ],
+      "sha256": "c4e1d7d159efae04dc526edae03d9b31100771b6f3224112cc4bb821d0027a80",
+      "roots": {
+        "FM06.Traversal.visible": {
+          "type": [
+            [
+              "a._@._internal._hyg.0",
+              "default"
+            ],
+            [
+              "n",
+              "default"
+            ]
+          ],
+          "value": [
+            [
+              "x",
+              "default"
+            ],
+            [
+              "y",
+              "default"
+            ]
+          ]
+        },
+        "FM06.Traversal.hidden": {
+          "type": [
+            [
+              "a._@._internal._hyg.0",
+              "default"
+            ],
+            [
+              "n",
+              "default"
+            ]
+          ],
+          "value": [
+            [
+              "x",
+              "default"
+            ],
+            [
+              "y",
+              "default"
+            ]
+          ]
+        }
+      },
+      "checks": {
+        "stock": {
+          "exit": 0,
+          "stdout": "Lean default kernel accepts the solution",
+          "binary_sha256": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092"
+        },
+        "conron": {
+          "exit": 0,
+          "stdout": "con-ron: accepted 19 declarations (--verified)",
+          "binary_sha256": "6dcaaedd9795c49f3c0aec79c5d51c2dee82693cf0e650a48c3da8feeee525b8"
+        }
+      }
+    },
+    "reverse": {
+      "ordered_roots": [
+        "FM06.Traversal.hidden",
+        "FM06.Traversal.visible"
+      ],
+      "sha256": "94c284c39cd700bd0a03280d996c8b42d940dff9c3c9fd5f1b0a61fb1107b696",
+      "roots": {
+        "FM06.Traversal.hidden": {
+          "type": [
+            [
+              "a._@._internal._hyg.0",
+              "default"
+            ],
+            [
+              "n",
+              "default"
+            ]
+          ],
+          "value": [
+            [
+              "u",
+              "default"
+            ],
+            [
+              "v",
+              "implicit"
+            ]
+          ]
+        },
+        "FM06.Traversal.visible": {
+          "type": [
+            [
+              "a._@._internal._hyg.0",
+              "default"
+            ],
+            [
+              "n",
+              "default"
+            ]
+          ],
+          "value": [
+            [
+              "u",
+              "default"
+            ],
+            [
+              "v",
+              "implicit"
+            ]
+          ]
+        }
+      },
+      "checks": {
+        "stock": {
+          "exit": 0,
+          "stdout": "Lean default kernel accepts the solution",
+          "binary_sha256": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092"
+        },
+        "conron": {
+          "exit": 0,
+          "stdout": "con-ron: accepted 19 declarations (--verified)",
+          "binary_sha256": "6dcaaedd9795c49f3c0aec79c5d51c2dee82693cf0e650a48c3da8feeee525b8"
+        }
+      }
+    },
+    "repeat": {
+      "ordered_roots": [
+        "FM06.Traversal.visible",
+        "FM06.Traversal.hidden"
+      ],
+      "sha256": "c4e1d7d159efae04dc526edae03d9b31100771b6f3224112cc4bb821d0027a80",
+      "roots": {
+        "FM06.Traversal.visible": {
+          "type": [
+            [
+              "a._@._internal._hyg.0",
+              "default"
+            ],
+            [
+              "n",
+              "default"
+            ]
+          ],
+          "value": [
+            [
+              "x",
+              "default"
+            ],
+            [
+              "y",
+              "default"
+            ]
+          ]
+        },
+        "FM06.Traversal.hidden": {
+          "type": [
+            [
+              "a._@._internal._hyg.0",
+              "default"
+            ],
+            [
+              "n",
+              "default"
+            ]
+          ],
+          "value": [
+            [
+              "x",
+              "default"
+            ],
+            [
+              "y",
+              "default"
+            ]
+          ]
+        }
+      },
+      "checks": {
+        "stock": {
+          "exit": 0,
+          "stdout": "Lean default kernel accepts the solution",
+          "binary_sha256": "30ef5b70a29002c8835d6a44979876daad8c75380b7a95c05720750f403a0092"
+        },
+        "conron": {
+          "exit": 0,
+          "stdout": "con-ron: accepted 19 declarations (--verified)",
+          "binary_sha256": "6dcaaedd9795c49f3c0aec79c5d51c2dee82693cf0e650a48c3da8feeee525b8"
+        }
+      }
+    }
+  }
+}

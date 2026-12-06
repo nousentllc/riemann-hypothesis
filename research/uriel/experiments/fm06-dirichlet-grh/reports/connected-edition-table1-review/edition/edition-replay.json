@@ -1,0 +1,96 @@
+{
+  "edition": "Conditional Replay and Provider Trace Edition, revised Table 1 comparison",
+  "phase": "local author review",
+  "parent_archive_sha256": "e504129a4a5f4cc5e86b5cdca003a265d92a6857f2683bf2603ee872c561be1e",
+  "parent_book_pdf_sha256": "e0e21eb46f008efc1d84d9f6a037a73b75ec9465e9f46313cd8ff6e9fed2a2bf",
+  "parent_table_note_pdf_sha256": "fb50573b18b1d2df53165c1f4699eeb26a82926fc49231ff091d1a1ecbee08b7",
+  "documents": {
+    "manuscript/FM06-The-Finite-Proof-and-the-Open-Premise-Table-1-Review.pdf": {
+      "pages": 168,
+      "pdf_sha256": "6c77ea1656cddab3cab7586d8eee0da928e8f39734aee52d084368db29d95711",
+      "tex_sha256": "8549d42709ece4834808c3895ad0fcfe2ba4f06c7ea581c0b26745ffce0ee7cf"
+    },
+    "companions/Bach-Huelsbergen-Table-1.pdf": {
+      "pages": 5,
+      "pdf_sha256": "ce7a5ab0b3bffa542a1c4af50e35b4fc4a378b44b468ebed1016f9d4f963b7bc",
+      "tex_sha256": "83868dffd69050fd70555c0b3e82a217b03f3938dff7dcb86441abbde23d40cc"
+    }
+  },
+  "printed_table_rows_compared_to_original": 23,
+  "errata_rows_transcribed": 19,
+  "independent_checks": {
+    "range": [
+      3,
+      10000000
+    ],
+    "threshold_table_sha256": "112ba04db001786c759d3ee06f1b0dbd287de02fc896408557d0fba0ac4c2fa7",
+    "printed_rows_in_range": 19,
+    "errata_rows_in_range": 15,
+    "strict_records_in_range": 17,
+    "restored_by_errata": [
+      [
+        70,
+        19
+      ],
+      [
+        714,
+        31
+      ],
+      [
+        2706,
+        43
+      ],
+      [
+        164220,
+        71
+      ]
+    ],
+    "printed_nonrecords_in_range": [
+      [
+        120,
+        17
+      ],
+      [
+        780,
+        23
+      ],
+      [
+        920,
+        29
+      ],
+      [
+        6090,
+        41
+      ],
+      [
+        205608,
+        61
+      ],
+      [
+        249690,
+        67
+      ]
+    ],
+    "retained_original_rows": [
+      {
+        "n": 2225685,
+        "threshold": 73,
+        "preceding_maximum": 71,
+        "before": 441600,
+        "after": 883200,
+        "phi": 883200
+      },
+      {
+        "n": 3442296,
+        "threshold": 79,
+        "preceding_maximum": 73,
+        "before": 445440,
+        "after": 890880,
+        "phi": 890880
+      }
+    ]
+  },
+  "book_section_guide_entries": 167,
+  "book_internal_destinations_checked": 150,
+  "rebuild": "verify.py --build reconstructs both document PDFs. Full-archive digest and final extracted-rebuild checks are in the external Verification.json."
+}

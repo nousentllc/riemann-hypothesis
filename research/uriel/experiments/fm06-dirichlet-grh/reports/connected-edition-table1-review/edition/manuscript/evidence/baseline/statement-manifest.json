@@ -1,0 +1,219 @@
+[
+  {
+    "source": "Ankeny/Statement.lean",
+    "line": 17,
+    "text": "def BachSubgroupBound (c : \u211d) : Prop :=\n  \u2200 (q : \u2115) [NeZero q], \u2200 H : Subgroup (ZMod q)\u02e3, H \u2260 \u22a4 \u2192\n    \u2203 a : (ZMod q)\u02e3, a \u2209 H \u2227 ((a : ZMod q).val : \u211d) \u2264 c * Real.log q ^ 2",
+    "sha256": "085de4ddb183e6a6434045f5bdf78196af3f8d8a098375a83dcb3505c5e85557",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "Ankeny/Statement.lean",
+    "line": 22,
+    "text": "def LeastNonresidueBound (c : \u211d) : Prop :=\n  \u2200 p : \u2115, p.Prime \u2192 p \u2260 2 \u2192\n    \u2203 n : \u2115, 0 < n \u2227 (n : \u211d) \u2264 c * Real.log p ^ 2 \u2227 \u00ac IsSquare (n : ZMod p)",
+    "sha256": "085de4ddb183e6a6434045f5bdf78196af3f8d8a098375a83dcb3505c5e85557",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "Miller/Statement.lean",
+    "line": 19,
+    "text": "def BachSubgroupBound (c : \u211d) : Prop :=\n  \u2200 (q : \u2115) [NeZero q], \u2200 H : Subgroup (ZMod q)\u02e3, H \u2260 \u22a4 \u2192\n    \u2203 a : (ZMod q)\u02e3, a \u2209 H \u2227 ((a : ZMod q).val : \u211d) \u2264 c * Real.log q ^ 2",
+    "sha256": "cc04dcbbe877564421f35c75baab33270594679bd763b2c28d4467520c42559a",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "Miller/Statement.lean",
+    "line": 25,
+    "text": "def IsStrongProbablePrime (n a : \u2115) : Prop :=\n  let s := (n - 1).factorization 2\n  let d := (n - 1) / 2 ^ s\n  (a : ZMod n) ^ d = 1 \u2228 \u2203 r < s, (a : ZMod n) ^ (2 ^ r * d) = -1",
+    "sha256": "cc04dcbbe877564421f35c75baab33270594679bd763b2c28d4467520c42559a",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "Miller/Statement.lean",
+    "line": 31,
+    "text": "def MillerStatement (c : \u211d) : Prop :=\n  \u2200 n : \u2115, Odd n \u2192 1 < n \u2192 \u00ac n.Prime \u2192\n    \u2203 a : \u2115, 0 < a \u2227 (a : \u211d) \u2264 c * Real.log n ^ 2 \u2227 \u00ac IsStrongProbablePrime n a",
+    "sha256": "cc04dcbbe877564421f35c75baab33270594679bd763b2c28d4467520c42559a",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "Erdos985/Statement.lean",
+    "line": 18,
+    "text": "def DirichletLNonvanishingRightOfHalf : Prop :=\n  \u2200 (N : \u2115) [NeZero N] (\u03c7 : DirichletCharacter \u2102 N) (s : \u2102),\n    1 / 2 < s.re \u2192 (\u03c7 \u2260 1 \u2228 s \u2260 1) \u2192 DirichletCharacter.LFunction \u03c7 s \u2260 0",
+    "sha256": "7c3fcb8d9e1f042f153313fc16ceb6a9fdfb312ef43a38bc930b7e06aba1b311",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "Erdos985/Statement.lean",
+    "line": 25,
+    "text": "def Erdos985Statement : Prop :=\n  \u2200 p : \u2115, p.Prime \u2192 p \u2260 2 \u2192 \u2203 q, q.Prime \u2227 q < p \u2227 orderOf (q : ZMod p) = p - 1",
+    "sha256": "7c3fcb8d9e1f042f153313fc16ceb6a9fdfb312ef43a38bc930b7e06aba1b311",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "LLS/Bach2/Main2.lean",
+    "line": 24,
+    "text": "theorem bach2_of_GRH (hGRH : DirichletLNonvanishingRightOfHalf) : Ankeny.BachSubgroupBound 2 := by\n  intro q _ H hH\n  rcases lt_or_ge q 3 with h3 | h3\n  \u00b7 exact absurd (Ankeny.subgroup_eq_top_of_le_two (by omega) H) hH\n  rcases lt_or_ge q (2 ^ 2500) with h | h\n  \u00b7 exact bach_of_good2 hGRH q (good2_range q h3 h) H hH\n  \u00b7 exact bach_tail2 hGRH q h H hH",
+    "sha256": "8abe2bcab93566ec6bcc677039addcb64fe0fee8ae6ce104779de6d59d283d3d",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "LLS/Bach2/Main2.lean",
+    "line": 33,
+    "text": "theorem leastNonresidue2_of_GRH (hGRH : DirichletLNonvanishingRightOfHalf) :\n    Ankeny.LeastNonresidueBound 2 :=\n  Ankeny.leastNonresidue_of_bach' (bach2_of_GRH hGRH)",
+    "sha256": "8abe2bcab93566ec6bcc677039addcb64fe0fee8ae6ce104779de6d59d283d3d",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "LLS/Bach2/Main2.lean",
+    "line": 38,
+    "text": "theorem miller2_of_GRH (hGRH : DirichletLNonvanishingRightOfHalf) : Miller.MillerStatement 2 :=\n  Miller.miller_of_bach (bach2_of_GRH hGRH)",
+    "sha256": "8abe2bcab93566ec6bcc677039addcb64fe0fee8ae6ce104779de6d59d283d3d",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "Unconditional/LLSUnconditional.lean",
+    "line": 23,
+    "text": "theorem leastNonresidueBelowLogSq_unconditional : LLS.LeastNonresidueBelowLogSq :=\n  LLS.leastNonresidueBelowLogSq_of_GRH LFunction_ne_zero_of_half_lt_re",
+    "sha256": "d0455ece9203cc5f868669a53d47302a2b2dbb8f376758f36ce3473f17920693",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "Unconditional/LLSUnconditional.lean",
+    "line": 26,
+    "text": "theorem bach_unconditional : Ankeny.BachSubgroupBound (11 / 4) :=\n  LLS.bach_of_GRH LFunction_ne_zero_of_half_lt_re",
+    "sha256": "d0455ece9203cc5f868669a53d47302a2b2dbb8f376758f36ce3473f17920693",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "Unconditional/LLSUnconditional.lean",
+    "line": 29,
+    "text": "theorem leastNonresidue_unconditional : Ankeny.LeastNonresidueBound (11 / 4) :=\n  LLS.leastNonresidue_of_GRH LFunction_ne_zero_of_half_lt_re",
+    "sha256": "d0455ece9203cc5f868669a53d47302a2b2dbb8f376758f36ce3473f17920693",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "Unconditional/LLSUnconditional.lean",
+    "line": 32,
+    "text": "theorem miller_unconditional : Miller.MillerStatement (11 / 4) :=\n  LLS.miller_of_GRH LFunction_ne_zero_of_half_lt_re",
+    "sha256": "d0455ece9203cc5f868669a53d47302a2b2dbb8f376758f36ce3473f17920693",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "Unconditional/LLSUnconditional.lean",
+    "line": 35,
+    "text": "theorem bach2_unconditional : Ankeny.BachSubgroupBound 2 :=\n  LLS.bach2_of_GRH LFunction_ne_zero_of_half_lt_re",
+    "sha256": "d0455ece9203cc5f868669a53d47302a2b2dbb8f376758f36ce3473f17920693",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "Unconditional/LLSUnconditional.lean",
+    "line": 38,
+    "text": "theorem leastNonresidue2_unconditional : Ankeny.LeastNonresidueBound 2 :=\n  LLS.leastNonresidue2_of_GRH LFunction_ne_zero_of_half_lt_re",
+    "sha256": "d0455ece9203cc5f868669a53d47302a2b2dbb8f376758f36ce3473f17920693",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "Unconditional/LLSUnconditional.lean",
+    "line": 41,
+    "text": "theorem miller2_unconditional : Miller.MillerStatement 2 :=\n  LLS.miller2_of_GRH LFunction_ne_zero_of_half_lt_re",
+    "sha256": "d0455ece9203cc5f868669a53d47302a2b2dbb8f376758f36ce3473f17920693",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "Unconditional/LLSUnconditional.lean",
+    "line": 44,
+    "text": "theorem l1UpperBoundWith_unconditional : LLS.L1UpperBoundWith 5 :=\n  LLS.l1UpperBoundWith_of_GRH LFunction_ne_zero_of_half_lt_re",
+    "sha256": "d0455ece9203cc5f868669a53d47302a2b2dbb8f376758f36ce3473f17920693",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "Unconditional/LLSUnconditional.lean",
+    "line": 47,
+    "text": "theorem l1LowerBoundWith_unconditional : LLS.L1LowerBoundWith 5 :=\n  LLS.l1LowerBoundWith_of_GRH LFunction_ne_zero_of_half_lt_re",
+    "sha256": "d0455ece9203cc5f868669a53d47302a2b2dbb8f376758f36ce3473f17920693",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "Unconditional/LLSUnconditional.lean",
+    "line": 50,
+    "text": "theorem classNumberFormula : LLS.ClassNumberFormula := by\n  intro K _ _ q _ h2 hD hq \u03c7 h\u03c7\n  obtain \u27e8\u03c3\u27e9 : Nonempty (K \u2192+* \u2102) := inferInstance\n  choose \u03c4 h\u03c4 using fun c => GlobalTheory.exists_isIdealClassPoint h2 hD \u03c3 c\n  exact (GlobalTheory.LFunction_one_and_mean_log_eta h2 hD hq h\u03c7 \u03c3 h\u03c4).1",
+    "sha256": "d0455ece9203cc5f868669a53d47302a2b2dbb8f376758f36ce3473f17920693",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "Unconditional/LLSUnconditional.lean",
+    "line": 56,
+    "text": "theorem classNumberUpperBoundOddWith_unconditional : LLS.ClassNumberUpperBoundOddWith 5 :=\n  LLS.classNumberUpperBoundOddWith_of_GRH_of_formula LFunction_ne_zero_of_half_lt_re\n    classNumberFormula",
+    "sha256": "d0455ece9203cc5f868669a53d47302a2b2dbb8f376758f36ce3473f17920693",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "Unconditional/LLSUnconditional.lean",
+    "line": 60,
+    "text": "theorem classNumberLowerBoundOddWith_unconditional : LLS.ClassNumberLowerBoundOddWith 5 :=\n  LLS.classNumberLowerBoundOddWith_of_GRH_of_formula LFunction_ne_zero_of_half_lt_re\n    classNumberFormula",
+    "sha256": "d0455ece9203cc5f868669a53d47302a2b2dbb8f376758f36ce3473f17920693",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "Unconditional/LLSUnconditional.lean",
+    "line": 64,
+    "text": "theorem classNumberUpperBoundWith_unconditional : LLS.ClassNumberUpperBoundWith 5 :=\n  LLS.classNumberUpperBoundWith_of_GRH_of_formula LFunction_ne_zero_of_half_lt_re\n    classNumberFormula",
+    "sha256": "d0455ece9203cc5f868669a53d47302a2b2dbb8f376758f36ce3473f17920693",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "Unconditional/LLSUnconditional.lean",
+    "line": 68,
+    "text": "theorem classNumberLowerBoundWith_unconditional : LLS.ClassNumberLowerBoundWith 5 :=\n  LLS.classNumberLowerBoundWith_of_GRH_of_formula LFunction_ne_zero_of_half_lt_re\n    classNumberFormula",
+    "sha256": "d0455ece9203cc5f868669a53d47302a2b2dbb8f376758f36ce3473f17920693",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "Unconditional/LLSUnconditional.lean",
+    "line": 72,
+    "text": "theorem l1UpperBound_unconditional : LLS.L1UpperBound :=\n  LLS.Sharp.l1UpperBound_of_GRH LFunction_ne_zero_of_half_lt_re",
+    "sha256": "d0455ece9203cc5f868669a53d47302a2b2dbb8f376758f36ce3473f17920693",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "Unconditional/LLSUnconditional.lean",
+    "line": 75,
+    "text": "theorem l1LowerBound_unconditional : LLS.L1LowerBound :=\n  LLS.Sharp.l1LowerBound_of_GRH LFunction_ne_zero_of_half_lt_re",
+    "sha256": "d0455ece9203cc5f868669a53d47302a2b2dbb8f376758f36ce3473f17920693",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "Unconditional/LLSUnconditional.lean",
+    "line": 78,
+    "text": "theorem classNumberUpperBound_unconditional : LLS.ClassNumberUpperBound :=\n  LLS.Sharp.classNumberUpperBound_of_GRH_of_formula LFunction_ne_zero_of_half_lt_re\n    classNumberFormula",
+    "sha256": "d0455ece9203cc5f868669a53d47302a2b2dbb8f376758f36ce3473f17920693",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "Unconditional/LLSUnconditional.lean",
+    "line": 82,
+    "text": "theorem classNumberLowerBound_unconditional : LLS.ClassNumberLowerBound :=\n  LLS.Sharp.classNumberLowerBound_of_GRH_of_formula LFunction_ne_zero_of_half_lt_re\n    classNumberFormula",
+    "sha256": "d0455ece9203cc5f868669a53d47302a2b2dbb8f376758f36ce3473f17920693",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "Unconditional/LLSUnconditional.lean",
+    "line": 86,
+    "text": "theorem leastPrimeOutsideSubgroup_unconditional : LLS.LeastPrimeOutsideSubgroup :=\n  LLS.Thm11.leastPrimeOutsideSubgroup_of_GRH LFunction_ne_zero_of_half_lt_re",
+    "sha256": "d0455ece9203cc5f868669a53d47302a2b2dbb8f376758f36ce3473f17920693",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "Unconditional/LLSUnconditional.lean",
+    "line": 89,
+    "text": "theorem leastPrimeOutsideSubgroupRough_unconditional : LLS.LeastPrimeOutsideSubgroupRough :=\n  LLS.Thm11.leastPrimeOutsideSubgroupRough_of_GRH LFunction_ne_zero_of_half_lt_re",
+    "sha256": "d0455ece9203cc5f868669a53d47302a2b2dbb8f376758f36ce3473f17920693",
+    "status": "literal source only; see build receipts separately"
+  },
+  {
+    "source": "Unconditional/LLSUnconditional.lean",
+    "line": 92,
+    "text": "theorem leastPrimeInCoset_unconditional : LLS.LeastPrimeInCoset :=\n  LLS.Thm14.leastPrimeInCoset_of_GRH LFunction_ne_zero_of_half_lt_re",
+    "sha256": "d0455ece9203cc5f868669a53d47302a2b2dbb8f376758f36ce3473f17920693",
+    "status": "literal source only; see build receipts separately"
+  }
+]
