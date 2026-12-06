@@ -1,4 +1,5 @@
 """Check anonymously fetched public artifacts against the exact committed bytes."""
+from urllib.parse import quote
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
@@ -11,6 +12,10 @@ def check(repo,ref,out,checkpoint=False):
     if not re.fullmatch("[a-f0-9]{40}",ref):raise ValueError("Expected full Git revision")
     track="research/uriel/experiments/fm06-dirichlet-grh/"
     slug="reports/FM06-From-Finite-Certification-to-the-Dirichlet-Provider"
+    legacy_slug=slug.replace("reports/", "reports/Legacy Reports/", 1)
+    if subprocess.run(["git", "-C", str(repo), "cat-file", "-e", ref+":"+track+legacy_slug+".pdf"],
+                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+        slug=legacy_slug
     names=[slug+s for s in (".zip",".pdf",".tex")]+["README.md","reports/README.md","records/provider-replay/README.md",
       "records/provider-replay/evidence/source-build-two.json","records/provider-replay/evidence/coverage-control/result.json"]
     pair="fresh-checkers" if checkpoint else "checkers"
@@ -18,7 +23,7 @@ def check(repo,ref,out,checkpoint=False):
     if not checkpoint:names.append("records/provider-replay/result.json")
     def receive(name):
         path=track+name
-        url="https://raw.githubusercontent.com/nousentllc/riemann-hypothesis/"+ref+"/"+path
+        url="https://raw.githubusercontent.com/nousentllc/riemann-hypothesis/"+ref+"/"+quote(path)
         data=subprocess.check_output(["curl","--proto","=https","--proto-redir","=https","--fail","--location","--silent",
           "--show-error","--retry","2","--max-time","90",url])
         committed=subprocess.check_output(["git","-C",str(repo),"show",ref+":"+path])

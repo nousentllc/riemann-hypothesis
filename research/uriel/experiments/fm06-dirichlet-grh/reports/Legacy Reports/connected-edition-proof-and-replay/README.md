@@ -8,7 +8,7 @@ Bach’s explicit bounds and Miller’s primality test supply the mathematical s
 
 ## What readers can check
 
-The opening of Chapter 17 follows the finite evidence through the provider and into the all-input algorithm. Chapter 13 tests whether floating-point endpoint errors changed any of the survey’s decisions. Both schedules agreed on all 7,854 inputs, including 1,726 different endpoints. The [modulus-eight guide](edition/modulus-eight/README.md) rebuilds the proof and checks the requested bodies and axioms. The [exporter guide](edition/manuscript/evidence/exporter-fidelity/README.md) replays both kernels on the included small streams. The [research protocol](../../records/baseline/protocols/W06_MATCHED_COMPUTE.md) distinguishes fixed budget rules from pending experimental inputs.
+The opening of Chapter 17 follows the finite evidence through the provider and into the all-input algorithm. Chapter 13 tests whether floating-point endpoint errors changed any of the survey’s decisions. Both schedules agreed on all 7,854 inputs, including 1,726 different endpoints. The [modulus-eight guide](edition/modulus-eight/README.md) rebuilds the proof and checks the requested bodies and axioms. The [exporter guide](edition/manuscript/evidence/exporter-fidelity/README.md) replays both kernels on the included small streams. The [research protocol](../../../records/baseline/protocols/W06_MATCHED_COMPUTE.md) distinguishes fixed budget rules from pending experimental inputs.
 
 ## Editions and files
 

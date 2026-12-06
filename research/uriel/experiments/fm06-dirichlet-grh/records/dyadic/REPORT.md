@@ -1,6 +1,6 @@
 # W03 technical addendum · final finite field
 
-The local proof removes the original chunk-14 native axiom from both GRH-conditional consumers. Cumulative native dependencies are 13 after the earlier chunk-12 substitution, against 15 in the pinned source. The two finite proof routes and the downstream assumption lists are recorded in the [complete report](../../reports/FM06-Bridging-the-Finite-Range.pdf) and [results](results.json).
+The local proof removes the original chunk-14 native axiom from both GRH-conditional consumers. Cumulative native dependencies are 13 after the earlier chunk-12 substitution, against 15 in the pinned source. The two finite proof routes and the downstream assumption lists are recorded in the [complete report](../../reports/Legacy%20Reports/FM06-Bridging-the-Finite-Range.pdf) and [results](results.json).
 
 ## What the kernel checked
 

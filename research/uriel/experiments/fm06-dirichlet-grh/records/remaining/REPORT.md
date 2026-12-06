@@ -95,7 +95,7 @@ attempts are kept separately. The sequential attempt reached the identical named
 
 The mathematical result concerns the selected pinned formalization.
 The exact GRH-premise discharge and verified export of that wrapper
-remain open. [Academic report, TeX and package](../../reports/README.md#the-last-three-finite-schedules)
+remain open. [Academic report, TeX and package](../../reports/Legacy%20Reports/README.md#the-last-three-finite-schedules)
 
 ## FM-06 handoff
 

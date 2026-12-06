@@ -32,7 +32,7 @@ The source runner regenerates the rational-sum proofs, cutoff families, modular 
 The [export matrix](../../reproduction/export-matrix.csv) records the four historical checker targets and hashes.
 
 
-[Exact checker results](results.json) · [Commands, resource measurements and logs](run-inventory.csv) · [Proof sources and compiled sizes](proof-sizes.csv) · [Named technical report](../../reports/FM06-Two-Exceptional-Moduli.pdf)
+[Exact checker results](results.json) · [Commands, resource measurements and logs](run-inventory.csv) · [Proof sources and compiled sizes](proof-sizes.csv) · [Named technical report](../../reports/Legacy%20Reports/FM06-Two-Exceptional-Moduli.pdf)
 
 ## Transfer to chunk 10
 

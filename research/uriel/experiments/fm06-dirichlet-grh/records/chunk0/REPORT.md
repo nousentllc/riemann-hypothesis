@@ -2,7 +2,7 @@
 
 *FM-06 closure report, 2 December 2026*
 
-[Academic editions and reproducibility packages](../../reports/README.md#full-academic-reports-for-chunk-0)
+[Academic editions and reproducibility packages](../../reports/Legacy%20Reports/README.md#full-academic-reports-for-chunk-0)
 
 Lean proved the original chunk 0 checker equality and its soundness
 over all **6,579 blocks** in `[3,131072)`, using only `propext`,
