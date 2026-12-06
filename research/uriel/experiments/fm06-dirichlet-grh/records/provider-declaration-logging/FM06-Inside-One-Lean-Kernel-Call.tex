@@ -1,0 +1,69 @@
+\documentclass[11pt,letterpaper]{article}
+\pdfvariable suppressoptionalinfo 512
+\usepackage[margin=0.9in]{geometry}
+\usepackage{graphicx,booktabs,amsmath,microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{xurl}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Inside One Lean Kernel Call}\\[4pt]
+{\large Declaration tracing in the Dirichlet provider replay}\\[6pt]
+\includegraphics[width=0.65in]{Nous Black.png}\\[3pt]
+Justin Candler\quad$\cdot$\quad 5 December 2026
+\end{center}
+\section*{Which declaration was active?}
+Earlier replays of the Dirichlet nonvanishing provider and its Bach--Miller applications exhibited a slow increase in process memory followed by a faster increase. Those measurements recorded the process, but lacked the name of the declaration being checked. We instrumented the replay of the preserved provider stream to record the entry and successful return of each call to the installed Lean kernel. This experiment identifies the theorem active during the acceleration on the instrumented provider run.
+
+The final outstanding call checked
+\begin{center}\small\texttt{GlobalTheory.CompanionTheory.SegFine2.not\_isSubquotient\_dec}\end{center} The theorem rules out a subquotient relation between two representations attached to a segment of length two. Its proof uses central characters to compare scalar actions and derive a contradiction. The provider therefore reaches this representation-theoretic lemma while checking a proof whose exported conclusion concerns a Dirichlet $L$-function. \href{https://github.com/leanprover-community/riemann-hypothesis/blob/507a75d91d131d627b380df4e32f6e9fb21dd067/src/Development/AutomorphicSpectrum/Proofs/BlockDecomposition/FineJacquetSegmentLengthTwo.lean#L96-L120}{Pinned Lean source, lines 96--120.}
+
+The first paired sample inside the call recorded 66.69\,GiB resident. The last recorded 89.84\,GiB. In between, 798 consecutive observations covered 1,594.42 process CPU seconds with the event log fixed at exactly 62,022,017 bytes. The last complete event was the theorem entry. The stream through that point contains 304,622 matched entry--return pairs and one unmatched entry. These observations locate 23.15\,GiB of growth within one kernel call. An earlier transient excursion of about 1.1\,GiB in a different theorem subsided before this call began.
+
+\section*{What the clocks establish}
+The sampler recorded cumulative user plus system CPU time roughly every two wall seconds. The instrumented driver wrote and flushed a monotonic timestamp before invoking \texttt{addDeclCore} and after a successful return. A second process observed the event-file length on both sides of each memory measurement. Equal lengths associate a sample with the most recent complete marker, independent of a fitted change point. The 4,645 samples include the initial parse. Parsing itself accumulated about 66.5\,GiB before theorem checking began.
+\newpage
+\section*{A slow rise followed by an acceleration}
+\begin{center}\includegraphics[width=\linewidth]{provider-rss.png}\end{center}
+{\small\textbf{Figure 1.} Resident memory through the supervised stop. The shaded interval spans the first and last paired samples inside the named call. Dotted lines on the right locate the fitted transitions. Time is cumulative process CPU time from launch.}
+
+We fit a flat plateau and two increasing line segments beginning after 4,000 CPU seconds. The intersection of adjacent lines had to lie in the gap between the observations assigned to them. Changing the spacing of retained samples tests the stability of the fit on this one time series. The fast transition falls inside the named call for every spacing. The fitted start of the slow rise lies about 12--14 seconds before the first sample inside that call. The entry marker, rather than the extrapolated onset, dates the theorem check.
+
+\begin{center}\small
+\begin{tabular}{rrrrrr}\toprule
+Spacing & Ramp onset & Slow rate & Acceleration & Fast rate & RMS error\\
+CPU s & CPU s & MiB/CPU s & CPU s & MiB/CPU s & GiB\\\midrule
+10 & 7683.0 & 7.09 & 8870.9 & 36.69 & 0.191\\
+20 & 7683.9 & 7.11 & 8872.0 & 36.72 & 0.188\\
+30 & 7682.2 & 7.08 & 8868.2 & 36.50 & 0.192\\
+\bottomrule\end{tabular}\end{center}
+On the earlier uninstrumented provider run, the fitted slopes were 10.49 and 55.98\,MiB per CPU second, with a switch near 6,665 CPU seconds. The instrumented run used different hardware and a modified replay driver. The order of the two phases recurs with different timings and rates. The earlier provider and the separate Bach--Miller run still lack direct declaration markers.
+
+\section*{Stopping condition and interpretation}
+The Iowa guest had 128\,GiB of configured RAM, four virtual CPUs and zero swap. The single Lean worker used \texttt{MIMALLOC\_GENERIC\_COLLECT=1000000}. All samples recorded zero cumulative major faults. The operator stopped the process after observing the faster phase within the same call. At the signal, resident memory was 89.89\,GiB. The prespecified fallback guard was 105\,GiB RSS or less than 11\,GiB of available host memory. No kernel acceptance or rejection of the provider resulted from this diagnostic.
+\newpage
+\section*{Evidence and controls}
+The guest verified the full 61,614,167,571-byte input before launch. The instrumented driver calls the installed Lean 4.36.0 kernel (commit \texttt{611c117}). On a small valid export, the stock and instrumented checkers both returned 0 with acceptance messages. Both returned 1 on a deliberately ill-typed fixture. Those controls test entry and error handling. They do not establish that instrumentation preserves full-run memory use. The earlier independent \texttt{con-ron} acceptance of the complete provider remains a separate result.
+
+\begin{tabular}{@{}ll@{}}\toprule
+Record & SHA-256 (first and last 12 hex digits)\\\midrule
+Provider stream & \texttt{d9fe99555517\ldots56622bbe2d88}\\
+Flushed event log & \texttt{3c4b13262152\ldots{}1ad145ce4629}\\
+Paired raw samples & \texttt{ea2e4b88523d\ldots{}8ba8d375aa19}\\\bottomrule
+\end{tabular}
+
+The private archive includes all 16 guest files with their SHA-256 manifest, original replay inputs for the miniature controls, collection scripts, diagnostic source, and the resource deletion receipt. The public evidence includes the measurement table, event context and full digests. The raw sample table contains process identifiers; the public CSV omits that column. The two files accordingly have distinct byte identities.
+
+To check the recorded result from the complete archive, extract it to an empty directory, verify \texttt{SHA256SUMS}, then run the following commands with Python 3. The first validates the entire entry and return sequence. The second joins event offsets to memory observations. The third independently fits the recorded curve at each specified spacing.
+\begin{verbatim}
+python3 verify_events.py results/events.ndjson
+python3 analyze.py results
+python3 fit_trace.py results
+\end{verbatim}
+
+The diagnostic narrows a future comparison to one named proof. A focused export of that theorem and its dependencies could establish whether the growth recurs in a smaller environment. A companion replay of the same dependency closure with the theorem omitted could measure the preceding environment's contribution. Identifying the expression or allocation responsible would require finer instrumentation. This run cannot establish a defect in Lean or in the mathematics of the theorem.
+
+\section*{Human--AI collaboration and author responsibility}
+Justin Candler directed the investigation, authorized the diagnostic and selected the spending limit. Uriel, a project-level research harness developed through this collaboration within OpenAI's ChatGPT environment, used Codex to instrument the replay, check the controls, recover the logs and analyze the measurements. Claude's earlier review suggested logging the active declaration. The paired offsets and event-order checks provide the evidence for the attribution in this note. Justin Candler retains responsibility for contributor attribution, interpretation, the final claims and release.
+\end{document}
