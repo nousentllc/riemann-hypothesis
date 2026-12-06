@@ -1,0 +1,7 @@
+# Earlier subgroup checks and their relation to the companion notes
+
+The [one-million sweep](one-million-sweep.zip) contains the original C++ sweep, 999,998 values, strict-record table, independent enumeration controls, checks of all 23 printed moduli, commands and a SHA-256 manifest. During reconciliation every value agreed with the corresponding entry of the later ten-million byte table. The finite ranges and their data encodings differ. The record at 715,236,599 was checked at that modulus. The maximum through one billion has not been exhaustively reproduced.
+
+The earlier [finite audit](finite.json) and [36 separate-term Arb lower margins](arb-check.json) document intermediate calculations. All 36 entries agree with the separate-term fields of the later Arb output, which also contains the stronger paired-term bounds. The [historical tail calculation](tail_check.py) reproduces the [three rational upper bounds](tail-bounds.json) used in an earlier comparison, beginning at 10²⁰. The current companion uses a different partition and an analytic tail beginning at log m = 100. These archived checks describe the research progression.
+
+For the full derivation, paired margins, two ten-million computations and exact printed-table checks, use the [companion edition and complete reproducibility ZIP](../../reports/connected-edition-bach-companion/FM06-Bach-Companion-Reproducibility.zip). Proposition 1 is an analytic step awaiting specialist review.

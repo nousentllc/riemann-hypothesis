@@ -1,5 +1,8 @@
 # Reproducing the FM-06 results
 
+The [completed conditional Mathlib comparison](../records/conditional-challenge-final/README.md) identifies a later export than the historical direct-checker matrix. Reproduce the [witness-lifting examples](../records/witness-lifting/README.md), inspect the [one-million subgroup sweep](../records/subgroup-record-history/README.md), or rebuild the [reviewed 46-page declaration trace](../records/provider-declaration-logging/expanded-edition/README.md). The [empty-suffix recovery receipt](../records/integration/empty-suffix-recovery.json) measures recovery of the 62,113,469,673-byte base by itself. The linked primality candidate has its own nonempty suffix, digest, and [checker results](../reports/connected-edition-closed-primality/replay/receipts/outcomes.json).
+
+
 Start in the experiment directory. Python 3.11 or later runs the numerical controls and the certificate drivers. `shasum -a 256 -c SHA256SUMS` verifies the distributed files.
 
 ## Inputs
