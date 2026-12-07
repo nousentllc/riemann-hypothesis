@@ -6,7 +6,7 @@
 
 **Record-table follow-up.** The full sweep below one billion finds 19 strict records and a maximum of 127. [Results and replay](research/uriel/experiments/fm06-dirichlet-grh/records/subgroup-record-sweep/README.md).
 
-**Companion studies.** [Three Verifiable Corrections](research/uriel/experiments/fm06-dirichlet-grh/reports/supplements/verifiable-corrections/README.md) · [The Change of Directions](research/uriel/experiments/fm06-dirichlet-grh/reports/supplements/null-frame-lemma/README.md).
+**Companion studies.** [Three Verifiable Corrections v4](research/uriel/experiments/fm06-dirichlet-grh/reports/supplements/verifiable-corrections/README.md) · [The Change of Directions v3](research/uriel/experiments/fm06-dirichlet-grh/reports/supplements/null-frame-lemma/README.md).
 
 [![checks](https://github.com/leanprover-community/riemann-hypothesis/actions/workflows/checks.yml/badge.svg)](https://github.com/leanprover-community/riemann-hypothesis/actions/workflows/checks.yml)
 

@@ -47,8 +47,8 @@ These are source-level comparisons of pinned projects, not an exhaustive histori
 | Resource | Description |
 | --- | --- |
 | [Reports](reports/README.md) | Current paper, companion studies and previous editions |
-| [Three Verifiable Corrections](reports/supplements/verifiable-corrections/README.md) · [Zenodo](https://doi.org/10.5281/zenodo.24949053) | Standalone 16-page report supporting Chapters 13, 16 and 17 |
-| [The Change of Directions](reports/supplements/null-frame-lemma/README.md) | Explanation of the null-frame lemma in the readable analytic provider |
+| [Three Verifiable Corrections v4](reports/supplements/verifiable-corrections/README.md) · [Zenodo archive (v2)](https://doi.org/10.5281/zenodo.24949053) | 17 pages on the full record sweep, the Miller cutoff and the exporter patch |
+| [The Change of Directions v3](reports/supplements/null-frame-lemma/README.md) | 12-page prose proof of the null-frame lemma and divisibility count, including the exact minimum congruence cost |
 | [Post-Sernau Dirichlet GRH](reports/supplements/post-sernau-dirichlet-grh/) | Supplemental analytic investigation at modulus three |
 | [Research records](records/README.md) | Finite certificates, subgroup calculations and proof experiments, organized by topic |
 | [Reproduce the results](reproduction/README.md) | Source pins, replay commands and checker results |

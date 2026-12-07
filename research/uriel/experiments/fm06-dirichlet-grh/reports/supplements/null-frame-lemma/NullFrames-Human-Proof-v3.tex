@@ -1,0 +1,375 @@
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\pdfvariable\pdfvariable suppressoptionalinfo 512\fi
+\usepackage[margin=1.05in]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setmonofont{Latin Modern Mono}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,graphicx,enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\definecolor{NousBlue}{HTML}{17486C}
+\hypersetup{colorlinks=true,allcolors=NousBlue,
+  pdftitle={The Change of Directions: a prose proof of the null-frame lemma},
+  pdfauthor={Justin Candler}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Cp}{\mathbb C_p}
+\newcommand{\Op}{\mathcal O}
+\newcommand{\nm}[1]{\lVert #1\rVert}
+\usepackage{url}
+\DeclareUrlCommand\lean{\urlstyle{tt}}
+\def\UrlBreaks{\do\_\do\.\do/}
+\newcommand{\pr}{\mathrm{pr}}
+\newcommand{\rt}[1]{\pi^{1/p^{#1}}}
+\allowdisplaybreaks[2]
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The Change of Directions\par}\vspace{.3em}
+{\large A prose proof of the null-frame lemma and of the divisibility count\\ in the readable edition of the Lean GRH proof\par}\vspace{.8em}
+\includegraphics[height=.9in]{Nous-Black.png}\par\vspace{.6em}
+Justin Candler \quad\textbullet\quad Nous Enterprises LLC \quad\textbullet\quad Research note v3 \quad\textbullet\quad 7 December 2026
+\end{center}
+
+\begin{abstract}
+\noindent
+In Sernau's readable edition of the Lean proof of GRH for Dirichlet $L$-functions (\texttt{grh-lean}, commit \texttt{72fead1}), the divisibility of jets of CM theta products rests on two pieces.
+\begin{itemize}[nosep]
+\item \emph{A combinatorial-algebraic lemma,} \lean{New.exists_newDirection_dvd}. It changes directions by integral matrices so that every non-exempt Frobenius pairing becomes divisible by a fixed $\pi\mid p$, at a determinant cost bounded by a closed-form \emph{deduction}.
+\item \emph{The count,} \lean{norm_jet_minorProd_le_of_isChargeExponent}. It turns that lemma, the normal form of the series and Legendre's formula into a lower bound for $p$-adic valuations of jets.
+\end{itemize}
+Rubinstein's outline marks this route as ``from the Lean''. The AI-written companion \texttt{riemann-rev} covers the compact edition's analogue, but did not replay the cost bookkeeping.
+
+We give prose proofs of both pieces, including the chain rule, coefficientwise divisibility after substitution, the charge lemma and normal-form integrality. The count assumes the normal form for CM theta products. In the four-predicate congruence model, we derive an exact formula for the least determinant cost and compare it with the supplied deduction and an explicit cheaper construction. The improvement strengthens the intermediate bound for the count. Its effect on the final analytic parameters remains open.
+\end{abstract}
+
+\section{Scope and coverage}\label{s:scope}
+\paragraph{Target.} The readable edition proves divisibility of jets of CM theta products by the following route: a normal form for $F(\varpi z)$, a change of directions that makes the couplings vanish modulo $\pi$, integrality, and a Legendre bound. The pinned source is in \href{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Divisibility}{\texttt{New/Derivatives/Divisibility/}}. The files are \{\texttt{NormalForm}, \texttt{NullFrames}, \texttt{Count}\}\texttt{.lean}, with SHA-256 \texttt{aad0b208\dots}, \texttt{6cd228ee\dots} and \texttt{71a7ed66\dots}; the full hashes are in the package. This note proves the whole of \texttt{NullFrames.lean} (\cref{s:elim,s:choice,s:theorem}), the integrality and chain-rule lemmas of \texttt{NormalForm.lean} and \texttt{Count.lean}, and the count itself (\cref{s:count}). \Cref{s:sharp} treats the deduction.
+
+\paragraph{What existing prose covers.} \Cref{t:cov} records what I found. I did not check the 500-page Zenodo account (record 24670844), because it follows Alpöge's original archive rather than either Sernau edition. Overlap with it is therefore not excluded.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.34\textwidth}>{\raggedright\arraybackslash}p{.30\textwidth}>{\raggedright\arraybackslash}p{.26\textwidth}}
+\toprule
+Step (readable edition) & \texttt{riemann-rev} (compact edition) & This note\\
+\midrule
+One-form elimination \lean{exists_det_dvd_and_dvd_mulVec} & Quoted from unit 149 (\lean{IndexDvd.of_det_dvd}) & \Cref{l:one}, full proof\\
+Several forms \lean{exists_det_dvd_prod_and_dvd_mulVec} & Quoted & \Cref{l:many}\\
+Frobenius transfer \lean{dvd_sum_pow_mul_of_root_dvd} & One sentence & \Cref{l:frob}\\
+Cost $=$ deduction, covering \lean{exists_congruenceChoice_cost_eq_and_covers} & ``read but did not replay'' (\texttt{cm-theta-jets}, \S\,Divisibility of Schur jets) & \Cref{p:choice}, full case analysis\\
+Norm of the moduli \lean{norm_rpow_sum_cost_eq_prod_congruenceModulus} & Absent & \Cref{l:moduli}\\
+Change of directions \lean{exists_newDirection_dvd} & Sketch with three ``devices'' & \Cref{t:main}\\
+Chain rule \lean{jet_columnDetProd_subst}, couplings, charges & Quoted (\lean{jet_subst_linearSeries}) & \Cref{l:linjet,l:columns,l:coupling,l:charges}\\
+Normal-form integrality \lean{HasNormalForm.norm_coeff_subst_le_one} & Inline in Theorem D & \Cref{l:Xi,l:exp,p:int}\\
+The count \lean{norm_jet_minorProd_le_of_isChargeExponent} & Theorem E (Schur-jet form) & \Cref{t:count}, full proof\\
+Sharper deduction & Absent & \Cref{p:sharp}, new\\
+Normal form for CM theta (\texttt{FormalGroup/}) & Theorem D (compact form) & Input, not proved\\
+\bottomrule
+\end{tabular}
+\caption{Coverage of the divisibility route. The compact edition's ``three devices'' in \texttt{riemann-rev} do not match the readable edition's four kinds of congruence one to one.}\label{t:cov}
+\end{table}
+
+\paragraph{Conventions.} $\Op$ is the valuation ring of $\Cp$, and $\nm\cdot$ is the norm, with $\nm p=p^{-1}$. For $a,b\in\Op$ with $a\neq0$, $a\mid b$ if and only if $\nm b\le\nm a$. Every $x\in\Op$ has a $p^e$-th root in $\Op$, because $\Cp$ is algebraically closed and $\Op$ is integrally closed. A matrix acts on column vectors, and \emph{row $k$} of a square matrix $g$ is the vector $(g_{k\ell})_\ell$. A \emph{linear form} with coefficient vector $A$ takes the value $\sum_\ell v_\ell A_\ell$ on a vector $v$. Its values on the rows of $g$ are therefore the entries of $gA$.
+
+\section{Elimination}\label{s:elim}
+\begin{lemma}[one form; \lean{New.exists_det_dvd_and_dvd_mulVec}]\label{l:one}
+Let $a\in\Op^m$ and $\alpha\in\Op$. Then there is $u\in M_m(\Op)$ with $\det u\mid\alpha$ and $\alpha\mid(ua)_k$ for every $k$.
+\end{lemma}
+\begin{proof}
+If $m=0$, take $u=1$. Otherwise choose $k_0$ with $\nm{a_{k_0}}$ maximal. Then $a_{k_0}\mid a_k$ for every $k$; write $a_k=a_{k_0}c_k$ with $c_k\in\Op$. If $a_{k_0}=0$, then $a=0$ and $u=1$ already works, but the construction below covers this case too. Let $u$ be the identity matrix with column $k_0$ replaced by the vector $b$, where $b_{k_0}=\alpha$ and $b_k=-c_k$ for $k\ne k_0$. Expanding along column $k_0$ gives $\det u=b_{k_0}=\alpha$, because the remaining columns are those of the identity. Moreover $(ua)_{k_0}=\alpha a_{k_0}$, and $(ua)_k=-c_ka_{k_0}+a_k=0$ for $k\ne k_0$.
+\end{proof}
+
+\begin{lemma}[several forms; \lean{New.exists_det_dvd_prod_and_dvd_mulVec}]\label{l:many}
+Let $A_i\in\Op^m$ and $\alpha_i\in\Op$ for $i$ in a finite set $t$. Then there is $g\in M_m(\Op)$ with $\det g\mid\prod_{i\in t}\alpha_i$ and $\alpha_i\mid(gA_i)_k$ for all $i\in t$ and all $k$.
+\end{lemma}
+\begin{proof}
+Induct on $t$; for $t=\varnothing$ take $g=1$. Suppose $g$ works for $t$, and add a form $i$. Apply \cref{l:one} to $a=gA_i$ and $\alpha_i$ to obtain $u$, and set $g'=ug$. Then $\det g'=\det u\det g$ divides $\alpha_i\prod_{t}\alpha_j$. Also $g'A_i=u(gA_i)$ is divisible by $\alpha_i$ entrywise. For $j\in t$, each entry $(g'A_j)_k=\sum_\ell u_{k\ell}(gA_j)_\ell$ is an $\Op$-combination of multiples of $\alpha_j$.
+\end{proof}
+
+\begin{lemma}[Frobenius transfer; \lean{New.dvd_sum_pow_mul_of_root_dvd}]\label{l:frob}
+Let $\pi\mid p$ in $\Op$, $e\ge0$, and let $r\colon\Op\to\Op$ satisfy $r(x)^{p^e}=x$. Let $\beta,y'\in\Op^n$. If $r(\pi)\mid\sum_a r(y'_a)\beta_a$, then $\pi\mid\sum_a\beta_a^{p^e}y'_a$.
+\end{lemma}
+\begin{proof}
+Put $x_a=r(y'_a)\beta_a$, so that $x_a^{p^e}=\beta_a^{p^e}y'_a$. Raising the hypothesis to the power $p^e$ gives $\pi\mid(\sum_ax_a)^{p^e}$. In any commutative ring, $(\sum_ax_a)^{p^e}\equiv\sum_ax_a^{p^e}\pmod p$. For $e=1$ this is the multinomial theorem, since every non-diagonal multinomial coefficient of degree $p$ is divisible by $p$. The general case follows by induction, because $x\equiv y\pmod p$ implies $x^p\equiv y^p\pmod p$. Since $\pi\mid p$, the difference $(\sum_ax_a)^{p^e}-\sum_a\beta_a^{p^e}y'_a$ is divisible by $\pi$, and so is $\sum_a\beta_a^{p^e}y'_a$.
+\end{proof}
+
+\section{The choice of congruences}\label{s:choice}
+Fix a finite set $\Phi$ of places, a set $M\subseteq\Phi$ of \emph{marked} places, a bound $N$ (only heights $h<N$ count), and numbers $\kappa_\tau(h)\in\mathbb N$, where $\kappa_\tau(h)$ is the number of columns of height $h$ at $\tau$. For $\tau\in\Phi$ put
+\[
+t_\tau=\begin{cases}\kappa_\tau(1)&\tau\notin M\\0&\tau\in M\end{cases},\qquad
+r_\tau=\sum_{h<N,\,h\ne1}\kappa_\tau(h),\qquad
+B_\tau=\sum_{h<N,\,h\ne1}h\,\kappa_\tau(h).
+\]
+These are the \emph{unmarked height-one columns}, the \emph{other columns}, and the \emph{boxes of the other columns}.
+
+\begin{definition}[\lean{New.deductionTerm}]\label{d:ded}
+For a place $\sigma$, a partner $\sigma'$ and an exponent $e$, with $q=p^e$,
+\[D(\sigma,\sigma',e)=\min\Bigl(\frac{t_\sigma}q,\ r_{\sigma'}+t_{\sigma'}\Bigr)+\frac{r_\sigma}q+\min\Bigl(\frac{B_\sigma}q,\ B_{\sigma'}\Bigr).\]
+A pair of heights $(h,h')$ (with $h$ at $\sigma$ and $h'$ at $\sigma'$) is \emph{exempt} if $h=1$ and either $\sigma\in M$, or $h'=1$ and $\sigma'\in M$ (\lean{IsExemptPair}).
+\end{definition}
+
+A \emph{choice} $c$ (\lean{CongruenceChoice}) consists of four predicates on heights: $\mathsf{sE}$, $\mathsf{sP}$, $\mathsf{pE}$ and $\mathsf{pP}$. They say, respectively, whether each row of height $h$ at the source $\sigma$ gets congruences on all its $h$ entries, whether it gets one congruence on its pairing with direction~$0$ at the partner, and the same two things for rows at the partner $\sigma'$. A row of height $h$ then carries $\mathrm{sc}(h)=[\mathsf{sP}(h)]+h[\mathsf{sE}(h)]$ congruences at the source and $\mathrm{pc}(h)=[\mathsf{pP}(h)]+h[\mathsf{pE}(h)]$ at the partner. The \emph{cost} is
+\[\mathrm{cost}(c)=\sum_{h<N}\Bigl(\frac{\mathrm{sc}(h)\,\kappa_\sigma(h)}{q}+\mathrm{pc}(h)\,\kappa_{\sigma'}(h)\Bigr).\]
+The choice \emph{covers} $(h,h')$ when
+\[(\mathsf{pP}(h')\wedge h=1)\ \vee\ \mathsf{pE}(h')\ \vee\ (\mathsf{sP}(h)\wedge h'=1)\ \vee\ \mathsf{sE}(h).\]
+A pairing congruence helps only when the height on the other side is one, because only then is the other new direction a multiple of the old direction~$0$. \Cref{s:theorem} explains why.
+
+\begin{proposition}[\lean{New.exists_congruenceChoice_cost_eq_and_covers}]\label{p:choice}
+There is a choice $c$ with $\mathrm{cost}(c)=D(\sigma,\sigma',e)$ that covers every non-exempt pair $(h,h')$.
+\end{proposition}
+\begin{proof}
+Let $\mathsf{one}$ be the statement $t_\sigma/q\le r_{\sigma'}+t_{\sigma'}$ and $\mathsf{ne}$ the statement $B_\sigma/q\le B_{\sigma'}$. Define
+\begin{align*}
+\mathsf{sE}(h)&=\begin{cases}\sigma\notin M\wedge\mathsf{one}&h=1\\\mathsf{ne}&h\ne1\end{cases}, &
+\mathsf{sP}(h)&=(h\ne1),\\
+\mathsf{pE}(h)&=(h\ne1)\wedge\neg\mathsf{ne}, &
+\mathsf{pP}(h)&=\neg\mathsf{one}\wedge(h=1\Rightarrow\sigma'\notin M).
+\end{align*}
+\emph{Cost at the source.} The height-one rows carry one congruence each exactly when $\sigma\notin M$ and $\mathsf{one}$ holds; together they contribute $[\mathsf{one}]\,t_\sigma$. Every other row carries a pairing congruence, which contributes $r_\sigma$, and carries $h$ entry congruences when $\mathsf{ne}$ holds, which contributes $[\mathsf{ne}]B_\sigma$. So
+\[\textstyle\sum_h\mathrm{sc}(h)\kappa_\sigma(h)=[\mathsf{one}]\,t_\sigma+r_\sigma+[\mathsf{ne}]\,B_\sigma.\]
+\emph{Cost at the partner.} When $\neg\mathsf{one}$ holds, every row of height $\ne1$ and every unmarked row of height $1$ carries a pairing congruence, which contributes $r_{\sigma'}+t_{\sigma'}$. When $\neg\mathsf{ne}$ holds, the rows of height $\ne1$ carry entry congruences, which contribute $B_{\sigma'}$. So
+\[\textstyle\sum_h\mathrm{pc}(h)\kappa_{\sigma'}(h)=[\neg\mathsf{one}](r_{\sigma'}+t_{\sigma'})+[\neg\mathsf{ne}]\,B_{\sigma'}.\]
+Divide the source sum by $q$ and add the two sums. The first group of terms is $t_\sigma/q$ under $\mathsf{one}$ and $r_{\sigma'}+t_{\sigma'}$ otherwise, which is exactly the first minimum. Likewise $[\mathsf{ne}]B_\sigma/q+[\neg\mathsf{ne}]B_{\sigma'}$ is the second minimum. The term $r_\sigma/q$ remains. Hence $\mathrm{cost}(c)=D$.
+
+\emph{Covering.} Let $(h,h')$ be non-exempt.
+\begin{itemize}[nosep]
+\item If $h=1$, then $\sigma\notin M$ and $\neg(h'=1\wedge\sigma'\in M)$. If $\mathsf{one}$ holds, then $\mathsf{sE}(1)$ holds. Otherwise $\mathsf{pP}(h')$ holds, because $h'=1$ implies $\sigma'\notin M$; together with $h=1$ this is the first clause.
+\item If $h\ne1$ and $h'=1$, then $\mathsf{sP}(h)$ holds, which gives the third clause.
+\item If $h\ne1$ and $h'\ne1$, then $\mathsf{sE}(h)$ holds if $\mathsf{ne}$ does, and $\mathsf{pE}(h')$ holds otherwise.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{remark}[the deduction is not the least cost]\label{r:opt}
+\Cref{p:choice} asserts existence at cost \emph{equal to} $D$, not minimality, and the downstream argument needs only an upper bound. The deduction is nonetheless not optimal. For example, the term $r_\sigma/q$ pays for pairing congruences that are redundant whenever $\sigma'$ has no columns of height one, or whenever $\mathsf{sE}$ is already imposed on those rows. An exhaustive search over all $2^{16}$ choices for $N=4$, with heights $\ge1$ only, found a strictly cheaper covering choice in 125 of 150 random cases (\texttt{results/check\_congruence\_choice.out}). In the first case, $e=0$, $\kappa_\sigma=(0,0,1,1)$ and $\kappa_{\sigma'}=(0,0,0,2)$, with no marks, and the costs are $D=7$ against a minimum of $5$. \Cref{s:sharp} gives the exact minimum, an explicit cheaper construction, and the downstream effect.
+\end{remark}
+
+\begin{remark}[height zero]\label{r:zero}
+Columns of height $0$ count in $r_\tau$, so $D$ charges $1/q$ for each of them at the source. A $0\times0$ matrix has no rows, and the corresponding modulus divides $1=\det$ trivially. The charge is therefore slack, not an error. Part B of the check excludes height $0$ so that \cref{r:opt} measures only the slack at heights $\ge1$.
+\end{remark}
+
+\begin{lemma}[norm of the moduli; \lean{New.norm_rpow_sum_cost_eq_prod_congruenceModulus}]\label{l:moduli}
+Fix a choice $c_{e,\sigma}$ for every $e\in S$ and every place $\sigma$, taken with its partner $\pr_e\sigma$. Fix $p^e$-th roots $\rt e$ of $\pi$. At the matrix $(\tau,h)$, attach a modulus to each index $(e,\sigma,\text{side},\text{form})$. The modulus is $\rt e$ if the side is the source, $\sigma=\tau$ and $c_{e,\sigma}$ imposes that form. It is $\pi$ if the side is the partner, $\pr_e\sigma=\tau$ and the form is imposed. Otherwise it is $1$. Then
+\[\nm\pi^{\sum_{e\in S}\sum_\sigma\mathrm{cost}(c_{e,\sigma})}=\prod_{\tau}\prod_{h<N}\Bigl\lVert\prod_{\text{indices}}\text{modulus}\Bigr\rVert^{\kappa_\tau(h)}.\]
+\end{lemma}
+\begin{proof}
+We have $\nm{\rt e}=\nm\pi^{1/p^e}$. At $(\tau,h)$, the index set $(e,\sigma,\text{source},\cdot)$ with $\sigma=\tau$ contributes $\nm\pi^{\mathrm{sc}_{e,\tau}(h)/p^e}$, and $(e,\sigma,\text{partner},\cdot)$ with $\pr_e\sigma=\tau$ contributes $\nm\pi^{\mathrm{pc}_{e,\sigma}(h)}$. Raise to $\kappa_\tau(h)$ and multiply over $(\tau,h)$. Then regroup the exponent by $(e,\sigma)$. The source terms give $\sum_h\mathrm{sc}_{e,\sigma}(h)\kappa_\sigma(h)/p^e$ and the partner terms give $\sum_h\mathrm{pc}_{e,\sigma}(h)\kappa_{\pr_e\sigma}(h)$, whose sum is $\mathrm{cost}(c_{e,\sigma})$. This holds even when $\pr_e\sigma=\sigma$: both sides then fall on the same matrices and both are counted.
+\end{proof}
+
+\section{The change of directions}\label{s:theorem}
+Let $y_{\tau,a,k}\in\Op$ be coordinate $a\in n$ of direction $k$ at place $\tau$. For matrices $g_{\tau,h}\in M_h(\Op)$, the \emph{new directions} are $\beta^{\tau,h,k}_a=\sum_{k'<h}(g_{\tau,h})_{kk'}\,y_{\tau,a,k'}$ (\lean{newDirection}).
+
+\begin{theorem}[\lean{New.exists_newDirection_dvd}]\label{t:main}
+Let $\pi\mid p$ in $\Op$, let $\pr\colon\mathbb N\times\Phi\to\Phi$ assign partners, and let $S\subset\mathbb N$ be finite. There are $g_{\tau,h}\in M_h(\Op)$ with the following two properties.
+\begin{enumerate}[label=(\roman*),nosep]
+\item For $e\in S$, $\tau\in\Phi$, $\tau'=\pr_e\tau$, rows $k<h$, $k'<h'$ and $(h,h')$ non-exempt for $(\tau,\tau')$: $\displaystyle\pi\ \Big|\ \sum_{a\in n}\bigl(\beta^{\tau,h,k}_a\bigr)^{p^e}\beta^{\tau',h',k'}_a$.
+\item $\displaystyle\nm\pi^{\sum_{e\in S}\sum_\tau D(\tau,\pr_e\tau,e)}\le\prod_\tau\prod_{h<N}\nm{\det g_{\tau,h}}^{\kappa_\tau(h)}$.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{The idea.} Each pairing in (i) is bilinear in a row of $g_{\tau,h}$ and a row of $g_{\tau',h'}$, so it does not look like a condition on a single matrix. The four kinds of congruence avoid this by never mentioning the other matrix. An entry congruence involves only its own row. A pairing congruence is imposed only against the \emph{old} direction $0$ at the other place, and is used only when that place has height $1$. A $1\times1$ matrix turns the old direction $0$ into a scalar multiple of itself, so the pairing with the new direction is that scalar times the pairing with the old one. Every condition is therefore a linear form, in a single row of a single matrix, whose coefficients depend on $y$ alone. All conditions on one matrix can then be imposed together by \cref{l:many}, and their costs add.
+
+\begin{proof}
+For each $(e,\sigma)$ with $e\in S$, take the choice $c_{e,\sigma}$ of \cref{p:choice} for the pair $(\sigma,\pr_e\sigma)$. Fix roots $\rt e$, and roots $r_e(x)$ of every $x\in\Op$. At the matrix $(\tau,h)$, define a linear form on $\Op^h$ for each index:
+\begin{align*}
+(e,\sigma,\text{source},\text{pairing})&:\ v\mapsto\textstyle\sum_a r_e\bigl(y_{\pr_e\sigma,a,0}\bigr)\sum_kv_ky_{\tau,a,k},\\
+(e,\sigma,\text{partner},\text{pairing})&:\ v\mapsto\textstyle\sum_a y_{\sigma,a,0}^{\,p^e}\sum_kv_ky_{\tau,a,k},\\
+(e,\sigma,\text{side},\text{entry }\ell)&:\ v\mapsto v_\ell.
+\end{align*}
+Give each form the modulus of \cref{l:moduli}, and let $g_{\tau,h}$ be the matrix that \cref{l:many} produces for all of these forms together. Then $\det g_{\tau,h}$ divides the product of the moduli. Part (ii) follows from \cref{l:moduli}, $\mathrm{cost}=D$ and the fact that $x\mid y$ implies $\nm y\le\nm x$. Moreover, every imposed congruence holds on every row. Evaluated on row $k$, the pairing forms become $\sum_ar_e(y_{\pr_e\sigma,a,0})\beta^{\tau,h,k}_a$ and $\sum_ay_{\sigma,a,0}^{p^e}\beta^{\tau,h,k}_a$, and the entry forms become $(g_{\tau,h})_{k\ell}$.
+
+For (i), fix a non-exempt $(e,\tau,h,h')$ and write $\beta=\beta^{\tau,h,k}$, $\beta'=\beta^{\tau',h',k'}$ and $P=\sum_a\beta_a^{p^e}\beta'_a$. Because $c_{e,\tau}$ covers $(h,h')$, one of the following four cases holds.
+\begin{enumerate}[label=(\alph*),nosep]
+\item $\mathsf{pP}(h')$ and $h=1$. Then $\beta=g\,y_{\tau,\cdot,0}$ with $g=(g_{\tau,1})_{00}$. The partner congruence on row $k'$ of $g_{\tau',h'}$ reads $\pi\mid\sum_ay_{\tau,a,0}^{p^e}\beta'_a$, and $P=g^{p^e}\sum_ay_{\tau,a,0}^{p^e}\beta'_a$.
+\item $\mathsf{pE}(h')$. Then $\pi$ divides every entry of row $k'$ of $g_{\tau',h'}$, hence every $\beta'_a$, hence $P$.
+\item $\mathsf{sP}(h)$ and $h'=1$. The source congruence reads $\rt e\mid\sum_ar_e(y_{\tau',a,0})\beta_a$. By \cref{l:frob}, $\pi\mid\sum_a\beta_a^{p^e}y_{\tau',a,0}$. Since $\beta'=g'\,y_{\tau',\cdot,0}$ with $g'=(g_{\tau',1})_{00}$, $P$ is $g'$ times that sum.
+\item $\mathsf{sE}(h)$. Then $\rt e$ divides every entry of row $k$, hence every $\beta_a$, so $\pi\mid\beta_a^{p^e}$ and $\pi\mid P$.\qedhere
+\end{enumerate}
+\end{proof}
+
+\section{The count}\label{s:count}
+This section proves the count. Its only inputs are standard facts about formal power series over $\Op$ and the normal form for CM theta products, [Q3], which is used where the count is applied and not inside the proof. Version~1 quoted two further inputs; this version proves them. The first, the chain rule [Q1], is \cref{l:linjet,l:columns}. The second, the normal-form integrality [Q2], is \cref{l:Xi,l:exp,p:int}.
+
+\paragraph{Setting.} Write $K=\mathbb Q(\sqrt{-d})$ and suppose $\chi_K(p)\ne1$. Define:
+\begin{itemize}[nosep]
+\item $\pi_p=p$ if $p$ is inert, and $\pi_p=\sqrt{-d}$ if $p=d$, with valuation $v(\pi_p)$;
+\item $q_p$, the residue cardinality ($p^2$ or $p$);
+\item $\rho_p=v(\pi_p)/(q_p-1)$ and $\gamma_p=1/(p-1)-\rho_p$;
+\item $I_p^\circ$, the odd $e$ if $p$ is inert and all $e\ge0$ if $p=d$;
+\item the partner $\pr_e\tau=-p^e\tau$ of a place $\tau$.
+\end{itemize}
+The variables are $z_x$, for $x=(\tau,b,a)\in\Phi\times n'\times n$. The \emph{jet} of a series $G$ along a polynomial $Q$ is $\mathrm{jet}(Q,G)=(Q(\partial)G)(0)$, so $\mathrm{jet}(X^\beta,G)=\beta!\,G_\beta$, where $G_\beta$ is the coefficient of $X^\beta$ (\lean{jet_monomial}). The coupling is $\Gamma_e=\sum_{(\tau,i)}z_{(\tau,i)}^{p^e}z_{(\pr_e\tau,i)}$. The normal form (\lean{HasNormalForm}) says
+\[F(\varpi z)=W(z)\,\exp\bigl(c_\varpi\,\Xi(z)\bigr),\qquad c_\varpi=\varpi^{p+1}/p,\qquad \Xi=\sum_{e\in I_p^\circ}\sum_{j\ge0}\lambda_{ej}\Gamma_e^{p^j},\]
+with $W$ and the $\lambda_{ej}$ integral. The double sum converges because $\Gamma_e$ has order at least $p^e+1$ (\lean{hasSum_couplingSum}).
+
+\subsection{Jets along linear substitutions}
+\begin{lemma}[\lean{jet_subst_linearSeries}]\label{l:linjet}
+Let $M=(M_{xo})$ be a matrix over a commutative ring $R$. Let $Z_x=\sum_oM_{xo}s_o$ be linear forms in new variables $s_o$, and let $L$ be the ring map with $L(s_o)=\sum_xM_{xo}z_x$. Then for every polynomial $Q$ in the $s_o$ and every series $F$ in the $z_x$,
+\[\mathrm{jet}(Q,F\circ Z)=\mathrm{jet}(L(Q),F).\]
+\end{lemma}
+\begin{proof}
+By the chain rule for formal power series, $\partial_{s_o}(G\circ Z)=\sum_xM_{xo}(\partial_{z_x}G)\circ Z$ for every series $G$, since $\partial_{s_o}Z_x=M_{xo}$. In other words, $\partial_{s_o}$ acts on series of the form $G\circ Z$ as $L(s_o)(\partial)$ acts on $G$. These operators commute, so induction on monomials gives $Q(\partial_s)(F\circ Z)=\bigl(L(Q)(\partial_z)F\bigr)\circ Z$ for every polynomial $Q$. Evaluating at $0$, where $Z(0)=0$, gives the claim.
+\end{proof}
+
+The substitution of the count is \lean{directionSubst}. It is defined by row factors $c_{\tau hb}$, new directions $\beta^{\tau,h,k}$ (\cref{s:theorem}), and variables $s_{(h,k),\tau,b}$ for $k<h<N$:
+\[Z_{(\tau,b,a)}=\sum_{k<h<N}c_{\tau hb}\,\beta^{\tau,h,k}_a\,s_{(h,k),\tau,b}.\]
+The polynomial \lean{columnDetProd} $P_*$ is the product, over the columns (place $\tau$, height $h<N$, index $j<\kappa_\tau(h)$), of $\det\bigl(s_{(h,k),\tau,I(b)}\bigr)_{b,k<h}$, where $I$ is the list of rows that the filling $i'$ puts into the column. The polynomial \lean{minorProd} $P_y$ is the product of the corresponding minors $\det\bigl(\sum_ay_{\tau,a,k}z_{(\tau,I(b),a)}\bigr)_{b,k<h}$.
+
+\begin{lemma}[\lean{jet_columnDetProd_subst}]\label{l:columns}
+With $\beta=g\,y$ as in \cref{s:theorem},
+\[\mathrm{jet}\bigl(P_*,F\circ Z\bigr)=\prod_{\text{columns}}\Bigl(\det g_{\tau,h}\prod_{b<h}c_{\tau,h,I(b)}\Bigr)\cdot\mathrm{jet}(P_y,F).\]
+\end{lemma}
+\begin{proof}
+By \cref{l:linjet} it suffices to compute $L(P_*)$, and $L$ is a ring map, so it suffices to compute it one column at a time. We have
+\[L\bigl(s_{(h,k),\tau,I(b)}\bigr)=c_{\tau,h,I(b)}\sum_a\beta^{\tau,h,k}_az_{(\tau,I(b),a)}=c_{\tau,h,I(b)}\sum_{k'}(g_{\tau,h})_{kk'}\sum_ay_{\tau,a,k'}z_{(\tau,I(b),a)}.\]
+So $L$ maps the column's matrix of variables to $\operatorname{diag}(c)\cdot Y\cdot g_{\tau,h}^{\mathsf T}$, where $Y_{bk}=\sum_ay_{\tau,a,k}z_{(\tau,I(b),a)}$. Its determinant is $\prod_bc_{\tau,h,I(b)}\cdot\det Y\cdot\det g_{\tau,h}$, and $\det Y$ is the column's minor. Taking the product over the columns gives $L(P_*)=(\text{scalar})\cdot P_y$, and the jet is linear in the polynomial.
+\end{proof}
+
+In the count the row factors are $c_{\tau hb}=\varpi\,p^{w_{\tau hb}}$. The box count is $B=\sum_{\tau,h<N}h\,\kappa_\tau(h)$, and the filling charge $m$ is the sum of the exponents $w$ over the boxes. So the scalar in \cref{l:columns} has norm $\nm\varpi^Bp^{-m}\prod_{\tau,h}\nm{\det g_{\tau,h}}^{\kappa_\tau(h)}$ (\lean{norm_jet_columnDetProd_subst}).
+
+\subsection{The couplings after the substitution}
+\begin{lemma}[\lean{dvd_subst_coupling}]\label{l:coupling}
+Let $\pi\mid p$, and let $Z_x=\sum_oz_{xo}s_o$ with $z_{xo}\in\Op$. Then
+\[\Gamma_e(Z)\equiv\sum_{o,o'}\Bigl(\sum_xz_{xo}^{p^e}z_{\pr_e x,o'}\Bigr)s_o^{p^e}s_{o'}\pmod p,\]
+where $\pr_e(\tau,i)=(\pr_e\tau,i)$. Hence, if $\pi$ divides every bracketed coefficient, then $\pi$ divides every coefficient of $\Gamma_e(Z)$.
+\end{lemma}
+\begin{proof}
+By the multinomial argument of \cref{l:frob}, applied in $\Op[[s]]$, $\bigl(\sum_oz_{xo}s_o\bigr)^{p^e}\equiv\sum_oz_{xo}^{p^e}s_o^{p^e}\pmod p$. Multiply by $Z_{\pr_ex}$ and sum over $x$.
+\end{proof}
+
+\begin{lemma}[\lean{dvd_subst_coupling_directionSubst_of_charges}]\label{l:charges}
+Let $Z$ be \lean{directionSubst} with $c_{\tau hb}=p^{w_{\tau hb}}$ and with the directions $\beta$ of \cref{t:main}, for $\pi$, the set $S$ and the marked set $M$. Suppose the charges cover the exempt pairs (\lean{IsChargeExponent}). That is, whenever $\tau\in M$, or $h=1$ and $\pr_e\tau\in M$, one of $w_{\tau,1,b}$ and $w_{\pr_e\tau,h,b}$ is positive. Then $\pi$ divides every coefficient of $\Gamma_e(Z)$, for every $e\in S$.
+\end{lemma}
+\begin{proof}
+In \cref{l:coupling}, take $o=((h,k),\tau,b)$ and $o'=((h',k'),\tau',b')$. The bracket indexed by the ordered pair $(o,o')$ vanishes unless $\tau'=\pr_e\tau$ and $b'=b$. In that case it equals
+\[c_{\tau hb}^{\,p^e}\,c_{\tau'h'b}\,\sum_a\bigl(\beta^{\tau,h,k}_a\bigr)^{p^e}\beta^{\tau',h',k'}_a .\]
+If $(h,h')$ is not exempt, \cref{t:main}(i) makes the pairing divisible by $\pi$. If it is exempt, then $h=1$ and the charge condition holds, so $p$ divides $c_{\tau1b}^{p^e}c_{\tau'h'b}$, and $\pi\mid p$. Several ordered pairs may give the same monomial. Their bracket contributions add, preserving divisibility.
+\end{proof}
+
+\subsection{Integrality from the normal form}
+\begin{lemma}[\lean{dvd_coeff_subst_couplingSum}]\label{l:Xi}
+Let the $Z_x$ be integral series without constant term. Suppose $\pi$ divides every coefficient of $\Gamma_e(Z)$ for all $e\in I_p^\circ$ with $e\le\log_pB$. Then $\pi$ divides every coefficient of $\Xi(Z)$ of degree at most $B$.
+\end{lemma}
+\begin{proof}
+Substitution is continuous, so $\Xi(Z)=\sum_{e,j}\lambda_{ej}\Gamma_e(Z)^{p^j}$, and each coefficient of $\Xi(Z)$ is a convergent sum of the corresponding coefficients of the terms. The set $\{y\in\Op:\pi\mid y\}=\{\nm y\le\nm\pi\}$ is closed. So it suffices to show that $\pi$ divides each term's coefficient in each degree $\le B$.
+\begin{itemize}[nosep]
+\item If $e\le\log_pB$, the hypothesis gives $\pi\mid\Gamma_e(Z)$, hence $\pi\mid\Gamma_e(Z)^{p^j}$.
+\item If $e>\log_pB$, then $p^e>B$. Since $\Gamma_e$ has order at least $p^e+1$ and each $Z_x$ has order at least $1$, the term $\Gamma_e(Z)^{p^j}$ has order at least $p^e+1>B$, so its coefficients of degree $\le B$ are $0$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[\lean{norm_coeff_expSubst_smul_le_one}]\label{l:exp}
+Let $G$ be an integral series with $G(0)=0$, and let $\pi$ divide its coefficients of degree at most $B$. Let $a\in\Cp$ with $\nm{a\pi}\le p^{-1/(p-1)}$. Then $\exp(aG)$ has coefficients of norm at most $1$ in every degree at most $B$.
+\end{lemma}
+\begin{proof}
+Fix a multi-index $\delta$ of degree $|\delta|\le B$. Since $G(0)=0$, the coefficient of $\delta$ in $\exp(aG)$ is the finite sum $\sum_{\ell\le|\delta|}\mathrm{coeff}_\delta\bigl((aG)^\ell\bigr)/\ell!$.
+
+Consider one value of $\ell$. The coefficient $\mathrm{coeff}_\delta\bigl((aG)^\ell\bigr)$ is a sum of products of $\ell$ coefficients of $aG$, whose degrees add up to $\delta$. Each factor has degree $\le B$, so it has norm at most $\nm{a\pi}\le p^{-1/(p-1)}$. By the ultrametric inequality, $\nm{\mathrm{coeff}_\delta((aG)^\ell)}\le p^{-\ell/(p-1)}$.
+
+Legendre's formula gives $v_p(\ell!)=(\ell-s_p(\ell))/(p-1)\le\ell/(p-1)$, where $s_p$ is the digit sum, so $\nm{\ell!}\ge p^{-\ell/(p-1)}$. Each term therefore has norm at most $1$, and so does their sum.
+\end{proof}
+
+\begin{proposition}[\lean{HasNormalForm.norm_coeff_subst_le_one}]\label{p:int}
+Let $F$ have the normal form. Let $\pi\in\Op$ satisfy $\nm{c_\varpi\pi}\le p^{-1/(p-1)}$, and let the $Z_x$ be integral series without constant term such that $\pi\mid\Gamma_e(Z)$ for every $e\in I_p^\circ$ with $e\le\log_pB$. Then $F(\varpi Z)$ has integral coefficients in every degree at most $B$.
+\end{proposition}
+\begin{proof}
+Substitute $z=Z$ in the normal form; this is allowed because $Z(0)=0$. Substitution is a continuous ring map and commutes with $\exp$ of a series without constant term. It therefore gives $F(\varpi Z)=W(Z)\exp\bigl(c_\varpi\Xi(Z)\bigr)$, with $W(Z)$ integral (\lean{HasNormalForm.exists_subst_eq_mul_expSubst}). Moreover $\Xi(Z)(0)=0$, because $\Xi$ has no constant term. By \cref{l:Xi}, $\pi$ divides the coefficients of $\Xi(Z)$ in degree $\le B$, and \cref{l:exp} with $a=c_\varpi$ and $G=\Xi(Z)$ makes $\exp(c_\varpi\Xi(Z))$ integral in degree $\le B$. A coefficient of degree $\delta$ of the product is $\sum_{\delta_1+\delta_2=\delta}W(Z)_{\delta_1}\exp(\cdots)_{\delta_2}$, and each $\delta_2\le\delta$ has degree $\le B$, so every term is integral.
+\end{proof}
+
+\begin{lemma}[the scale]\label{l:scale}
+If $\nm\varpi=p^{-\rho_p}$, then $\nm{c_\varpi\pi_p}=p^{-1/(p-1)}$.
+\end{lemma}
+\begin{proof}
+We have $\nm{c_\varpi\pi_p}=p^{-(p+1)\rho_p+1-v(\pi_p)}$. For inert $p$, $\rho_p=1/(p^2-1)$ and $v(\pi_p)=1$, so the exponent is $-1/(p-1)$. For $p=d$, $\rho_p=1/(2(p-1))$ and $v(\pi_p)=1/2$, so the exponent is $-(p+1)/(2(p-1))+1/2=-1/(p-1)$.
+\end{proof}
+
+\subsection{The count}
+\begin{theorem}[\lean{New.Parameters.norm_jet_minorProd_le_of_isChargeExponent}]\label{t:count}
+Let $\nm\varpi=p^{-\rho_p}$, and let $F$ have the normal form for $I_p^\circ$, $\pr$ and $\varpi$. Let the charges $w$ satisfy \lean{IsChargeExponent} for every $e\in I_p^\circ$, with respect to a marked set $M$. Then for every filling index $i'$ and every integral $y$, with $N=|n'|$, $B$ the number of boxes and $m$ the filling charge,
+\[
+\nm{\mathrm{jet}(P_y,F)}\le p^{\,m-\bigl(\gamma_pB-v(\pi_p)\sum_{e\le\log_pB,\,e\in I_p^\circ}\sum_\tau D(\tau,\pr_e\tau,e)-|\Phi|N^3(\log_pB+1)\bigr)}.
+\]
+\end{theorem}
+\begin{proof}
+\emph{Step 1 (directions).} Apply \cref{t:main} with $\pi=\pi_p$, which divides $p$, with $S=\{e\in I_p^\circ:e\le\log_pB\}$ and with the given $y$. Let $Z$ be \lean{directionSubst} with row factors $p^{w}$ and the new directions. By \cref{l:columns} and the remark after it,
+\[\nm{\mathrm{jet}(P_*,G)}=\nm\varpi^B\,p^{-m}\prod_{\tau,h}\nm{\det g_{\tau,h}}^{\kappa_\tau(h)}\cdot\nm{\mathrm{jet}(P_y,F)},\qquad G=F(\varpi Z).\]
+
+\emph{Step 2 (integrality).} By \cref{l:charges}, $\pi_p\mid\Gamma_e(Z)$ for every $e\in S$. By \cref{l:scale}, $\nm{c_\varpi\pi_p}=p^{-1/(p-1)}$. So \cref{p:int} makes $G$ integral in every degree at most $B$.
+
+\emph{Step 3 (Legendre).} $P_*$ is homogeneous of degree $B$, with integral coefficients, in at most $|\Phi|N^3$ variables $s_{(h,k),\tau,b}$, because there are fewer than $N^2$ pairs $k<h<N$ and $N$ rows $b$ (\lean{isHomogeneous_columnDetProd}, \lean{card_directionVar_le}). For a monomial $X^\delta$ of degree $B$ in $V$ variables, $\nm{\mathrm{jet}(X^\delta,G)}=\nm{\delta!}\,\nm{G_\delta}\le\nm{\delta!}$. Legendre's formula, with $s_p(k)\le(p-1)(\lfloor\log_pk\rfloor+1)$, gives $v_p(k!)\ge k/(p-1)-(\lfloor\log_pB\rfloor+1)$ for each $k\le B$. Summing over the $V$ entries of $\delta$, $\nm{\delta!}\le p^{V(\log_pB+1)-B/(p-1)}$ (\lean{norm_prod_factorial_le}). By the ultrametric inequality the same bound holds for $\nm{\mathrm{jet}(P_*,G)}$.
+
+\emph{Step 4 (assembly).} Divide the bound of Step~3 by the scalar of Step~1. Use \cref{t:main}(ii) to bound $\prod\nm{\det g}^{\kappa}$ below by $p^{-v(\pi_p)\sum D}$, and use $\nm\varpi^B=p^{-\rho_pB}$. The exponent of $p$ becomes
+\[V(\log_pB+1)-\tfrac{B}{p-1}+\rho_pB+m+v(\pi_p)\textstyle\sum D=m-\bigl(\gamma_pB-v(\pi_p)\sum D-V(\log_pB+1)\bigr).\qedhere\]
+\end{proof}
+
+\paragraph{From the deduction to the predicted divisibility.} The lemma \lean{mul_sum_deductionTerm_le} bounds $v(\pi_p)\sum_{e\le e_0}\sum_\tau D$ by $\gamma_pB^\circ$ minus the \emph{predicted divisibility} of $\kappa^\circ$. Here $\kappa^\circ$ is $\kappa$ with the height-one columns at marked places removed, and $B^\circ$ is its box count. The bound follows by summing the geometric series in $e$ (\lean{mul_tsum_deductionAt}). Substituting it into \cref{t:count} gives \lean{norm_jet_minorProd_le_of_charges}, which is the form used downstream.
+
+\section{Is the deduction sharp, and does it matter?}\label{s:sharp}
+\Cref{r:opt} observed that a cheaper covering choice often exists. This section measures the slack and traces where it goes.
+
+\paragraph{Absent heights cost nothing.} The substitution of \cref{s:count} has variables for every height $h<N$, including heights with no columns, so \cref{t:main}(i) must cover pairs involving such heights. But the cost of a congruence on the rows of height $h$ at $\tau$ is weighted by $\kappa_\tau(h)$. Entry congruences on every absent height are therefore free, and they cover every pair that involves an absent height. From here on only present heights need attention.
+
+\begin{theorem}[Exact minimum in the four-predicate model]\label{t:min}
+Assume $N\ge2$. Set
+\[
+(R_s,X_s)=q^{-1}\sum_{2\le h<N}(1,h)\kappa_\sigma(h),\quad
+(R_p,X_p)=\sum_{2\le h<N}(1,h)\kappa_{\sigma'}(h),\qquad
+a=t_\sigma/q,\quad b=\kappa_{\sigma'}(1).
+\]
+Let $\varepsilon=1$ if $a,b>0$ and $\sigma'\notin M$, and let $\varepsilon=0$ otherwise. The minimum cost of covering every non-exempt pair is
+\[
+C_{\min}=\min\bigl\{X_s+\min(a,R_p+\varepsilon b),\
+                         X_p+\min(b,R_s+\varepsilon a)\bigr\}.
+\]
+\end{theorem}
+\begin{proof}
+Entry congruences on absent heights and on height zero are free and cover those pairs. For two present heights at least two, coverage requires an entry congruence on one of the two sides. Thus every feasible choice selects all higher source entries or all higher partner entries. If it did neither, two unselected heights would give an uncovered pair. This includes the case where one set of higher heights is empty.
+
+In the first branch the mandatory entries cost $X_s$. If the source height one is absent or marked, there is no residual obligation and $a=0$. Otherwise the source entry at height one covers everything remaining at cost $a$. Without it, each present higher partner height must have a pairing or entry congruence. Its minimum contribution is $\kappa_{\sigma'}(h')$, since pairing is sufficient against height one and costs no more than entry. If $\varepsilon=1$, the height-one pair is also required. A source pairing at height one could cover that pair, but a source entry costs the same and covers every remaining pair. Hence we may omit that pairing in the minimization. The other way to cover the height-one pair is a partner congruence at cost $b$. These choices attain $X_s+\min(a,R_p+\varepsilon b)$.
+
+In the second branch the mandatory entries cost $X_p$. The partner entry at height one costs $b$ and covers every remaining pair, including those with a marked partner at height one and higher source heights. If the partner height one is absent then $b=0$ suffices. Otherwise, without that entry, each present higher source height requires a congruence, and pairing costs least, for a total $R_s$. If $\varepsilon=1$, a source congruence at height one costs $a$ and covers the residual pair. A partner pairing at height one is dominated by the partner entry of equal cost. This gives the second branch with both costs attainable. Taking the smaller of the two branch minima proves the formula.
+\end{proof}
+
+For example, take $q=1$, no marks, one source column at each of heights one and two, and one partner column at height two. The original deduction is $4$, the explicit construction below gives $3$, and the minimum is $2$. That minimum follows by taking the partner entry at height two, which covers both required pairs.
+
+\begin{proposition}[a sharper deduction]\label{p:sharp}
+With the notation of \cref{s:choice}, let $\kappa'_1=\kappa_{\sigma'}(1)$ be the number of height-one columns at the partner, marked or not. Set $c=\min(r_\sigma/q,\ \kappa'_1)$ if $\kappa'_1>0$, and $c=0$ otherwise. Put
+\[D'(\sigma,\sigma',e)=\min\Bigl(\frac{t_\sigma}q,\ r_{\sigma'}+t_{\sigma'}\Bigr)+\min\Bigl(\frac{B_\sigma}q,\ B_{\sigma'}+c\Bigr).\]
+Then $D'\le D$, and some choice of cost at most $D'$ covers every non-exempt pair. Hence \cref{t:main}, and with it \cref{t:count}, hold with $D'$ in place of $D$.
+\end{proposition}
+\begin{proof}
+\emph{$D'\le D$.} The first minima agree. Since $0\le c\le r_\sigma/q$, the inequality $\min(x,y+c)\le c+\min(x,y)$ bounds the second minimum by $r_\sigma/q+\min(B_\sigma/q,B_{\sigma'})$.
+
+\emph{The choice.} Impose entry congruences on all absent heights, for free. For height-one rows at $\sigma$, choose as in \cref{p:choice}: $\mathsf{sE}(1)$ if $\sigma\notin M$ and $t_\sigma/q\le r_{\sigma'}+t_{\sigma'}$. Otherwise use $\mathsf{pP}(h')$ for every $h'\neq1$ and, if $\sigma'\notin M$, for $h'=1$. This covers every non-exempt pair with $h=1$, at the cost of the first minimum.
+\begin{itemize}[nosep]
+\item If $B_\sigma/q\le B_{\sigma'}+c$, impose $\mathsf{sE}(h)$ for every $h\ne1$, at cost $B_\sigma/q$. This covers every pair with $h\ne1$.
+\item Otherwise, impose $\mathsf{pE}(h')$ for every $h'\neq1$, at cost $B_{\sigma'}$. This covers the pairs $(h\ne1,h'\ne1)$. The pairs $(h\ne1,1)$ exist only if $\kappa'_1>0$. If so, cover them by $\mathsf{sP}(h)$ for $h\ne1$, at cost $r_\sigma/q$, or by $\mathsf{pE}(1)$, at cost $\kappa'_1$, whichever is cheaper; together this costs $c$.
+\end{itemize}
+The total is at most $D'$. Together with \cref{t:min}, this gives $C_{\min}\le D'\le D$.
+\end{proof}
+
+\paragraph{Checks.} Part~C of the verification script tests \cref{p:sharp} on random instances (recorded in \path{results/check_part_c.out}). On 3{,}000 random instances, $D'$ was never larger than $D$, the explicit choice never cost more than $D'$, and it covered every non-exempt pair over all heights, absent ones included. Against an exhaustive minimum over all $2^{16}$ choices, on 120 random cases with heights $\ge1$, $D'<D$ in 100 cases, and $D'$ equals the true minimum in 113. The separate exact-cover program in \path{scripts/check_exact_minimum.py} compares \cref{t:min} with a dynamic program on covered pairs. It finds no difference in 5{,}000 seeded cases, including height zero, or in 8{,}748 exhaustively enumerated small inputs. Claude separately reported agreement with brute force on 400 fresh cases.
+
+\paragraph{Where the deduction goes.} Downstream the count is used only through the predicted divisibility (\lean{New.Data.divisibilityBound}, \texttt{UpperBound/Divisibility/JetExponent.lean}). That quantity contains a term $-a'_\tau/p^e$ for each place and exponent, and this term is exactly the source-pairing cost $r_\sigma/q$ that \cref{p:sharp} can remove. The lower bound \lean{New.Data.le_divisibilityBound} does not need that term to be small. Its proof absorbs it, together with other losses, into an error budget: ``apart from collisions the losses at one place add up to at most $5u$'', via \lean{gammaPrime_mul_lowColumns_le}. So a sharper deduction strengthens an intermediate inequality but changes no stated theorem. I have not checked whether the extra margin would let the parameters of the main argument be relaxed; that would require reading the error budget in full.
+
+\section{Conclusions and remaining inputs}
+\begin{itemize}[nosep]
+\item \Cref{s:elim,s:choice,s:theorem} prove the whole of \texttt{NullFrames.lean} at commit \texttt{72fead1}.
+\item \Cref{s:count} proves the count, \lean{norm_jet_minorProd_le_of_isChargeExponent}, from standard facts about power series together with the normal form of $F$, which is a hypothesis of the theorem. The former inputs [Q1] (chain rule) and [Q2] (normal-form integrality) are now proved: \cref{l:linjet,l:columns,l:coupling,l:charges,l:Xi,l:exp,p:int}.
+\item The one input left on the divisibility route is [Q3]: the normal form for CM theta products, \lean{New.Parameters.exists_hasNormalForm} in \texttt{FormalGroup/}. The readable edition proves it differently from the compact edition. It averages over roots of unity, uses a Frobenius congruence $\theta(\pi_pz)/\theta(z)^{q_p}\equiv1\pmod{\pi_p}$, and solves the resulting functional equation degree by degree. \texttt{riemann-rev} instead inverts the formal parameter and needs $p\ge13$. A prose proof of the readable route is a separate project.
+\item \Cref{t:min} gives the exact minimum for the four congruence predicates, and \cref{p:sharp} retains a simple feasible construction. The published parameter bounds use the original deduction and its existing error budget.
+\item Independent specialist review of the prose derivation remains open.
+\end{itemize}
+
+\paragraph{Human--AI collaboration and author responsibility.}
+Justin Candler directed the study, supplied the source materials and research context, and guided the reconciliation of the two investigations. Uriel, the research harness configured in ChatGPT, and OpenAI Codex derived the exact cost formula, cross-checked the pinned Lean source, and checked the formula in a separate exact-cover program. Claude Opus~5.5 developed the prose proofs, the explicit construction $D'$, and the downstream trace and independently checked the cost formula on fresh cases. The package contains the pinned source references, scripts and computational receipts. Justin Candler retains responsibility for contributor attribution, interpretation, final claims and release.
+
+\paragraph{Reproduction.} \texttt{python3 scripts/check\_congruence\_choice.py} prints Parts~A and~B in about 2.5 minutes. \texttt{python3 scripts/check\_congruence\_choice.py --part-c} prints Part~C. The command \path{python3 scripts/check_exact_minimum.py} checks the exact formula. The scripts use exact arithmetic, and their randomized checks use fixed seeds.
+
+\end{document}

@@ -18,8 +18,8 @@ The manuscript develops the finite certification argument, the two Dirichlet-non
 
 | Study | Subject |
 | --- | --- |
-| [Three Verifiable Corrections](supplements/verifiable-corrections/README.md) · [Zenodo archive (v2)](https://doi.org/10.5281/zenodo.24949053) | Standalone v3, 16 pages on record moduli, the Miller cutoff and Lean exporter binder annotations |
-| [The Change of Directions](supplements/null-frame-lemma/README.md) | Prose derivation of Sernau’s null-frame lemma and its role in the divisibility count, with a finite cost and coverage control |
+| [Three Verifiable Corrections v4](supplements/verifiable-corrections/README.md) · [Zenodo archive (v2)](https://doi.org/10.5281/zenodo.24949053) | 17 pages on the full record sweep, the platform cutoff discrepancy and two-toolchain exporter checks |
+| [The Change of Directions v3](supplements/null-frame-lemma/README.md) | 12 pages on the null-frame lemma, the divisibility count and the exact minimum congruence cost |
 | [Post-Sernau Dirichlet GRH](supplements/post-sernau-dirichlet-grh/) | Supplemental analytic study of cancellation for the nonprincipal character modulo three |
 | [Inside One Lean Kernel Call](../records/provider-declaration-logging/expanded-edition/FM06-Inside-One-Lean-Kernel-Call-Expanded.pdf) | Expanded 46-page study of declaration-level memory growth |
 | [Bach–Huelsbergen Table 1](Legacy%20Reports/connected-edition-table1-review/edition/companions/Bach-Huelsbergen-Table-1.pdf) | Record-table comparison, errata and finite calculations |

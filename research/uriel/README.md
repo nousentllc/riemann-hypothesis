@@ -20,7 +20,7 @@ The ramified study now classifies the original lattice mass of every unit target
 
 FM-06 connects Dirichlet nonvanishing to explicit subgroup bounds and a terminating exact-cutoff Miller reference. All fifteen native-computation dependencies in the pinned LLS finite reduction were replaced across 16,927 scheduled blocks. The 187-page v8 manuscript records one Lean 4.35 export containing the discharged Bach and Miller bounds and all-input correctness, accepted by stock Lean and source-built con-ron in verified comparison mode. [Read the paper and browse the research](experiments/fm06-dirichlet-grh/README.md) · [Joint replay](experiments/fm06-dirichlet-grh/records/shorter-provider-replay/README.md). Historical community-port stock replays and the linked candidate retain their unfinished checks.
 
-[Three Verifiable Corrections](experiments/fm06-dirichlet-grh/reports/supplements/verifiable-corrections/README.md) consolidates the subgroup record, cutoff and exporter experiments. [The Change of Directions](experiments/fm06-dirichlet-grh/reports/supplements/null-frame-lemma/README.md) explains the null-frame lemma in Sernau’s readable provider.
+[Three Verifiable Corrections v4](experiments/fm06-dirichlet-grh/reports/supplements/verifiable-corrections/README.md) reports the complete generating-set sweep, the platform-dependent cutoff discrepancy and the two-toolchain exporter experiment. [The Change of Directions v3](experiments/fm06-dirichlet-grh/reports/supplements/null-frame-lemma/README.md) proves the null-frame lemma and its role in the divisibility count in prose, and gives the exact minimum cost in the congruence model.
 
 ## Baselines
 
