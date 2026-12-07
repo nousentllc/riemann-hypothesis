@@ -1,6 +1,8 @@
 # Research records
 
-These materials support the mathematical and computational studies in [The Finite Proof and the Open Premise](../reports/README.md). Start with the [185-page v7 manuscript](../reports/connected-edition-evidence-linked/README.md) for the argument and the [completed joint replay](shorter-provider-replay/README.md) for the three discharged application theorems. Use the links below to examine individual results; earlier Iowa proof objects retain their own checker outcomes.
+These materials support the mathematical and computational studies in [The Finite Proof and the Open Premise](../reports/README.md). Start with the [187-page v8 manuscript](../reports/connected-edition-evidence-linked/README.md) for the argument and the [completed joint replay](shorter-provider-replay/README.md) for the three discharged application theorems. Use the links below to examine individual results; earlier Iowa proof objects retain their own checker outcomes.
+
+**Bach–Huelsbergen record table.** The complete sweep below one billion gives 19 strict records and a maximum of 127, first attained at 313,114,620. [Exact sweep and independent checks](subgroup-record-sweep/README.md)
 
 ## Finite certificates
 
