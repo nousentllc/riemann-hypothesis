@@ -1,0 +1,337 @@
+\documentclass[11pt,letterpaper,oneside,openany]{report}
+\ifdefined\pdfvariable\pdfvariable suppressoptionalinfo 512\fi
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setmonofont{Latin Modern Mono}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,graphicx,longtable}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[numbers,sort]{natbib}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\definecolor{NousBlue}{HTML}{17486C}
+\hypersetup{colorlinks=true,allcolors=NousBlue,
+  pdftitle={Three Verifiable Corrections: Record Moduli for Bach and Huelsbergen's Generating Bound, the Floating-Point Miller Cutoff, and Binder Drift in Lean's Exporter},
+  pdfauthor={Justin Candler},
+  pdfsubject={Research report v2: Bach--Huelsbergen records, the floating-point Miller cutoff, and binder drift in the Lean exporter},
+  pdfkeywords={primitive roots, generating sets, least prime generators, Miller-Rabin, GRH, floating point, Lean 4, proof export}}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\allowdisplaybreaks[2]
+\def\zenodoDOI{10.5281/zenodo.24949053}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+\vspace*{.65in}
+{\Huge\bfseries Three Verifiable Corrections\par}
+\vspace{.9em}
+{\large Record moduli for Bach and Huelsbergen's generating bound,\\ the floating-point Miller cutoff, and binder drift in Lean's exporter\par}
+\vspace{1.2em}
+\includegraphics[height=2.1in,width=.6\textwidth,keepaspectratio]{Nous-Black.png}\par
+\vspace{1.2em}
+{\Large Justin Candler\par}
+\vspace{.4em}
+{\large Independent researcher, Nous Enterprises LLC\par}
+\vspace{1.2em}
+{\large Research report \textbullet\ v2\par}
+\ifx\zenodoDOI\empty\else\vspace{.3em}{\small DOI: \href{https://doi.org/\zenodoDOI}{\zenodoDOI}\par}\fi
+\vspace{.4em}
+7 December 2026\par
+\vfill
+{\small Computations, certified checks, upstream patch, and a reproducibility package\par}
+\vspace{.3em}
+{\small Text and data: CC BY 4.0 \textbullet\ Code: MIT\par}
+\end{titlepage}
+
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\chapter*{Abstract}
+This report gives three corrections that anyone can check on a laptop. They concern a published table in computational number theory, a common way of implementing a classical primality test, and the tool that exports Lean proofs for independent checking. Each is stated with the evidence that supports it and an exact reproduction path. The three findings arose during FM-06, a larger study of formal verification. Each can be read and reproduced on its own. The full study is available as \href{https://doi.org/10.5281/zenodo.24922454}{\emph{The Finite Proof and the Open Premise}}.
+
+First, the published lists of record values of Bach and Huelsbergen's least prime generating bound \(G(n)\) are both incomplete. The 1993 Table~1 printed correct values of \(G(n)\), but six of its rows are not records and four records are missing. Bach's 2023 corrected list repairs those ten rows but omits two genuine strict records that the 1993 table had: \(G(2{,}225{,}685)=73\) and \(G(3{,}442{,}296)=79\). A complete sweep through \(10^7\) with a group-theoretic criterion, an independent subgroup-closure check through \(2\cdot10^4\), a separately written implementation on a random sample, and per-modulus checks at all 27 printed moduli give the same values.
+
+Second, computing the Miller--Bach base cutoff \(\lfloor 2(\ln n)^2\rfloor\) in binary64 floating point can drop the last required base. On a certified survey of all 7,854 integers adjacent to the 3,935 integer transitions below \(2^{64}\), the expression \texttt{int(2*math.log(n)**2)} returned one less than the exact floor on 457 inputs on Linux (glibc~2.39), the same count recorded on macOS in FM-06. Rounding the exact value correctly and then taking the floor raises the cutoff on 4,185,541 integers below \(2^{64}\). No primality decision changed on the survey, but the omissions violate the theorem's base schedule. Integer enclosures recover the exact cutoff. Adding one gives a conservative endpoint when the underlying error is bounded by one.
+
+Third, Lean's bundled NDJSON exporter keys its expression caches by \texttt{Expr.eqv}, which ignores binder names and binder information that the format records. Exported signatures can therefore show the binder annotations of a different, alpha-equivalent expression, depending on traversal order. Kernel verdicts are unaffected. The package includes a minimal reproduction and a proposed patch against a pinned Lean revision. The historical full measurements come from FM-06. Stock Lean and con-ron also accepted both exports of the small fixture on Lean 4.35.0.
+
+\medskip\noindent\textbf{Keywords:} least prime generators; primitive roots; Bach's bound; Miller--Rabin; GRH; floating-point floors; Lean~4; proof export.
+\clearpage
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\chapter{Scope and evidence}\label{ch:scope}
+The 185-page FM-06 monograph uses Luke Sernau's readable Lean development of Dirichlet nonvanishing to establish explicit subgroup and Miller witness bounds and the correctness of a terminating primality reference \citep{fm06}. Here we examine three smaller questions that arose in that work. Each chapter has its own evidence and reproduction path.
+\begin{itemize}
+\item \Cref{ch:bh} is for users of Bach and Huelsbergen's record table and of Bach's 2023 corrections.
+\item \Cref{ch:cutoff} is for anyone who implements or audits a deterministic, GRH-conditional Miller test.
+\item \Cref{ch:export} is for authors of tools that read Lean exports: external checkers, statement comparators and documentation generators.
+\end{itemize}
+
+\begin{table}[htbp]\centering
+\begin{tabular}{>{\raggedright\arraybackslash}p{.27\textwidth}>{\raggedright\arraybackslash}p{.36\textwidth}>{\raggedright\arraybackslash}p{.28\textwidth}}
+\toprule
+Finding & Evidence in this package & Status\\
+\midrule
+Two records omitted from the 2023 corrected list & Sweep through \(10^7\); three independent cross-checks; per-modulus checks at 27 printed moduli & Recomputed here, all agree\\
+Floating-point cutoff drops the last base & Integer-enclosure survey to \(2^{64}\); platform comparison; decision cross-check & Recomputed here; one platform count differs from FM-06 by one\\
+Exporter binder drift & Source reading at Lean \texttt{master}; patch; minimal reproduction & FM-06 measurements and a two-export stock fixture replay\\
+\bottomrule
+\end{tabular}
+\caption{Findings, evidence and status.}\label{tab:scope}
+\end{table}
+
+All numerical claims in \cref{ch:bh,ch:cutoff} are regenerated by \texttt{run\_all.sh} in about two minutes on two virtual CPUs (\cref{ch:repro}). The script records SHA-256 digests of every result file. \Cref{ch:export} reports the exporter measurements made during FM-06 and the source evidence for their cause.
+
+\chapter{Record values of the least prime generating bound}\label{ch:bh}
+\section{Definition and published tables}
+\begin{definition}\label{def:G}
+For \(n\ge3\), let \(G(n)\) be the least prime \(x\) such that the primes \(p\le x\) with \(p\nmid n\) generate the unit group \((\Z/n\Z)^\times\). A record is an \(n\) with \(G(n)>G(m)\) for every \(3\le m<n\).
+\end{definition}
+Bach and Huelsbergen defined \(G(n)\) as the least \(x\) for which the primes below \(x\) generate \((\Z/n\Z)^\times\), and tabulated its records for \(n<10^9\) \citep{bh1993}. Their printed values begin with \(G(3)=2\), so the prime \(x\) itself is admitted; \cref{def:G} uses that convention. Under GRH, Bach proved explicit bounds of order \((\ln n)^2\) for this quantity \citep{bach1990}, and FM-06 studied the constant in the coprime-witness form. The records are the empirical side of the question of how small the constant can be.
+
+In 2023 Bach published a corrected Table~1, crediting Steven Finch with noticing errors \citep{bacherrata}. \Cref{tab:records} compares both lists with a complete computation through \(10^7\). The \((n,G)\) columns of both published tables are in \texttt{data/}; the transcription is validated by the computation itself, since every printed value matches.
+
+\section{Method}
+\begin{lemma}\label{lem:frattini}
+Let \(A\) be a finite abelian group and \(S\subseteq A\). Then \(S\) generates \(A\) if and only if, for every prime \(\ell\) dividing \(|A|\), the image of \(S\) spans the \(\F_\ell\)-vector space \(A/A^\ell\).
+\end{lemma}
+\begin{proof}
+Necessity is clear. Conversely, let \(H=\langle S\rangle\) and suppose \(H\ne A\). Then \(A/H\) is a nontrivial abelian group, so it has a quotient of prime order \(\ell\). The kernel of \(A\to\Z/\ell\Z\) is a proper subgroup containing \(H\) and \(A^\ell\), so the image of \(S\) lies in a proper subspace of \(A/A^\ell\).
+\end{proof}
+
+For \(A=(\Z/n\Z)^\times=\prod_{p^k\Vert n}(\Z/p^k\Z)^\times\), the space \(A/A^\ell\) has one coordinate for each cyclic factor whose order is divisible by \(\ell\). For a unit \(a\) the coordinates are:
+\begin{itemize}
+\item odd \(p^k\) and \(\ell\mid p-1\): the discrete logarithm of \(a^{(p-1)/\ell}\bmod p\) in the group \(\mu_\ell\) of \(\ell\)-th roots of unity mod \(p\);
+\item odd \(p^k\) with \(k\ge2\) and \(\ell=p\): \(\bigl((a^{p-1}\bmod p^2)-1\bigr)/p\bmod p\);
+\item \(2^2\): \([a\equiv3\bmod4]\); \(2^k\) with \(k\ge3\): \([a\equiv3\bmod4]\) and \([a\equiv3,5\bmod8]\).
+\end{itemize}
+The sweep \texttt{bh\_sweep.cpp} adds primes in increasing order and keeps a reduced echelon basis over \(\F_\ell\) for each \(\ell\). When only one coordinate exists for \(\ell\), it tests \(a^{(p-1)/\ell}\ne1\) and needs no discrete logarithm. \(G(n)\) is the first prime at which every \(\ell\)-rank is full.
+
+\section{Results}
+\begin{table}[htbp]\centering
+\begin{tabular}{rrcc}
+\toprule
+\(n\) & \(G(n)\) & In 1993 Table 1 & In 2023 corrected list\\
+\midrule
+3 & 2 & yes & yes\\
+4 & 3 & yes & yes\\
+6 & 5 & yes & yes\\
+12 & 7 & yes & yes\\
+20 & 11 & yes & yes\\
+24 & 13 & yes & yes\\
+70 & 19 & \textbf{no} & yes\\
+714 & 31 & \textbf{no} & yes\\
+1,364 & 37 & yes & yes\\
+2,706 & 43 & \textbf{no} & yes\\
+26,220 & 47 & yes & yes\\
+53,570 & 53 & yes & yes\\
+67,044 & 59 & yes & yes\\
+164,220 & 71 & \textbf{no} & yes\\
+2,225,685 & 73 & yes & \textbf{no}\\
+3,442,296 & 79 & yes & \textbf{no}\\
+5,053,620 & 97 & yes & yes\\
+\bottomrule
+\end{tabular}
+\caption{All 17 records of \(G(n)\) for \(3\le n\le10^7\), and where each appears.}\label{tab:records}
+\end{table}
+
+The 1993 table also printed six rows that are not records: \((120,17)\), \((780,23)\), \((920,29)\), \((6090,41)\), \((205608,61)\) and \((249690,67)\). Each printed value of \(G\) is correct, but each is exceeded by an earlier modulus: 70, 714, 714, 2,706, 164,220 and 164,220 respectively. The 2023 list removes these six rows and adds the four missing records. It also removes \((2225685,73)\) and \((3442296,79)\), and goes straight from 164,220 to 5,053,620.
+
+Both removed rows are genuine strict records. Every \(n<2{,}225{,}685\) has \(G(n)\le71\), and every \(n<3{,}442{,}296\) has \(G(n)\le73\). In fact 2,225,685 is the least modulus with \(G(n)\ge72\), and 3,442,296 the least with \(G(n)\ge74\). Through \(10^7\), 204 moduli have \(G(n)\ge71\); the file \texttt{results/bh\_crosscheck.json} lists them.
+
+\section{Cross-checks}
+\begin{enumerate}
+\item \emph{Subgroup closure.} \texttt{bh\_closure\_check.py} builds the generated subgroup as an explicit set of residues and does not use \cref{lem:frattini}. It agrees with the sweep at every \(3\le n\le20{,}000\), and gives the same \(G\) at 2,225,685, 3,442,296, 5,053,620 and 60,369,855.
+\item \emph{Second implementation.} \texttt{bh\_single.py} implements \cref{lem:frattini} separately, with trial division and no sieve. It agrees with the sweep on 5,000 random moduli below \(10^7\) (seed 20261207).
+\item \emph{Printed moduli.} At all 27 distinct moduli printed in either table, including the four above \(10^7\), \texttt{bh\_single.py} reproduces the printed value.
+\item \emph{Digest.} The array of all \(G(n)\), \(n\le10^7\), has SHA-256 \texttt{dd532adc\ldots a2fa203d}; two runs gave identical files.
+\end{enumerate}
+The rows above \(10^7\) were checked only at their own moduli. Confirming that they are records would need a sweep through \(7.2\cdot10^8\).
+
+\chapter{The floating-point Miller cutoff}\label{ch:cutoff}
+\section{The contract}
+Under GRH, every odd composite \(n\) has a strong-test witness \(a\le2(\ln n)^2\) \citep{bach1990,miller1976}. A deterministic test therefore scans bases \(2\le a\le F(n)\), where
+\[
+F(n)=\lfloor 2(\ln n)^2\rfloor .
+\]
+The last base matters only if the theorem's bound is close to sharp, but a test that stops early no longer implements the theorem. FM-06 found that the natural one-line implementation can stop early \citep[Ch.~13]{fm06}. This chapter recomputes that finding with integer arithmetic only, so that the reference values do not depend on any floating-point library.
+
+\section{Certified floors}
+Write \(n=2^ku\) with \(1\le u<2\) and \(t=(u-1)/(u+1)=(n-2^k)/(n+2^k)\in[0,1/3)\). Then
+\[
+\ln n=k\cdot2\operatorname{artanh}(1/3)+2\operatorname{artanh}(t),\qquad
+2\operatorname{artanh}(t)=\sum_{j\ge0}\frac{2t^{2j+1}}{2j+1}.
+\]
+\texttt{cutoff\_survey.py} evaluates both series on a fixed-point grid of \(2^{-320}\). It rounds every partial power and term down for the lower bound and up for the upper bound, and adds the tail bound
+\[
+\sum_{j\ge m}\frac{2t^{2j+1}}{2j+1}\le\frac{2t^{2m+1}}{(2m+1)(1-t^2)}
+\]
+with \(m=80\). This gives integers \(L_n\le2^{320}\ln n\le U_n\). A floor or a sign of \(2(\ln n)^2-r\) for rational \(r\) is accepted only when \(2L_n^2\) and \(2U_n^2\) agree on it. Every evaluation in the survey resolved; none was ambiguous.
+
+\section{Transition survey}
+\(F(2^{64})=3{,}935\). For each level \(1\le j\le3{,}935\) the script finds the certified first integer \(b_j\) with \(2(\ln b_j)^2\ge j\). Two pairs of consecutive levels share a location, leaving 3,933 distinct locations. The survey consists of the pairs \(b_j-1,b_j\) together with the endpoints 2 and \(2^{64}\): 7,854 distinct inputs, as in FM-06.
+
+\section{The platform expression}
+On Linux x86-64 with glibc~2.39 and Python~3.13.18, \texttt{int(2*math.log(n)**2)} returned one less than the exact floor on 457 survey inputs and one more on 1,270. FM-06 recorded 457 and 1,269 on macOS arm64. The low count, which is the harmful direction, is identical on the two platforms. The high counts differ by one input; identifying it requires the macOS row file.
+
+One example of an omitted base is \(n=96{,}685{,}482{,}341{,}217\). Here \(2(\ln n)^2=2074+3.25\cdot10^{-14}\), but the expression evaluates to \(2073.9999999999995\) and returns 2,073. A scan using it never tests base 2,074. For this \(n\) the omission is harmless, because base 2 is already a witness and \(3\mid n\).
+
+\section{Ideal rounding is also wrong}
+A better libm cannot fix this. Suppose \(2(\ln n)^2\) is computed exactly, rounded once to the nearest binary64 value, and then floored. For each level \(j\), let \(p_j\) be the binary64 predecessor of \(j\) and \(m_j=(p_j+j)/2\). Every real number in \((m_j,j)\) rounds up to \(j\), although its floor is \(j-1\). By monotonicity, the affected integers at level \(j\) form the interval \([a_j,b_j)\), where \(a_j\) is the first integer with \(2(\ln a_j)^2>m_j\). The script certifies every \(a_j\) and \(b_j\), and checks that \(2(\ln 2^{64})^2\) stays below the next midpoint.
+
+\begin{table}[htbp]\centering
+\begin{tabular}{lr}
+\toprule
+Quantity (\(2\le n\le2^{64}\)) & Value\\
+\midrule
+Nonempty intervals \([a_j,b_j)\) & 1,748\\
+Affected integers & 4,185,541\\
+Affected odd integers & 2,092,750\\
+Widest interval & 23,524 integers, level 3,935\\
+First affected integer & 7,327,287,341,932 (level 1,755)\\
+First affected odd integer & 39,093,006,657,469 (level 1,959)\\
+\bottomrule
+\end{tabular}
+\caption{Integers on which correctly rounded evaluation followed by a floor raises the cutoff by one. These counts are platform independent and match FM-06.}\label{tab:ideal}
+\end{table}
+
+Ideal rounding errs only upward, so it adds a base and never omits one. The platform expression errs in both directions (\cref{tab:xtab}).
+
+\begin{table}[htbp]\centering
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{3}{c}{Linux expression vs.\ exact floor} &\\
+\cmidrule(lr){2-4}
+Ideal rounding & One low & Exact & One high & Total\\
+\midrule
+Exact & 457 & 5,601 & 48 & 6,106\\
+One high & 0 & 526 & 1,222 & 1,748\\
+\midrule
+Total & 457 & 6,127 & 1,270 & 7,854\\
+\bottomrule
+\end{tabular}
+\caption{The two rounding paths on the 7,854 survey inputs (Linux). FM-06's macOS table has 527 and 1,221 in the second row.}\label{tab:xtab}
+\end{table}
+
+\section{Decisions}
+For each of the 1,727 inputs where the Linux expression and the exact floor differ, the script ran the inclusive strong-test scan with both cutoffs. 875 inputs are even and are decided before the scan; on 811 odd inputs both scans stop at base 2; on 41 odd inputs both scans pass every base. No decision changed. Every decision agreed with a deterministic Miller--Rabin test using the thirteen primes through 41, which is exact below \(3.3\cdot10^{24}\) \citep{sorensonwebster}.
+
+The survey identifies endpoint errors. For the odd composites with differing endpoints in this corpus, base 2 already sufficed.
+
+\section{What implementers should do}
+\begin{enumerate}
+\item \emph{Use a conservative floating-point endpoint only with an error bound.} Write \(x=2(\ln n)^2\) and let \(\widehat x\ge0\) be its floating-point approximation. If \(\widehat x\ge x-1\), then \(\lfloor \widehat x\rfloor+1\ge F(n)\). Every surveyed underestimate was one, but the survey does not prove the prerequisite for unsampled inputs or other libraries. A strong-test scan should restrict bases to \(2\le a<n\) and handle even inputs separately.
+\item \emph{Use an integer floor.} The integer-enclosure routine \texttt{F\_exact} in \texttt{cutoff\_survey.py} is exact on this range. FM-06 gives a verified Lean reference that terminates for every \(n\ge2\).
+\item \emph{Use the conservative cutoff.} \(2(\ln n)^2<(\log_2n+1)^2\), so the integer \(\texttt{n.bit\_length()}^2\) is a safe upper bound. It costs about a factor \(1/(2\ln^22)\approx1.04\) more bases.
+\end{enumerate}
+
+\chapter{Binder drift in the Lean exporter}\label{ch:export}
+\section{Mechanism}
+Lean's bundled exporter (\texttt{leanexport}, \texttt{src/LeanExport/Basic.lean}) writes each expression once and refers to it by index. It keeps two caches: \texttt{visitedExprs : HashMap Expr Nat} for indices, and \texttt{noMDataExprs : HashMap Expr Expr} for metadata removal. Both use the \texttt{BEq Expr} instance, which is \texttt{Expr.eqv}. Its documentation describes it as alpha-equivalence with binder annotations ignored, so it ignores both binder names and binder information. The NDJSON format, however, records a \texttt{name} and a \texttt{binderInfo} for every \texttt{lam} and \texttt{forallE} \citep{lean4master}.
+
+Two expressions that differ only in binder names or binder information therefore share one cache entry. Whichever is visited first determines what both look like in the stream. Since traversal order depends on the requested roots, an exported signature can show an implicit argument as explicit, or the reverse, and the bytes change with root order. The standalone \texttt{lean4export}, now deprecated in favour of the bundled tool, had the same two caches \citep{lean4export}.
+
+\section{Measurements}
+The FM-06 experiments used Lean v4.36.0 (\texttt{611c117}) and Mathlib \texttt{fc4f59e} on arm64 macOS \citep[\S16.4]{fm06}. For each root set, every exported declaration in the closure was compared field by field with the compiled environment using \texttt{Expr.equal}.
+
+\begin{table}[htbp]\centering
+\small\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{2}{c}{Closure} & \multicolumn{4}{c}{Fields differing from the environment}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-7}
+Roots & Decls & Fields & Stock & Metadata key & Index key & Both keys\\
+\midrule
+Six demo roots & 42 & 62 & 11 & 11 & 0 & 0\\
+\texttt{GaloisConnection.le\_iff\_le} & 421 & 686 & 97 & 97 & 1 & 0\\
+\texttt{Nat.Prime.two\_le} & 670 & 1,111 & 152 & 152 & 1 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Strict field differences after export and readback, from FM-06. Changing only the index key leaves \texttt{Bool.noConfusionType} wrong in both Mathlib closures; both keys are needed.}\label{tab:export}
+\end{table}
+
+With both keys changed, stock \texttt{leanchecker} and \texttt{con-ron --verified} accepted all 26 exports, a total of 52 acceptances over 18 distinct digests. The two Mathlib streams grew by 6.0\% and 5.4\%. Reversing the demo roots still changed the stream digest, so byte stability under root permutation is a separate question.
+
+\section{Patch and open points}
+The package contains \texttt{lean-export-patch.diff}, written against Lean \texttt{master} at \texttt{6cb9bf8}. It keys both caches by \texttt{ExprStructEq}, which compares with \texttt{Expr.equal} and hashes as before. Three points remain for the maintainers.
+\begin{enumerate}
+\item The patch was not compiled against \texttt{master}; the measurements come from the same change on v4.36.0.
+\item After the change, alpha-equivalent expressions with different annotations receive distinct indices. An existing comment in the exporter records that duplicate indices once broke an external parser over the \texttt{nonDep} flag. Checkers that hash-cons modulo binder information, such as nanoda, should be tested on patched streams.
+\item Kernel verdicts are unaffected, since binder information does not enter typing. The defect matters to tools that read signatures from an export: statement comparators, documentation, and reviewers of challenge files.
+\end{enumerate}
+\texttt{exporter-repro/} contains a two-definition fixture, a binder reader and a driver. On Lean 4.35.0, reversing the roots changed the serialized lambda annotations while the function-type annotations stayed explicit. Stock Lean and verified con-ron accepted both streams. The \href{https://github.com/nousentllc/riemann-hypothesis/blob/eba17764b1e6d3136d52467d5d7c4a882a3f5044/research/uriel/experiments/fm06-dirichlet-grh/reports/supplements/verifiable-corrections/replay.json}{replay receipt} records the checks and digests. This run tested stock Lean; the proposed patch on current Lean and nanoda compatibility remain open.
+
+\chapter{Reproduction}\label{ch:repro}
+\section{Package layout}
+\begin{center}\small
+\begin{tabular}{>{\ttfamily}l>{\raggedright\arraybackslash}p{.62\textwidth}}
+\toprule
+run\_all.sh & Regenerates all results and \texttt{RESULTS\_SHA256SUMS}\\
+scripts/bh\_sweep.cpp & \(G(n)\) for \(n\le N\) by \cref{lem:frattini}\\
+scripts/bh\_closure\_check.py & Explicit subgroup closure (NumPy)\\
+scripts/bh\_single.py & Second implementation, single moduli\\
+scripts/bh\_crosscheck.py & Random-sample agreement; moduli with \(G\ge71\)\\
+scripts/bh\_compare.py & Audit of both published tables\\
+scripts/cutoff\_survey.py & Certified cutoff survey, platform comparison, decisions\\
+data/ & \((n,G)\) columns of the 1993 table and the 2023 list\\
+results/ & Output of \texttt{run\_all.sh}\\
+exporter-repro/ & Lean reproduction, reader and proposed patch\\
+report/ & This report (TeX and PDF)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Commands}
+\begin{verbatim}
+./run_all.sh                      # ~2 min: g++ (C++17), Python 3.10+, NumPy
+(cd results && sha256sum -c ../RESULTS_SHA256SUMS)
+cd exporter-repro && ./run_repro.sh   # needs elan/Lean >= 4.35 with leanexport
+\end{verbatim}
+\texttt{RESULTS\_SHA256SUMS} records the digests produced on Linux. The \(G(n)\) results and the certified quantities are platform independent. \texttt{cutoff\_float\_vs\_exact.json}, \texttt{cutoff\_verdicts.json} and \texttt{cutoff\_summary.json} depend on the platform's libm and are expected to differ on other systems, as the macOS counts in FM-06 do.
+
+\section{Notes for the affected parties}
+\begin{itemize}
+\item \emph{For users of the record table:} \cref{tab:records} lists all 17 records through \(10^7\). The two rows omitted in 2023, \((2{,}225{,}685,73)\) and \((3{,}442{,}296,79)\), were present in 1993 and are genuine strict records.
+\item \emph{For implementers of GRH-conditional Miller tests:} the example \(96{,}685{,}482{,}341{,}217\), \cref{tab:ideal}, and the exact integer-enclosure routine.
+\item \emph{For Lean tooling:} the fixture, patch and replay receipt provide a small test of annotation fidelity.
+\end{itemize}
+
+\section{How to cite, license and versions}
+Cite as: Candler, J. (2026). \emph{Three Verifiable Corrections: Record Moduli for Bach and Huelsbergen's Generating Bound, the Floating-Point Miller Cutoff, and Binder Drift in Lean's Exporter} (v2). Nous Enterprises LLC. Zenodo\ifx\zenodoDOI\empty\else. \href{https://doi.org/\zenodoDOI}{\zenodoDOI}\fi.
+
+The text, tables and data are released under CC BY 4.0. The scripts, the reproduction files and the patch are released under the MIT license. \texttt{CITATION.cff} and \texttt{.zenodo.json} carry the same metadata.
+
+\begin{description}
+\item[v1 (7 December 2026)] Internal report, shared with the FM-06 collaboration.
+\item[v2 (7 December 2026)] Standalone public release. The title, abstract and \cref{ch:scope} were rewritten for readers outside FM-06, and the outreach list became notes for the affected parties. Citation, license and version information were added. No numbers changed: a clean rerun of \texttt{run\_all.sh} reproduced every result digest.
+\end{description}
+
+\chapter*{Human--AI Collaboration and Author Responsibility}
+\addcontentsline{toc}{chapter}{Human--AI Collaboration and Author Responsibility}
+Justin Candler directed the work, selected these three findings from the FM-06 program for separate public release, and retains responsibility for the claims, attribution and release. The FM-06 measurements cited in \cref{ch:export} and the original observations behind \cref{ch:bh,ch:cutoff} were produced in that study with Uriel, a project research harness configured in OpenAI's ChatGPT environment, and with Anthropic's Claude, which supplied the original exporter patch and demonstration. For this report and its v2 revision, Anthropic's Claude (Opus 5.5) wrote the sweep, the cross-checks, the certified survey, the patch against Lean \texttt{master} at \texttt{6cb9bf8}, the reproduction files and this text, and ran every computation in \cref{ch:bh,ch:cutoff}. Codex verified the archived inputs and links, repeated the numerical analysis on macOS and ran both checkers on the small stock-exporter fixture. Claude’s report environment did not have Lean. The summary of FM-06 in \cref{ch:scope} restates that study; its kernel measurements were not repeated here. Values from the two published tables were transcribed from the AMS PDF and Bach's errata page; every transcribed value was then confirmed by computation. The report has not had independent specialist review.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bach1990} Bach, E. (1990). Explicit bounds for primality testing and related problems. \emph{Mathematics of Computation, 55}(191), 355--380. \href{https://api.crossref.org/works/10.1090/S0025-5718-1990-1023756-8}{DOI 10.1090/S0025-5718-1990-1023756-8}
+\bibitem{bh1993} Bach, E., \& Huelsbergen, L. (1993). Statistical evidence for small generating sets. \emph{Mathematics of Computation, 61}(203), 69--82, Table 1 on p.~77. \href{https://api.crossref.org/works/10.1090/S0025-5718-1993-1195432-5}{DOI 10.1090/S0025-5718-1993-1195432-5}
+\bibitem{bacherrata} Bach, E. (2023, February 20). \emph{Errata and Addenda to Published Papers}. University of Wisconsin. \href{https://pages.cs.wisc.edu/~bach/errata.pdf\#page=5}{Corrected Table 1 and Finch acknowledgment}
+\bibitem{fm06} Candler, J. (2026). \emph{The Finite Proof and the Open Premise: From Dirichlet Nonvanishing to Verified Primality} (v6). Zenodo. \href{https://doi.org/10.5281/zenodo.24922454}{DOI 10.5281/zenodo.24922454}. See \href{https://zenodo.org/records/24922454/files/The-Finite-Proof-and-the-Open-Premise-v6.pdf\#page=135}{Chapter 13}, \href{https://zenodo.org/records/24922454/files/The-Finite-Proof-and-the-Open-Premise-v6.pdf\#page=157}{Section 16.4}, and \href{https://zenodo.org/records/24922454/files/The-Finite-Proof-and-the-Open-Premise-v6.pdf\#page=170}{Section 17.5}. \href{https://github.com/nousentllc/riemann-hypothesis/blob/e332fa43826532542c509a6a81f90dd7d92e8fe6/research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-evidence-linked/The-Finite-Proof-and-the-Open-Premise-v6.pdf}{Pinned Git copy}. Added reading and files are indexed on the \href{https://github.com/nousentllc/riemann-hypothesis/tree/experiments/fm06-dirichlet-grh-public/research/uriel/experiments/fm06-dirichlet-grh/reports/supplements/verifiable-corrections}{companion Git page}.
+\bibitem{miller1976} Miller, G. L. (1976). Riemann's hypothesis and tests for primality. \emph{Journal of Computer and System Sciences, 13}(3), 300--317. \url{https://doi.org/10.1016/S0022-0000(76)80043-8}
+\bibitem{sorensonwebster} Sorenson, J., \& Webster, J. (2017). Strong pseudoprimes to twelve prime bases. \emph{Mathematics of Computation, 86}(304), 985--1003. \href{https://api.crossref.org/works/10.1090/mcom/3134}{DOI 10.1090/mcom/3134}
+\bibitem{lean4master} Lean FRO. \emph{lean4}, \texttt{src/LeanExport/Basic.lean} and \texttt{src/Lean/Expr.lean} at commit \texttt{6cb9bf8b09f224acd014db1b28f06c7608bc102b}. \href{https://github.com/leanprover/lean4/blob/6cb9bf8b09f224acd014db1b28f06c7608bc102b/src/LeanExport/Basic.lean}{Pinned exporter source} and \href{https://github.com/leanprover/lean4/blob/6cb9bf8b09f224acd014db1b28f06c7608bc102b/src/Lean/Expr.lean}{expression equality}.
+\bibitem{lean4export} Lean FRO. \emph{lean4export} (deprecated; merged into core as of v4.35.0), commit \texttt{26cd00e}. \href{https://github.com/leanprover/lean4export/tree/26cd00e}{Pinned standalone exporter}.
+\end{thebibliography}
+\end{document}
