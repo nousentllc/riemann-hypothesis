@@ -1,10 +1,8 @@
 # Riemann proof studies
 
-42 experiment branches and 13 additional editions or substudies. Links are pinned to the Git state audited on 2026-11-28.
+The branch index below covers 42 experiment branches and 13 related editions or substudies in the November 28, 2026 snapshot.
 
-![Six research tracks from the original arithmetic-window formalization to same-set gain, local densities and model reading tests](research-map.png)
-
-[Open the branch index below](#studies-by-research-question) · [Download the searchable HTML map](research-map.html) · [Machine-readable index](study-index.json) · [Older research ZIPs](legacy-packages/README.md) · [Publication archive](publication-archive/README.md)
+[Open the branch index below](#studies-by-research-question) · [Searchable map (November 28 snapshot)](research-map.html) · [Machine-readable index](study-index.json) · [Older research ZIPs](legacy-packages/README.md) · [Publication archive](publication-archive/README.md)
 
 **The Finite Proof and the Open Premise · v6, 182 pages.** Stock Lean and verified con-ron accepted the same 4.96 GB export containing the discharged Bach and Miller bounds and the all-input correctness proof for the terminating Lean Miller reference. All three applications use the three standard Lean axioms.
 
