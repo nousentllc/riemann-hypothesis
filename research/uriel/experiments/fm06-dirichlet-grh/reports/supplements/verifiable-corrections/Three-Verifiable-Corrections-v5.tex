@@ -1,0 +1,640 @@
+\documentclass[11pt,letterpaper,oneside,openany]{report}
+\ifdefined\pdfvariable\pdfvariable suppressoptionalinfo 512\fi
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setmonofont{Latin Modern Mono}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,graphicx,longtable}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[numbers,sort]{natbib}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\definecolor{NousBlue}{HTML}{17486C}
+\hypersetup{colorlinks=true,allcolors=NousBlue,
+  pdftitle={Three Verifiable Corrections: Record Moduli for Bach and Huelsbergen's Generating Bound, the Floating-Point Miller Cutoff, and Binder Drift in Lean's Exporter},
+  pdfauthor={Justin Candler},
+  pdfsubject={Research report v5: Bach--Huelsbergen records, the floating-point Miller cutoff, and binder drift in the Lean exporter},
+  pdfkeywords={primitive roots, generating sets, least prime generators, Miller-Rabin, GRH, floating point, Lean 4, proof export}}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\allowdisplaybreaks[2]
+\def\zenodoDOI{}
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\centering
+\vspace*{.65in}
+{\Huge\bfseries Three Verifiable Corrections\par}
+\vspace{.9em}
+{\large Record moduli for Bach and Huelsbergen's generating bound,\\ the floating-point Miller cutoff, and binder drift in Lean's exporter\par}
+\vspace{1.2em}
+\includegraphics[height=2.1in,width=.6\textwidth,keepaspectratio]{Nous-Black.png}\par
+\vspace{1.2em}
+{\Large Justin Candler\par}
+\vspace{.4em}
+{\large Independent researcher, Nous Enterprises LLC\par}
+\vspace{1.2em}
+{\large Research report \textbullet\ v5\par}
+\ifx\zenodoDOI\empty\else\vspace{.3em}{\small DOI: \href{https://doi.org/\zenodoDOI}{\zenodoDOI}\par}\fi
+\vspace{.4em}
+7 December 2026\par
+\vfill
+{\small Computations, certified checks, upstream patch, and a reproducibility package\par}
+\vspace{.3em}
+{\small Text and data: CC BY 4.0 \textbullet\ Code: MIT\par}
+\end{titlepage}
+
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\chapter*{Abstract}
+This report gives three corrections that anyone can check on a laptop. They concern a published table in computational number theory, a common way of implementing a classical primality test, and the tool that exports Lean proofs for independent checking. Each is stated with the evidence that supports it and an exact reproduction path. The three findings arose during FM-06, a larger study of formal verification. Each can be read and reproduced on its own. The full study is available as \href{https://github.com/nousentllc/riemann-hypothesis/tree/experiments/fm06-dirichlet-grh-public/research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-evidence-linked}{\emph{The Finite Proof and the Open Premise}}.
+
+First, a complete sweep of the 999,999,997 moduli \(3\le n<10^9\)
+reconstructs 19 strict records of Bach and Huelsbergen's unit-group
+generating threshold \(G(n)\). The maximum is 127, first reached at
+313,114,620 and attained at exactly three moduli. All 23 values printed
+in the original Table~1 are individually correct. Ten rows fail the
+strict record criterion and six genuine records are absent. The
+corrected list credits Steven Finch for the earlier corrections.
+It still contains four nonrecords and omits four strict records,
+including the two records above ten million. Independent Smith normal
+form computations agree at 526 moduli, including every case with
+\(G(n)\ge101\) and every printed value in either list.
+
+Second, computing the Miller--Bach base cutoff \(\lfloor 2(\ln n)^2\rfloor\) in binary64 floating point can drop the last required base. On a certified survey of all 7,854 integers adjacent to the 3,935 integer transitions below \(2^{64}\), the expression \texttt{int(2*math.log(n)**2)} returned one less than the exact floor on 457 inputs on Linux (glibc~2.39), the same count recorded on macOS in FM-06. Rounding the exact value correctly and then taking the floor raises the cutoff on 4,185,541 integers below \(2^{64}\). No primality decision changed on the survey, but the omissions violate the theorem's base schedule. Integer enclosures recover the exact cutoff. An add-one endpoint requires a separately established lower bound on the floating-point approximation.
+
+Third, Lean's NDJSON exporter can reuse binder annotations from an
+alpha-equivalent expression. An instance argument of \texttt{inferInstance}
+can then appear explicit in the exported type. Changing both cache keys
+to \texttt{ExprStructEq} restored the tested environment fields on Lean
+4.36.0 and the 7 December nightly (\texttt{6cb9bf8}). Stock Lean and verified
+con-ron accepted all 24 Linux runs. Nanoda accepted the 12 stable-toolchain
+runs. On two larger Mathlib import environments at the stable pin,
+the patch increased raw bytes by 4.83\% and 2.58\%. Stock Lean accepted both
+versions of each stream. The verified con-ron replay completed on the
+smaller pair. The larger con-ron runs, Nanoda on the smaller pair and the full-library
+export encountered memory limits.
+
+\medskip\noindent\textbf{Keywords:} least prime generators; primitive roots; Bach's bound; Miller--Rabin; GRH; floating-point floors; Lean~4; proof export.
+\clearpage
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\chapter{Scope and evidence}\label{ch:scope}
+The FM-06 monograph uses Luke Sernau's readable Lean development of Dirichlet nonvanishing to establish explicit subgroup and Miller witness bounds and the correctness of a terminating primality reference \citep{fm06}. Here we examine three smaller questions that arose in that work. Each chapter has its own evidence and reproduction path.
+\begin{itemize}
+\item \Cref{ch:bh} is for users of Bach and Huelsbergen's record table and of Bach's 2023 corrections.
+\item \Cref{ch:cutoff} is for anyone who implements or audits a deterministic, GRH-conditional Miller test.
+\item \Cref{ch:export} is for authors of tools that read Lean exports: external checkers, statement comparators and documentation generators.
+\end{itemize}
+
+\begin{table}[htbp]\centering
+\begin{tabular}{>{\raggedright\arraybackslash}p{.27\textwidth}>{\raggedright\arraybackslash}p{.36\textwidth}>{\raggedright\arraybackslash}p{.28\textwidth}}
+\toprule
+Finding & Evidence in this package & Status\\
+\midrule
+Complete record table below \(10^9\) & Exact sweep through \(10^9-1\), all 27 printed moduli, and independent subgroup indices at 526 moduli & 19 strict records; maximum 127\\
+Floating-point cutoff drops the last base & Integer-enclosure survey to \(2^{64}\); platform comparison; decision cross-check & One differing Linux and macOS input identified\\
+Exporter binder drift & Two-cache ablation, Linux readbacks and two Mathlib import benchmarks & Two matched imports complete at up to 2.51 GB\\
+\bottomrule
+\end{tabular}
+\caption{Findings, evidence and status.}\label{tab:scope}
+\end{table}
+
+The original \(10^7\) sweep and the cutoff survey are reproduced by
+\texttt{run\_all.sh} (\cref{ch:repro}). The full-range record
+reproduction is a separate command in that chapter. Each run provides
+SHA-256 digests. \Cref{ch:export} reports the exporter measurements made during FM-06 and the source evidence for their cause.
+
+\chapter{Record values of the least prime generating bound}\label{ch:bh}
+\section{Definition and published tables}
+\begin{definition}\label{def:G}
+For \(n\ge3\), let \(G(n)\) be the least prime \(x\) such that the primes \(p\le x\) with \(p\nmid n\) generate the unit group \((\Z/n\Z)^\times\). A record is an \(n\) with \(G(n)>G(m)\) for every \(3\le m<n\).
+\end{definition}
+Bach and Huelsbergen defined \(G(n)\) as the least \(x\) for which the primes below \(x\) generate \((\Z/n\Z)^\times\), and tabulated its records for \(n<10^9\) \citep{bh1993}. Their printed values begin with \(G(3)=2\), so the prime \(x\) itself is admitted; \cref{def:G} uses that convention. Under GRH, Bach proved explicit bounds of order \((\ln n)^2\) for this quantity \citep{bach1990}, and FM-06 studied the constant in the coprime-witness form. The records are the empirical side of the question of how small the constant can be.
+
+In 2023 Bach published a corrected Table~1, crediting Steven Finch with noticing errors \citep{bacherrata}. \Cref{tab:records} compares both lists across the full range \(3\le n<10^9\). The \((n,G)\) columns of both published tables are in \texttt{data/}; the transcription is validated by the computation itself, since every printed value matches.
+
+\section{Method}
+\begin{lemma}\label{lem:frattini}
+Let \(A\) be a finite abelian group and \(S\subseteq A\). Then \(S\) generates \(A\) if and only if, for every prime \(\ell\) dividing \(|A|\), the image of \(S\) spans the \(\F_\ell\)-vector space \(A/A^\ell\).
+\end{lemma}
+\begin{proof}
+Necessity is clear. Conversely, let \(H=\langle S\rangle\) and suppose \(H\ne A\). Then \(A/H\) is a nontrivial abelian group, so it has a quotient of prime order \(\ell\). The kernel of \(A\to\Z/\ell\Z\) is a proper subgroup containing \(H\) and \(A^\ell\), so the image of \(S\) lies in a proper subspace of \(A/A^\ell\).
+\end{proof}
+
+For \(A=(\Z/n\Z)^\times=\prod_{p^k\Vert n}(\Z/p^k\Z)^\times\), the space \(A/A^\ell\) has one coordinate for each cyclic factor whose order is divisible by \(\ell\). For a unit \(a\) the coordinates are:
+\begin{itemize}
+\item odd \(p^k\) and \(\ell\mid p-1\): the discrete logarithm of \(a^{(p-1)/\ell}\bmod p\) in the group \(\mu_\ell\) of \(\ell\)-th roots of unity mod \(p\);
+\item odd \(p^k\) with \(k\ge2\) and \(\ell=p\): \(\bigl((a^{p-1}\bmod p^2)-1\bigr)/p\bmod p\);
+\item \(2^2\): \([a\equiv3\bmod4]\); \(2^k\) with \(k\ge3\): \([a\equiv3\bmod4]\) and \([a\equiv3,5\bmod8]\).
+\end{itemize}
+The sweep \texttt{bh\_sweep.cpp} adds primes in increasing order and keeps a reduced echelon basis over \(\F_\ell\) for each \(\ell\). When only one coordinate exists for \(\ell\), it tests \(a^{(p-1)/\ell}\ne1\) and needs no discrete logarithm. \(G(n)\) is the first prime at which every \(\ell\)-rank is full.
+
+\section{Results}
+\begin{table}[htbp]\centering
+\begin{tabular}{rrcc}
+\toprule
+\(n\) & \(G(n)\) & In 1993 Table 1 & In 2023 corrected list\\
+\midrule
+3 & 2 & yes & yes\\
+4 & 3 & yes & yes\\
+6 & 5 & yes & yes\\
+12 & 7 & yes & yes\\
+20 & 11 & yes & yes\\
+24 & 13 & yes & yes\\
+70 & 19 & \textbf{no} & yes\\
+714 & 31 & \textbf{no} & yes\\
+1,364 & 37 & yes & yes\\
+2,706 & 43 & \textbf{no} & yes\\
+26,220 & 47 & yes & yes\\
+53,570 & 53 & yes & yes\\
+67,044 & 59 & yes & yes\\
+164,220 & 71 & \textbf{no} & yes\\
+2,225,685 & 73 & yes & \textbf{no}\\
+3,442,296 & 79 & yes & \textbf{no}\\
+5,053,620 & 97 & yes & yes\\
+47,973,864 & 103 & \textbf{no} & \textbf{no}\\
+313,114,620 & 127 & \textbf{no} & \textbf{no}\\
+\bottomrule
+\end{tabular}
+\caption{All 19 strict records of \(G(n)\) for \(3\le n<10^9\), and where each appears.}\label{tab:records}
+\end{table}
+
+Below \(10^7\), the 1993 table printed six rows that fail the record criterion: \((120,17)\), \((780,23)\), \((920,29)\), \((6090,41)\), \((205608,61)\) and \((249690,67)\). Each printed value of \(G\) is correct, but each is exceeded by an earlier modulus: 70, 714, 714, 2,706, 164,220 and 164,220 respectively. The 2023 list removes these six rows and adds the four missing records. It also removes \((2225685,73)\) and \((3442296,79)\), and goes straight from 164,220 to 5,053,620.
+
+Both removed rows are genuine strict records. Every \(n<2{,}225{,}685\) has \(G(n)\le71\), and every \(n<3{,}442{,}296\) has \(G(n)\le73\). In fact 2,225,685 is the least modulus with \(G(n)\ge72\), and 3,442,296 the least with \(G(n)\ge74\). Through \(10^7\), 204 moduli have \(G(n)\ge71\); the file \texttt{results/bh\_crosscheck.json} lists them.
+
+\section{Cross-checks}
+\begin{enumerate}
+\item \emph{Subgroup closure.} \texttt{bh\_closure\_check.py} builds the generated subgroup as an explicit set of residues and does not use \cref{lem:frattini}. It agrees with the sweep at every \(3\le n\le20{,}000\), and gives the same \(G\) at 2,225,685, 3,442,296, 5,053,620 and 60,369,855.
+\item \emph{Second implementation.} \texttt{bh\_single.py} implements \cref{lem:frattini} separately, with trial division and no sieve. It agrees with the sweep on 5,000 random moduli below \(10^7\) (seed 20261207).
+\item \emph{Printed moduli.} At all 27 distinct moduli printed in either table, including the four above \(10^7\), \texttt{bh\_single.py} reproduces the printed value.
+\item \emph{Digest.} The array of all \(G(n)\), \(n\le10^7\), has SHA-256 \texttt{dd532adc\ldots a2fa203d}; two runs gave identical files.
+\end{enumerate}
+\section{Completion of the published range}
+The full sweep settles the status of the four rows above \(10^7\).
+At \(60{,}369{,}855\) the value 101 lies below the earlier 103 at
+\(47{,}973{,}864\). The later 103 at \(191{,}895{,}456\) ties that earlier
+record. The last two rows, 107 at \(475{,}528{,}443\) and 109 at
+\(715{,}236{,}599\), both lie below the earlier 127 at \(313{,}114{,}620\).
+Thus all four values are correct and all four fail the strict record
+criterion. The 1993 list omits six strict records and the 2023 list
+omits four. The corrected list retains these four high-modulus
+nonrecords.
+
+The exact maximum below \(10^9\) is 127. It occurs at
+\(313{,}114{,}620\), \(626{,}229{,}240\), and \(939{,}343{,}860\), with
+only the first a strict record. The scan through \(720{,}000{,}000\)
+found the first two attainments. The remaining 279,999,999 moduli
+added one tie and yielded no additional strict record. Six local
+workers took about 80 seconds for this extension.
+
+For each of the two strict records above \(10^7\), the modulus
+\(D\) is a positive fundamental discriminant. The Kronecker character
+\(a\mapsto(D/a)\) takes the value \(1\) on all the eligible primes
+below the threshold and \(-1\) at it. The lower bound follows from the
+character kernel. These discriminants occur in
+\href{https://oeis.org/A241482}{OEIS A241482, entries 24--30}.
+The result here gives their exact full-group thresholds and
+strict record status over all smaller moduli. An independent
+Smith normal form calculation in full cyclic CRT coordinates gives
+subgroup index \(2\) immediately before the cutoff and \(1\) after it
+at each new record and at every attainment of 127.
+
+The verifier checks all 1,000 stored blocks for exact coverage.
+It reconstructs the ordered records from the threshold array.
+The independent computation checks 526 individual moduli, including
+all 190 moduli with \(G(n)\ge101\), every printed value in both tables,
+and the reproducible stratified sample. The raw threshold digest and
+timing are in the \href{https://github.com/nousentllc/riemann-hypothesis/blob/9e44d5e39ab05b808f741174cd134b3ce92af833/research/uriel/experiments/fm06-dirichlet-grh/records/subgroup-record-sweep/results/summary.json}{sweep receipt} and
+\href{https://github.com/nousentllc/riemann-hypothesis/blob/9e44d5e39ab05b808f741174cd134b3ce92af833/research/uriel/experiments/fm06-dirichlet-grh/records/subgroup-record-sweep/tail-resources.json}{resource receipt}. The
+\href{https://github.com/nousentllc/riemann-hypothesis/blob/9e44d5e39ab05b808f741174cd134b3ce92af833/research/uriel/experiments/fm06-dirichlet-grh/records/subgroup-record-sweep/results/point-checks.json}{subgroup-index audit} and
+\href{https://github.com/nousentllc/riemann-hypothesis/blob/9e44d5e39ab05b808f741174cd134b3ce92af833/research/uriel/experiments/fm06-dirichlet-grh/records/subgroup-record-sweep/results/table-comparison.json}{published-table comparison}
+record exact checks and row dispositions.
+
+\chapter{The floating-point Miller cutoff}\label{ch:cutoff}
+\section{The contract}
+Under GRH, every odd composite \(n\) has a strong-test witness \(a\le2(\ln n)^2\) \citep{bach1990,miller1976}. A deterministic test therefore scans bases \(2\le a\le F(n)\), where
+\[
+F(n)=\lfloor 2(\ln n)^2\rfloor .
+\]
+The last base matters only if the theorem's bound is close to sharp, but a test that stops early no longer implements the theorem. FM-06 found that the natural one-line implementation can stop early \citep[Ch.~13]{fm06}. This chapter recomputes that finding with integer arithmetic only, so that the reference values do not depend on any floating-point library.
+
+\section{Certified floors}
+Write \(n=2^ku\) with \(1\le u<2\) and \(t=(u-1)/(u+1)=(n-2^k)/(n+2^k)\in[0,1/3)\). Then
+\[
+\ln n=k\cdot2\operatorname{artanh}(1/3)+2\operatorname{artanh}(t),\qquad
+2\operatorname{artanh}(t)=\sum_{j\ge0}\frac{2t^{2j+1}}{2j+1}.
+\]
+\texttt{cutoff\_survey.py} evaluates both series on a fixed-point grid of \(2^{-320}\). It rounds every partial power and term down for the lower bound and up for the upper bound, and adds the tail bound
+\[
+\sum_{j\ge m}\frac{2t^{2j+1}}{2j+1}\le\frac{2t^{2m+1}}{(2m+1)(1-t^2)}
+\]
+with \(m=80\). This gives integers \(L_n\le2^{320}\ln n\le U_n\). A floor or a sign of \(2(\ln n)^2-r\) for rational \(r\) is accepted only when \(2L_n^2\) and \(2U_n^2\) agree on it. Every evaluation in the survey resolved; none was ambiguous.
+
+\section{Transition survey}
+\(F(2^{64})=3{,}935\). For each level \(1\le j\le3{,}935\) the script finds the certified first integer \(b_j\) with \(2(\ln b_j)^2\ge j\). Two pairs of consecutive levels share a location, leaving 3,933 distinct locations. The survey consists of the pairs \(b_j-1,b_j\) together with the endpoints 2 and \(2^{64}\): 7,854 distinct inputs, as in FM-06.
+
+\section{The platform expression}
+On Linux x86-64 with glibc~2.39 and Python~3.13.18, \texttt{int(2*math.log(n)**2)} returned one less than the exact floor on 457 survey inputs and one more on 1,270. FM-06 recorded 457 and 1,269 on macOS arm64. The low count, which is the harmful direction, is identical on the two platforms. The unique differing row is \(n=25{,}115{,}272{,}447{,}804\).
+The certified floor and macOS both give \(1{,}903\), and Linux gives
+\(1{,}904\). The \href{https://github.com/nousentllc/riemann-hypothesis/blob/9737728932d497410bc9676f1128f907091332fd/research/uriel/experiments/fm06-dirichlet-grh/reports/supplements/verifiable-corrections/replay.json}{paired replay receipt} identifies the
+row and records the result-file digests.
+
+One example of an omitted base is \(n=96{,}685{,}482{,}341{,}217\). Here \(2(\ln n)^2=2074+3.25\cdot10^{-14}\), but the expression evaluates to \(2073.9999999999995\) and returns 2,073. A scan using it never tests base 2,074. For this \(n\) the omission is harmless, because base 2 is already a witness and \(3\mid n\).
+
+\section{Ideal rounding is also wrong}
+A better libm cannot fix this. Suppose \(2(\ln n)^2\) is computed exactly, rounded once to the nearest binary64 value, and then floored. For each level \(j\), let \(p_j\) be the binary64 predecessor of \(j\) and \(m_j=(p_j+j)/2\). Every real number in \((m_j,j)\) rounds up to \(j\), although its floor is \(j-1\). By monotonicity, the affected integers at level \(j\) form the interval \([a_j,b_j)\), where \(a_j\) is the first integer with \(2(\ln a_j)^2>m_j\). The script certifies every \(a_j\) and \(b_j\), and checks that \(2(\ln 2^{64})^2\) stays below the next midpoint.
+
+\begin{table}[htbp]\centering
+\begin{tabular}{lr}
+\toprule
+Quantity (\(2\le n\le2^{64}\)) & Value\\
+\midrule
+Nonempty intervals \([a_j,b_j)\) & 1,748\\
+Affected integers & 4,185,541\\
+Affected odd integers & 2,092,750\\
+Widest interval & 23,524 integers, level 3,935\\
+First affected integer & 7,327,287,341,932 (level 1,755)\\
+First affected odd integer & 39,093,006,657,469 (level 1,959)\\
+\bottomrule
+\end{tabular}
+\caption{Integers on which correctly rounded evaluation followed by a floor raises the cutoff by one. These counts are platform independent and match FM-06.}\label{tab:ideal}
+\end{table}
+
+Ideal rounding errs only upward, so it adds a base and never omits one. The platform expression errs in both directions (\cref{tab:xtab}).
+
+\begin{table}[htbp]\centering
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{3}{c}{Linux expression vs.\ exact floor} &\\
+\cmidrule(lr){2-4}
+Ideal rounding & One low & Exact & One high & Total\\
+\midrule
+Exact & 457 & 5,601 & 48 & 6,106\\
+One high & 0 & 526 & 1,222 & 1,748\\
+\midrule
+Total & 457 & 6,127 & 1,270 & 7,854\\
+\bottomrule
+\end{tabular}
+\caption{The two rounding paths on the 7,854 survey inputs (Linux). FM-06's macOS table has 527 and 1,221 in the second row.}\label{tab:xtab}
+\end{table}
+
+\section{Decisions}
+For each of the 1,727 inputs where the Linux expression and the exact floor differ, the script ran the inclusive strong-test scan with both cutoffs. 875 inputs are even and are decided before the scan; on 811 odd inputs both scans stop at base 2; on 41 odd inputs both scans pass every base. No decision changed. Every decision agreed with a deterministic Miller--Rabin test using the thirteen primes through 41, which is exact below \(3.3\cdot10^{24}\) \citep{sorensonwebster}.
+
+The survey identifies endpoint errors. For the odd composites with differing endpoints in this corpus, base 2 already sufficed.
+
+\section{What implementers should do}
+\begin{enumerate}
+\item \emph{Establish the error bound before adding one.}
+Let \(x=2(\ln n)^2\) and let \(\widehat x\) be its finite floating-point
+approximation. The sufficient one-sided bound \(\widehat x\ge x-1\)
+implies \(\lfloor\widehat x\rfloor+1\ge F(n)\). The bound must cover the
+complete evaluation, including conversion of \(n\), the library logarithm
+and the arithmetic. The survey found only one-base underestimates.
+A guarantee for other inputs requires a bound for the implementation
+in use. The integer methods below give guarantees independent of
+the platform's \texttt{log}. Use bases \(2\le a<n\) and handle even inputs separately.
+\item \emph{Use an integer floor.} The integer-enclosure routine \texttt{F\_exact} in \texttt{cutoff\_survey.py} is exact on this range. FM-06 gives a verified Lean reference that terminates for every \(n\ge2\).
+\item \emph{Use the conservative cutoff.} \(2(\ln n)^2<(\log_2n+1)^2\), so the integer \(\texttt{n.bit\_length()}^2\) is a safe upper bound. It costs about a factor \(1/(2\ln^22)\approx1.04\) more bases.
+\end{enumerate}
+
+\chapter{Binder drift in the Lean exporter}\label{ch:export}
+\section{Mechanism}
+Lean's bundled exporter (\texttt{leanexport}, \texttt{src/LeanExport/Basic.lean}) writes each expression once and refers to it by index. It keeps two caches: \texttt{visitedExprs : HashMap Expr Nat} for indices, and \texttt{noMDataExprs : HashMap Expr Expr} for metadata removal. Both use the \texttt{BEq Expr} instance, which is \texttt{Expr.eqv}. Its documentation describes it as alpha-equivalence with binder annotations ignored, so it ignores both binder names and binder information. The NDJSON format, however, records a \texttt{name} and a \texttt{binderInfo} for every \texttt{lam} and \texttt{forallE} \citep{lean4master}.
+
+Two expressions that differ only in binder names or binder information therefore share one cache entry. Whichever is visited first determines what both look like in the stream. Since traversal order depends on the requested roots, an exported signature can show an implicit argument as explicit, or the reverse, and the bytes change with root order. The standalone \texttt{lean4export}, now deprecated in favour of the bundled tool, had the same two caches \citep{lean4export}.
+
+\section{Measurements}
+The FM-06 experiments used Lean v4.36.0 (\texttt{611c117}) and Mathlib \texttt{fc4f59e} on arm64 macOS \citep[\S16.4]{fm06}. For each root set, every exported declaration in the closure was compared field by field with the compiled environment using \texttt{Expr.equal}.
+
+\begin{table}[htbp]\centering
+\small\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{2}{c}{Closure} & \multicolumn{4}{c}{Fields differing from the environment}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-7}
+Roots & Decls & Fields & Stock & Metadata key & Index key & Both keys\\
+\midrule
+Six demo roots & 42 & 62 & 11 & 11 & 0 & 0\\
+\texttt{GaloisConnection.le\_iff\_le} & 421 & 686 & 97 & 97 & 1 & 0\\
+\texttt{Nat.Prime.two\_le} & 670 & 1,111 & 152 & 152 & 1 & 0\\
+\bottomrule
+\end{tabular}
+\caption{Strict field differences after export and readback, from FM-06. Changing only the index key leaves \texttt{Bool.noConfusionType} wrong in both Mathlib closures; both keys are needed.}\label{tab:export}
+\end{table}
+
+With both keys changed, stock \texttt{leanchecker} and \texttt{con-ron --verified} accepted all 26 exports, a total of 52 acceptances over 18 distinct digests. The two Mathlib streams grew by 6.0\% and 5.4\%. Reversing the demo roots still changed the stream digest, so byte stability under root permutation is a separate question.
+
+\section{Linux replication on two pinned toolchains}
+The FM-06 measurements above used a modified exporter on macOS. Claude Opus 5.5 reran the experiment on Linux x86-64 on two toolchains: Lean v4.36.0 (\texttt{611c117}) and \texttt{nightly-2026-12-07}, at commit \texttt{6cb9bf8}. The script \texttt{exporter-repro/test\_exporter.sh} compares three exporter configurations:
+\begin{itemize}
+\item \emph{stock}, the toolchain's \texttt{leanexport};
+\item \emph{copy}, the unmodified source built as a standalone executable, as a control;
+\item \emph{patched}, the copy with \texttt{lean-export-patch.diff} applied.
+\end{itemize}
+Each exporter processed two root sets in both orders. The demo set is the two definitions in \texttt{ExportOrder.lean}. The core set is \texttt{Nat.gcd\_comm}, \texttt{List.map\_append}, \texttt{Array.size\_push}, \texttt{Nat.div\_add\_mod} and \texttt{List.length\_append}. A readback tool, \texttt{Readback.lean}, parses every export with \texttt{LeanExport.parseStream} and compares each type and value with the compiled environment, using \texttt{Expr.equal} after removing metadata and normalizing the let-expression \texttt{nonDep} flag. The matrix labels differences remaining after binder-name erasure as \texttt{binderInfo}.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{llrrr}
+\toprule
+Toolchain & Roots, order & Fields & Stock: differing (residual) & Patched\\
+\midrule
+v4.36.0 & demo, fwd / rev & 44 & 7 (2) / 7 (2) & 0 / 0\\
+v4.36.0 & core, fwd / rev & 982 & 204 (14) / 196 (16) & 0 / 0\\
+\texttt{master} \texttt{6cb9bf8} & demo, fwd / rev & 44 & 7 (2) / 7 (2) & 0 / 0\\
+\texttt{master} \texttt{6cb9bf8} & core, fwd / rev & 996 & 200 (14) / 192 (16) & 0 / 0\\
+\bottomrule
+\end{tabular}
+\caption{Exported fields differing from the environment. Parentheses count differences remaining after binder-name erasure. The control copy matches the stock bytes in every case.}\label{tab:export21}
+\end{table}
+
+Two declarations from the core set show what a reader of the stream sees, in both root orders:
+\begin{itemize}
+\item \texttt{inferInstance} has source type \(\{\alpha\}\to[i:\alpha]\to\alpha\), but is exported as \(\{\alpha\}\to(a:\alpha)\to\alpha\), with the instance argument explicit.
+\item \texttt{Nat.eq\_of\_beq\_eq\_true} has \(\{n\ m:\mathrm{Nat}\}\), but is exported with \(m\) explicit and with a hygienic binder name from another declaration.
+\end{itemize}
+In the demo, both types of \texttt{addExplicit} and \texttt{addImplicit} are recorded as the type of \texttt{Nat.add}. So \texttt{addImplicit}'s implicit binder is lost in both orders, and the two values flip with root order.
+
+\paragraph{Checker coverage.}
+Stock \texttt{leanchecker --from-export} and \texttt{con-ron --verified}
+accepted all 24 runs. These have 16 distinct digests after accounting
+for the unpatched controls. Nanoda 0.4.17 accepted all 12 Lean~4.36.0
+runs, including the four patched runs. Its logs show zero type-checker
+errors and an axiom pretty-print diagnostic. The nightly runs have
+Lean and con-ron verdicts. The nightly emits format 3.2.0, for which
+the packet records a Nanoda compatibility limit. The matrices,
+readbacks, Nanoda logs and digests are in \texttt{exporter-repro/lean-results/}.
+Codex reconciled those records with \path{exporter-repro/verify_receipts.py}. The runner regenerates the Linux streams.
+
+\section{Patch scope}
+The patch changes both cache keys to \texttt{ExprStructEq}. Claude compiled
+it on both pins. Distinct annotations may then receive distinct indices.
+Lean's exporter source documents an earlier parser incompatibility for
+duplicate indices involving the \texttt{nonDep} flag. The stable-toolchain
+Nanoda results establish compatibility for the tested streams.
+
+Forward and reverse patched streams have different digests. Both orders
+matched the normalized environment fields examined in the experiment.
+Canonical byte order would require a separate traversal policy. Annotation
+fidelity matters to downstream tools that display signatures and argument
+conventions. The kernel verdicts track acceptance of the elaborated terms.
+
+On macOS the 421-declaration Galois export grew from 648,144 to 686,740 bytes
+(\(6.0\%\)), and the 670-declaration primality export grew from 1,027,872 to
+1,083,477 bytes (\(5.4\%\)). The receipts give export times and checker
+verdicts. The Linux benchmark below reproduces the pilot byte counts and
+measures the same patch on two larger import environments.
+
+The \href{https://github.com/nousentllc/riemann-hypothesis/blob/9737728932d497410bc9676f1128f907091332fd/research/uriel/experiments/fm06-dirichlet-grh/reports/supplements/verifiable-corrections/replay.json}{macOS replay receipt} also preserves the earlier
+Lean~4.35.0 stock fixture and its checker verdicts.
+
+
+\section{Matched Mathlib import benchmarks}\label{sec:mathlib-bench}
+
+Chris Bailey raised a practical question about the cache-key change:
+how much do export size and verification time change on a Mathlib-scale
+workload? Claude Opus~5.5 measured the stock exporter and a build of the
+same Lean~4.36.0 source with both expression caches keyed by
+\texttt{ExprStructEq}. The comparison used Lean commit \texttt{611c117}
+and Mathlib commit \texttt{fc4f59e} on one Linux x86-64 host with two
+2.10~GHz Xeon vCPUs, approximately \(7.84\)~GiB of host RAM and zero swap.
+The run used 9,117 cached \texttt{.olean} files. The packet identifies the
+full commits, binary digests, patch digest, commands and resource
+measurements. \texttt{leanchecker --from-export} and
+\texttt{con-ron --verified --jobs=1} ran separately on each stream. The
+paired whole-environment streams each carry four axiom records. The
+benchmark evaluates replay of imported environments with their declared
+axioms, independently of the selected-root proof and axiom inventories
+elsewhere in FM-06.
+
+Each measured import fixes the module and exports its environment using
+the exporter's default selection. The two cohorts are
+\path{Mathlib.Data.Nat.Prime.Basic} and
+\path{Mathlib.NumberTheory.LSeries.Dirichlet}. We compare the ordered
+declaration inventory, expanding inductive groups into their reported
+names, as well as raw bytes, compressed bytes and expression counts.
+Stock and patched inventories agree byte for byte within each cohort.
+The two builds therefore serialized the same ordered inventory in each
+comparison. The small pilot experiments in the previous section supplied
+the field-by-field annotation controls.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrrrrr}
+\toprule
+ & Inventory & \multicolumn{2}{c}{Raw bytes} & \multicolumn{3}{c}{Increase (\%)}\\
+Import & entries & Stock & Patched & Raw & gzip & zstd\\
+\midrule
+\texttt{Prime.Basic} & 178,829 & 729,228,517 & 764,436,507 & 4.83 & 4.11 & 4.38\\
+\texttt{LSeries.Dirichlet} & 409,621 & 2,512,382,284 & 2,577,297,980 & 2.58 & 2.24 & 2.41\\
+\bottomrule
+\end{tabular}
+\caption{Matched Lean~4.36.0 exports on Linux. Compression levels are
+gzip~6 and zstd~3. The inventory counts named constants rather than
+NDJSON record lines. The raw byte difference includes all serialized
+names, expressions, universe levels and declaration records.}
+\label{tab:bench-size}
+\end{table}
+
+The same patch added 5.95\% and 5.41\% in the root-selected pilots.
+In the two imports it added 4.83\% and 2.58\% raw
+(\cref{tab:bench-size}) and increased expression records by 3.42\% and
+1.82\%. The larger import shows a smaller relative byte cost in this
+comparison. Both module composition and inventory size vary across the
+workloads, so these observations do not estimate a general scaling law.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{llrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{Wall time (s)} & & \multicolumn{2}{c}{Peak RSS (GiB)}\\
+Import & Step & Stock & Patched & Time change & Stock & Patched\\
+\midrule
+\texttt{Prime.Basic} & Export & 47.04 & 67.88 & \(+44.3\%\) & 2.100 & 2.094\\
+ & \texttt{leanchecker} & 163.29 & 166.54 & \(+2.0\%\) & 1.098 & 1.135\\
+ & \texttt{con-ron} & 342.56 & 342.52 & \({\approx}0.0\%\) & 2.356 & 2.386\\
+\texttt{LSeries.Dirichlet} & Export & 181.53 & 223.70 & \(+23.2\%\) & 5.277 & 5.158\\
+ & \texttt{leanchecker} & 758.18 & 779.32 & \(+2.8\%\) & 3.507 & 3.588\\
+\bottomrule
+\end{tabular}
+\caption{Successful paired runs. For export and \texttt{leanchecker} on
+\texttt{Prime.Basic}, each build ran three times. The table gives median
+wall time and the maximum of the three process peak RSS measurements.
+Other rows report one run per build.}
+\label{tab:bench-time}
+\end{table}
+
+The clearest recurring timing cost appeared during export on
+\texttt{Prime.Basic}. The three stock runs took 46.84--52.05~s, and
+the three patched runs took 65.67--72.74~s. Their output digests
+matched within each build. The stock \texttt{leanchecker} range was
+153.31--170.28~s and the patched range was 156.93--172.99~s. These
+ranges overlap. The 2.0\% median difference gives a descriptive
+comparison with this sample. \texttt{con-ron} completed both
+\texttt{Prime.Basic} checks with one observation per build. On
+\texttt{LSeries.Dirichlet}, patched export took 42.16~s longer
+and patched \texttt{leanchecker} took 21.14~s longer. The single
+pair at that size gives no estimate of within-build timing variation.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{exporter-benchmark.pdf}
+\caption{Paired benchmarks on the measured workloads. A gives the raw
+byte increase, including the two root-selected pilots. B gives the
+patched-to-stock wall-time change. C compares peak process RSS for
+completed runs. \Cref{tab:bench-time} gives the repetition counts.
+Other imports and the complete library have no measured comparison.
+The memory-limited attempts have no successful time or peak-RSS
+comparison. Figure redrawn from the audited receipt data.}
+\label{fig:mathlib-benchmark}
+\end{figure}
+
+\subsection{Resource limits and interpretation}
+Nanoda exited by signal 9 on both \texttt{Prime.Basic} streams with
+roughly \(5.84\)~GiB measured process peak RSS. It was skipped on
+\texttt{LSeries.Dirichlet}. On that larger pair, the stock
+\texttt{con-ron} run exited by signal 9 at 300.3~s. The patched run
+also lost its measuring wrapper. Its receipt reconstructs an approximate
+370.8~s from the cgroup kernel log, which records approximately \(5.84\)~GiB
+anonymous RSS at the kill. The reconstructed value and the process
+high-water mark use different measurements. Neither attempt gives a
+completed checker timing or a proof rejection. The recorded Nanoda
+configuration relaxes hard errors on
+axioms outside the configured allowlist in these whole-environment streams. The receipt identifies \texttt{sorryAx}.
+
+The supplied diagnostic records two stock \texttt{import Mathlib} stalls
+at 2,909,155,328 bytes and last complete expression index 50,331,603.
+During a 30-second sample the receipt reports 11,035~MiB of disk reads,
+125,297 major faults and approximately 24\% full memory pressure.
+Its narrative reports a manual stop near 1,500~s. One machine-readable
+attempt records signal 9 at 1,246.001~s and peak RSS about \(5.30\)~GiB.
+Both accounts are retained. The archive contains one structured attempt
+record and the diagnostic summary, so we do not assign the narrative
+duration to that machine-readable record.
+
+The last complete index is 45 below \(3\cdot2^{26}/4=50{,}331{,}648\).
+The pinned exporter stores expression indices in \texttt{visitedExprs}
+and inserts each new index after emitting its record
+\citep{lean4stable}. The proximity to the proposed resize threshold and
+the observed read traffic support a rehash-and-paging hypothesis.
+Direct attribution would require cache-capacity traces and a breakdown of
+resident mapped and anonymous pages during export. Only stock was
+attempted on the full import, so the full-library overhead and the
+memory needed to finish remain unknown.
+
+\paragraph{Receipt audit.}
+The earlier chapter established the annotation behavior on small
+matched cases. This experiment measures the patch on two larger
+Mathlib workloads, with the checker limits recorded alongside the
+successful timings. The package preserves the original Linux benchmark
+receipts and pilot streams. The audit recomputes the numerical
+comparisons, matches both pairs of compressed raw inventories after
+decompression, and checks the reported repeat digests. The large NDJSON
+streams are represented by the original recorded byte counts and
+digests. The audit does not rerun the large exports or their checkers.
+
+\chapter{Reproduction}\label{ch:repro}
+\section{Package layout}
+\begin{center}\small
+\begin{tabular}{>{\ttfamily}l>{\raggedright\arraybackslash}p{.62\textwidth}}
+\toprule
+run\_all.sh & Regenerates the original finite and cutoff results\\
+subgroup-record-sweep/ & Full range source, block digests and pointwise checks\\
+scripts/bh\_sweep.cpp & \(G(n)\) for \(n\le N\) by \cref{lem:frattini}\\
+scripts/bh\_closure\_check.py & Explicit subgroup closure (NumPy)\\
+scripts/bh\_single.py & Second implementation, single moduli\\
+scripts/bh\_crosscheck.py & Random-sample agreement; moduli with \(G\ge71\)\\
+scripts/bh\_compare.py & Audit of both published tables\\
+scripts/cutoff\_survey.py & Certified cutoff survey, platform comparison, decisions\\
+data/ & \((n,G)\) columns of the 1993 table and the 2023 list\\
+results/ & Output of \texttt{run\_all.sh}\\
+exporter-repro/ & Lean fixture, patch, Linux receipts and runner\\
+mathlib-benchmark/ & Matched-import receipts, audit and plotted metrics (within \texttt{exporter-repro/})\\
+report/ & This report (TeX and PDF)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Commands}
+\begin{verbatim}
+./run_all.sh                      # prefix and cutoff checks
+bash subgroup-record-sweep/reproduce.sh full-replay 6
+                                  # full G(n) sweep; adds zlib and SymPy
+(cd results && sha256sum -c ../RESULTS_SHA256SUMS)
+# From the package root, replay each Linux exporter matrix.
+bash exporter-repro/test_exporter.sh leanprover/lean4:v4.36.0
+bash exporter-repro/test_exporter.sh \
+  leanprover/lean4-nightly:nightly-2026-12-07
+python3 exporter-repro/mathlib-benchmark/audit.py
+\end{verbatim}
+With Matplotlib installed, \path{mathlib-benchmark/plot_benchmark.py}
+redraws \cref{fig:mathlib-benchmark} from the audited JSON. See the
+benchmark README for the input paths, binaries and archived Linux
+recording commands.
+
+\texttt{RESULTS\_SHA256SUMS} records the digests produced on Linux. The \(G(n)\) results and the certified quantities are platform independent. \texttt{cutoff\_float\_vs\_exact.json}, \texttt{cutoff\_verdicts.json} and \texttt{cutoff\_summary.json} depend on the platform's libm and are expected to differ on other systems, as the macOS counts in FM-06 do.
+
+\section{Notes for the affected parties}
+\begin{itemize}
+\item \emph{For users of the record table:} \cref{tab:records} lists all 19 strict records below \(10^9\). The maximum is \(127\). The two rows omitted in 2023, \((2{,}225{,}685,73)\) and \((3{,}442{,}296,79)\), were present in 1993 and are genuine strict records.
+\item \emph{For implementers of GRH-conditional Miller tests:} the example \(96{,}685{,}482{,}341{,}217\), \cref{tab:ideal}, and the exact integer-enclosure routine.
+\item \emph{For Lean tooling:} the fixture tests annotation fidelity and the matched imports estimate the cost on two concrete workloads.
+\end{itemize}
+
+\section{How to cite, license and versions}
+Suggested citation. Candler, J. (2026). \emph{Three Verifiable Corrections: Record Moduli for Bach and Huelsbergen's Generating Bound, the Floating-Point Miller Cutoff, and Binder Drift in Lean's Exporter} (v5). Nous Enterprises LLC. \href{https://github.com/nousentllc/riemann-hypothesis/tree/experiments/fm06-dirichlet-grh-public/research/uriel/experiments/fm06-dirichlet-grh/reports/supplements/verifiable-corrections}{GitHub}. The \href{https://doi.org/10.5281/zenodo.24949053}{Zenodo deposit} identifies v2.
+
+The text, tables and data are released under CC BY 4.0. The scripts, the reproduction files and the patch are released under the MIT license. \texttt{CITATION.cff} and \texttt{.zenodo.json} carry the same metadata.
+
+\begin{description}
+\item[v5 (7 December 2026)] Added two matched Mathlib import benchmarks, the measurement records and receipt audit, and the full-library memory-limit record.
+\item[v4 (7 December 2026)] Combined the complete record sweep and pinned cutoff row with the Linux exporter matrix. Stated the error-bound prerequisite for adding one.
+\item[v3 (7 December 2026)] Completed the full published range. Rebuilt the record table and verified all high-threshold moduli with independent subgroup-index calculations.
+\item[v2 (7 December 2026)] Standalone public release. The title, abstract and \cref{ch:scope} were rewritten for readers outside FM-06, and the outreach list became notes for the affected parties. Citation, license and version information were added. No numbers changed: a clean rerun of \texttt{run\_all.sh} reproduced every result digest.
+\item[v1 (7 December 2026)] Internal report, shared with the FM-06 collaboration.
+\end{description}
+
+\chapter*{Human--AI Collaboration and Author Responsibility}
+\addcontentsline{toc}{chapter}{Human--AI Collaboration and Author Responsibility}
+Justin Candler directed the research and selected the three investigations
+for this report. He supplied the repository, supporting papers and research
+context, commissioned the full record sweep, and brought in outside
+technical feedback. He retains responsibility for attribution,
+interpretation, final claims and release.
+
+The work used Uriel, a project-level research harness configured in OpenAI's
+ChatGPT environment. Through Uriel, OpenAI Codex assisted with the complete
+sweep, Smith normal form checks, macOS numerical and checker replays,
+cutoff-row comparison and the consolidated manuscript. Anthropic Claude
+Opus 5.5 developed the original sweep, cutoff survey, exporter fixture
+and patch. Claude ran the pinned Linux matrix and the matched Mathlib import benchmarks. Claude independently confirmed
+selected numerical values, including the third modulus attaining
+\(G(n)=127\). Codex reconciled the matrix counts with the archived readbacks,
+digests and Nanoda logs, recomputed the benchmark comparisons and redrew the figure. Supporting records appear in
+\cref{ch:bh,ch:cutoff,ch:export,ch:repro}. Specialist review is pending.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bach1990} Bach, E. (1990). Explicit bounds for primality testing and related problems. \emph{Mathematics of Computation, 55}(191), 355--380. \href{https://api.crossref.org/works/10.1090/S0025-5718-1990-1023756-8}{DOI 10.1090/S0025-5718-1990-1023756-8}
+\bibitem{bh1993} Bach, E., \& Huelsbergen, L. (1993). Statistical evidence for small generating sets. \emph{Mathematics of Computation, 61}(203), 69--82, Table 1 on p.~77. \href{https://api.crossref.org/works/10.1090/S0025-5718-1993-1195432-5}{DOI 10.1090/S0025-5718-1993-1195432-5}
+\bibitem{bacherrata} Bach, E. (2023, February 20). \emph{Errata and Addenda to Published Papers}. University of Wisconsin. \href{https://pages.cs.wisc.edu/~bach/errata.pdf\#page=5}{Corrected Table 1 and Finch acknowledgment}
+\bibitem{fm06} Candler, J. (2026). \emph{The Finite Proof and the Open Premise: From Dirichlet Nonvanishing to Verified Primality}. See Chapters 13, 16 and 17 in the \href{https://github.com/nousentllc/riemann-hypothesis/tree/experiments/fm06-dirichlet-grh-public/research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-evidence-linked}{current monograph on GitHub}. The \href{https://doi.org/10.5281/zenodo.24949703}{v7 Zenodo deposit} archives the preceding edition.
+\bibitem{miller1976} Miller, G. L. (1976). Riemann's hypothesis and tests for primality. \emph{Journal of Computer and System Sciences, 13}(3), 300--317. \url{https://doi.org/10.1016/S0022-0000(76)80043-8}
+\bibitem{sorensonwebster} Sorenson, J., \& Webster, J. (2017). Strong pseudoprimes to twelve prime bases. \emph{Mathematics of Computation, 86}(304), 985--1003. \href{https://api.crossref.org/works/10.1090/mcom/3134}{DOI 10.1090/mcom/3134}
+\bibitem{lean4stable} Lean FRO. \emph{lean4}, commit \texttt{611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9}. \href{https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/LeanExport/Basic.lean#L46-L103}{Pinned exporter state and expression insertion}.
+\bibitem{lean4master} Lean FRO. \emph{lean4}, \texttt{src/LeanExport/Basic.lean} and \texttt{src/Lean/Expr.lean} at commit \texttt{6cb9bf8b09f224acd014db1b28f06c7608bc102b}. \href{https://github.com/leanprover/lean4/blob/6cb9bf8b09f224acd014db1b28f06c7608bc102b/src/LeanExport/Basic.lean}{Pinned exporter source} and \href{https://github.com/leanprover/lean4/blob/6cb9bf8b09f224acd014db1b28f06c7608bc102b/src/Lean/Expr.lean}{expression equality}.
+\bibitem{lean4export} Lean FRO. \emph{lean4export} (deprecated; merged into core as of v4.35.0), commit \texttt{26cd00e}. \href{https://github.com/leanprover/lean4export/tree/26cd00e}{Pinned standalone exporter}.
+\end{thebibliography}
+\end{document}

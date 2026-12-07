@@ -18,7 +18,7 @@ The manuscript develops the finite certification argument, the two Dirichlet-non
 
 | Study | Subject |
 | --- | --- |
-| [Three Verifiable Corrections v4](supplements/verifiable-corrections/README.md) · [Zenodo archive (v2)](https://doi.org/10.5281/zenodo.24949053) | 17 pages on the full record sweep, the platform cutoff discrepancy and two-toolchain exporter checks |
+| [Three Verifiable Corrections v5](supplements/verifiable-corrections/README.md) · [Zenodo archive (v2)](https://doi.org/10.5281/zenodo.24949053) | 19 pages on the full record sweep, the platform cutoff discrepancy and matched exporter tests on two Mathlib imports |
 | [The Change of Directions v3](supplements/null-frame-lemma/README.md) | 12 pages on the null-frame lemma, the divisibility count and the exact minimum congruence cost |
 | [Post-Sernau Dirichlet GRH](supplements/post-sernau-dirichlet-grh/) | Supplemental analytic study of cancellation for the nonprincipal character modulo three |
 | [Inside One Lean Kernel Call](../records/provider-declaration-logging/expanded-edition/FM06-Inside-One-Lean-Kernel-Call-Expanded.pdf) | Expanded 46-page study of declaration-level memory growth |
