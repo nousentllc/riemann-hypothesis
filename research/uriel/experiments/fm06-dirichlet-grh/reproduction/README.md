@@ -1,6 +1,6 @@
 # Reproducing FM-06
 
-For the current paper, begin with the [v5 manuscript and its reproducibility package](../reports/README.md). The package contains the evidence referenced in the paper and the instructions for rebuilding its source materials.
+For the current paper, begin with the [v6 manuscript and its reproducibility package](../reports/README.md). The package contains the evidence referenced in the paper and the instructions for rebuilding its source materials.
 
 Choose the route that matches your question:
 
@@ -17,7 +17,9 @@ The [historical replay notes](HISTORICAL-REPLAY.md) retain the previous edition-
 
 Start in the experiment directory. Python 3.11 or later runs the numerical controls and the certificate drivers. `shasum -a 256 -c SHA256SUMS` verifies the distributed files.
 
-## Inputs
+## Inputs for the historical finite-certification route (Lean 4.36)
+
+For the completed integrated Lean 4.35 route, use the [shorter-provider reproduction guide](../records/shorter-provider-replay/README.md) and its v6 package. Do not substitute the older toolchain for the final replay.
 
 Use LLS revision `649ccd812871bba1c41e7a9783ac267d4bdce574` and the Lean 4.36.0 Darwin arm64 distribution with `lean`, `leanexport`, `leanchecker` and `con-ron`. Set `FM06_BIN` to its absolute `bin` directory and `FM06_LLS_CHECKOUT` to the absolute path of a disposable checkout built with that toolchain.
 
