@@ -1,10 +1,10 @@
 # The Finite Proof and the Open Premise
 
-*Finite certificates, two consequences of Dirichlet nonvanishing, and the correctness of a terminating primality test*
+*From Dirichlet Nonvanishing to Verified Primality*
 
-Justin Candler · Nous Enterprises · v6 · 7 December 2026 · 182 pages
+Justin Candler · Nous Enterprises · v6 · 7 December 2026 · 185 pages
 
-[Read the paper (PDF)](The-Finite-Proof-and-the-Open-Premise-v6.pdf) · [Published v4 deposit](https://doi.org/10.5281/zenodo.24888042) · [alphaXiv](https://www.alphaxiv.org/abs/2612.finite-proof-open-premise-dirichlet-grh-consequences)
+[Read the paper (PDF)](The-Finite-Proof-and-the-Open-Premise-v6.pdf) · [Zenodo v6](https://doi.org/10.5281/zenodo.24922454) · [alphaXiv](https://www.alphaxiv.org/abs/2612.finite-proof-open-premise-dirichlet-grh-consequences)
 
 [LaTeX source](The-Finite-Proof-and-the-Open-Premise-v6.tex) · [Reproducibility package](The-Finite-Proof-and-the-Open-Premise-v6.zip)
 

@@ -4,11 +4,15 @@
 \usepackage{amsmath,amssymb,graphicx,array,booktabs,tabularx,fancyhdr,xcolor,microtype}
 \PassOptionsToPackage{obeyspaces,spaces}{url}
 \usepackage{xurl,tikz}
-% Existing public illustrations and title-page logo, relative to this edition.
-\graphicspath{{./}{../connected-edition-closed-primality/}}
+% Graphics can be supplied beside this source or in its figures directory.
+\graphicspath{{./}{figures/}}
 \usepackage[hidelinks,unicode]{hyperref}
 \hypersetup{pdftitle={The Finite Proof and the Open Premise},pdfauthor={Justin Candler, independent researcher, Nous Enterprises},pdfsubject={Proof, computation and independent replay edition}}
+\ifdefined\pdfvariable
 \pdfvariable suppressoptionalinfo 512
+\else
+\microtypesetup{expansion=false}
+\fi
 \definecolor{ink}{HTML}{172B38}
 \definecolor{accent}{HTML}{196475}
 \linespread{1.095}
@@ -49,9 +53,9 @@
 \vspace{.52in}
 {\Huge\bfseries The Finite Proof and the Open Premise\par}
 \vspace{.22in}
-{\Large Finite certificates, two consequences of Dirichlet nonvanishing, and the correctness of a terminating primality test\par}
+{\Large From Dirichlet Nonvanishing to Verified Primality\par}
 \vspace{.18in}
-\includegraphics[width=2.65in,height=1.65in,keepaspectratio]{Nous Black.png}\par
+\includegraphics[width=2.65in,height=1.65in,keepaspectratio]{nous-black.png}\par
 \vfill
 {\Large Justin Candler\par}
 {\large Independent researcher, Nous Enterprises\par}
@@ -62,47 +66,52 @@
 \hypersetup{pageanchor=true}
 \chapter*{Abstract}
 
-We establish a formally verified connection between Dirichlet nonvanishing,
-explicit subgroup-witness bounds, and deterministic primality testing.
-Using Luke Sernau's readable Lean development of the nonvanishing theorem,
-based on Levent Alp\"oge's original formal work, we obtain the coefficient-2
+We construct and independently verify a formal route from Dirichlet
+nonvanishing to deterministic primality testing. We combine Luke Sernau's
+readable Lean development of the nonvanishing theorem, based on Levent
+Alp\"oge's original formal work, with our finite certificates and executable
+arithmetic. The resulting application theorems establish the coefficient-2
 Bach unit-subgroup bound, the corresponding Miller strong-witness bound,
 and correctness of a terminating exact-cutoff Lean Miller reference for
 every natural-number input \cite{short-provider,record-v5}.
 
-The construction replaces fifteen native-computation dependencies in the
-original finite reduction with certified proofs covering 16,927 scheduled
-blocks over the modulus range $3\le q<2^{2500}$. The certificates combine
-exact arithmetic bounds, finite-group generation, Chinese-remainder
-lifting, and proofs preserving the original schedule. Together with the
-retained upstream analytic reduction, they establish the conditional Bach
-and Miller consequences without additional native-computation axioms.
+We replace all fifteen additional trust dependencies introduced by
+\code{native_decide} in the pinned upstream finite reduction with
+kernel-checked certificates for 16,927
+scheduled blocks covering $3\le q<2^{2500}$. We develop certificates using
+exact arithmetic and finite-group generation, and compose them through
+Chinese-remainder lifting and proofs that preserve the original schedule.
+The certificates and the retained upstream analytic reduction establish the
+conditional Bach and Miller consequences under the three standard Lean axioms.
 
-The primality reference computes the integer cutoff
-$\lfloor2(\log n)^2\rfloor$ using rational enclosures. A formal
-nonintegrality argument establishes that the precision-refinement procedure
-terminates for every $n\ge2$. Among 7,854 inputs selected around cutoff
-transitions, the tested floating-point expression returned a cutoff one too low on
-457 inputs and one too high on 1,269. An underestimate can omit a base
-included in the exact schedule. The two schedules gave the same primality
-classification on every input in this corpus.
+We formalize the exact cutoff $\lfloor2(\log n)^2\rfloor$ using rational
+enclosures. A formal nonintegrality argument establishes termination of
+precision refinement for every $n\ge2$. Among 7,854 selected inputs near
+cutoff transitions, the tested floating-point expression underestimated the
+exact endpoint on 457 and overestimated it on 1,269. Both schedules gave
+the same primality classification on every input in this corpus.
 
-All three application theorems were exported from one Lean 4.35 environment
-in a 4,960,411,841-byte proof stream containing exactly the three standard
-Lean axioms of propositional extensionality, classical choice, and quotient
-soundness. Stock Lean accepted the export. Source-built con-ron independently
-checked the same solution in verified comparison mode and justified all
-three conclusions against a separate Mathlib challenge.
+We integrate the provider, certified finite reductions, and terminating
+reference in one Lean 4.35 environment. Stock Lean and source-built con-ron
+accepted the same 4,960,411,841-byte export, whose axiom inventory contains
+exactly propositional extensionality, classical choice, and quotient
+soundness. In verified comparison mode, con-ron also justified all three
+application theorems against a separately written Mathlib-only challenge.
 
-Earlier experiments with the substantially larger community-port
-development exposed limitations in proof serialization, export completeness,
-and kernel resource consumption. These experiments, together with the
-successful shorter-provider composition, show how explicit finite
-certification and independently checked proof interfaces can connect
-large formal mathematical developments to verified executable algorithms.
+We use controlled experiments to study how large formal proofs are
+exported and replayed. An omitted-root control demonstrates why a kernel
+acceptance must be tied to an inventory of the requested theorems.
+Exporter tests trace binder-annotation differences to serialization, and
+an instrumented replay localizes accelerated memory growth to one open
+kernel call. Cross-platform export and cross-toolchain statement comparisons
+establish which proof objects and mathematical interfaces agree.
+Parallel Lean work already provides coefficient-2 Miller witnesses and a
+verified Miller implementation. Our contribution is the certified pinned
+LLS unit-subgroup reduction, the terminating exact-cutoff reference, and
+the integrated verification and experimental record.
 
 \tableofcontents
-\par\medskip\noindent\textbf{Reading routes.} For the mathematical argument, read Table~\ref{tab:chain}, the finite construction in Chapters~\ref{ch:finite}--\ref{ch:join}, and the decisive combined verification in Section~\ref{sec:short-provider}. For proof auditing, start with the omitted-root control in Table~\ref{tab:omission} and the exporter comparison in Table~\ref{tab:exporter-caches}. For executable arithmetic, begin with Chapter~\ref{ch:executable-miller} and the boundary experiment in Section~\ref{sec:cutoff-verdicts}. For systems measurement, compare Section~\ref{sec:review-memory} with the declaration trace in Section~\ref{sec:logged-provider}.
+\par\medskip\noindent\textbf{Reading routes.} Start with the \hyperref[sec:research-contributions]{research contributions} for the scope of FM-06. For the mathematical argument, read Table~\ref{tab:chain}, the finite construction in Chapters~\ref{ch:finite}--\ref{ch:join}, and the decisive combined verification in Section~\ref{sec:short-provider}. For proof auditing, start with the omitted-root control in Table~\ref{tab:omission} and the exporter comparison in Table~\ref{tab:exporter-caches}. For executable arithmetic, begin with Chapter~\ref{ch:executable-miller} and the boundary experiment in Section~\ref{sec:cutoff-verdicts}. For systems measurement, compare Section~\ref{sec:review-memory} with the declaration trace in Section~\ref{sec:logged-provider}.
 
 \mainmatter
 
@@ -117,11 +126,75 @@ search domain for deterministic Miller primality testing. Completing this
 connection requires certified finite obligations, matching theorem
 interfaces, and an executable test that implements the resulting bound.
 
-This study develops and verifies these steps. The investigation culminates
-in the combined proof of Section~\ref{sec:short-provider}, in which Luke
-Sernau's readable development supplies the analytic premise for the FM-06
-finite certificates, the consuming reductions, and the terminating primality
-reference \cite{short-provider,record-v5}.
+The construction culminates in Section~\ref{sec:short-provider}. We
+supply the finite certificates to the Bach and Miller reductions and
+discharge their analytic premise using Luke Sernau's proof of nonvanishing.
+The discharged Bach bound then gives all-input correctness for the
+terminating Lean Miller reference \cite{short-provider,record-v5}.
+
+\section*{Research Contributions}
+\phantomsection\label{sec:research-contributions}
+\addcontentsline{toc}{section}{Research Contributions}
+
+Alp\"oge's formal proof and Sernau's readable development supply the
+analytic nonvanishing theorem. Bach, Miller, Lamzouri, Li, and Soundararajan
+supply the mathematical setting for the reductions. The pinned Lean
+developments supply the conditional theorem interfaces
+\cite{provider,short-provider,bach,miller,lls-paper,lls,ankeny,miller-code}.
+
+\begin{enumerate}
+\item \textbf{Certified finite reduction.}
+We replace all fifteen additional native-computation axioms with checked
+certificates for the 16,927 original scheduled blocks. Computational search
+proposes witnesses. The kernel checks the certificates and soundness
+arguments that establish coverage. The specified upstream discharged Bach
+and Miller roots each report 18 transitive axioms. The FM-06 roots for the
+same bounds each report three. Chapter~\ref{ch:join} follows the schedule and
+Chapter~\ref{ch:standard} reports the paired axiom readbacks.
+
+\item \textbf{Verified executable arithmetic.}
+We construct the terminating exact-cutoff Miller reference, prove that
+rational refinement reaches the exact endpoint, and establish all-input
+correctness from the coefficient-2 subgroup bound. The cutoff survey
+measures when floating-point evaluation changes the prescribed base
+schedule (Chapters~\ref{ch:w05-boundaries}--\ref{ch:unlimited-cutoff}).
+
+\item \textbf{Integrated formal proof.}
+We adapt the certified consumer to Sernau's development and use its proof
+of nonvanishing to discharge the application theorems in one Lean
+environment. Stock Lean and source-built con-ron accept the same export
+containing the Bach and Miller bounds and primality correctness
+(Formal Result~\ref{res:joint-applications}).
+
+\item \textbf{Statement and proof-object verification.}
+We write separate Mathlib challenge specifications, test their
+sensitivity with mutations, and inventory the proof-bearing roots of each
+export. Cross-toolchain comparisons record the shared Bach and Miller
+statements and the differences in their underlying libraries
+(Chapter~\ref{ch:mathlib-challenge} and
+Section~\ref{sec:short-provider}).
+
+\item \textbf{Computational verification experiments.}
+We recover and verify dependencies, test exporter completeness and
+serialization fidelity, and measure memory growth, paging, and
+declaration-level behavior in stock Lean. The omission and exporter
+controls and the instrumented trace document distinct verification
+failure modes (Tables~\ref{tab:omission} and~\ref{tab:exporter-caches} and
+Section~\ref{sec:logged-provider}).
+
+\item \textbf{Companion number-theoretic investigations.}
+We reproduce the Bach--Huelsbergen generating-set records through
+$10^7$ with two implementations and compare them with the printed table
+and errata. The separate computer-assisted argument for a proposed sharp
+coprime-witness coefficient remains subject to independent specialist
+review (Section~\ref{sec:bach-followup}).
+\end{enumerate}
+
+These are documented contributions of FM-06, rather than claims of
+historical uniqueness. The related Lean developments considered below
+are those identified by our literature review through 7 December 2026.
+Establishing priority across all existing literature would require a
+separate investigation.
 
 The mathematical problem begins with the meaning of a bounded witness
 outside a proper subgroup.
@@ -182,8 +255,8 @@ three application theorems and received both terminal checker verdicts
 \label{tab:dispositions}
 \end{table}
 \section{A witness that the bound must actually supply}
-Bach uses the extended Riemann hypothesis (ERH), the assertion that the nontrivial zeros of Dirichlet $L$-functions have real part~$1/2$. Under ERH, his Theorem~2 permits a nonunit prime witness at coefficient 2. Theorem 3 requires a coprime prime at coefficient 3.\footnote{\label{fn:bach-witness-history}Bach, Theorems 2--3, pp.~372--374 \cite{bach}. The former permits a prime that shares a factor with the modulus. The latter requires a coprime prime. The computational refinement on p.~374 concerns the former witness domain. E.~Bach (personal communication, 5 December 2026) notes that his 1984 thesis allowed nonunit witnesses, since primality testing does not require a unit, and that the coprimality requirement was added in the 1990 \emph{Math. Comp.} paper.} Page 374 reports a computational refinement to \(2/(\log 3)^2\) in the nonunit-allowed setting. The LLS formal target in this investigation requires a unit and uses constant 2 \cite{bach,lls}. A separate FM-06 enumeration compared both thresholds for \(q=3,\ldots,2000\). For a finite unit group the small units all lie in a proper subgroup precisely when their generated subgroup is proper. This gives the worst proper-subgroup unit threshold through generation; allowing nonunits takes the minimum of that threshold and the first positive nonunit. The 1,998 finite controls placed the largest observed normalized threshold at \(q=3\) in both domains. The finite range and the elementary lower-bound argument have different quantifiers from either global upper-bound assertion.\footnote{Bach raised the analogous coprime question on p.~374. Section~\ref{sec:bach-followup} describes the separate ERH argument and the evidence for the extremal modulus. The modulus-three example establishes the lower bound $c_*=2/(\log 3)^2$. If the proposed universal weak inequality holds at this coefficient, it is optimal for the weak formulation and is the infimum of admissible coefficients for the strict formulation.}
-\paragraph{Priority and the application to primality.}
+Bach uses the extended Riemann hypothesis (ERH, here RH for the zeta function and GRH for Dirichlet $L$-functions), the assertion that their nontrivial zeros have real part~$1/2$. Under ERH, his Theorem~2 permits a nonunit prime witness at coefficient 2. Theorem 3 requires a coprime prime at coefficient 3.\footnote{\label{fn:bach-witness-history}Bach, Theorems 2--3, pp.~372--374 \cite{bach}. The former permits a prime that shares a factor with the modulus. The latter requires a coprime prime. The computational refinement on p.~374 concerns the former witness domain. E.~Bach (personal communication, 5 December 2026) notes that his 1984 thesis allowed nonunit witnesses, since primality testing does not require a unit, and that the coprimality requirement was added in the 1990 \emph{Math. Comp.} paper.} Page 374 reports a computational refinement to \(2/(\log 3)^2\) in the nonunit-allowed setting. The LLS formal target in this investigation requires a unit and uses constant 2 \cite{bach,lls}. A separate FM-06 enumeration compared both thresholds for \(q=3,\ldots,2000\). For a finite unit group the small units all lie in a proper subgroup precisely when their generated subgroup is proper. This gives the worst proper-subgroup unit threshold through generation; allowing nonunits takes the minimum of that threshold and the first positive nonunit. The 1,998 finite controls placed the largest observed normalized threshold at \(q=3\) in both domains. The finite range and the elementary lower-bound argument have different quantifiers from either global upper-bound assertion.\footnote{Bach raised the analogous coprime question on p.~374. Section~\ref{sec:bach-followup} describes the separate ERH argument and the evidence for the extremal modulus. The modulus-three example establishes the lower bound $c_*=2/(\log 3)^2$. If the proposed universal weak inequality holds at this coefficient, it is optimal for the weak formulation and is the infimum of admissible coefficients for the strict formulation.}
+\paragraph{Mathematical antecedents and the application to primality.}
 Bach's 1990 result distinguishes a prime outside a subgroup with coefficient 2 when nonunits are admissible and coefficient 3 when the prime must be coprime to the modulus. Lamzouri, Li and Soundararajan, Theorem~1.1(1) \cite{lls-paper}, under GRH give a coprime prime for $q\ge3000$ with bound $(\log q+B(q))^2$, where $B(q)$ depends on the factorization of $q$. These statements have different domains or bounds from the unit-only all-moduli conclusion considered here. For a coprime prime outside a subgroup, its canonical residue gives a unit witness at most as large. Conversely a positive representative outside the subgroup has a prime factor outside it, since each factor is a unit and the subgroup is closed under products. Thus the prime requirement alone does not settle priority. The pinned public LLS development already states the all-moduli conditional result as \code{LLS.bach2_of_GRH}, and lists its own provider application. Our contribution here is the replacement of the fifteen native certificates and verification of the resulting composition. Priority in the journal literature for the exact uniform coefficient is a separate historical question.
 
 We checked the witness conversion independently in Mathlib. For every nonzero natural modulus, every subgroup of its units and every natural cutoff $K$, a unit outside the subgroup with least representative at most $K$ exists if and only if a coprime prime at most $K$ represents a unit outside it. The forward proof factors the positive representative. Closure under multiplication forces at least one prime factor outside, and coprimality passes to that factor. In the reverse direction reduction modulo $q$ can only decrease the representative. Stock Lean and con-ron (\code{--verified}) accepted the same 27,512,495-byte export under the three standard axioms. Con-ron counted 6,534 declarations. Thus the coprime prime and unit formulations admit exactly the same cutoffs. Bounds admitting nonunits still have a different witness domain, as the example modulo eight illustrates.
@@ -191,6 +264,65 @@ We checked the witness conversion independently in Mathlib. For every nonzero na
 \src{\hypertarget{ev-start-1}{}\evlink{https://arxiv.org/abs/1309.3595v3}{Lamzouri, Li and Soundararajan, Theorem 1.1}; \evlink{https://github.com/senamakel/lls-grh/blob/649ccd812871bba1c41e7a9783ac267d4bdce574/LLS/Bach2/Main2.lean}{pinned upstream statement}.\hypertarget{ev-end-1}{}}
 
 The relation to the published estimate is explicit. For $q\ge3000$ and $B(q)\ge0$, its right-hand side is at most $2(\log q)^2$ exactly when $B(q)\le(\sqrt{2}-1)\log q$. Thus Theorem~1.1(1) suffices at every modulus satisfying this inequality. It leaves a specific question about effective uniform coverage and about small moduli. The finite certificates settle the range specified in our proof using the upstream analytic reduction. The scope of finite coverage comes from the full certificate schedule below $2^{2500}$ (Chapter~\ref{ch:join}), independently of the small-modulus examples. These certificates do not establish historical priority for the bound.
+
+\paragraph{Related Lean formalizations and the scope of the contribution.}
+The development \code{amrehan/grh-miller}, at the revision dated 23 November
+2026 (UTC), provides a closely related but different route
+\cite{amrehan-miller}. Its coefficient-2 theorem is Bach's Theorem~2 in
+character form: if a nontrivial Dirichlet character is one on every positive
+integer below $x$, then $x<2(\log m)^2$. A character may vanish on a nonunit,
+so the resulting witness need not be coprime to a composite modulus. The
+same project supplies a coefficient-2 strong Miller witness theorem and
+all-input correctness of its executable \code{millerPrime}. Its separate
+all-moduli unit-subgroup result has the weaker bound
+$270(\log q+1)^2$. For prime moduli, the character-form bound has also been
+used to prove a coefficient-2 small-unit generation result in
+\code{RiskAverseTech/assuming-rh} \cite{assuming-rh}. Neither a nonunit-
+admitting witness theorem nor a prime-modulus restriction is the same as
+the all-positive-moduli unit-subgroup statement considered here.
+
+The executable in \code{grh-miller} uses the conservative integer endpoint
+\[
+  2\left(\left\lfloor\frac{7b}{10}\right\rfloor+1\right)^2,
+  \qquad b=\lfloor\log_2 n\rfloor+1\quad(n\ge1),
+\]
+proved to dominate $2(\log n)^2$. It uses \code{Nat.minFac} when $n$ does
+not exceed this cutoff. Our reference instead certifies the exact floor
+$\lfloor2(\log n)^2\rfloor$ and proves termination of the rational refinement.
+Both are sufficient-schedule approaches, with different arithmetic
+contracts; neither establishes that every tested base is indispensable.
+The \code{grh-miller} documentation reports the three standard axioms and
+module replay for its own development, while explicitly relying on cached
+objects for the inherited analytic proof. We inspected the pinned sources
+and stated trust boundary; we did not independently rebuild that project.
+
+Diana Sulmone's \code{grh-lean-bach-bridge} is especially close to our finite
+certificate strategy \cite{sulmone-bridge,sulmone-notes}. It reports a
+unit-subgroup bound at $21/5$ for every positive modulus, a corresponding
+Miller witness theorem, and a correct Miller-type test on odd inputs
+$n>1$, with the three standard axioms. Its bridge replaces the eight
+native computations of the earlier \code{ankeny-grh} route using certificates
+for individual moduli below $2^{17}$. The pinned report explicitly identifies
+the distinct fifteen-chunk LLS coefficient-2 interval proof as a remaining
+challenge for that approach: its per-modulus certificates do not cover the
+range extending to $2^{2500}$. The present investigation addresses precisely
+that pinned finite reduction. Separately, an independent replay attempt of
+\code{lls-grh} at \code{649ccd812871}, submitted 30 November 2026, reports
+unavailable pinned Ankeny and Miller repositories and no completed build
+\cite{iis-lls}. We recovered the exact dependency revisions and constructed a separate
+completed certificate path, as documented in this manuscript; we did not
+rerun that external attempt. A failed external build is evidence of
+that attempt's disposition, not a proof that no other implementation exists.
+
+Other Lean developments, including \code{mizar/PseudoPrimeLean}, address
+strong Miller--Rabin witnesses and sharper prime-base criteria conditional
+on GRH \cite{pseudoprime-lean}. Thus neither formal Miller testing nor the
+method of kernel-checking externally generated certificates is claimed as
+new in itself. The distinctive scope of FM-06 is the replacement of all
+fifteen specific LLS native-computation dependencies, its terminating
+exact-cutoff arithmetic, and its integrated proof and verification record.
+The comparison of these public sources is a statement- and source-level
+literature review, not an independent verification of the external projects.
 
 \subsection{The premise supplied by the provider}\label{case:1}
 Let $N$ be a positive integer, $\chi$ a complex Dirichlet character modulo $N$, and $s$ a complex number. Write $P$ for the following proposition, using the $L$-function and principal character of the pinned formal library:
@@ -1134,6 +1266,10 @@ The all-input Lean adapter's export comprised 28,573 declarations and passed bot
 Chapters~\ref{ch:executable-miller}--\ref{ch:unlimited-cutoff} follow the executable interface from a bounded precision budget to a terminating exact reference.
 
 \chapter{Finding what the provider theorem uses}\label{ch:provider}
+Chapters~\ref{ch:provider}--\ref{ch:standard} trace the larger community-port
+route and the verification methods developed along it. The completed joint
+proof uses Sernau's shorter development in Section~\ref{sec:short-provider}.
+
 A natural first move is to open the source of the public theorem. That move succeeds and still leaves two sizable experiments. The compiler must load the imported environment to elaborate the declaration. The exporter must serialize the dependencies actually used by the proof term. An import and a term reference are different edges in different graphs. The former explains why a small wrapper reaches many files. The latter explains why a proof checker can in principle inspect less than the full import graph. Neither graph alone determines the mathematical meaning of the target.
 \begin{table}[htbp]\centering\small
 \begin{tabularx}{\linewidth}{@{}lXX@{}}\toprule
@@ -1730,7 +1866,7 @@ The joint export contained 23 theorem records and two definitions of proposition
 On the joint run the exporter recorded the largest peak resident set of any measured stage, 10.30 GiB. The two checker processes used approximately 3.53 and 5.54 GiB respectively. The largest sampled increase in working disk was 14.78 GiB and the largest readable sample contained 12 descriptors, against a per-process soft limit of 65,536. Some descriptor observations were denied. These are measurements of specific processes and sampling intervals. A machine-sizing claim for Chapter~\ref{ch:limits} must also account for the import environment when Lean opens the \emph{actual} nonvanishing theorem. Its 149,395 project-module closure was over fifty times the 2,795-module union in this experiment. The joint stream gives a positive control for the procedure, but its root inventory does not contain the full nonvanishing declaration.
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=.96\linewidth,height=.46\textheight,keepaspectratio]{figures/linux-cohort.pdf}
+\includegraphics[width=.96\linewidth,height=.46\textheight,keepaspectratio]{linux-cohort.pdf}
 \caption{Elapsed wall time and resident memory, one observation per Linux configuration. The joint stream (2,417,874,346 bytes) is 73.1\% smaller than the sum of eleven earlier inputs (9,003,860,222 bytes). Dependencies overlap and the earlier selections repeat a pilot root. Peak process RSS and sampled resource maxima are identified separately in the run records.}\label{fig:linux-cohort}
 \end{figure}
 \src{\hypertarget{ev-start-94}{}\evlink{https://github.com/nousentllc/riemann-hypothesis/blob/e6e55f29e46ad42bc6a61d632184b71f22ecfc92/research/uriel/experiments/fm06-dirichlet-grh/linux-bounded-results/joint-25/comparison.json}{Joint-25 measurement and coverage record}.\hypertarget{ev-end-94}{}}
@@ -1939,7 +2075,7 @@ Compressed output only & 31.06 & 11.448 & Export, timed out\\
 There is a practical consequence for interpreting all four experiments together. The earlier two failures identify constraints that a subsequent machine must address: sufficient mappings for the importer and working space for both the expanded objects and the export. The compressed trials add a lower bound on the observable output size and demonstrate a runner time boundary. They do not give a provider-specific upper bound on memory, minutes to completion, or disk requirements. The precise distinction also protects the mathematical result. Lean's report of the type and axiom set is reproducible across the three successful reads. The full provider subsequently received a proof-only con-ron verdict in Chapter~\ref{ch:iowa}.
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=.96\linewidth,height=.46\textheight,keepaspectratio]{figures/export-growth.pdf}
+\includegraphics[width=.96\linewidth,height=.46\textheight,keepaspectratio]{export-growth.pdf}
 \caption{Full-provider output only. The ordinary volume ran out of disk, and the whole-volume and output-only compression jobs reached their time limits. The 2.422 GB prefix in the ordinary run is distinct from the completed 2,417,874,346-byte export of 25 selected names in Chapter~\ref{ch:linux}.}\label{fig:export-growth}
 \end{figure}
 \chapter{What the bounded replays established}\label{ch:synthesis}
@@ -2238,7 +2374,7 @@ At 06:36:51 UTC, after the swap reserve was enabled and before the full checker 
 
 At 06:41:35 UTC the operator ran two sequential positive controls on the deployed Linux executable during the archive transfer. Both read the same 27-line, 1,535-byte fixture and both returned zero. With allocator diagnostics enabled, the untouched option reported 10,000 and the explicit setting reported 1,000,000. This directly establishes that this Linux build honored the option for the fixture. The separate launch receipt identifies the configuration whenever the full-provider checker starts. The two fixture runs do not estimate the effect on its runtime.
 
-\section{Lifecycle and evidence cutoff} Independent inventory reads at 2026-12-04T07:34:11.419Z for the VM and 2026-12-04T07:34:05.998Z for the disk found zero matching resources. The retained source fingerprints bind the separate reads to the exact instance and boot disk from this experiment. Inventory times identify when absence was observed. The matching operation started at 2026-12-04T07:31:12Z and reached DONE at 2026-12-04T07:31:24Z. Google Cloud identified this as a system-initiated Spot preemption. The provider began reclaiming the VM 62.640 seconds after the last saved wrapper sample and completed the operation 74.640 seconds after that sample. The surviving checker output files each have zero bytes. No child exit status was available. The interval identifies the loss of the observation platform. The exact process termination time is unknown. The snapshot inventory also recorded no matching resource at 2026-12-04T07:34:11.419Z. The original compressed upload lasted 2,559.565 seconds. Transfer, input preparation and post-launch checking occupied different portions of the guest's observed lifetime.
+\section{Lifecycle and evidence cutoff} Separate inventory reads found zero matching resources. The VM read was at \code{2026-12-04T07:34:11.419Z}. The disk read was at \code{2026-12-04T07:34:05.998Z}. The retained source fingerprints bind the separate reads to the exact instance and boot disk from this experiment. Inventory times identify when absence was observed. The matching operation started at 2026-12-04T07:31:12Z and reached DONE at 2026-12-04T07:31:24Z. Google Cloud identified this as a system-initiated Spot preemption. The provider began reclaiming the VM 62.640 seconds after the last saved wrapper sample and completed the operation 74.640 seconds after that sample. The surviving checker output files each have zero bytes. No child exit status was available. The interval identifies the loss of the observation platform. The exact process termination time is unknown. The snapshot inventory also recorded no matching resource at 2026-12-04T07:34:11.419Z. The original compressed upload lasted 2,559.565 seconds. Transfer, input preparation and post-launch checking occupied different portions of the guest's observed lifetime.
 
 \section{Observed execution and resource use}
 
@@ -2281,7 +2417,7 @@ Cumulative CPU is a way to align observations across the two runs. A shared amou
 
 The saved observations establish how far the experiment proceeded in elapsed time and consumed CPU. The program supplies no declaration-level completion counter on this path. A resource or observation boundary cannot be converted into an additional kernel judgment about the theorem. Zero observed page-ins and page-outs during early replay place no bound on the memory needed later. In particular the process ended before the prespecified historical CPU threshold, leaving both planned comparisons unavailable. The independent source-built verdict on the original bytes remains available.
 
-\begin{figure}[htbp]\centering\includegraphics[width=.98\linewidth]{figures/solo-resources.pdf}\caption{Resource measurements during the solo stock replay. Resident memory and process swap describe the checker. Available memory is a host-wide estimate. The lower panel gives the change in cumulative process CPU seconds per elapsed second between successive observations. The horizontal axis uses the wrapper's monotonic clock from checker launch. The curves end with the last saved progress observation.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=.98\linewidth]{solo-resources.pdf}\caption{Resource measurements during the solo stock replay. Resident memory and process swap describe the checker. Available memory is a host-wide estimate. The lower panel gives the change in cumulative process CPU seconds per elapsed second between successive observations. The horizontal axis uses the wrapper's monotonic clock from checker launch. The curves end with the last saved progress observation.}\end{figure}
 
 A fall in measured CPU time per elapsed second may reflect resource waiting or scheduling. Separating those causes requires independent pressure or I/O observations. Resident memory, process swap and host available memory come from different accounting interfaces. They do not form a partition of the guest's memory.
 
@@ -2444,7 +2580,7 @@ We also tested whether earlier background reclamation would leave more CPU time 
 
 The last sampled open proof descriptor stood at 62,046,662,656 bytes, 99.892 percent of the file, at 2026-12-05 02:43:17 UTC. The subsequent observations found no open descriptor for that inode. The sample interval does not establish an exact end-of-file time or a fraction of proof declarations checked.
 
-\begin{figure}[htbp]\centering\includegraphics[width=.94\linewidth]{figures/application-resources.pdf}\caption{Stock Lean checking the separate Bach and Miller export. The upper panel shows worker and host memory. The lower panel shows the uncompressed size of pages held by the compressed swap device, the physical memory occupied by that device, and swap use on disk. Host totals include the historical comparison until its recorded retirement.}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=.94\linewidth]{application-resources.pdf}\caption{Stock Lean checking the separate Bach and Miller export. The upper panel shows worker and host memory. The lower panel shows the uncompressed size of pages held by the compressed swap device, the physical memory occupied by that device, and swap use on disk. Host totals include the historical comparison until its recorded retirement.}\end{figure}
 
 The last reading in the regular process-memory series showed the stock checker at 2026-12-05 08:29:20 UTC, with 161.66 GiB resident and 182.44 GiB reported as swapped. These logical figures overlap with host compressed-memory statistics and should not be added to host RAM.
 
@@ -2519,7 +2655,7 @@ Bundled & 199,751,897 & 160.6 & 62.1 & 0.39\\
 The two complete streams were byte-identical by SHA-256. Stock Lean accepted both. The bundled-to-standalone RSS ratio was 1.011. The two streams each contained 3,751,244 newline-delimited records, and the metadata and remaining records matched separately. On this root, switching exporter implementations while holding the compiled input fixed supplied the stock kernel with precisely the same proof. Differences between these two checks therefore cannot be attributed to different serialized expression sharing. This single pair used sequential fresh checker processes on a shared Mac, standalone first. Order, host activity and the single selected root limit comparisons of time and RSS. The receipts record each program identity and bind each verdict to its exact stream. A full-proof memory forecast remains open.
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=.95\linewidth]{figures/on-demand-resources.pdf}
+\includegraphics[width=.95\linewidth]{on-demand-resources.pdf}
 \caption{The upper panel records the operating system's proof-file offset. The lower panel records resident and swapped process memory and host memory available. A plateau in the upper panel can accompany continued kernel work. The time coordinate starts when the stock checker process launched.}\end{figure}
 \section{When did the Iowa resident set begin to grow?}\label{sec:cpu-growth}
 The recorded time series suggest a repeatable transition after the initial parse. We aligned two on-demand stock Lean runs at process launch: the Dirichlet provider alone (312 observations), and the discharged Bach--Miller pair (354 observations with a recorded resident set for the target process). The elapsed clock is wall time. The resident set measures memory present in RAM. Once compression or paging begins, it can fall even as a process retains additional allocated memory.
@@ -2867,12 +3003,21 @@ We built a diagnostic driver from the pinned \code{Lean/Replay.lean} and \code{L
 We therefore sought two synchronized observations: the process footprint and the last declaration group that entered the kernel. The earlier uninstrumented change points suggested where to look in those executions. Flushing an event for every call perturbs elapsed and process CPU time, so recognition of the same numerical CPU coordinate is a weak test. We used the observed event boundary on the instrumented run itself.
 
 \section{Locating the accelerated growth during provider replay}\label{sec:logged-provider}
+The general problem of scalable Lean verification predates these
+experiments. The discussion of parallel fresh replay in Lean issue
+\#14450 and the AXLE infrastructure describe replay and scalable
+verification in other settings \cite{lean-replay-rfc,axle}. The experiment
+here concerns the measured behavior of one particular full provider
+export, with declaration-boundary observations joined to process-memory
+samples. It does not claim novelty for the kernel's declaration-addition
+operation or for instrumented verification in general.
+
 The logging replay used the preserved 61,614,167,571-byte provider export, one instrumented checker on an Iowa machine provisioned with 128 GiB, the pinned Lean 4.36.0 kernel, and the allocator setting \code{MIMALLOC_GENERIC_COLLECT=1000000}. Swap was disabled. The driver flushed an entry immediately before each \code{addDeclCore} call and a return after it completed. An independent sampler recorded process CPU time, resident bytes and the cumulative count of major page faults. It read the length of the event log on both sides of each process measurement. Equal lengths associate a measurement with a single flushed event position. A change of length during a sample leaves the operation boundary ambiguous.
 
 Parsing reached 82.65 GiB early in the run. From 4,000 process CPU seconds to the first in-call sample, median RSS was 66.56 GiB across 1,847 observations. A high-water mark on its own could have assigned the parsing transient to a theorem. Figure~\ref{fig:paired-trace} instead aligns the process measurements with the history of entered groups. At the last observed event, 304,622 groups had returned and a single group had entered without a return. That group contained one declaration, \code{GlobalTheory.CompanionTheory.SegFine2.not_isSubquotient_dec}. In its source the suffix refers to the descending order of the segment. The name identifies the mathematical declaration being added. It conveys no direct information about memory allocation.
 
 \begin{figure}[htbp]\centering
-\includegraphics[width=.92\linewidth,height=.43\textheight,keepaspectratio]{figures/two-observers.png}
+\includegraphics[width=.92\linewidth,height=.43\textheight,keepaspectratio]{two-observers.png}
 \caption{Two observers on the instrumented provider run. The upper panel follows resident memory. The lower panel follows the number of groups entered on the same process CPU axis. The dotted line marks parse completion. Shading marks the interval with an open call and a constant group count. The byte-position test in Table~\ref{tab:call-offsets} distinguishes a genuinely open call from sparse sampling of a large sequence of calls.}\label{fig:paired-trace}
 \end{figure}
 
@@ -3526,6 +3671,10 @@ FM06.ShortProvider.miller :
 \end{minipage}
 \end{quote}
 
+The correctness theorem applies the discharged Bach bound directly;
+the discharged Miller witness theorem is also present as a separate
+application root.
+
 The result supplies a single independently replayed artifact for all three application theorems. The earlier Iowa artifacts answer a different reproducibility question about the original community-port closure. Their resource interruptions still inform the analysis of that export. The new measurement changes the provider, Lean and Mathlib versions, and proof closure. The observed resource difference therefore does not isolate the effect of one change.
 
 \paragraph{Comparing the Bach and Miller challenges across toolchains.}
@@ -3538,7 +3687,7 @@ The memory figures in Figure~\ref{fig:short-provider-routes} for Sutherland's re
 \src{The \hyperref[app:short-provider-evidence]{reproducibility manifest} identifies the joint root audit, Lean types, checker outputs, and exact input hashes in the manuscript's ZIP.}
 
 \begin{figure}[!htbp]\centering
-\includegraphics[width=\linewidth]{figures/FM06-Proof-Routes-v6.pdf}
+\includegraphics[width=\linewidth]{FM06-Proof-Routes-v6.pdf}
 \caption{Sernau's analytic proof and the FM-06 certificate-and-reduction route meet at the nonvanishing premise. The measured checker rows identify their respective proof streams.}
 \label{fig:short-provider-routes}
 \end{figure}
@@ -3814,10 +3963,11 @@ new verdicts for the historical community-port artifacts.
 
 An explicit witness theorem becomes an executable primality criterion only
 when its arithmetic interpretation is established. The real bound
-$2(\log n)^2$ determines an inclusive integer endpoint. The program must
-supply that endpoint correctly, implement the strong-witness predicate,
-and handle the exceptional natural-number inputs outside the odd-composite
-formulation.
+$2(\log n)^2$ gives a sufficient inclusive integer endpoint. The exact
+reference must realize its integer floor, implement the strong-witness
+predicate, and handle exceptional inputs outside the odd-composite
+formulation. A separately justified conservative upper schedule also
+suffices for correctness; exactness is a stronger arithmetic contract.
 
 For odd $n>1$, write $n-1=2^s d$ with $d$ odd. The repeated-squaring
 development in Chapter~\ref{ch:executable-miller} establishes equivalence
@@ -3896,6 +4046,19 @@ $4.08$. The analytic reduction still awaits independent specialist review
 and formalization. The sharper coefficient is therefore not a conclusion
 of the integrated Lean proof \cite{bach,lls-paper}.
 
+Parallel work addresses the same sharp-coefficient question. The pinned
+report by Turaq Rayn-McLean, \code{bach-sharp-stepA}, builds on the
+partial sharp-bound development in \code{senamakel/conjectures-lean}
+\cite{bach-sharp-stepa}. It reports a conditional proof for all
+$q\ge16{,}699{,}000{,}000{,}000$, with additional native-computation axioms
+in the finite portion, and leaves the interval from $2^{17}$ up to that
+threshold as a separate obligation. Its method extends the interval checker
+by varying its prime cutoff. Our companion investigates an explicit-formula
+route with certified interval margins and a different finite sweep.
+We do not claim priority for posing the sharp-constant question, or treat
+the reported partial formalization as a completed all-moduli standard-axiom
+proof. We inspected the report rather than replaying its Lean development.
+
 For a modulus $n$ with nontrivial unit group, write $G(n)$ for the
 least cutoff $y$ at which the primes $p\le y$ with $p\nmid n$ generate
 $(\mathbb Z/n\mathbb Z)^\times$ \cite{bh93}. Allowing all coprime integers
@@ -3917,8 +4080,13 @@ exhaustive record coverage beyond the sweep limit.
 \section{Scientific conclusions and remaining questions}
 
 The investigation establishes a complete formal path from Dirichlet
-nonvanishing to the correctness of a terminating deterministic primality
-reference. The finite construction demonstrates how large computational
+nonvanishing to the correctness of the FM-06 terminating deterministic
+primality reference. The contribution concerns this certified reduction,
+its exact-cutoff arithmetic, and their integrated verification, rather
+than priority for verified Miller testing. The parallel Lean developments
+discussed in Chapter~\ref{ch:identity} differ in witness domain, coefficient,
+finite certification, or cutoff contract. The finite construction
+demonstrates how large computational
 obligations can enter formal mathematics through explicit certificates and
 soundness arguments, while preserving the original mathematical targets and
 removing their additional native-computation axioms. The executable arithmetic
@@ -4261,13 +4429,34 @@ checker receipts. Git revision
 Encyclopedia of Mathematics. \emph{Lindemann theorem}.
 \url{https://encyclopediaofmath.org/wiki/Lindemann_theorem}
 \bibitem{mathlib-lindemann}
-The Mathlib Community. \emph{Mathlib.NumberTheory.Transcendental.Lindemann.AnalyticalPart},
+The Mathlib Community. \code{Mathlib.NumberTheory.Transcendental.Lindemann.AnalyticalPart},
 \code{LindemannWeierstrass.exp_polynomial_approx}.
 \href{https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/NumberTheory/Transcendental/Lindemann/AnalyticalPart.lean}{Lean 4.36 pin} and
 \href{https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/Transcendental/Lindemann/AnalyticalPart.lean}{Lean 4.35 pin}.
+
+\bibitem{amrehan-miller} amrehan (2026, November 23 UTC). \emph{Deterministic Miller Primality Test from GRH (Lean 4)}. Git revision \code{e3e573a104d39b2f211a68dd5f1b64829942fa6b}. \url{https://github.com/amrehan/grh-miller/tree/e3e573a104d39b2f211a68dd5f1b64829942fa6b}.
+\bibitem{assuming-rh} RiskAverseTech (2026, November 25). \emph{Assuming RH: SmallGenerators.lean}. Git revision \code{839d1d1e2876f7246e78d85b704a443f485708c6}. \url{https://github.com/RiskAverseTech/assuming-rh/blob/839d1d1e2876f7246e78d85b704a443f485708c6/lean/SmallGenerators.lean}.
+\bibitem{sulmone-bridge} Sulmone, D. (2026, November 29 UTC). \emph{grh-lean-bach-bridge: an Ankeny-type subgroup bound with constant 21/5, Miller witnesses and a Miller-type primality test}. Pinned report revision \code{a22563e63fed56397881bb3e33e18603b9e0b2a8}. \url{https://github.com/sulmone/ai-research-gpl/tree/a22563e63fed56397881bb3e33e18603b9e0b2a8/grh-lean-bach-bridge}.
+\bibitem{sulmone-notes} Sulmone, D. (2026). \emph{Research notes on two public claims from late 2026}. Accessed 7 December 2026. \url{https://sulmone.com/}.
+\bibitem{iis-lls} WFTGF2024 (2026, November 30). \emph{Independent Lean 4 replay of lls-grh @ 649ccd812871 blocked: pinned deps miller-grh and ankeny-grh no longer exist}. Is It Solved?, iis:2611.00554. \url{https://isitsolved.com/journal/2611.00554/independent-lean-4-replay-of-lls-grh-649ccd812871-blocked}.
+\bibitem{pseudoprime-lean} mizar (2026, November 7). \emph{PseudoPrimeLean: formalization of pseudoprime and primality testing}. README revision \code{910a9afa22d491cc65a6f8b6c7f5428fa21c207e}. \url{https://github.com/mizar/PseudoPrimeLean/tree/910a9afa22d491cc65a6f8b6c7f5428fa21c207e}.
+\bibitem{bach-sharp-stepa} Rayn-McLean, T. (2026). \emph{bach-sharp-stepA}. Report revision \code{294e3d3431d8e14102b00c0f7dabf9b764326350}, 2 December 2026; initial report 28 November 2026. \url{https://github.com/HaveMindHive/bach-sharp-stepA/tree/294e3d3431d8e14102b00c0f7dabf9b764326350}. DOI \url{https://doi.org/10.5281/zenodo.24614715}.
+\bibitem{lean-replay-rfc} jasisz (2026, July 19). \emph{RFC: parallel --fresh replay in leanchecker}. Lean 4 issue \#14450. \url{https://github.com/leanprover/lean4/issues/14450}.
+\bibitem{axle} Xin, J., Schneidman, A., Cummins, C., Ram, K., Ganesh, S., and Limperg, J. (2026). \emph{AXLE: A Cloud Infrastructure for Lean 4 Theorem Proving Utilities}. arXiv:2606.26442. \url{https://arxiv.org/abs/2606.26442v1}.
 \end{thebibliography}
 \chapter{Human--AI Collaboration and Author Responsibility}\label{app:author-roles}
-Justin Candler directed the study and worked with Uriel on its design and implementation. He supplied the research repository,\footnote{I thank Cinna Davis for drawing my attention to the repository that prompted this study.} supporting papers and additional context that informed the design and interpretation of the experiments. He brought the low-modulus certificate and subsequent technical reviews into the investigation. He selected the finite schedules and the questions to put to independent checkers.
+Justin Candler conceived and directed FM-06 and co-designed and implemented
+its experiments with Uriel. Their method combines AI-assisted mathematical
+exploration, proof construction, and code generation with independent
+checker implementations and reproducible computational controls.
+
+Identified proof-bearing Lean declarations, axiom inventories, and two
+checker implementations support the principal formal results. The systems
+findings draw on recorded measurements and controls. Candler retains
+responsibility for research direction, experimental design, interpretation,
+contributor attribution, final claims, and release.
+
+Candler supplied the research repository,\footnote{I thank Cinna Davis for drawing my attention to the repository that prompted this study.} supporting papers and additional context that informed the design and interpretation of the experiments. He brought the low-modulus certificate and subsequent technical reviews into the investigation. He selected the finite schedules and the questions to put to independent checkers.
 
 Candler funded the Iowa virtual-machine experiments. He and Uriel worked together to set up the cloud account, configure the experiments and carry out the replays. When stock Lean began paging heavily, Candler chose to preserve the measurements and redirect the remaining machine time to the Bach and Miller proofs. He also set the spending limits and decided which findings and revisions to carry into the paper.
 
@@ -4279,11 +4468,25 @@ Anthropic's Claude supplied the low-range certificate in Chapter~\ref{ch:finite}
 
 Claude proposed recording the declaration active during the memory rise and reviewed the numerical relationships and presentation of the resulting companion study. Using Codex, we joined the event offsets to the resource samples, repeated the fit under different sampling intervals, and checked the two terminal conditional receipts against the preserved exports. The lifting examples were checked by finite enumeration with independent quadratic-character tests. These comparisons and their inputs are identified in the reproduction appendix.
 
+Gemini identified parallel Lean developments. ChatGPT and Codex checked
+their pinned witness statements, cutoff definitions, and reported replay
+scope. The review record identifies Gemini by service only.
+
 At Candler's request, DeepSeek conducted several rounds of adversarial manuscript review (red teaming). It questioned whether the reported block counts followed from the stated schedule and whether the abstract distinguished a mathematical inference from a verdict on a single proof file. Through Codex we recomputed the block counts from the pinned recurrence and checked the archived axiom lists for each theorem. The revised schedule table gives both the precision and width parameters. The earlier revision distinguished the modular mathematical inference from
 the absence of a kernel verdict on the historical linked candidate. The
 present abstract leads with the subsequently completed integrated proof in
 Section~\ref{sec:short-provider}, while preserving the earlier review and
 resource-limited replay as part of the experimental record. The review record identifies DeepSeek by service name only.
 
-Stock Lean and verified con-ron supplied the kernel verdicts. The repository preserves their receipts and the pinned inputs. Tables~\ref{tab:six-routing}, \ref{tab:odd-cutoff} and~\ref{tab:installed-modules} identify the fallback, cutoff and module records. Candler directed the investigation of the shorter provider, the consolidated release, and the comparison figure. Through Uriel, Codex backported the consumer, rebuilt both pinned source trees and ran both checkers on the combined export. Section~\ref{sec:short-provider} and the linked receipts record those results. At Candler's request, ChatGPT drafted an editorial consolidation of the conclusion. Codex compared the revised account against the pinned theorem readbacks and checker receipts and checked the rebuilt manuscript. A subsequent ChatGPT referee assessment prompted the addition of the exact Lean declarations and the qualifications on the proposed sharp coefficient and the cutoff guarantee. The review record does not identify the ChatGPT model. Justin Candler retains responsibility for contributor attribution, interpretation, the final claims, and release.
+Candler directed the shorter-provider investigation, consolidated release,
+and comparison figure. Through Uriel, Codex backported the consumer,
+rebuilt both pinned source trees, and ran stock Lean and verified con-ron
+on the combined export. Section~\ref{sec:short-provider} links the inputs and
+verdicts. Tables~\ref{tab:six-routing}, \ref{tab:odd-cutoff} and
+\ref{tab:installed-modules} identify the fallback, cutoff, and module records.
+
+At Candler's request, ChatGPT drafted the conclusion and suggested edits to
+the theorem names, sharp-coefficient claim, and cutoff guarantee. Codex
+checked the edits against the pinned records and rebuilt the paper.
+The review record gives ChatGPT's service name.
 \end{document}
