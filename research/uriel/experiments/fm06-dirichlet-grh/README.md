@@ -6,7 +6,7 @@ How can Dirichlet nonvanishing be used to obtain explicit bounds on witnesses ou
 
 ## The Finite Proof and the Open Premise
 
-**Current manuscript · v5 · 174 pages · 6 December 2026**
+**Current manuscript · v5 · 176 pages · 7 December 2026**
 
 [Read the paper (PDF)](reports/connected-edition-evidence-linked/The-Finite-Proof-and-the-Open-Premise-v5.pdf) · [LaTeX source](reports/connected-edition-evidence-linked/The-Finite-Proof-and-the-Open-Premise-v5.tex) · [Reproducibility package](reports/connected-edition-evidence-linked/The-Finite-Proof-and-the-Open-Premise-v5.zip) · [Proof-route diagram](reports/connected-edition-evidence-linked/FM06-Proof-Routes-v5.pdf)
 
@@ -35,8 +35,9 @@ The earlier community-port runs and linked candidate are documented in Chapters 
 | Resource | Description |
 | --- | --- |
 | [Reports](reports/README.md) | Current paper, companion studies and previous editions |
+| [Post-Sernau Dirichlet GRH](reports/supplements/post-sernau-dirichlet-grh/) | Supplemental analytic investigation at modulus three |
 | [Research records](records/README.md) | Finite certificates, subgroup calculations and proof experiments, organized by topic |
 | [Reproduce the results](reproduction/README.md) | Source pins, replay commands and checker results |
-| [Shorter Dirichlet proof](SHORT-GRH-ASSESSMENT.md) | Completed joint replay using Lars Sernau's development |
+| [Shorter Dirichlet proof](SHORT-GRH-ASSESSMENT.md) | Completed joint replay using Luke Sernau's development |
 
 This work builds on Levent Alpöge's Dirichlet nonvanishing development and its community port, the LLS, Ankeny and Miller reductions, and Andrew Sutherland's independent verification work. Cinna Davis shared the repository lead that initiated this study. The manuscript documents the human–AI collaboration and research contributions.

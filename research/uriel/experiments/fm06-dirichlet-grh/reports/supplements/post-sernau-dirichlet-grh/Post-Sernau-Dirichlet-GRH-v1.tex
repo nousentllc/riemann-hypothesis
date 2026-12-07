@@ -1,0 +1,1456 @@
+\documentclass[11pt,letterpaper,oneside,openany]{report}
+\pdfvariable suppressoptionalinfo 512 % Suppress path-dependent PDF trailer ID.
+\usepackage[margin=1.03in,headheight=15pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[round,authoryear]{natbib}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\definecolor{NousBlue}{HTML}{17486C}
+\hypersetup{colorlinks=true,allcolors=NousBlue,
+  pdftitle={Post-Sernau Dirichlet GRH: A Signed Prime-Pair Route at Modulus Three},
+  pdfauthor={Justin Candler},
+  pdfsubject={Research whitepaper v1, analytic derivations and reproducibility}}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{obligation}[theorem]{Proof obligation}
+\crefname{obligation}{proof obligation}{proof obligations}
+\Crefname{obligation}{Proof obligation}{Proof obligations}
+\newcommand{\Repart}{\operatorname{Re}}
+\newcommand{\e}[1]{\mathrm e^{2\pi i #1}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\chithree}{\chi_3}
+\newcommand{\Eodd}{E_{\mathrm{odd}}}
+\newcommand{\Ctwo}{C_2}
+\newcommand{\normlog}[1]{\left\|#1\right\|_{L^2([X,2X],\,dx/x^2)}}
+\allowdisplaybreaks[2]
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{.65in}
+{\Huge\bfseries Post-Sernau Dirichlet GRH\par}
+\vspace{.7em}
+{\Large A Signed Prime-Pair Route at Modulus Three\par}
+\vspace{1em}
+\includegraphics[height=2.35in,width=.66\textwidth,keepaspectratio]{Nous-Black.png}\par
+\vspace{1.3em}
+{\Large Justin Candler\par}
+\vspace{.4em}
+{\large Independent researcher, Nous Enterprises LLC\par}
+\vspace{1.35em}
+{\large Research whitepaper \textbullet\ v1\par}
+\vspace{.4em}
+7 December 2026\par
+\vfill
+{\small Analytic derivations, finite controls, and a roadmap for Lean formalization\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\chapter*{Abstract}
+A prior investigation used the shorter Lean development of Dirichlet generalized Riemann hypothesis to verify explicit Bach and Miller consequences and a terminating primality reference. This follow-on study asks whether an independent arithmetic route can establish nonvanishing for a single character, the nonprincipal character modulo three. It studies a smoothed von Mangoldt sum and its mean square against \(dx/x^2\). A subpower bound for that mean square would exclude every zero to the right of the critical line for this character. The argument computes the cancellation of the Hardy--Littlewood model terms, proves a bounded integrated contribution from actual odd gaps, and converts the surviving even-gap problem to a signed sum involving both Möbius and von Mangoldt coefficients. Exact compensation through Möbius inversion confines the difficult terms to products of two factors of size at most a constant times \(\sqrt X\) on a dyad \([X,2X]\). A Fourier mean-square estimate controls the product band through \(X^{4/5}\) and harmonics above \(X^{1/3}\) at the required scale up to powers of \(\log X\).
+
+For the remaining first harmonic, the classical Vinogradov--Korobov region gives a stretched-exponential saving in \(\log X\) for the full signed cross term. Pairs whose second factors differ by at most \(X^{1/4}\) satisfy a fixed-power bound of \(O(X^{3/4})\). For larger gaps, a power-saving error leaves a signed prime-pair sum with large, separated products. The compensation removes the zero Mellin frequency and gives a power saving in a shrinking symmetric window. Smooth outer frequency cutoffs also give a power-saving error by localizing to smaller products. On the fixed band \(3<t<4\), the lower product cutoff can be removed to arbitrary power accuracy. An isolated right edge gives a conditional lower bound for the whole fixed-band energy. Without a gap we isolate a local two-variable residue and prove a lower bound for one selected prime-zero component on the balanced scale. Controlling interference from the remaining components is open. Using the published \(7/8\) zero-free theorem as an external analytic input gives the stronger \(O_\varepsilon(X^{3/4+\varepsilon})\) first-harmonic mean square without using the full Dirichlet GRH provider. This remains above the subpower target. Numerical controls show that the signs substantially reduce the first-harmonic cross terms at the tested scales. A synthetic construction explains why congruence densities and square-root individual gap errors alone are insufficient. The analytic proofs in this whitepaper are written derivations. The finite numerical results are separate from the Lean verdicts in the prior FM-06 study. A formalization plan specifies the claims suitable for a first checked development and isolates the estimate still required. The disclosure at the end identifies the human and AI contributions.
+\clearpage
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\chapter{Research question and provenance}\label{ch:context}
+\section{Why return to the premise}
+The earlier FM-06 study started with a mathematical implication. A zero-free half-plane for Dirichlet \(L\)-functions supplies a premise for explicit subgroup and primality bounds \citep{bach,miller}. The research built and checked the consequences and ultimately combined the shorter analytic provider, the Bach and Miller applications, and a terminating primality reference in one export. The present inquiry changes the direction of work. It asks where an arithmetic proof of the zero-free premise could start and what would have to be established independently of that provider.
+
+The distinction matters for scientific attribution and for experiment design. Building, exporting and replaying an existing theorem tests a formal derivation. Finding a second mathematical proof requires a separate explanation for the cancellation that rules out zeros. Sernau's shorter development follows the argument of Alpöge and Claude and supplies a more tractable implementation of the same mathematical lineage \citep{alpoge,sernau,sutherland}. The first question in this whitepaper is small enough to state without the upstream formalization. Can the difference between prime weights in \(1\) and \(2\bmod 3\) be controlled at a scale that rules out all zeros of \(L(s,\chi_3)\) with real part above \(1/2\)?
+
+The modulus is fixed throughout. There is one nonprincipal character, its values are real, and its values on the positive integers repeat with period three. A proof for it would leave the zeta function and every other primitive conductor to be treated separately. This choice isolates the effect of the two residue signs. A hypothetical obstruction involving variations in conductor is irrelevant to this first test.
+
+\section{Earlier verified object}
+Sutherland records the shorter provider at commit \texttt{72fead102f663d5c7a407964a13dc0cf9d977207}. The exact Lean premise asserts nonvanishing of \texttt{DirichletCharacter.LFunction} for every nonzero modulus and every character when \(1/2<\Repart s\), with the principal value at \(s=1\) set aside in the statement \citep{sutherland}. The FM-06 checkpoint pairs that provider with independently specified applications \citep{candler2026}. The joint application receipt records a \(4{,}960{,}411{,}841\)-byte export and the digest
+\begin{center}\small\texttt{7449de79b0ce3d17208f8cabdf519af37e161a228c43b6fd8211480d7bab5ecc}.\end{center}
+Stock Lean and verified \texttt{con-ron} accepted the export. The latter matched the Bach bound, Miller bound and all-input primality theorem in comparison mode. The listed proof axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The \href{https://github.com/nousentllc/riemann-hypothesis/blob/d1301e54df026f4c510b647f05ef928383a49da5/records/shorter-provider-replay/verified-joint.json}{joint checker receipt} identifies the earlier proof object. The present whitepaper gives a different analytic investigation and uses its own numerical records.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{>{\raggedright\arraybackslash}p{.28\textwidth}>{\raggedright\arraybackslash}p{.63\textwidth}}
+\toprule
+Claim or artifact & Status in this study\\
+\midrule
+Earlier provider and applications & Historical dual-checker evidence at the cited Git checkpoint.\\
+Gap identities, bounded odd-gap contribution, compensated divisor sum & Analytic calculations proved below.\\
+Hardy--Littlewood model & Singular-series algebra and its asymptotics proved below. Its identification with the actual pair count at the target error scale is the unresolved step.\\
+Prime-pair and Fourier tables & Finite deterministic calculations using rounded arithmetic. Exact controls are identified separately.\\
+First harmonic from the classical zero-free region & Stretched-exponential saving for the full distinct-factor sum using the classical region \citep{khale}. Fixed-power bounds apply to nearby factors and to the terms discarded in the distant prime-pair reduction. See \cref{prop:classicalcross,prop:distantcross}.\\
+First harmonic with the \(7/8\) strip & Analytic implication of a published zero-free result, with its proof dependency stated in \cref{ch:harm}.\\
+Independent square-root mean square & Open proof obligation for the route described here.\\
+\bottomrule
+\end{tabular}
+\caption{Evidence types and the scope of the current whitepaper.}\label{tab:scope}
+\end{table}
+
+\section{Reason for the order of the investigation}
+We start from an explicit prime sum because its Mellin transform exposes the pole created by an off-line zero. We then expand its mean square to find out whether complete cancellation can already be seen from congruence classes and the Hardy--Littlewood model. Once that approach leaves a coherent residual, the von Mangoldt divisor identity brings the Möbius signs into the calculation. Exact compensation moves the remaining work into a bounded rectangle of factors. Fourier expansion of its periodic kernel identifies which product sizes and harmonics have enough spacing to prove a bound directly.
+
+The order also specifies what can be retained if the final estimate resists proof. The mean-square criterion is a precise bridge to the FM-06 interface. The gap signs and compensation identities can be formalized individually. The synthetic example identifies a class of insufficient hypotheses. The numerical records give targets for testing later changes to the calculation. Each has a scope that survives independently of a proof of nonvanishing.
+
+\chapter{The analytic target}\label{ch:mellin}
+\section{Characters, weights and normalization}
+Let \(\chithree(n)\) take the values \(0,1,-1\) in the classes \(0,1,2\bmod 3\). Let \(\chi(n)=\chithree(n)\) for odd \(n\) and \(0\) for even \(n\). The first character is primitive of conductor three. The second is induced modulo six and has values \(1,-1\) in the respective classes \(1,5\bmod 6\). For \(\Repart s>1\), their Euler products yield
+\[
+L(s,\chi)=(1+2^{-s})L(s,\chithree).
+\]
+The identity extends by analytic continuation. Every zero of the finite factor \(1+2^{-s}\) has real part zero. The two characters therefore have the same zero question in the half-plane considered here.
+
+Write \(\Lambda(p^j)=\log p\) for primes \(p\) and integers \(j\geq1\), and \(\Lambda(n)=0\) otherwise. Write \(\mu\) for the Möbius function. With \(w_x(t)=(1-t/x)_+\) for \(x>0\) and \(t\geq0\), set
+\begin{align}
+ E_3(x)&=\sum_{n\geq1}\Lambda(n)\chithree(n)w_x(n),&
+ \Eodd(x)&=\sum_{n\geq1}\Lambda(n)\chi(n)w_x(n),\label{eq:E}\\
+ I_3(X)&=\int_1^X|E_3(x)|^2\frac{dx}{x^2},&
+ I_{\rm odd}(X)&=\int_1^X|\Eodd(x)|^2\frac{dx}{x^2}.
+\end{align}
+The logs are natural. Since the cutoff is continuous and gives weight zero at the endpoint, \(n<x\) and \(n\leq x\) give the same finite sums. Pair counts throughout this paper use the lower member first. A factor of two is displayed when the square includes both orientations.
+
+The normalization can be read after \(x=\exp u\). The integrand becomes \(\lvert e^{-u/2}E_3(e^u)\rvert^2du\), so a pointwise square-root bound with a logarithmic factor would give a polynomial bound in \(\log X\). A subpower mean-square bound allows large values at some scales. This flexibility is the reason for beginning with an integral.
+
+\section{Sufficient mean square and quantitative frontier}
+\begin{proposition}\label{prop:mellin}
+Fix a nonprincipal character \(\eta\), let \(E_\eta\) be defined as in \cref{eq:E}, and suppose, with \(\theta\geq0\),
+\[
+\int_X^{2X}|E_\eta(x)|^2\frac{dx}{x^2}\ll_\varepsilon X^{\theta+\varepsilon}
+\qquad (X\geq2,\ \varepsilon>0).
+\]
+Then \(L(s,\eta)\) has no zeros for \(\Repart s>(1+\theta)/2\). In particular, a subpower bound, \(\theta=0\), excludes zeros to the right of \(1/2\).
+\end{proposition}
+\begin{proof}
+For \(\sigma=\Repart s>1\), absolute convergence of the Euler-product logarithmic derivative permits termwise integration. For \(n\geq1\),
+\[
+\int_n^\infty (1-n/x)x^{-s-1}\,dx=\frac{n^{-s}}{s(s+1)}.
+\]
+Consequently
+\begin{equation}\label{eq:bridge}
+ -\frac{L'}{L}(s,\eta)
+ =s(s+1)\int_1^\infty E_\eta(x)x^{-s-1}\,dx.
+\end{equation}
+On \(X\leq x\leq2X\), the absolute value of the integral is bounded by Cauchy--Schwarz by
+\[
+ \left(\int_X^{2X}|E_\eta(x)|^2\frac{dx}{x^2}\right)^{1/2}
+ \left(\int_X^{2X}x^{-2\sigma}\,dx\right)^{1/2}
+ \ll_\varepsilon X^{(1+\theta+\varepsilon)/2-\sigma}.
+\]
+Sum the dyadic intervals, taking \(\varepsilon\) small uniformly for each compact set in the stated half-plane. The integral is holomorphic there by local uniform convergence. The meromorphic continuation of \(L'/L\) agrees with it by uniqueness. A zero of \(L(s,\eta)\) of positive order has a pole in the logarithmic derivative, which proves the conclusion.
+\end{proof}
+
+For a principal character one first subtracts the \(x/2\) term from \(E_\eta(x)\). Its Mellin transform is \(1/(2(s-1))\). The present study avoids this extra term because both characters used here are nonprincipal. For primitive \(\chithree\), the functional equation reflects nontrivial zeros across the critical line. Establishing the right half-plane thus controls the full nontrivial strip for this character. The same functional equation cannot provide right-half-plane nonvanishing through symmetry alone \citep{davenportbook,sutherland}.
+
+\begin{obligation}\label{obl:primary}
+Prove \(I_{\rm odd}(X)\ll_\varepsilon X^\varepsilon\) for all \(X\geq2\) and every \(\varepsilon>0\) using arithmetic inputs independent of a proof of Dirichlet GRH. A dyadic version with the same quantifiers suffices.
+\end{obligation}
+A proof of this obligation is the benchmark for the whole paper. A bound of order \(X\) divided by an arbitrary power of \(\log X\) keeps \(\theta=1\) in \cref{prop:mellin}. A bound of order \(X^{1-\delta+\varepsilon}\) for the \emph{entire} mean square, with \(\delta>0\), would instead give the half-plane \(\Repart s>1-\delta/2\). Later bounds on an individual harmonic must be interpreted within that distinction.
+
+\chapter{Congruence signs and the pair-model calculation}\label{ch:gaps}
+\section{The exact gap decomposition}
+Let \(D(X)\) be the contribution from equal prime-power inputs to \(I_3(X)\), and put
+\[
+ P_h(x)=\sum_{\substack{n\leq x-h\\3\nmid n(n+h)}}
+  \Lambda(n)\Lambda(n+h)w_x(n)w_x(n+h),\qquad
+ \sigma(h)=2\one_{3\mid h}-1.
+\]
+On the surviving pairs, \(\chithree(n)\chithree(n+h)=\sigma(h)\). Hence
+\begin{equation}\label{eq:gap}
+ I_3(X)=D(X)+2\int_1^X\sum_{1\leq h<x}\sigma(h)P_h(x)\frac{dx}{x^2}.
+\end{equation}
+This identity retains the actual sign of each gap. It makes an upper estimate for the full signed sum more relevant than a bound on all individual pair errors.
+
+The two classes each have smoothed mass \(x/4+o(x)\) by the fixed-modulus prime number theorem. If \(S_j(x)=\sum_{n\equiv j\, (3)}\Lambda(n)w_x(n)\), both the same-class and opposite-class off-diagonal sums have order \(x^2\) before integration. The size of the separate integrated sums is order \(X\). For a direct lower bound, restrict both entries to \([X/4,X/2]\) and integrate over \(x\in[3X/4,X]\). Each eligible residue class supplies weight comparable to \(X\) and each eligible pair receives an integrated kernel comparable to \(1/X\). The diagonal estimate below is only logarithmic in \(X\). This scale separation explains why taking the absolute values of the two large contributions individually loses the desired bound.
+
+\section{Hardy--Littlewood model and its mean zero}
+The standard singular series for pairs is \(\mathfrak S(h)=0\) for odd \(h\), with
+\[
+ \mathfrak S(h)=2\Ctwo\prod_{\substack{p\mid h\\p>2}}
+ \left(1+\frac{1}{p-2}\right)\quad (2\mid h),\qquad
+ \Ctwo=\prod_{p>2}\left(1-\frac{1}{(p-1)^2}\right).
+\]
+This follows by counting the one or two forbidden residue classes modulo each prime in the Euler-product expression for the singular series \citep{montsound,wrench}. Omitting the powers of three changes no fixed-gap main term in a von Mangoldt pair asymptotic. At most a logarithmic number of entries in either leg can be powers of three, with a logarithmic bound on the other weight. We use this singular series as a separately defined model for all gaps.
+
+For \(u\in[0,1]\) let \(W(u)=(2-3u+u^3)/6\), extended by zero above 1. The integral of \(w_x(t)w_x(t+h)\) over \(0\leq t\leq x-h\) equals \(xW(h/x)\). Thus the model for \(P_h(x)\) is \(x\mathfrak S(h)W(h/x)\). The identity \(W(0)=1/3\) appears again in the diagonal calculation.
+
+For squarefree \(d\) coprime to 6, let \(g(d)=\prod_{p\mid d}(p-2)^{-1}\), and set \(g(d)=0\) elsewhere, with \(g(1)=1\). The local factor at 3 gives
+\begin{equation}\label{eq:ss}
+ \sigma(2m)\mathfrak S(2m)
+ =2\Ctwo(3\one_{3\mid m}-1)\sum_{d\mid m}g(d).
+\end{equation}
+For \(m=dj\) in the divisor sum, \(3\nmid d\) and the inner coefficients \(3\one_{3\mid j}-1\) run through the repeated pattern \(-1,-1,2\). Their partial sum to \(H\) equals \(3\lfloor H/3\rfloor-\lfloor H\rfloor\) and lies in \(\{0,-1,-2\}\). Thus every prefix of the signed singular series is nonpositive and is bounded in magnitude by \(4\Ctwo\sum_{d\leq H/2}g(d)\). This is a calculation of model coefficients independent of whether the actual pair counts satisfy the model error estimate.
+
+\section{The leading diagonal also cancels}
+\begin{proposition}\label{prop:model}
+One has
+\[
+ D(X)=\tfrac16\log^2 X+O(\log(2X)),\qquad
+ 2\int_1^X \sum_{h<x}\sigma(h)\mathfrak S(h)xW(h/x)\frac{dx}{x^2}
+ =-\tfrac16\log^2 X+O(\log(2X)).
+\]
+\end{proposition}
+\begin{proof}
+The fixed-modulus prime number theorem and partial summation give
+\(\sum_{n\leq u,\,3\nmid n}\Lambda(n)^2=u\log u+O(u)\). For the leading term one can sum over primes first. Prime powers with exponent at least two contribute \(o(u)\) to this sum by the elementary Chebyshev bound. Smoothing by \((1-n/x)^2\) thus gives \(x\log x/3+O(x)\), since \(\int_0^1(1-u)^2du=1/3\). Integration gives the diagonal formula.
+
+To evaluate the model, write \(m=dj\) in \cref{eq:ss}. For \(z\geq1/3\), the trapezoid estimate for the compactly supported \(C^1\) weight gives
+\(\sum_{j\geq1}W(j/z)=z\int_0^1 W(u)du-W(0)/2+O(z^{-1})\).
+It follows by integrating the interpolation error on each mesh interval, with a constant bounded by the total variation of \(W'\). With \(z=x/(2d)\), the weighted inner sum in \cref{eq:ss} is
+\[
+ 3\sum_{j\geq1}W(3j/z)-\sum_{j\geq1}W(j/z)
+ =-W(0)+O(d/x).
+\]
+The leading integrals cancel before absolute values are taken.
+
+For completeness, factor \(\sum g(d)d^{-s}=\zeta(s+1)J(s)\). At \(p\geq5\), the Euler factor of \(J\) is \((1-p^{-s}/p)(1+p^{-s}/(p-2))\), and at \(2,3\) it is \(1-p^{-s}/p\). If \(J(s)=\sum j(d)d^{-s}\), both \(\sum|j(d)|\) and \(\sum|j(d)|\log(2d)\) converge, by absolute convergence in a small half-plane to the left of zero. Harmonic summation of \(g=j*(n\mapsto1/n)\) gives
+\[
+ \sum_{d\le Y}g(d)=J(0)\log Y+O(1),\qquad
+ \sum_{d\le Y}dg(d)\ll Y.
+\]
+For the second formula use \(\sum_{d\le Y}dg(d)=\sum_{r\le Y}rj(r)\lfloor Y/r\rfloor\). The Euler factors give \(J(0)=1/(4\Ctwo)\). Combining the estimates yields
+\(\sum_{h<x}\sigma(h)\mathfrak S(h)W(h/x)=-\log x/6+O(1)\). Multiplication by \(2x\) and integration completes the proof.
+\end{proof}
+
+Write \(R_h(x)=P_h(x)-x\mathfrak S(h)W(h/x)\). After \cref{prop:model}, the hard part of \cref{eq:gap} is
+\[
+ 2\int_1^X\sum_h\sigma(h)R_h(x)\frac{dx}{x^2}.
+\] A square-root estimate \(O_\varepsilon(x^{1/2+\varepsilon})\) for each smoothed gap error, even if uniform, would give only \(O_\varepsilon(X^{1/2+\varepsilon})\) on the integral by the triangle inequality. This yields \(\Repart s>3/4\) through \cref{prop:mellin}, rather than the full critical half-plane. The model identifies the main terms and their cancellation. A proof must also control the aggregate error.
+
+\section{What sort of error estimate would suffice}
+The residual in \cref{eq:gap} is a signed integral. A one-sided upper bound is enough: \(I_3(X)\geq0\) already, and after the cancellation of the diagonal and the model, the lower side of the integrated residual is bounded by \(-O(\log(2X))\). Thus an upper bound \(O_\varepsilon(X^\varepsilon)\) for the residual would complete the analytic target. Imposing independent absolute error bounds on every gap is a stronger task at individual gaps and a poorly aligned way to obtain the aggregate exponent. The useful quantity is the signed sum at the end of the averaging operation.
+
+The model itself explains one source of this mismatch. If the \(p=3\) factor were replaced by 1 before summing, the gap signs would average to \(-1/3\) across admissible even gaps. The factor of 2 at the multiples of 3 restores the zero mean via the pattern \(-1,-1,2\). The leading cancellation is therefore a product of a local density factor and the orientation of the character. A per-gap error can depend on that same orientation. Distinguishing the two roles prevents cancellation established in the model from being implicitly assigned to the error.
+
+\chapter{Actual residues and a counterexample to local control}\label{ch:odd}
+\section{The common error cancels exactly}
+For \(r=0,1,2\) write \(A_r(x)=\sum_{h\equiv r\, (3)}P_h(x)\). Let \(D_x\) be the pointwise diagonal. Elementary expansion of the two residue-class masses gives
+\[
+ 2A_0=S_1^2+S_2^2-D_x,\qquad A_1+A_2=S_1S_2,\qquad
+ 2(A_0-A_1-A_2)=(S_1-S_2)^2-D_x.
+\]
+This is exact even when the two oriented classes \(r=1\) and \(r=2\) differ. If \(S_1\) and \(S_2\) rise or fall together, their common component drops out. Their imbalance remains as a nonnegative square. This identity indicates why rearrangement alone has no reason to eliminate an actual coherent bias.
+
+At \(x=10^6\) the three actual-minus-model values are approximately \(-1{,}146{,}689\), \(-345{,}756\) and \(-1{,}105{,}421\), with one orientation per pair. The signed combination is about \(304{,}488\). These are pointwise weights with no integral over \(x\). The integrated measurements in \cref{ch:checks} use different units.
+
+\section{All odd gaps contribute a bounded quantity}
+\begin{proposition}\label{prop:oddgaps}
+The contribution of the odd gaps to the signed off-diagonal integral in \cref{eq:gap} is absolutely integrable as a function of \(x\) on \([1,\infty)\), after the gaps have been summed with their signs. In particular,
+\[
+ I_3(X)-I_{\rm odd}(X)=O(1).
+\]
+\end{proposition}
+\begin{proof}
+An odd gap joins one even prime power to an odd one. The even part of \(E_3\) is
+\[
+ E_{\rm even}(x)=\log 2\sum_{2^j\le x}(-1)^j(1-2^j/x),\qquad j\geq1.
+\]
+The magnitudes of the summands decrease, so \(|E_{\rm even}(x)|\leq\log2\). All odd gaps with their signs sum to \(E_{\rm even}(x)\Eodd(x)\), before the factor of two in the square. For the fixed nonprincipal character, the classical prime number theorem in progressions gives
+\[
+ E_3(x)\ll x\exp[-c_0\sqrt{\log x}]
+\]
+for some \(c_0>0\), by integration of the corresponding unsmoothed bound \citep{drappeaufiorilli,davenportbook}. A fixed exceptional zero term, if included in the general statement, is absorbed by decreasing \(c_0\). Here the series for \(L(s,\chithree)\) on the positive real axis is also a sum of positive differences \((3j+1)^{-s}-(3j+2)^{-s}\), so there is no such real zero. It follows that the odd-gap integrand is bounded in absolute value by a constant times \(x^{-1}e^{-c_0\sqrt{\log x}}+x^{-2}\), which is integrable. The square of the even part also has finite integral against \(dx/x^2\). Expanding the difference of the two squares gives the last assertion.
+\end{proof}
+The signed contribution of gaps divisible by six is positive on the surviving pairs of odd prime powers. The contributions of gaps congruent to \(2\) and \(4\bmod 6\) have the opposite sign. The odd-gap model vanishes identically. Therefore the actual odd-gap estimate also controls that part of the signed error against the Hardy--Littlewood model.
+
+\section{A finite-local-factor obstruction}
+A deterministic control separates local factor information from cancellation across many gaps. Fix a squarefree \(Q\) divisible by 6 and let
+\[
+ b_Q(n)=\frac{Q}{\varphi(Q)}\one_{(n,Q)=1},\qquad
+ v_{Q,N}(n)=b_Q(n)(1+\eta\chithree(n)),\quad \eta=N^{-1/4}.
+\]
+This family of weights is indexed by \(N\). It gives a different instance at each test scale. The mean of \(b_Q\) over a period is one and the mean of \(b_Q\chithree\) is zero. Let \(\mathfrak S_Q(h)\) be the mean of \(b_Q(n)b_Q(n+h)\) over a period. It is the prime-pair Euler product restricted to the primes dividing \(Q\).
+
+\begin{proposition}\label{prop:synthetic}
+With the weights \(v_{Q,N}\), the smoothed pair total at each gap differs from \(xW(h/x)\mathfrak S_Q(h)\) by \(O_Q(\sqrt{x})\), uniformly over \(1\le x\le N\) and \(1\le h<x\). Yet the signed mean square on \([N/2,N]\) for these weights is \(\sqrt N/8+o_Q(\sqrt N)\).
+\end{proposition}
+\begin{proof}
+The reflection \(n\mapsto-n-h\) permutes the allowed residues, preserves \(b_Q(n)b_Q(n+h)\), and negates \(\chithree(n)+\chithree(n+h)\). Thus the term linear in \(\eta\) has mean zero. On the surviving residues \(\chithree(n)\chithree(n+h)=\sigma(h)\). The full period mean is exactly
+\(\mathfrak S_Q(h)(1+\eta^2\sigma(h))\). Multiplying by the smooth pair weight introduces a bounded periodic discrepancy \(O_Q(1)\) by summation by parts. Since \(x\eta^2\leq\sqrt{x}\), the claimed individual error bound follows.
+
+On the other hand,
+\[
+ \sum_{n\ge1}v_{Q,N}(n)\chithree(n)w_x(n)=\eta x/2+O_Q(1)
+\]
+by summing a periodic function of mean \(\eta\). Its integrated square is \(\eta^2N/8+O_Q(\eta+N^{-1})\) on \([N/2,N]\), as asserted.
+\end{proof}
+The same sign \(\sigma(h)\) appears in the coherent quadratic perturbation and in the weighting of the gap sum. Therefore the signed weighting adds these errors instead of canceling them. This construction applies at every fixed finite set of local primes. It locates a failure of the proposed inference from local densities and individual errors. The finite check at \(Q=30,210\) certifies the period-mean algebra with exact rational coefficients and is included in the replay.
+
+\chapter{Möbius inversion and the long-divisor integral}\label{ch:mob}
+\section{The logarithmic kernel}
+Set \(a_d=\mu(d)\chi(d)\), \(b_k=\Lambda(k)\chi(k)\) and \(M(t)=\sum_{d\le t}a_d\). The divisor relation \(\Lambda=\mu*\log\), together with complete multiplicativity of \(\chi\), gives
+\begin{equation}\label{eq:mobinv}
+ \Eodd(x)=\sum_{d\le x}a_d F(x/d),\qquad
+ F(y)=\sum_{m\le y}\chi(m)\log m\,(1-m/y).
+\end{equation}
+The relation is the weighted form of the standard inversion between \(\log\) and \(\Lambda\) \citep{dlmf}. It introduces the cancellation coming from the actual Möbius coefficients, which the local-factor model did not use.
+
+Let \(U(t)=\sum_{m\le t}\chi(m)\) for real \(t\geq1\). It equals the indicator of \([6j+1,6j+5)\) over each period and has mean \(2/3\). Define \(G(t)=\int_1^t (U(v)-2/3)\,dv\). It is periodic and bounded. For \(g_y(t)=\log t(1-t/y)\) on \([1,y]\), summation by parts gives
+\[
+ F(y)=-\int_1^y U(t)g'_y(t)\,dt.
+\]
+The constant part \(2/3\) contributes zero because both endpoints of \(g_y\) are zero. Integrating the remaining part by parts, using \(g'_y(y)=-\log y/y\) and \(g''_y(t)=-t^{-2}-(yt)^{-1}\), gives
+\begin{equation}\label{eq:limit}
+ F(y)=c+O\!\left(\frac{\log(2y)}{y}\right),\qquad
+ c=-\int_1^\infty \frac{G(t)}{t^2}\,dt.
+\end{equation}
+Taking the Mellin transform of \(F\) on \(\Repart s>1\) and comparing residues at \(s=0\) yields \(c=-L'(0,\chi)\). In terms of the gamma function,
+\[
+ c=\tfrac13\log2+\tfrac23\log3
+      -2\bigl(\log\Gamma(1/3)-\log\Gamma(2/3)\bigr)
+   \simeq-0.401083490928.
+\]
+Indeed \(L(s,\chithree)=3^{-s}(\zeta(s,1/3)-\zeta(s,2/3))\), and one obtains the expression from the values and derivatives of the Hurwitz zeta function at zero \citep{dlmfhurwitz}.
+
+\section{Short divisors and the exact residual}
+For \(1\le D\le x\), summing \cref{eq:limit} over \(d\le D\) proves
+\[
+ \sum_{d\le D}a_d F(x/d)=cM(D)+O\!\left(\frac{D^2}{x}\log(2x/D)\right).
+\]
+The estimate uses \(\sum_{d\le D}d\log(D/d)\ll D^2\). At \(D=\lfloor\sqrt x\rfloor\), the error is \(O(\log x)\) and \(|M(D)|\le D\) gives a pointwise square-root bound for this part. The contribution to the integrated square is \(O(\log(2X))\).
+
+For the rest define \(H(y)=\sum_{m\le y}m\chi(m)\log m\). Exchanging the finite \(m,d\) sums and summing the \(d\) terms by parts gives exactly
+\begin{equation}\label{eq:long}
+ T_D(x)=\sum_{D<d\le x}a_d F(x/d)
+  =\frac1x\int_D^x (M(t)-M(D))H(x/t)\,dt.
+\end{equation}
+In fact, for \(y=x/m\) the inner sum
+\(\sum_{D<d\le y}a_d(1-d/y)\) equals \(y^{-1}\int_D^y(M(t)-M(D))\,dt\). For \(y<D\) the inner sum is empty. This proves \cref{eq:long} with the correct endpoint convention and without a continuation argument.
+
+The periodic partial sums of \(\chi\) give \(H(y)\ll y\log(2y)\). Davenport's estimate for \(\sum_{n\le t}\mu(n)\e{\alpha n}\), applied to the finite Fourier expansion of \(\chi\), gives \(M(t)\ll_A t(\log(2t))^{-A}\) for every \(A>0\) \citep{davenport1937,bsm}. On \(D\le t\le x\) with \(D=\lfloor\sqrt x\rfloor\), \(\log(2t)\asymp\log(2x)\), so integrating \cref{eq:long} gives \(T_D(x)\ll_A x(\log(2x))^{-A}\). This supplies an unconditional baseline. It leaves the power of \(x\) equal to one.
+
+\section{The response to a coherent mode}
+For a model input \(M(t)=t^\rho\), \(\Repart\rho>0\), the uncut integral \(x^{-1}\int_1^x M(t)H(x/t)\,dt\) has leading term
+\[
+ -\frac{L'(\rho,\chi)}{\rho+1}x^\rho+O_\rho(\log(2x)).
+\]
+To see this, substitute \(y=x/t\) and extend the resulting transform of \(H\) to infinity, using \(H(y)\ll y\log(2y)\) to control the discarded tail. On \(\Repart\rho>1\), integrating the series termwise gives
+\(\int_1^\infty H(y)y^{-\rho-2}dy=-L'(\rho,\chi)/(\rho+1)\), and the identity extends to \(\Repart\rho>0\). At a simple zero the multiplier is nonzero. At a multiple zero the reciprocal and logarithmic derivative still encode a pole, although the single-mode expression need not describe all of the input. This calculation tests the response of the integral. It does not assert the existence of an off-line zero.
+
+A dyadic subpower estimate for \(T_{\lfloor\sqrt x\rfloor}(x)\) is sufficient for \cref{obl:primary}, and conversely the same mean-square bound for \(\Eodd\) transfers to the long part by the square-root bound for the short part. Assuming a square-root bound for \(M(t)\) itself would already prove a zero-free half-plane through \(1/L(s,\chi)=\sum a_d d^{-s}\) and partial summation. We seek access to the specific integral without that assumption.
+
+\chapter{Exact compensation and balanced factors}\label{ch:comp}
+\section{An inverse kernel with a bounded periodic remainder}
+Define
+\[
+ B(y)=\sum_{m\le y}\chi(m)(1-m/y),\qquad
+ p(y)=y(B(y)-2/3).
+\]
+For \(y>0\), \(yB(y)\) is the integral of \(U(t)\) from 0 to \(y\), extending \(U\) by zero on \([0,1)\). Consequently \(p\) is continuous and periodic with period 6. On one period it has the explicit form
+\begin{equation}\label{eq:p}
+ p(y)=
+ \begin{cases}
+ -2y/3,&0\le y\le1,\\
+ y/3-1,&1\le y\le5,\\
+ 4-2y/3,&5\le y\le6 .
+ \end{cases}
+\end{equation}
+The three formulas agree at their common endpoints. The period mean is zero.
+
+Two exact identities give the compensation. Since \(a*\chi=\one_{\{1\}}\),
+\begin{equation}\label{eq:comp}
+ \sum_{d\ge1} a_d B(x/(kd))=(1-k/x)_+,\qquad
+ F(y)=\sum_{k\ge1} b_k B(y/k).
+\end{equation}
+The first follows by grouping \(dm=n\) and using the Möbius identity. The second follows from \(\Lambda*1=\log\) and multiplicativity of \(\chi\). All sums are finite at each evaluation point. Both identities admit a proof first for arbitrary rational smoothing weights with finite support.
+
+\section{Fixed box over a dyadic interval}
+Fix \(X\ge4\), \(K=\lfloor\sqrt X\rfloor\) and \(D=\lfloor2X/K\rfloor\). Use \(u_k=b_k\) for \(k<K\) and let \(u_k\) be the same constant for \(K\le k<2K\), chosen so that
+\(\sum_{k<2K}u_k=3c/2\). The Chebyshev bound gives \(u_k=O(1)\) on the compensating interval and \(|u_k|\ll\log(2X)\) everywhere. The choice of compensation spreads the adjustment across \(K\) entries so that no single coefficient needs a larger bound.
+
+The function \(F(y)-\sum_{k<2K}u_k B(y/k)\) is zero for \(y\le K\) by \cref{eq:comp}. It follows that the \(d\)-sum of this difference can be restricted to \(d\le D\) throughout \([X,2X]\). Since \(B(y)=2/3+p(y)/y\), the constants in the restricted difference cancel, giving
+\[
+ \Eodd(x)=
+ \sum_{k<2K}u_k(1-k/x)_+
+ +\sum_{d\le D}a_d(F(x/d)-c)
+ -\frac1x\sum_{\substack{d\le D\\k<2K}} a_du_k\,dk\,p(x/(dk)).
+\]
+Here the first term is \(O(1)\), since \(\sum u_k=3c/2\) and \(\sum k|u_k|\ll K^2\) using the Chebyshev bound again. The second is \(O(\log(2X))\) by \cref{eq:limit} and \(D\asymp\sqrt X\). If
+\begin{equation}\label{eq:CX}
+ C_X(n)=\sum_{\substack{dk=n\\d\le D,\ k<2K}}a_du_k ,
+\end{equation}
+then
+\begin{equation}\label{eq:balanced}
+ \Eodd(x)=-\frac1x\sum_{n\le4X} nC_X(n)p(x/n)+O(\log(2X)),
+ \qquad X\le x\le2X.
+\end{equation}
+In particular, the coefficients stay fixed during the mean-square integration. This feature allows the signed cross terms to be written down on the same finite index set. The factor \(p(y)\) is periodic even on \([0,1]\), so products \(n>x\) in the fixed box are legitimate terms of this compensated identity.
+
+\section{Single-entry compensation as a preliminary control}
+The first implementation placed the adjustment at \(k=K\) with \(u_K=3c/2-\sum_{k<K}b_k\). Using \(K=\lfloor\sqrt x\rfloor\) for a single \(x\) gives \cref{eq:balanced} with the moving range \(d<x/K\). The arithmetic identity remains exact before the two small terms are bounded. At \(x=10^6\), the explicit correction was approximately \(-0.601353\) and the \(F-c\) contribution was \(-0.055630\). The periodic term, split at \(\lfloor x^{3/4}\rfloor=31{,}622\), contributed \(-4.690201\) and \(-2.144868\) below and above that split. Their sum reproduces the independent direct value \(-7.492053\). A still earlier control used only the shifted identities for \(k\le J\), without canceling the constant of \(F\), and verified the resulting support reduction separately.
+
+In the single-entry calculation the \(dk\le Y\) contribution is \(O(Y^2\log(2x)/x)\). For the ordinary coefficients, group by \(n=dk\) and use \(\sum_{k\mid n}\Lambda(k)=\log n\). The exceptional \(k=K\) contributes \(O(Y^2/x)\), since \(u_K=O(K)\). With \(Y=x^{3/4}\) this already reaches the square-root scale up to logarithms. In the same run the larger-product sub-band \(dk\ge x/2\) contributed \(+18.424211\), while the sum over all \(dk>Y\) gave \(-2.144868\). This illustrates the danger of judging the full residual from the largest-product sub-band.
+
+Averaging in \(x\) with a moving compensation makes the coefficient set change. The fixed box and distributed correction in \cref{eq:CX} solve that bookkeeping problem before the harmonic calculation. The two controls use different decompositions, so their lower- and upper-product values can differ at the same \(x\).
+
+\chapter{Keeping the product ranges together}\label{ch:fourier}
+\section{Fourier expansion of the periodic kernel}
+In the convention \(\e{t}=\exp(2\pi i t)\), the Fourier expansion of \cref{eq:p} is
+\begin{equation}\label{eq:pseries}
+ p(y)=\sum_{\ell\ne0}\widehat p(\ell)\e{\ell y/6},
+ \qquad
+ \widehat p(\ell)=\frac{3i}{\pi^2\ell^2}\sin(\pi\ell/3).
+\end{equation}
+One obtains the formula by using the jumps of \(p'\) at \(1\) and \(5\bmod6\). They are \(+1\) and \(-1\), respectively. Equivalently, two integrations by parts over the three straight pieces give the same coefficients. The series converges absolutely and represents the continuous \(p\). Thus sums over \(n\) and Fourier harmonics can be interchanged at fixed \(X\).
+
+Let \(Z_{\ell,\mathcal B}(x)=x^{-1}\sum_{n\in\mathcal B}nC_X(n)\e{\ell x/(6n)}\), for any product subset \(\mathcal B\) with \(n\le4X\). We also allow a fixed real multiplier on the coefficients of modulus at most 1. The latter convention covers smooth or sharp cutoffs without changing the subsequent upper estimates.
+
+\section{A mean-square bound uniform in the product cutoff}
+\begin{theorem}\label{thm:mean}
+Suppose every member of \(\mathcal B\) is at most \(N\le4X\). For \(\ell\ne0\),
+\[
+ \normlog{Z_{\ell,\mathcal B}}^2
+ \ll (\log(2X))^6
+       \left(\frac{N^3}{X^3}+\frac{N^5}{|\ell|X^4}\right).
+\]
+The contribution reconstructed with \(\widehat p(\ell)\) and all nonzero harmonics satisfies the same bound with \(|\ell|\) replaced by 1. On all products \(n\le4X\), the reconstructed contribution from \(|\ell|>L\ge1\) has squared norm at most
+\[
+ O\bigl((\log(2X))^6(L^{-2}+XL^{-3})\bigr).
+\]
+\end{theorem}
+\begin{proof}
+The coefficients satisfy \(|C_X(n)|\ll \tau(n)\log(2X)\), and
+\(\sum_{n\le N}\tau(n)^2\ll N(\log(2N))^3\). For the latter, on prime powers \(\tau(n)^2\le d_4(n)\), the number of ordered four-factor decompositions. Summing over three factors and bounding the fourth count gives three harmonic factors. Thus \(\sum_{n\le N} n^2|C_X(n)|^2\ll N^3(\log(2X))^5\).
+
+Let \(v_n=nC_X(n)\), including the cutoff multiplier and zero outside the product set. Since \(x^{-4}\le X^{-4}\), it suffices to bound the ordinary \(dx\) integral of \(\left|\sum_n v_n\e{\ell x/(6n)}\right|^2\). The diagonal contributes \(X\sum |v_n|^2\). For \(n\ne m\), integration of the exponential yields
+\[
+ \left|\int_X^{2X}\e{\tfrac{\ell x}{6}(1/n-1/m)}\,dx\right|
+ \ll \min\!\left(X,\frac{N^2}{|\ell||n-m|}\right).
+\]
+Using \(2|v_nv_m|\le |v_n|^2+|v_m|^2\), summation by \(|n-m|\) bounds the off-diagonal by
+\[
+ O\!\left(\frac{N^2\log(2N)}{|\ell|}\sum_n |v_n|^2\right).
+\]
+Division by \(X^4\) proves the first assertion. For reconstruction use the triangle inequality in the weighted \(L^2\) norm and \(|\widehat p(\ell)|\ll \ell^{-2}\). Summing all harmonics converges. For the tail, \(\sum_{\ell>L}\ell^{-2}\ll L^{-1}\) and \(\sum_{\ell>L}\ell^{-5/2}\ll L^{-3/2}\). Squaring gives the stated result.
+\end{proof}
+
+\section{What the exponents imply}
+For \(N=X^{4/5}\) the \(N^5/X^4\) term is 1. Through that threshold the entire periodic weight is controlled in mean square up to powers of \(\log X\). For the full product support, the tail above \(L=X^{1/3}\) is also controlled at that scale. Combining the two leaves
+\[
+ n>X^{4/5},\qquad 1\le|\ell|\le X^{1/3}.
+\]
+The individual range endpoints can be rounded without changing the estimates. Smooth transitions across fixed multiples of \(X^{4/5}\) have the same polylogarithmic norm bound.
+
+The result is useful because it follows from elementary harmonic estimates while preserving the product as a unit of summation. It also identifies the failure of this method. For \(n\asymp X\) and \(\ell=1\), reciprocal frequencies lie in an interval of width \(O(X^{-1})\), comparable to the reciprocal length of the observation interval. A large set of phases can remain nearly aligned. The bound in \cref{thm:mean} is then of order \(X\) up to logarithms. Further savings must use the signs or structure of the coefficients.
+
+\chapter{The signed first harmonic}\label{ch:harm}
+\section{Same products and same second factors}
+Let \(Z_1(x)=x^{-1}\sum_{n>X^{4/5}}nC_X(n)\e{x/(6n)}\), with \(C_X\) from \cref{eq:CX}. We report the norm of this complex harmonic without the constant Fourier coefficient \(\widehat p(1)\). The real harmonic is obtained by combining \(\ell=1\) with its conjugate. Any bound for the complex harmonic yields the same order bound for that real contribution.
+
+The same-product terms in \(\normlog{Z_1}^2\) are exactly
+\begin{equation}\label{eq:hdiag}
+ \frac{7}{24X^3}\sum_{n>X^{4/5}} n^2 C_X(n)^2 .
+\end{equation}
+The integral \(\int_X^{2X}x^{-4}dx\) supplies the factor \(7/(24X^3)\). The signed off-diagonal contribution is the full nonnegative mean square minus \cref{eq:hdiag}. It may be negative. This fact is important for interpreting the numerical comparison.
+
+There is a second useful grouping which expands \(C_X(n)\) back into its factorization before squaring. For \(k<2K\), define
+\[
+ R_k(x)=\frac1x\sum_{\substack{d\le D\\dk>X^{4/5}}} a_d dk\,\e{x/(6dk)}.
+\]
+This grouping gives \(Z_1=\sum_k u_k R_k\). The terms with the same \(k\) on both sides of the square satisfy
+\[
+ \int_X^{2X}\sum_k |u_kR_k(x)|^2\frac{dx}{x^2}
+ \ll \frac{D^2}{X}\sum_k|u_k|^2
+ \ll \sqrt X\log(2X).
+\]
+Indeed \(|R_k|\ll D\) and \(\sum_k|u_k|^2\ll K\log(2K)\), since \(\Lambda(n)^2\le(\log(2K))\Lambda(n)\) in the ordinary portion, and the distributed correction contributes \(O(K)\). This proves a power saving for a structured subset of the terms before same-product grouping. The sets indexed by the same product and by the same second factor differ. They must not be counted twice when interpreting their sizes.
+
+\section{Direct signed bounds for the full first harmonic}
+At fixed \(k\) the weight in \(R_k\) is
+\[
+ w(d)=\frac{dk}{x}\e{x/(6dk)},\qquad
+ |w'(d)|\ll k/x+1/d .
+\]
+On the allowed range \(d>X^{4/5}/k\) we have \(d\gg X^{3/10}\). Partial summation in \(d\) transfers the fixed-character Davenport bound \(\sum_{d\le t}a_d\ll_A t(\log(2t))^{-A}\) to the whole row:
+\[
+ |R_k(x)|\ll_A \frac{\sqrt X}{(\log(2X))^A}.
+\]
+One may use the actual variation integral or absorb an extra logarithm by increasing the Davenport exponent. Summing with \(\sum|u_k|\ll\sqrt X\) gives
+\begin{equation}\label{eq:direct}
+ \normlog{Z_1}^2 \ll_A X(\log(2X))^{-A}\qquad(A>0).
+\end{equation}
+This estimate preserves the signed Möbius sums inside the rows. It leaves the correlation across distinct \(k,k'\) unresolved at the power-saving scale. Recent work on two-point Möbius correlations supplies a useful comparison. The estimates quoted there control other correlation problems, including fixed shifts with logarithmic savings \citep{lichtman}. The present cross terms involve a factor-dependent reciprocal phase and a range of product differences growing with \(X\). A fixed-shift result alone does not yield a bound uniform enough for this sum.
+
+\section{Classical zero-free region and distinct-factor bounds}\label{sec:classicalcross}
+
+Write \(Y=X^{4/5}\), and for \(t\) sufficiently large put
+\[
+ \Phi(t)=\frac{(\log t)^{3/5}}{(\log\log t)^{1/5}}.
+\]
+Extend \(\Phi\) by a bounded function for small positive \(t\). For a set \(\mathcal P\) of ordered pairs \((k,k')\) with \(k\ne k'\), \(1\le k,k'<2K\), write
+\[
+ \mathcal D_X(\mathcal P)=
+ \sum_{(k,k')\in\mathcal P}u_k\overline{u_{k'}}
+          \int_X^{2X} R_k(x)\overline{R_{k'}(x)}\,\frac{dx}{x^2}.
+\]
+Let \(\mathcal P_{\rm all}\) be the full set of such pairs and \(\mathcal P_H\) the subset with \(|k-k'|\le H\). The distance in this definition is between the second factors. It imposes no distance condition on \(dk\) and \(d'k'\).
+
+\begin{proposition}\label{prop:classicalcross}
+Using the classical fixed-conductor Vinogradov--Korobov region, there is a constant \(\gamma>0\) such that
+\begin{align}
+ \normlog{Z_1}^{\,2}+|\mathcal D_X(\mathcal P_{\rm all})|
+   &\ll X\exp(-\gamma\Phi(X)),\label{eq:classicalFull}\\
+ \sum_{(k,k')\in\mathcal P_H}|u_ku_{k'}|
+   \left|\int_X^{2X} R_k(x)\overline{R_{k'}(x)}\,\frac{dx}{x^2}\right|
+   &\ll H\sqrt X\log(2X)\exp(-\gamma\Phi(X))
+      \qquad(1\le H\le 2K).\label{eq:classicalNear}
+\end{align}
+In particular the bound for \(H=\lfloor X^{1/4}\rfloor\) is \(O(X^{3/4})\), even when the individual integrals are taken in absolute value. These estimates are independent of the \(7/8\) half-plane theorem.
+\end{proposition}
+
+\begin{proof}
+\emph{Signed sums of the two factors.}
+For the nonprincipal fixed character used here, the Vinogradov--Korobov zero-free region and the corresponding bound for \(L\) give
+\begin{equation}\label{eq:classicalSums}
+ \left|\sum_{d\le t}a_d\right|+\left|\sum_{k\le t}b_k\right|
+ \ll t\exp(-\gamma_0\Phi(t))
+\end{equation}
+for some \(\gamma_0>0\). We give the transfer from the region to these two coefficient sequences. In a sufficiently narrow region
+\[
+ \sigma\ge 1-\frac{c_0}{Q(v)},\qquad
+ Q(v)=(\log(|v|+3))^{2/3}(\log\log(|v|+e^e))^{1/3},
+\]
+one has
+\begin{equation}\label{eq:classicalL}
+  |1/L(\sigma+iv,\chi)|+|L'/L(\sigma+iv,\chi)|
+  \ll (\log(|v|+3))^B
+\end{equation}
+with fixed \(B\). Indeed, for large \(|v|\) take \(\eta=c_1/Q(v)\) with \(c_1\) sufficiently small. The disc of radius \(3\eta\) about \(1+\eta+iv\) lies inside the zero-free region. For \(\sigma\le 1\) on the disc, the Vinogradov--Korobov upper bound gives \(\log|L|=O(\log\log|v|)\) as an upper bound, since \((1-\sigma)^{3/2}\log|v|\ll 1\) there \citep[Theorem~1.1 and Lemma~5.1]{khale}. For \(\sigma\ge 1\), truncate the Dirichlet series at \((|v|+3)^2\). Bounded partial sums of the nonprincipal character and partial summation bound the tail by \(O(1)\), while the truncated sum is \(O(\log(|v|+3))\).
+
+Choose the analytic logarithm on the disc with its Euler-product value at the center. The magnitude of that value is at most \(\log\zeta(1+\eta)=O(\log\log|v|)\). Borel--Carathéodory on the concentric disc of radius \(2\eta\) gives \(|\log L|\ll\log\log|v|\). Cauchy's derivative estimate on the smaller disc of radius \(3\eta/2\) bounds \(L'/L\) by \(O(\eta^{-1}\log\log|v|)\). These two estimates give \eqref{eq:classicalL} near \(\sigma=1\). Farther to the right use absolute Euler-product bounds. For bounded \(v\), shrink the region using compactness and classical nonvanishing on \(\sigma=1\). The imprimitive Euler factor relating modulus six to modulus three has its zeros on \(\sigma=0\), so it causes no loss in the narrowed region.
+
+Apply truncated Perron to \(1/L(s,\chi)\) and \(-L'(s,\chi)/L(s,\chi)\) on the line \(1+1/\log y\) at a half-integer endpoint \(y\), with height \(T=\exp(\Phi(y))\). The coefficients are \(a_d,b_k\) and each is \(O(\log(2n))\) at index \(n\). The Perron error is \(O(y(\log y)^{B_1}/T)\) for fixed \(B_1\). In the interval \(y/2<n<2y\), this follows by summing \(O(y\log y/(T|y-n|))\) with \(|y-n|\ge1/2\). Away from that interval it follows by absolute convergence on the initial line. Shift to \(1-c_2/Q(T)\), inside the narrowed region for all \(|v|\le T\). By \eqref{eq:classicalL} the horizontal contribution is \(O(y(\log T)^B/T)\) and the vertical contribution is
+\[
+ O\!\left(y^{1-c_2/Q(T)}(\log T)^{B+1}\right).
+\]
+Here \(\log y/Q(T)\asymp\Phi(y)\). Absorbing logarithms in a smaller \(\gamma_0\), and using \(y=\lfloor t\rfloor+1/2\), proves \eqref{eq:classicalSums}. The spread correction on \(K\le k<2K\) therefore satisfies
+\[
+ |u_k|=\frac{1}{K}\left|3c/2-\sum_{j<K}b_j\right|
+       \ll \exp(-\gamma_1\Phi(X))
+\]
+for some \(\gamma_1>0\).
+
+\emph{Full signed sum.}
+Use a \(C^2\) cutoff \(\eta_0(dk/Y)\) of values in \([0,1]\), equal to zero through 1 and to one from 2 onward. The change from the sharp cutoff has squared norm \(O((\log(2X))^6)\) by \cref{thm:mean} with \(N=2Y\). Decompose the smoothed sum into dyadic rectangles \(d\asymp M,\ k\asymp N\), truncated by \(d\le D,\ k<2K\). In a contributing rectangle \(MN\gg Y\), and both \(M,N\ll\sqrt X\). Thus \(M,N\gg X^{3/10}\). By \eqref{eq:classicalSums}, the prefix sums within the rectangle of \(a_d\) and \(u_k\) are bounded respectively by \(O(M\exp(-\gamma_2\Phi(X)))\) and \(O(N\exp(-\gamma_2\Phi(X)))\) for a fixed \(\gamma_2>0\). This uses the ordinary signed \(b_k\) on the initial part of the \(k\) range and the bound on the spread correction on the rest.
+
+Set \(z=dk/x\), \(\kappa=2\pi/6\), and \(W(z)=z\exp(i\kappa/z)\). The weight is \(W(z)\eta_0(dk/Y)\). Its size and the sizes of its first and mixed derivatives under \(d\partial_d\) and \(k\partial_k\) are all \(O(1+X/(MN))\). In fact,
+\[
+ (z\partial_z)W(z)=\exp(i\kappa/z)(z-i\kappa),\qquad
+ (z\partial_z)^2W(z)=\exp(i\kappa/z)(z-i\kappa-\kappa^2/z).
+\]
+The logarithmic derivatives of the cutoff are bounded, and \(z\asymp MN/X\) is bounded above. Applying partial summation in both variables, with endpoint terms included, bounds the rectangle by
+\[
+ \ll MN\exp(-2\gamma_2\Phi(X))(1+X/(MN)).
+\]
+Each integration is over a range of bounded logarithmic length. Since \(MN\ll X\), summing over \(O((\log(2X))^2)\) rectangles gives a pointwise \(O(X\exp(-\gamma_3\Phi(X)))\) bound for the smoothed sum. Integrate against \(dx/x^2\) and restore the sharp cutoff to obtain the stated bound for \(\normlog{Z_1}^{\,2}\).
+
+The exact identity
+\[
+ \mathcal D_X(\mathcal P_{\rm all})=
+    \normlog{Z_1}^{\,2}-\sum_{k<2K}\normlog{u_k R_k}^{\,2}
+\]
+then proves \eqref{eq:classicalFull}. The previously bounded same-second-factor contribution \(O(\sqrt X\log(2X))\) is smaller than the right side there. The aggregate is real because conjugation interchanges the two factors.
+
+\emph{Nearby second factors.}
+For the original sharp-cutoff row \(R_k\), one partial summation using \eqref{eq:classicalSums} and \(|w'(d)|\ll k/x+1/d\) gives
+\[
+ |R_k(x)|\ll \sqrt X\exp(-\gamma_4\Phi(X)).
+\]
+All contributing \(d\) lie above a constant times \(X^{3/10}\), and the variation integral uses \(\int^{D} t(k/x+1/t)\,dt\ll\sqrt X\). Empty rows contribute zero. The product of two row bounds, integrated against \(dx/x^2\), is \(O(\exp(-2\gamma_4\Phi(X)))\). Finally each \(k\) can occur with at most \(2H\) neighbors on either side of \(2|u_k u_{k'}|\le |u_k|^2+|u_{k'}|^2\). Hence
+\[
+ \sum_{(k,k')\in\mathcal P_H}|u_k u_{k'}|
+    \le 2H\sum_{k<2K}|u_k|^2
+    \ll H\sqrt X\log(2X).
+\]
+This proves \eqref{eq:classicalNear}.
+\end{proof}
+
+The saving in \eqref{eq:classicalFull} is stronger than every fixed inverse power of \(\log X\). Since \(\Phi(X)/\log X\to 0\), the estimate still leaves the fixed-power question open for the full aggregate in this approach. With \(H=\lfloor X^{1/4}\rfloor\), any improvement to a bound of \(O(X^{1-\delta})\) for some \(0<\delta\le1/4\) now reduces to an estimate of that order for the signed sum on \(|k-k'|>H\). A subpower estimate proved separately on the two subsets would also require a stronger bound for the nearby terms. The distinction matters because the bounds for the two subsets are upper bounds and cancellation between them may contribute to the full sum.
+
+\section{Distant second factors and a signed prime-pair reduction}\label{sec:distantcross}
+
+Put \(H=\lfloor X^{1/4}\rfloor\). The term to be estimated is
+\(\mathcal D_X(\mathcal P_{\rm all}\setminus\mathcal P_H)\), with its original signs and its cutoff \(dk>X^{4/5}\). The next reduction saves a power of \(X\) on the discarded terms. It leaves a quadratic sum over distinct primes, with the compensation folded into the rows and both the products and their difference large.
+
+For \(p<K\) prime, let \(\lambda_p=\chi(p)\log p\). Define
+\begin{align*}
+ \mathcal K_X(n,m)&=\int_X^{2X}x^{-4}
+                    \e{\tfrac{x}{6}(1/n-1/m)}\,dx,\\
+ f_p(n)&=n\sum_{\substack{d\le D,\ k<2K\\dk=n}}
+             a_d\left(\one_{\{k=p\}}-\frac{1}{K}\one_{\{K\le k<2K\}}\right).
+\end{align*}
+The second term in \(f_p\) assigns to each prime its share of the compensation in \cref{eq:CX}. For \(N,G>0\), set
+\[
+ J_{p,q}(N,G)=
+ \sum_{\substack{N<n,m\le4X\\ |n-m|>G}}
+             f_p(n)f_q(m)\mathcal K_X(n,m).
+\]
+
+\begin{proposition}\label{prop:distantcross}
+Let \(0<\delta\le1/4\), and set \(N=X^{1-\delta/3}\), \(G=X^{1-\delta}\), and \(H_\delta=\lfloor X^{1/2-\delta}\rfloor\). Define
+\[
+ \mathcal T_\delta(X)=
+ 2\,\Repart\!
+ \sum_{\substack{p<q<K,\ p,q\ {\rm prime}\\q-p>H_\delta}}
+          \lambda_p\lambda_q J_{p,q}(N,G).
+\]
+Then
+\begin{equation}\label{eq:distantReduction}
+ \mathcal D_X(\mathcal P_{\rm all}\setminus\mathcal P_H)
+  = \mathcal T_\delta(X)
+    +O\!\left(X^{1-\delta}(\log(2X))^5\right).
+\end{equation}
+In particular, with an \(O(X^{3/4}(\log(2X))^5)\) error, one can restrict to distinct primes with gap above \(X^{1/4}\) and use \(dk,d'k'>X^{11/12}\) and \(|dk-d'k'|>X^{3/4}\) in the compensated kernel. The reduction uses elementary bounds and Chebyshev's estimate.
+\end{proposition}
+
+\begin{proof}
+\emph{Products below \(N\).}
+The kernel satisfies
+\begin{equation}\label{eq:distantKernel}
+ |\mathcal K_X(n,m)|\ll X^{-3}
+   \min\!\left(1,\frac{1}{X|1/n-1/m|}\right)
+\end{equation}
+for \(n\ne m\), and \(\mathcal K_X(n,n)=7/(24X^3)\). The first bound follows from integration by parts with the weight \(x^{-4}\). For the original coefficients let
+\[
+ V(U)=\sum_{\substack{d\le D,\ k<2K\\dk\le U}}dk\,|a_d u_k|.
+\]
+The bounds \(|a_d|\le1\) and \(\sum_{d\le U/k}d\ll (U/k)^2\) give
+\[
+ V(U)\ll U^2\sum_{k<2K}\frac{|u_k|}{k}
+          \ll U^2\log(2X).
+\]
+Chebyshev's estimate and partial summation bound the ordinary part of the last sum. The compensating entries have size \(O(1)\) and contribute \(O(1)\). Also \(V(4X)\ll X^2\) by the separate bounds \(\sum_{d\le D}d\ll X\) and \(\sum_{k<2K}k|u_k|\ll X\).
+
+Expand the distant sum in \(n=dk,m=d'k'\) and consider the terms with \(n\le N\), with a factor of two for the other ordering. For \(m\le2N\) their absolute sum is \(O(X^{-3}V(N)V(2N))\). For \(m>2N\) we have \(|1/n-1/m|>1/(2n)\), so \eqref{eq:distantKernel} yields an upper bound \(O(NX^{-4}V(N)V(4X))\). Since \(N\le X\), the two bounds together are
+\begin{equation}\label{eq:distantProductLoss}
+ O\!\left(\frac{N^3}{X^2}(\log(2X))^2\right)
+   =O\!\left(X^{1-\delta}(\log(2X))^2\right).
+\end{equation}
+This estimate survives the restriction on \(|k-k'|\) because we only enlarge the sum after taking absolute values of the discarded terms.
+
+\emph{Folding the compensation into the prime rows.}
+Write \(R_{k,N}\) for \(R_k\) with \(dk>N\) and put
+\[
+ \bar R_N=\frac{1}{K}\sum_{K\le j<2K}R_{j,N},
+ \qquad F_{k,N}=R_{k,N}-\bar R_N .
+\]
+The original distant sum after the product cutoff differs from
+\(\normlog{\sum_{k<2K}u_k R_{k,N}}^2\) by
+\(O((2H+1)K\log(2X))=O(X^{3/4}\log(2X))\).
+Indeed, \(|R_{k,N}|\ll K\) on the dyad, \(\int_X^{2X}dx/x^2=1/(2X)\), and each of the terms with a given \(k\) has at most \(2H+1\) neighboring indices including itself. The inequality \(2|u_ku_{k'}|\le |u_k|^2+|u_{k'}|^2\) reduces the error to \((2H+1)\sum |u_k|^2\).
+
+The choice of \(u_k\) gives the exact identity
+\begin{equation}\label{eq:distantFold}
+ \sum_{k<2K}u_k R_{k,N}
+ =\frac{3c}{2}\bar R_N+\sum_{k<K}b_k F_{k,N}.
+\end{equation}
+Each \(F_{k,N}\) and \(\bar R_N\) has weighted norm \(O(1)\). Chebyshev's estimate also gives
+\[
+ \sum_{\substack{k<K\\ k=p^j,\ j\ge2}}|b_k|
+ \ll K^{1/2}+K^{1/3}\log(2K)\ll K^{1/2}
+\]
+by separating squares and bounding the \(O(\log K)\) remaining exponent ranges. Thus replacing the right of \eqref{eq:distantFold} by
+\(\sum_{p<K}\lambda_p F_{p,N}\) changes the weighted norm by \(O(K^{1/2})\). Both sums have norm \(O(K)\) by the Chebyshev bound on the total coefficient mass. The squared-norm error is \(O(K^{3/2})=O(X^{3/4})\). Expand the prime-only squared norm and remove the diagonal and pairs of distance at most \(H_\delta\). The same neighbor count, now with \(\sum_{p<K}|\lambda_p|^2\ll K\log(2X)\), gives an \(O(X^{1-\delta}\log(2X))\) error. The surviving ordered pairs combine by conjugation to twice the real part over \(p<q\).
+
+\emph{Products at small mutual distance.}
+By construction \(F_{p,N}(x)=x^{-1}\sum_{n>N}f_p(n)\e{x/(6n)}\). In expanding the products of these rows put \(v_n=\sum_{p<K}|\lambda_p f_p(n)|\), with the sum restricted to primes. At an ordinary second factor the absolute weight is at most \(\log(2X)\). At a compensating second factor it is at most \(K^{-1}\sum_{p<K}|\lambda_p|\ll1\). Therefore \(v_n\ll n\tau(n)\log(2X)\) and \(\sum_{n\le4X}v_n^2\ll X^3(\log(2X))^5\), as in \cref{thm:mean}. For \(|n-m|\le G\), bounding the kernel by \(O(X^{-3})\) and using \(2v_nv_m\le v_n^2+v_m^2\) bounds the rejected terms by
+\[
+ O\!\left(X^{-3}(2G+1)\sum_{n\le4X}v_n^2\right)
+    =O\bigl(X^{1-\delta}(\log(2X))^5\bigr).
+\]
+The terms left are exactly those defining \(\mathcal T_\delta(X)\). This and the preceding error bounds give \eqref{eq:distantReduction}.
+\end{proof}
+
+\subsection{Why large gaps alone give no saving}
+The kernel can stay large even when the original second factors and the two products are well separated. For \(n,m\in[X,2X]\) and \(x\in[X,2X]\), we have \(\bigl|2\pi x(1/n-1/m)/6\bigr|\le \pi/3\). Hence
+\begin{equation}\label{eq:distantKernelLower}
+ \Repart\mathcal K_X(n,m)\ \ge\ \frac{7}{48X^3}.
+\end{equation}
+This size occurs on a set of order-\(X\) absolute mass for the actual coefficients. For example, take \(d,d'\in[3K/2,8K/5]\), \(k\) prime in \([7K/10,18K/25]\), and \(k'\) prime in \([4K/5,17K/20]\). For all sufficiently large \(X\), both products lie in \([X,2X]\), their difference is \(\gg X\), and \(k'-k\gg K\). Both prime intervals are in the ordinary part of \(u\).
+
+The prime number theorem gives \(\sum|\lambda_p|\gg K\) in each of those two intervals \citep[chapter on the prime number theorem]{davenportbook}. The \(d\) interval likewise satisfies \(\sum |a_d|\gg K\). In fact
+\[
+ \sum_{\substack{d\le t\\(d,6)=1}}\mu(d)^2
+ =\frac{t}{3}\prod_{p>3}(1-p^{-2})+O(\sqrt t),
+\]
+by expanding \(\mu(d)^2=\sum_{r^2\mid d}\mu(r)\), counting the remaining integers coprime to 6 and extending the absolutely convergent sum over \(r\). The Euler product is positive. On the indicated ranges, \(nm\ge X^2\). Summing \(nm|\mathcal K_X(n,m)a_d a_{d'} u_k u_{k'}|\) over this box therefore gives \(\gg X^{-1}K^4\asymp X\). The unrestricted absolute sum is \(O(X^{-3}V(4X)^2)=O(X)\). Thus an absolute-value estimate on the original expanded distant sum has order \(X\), even if the small products and near-product pairs are excluded. This is a statement about the absolute sum before the rows are combined. The signed sum can be smaller.
+
+\subsection{The remaining signed estimate}
+For a fixed \(0<\delta\le1/4\), the open step in \eqref{eq:distantReduction} is to prove
+\[
+ |\mathcal T_\delta(X)|\ll X^{1-\eta}
+ \qquad\text{for some fixed }\eta>0.
+\]
+The error in \eqref{eq:distantReduction} already saves a fixed power for every such \(\delta\), so a fixed-power bound for either side transfers to the other with a possible reduction in the saving. The classical estimate in \eqref{eq:classicalFull} and the nearby bound in \eqref{eq:classicalNear} still give
+\(\mathcal T_\delta(X)\ll_\delta X\exp(-\gamma'\Phi(X))\) for some \(\gamma'>0\). They do not supply the fixed \(\eta\).
+
+In \(\mathcal T_\delta\), the prime sign is \(\chi(p)\chi(q)\), and the compensated kernel still contains both Möbius signs. An estimate for a fixed prime gap gives no uniform control of this kernel over the full range of gaps. Bounding the prime prefixes separately with a hypothetical power saving also has a strong analytic cost. If
+\(P(t)=\sum_{p\le t}\chi(p)\log p\) were \(O(t^{1-\eta_0})\) for a fixed \(\eta_0>0\), Chebyshev's bound on higher prime powers would give
+\(\sum_{k\le t}b_k=O(t^{1-\min(\eta_0,\,1/2)})\). The integral
+\[
+ s\int_1^\infty \left(\sum_{k\le t} b_k\right)t^{-s-1}\,dt
+\]
+represents \(-L'(s,\chi)/L(s,\chi)\) for \(\Repart s>1\). Under that hypothetical estimate it would continue holomorphically to
+\(\Repart s>1-\min(\eta_0,1/2)\), thereby excluding zeros of \(L(s,\chi)\) there. The remaining question is whether the \emph{weighted quadratic sum} can be bounded directly, using the correlation between the two signed rows.
+
+\section{What the prime compensation cancels}\label{sec:compensatedModes}
+
+We now work directly with \(\mathcal T_\delta(X)\) from \cref{prop:distantcross}, with the same fixed \(0<\delta\le1/4\). The two signs can be retained in a single integral by separating the product weight in the logarithm of \(dk\). This gives a power-saving estimate for the part of the integral centered at frequency zero. A separate Mellin identity tests whether the compensation also removes the contribution of zeros at a fixed nonzero frequency.
+
+\subsection{A bound for the central frequencies}
+
+Use \(N=X^{1-\delta/3}\). Let \(\eta_0\) be a fixed smooth cutoff of values in \([0,1]\), zero through 1 and one from 2 onward. Let \(\xi\) be a smooth cutoff equal to one on \([0,4]\) and zero from 8 onward. Set \(y=x/X\) and, for \(v\in\mathbb R\), define
+\[
+ W_{X,y}(v)=
+ \frac{e^v}{y}\exp\!\left(\frac{i\kappa y}{e^v}\right)
+       \eta_0(Xe^v/N)\xi(e^v),
+ \qquad \kappa=\frac{2\pi}{6}.
+\]
+Use the transform \(\widehat W_{X,y}(t)=\int_{\mathbb R} W_{X,y}(v)e^{-itv}\,dv\). Define the signed factors
+\begin{align}
+ A_D(t)&=\sum_{d\le D}a_d(d/D)^{it},\nonumber\\
+ B_K(t)&=\sum_{p<K}\lambda_p
+       \left((p/K)^{it}-\frac{1}{K}\sum_{K\le j<2K}(j/K)^{it}\right),
+       \label{eq:centeredPrimeFactor}
+\end{align}
+where the outer sum in \(B_K\) is over primes. For a measurable frequency set \(I\subseteq\mathbb R\), put
+\[
+ S_I(x)=\frac{1}{2\pi}
+  \int_I \widehat W_{X,x/X}(t)(DK/X)^{it}A_D(t)B_K(t)\,dt .
+\]
+There is no absolute value on the prime or Möbius coefficients in this representation.
+
+\begin{proposition}\label{prop:compensatedModes}
+Put \(U=X^{-\delta/3}\), \(T=8X^{\delta/3}\) and \(I_{\rm mid}=\{t:U<|t|\le T\}\). Then
+\begin{equation}\label{eq:middlePrimeEnergy}
+ \mathcal T_\delta(X)
+   =\normlog{S_{I_{\rm mid}}}^{\,2}
+      +O\bigl(X^{1-\delta}(\log(2X))^5\bigr).
+\end{equation}
+For every \(0<U\le1\), the central part satisfies the sharper separate bounds
+\begin{align}
+ \sup_{X\le x\le2X}|S_{[-U,U]}(x)|&\ll X U^3,\nonumber\\
+ \normlog{S_{[-U,U]}}^2&\ll X U^6.\label{eq:centeredFrequencyWindow}
+\end{align}
+These statements use Chebyshev's estimate and Fourier inversion without a fixed zero-free strip.
+\end{proposition}
+
+\begin{proof}
+First restore the near-prime pairs and near-product pairs discarded in \cref{prop:distantcross} to express \(\mathcal T_\delta\) as
+\(\normlog{\sum_{p<K}\lambda_p F_{p,N}}^2+O(X^{1-\delta}(\log(2X))^5)\).
+Replace the sharp lower product boundary in the rows by \(\eta_0(n/N)\). To bound the change in the energy, every changed term has \(n\le 2N\) or \(m\le2N\). The argument for the absolute product mass \(V\) in \cref{prop:distantcross} also applies to these rows. The ordinary absolute \(k\)-weights are \(|\lambda_k|\) on primes and zero on other integers. The compensating absolute weights are at most \(K^{-1}\sum_{p<K}|\lambda_p|\ll1\). In particular the absolute product mass through \(V_0\) is \(\ll V_0^2\log(2X)\), and through \(4X\) it is \(\ll X^2\). Splitting the other product at \(4N\) in \eqref{eq:distantKernel} gives the same bound as \eqref{eq:distantProductLoss} with \(N\) replaced by \(2N\), hence an \(O(X^{1-\delta}(\log(2X))^2)\) error in the energy. The cutoff equals one on the full upper product range by the definition of \(\xi\). Fourier inversion in \(v=\log(dk/X)\) now identifies the smoothed sum with \(S_{\mathbb R}\), since \(e^{itv}=(DK/X)^{it}(d/D)^{it}(k/K)^{it}\).
+
+For \(0\le j\le4\), the derivatives \(\partial_t^j\widehat W_{X,y}\) are uniformly bounded by integrating \(O(e^v|v|^j)\) over \(v\le\log 8\). The derivatives of \(A_D\) through order four are \(O(D)\) by \(\sum_{d\le D}(\log(D/d))^j\ll_j D\). Those of \(B_K\) are \(O(K)\), using
+\[
+ \sum_{p<K}(\log p)(\log(K/p))^j\ll_j K.
+\]
+For \(j=0\) this is Chebyshev's estimate. For \(j\ge1\) partial summation bounds the sum by a constant times \(\int_1^K(\log(K/z))^{j-1}\,dz\ll_j K\). The logs for the compensating interval lie in \([0,\log 2]\). Finally \(\log(DK/X)=O(1)\).
+
+Write \(G_x(t)=\widehat W_{X,x/X}(t)(DK/X)^{it}A_D(t)B_K(t)\). Its derivatives through order four are \(O(X)\), and \(G_x(0)=0\) by \eqref{eq:centeredPrimeFactor}. On \([-U,U]\) the odd Taylor terms integrate to zero. The first possible contribution is
+\[
+ S_{[-U,U]}(x)=\frac{U^3}{6\pi}G_x''(0)+O(XU^5).
+\]
+Integrating its square against \(dx/x^2\) proves \eqref{eq:centeredFrequencyWindow}. The same argument with only the first derivative bounds gives \(O(XU^2)\) for either one-sided interval \([0,U]\) or \([-U,0]\).
+
+For \(|t|\ge T=8X^{\delta/3}\), the \(v\)-phase \(\kappa y e^{-v}-tv\) has first derivative of magnitude at least \(|t|/2\) on the support. The remaining phase derivatives are \(O_j(X/N)=O_j(X^{\delta/3})\). The derivatives of every fixed order of the amplitude \((e^v/y)\eta_0(Xe^v/N)\xi(e^v)\) have uniformly bounded \(L^1(dv)\) norm. In fact they are \(O_j(e^v)\) up to \(v=\log8\). Repeated integration by parts gives \(\widehat W_{X,y}(t)\ll_j |t|^{-j}\) on this tail. To see uniformity, derivatives of each fixed order of the reciprocal first phase derivative are \(O_j(|t|^{-1})\) on the support. The smooth compact support removes the endpoint terms. Using \(j=5\) and \(|A_DB_K|\ll X\) gives
+\[
+ \sup_{X\le x\le2X}|S_{\{|t|>T\}}(x)|
+ \ll XT^{-4}\ll X^{1-4\delta/3}.
+\]
+
+With \(U=X^{-\delta/3}\) the central part has weighted norm \(O(X^{1/2-\delta})\), and the tail has weighted norm \(O(X^{1/2-4\delta/3})\). The total norm of \(S_{\mathbb R}\) is \(O(X^{1/2})\) by the separate coefficient mass bounds and the bounded original weight \(dk/x\). Subtracting the two frequency parts therefore changes the squared norm by \(O(X^{1-\delta})\). Together with the smoothing and pair errors this proves \eqref{eq:middlePrimeEnergy}.
+\end{proof}
+
+\subsection{A fixed nonzero compensated mode still detects zeros}
+
+The bound near frequency zero tests the exact vanishing in \eqref{eq:centeredPrimeFactor}. To see what happens at one nonzero frequency, take
+\[
+ h(t)=\int_1^2 u^{it}\,du,\qquad
+ B(z,t)=\sum_{p\le z}\lambda_p\big((p/z)^{it}-h(t)\big)
+ \quad (z\ge1).
+\]
+At any fixed real \(t\), \(B(z,t)=B_{\lfloor z\rfloor}(t)+O_t(\log(2z))\) for \(z\ge2\). The Riemann sum for \(h(t)\) differs from the integral by \(O_t(1/\lfloor z\rfloor)\). Changing \(z\) to \(\lfloor z\rfloor\) changes the scale factor by \(O_t(1/\lfloor z\rfloor)\) and the prime endpoint can contribute at most \(O(\log(2z))\). Chebyshev's bound on the total prime weight gives the claimed error.
+
+\begin{proposition}\label{prop:centeredModePole}
+Fix \(0<|t|<\pi/\log 2\). If \(B_K(t)=O_t(K^{1-\epsilon})\) uniformly over integer \(K\) for some \(\epsilon>0\), then \(L(s,\chi)\) has no zeros in
+\[
+ \Repart s>\max(1-\epsilon,1/2).
+\]
+\end{proposition}
+
+\begin{proof}
+For \(\Repart s>1\), absolute convergence allows the terms to be integrated separately:
+\begin{equation}\label{eq:centeredModeMellin}
+ \int_1^\infty B(z,t)z^{-s-1}\,dz
+ =\left(\frac{1}{s+it}-\frac{h(t)}{s}\right)
+     \sum_p\frac{\lambda_p}{p^s}.
+\end{equation}
+Indeed the two integrals starting at \(z=p\) give \(p^{-s}/(s+it)\) and \(p^{-s}/s\). The prime series equals \(-L'(s,\chi)/L(s,\chi)\) minus the higher prime powers by the Euler product \citep[Eq.~(25.15.2)]{dlmfdir}. The higher-power series is absolutely and locally uniformly convergent on \(\Repart s>1/2\), since for each \(\sigma>1/2\),
+\(\sum_p(\log p)p^{-2\sigma}(1-p^{-\sigma})^{-1}<\infty\).
+Consequently each zero of \(L\) in this half-plane gives a pole of the meromorphic continuation of the prime series.
+
+For the indicated \(t\) the multiplier in \eqref{eq:centeredModeMellin} has no zero on \(\Repart s>0\). Its numerator is \(s(1-h(t))-it h(t)\). The interval of phases has nonzero length, so \(|h(t)|<1\). The numerator has its only zero at \(s=it h(t)/(1-h(t))\), whose real part is
+\[
+ -\frac{t\,\operatorname{Im} h(t)}{|1-h(t)|^2}<0.
+\]
+Here \(\sin(t\log u)\) has the sign of \(t\) for \(1<u\le2\). Under the assumed bound, the left side of \eqref{eq:centeredModeMellin} is holomorphic on \(\Repart s>\max(1-\epsilon,1/2)\), using the discrete-to-continuous estimate above. The identity theorem for meromorphic functions now excludes any of the indicated poles.
+\end{proof}
+
+In particular \(t=1\) lies in the remaining frequency set for large \(X\) and satisfies \cref{prop:centeredModePole}. Applying a separate fixed-power estimate to the compensated prime factor at that frequency would already supply a fixed zero-free half-plane. Equation~\eqref{eq:middlePrimeEnergy} asks for a bound on the integral of the \emph{product} of the signed Möbius and prime factors against \(\widehat W\). The pole test applies to the prime factor alone. A converse for the joint integral would require a separate argument. The present calculation gives the central and tail estimates, and leaves the fixed-power estimate for the middle integral open.
+
+\section{The middle frequencies outside the band around one}\label{sec:middleExterior}
+
+Use the parameters of \cref{prop:compensatedModes} with \(\delta=1/4\), so \(N=X^{11/12}\), \(U_0=X^{-1/12}\) and \(T_0=8X^{1/12}\). We use a fixed even smooth mask \(\psi\), of values in \([0,1]\), supported on \(1/2\le |t|\le2\) and equal to one on \(3/4\le |t|\le3/2\). For a bounded mask \(b(t)\), write \(S[b](x)\) for the integral defining \(S_I(x)\) with \(\one_I(t)\) replaced by \(b(t)\). This is linear in the mask. All estimates below use the same smoothed product cutoff as \cref{sec:compensatedModes}.
+
+\subsection{Power saving on the exterior frequencies}
+
+Let \(\sigma\) be an even smooth cutoff of values in \([0,1]\), equal to one on \([-1,1]\) and zero outside \([-2,2]\). Write \(\sigma_R(t)=\sigma(t/R)\). The complementary cutoff \(1-\sigma_R\) admits a pointwise bound in the product variable and makes the contribution of products \(n\gg X/R\) rapidly decreasing in \(Rn/X\).
+
+\begin{proposition}\label{prop:exteriorMellin}
+For \(2\le R\le X\),
+\begin{equation}\label{eq:smoothHighpass}
+ \sup_{X\le x\le2X}|S[1-\sigma_R](x)|\ll
+             \frac{X}{R^2}\log(2R).
+\end{equation}
+For any \(R\ge2\), any mask of absolute value at most one supported on \([R,\infty)\), and every \(A>0\), the corresponding supremum is \(O_A(XR^{-A})\).
+
+Fix \(0<\beta<1/12\) and set \(R=X^\beta\), \(U=R^{-2/3}\). For large \(X\) define
+\[
+ b_{\rm rem}(t)=(1-\psi(t))\,\sigma_R(t)\,\one_{\{|t|>U\}}.
+\]
+Then
+\begin{equation}\label{eq:exteriorReduction}
+ \mathcal T_{1/4}(X)=
+ \normlog{S[\psi]+S[b_{\rm rem}]}^2
+ +O_\beta\!\left(X^{1-2\beta}\log(2X)
+                 +X^{3/4}(\log(2X))^5\right).
+\end{equation}
+The remaining exterior mask is supported in \(U<|t|<2R\) and removes the part where \(\psi=1\). The squared norm in \eqref{eq:exteriorReduction} retains the interaction between the two masks. For the exterior alone, replacing \(S_{I_{\rm mid}}-S[\psi]\) by \(S[b_{\rm rem}]\) changes its squared norm by \(O(XR^{-2}\log(2R))\).
+\end{proposition}
+
+\begin{proof}
+\emph{Localizing a smooth frequency cutoff in the products.}
+Use the signed coefficients
+\[
+ g_X(n)=n^{-1}\sum_{p<K}\lambda_p f_p(n).
+\]
+Their expression as a product sum has first-factor weights \(a_d\) and second-factor weights \(b^{\rm p}_k\), where \(b^{\rm p}_k=\lambda_k\) for primes below \(K\), zero for other \(k<K\), and \(-K^{-1}\sum_{p<K}\lambda_p\) for \(K\le k<2K\). Thus
+\(\sum_{k\le L}|b^{\rm p}_k|\ll L\) and \(\sum_n|g_X(n)|\ll X\).
+For \(1\le B\le4X\), a refined product-mass bound is
+\begin{equation}\label{eq:exteriorMass}
+ \sum_{n\le B}n|g_X(n)|\ll B^2\log(8X/B).
+\end{equation}
+In fact the mass is at most
+\(\sum_{k<2K}k|b^{\rm p}_k|\sum_{d\le\min(D,B/k)}d\).
+For \(k\le B/D\) use \(\sum_{k\le L}k|b^{\rm p}_k|\ll L^2\) and \(\sum_{d\le D}d\ll D^2\). For \(k>B/D\) the inner bound \((B/k)^2\) reduces the estimate to \(B^2\sum_{k>B/D}|b^{\rm p}_k|/k\). Partial summation bounds this last prime and compensation weight sum by a constant times \(1+\log(2K/\max(1,B/D))\) when the range is nonempty. Since \(2KD\le4X\), the bound implies \eqref{eq:exteriorMass}.
+
+Write \(W(v)=W_{X,x/X}(v)\), and let \(\vartheta_R(q)=R\check\sigma(Rq)\), where \(\check\sigma(q)=(2\pi)^{-1}\int_{\mathbb R}\sigma(t)e^{itq}\,dt\).
+Fourier inversion gives the exact signed representation
+\begin{equation}\label{eq:exteriorProjection}
+ S[1-\sigma_R](x)=
+ \sum_{n\le4X}g_X(n)
+   \left(W-\vartheta_R*W\right)(\log(n/X)).
+\end{equation}
+Here the moments of \(\vartheta_R\) are \(1\) in degree zero and \(0\) in every positive degree because \(\sigma=1\) in a neighborhood of zero. Its \(L^1\) norm is bounded and \(\vartheta_R(q)\ll_j R(1+R|q|)^{-j}\) for every \(j\).
+
+For \(z=e^v\in(0,4]\), every fixed integer \(j\ge0\), and \(|q|\le1\), the weight satisfies \(|W^{(j)}(v-q)|\ll_j z^{1-j}\). Indeed the phase derivatives are \(O_j(z^{-1})\), the amplitude and its fixed-order derivatives are \(O_j(z)\), and the cutoff derivatives in the logarithmic variable are uniformly bounded. Also \(\|W\|_{L^1(dv)}\ll1\). If \(z\le R^{-1}\), convolution on \(|q|\le1\) is bounded by \(O(z)\) and the rest is \(O_A(R^{-A})\). If \(z\ge R^{-1}\), subtract the Taylor polynomial for \(W(v-q)\) of degree \(j-1\) in the convolution. Its constant term reproduces \(W(v)\) and its other terms integrate to zero. On \(|q|\le1\), the remainder integral is \(\ll_j z^{1-j}R^{-j}\). On \(|q|>1\), the \(L^1\) bound for \(W\), the bounds \(|W^{(h)}(v)|\ll_h z^{1-h}\) for \(h<j\), and rapid decay of \(\vartheta_R\) give \(O_{A,j}(R^{-A})\). In estimating the polynomial tails here \(z^{-1}\le R\). In both cases we obtain
+\begin{equation}\label{eq:exteriorLocal}
+ \big|W(v)-(\vartheta_R*W)(v)\big|
+ \ll_{A,j} z\min(1,(Rz)^{-j})+R^{-A}.
+\end{equation}
+
+The first term gives a contribution \(\ll X R^{-2}\log(2R)\) for \(n\le X/R\) by \eqref{eq:exteriorMass}. For \(n>X/R\), sum in dyads starting at \(X/R\). The dyad \(2^hX/R<n\le2^{h+1}X/R\) gains a factor \(O(2^{-hj})\) in \eqref{eq:exteriorLocal} and costs at most \(O(2^{2h}X R^{-2}\log(2R))\) in product mass divided by \(X\). Choosing \(j>2\) makes the dyad sum convergent. The remainder is bounded using \(\sum|g_X|\ll X\), with \(A>2\). This proves \eqref{eq:smoothHighpass}.
+
+\emph{Positive frequencies.}
+The phase of \(\widehat W_{X,y}(t)\) is \(\kappa y e^{-v}-tv\). For \(t\ge1\), its first derivative is \(-(\kappa y e^{-v}+t)\) and has no zero. Every fixed derivative of the reciprocal of this first derivative is \(O_j((\kappa y e^{-v}+t)^{-1})=O_j(t^{-1})\). The amplitude derivatives have uniformly bounded \(L^1(dv)\) norms, as in the proof of \cref{prop:compensatedModes}. Integration by parts of arbitrary order yields \(\widehat W_{X,y}(t)\ll_j t^{-j}\) on \(t\ge1\). Inserting \(|A_DB_K|\ll X\) in the integral proves the stated positive-frequency estimate. The negative-frequency phase can have a stationary point, at \(e^v=\kappa y/|t|\). The product estimate above controls that part for the smooth exterior cutoff.
+
+\emph{Joining the frequency pieces.}
+For large \(X\), \(U_0<U<1/2\) and \(2< R<2R<T_0\), so the support of \(\psi\) is inside the passband of \(\sigma_R\). In \(S_{I_{\rm mid}}\), extending the low-frequency deletion from \(U_0\) to \(U\) costs \(O(XU^3)\) pointwise by \eqref{eq:centeredFrequencyWindow}, applied to the difference of two symmetric windows. Applying \(\sigma_R\) on the rest costs \(O(XR^{-2}\log(2R)+X^{2/3})\) pointwise by \eqref{eq:smoothHighpass} and the tail bound beyond \(T_0\) in \cref{prop:compensatedModes}. With \(U^3=R^{-2}\), the total pointwise error is \(O(XR^{-2}\log(2R))\). The weighted norm of \(S_{I_{\rm mid}}\) is \(O(\sqrt X)\), so replacing it by \(S[\psi]+S[b_{\rm rem}]\) changes the squared norm by \(O(XR^{-2}\log(2R))\). Substitution in \eqref{eq:middlePrimeEnergy} proves \eqref{eq:exteriorReduction}. The same comparison after subtracting \(S[\psi]\) holds because its weighted norm is \(O(\sqrt X)\) by the fixed support and bounded Fourier weight.
+\end{proof}
+
+For example, \(\beta=1/24\) leaves \(X^{-1/36}<|t|<2X^{1/24}\) in the exterior mask, with an \(O(X^{11/12}\log(2X)+X^{3/4}(\log(2X))^5)\) error in the energy. The smooth outer component itself has squared norm \(O(X^{5/6}(\log(2X))^2)\) at this choice. These are power savings on parts of the original middle band. Fixed nonzero frequencies where \(1-\psi\) is nonzero are still present.
+
+\subsection{Separate square means on fixed bands}
+
+One possible attempt on the remaining mask is to average the prime or Möbius factor first on a fixed interval of nonzero frequencies. The next result extends \cref{prop:centeredModePole} to that test. It applies on any fixed bounded interval \(J\) with nonempty interior, including intervals disjoint from the support of \(\psi\).
+
+\begin{proposition}\label{prop:fixedBandPole}
+If either
+\[
+ \|B_K\|_{L^2(J,dt)}\ll_J K^{1-\epsilon}
+ \qquad\text{or}\qquad
+ \|A_D\|_{L^2(J,dt)}\ll_J D^{1-\epsilon}
+\]
+holds for some fixed \(\epsilon>0\) uniformly over integers \(K\) or \(D\) respectively, then \(L(s,\chi)\) is zero-free on
+\(\Repart s>\max(1-\epsilon,1/2)\).
+\end{proposition}
+
+\begin{proof}
+Consider first the prime estimate. Use \(B(z,t)\) and \(h(t)\) from \cref{prop:centeredModePole}. The estimate relating \(B(z,t)\) to \(B_{\lfloor z\rfloor}(t)\) is uniform for \(t\) in bounded \(J\). Integrating \(B(z,t)\) against the conjugate of any fixed smooth test function compactly supported in \(J\), the assumed \(L^2\) bound and Cauchy--Schwarz give a scalar function of \(z\) of size \(O(z^{1-\epsilon}+\log(2z))\). Its \(z^{-s-1}\)-integral is holomorphic on the stated half-plane.
+
+For \(\Repart s>1\), \eqref{eq:centeredModeMellin} represents this integral by the prime series times the integral of
+\(m_s(t)=1/(s+it)-h(t)/s\) against the test function. If \(\rho\) is a zero of \(L\) in the claimed half-plane, the prime series has a pole at \(\rho\) by the Euler product and the holomorphy of the higher prime powers there. The function \(m_\rho(t)\) is real analytic for all real \(t\). Its derivative at zero equals
+\[
+ -\frac{i}{\rho^2}
+ \left(1+\rho\int_1^2\log u\,du\right),
+\]
+which is nonzero because \(\Repart\rho>1/2\) and the integral is positive. Thus \(m_\rho\) is nonzero on some open subinterval of \(J\). Choose the test function to be \(m_\rho(t)\) times a nonnegative smooth bump supported on that subinterval. The integral of \(m_\rho\) against its conjugate test is strictly positive, so the pole survives. This contradicts holomorphy of the scalar Mellin integral.
+
+For the Möbius estimate put \(A(z,t)=\sum_{d\le z}a_d(d/z)^{it}\). For real \(t\) this differs from \(A_{\lfloor z\rfloor}(t)\) by the common unit-modulus factor \((\lfloor z\rfloor/z)^{it}\), so the same \(L^2\) bound holds in \(z\ge1\). In \(\Repart s>1\) the corresponding Mellin identity is
+\[
+ \int_1^\infty A(z,t)z^{-s-1}\,dz
+       =\frac{1}{(s+it)L(s,\chi)}.
+\]
+This follows by integrating each term starting at \(z=d\). At an alleged zero \(\rho\), the multiplier \((\rho+it)^{-1}\) is everywhere nonzero on \(J\). Choosing a test function as in the prime case preserves the pole of the reciprocal. The same holomorphy argument excludes it.
+\end{proof}
+
+The fixed-band test concerns bounds on the two factors separately. Equation~\eqref{eq:exteriorReduction} still leaves a signed product of the factors integrated against the reciprocal-phase weight on the exterior frequencies \(U<|t|<2R\) where \(1-\psi\) is nonzero. A fixed-power bound for this joint integral, even just on its fixed nonzero subintervals, remains to be proved.
+
+\section{A fixed positive band outside the central band}\label{sec:fixedPositiveBand}
+
+Fix a nonzero smooth mask \(0\le\omega\le1\) supported in \(3<t<4\). This is disjoint from the support of \(\psi\) in \cref{sec:middleExterior}. We retain the signed prime and Möbius factors in \(S[\omega]\) and use the same smooth cutoffs with \(N=X^{11/12}\). Write
+\[
+ E_\omega(X)=\normlog{S[\omega]}^2
+             =\frac{1}{X}\int_1^2 |S[\omega](Xy)|^2\frac{dy}{y^2}.
+\]
+
+\subsection{Removing the lower product cutoff}
+
+Define the limiting kernel on this band by
+\[
+ \mathcal K_\infty(t,y)=\frac{1}{y}\int_0^\infty
+          \xi(u)u^{-it}\exp(i\kappa y/u)\,du
+ =\frac{1}{y}\int_{1/8}^\infty
+          \xi(1/z) z^{it-2}\exp(i\kappa yz)\,dz .
+\]
+The upper product cutoff \(\xi\) is the one in \cref{sec:compensatedModes}. Only the lower cutoff has been removed.
+
+\begin{lemma}\label{lem:fixedBandKernel}
+Uniformly for \(t\in[3,4]\) and \(1\le y\le2\), for every \(M>0\),
+\[
+ \widehat W_{X,y}(t)=\mathcal K_\infty(t,y)+O_M(X^{-M}).
+\]
+The kernel map \(f\mapsto \int_3^4 f(t)\mathcal K_\infty(t,y)\,dt\), restricted to \(1\le y\le2\), is injective on \(L^1([3,4],dt)\).
+\end{lemma}
+
+\begin{proof}
+Put \(Z=X/N\). Under \(z=e^{-v}\), the difference from \(\widehat W_{X,y}\) has amplitude \(y^{-1}z^{it-2}(1-\eta_0(Z/z))\xi(1/z)\) against \(\exp(i\kappa yz)\). It is supported on \(z\ge Z/2\), where \(\xi(1/z)=1\) for large \(X\). Every fixed derivative of order \(j\) of this amplitude is \(O_j(z^{-2-j})\) uniformly on the band. Derivatives falling on the transition are supported at \(z\asymp Z\). Integrating by parts \(j\) times yields \(O_j(Z^{-1-j})\), which gives the arbitrary power since \(Z=X^{1/12}\).
+
+For injectivity, multiply the kernel map by \(y\). Its result is the Fourier--Laplace integral of the \(L^1\) function
+\[
+ g_f(z)=\one_{\{z\ge1/8\}}\,\xi(1/z)z^{-2}
+                  \int_3^4 f(t)e^{it\log z}\,dt
+\]
+against \(\exp(i\kappa yz)\). This defines a holomorphic function for \(\operatorname{Im}y>0\), continuous up to the real axis. If its boundary values vanish on \([1,2]\), reflection across the interior of that interval and the identity theorem give vanishing on the upper half-plane. Taking real boundary values and using uniqueness of the Fourier transform on \(L^1\) gives \(g_f=0\) almost everywhere. Since \(\xi(1/z)=1\) for \(z\ge1/4\), the continuous function \(\int_3^4 f(t)e^{itv}\,dt\) vanishes on a real interval of \(v=\log z\). It is entire in \(v\) by compact support in \(t\), so Fourier uniqueness gives \(f=0\) almost everywhere.
+\end{proof}
+
+The kernel replacement changes \(S[\omega]\) by \(O_M(X^{-M})\) for each \(M\), since \(|A_DB_K|\ll X\) and the band has fixed length. The classical estimate \eqref{eq:classicalSums} gives
+\begin{equation}\label{eq:fixedBandClassical}
+ E_\omega(X)\ll_\omega X\exp(-c_\omega\Phi(X))
+\end{equation}
+for some \(c_\omega>0\). In detail, fixed-range \(t\) twists \(n^{it}\) cost a derivative of size \(O_\omega(1/n)\) in partial summation. For the primes, removing the proper prime powers from the signed von Mangoldt prefix costs \(O(\sqrt n)\). Splitting the prefix integrals at the square root of their endpoint gives the classical saving on both signed factors, and the compensating average has magnitude at most one. Inserting those estimates in the integral and squaring gives \eqref{eq:fixedBandClassical}. The kernel replacement removes an \(X\)-dependent analytic term with a power-saving error. The bound for the full fixed band still has exponent one.
+
+\subsection{A joint test with finitely many rightmost zeros}
+
+A common zero enters \(A_D\) through \(1/L\) and \(B_K\) through \(-L'/L\). The next conditional calculation tests whether those contributions can disappear when the signed factors are multiplied and observed over \(1\le y\le2\). Its assumption is a finite set of rightmost zeros separated in real part from all the others.
+
+\begin{proposition}\label{prop:fixedBandJointPole}
+Suppose there are fixed \(\beta\in(1/2,1)\), \(\Delta>0\) and a nonempty finite set \(\mathcal Z\) of zeros of \(L(s,\chi)\) on \(\Repart s=\beta\) such that every other zero has real part at most \(\beta-\Delta\). Let \(r\) be the largest multiplicity in \(\mathcal Z\). Then
+\begin{equation}\label{eq:fixedBandLimsup}
+ \limsup_{X\to\infty}
+   \frac{X^{1-2\beta}}{(\log X)^{2(r-1)}}\,E_\omega(X)>0 .
+\end{equation}
+In particular, under this hypothesis a bound \(E_\omega(X)\ll X^{1-\epsilon}\) is impossible for \(\beta>1-\epsilon/2\).
+\end{proposition}
+
+\begin{proof}
+\emph{Isolating the residues.}
+Let \(r_\rho\) be the multiplicity of \(\rho\), put \(\mathcal Z_r=\{\rho\in\mathcal Z:r_\rho=r\}\), and for \(\rho\in\mathcal Z_r\) write
+\[
+ c_\rho=\lim_{s\to\rho}\frac{(s-\rho)^r}{L(s,\chi)}\ne0,
+ \qquad
+ m_\nu(t)=\frac{1}{\nu+it}-\frac{h(t)}{\nu},
+ \qquad
+ h(t)=\int_1^2 u^{it}\,du .
+\]
+Choose \(\sigma_0\) with \(\max(1/2,\beta-\Delta)<\sigma_0<\beta\). We explain the contour error to keep the residue calculation separate from an unproved expansion of a sharp cutoff.
+
+At sufficiently large heights there are no zeros on a slightly wider fixed strip to the right of a line between \(\max(1/2,\beta-\Delta)\) and \(\sigma_0\). On discs centered at \(2+iv\) in that region choose the branch of \(\log L\) with its Euler-product value at the center. Bounded partial sums of the fixed nonprincipal character give polynomial growth of \(L\) throughout the discs by partial summation, so the real part of \(\log L\) is bounded above by \(O(\log(2+|v|))\). Borel--Carathéodory bounds \(|\log L|\) by the same order on smaller discs. The Euler product bounds the logarithm on a fixed inner disc contained in \(\Repart s>1\). The three-circles theorem between these discs yields \(O((\log(2+|v|))^\theta)\) for some \(\theta<1\) down to \(\sigma_0\), with room for Cauchy's derivative estimate. Consequently \(1/L\) and \(L'/L\) are \(O_\eta((2+|v|)^\eta)\) there for each \(\eta>0\), uniformly on the high horizontal segments and the vertical line at \(\sigma_0\). Bounded heights on that vertical line are a compact set free of poles.
+
+Apply truncated Perron to \(1/L(s-it,\chi)\) and \(-L'(s-it,\chi)/L(s-it,\chi)\) at a half-integer \(Y\), with height \(Y^2\) and initial line \(1+1/\log Y\) \citep[\S17]{davenportbook}. Shift the contour to \(\sigma_0\). For \(t\) in a fixed bounded interval the only crossed poles are \(s=\rho+it\) for \(\rho\in\mathcal Z\), once \(Y\) is sufficiently large. The left edge is \(O_\eta(Y^{\sigma_0+2\eta}\log Y)\), and the two horizontal edges are \(O_\eta(Y^{-1+2\eta})\). The usual truncation error is \(O(Y^{-1}(\log Y)^C)\) for fixed \(C\). Indeed the coefficients are \(O(\log(2n))\), and the factor \(\min(1,(Y^2|\log(Y/n)|)^{-1})\) sums over half-integer distances from \(Y\) on \(Y/2<n<2Y\), with the farther ranges bounded by absolute convergence on the initial line. Taking \(\eta\) sufficiently small makes the combined error \(O(Y^{\beta-\delta_0})\) for a fixed \(\delta_0>0\).
+
+For \(A_D(t)\) take \(Y=D+1/2\) and divide the twisted sum by \(D^{it}\). The highest log degree in the residue of the pole at \(\rho+it\) is \(r_\rho-1\). Its leading term for \(\rho\in\mathcal Z_r\) comes from differentiating \(Y^s\) \(r-1\) times in \(Y^s/s\), giving the coefficient \(c_\rho/((r-1)!(\rho+it))\). For the prime factor take \(Y=K-1/2\) and divide by \(K^{it}\). The logarithmic derivative has residue \(-r_\nu\). Subtracting proper prime powers costs \(O(\sqrt K)\). Subtracting the compensated untwisted prime sum multiplies its residue by the discrete average of \((j/K)^{it}\), which is \(h(t)+O(1/K)\) uniformly for bounded \(t\). Thus the expansions on \([3,4]\) are
+\begin{align}
+ A_D(t)&=\frac{(\log D)^{r-1}}{(r-1)!}
+       \sum_{\rho\in\mathcal Z_r}
+           \frac{c_\rho D^\rho}{\rho+it}
+        +O\bigl(D^\beta(\log D)^{r-2}\bigr),\label{eq:fixedBandMobResidue}\\
+ B_K(t)&=-\sum_{\nu\in\mathcal Z}r_\nu K^\nu m_\nu(t)
+                   +O(K^{\beta-\delta_1}) \label{eq:fixedBandPrimeResidue}
+\end{align}
+for a fixed \(\delta_1>0\). When \(r=1\), the contour error for \(A_D\) is absorbed by \(D^\beta/\log D\). The half-integer changes in the main terms are absorbed in the displayed errors.
+
+\emph{A nonzero joint coefficient.}
+Since \(D=2\sqrt X+O(1)\) and \(K=\sqrt X+O(1)\), the signed product of \eqref{eq:fixedBandMobResidue} and \eqref{eq:fixedBandPrimeResidue}, inserted into the integral for \(S[\omega]\), gives uniformly for \(1\le y\le2\)
+\begin{equation}\label{eq:fixedBandJointExpansion}
+ \frac{S[\omega](Xy)}{X^\beta(\log X)^{r-1}}
+ =
+ \sum_{\rho\in\mathcal Z_r,\ \nu\in\mathcal Z}
+      e^{i(\operatorname{Im}\rho+\operatorname{Im}\nu)\log X/2}
+      Q_{\rho,\nu}(y)+O((\log X)^{-1}),
+\end{equation}
+where
+\[
+ Q_{\rho,\nu}(y)=
+  -\frac{2^{\rho-r+1}c_\rho r_\nu}{2\pi(r-1)!}
+       \int_3^4
+        \mathcal K_\infty(t,y)\,\omega(t)\,2^{it}
+                      \frac{m_\nu(t)}{\rho+it}\,dt .
+\]
+The kernel replacement error is arbitrarily small by \cref{lem:fixedBandKernel}. For each \(\nu\), \(m_\nu(t)\) is real analytic on the real axis and has derivative \(-i(1+\nu\int_1^2\log u\,du)/\nu^2\ne0\) at \(t=0\). Hence it cannot vanish throughout an open subinterval on which \(\omega\) is nonzero. All the other factors of the integrand apart from \(\mathcal K_\infty\) are defined and the scalar is nonzero. Injectivity in \cref{lem:fixedBandKernel} makes \(Q_{\rho,\nu}\) nonzero on \([1,2]\) in the \(L^2(dy/y^2)\) sense.
+
+Group the coefficients of \eqref{eq:fixedBandJointExpansion} by their logarithmic frequencies \(\tau=(\operatorname{Im}\rho+\operatorname{Im}\nu)/2\), writing \(Q_\tau\) for each grouped coefficient. The maximal \(\tau\) comes from the unique pair with maximal imaginary part in each of \(\mathcal Z_r\) and \(\mathcal Z\), respectively. Its grouped coefficient is therefore nonzero. Integrate the squared norm of \eqref{eq:fixedBandJointExpansion} over \(u=\log X\in[L,2L]\) and divide by \(L\). For distinct frequencies, \(L^{-1}\int_L^{2L} e^{i(\tau-\tau')u}du\) tends to zero. The uniform error in the expansion tends to zero in the same average. The resulting limit is
+\[
+ \lim_{L\to\infty}\frac1L\int_L^{2L}
+        e^{(1-2\beta)u}u^{-2(r-1)}E_\omega(e^u)\,du
+ =\sum_\tau\int_1^2 |Q_\tau(y)|^2\frac{dy}{y^2}>0.
+\]
+This proves \eqref{eq:fixedBandLimsup}.
+\end{proof}
+
+The result treats the signed product and its observation on the real dyad. In the stated zero configuration the highest logarithmic frequency survives the compensation and the \(y\)-integration. The finite-gap assumption supplies the contour separation and the isolation of a maximal frequency. A zero set without that separation would require a different estimate. For the actual fixed-band sum, the unconditional conclusion here is \eqref{eq:fixedBandClassical} together with the power-saving kernel replacement. A fixed-power bound for the full band remains open in this argument. The conditional lower bound concerns \(E_\omega\). An energy containing several masks also has cross terms between them.
+
+\section{Joint residues without a gap at the right edge}\label{sec:crowdedEdge}
+
+The proof of \cref{prop:fixedBandJointPole} isolates a largest logarithmic frequency from finitely many dominant zeros. Claude's independent calculation for the band around one also isolates a joint contribution under a finite-zero hypothesis and identifies the same separation problem when that hypothesis is dropped.\footnote{Working note supplied by Justin Candler, December 7, 2026. The compact-band Cauchy--Schwarz estimate in that note is a sufficient upper bound. A converse relating it to the mean square of the observed integral would require an additional argument.} We now isolate a joint residue in a transform with two independent cutoffs, and a selected prime-zero component on the balanced scale, without a finite gap. These are distinct statements from a lower bound for the sum of all components on the balanced scale.
+
+Throughout, \(\omega\) is any fixed nonzero smooth mask of compact support in a bounded real interval. This includes the band \(3<t<4\) and the mask \(\psi\) of \cref{sec:middleExterior}. Use
+\[
+ A(u,t)=\sum_{d\le u}a_d(d/u)^{it},\qquad
+ B(v,t)=\sum_{p\le v}\lambda_p\bigl((p/v)^{it}-h(t)\bigr),\qquad
+ m_s(t)=\frac{1}{s+it}-\frac{h(t)}s.
+\]
+The kernel replacement and injectivity in \cref{lem:fixedBandKernel} extend to any fixed compact frequency support. The proof uses bounded \(t\) for the integration-by-parts estimates, and compact support for the entire Fourier transform in the injectivity argument. Let \(H=L^2([1,2],dy/y^2)\); we use \(H\)-norms for functions of \(y\) with no \(X^{-1}\) factor.
+
+\subsection{Independent cutoffs and a local joint residue}
+
+Define the signed two-cutoff function and its kernel by
+\begin{align*}
+ F(u,v;y)&=\frac{1}{2\pi}\int_{\mathbb R}
+   \omega(t)2^{it}\mathcal K_\infty(t,y) A(u,t)B(v,t)\,dt,\\
+ \mathcal J_y(s,w)&=\frac{1}{2\pi}\int_{\mathbb R}
+  \omega(t)2^{it}\mathcal K_\infty(t,y)\,
+                 \frac{m_w(t)}{s+it}\,dt .
+\end{align*}
+The factor \(2^{it}\) is the exact scale factor when \(X=K^2,\ D=2K\). The kernel is holomorphic for \(\Repart s,\Repart w>0\), by compact \(t\)-support and \(1\le y\le2\).
+
+\begin{proposition}\label{prop:localJointResidue}
+For \(\Repart s,\Repart w>1\), the Mellin transform in the two cutoffs is
+\begin{equation}\label{eq:rectangularMellin}
+ \int_1^\infty\int_1^\infty F(u,v;y)u^{-s-1}v^{-w-1}\,dv\,du
+     =\frac{\mathcal P(w)}{L(s,\chi)}\,\mathcal J_y(s,w),
+ \qquad \mathcal P(w)=\sum_p\lambda_p p^{-w}.
+\end{equation}
+For any zeros \(\rho,\nu\) with \(\Repart\rho,\Repart\nu>1/2\), let \(r_\rho,r_\nu\) be their multiplicities, and put \(c_\rho=\lim_{s\to\rho}(s-\rho)^{r_\rho}/L(s,\chi)\). The continued transform has nonzero joint Laurent coefficient
+\begin{equation}\label{eq:crowdedLocalCoefficient}
+ [(s-\rho)^{-r_\rho}(w-\nu)^{-1}]\,
+ \frac{\mathcal P(w)}{L(s,\chi)}\,\mathcal J_y(s,w)
+       =-r_\nu c_\rho\,\mathcal J_y(\rho,\nu)
+\end{equation}
+as a function in \(H\).
+\end{proposition}
+
+\begin{proof}
+The trivial absolute bounds \(A(u,t)\ll u\) and \(B(v,t)\ll v\) allow Fubini on the two initial lines. Integrating the \(d\)-term of \(A\) from \(u=d\) gives \(a_d d^{-s}/(s+it)\), while \eqref{eq:centeredModeMellin} gives the transform of \(B\). This proves \eqref{eq:rectangularMellin}. The prime series has a meromorphic continuation for \(\Repart w>1/2\) because the higher prime powers subtracted from \(-L'/L\) are holomorphic there. The coefficient of its simple pole at \(\nu\) is \(-r_\nu\); the top Laurent coefficient of \(1/L\) at \(\rho\) is \(c_\rho\ne0\). Both poles are locally isolated in their own variables. Their coefficient in the product is \eqref{eq:crowdedLocalCoefficient}.
+
+For \(\Repart\nu>1/2\), the real-analytic function \(m_\nu(t)\) is nonzero on a subinterval of every open real interval, since its derivative at zero is
+\[
+ m_\nu'(0)=-i\left(1+\nu\int_1^2\log u\,du\right)/\nu^2\ne0 .
+\]
+Thus \(\omega(t)2^{it}m_\nu(t)/(\rho+it)\) is nonzero on a set of positive measure. Kernel injectivity in \cref{lem:fixedBandKernel} proves \(\mathcal J(\rho,\nu)\ne0\) in \(H\).
+\end{proof}
+
+\subsection{A selected prime zero on the balanced scale}
+
+One can first expand the prime factor while leaving the signed Möbius factor intact. For integer \(K\ge2\) choose a height \(T_K\in[K,K+1]\) off the ordinates of zeros. The classical truncated explicit formula for the primitive character modulo three, with the Euler factor at two removed at the coefficient level, yields uniformly for \(1\le z\le K\)
+\[
+ P(z):=\sum_{p\le z}\lambda_p
+   =-\sum_{|\operatorname{Im}\nu|<T_K}
+          r_\nu\frac{z^\nu}{\nu}
+         +O\bigl(\sqrt z+(\log(2K))^2\bigr).
+\]
+The sum is over distinct nontrivial zeros, with multiplicities \(r_\nu\). The truncated formula gives a uniform \(O((\log(2K))^2)\) error for \(2\le z\le K\) at this choice of height, including the midpoint correction at prime powers. The difference between the primitive and induced sums costs \(O(\log(2z))\) from the powers of two, and removing higher prime powers costs \(O(\sqrt z)\). On \(1\le z<2\) the bound follows from \(\sum_{|\operatorname{Im}\nu|<T_K}r_\nu/|\nu|\ll(\log(2K))^2\) by the usual unit-height zero count \citep[Theorems~10.17 and~12.10]{montvaughan}.
+
+Abel summation gives \(B(v,t)=(1-h(t))P(v)-it\int_1^v P(z)(z/v)^{it}\,dz/z\). Applying this at \(v=K\) to the displayed explicit formula gives, uniformly on the band,
+\begin{equation}\label{eq:crowdedPrimeExpansion}
+ B_K(t)=-\sum_{|\operatorname{Im}\nu|<T_K}
+       r_\nu K^\nu m_\nu(t)
+       +O_\omega\bigl(\sqrt K+(\log(2K))^3\bigr).
+\end{equation}
+For a single zero, the integral of \(z^\nu/\nu\) yields \(K^\nu/(\nu+it)\) after the endpoint term is combined with it. The lower endpoint contributes a bounded total because
+\(\sum_\nu r_\nu|\nu(\nu+it)|^{-1}\) converges uniformly for \(t\) in a fixed compact real interval, by the unit-height zero count and the positive real parts of the finitely many low zeros. Integrating the error in the prefix formula adds at most one logarithm. Replacing \(p\le K\) by \(p<K\) changes the expression by \(O(\log(2K))\). The discrete compensating average differs from \(h(t)\) by \(O_\omega(1/K)\), and the total prime weight is \(O(K)\).
+
+Define the contribution of a single prime zero by
+\begin{equation}\label{eq:crowdedOnePrime}
+ S_\nu(v;y)=-\frac{r_\nu v^\nu}{2\pi}\int_{\mathbb R}
+   \omega(t)2^{it}\mathcal K_\infty(t,y)m_\nu(t)A(2v,t)\,dt
+ \qquad (v\ge1).
+\end{equation}
+At \(X=K^2\) we have \(D=2K\), and \eqref{eq:crowdedPrimeExpansion} gives
+\begin{equation}\label{eq:crowdedBandComponentSum}
+ S[\omega](K^2 y)=
+  \sum_{|\operatorname{Im}\nu|<T_K} S_\nu(K;y)+O_\omega(K^{3/2})
+ \qquad (1\le y\le2).
+\end{equation}
+Here \(S[\omega]\) uses parameters at scale \(X=K^2\). The trade from \(\widehat W_{X,y}\) to \(\mathcal K_\infty\) has an arbitrarily small power error by \cref{lem:fixedBandKernel}. The \(O_\omega(K^{3/2})\) term follows by using \(|A(2K,t)|\le2K\) on the prime-side error in \eqref{eq:crowdedPrimeExpansion}. Equation~\eqref{eq:crowdedBandComponentSum} leaves the Möbius sign in every term of the selected-prime expansion.
+
+\begin{proposition}\label{prop:crowdedSelectedLower}
+For any pair of zeros \(\rho,\nu\) as in \cref{prop:localJointResidue}, with \(\alpha=\Repart\rho\), \(\beta=\Repart\nu\), the actual single component \eqref{eq:crowdedOnePrime} satisfies
+\begin{equation}\label{eq:crowdedSelectedLim}
+ \limsup_{K\to\infty}
+   \frac{\|S_\nu(K;\cdot)\|_H}
+        {K^{\alpha+\beta}(\log K)^{r_\rho-1}}>0
+\end{equation}
+over integer \(K\). In particular its dyad energy along a subsequence of square scales \(X=K^2\) is bounded below by a positive constant times
+\(X^{\alpha+\beta-1}(\log X)^{2(r_\rho-1)}\).
+\end{proposition}
+
+\begin{proof}
+For \(\Repart s>1\), the change of variable \(u=2v\) in the Mellin transform of the signed Möbius sum gives
+\begin{equation}\label{eq:crowdedSelectedTransform}
+ \int_1^\infty S_\nu(v;y)v^{-s-\nu-1}\,dv
+     =-\frac{r_\nu 2^s}{L(s,\chi)}\,\mathcal J_y(s,\nu)
+       +E_\nu(s;y),
+\end{equation}
+where \(E_\nu\) is entire in \(s\) because it comes from the finite \(u\)-interval \([1,2]\). All \(t\) integrals are over a fixed compact set. The top Laurent coefficient at \(s=\rho\) is \(-r_\nu 2^\rho c_\rho\mathcal J_y(\rho,\nu)\), nonzero in \(H\) by \cref{prop:localJointResidue}. Pair with a fixed test vector \(q\in H\) for which this coefficient is nonzero.
+
+Suppose the limsup in \eqref{eq:crowdedSelectedLim} were zero. For \(K\le v<K+1\) the difference \(A(2v,t)-A(2K,t)\) is \(O_\omega(1)\): at most two terms are added, and changing the common normalization costs \(O_\omega(1/K)\) per unit of coefficient mass. Also \(v^\nu-K^\nu=O_\nu(K^{\beta-1})\). Equation~\eqref{eq:crowdedOnePrime} then gives a difference \(O_{\omega,\nu}(K^\beta)\) in \(H\). The assumed little-oh upper bound therefore extends to real \(v\). With \(u=\log v\), this means
+\[
+ f(u)=e^{-(\rho+\nu)u}\langle S_\nu(e^u;\cdot),q\rangle_H
+       =o(u^{r_\rho-1}).
+\]
+In particular the scalar integral on the left of \eqref{eq:crowdedSelectedTransform} is holomorphic for \(\Repart s>\alpha\), and equals its meromorphic expression there by continuation. Along \(s=\rho+\delta\), \(\delta>0\), that integral is \(\int_0^\infty f(u)e^{-\delta u}\,du\). Multiplying it by \(\delta^{r_\rho}\) gives a limit of zero as \(\delta\searrow0\). To see this, split at a fixed large \(u_0\) and bound the tail using \(\int_0^\infty u^{r_\rho-1}e^{-\delta u}\,du=\Gamma(r_\rho)\delta^{-r_\rho}\). The top Laurent coefficient in \eqref{eq:crowdedSelectedTransform} gives a nonzero limit for the same expression. This contradiction proves \eqref{eq:crowdedSelectedLim}.
+\end{proof}
+
+\subsection{Which cancellation is still possible on the balanced sum}
+
+There is an algebraic separation even when several pairs have the same sum of zeros. For a fixed zero \(\rho\), the spectral coefficient from the pair \((\rho,\rho)\), at the coefficient of \((\log K)^{r_\rho-1}\) in its residue, is a nonzero scalar times
+\[
+ \frac{m_\rho(t)}{\rho+it}
+       =\frac{1}{(\rho+it)^2}-\frac{h(t)}{\rho(\rho+it)} .
+\]
+It has a double pole at \(t=i\rho\), since \(h(t)\) extends to an entire function. For every distinct pair \((\alpha_1,\alpha_2)\) with \(\alpha_1+\alpha_2=2\rho\), neither member can equal \(\rho\). Its residue coefficients have possible \(t\)-poles only at \(i\alpha_1\) or \(i\alpha_2\), even when higher Mellin residues differentiate the rational multipliers. Thus a finite sum of other colliding residue coefficients is holomorphic at \(i\rho\). The self-pair cannot cancel identically in \(t\) against such a finite sum. Multiplication by \(\omega(t)2^{it}\) and kernel injectivity show that it survives the \(y\)-integration whenever these are the coefficients of an isolated scale term. This test uses the local \(t\)-pole and dispenses with ordering the ordinates.
+
+The issue for the full observed band is analytic isolation on a single scale. For example let
+\(G(v;y)=F(2v,v;y)\). Since \(a_2=0\), the finite correction for the \(u\)-interval \([1,2]\) is
+\[
+ R_t(s)=\int_1^2 A(u,t)u^{-s-1}\,du
+       =\frac{1-2^{-s-it}}{s+it},
+ \qquad
+ D_t(s)=2^s\left(\frac{1}{(s+it)L(s,\chi)}-R_t(s)\right).
+\]
+The apparent singularity of \(R_t\) at \(s=-it\) is removable. For \(\Repart z>2\), the exact transform of \(G\) is
+\begin{equation}
+ \int_1^\infty G(v;y)v^{-z-1}\,dv
+  =\frac{1}{2\pi}\int_{\mathbb R}
+     \omega(t)2^{it}\mathcal K_\infty(t,y)
+     \left(\frac{1}{2\pi i}\int_{(c)}
+       D_t(s)\mathcal P(z-s)m_{z-s}(t)\,ds\right)dt,
+ \label{eq:crowdedDiagonalMellin}
+\end{equation}
+where \(1<c<\Repart z-1\). Indeed these are ordinary Fourier transforms in \(\log v\) with exponential weights on the right-hand half-line. The two transforms on the initial lines are \(O((1+|\operatorname{Im}s|)^{-1})\) for fixed \(z\) and bounded \(t\), since the Dirichlet series converge absolutely and \(R_t(s)\) is a finite integral of a piecewise smooth function. The transform-of-product identity gives the absolutely convergent convolution in \eqref{eq:crowdedDiagonalMellin}. At integer \(v=K\), \(G(K;y)\) also agrees with \(S[\omega](K^2y)\) up to \(O_\omega(K\log(2K))\): the compact-band kernel replacement is arbitrarily small, and the difference between \(B(K,t)\) and \(B_K(t)\) is \(O_\omega(\log(2K))\) by the endpoint and compensating-average estimates.
+
+In the convolution the candidate scale singularity lies at \(z=\rho+\nu\), where the poles \(s=\rho\) and \(s=z-\nu\) meet. Local residue isolation in \eqref{eq:rectangularMellin} gives no bound on the remainder of that contour for the balanced transform. There can be arbitrarily high pairs with imaginary parts of opposite sign whose sums lie in a bounded height window. The two factors in the kernel offer denominator savings at large ordinates, but a bound on the combined reciprocal residues and the shifted contour is still needed to show that their diagonal contribution can be separated near \(\rho+\nu\). The finite collision test above addresses the algebra once such an isolation is available. The lower bound in \cref{prop:crowdedSelectedLower} addresses a selected term of \eqref{eq:crowdedBandComponentSum}. A lower bound for the full sum, where the other terms can interfere with that component, remains open without the finite-gap hypothesis.
+
+\section{Power saving supplied by an external zero-free strip}
+OpenAI published and formalized the zero-free half-plane \(\Repart s>7/8\) for Dirichlet \(L\)-functions \citep{quasi}. Baiying Liu's revised paper improves the boundary within the cubic-theta method and transfers the improvement to Dirichlet \(L\)-functions \citep{liu}. We use \(7/8\) for the stated benchmark because it is a simple documented input. The prior FM-06 GRH provider is unnecessary for this implication. The argument below is conditional on a specified half-plane theorem when read independently of that external proof. Its conclusion must be credited with that dependency.
+
+\begin{proposition}\label{prop:strip}
+Let \(\beta\in[1/2,1)\), and assume \(L(s,\chi)\) for the imprimitive character modulo six is zero-free for \(\Repart s>\beta\). Then
+\[
+ \normlog{Z_1}^2\ll_\varepsilon X^{2\beta-1+\varepsilon}.
+\]
+In particular the \(7/8\) theorem gives \(O_\varepsilon(X^{3/4+\varepsilon})\).
+\end{proposition}
+\begin{proof}
+We record why the analytic input can be used uniformly over the multiplicative twists that separate the product weight. In any closed half-plane strictly to the right of \(\beta\), the usual bounds for the analytic logarithm of \(L\) imply
+\[
+ |1/L(\sigma+it,\chi)|+|L'/L(\sigma+it,\chi)|
+   \ll_{\sigma_0,\eta}(2+|t|)^\eta\qquad
+   (\sigma\ge\sigma_0>\beta,\ \eta>0).
+\]
+For fixed conductor the estimate follows by bounding the logarithm in a disc centered to the right of 1 with Borel--Carathéodory, then interpolating with a smaller disc on which the logarithm is bounded. On a fixed inner disc this gives \(|\log L|\ll(\log(2+|t|))^\gamma\) for some \(\gamma<1\). Exponentiation bounds the reciprocal, and Cauchy's derivative estimate slightly inside the half-plane bounds the logarithmic derivative. A general account of the reciprocal argument is given by \citet[Proposition A.1]{li}.
+
+For either Dirichlet series, apply truncated Perron at a half-integer endpoint of size at most \(O(\sqrt X)\), with the series shifted by \(it\) and a contour of height \(X^2\). For \(|t|\le X\), shifting to \(\Repart s=\beta+\delta\) crosses no poles. The growth bound just stated makes the integrals on the shifted contour at most
+\(O_\varepsilon(X^{\beta/2+\varepsilon})\), by choosing \(\delta,\eta\) sufficiently small. To see the size of the loss, the vertical integral is bounded by the endpoint to the power \(\beta+\delta\) times \(O((X^2+X)^\eta\log X)\). The horizontal segments contribute their length times \(O(\sqrt X(X^2+X)^\eta/X^2)\), and the truncated Perron error is smaller using coefficients bounded by \(1\) or by \(\log n\). Thus both \(a_d\) and \(b_k\) have multiplicatively twisted partial sums of size \(O_\varepsilon(X^{\beta/2+\varepsilon})\) in our ranges. The evenly spread compensation has total absolute mass of that size as well by the untwisted \(b_k\) bound. This yields the same twisted estimate for \(u_k\).
+
+Smooth the lower product boundary in \([X^{4/5},2X^{4/5}]\). The difference has polylogarithmic squared norm by \cref{thm:mean}, which applies to arbitrary bounded multipliers on that band. Use smooth dyadic weights in \(n=dk\) for the rest. At a band \(n\asymp N\), put \(r=x/N\), \(v=\log(n/N)\) and let \(\psi(e^v)\) be the compactly supported band weight, including the smoothed cutoff where appropriate. The scalar test function is
+\[
+ f(v)=r^{-1}e^v \exp\!\left(\frac{2\pi i}{6}r e^{-v}\right)\psi(e^v).
+\]
+It has \(\|f\|_2\ll r^{-1}\), \(\|f'\|_2\ll r^{-1}(1+r)\) and
+\(\|\widehat f\|_1\ll r^{-1}\sqrt{1+r}\ll1\) since \(r\) is bounded away from zero. The \(L^1\) bound follows by Cauchy--Schwarz and Plancherel, using \(f\) for \(|t|\le1+r\) and \(f'\) above that scale. The support and all required derivatives of the cutoffs are uniform. For \(|t|>X\), repeated integration by parts and \(r\ll X^{1/5}\) make the Fourier tail negligible against the trivial size of the factor sums.
+
+Fourier inversion in \(v\) separates the arithmetic into
+\(\sum_d a_d d^{it}\) and \(\sum_k u_k k^{it}\), with a unit-modulus factor from the normalization by \(N\). The two twisted estimates give \(O_\varepsilon(X^{\beta+\varepsilon})\) on each smoothed product band. The number of bands is logarithmic and can be absorbed in \(\varepsilon\). Integration against \(dx/x^2\) gives the asserted squared norm, including the sharp-boundary correction.
+\end{proof}
+
+The same-product diagonal is \(O((\log(2X))^5)\), so the signed off-diagonal aggregate has the same power bound once the external input is used. The estimate is a quantitative benchmark for the attempt to bound the signed cross terms. The gap between \(3/4\) and 0 in the mean-square exponent records the remaining analytic work of this route. Importing an exponent \(\beta\) into the two Dirichlet series cannot itself prove their zero-free half-plane at an exponent of \(1/2\).
+
+\chapter{Numerical evidence and reproduction}\label{ch:checks}
+\section{Pair sums and negative controls}
+The bundled replay calculates \(\Lambda\) from a prime sieve and its powers, and \(\mu\) from a multiplicative sieve. Its group sums run over actual modulus-three weights. Each entry can be checked in two ways on the smaller instances. Expanding by gaps gives the literal double sum. Maintaining the running residue totals gives the same oriented pair masses without enumerating each pair.
+
+For the integrated pair calculation, \(S_j(x)\) and \(E_3(x)\) are linear functions of \(1/x\) between consecutive integers. In that coordinate \(dx/x^2\) is the negative differential. The squares are then quadratic on each interval, so Simpson integration is exact at the polynomial level, while numerical prime logarithms and arithmetic are rounded. For a direct two-entry check at \(n\le m<X\), the integrated weight is
+\[
+ K_X(n,m)=\int_{1/X}^{1/m}(1-nu)(1-mu)\,du.
+\]
+On the diagonal \(K_X(n,n)=(1-n/X)^3/(3n)\). These formulas also fix the treatment of the endpoints.
+
+The integrated model terms can be evaluated via the closed form
+\[
+ \int_h^X W(h/x)\,\frac{dx}{x}
+   =\frac13\log(X/h)-\frac12(1-h/X)+\frac1{18}(1-(h/X)^3).
+\]
+The model test uses the tabulated value of the twin-prime constant and explicitly separates its contribution from the actual prime sum. The rational-period checks for \(Q=30,210\) in \cref{prop:synthetic} require no logarithmic evaluation.
+
+\begin{table}[htbp]\centering
+\small
+\begin{tabular}{rrrrr}
+\toprule
+\(X\) & \(I_3(X)\) & \(D(X)\) & Same class & Opposite classes\\
+\midrule
+100       & 0.091647 & 1.121909 & 6.506649 & 7.536911\\
+1,000     & 0.100527 & 3.942421 & 109.372097 & 113.213990\\
+10,000    & 0.102796 & 8.629465 & 1220.054940 & 1228.581608\\
+100,000   & 0.104368 & 15.138480 & 12451.260031 & 12466.294143\\
+1,000,000 & 0.106033 & 23.437828 & 124928.452863 & 124951.784658\\
+\bottomrule
+\end{tabular}
+\caption{Integrated actual pairs for modulus three. The two off-diagonal columns include both orientations. The signed identity is diagonal plus same class minus opposite classes. Direct gap enumeration was used as a cross-check through \(X=1000\).}\label{tab:pairs}
+\end{table}
+
+\section{Divisor split and compensated product identities}
+At \(x=10^4,10^5,10^6\), the script compares a direct prime-power sum, a sum over \(d\) in \cref{eq:mobinv}, and the partial-summation expression for the long part. For the last computation the primitive of \(M(t)\) is piecewise linear with integer slopes and can be evaluated exactly at rational endpoints before multiplication by \(\log m\). The choice \(D=\lfloor\sqrt x\rfloor\) is recorded with the output.
+
+\begin{table}[htbp]\centering
+\begin{tabular}{rrrrr}
+\toprule
+\(x\) & \(D\) & Short-divisor sum & Long-divisor sum & \(\Eodd(x)\)\\
+\midrule
+10,000 & 100 & \(-0.467150\) & \(+1.228191\) & \(+0.761041\)\\
+100,000 & 316 & \(-1.555439\) & \(-2.543397\) & \(-4.098836\)\\
+1,000,000 & 1000 & \(-1.258881\) & \(-6.233172\) & \(-7.492053\)\\
+\bottomrule
+\end{tabular}
+\caption{The short and long divisor contributions before the later compensation.}\label{tab:div}
+\end{table}
+
+The shifted \(B\)-kernel identity is checked with integer numerators, using \(xB(x/(kd))\) at integer cutoffs. The single-entry compensation and the distributed compensation are evaluated separately. For the fixed box the script constructs \(C_X(n)\) by accumulating products \(dk=n\), independently of the direct prime-power sum. On each of the three dyads starting at \(10^4,10^5,10^6\), it evaluates the exact decomposition with its two small terms at \(X,3X/2,2X\). These checks test moving-boundary mistakes, the sign of the compensation, and the treatment of \(n>x\).
+
+\section{The first harmonic and its controls}
+The first-harmonic calculation restricts \(n>X^{4/5}\) and uses the fixed box. We integrate in \(x/X\) with Gauss--Legendre quadrature and compare orders 32 and 64. These orders agreed within the replay tolerance. The diagonal is evaluated by the exact integration factor in \cref{eq:hdiag}, and the signed cross term is the difference from the full mean square. A separate run replaces \(C_X(n)\) by its magnitude before forming the complex sum. It removes the arithmetic signs and keeps the product phases, so the resulting change isolates the effect of sign information in the finite example.
+
+\begin{table}[htbp]\centering
+\small
+\begin{tabular}{rrrrr}
+\toprule
+\(X\) & Full signed & Same-product & Signed off-diagonal & Magnitude control\\
+\midrule
+10,000 & 0.002084040 & 0.301242136 & \(-0.299158096\) & 84.550\\
+100,000 & 0.003804628 & 0.450257556 & \(-0.446452928\) & 1065.505\\
+1,000,000 & 0.005130823 & 0.544047888 & \(-0.538917065\) & 10534.124\\
+\bottomrule
+\end{tabular}
+\caption{First-harmonic mean squares with measure \(dx/x^2\) on \([X,2X]\), prior to multiplying by the Fourier coefficient. The off-diagonal term can have either sign.}\label{tab:first}
+\end{table}
+
+The small values in \cref{tab:first} illustrate cancellation at the measured cutoffs. The asymptotic upper bounds in \cref{ch:harm} carry unspecified constants. The three scales are deterministic diagnostics. More cutoffs would test the frequency of this behavior on accessible scales. A proof requires an upper bound uniform over all \(X\).
+
+\section{Replay and data availability}
+The accompanying program \texttt{replay.py} is the consolidated reproducibility entry point. It uses Python 3 and NumPy and performs no network calls. Run \texttt{python3 replay.py} in the extracted directory. It writes \texttt{replay-results.json}, recording the software versions, cutoffs, comparison results and tolerance-sensitive quantities. The package includes the built PDF, this editable source, the logo, and the result record. The FM-06 proof streams and kernel receipts are maintained at their cited source checkpoint.
+
+This replay reconstructs the numerical checks in a single program. The theorem statements above are audited by the displayed proofs. The replay certifies the stated finite algebra where rational arithmetic is used and compares independently implemented expressions where logarithms or Fourier phases enter. No proof checker verdict is associated with these new analytic derivations.
+
+\section{Cross-checks and interpretive limits}
+At \(X=10^6\), the pointwise residuals and integrated residuals use the same cutoff and pair model. The pointwise residuals subtract the model \(x\mathfrak S(h)W(h/x)\) before integration. The integrated model in the replay uses a separate closed-form integral and is accumulated with both orientations. A verifier can reconcile the two by testing a small set of individual gaps, which also fixes the normalization of the reported numerical quantities.
+
+The two implementations of the long-divisor integral have a distinct control purpose. A mistaken endpoint at \(d=D\) changes the original split only by the \(D\)-th summand. In the partial-summation version the same error appears through the treatment of \(M(D)\) and changes every interval in the \(m\)-sum. Agreement between them is more sensitive to those details than reproducing the sum with a second linear sieve. In the fixed-box version, setting \(p(y)=0\) for \(y<1\) would discard genuine compensation terms for \(dk>x\), even though the direct smoothed prime sum has no contributions above \(x\). The comparison at three \(x\) values on each dyad is sensitive to this error.
+
+\chapter{The remaining estimate and formalization plan}\label{ch:next}
+\section{A precise exit criterion}
+Define \(U_X(x)\) by restricting the right-hand side of \cref{eq:balanced}, with the Fourier expansion \cref{eq:pseries}, to \(n>X^{4/5}\) and \(1\le|\ell|\le X^{1/3}\). All other terms have squared norm bounded by a power of \(\log X\) on \([X,2X]\). Hence, for every \(\varepsilon>0\),
+\[
+ \normlog{U_X}^2\ll_\varepsilon X^\varepsilon
+ \quad\Longleftrightarrow\quad
+ \normlog{\Eodd}^2\ll_\varepsilon X^\varepsilon .
+\]
+This equivalence uses the triangle inequality in both directions, the uniform small terms in \cref{eq:balanced}, and the same estimates for the cutoffs at their endpoints. The right side implies the desired nonvanishing by \cref{prop:mellin,prop:oddgaps}. The equivalence makes the residual estimate a useful proof obligation. It is as strong as the original mean-square target once the proven ranges have been removed.
+
+The first harmonic is a focused pilot. The classical estimate in \cref{prop:classicalcross} improves the signed bound using both \(a_d\) and \(u_k\). \Cref{prop:distantcross} isolates the weighted prime-pair sum \(\mathcal T_\delta(X)\) in the complementary range. \Cref{prop:compensatedModes,prop:exteriorMellin} reduce this sum to the energy of explicit middle Mellin-frequency masks. A fixed-power estimate for the joint integral over the retained masks would give one for the full cross term. The nearby estimate itself remains above the subpower target. The other low harmonics and their combination also need a separate bound.
+
+\section{Where candidate approaches lose the target}
+Pointwise absolute values on signed gaps discard the cancellation between the two order-\(X\) pair contributions. The synthetic control proves that finite local factors and square-root individual errors do not force aggregate cancellation. The direct estimate of the long-divisor integral transfers existing Möbius cancellation but leaves the exponent 1. Exact compensation reduces the problem to a bounded box, yet near its large-product edge the first harmonic varies on the observation scale itself. An estimate based only on frequency separation has no reason to show sustained cancellation in that region.
+
+The remaining estimate can be posed on \(\mathcal T_\delta(X)\). Its prime gaps and product differences are both restricted, and its kernel carries the original Möbius signs and the compensation. \Cref{prop:fixedBandPole} shows that even a fixed-band square-mean power estimate for either signed factor separately would imply a fixed zero-free strip. \Cref{prop:fixedBandJointPole} treats the whole fixed positive band under a finite-gap zero hypothesis. \Cref{prop:localJointResidue,prop:crowdedSelectedLower} isolate a local joint residue and a selected component without that gap. The new obstruction is controlling the remaining terms of the balanced Mellin convolution near a sum of zeros. Taking absolute values of the original expanded summands costs order \(X\) even in a box of large, separated products by \eqref{eq:distantKernelLower}. A short-shift calculation can diagnose one part of those correlations. Importing results for fixed shifts without checking uniformity and the product cutoff would leave a gap. The external \(7/8\) theorem illustrates which input gives a partial improvement once the factors are separated, and the signed numerical controls describe the magnitude of the improvement sought.
+
+\section{Lean formalization milestones}
+A first Lean development can state the finite identities and verify them independently of the unresolved estimate. The following sequence keeps the analytic assumptions visible.
+
+\begin{enumerate}
+\item Define the two residue characters and establish their reduction and prime-power parity lemmas. Prove the finite smoothed-sum identities over a suitable real coefficient field. Integer and rational specializations give executable controls.
+\item Formalize both pair normalizations, the same-class and opposite-class identities, and the CRT reflection in \cref{prop:synthetic}. Encode the Hardy--Littlewood singular series as a defined model with separate convergence lemmas.
+\item Prove the finite divisor inversion identities and the fixed-box compensation identity. Prove the periodic formula for \(p\) by a floor calculation, and audit the endpoints at \(0,1,5,6\).
+\item Formalize the first derivative-free mean-square bound by the exact integral of exponential differences. Keep the polylogarithmic factor and the two cutoff exponents visible in the statement. Export the finite identities before combining with more substantial analytic dependencies.
+\item State \cref{prop:mellin} as a separate interface lemma. Formal proofs of Mellin holomorphy, Euler-product differentiation, and the principal convention may need work in the chosen Mathlib version. Compare the resulting conclusion with the applicable Mathlib challenge statement for modulus three.
+\item Encode \cref{obl:primary} and the residual estimate as hypotheses from which the nonvanishing interface follows. A future proof must supply that hypothesis separately and report the resulting axiom closure and checker outcomes.
+\end{enumerate}
+
+\section{Suggested negative controls for a formal development}
+A gap-sign mutation can reverse the contributions at \(h=1\) and \(h=3\) for explicit residues. A changed smoothing factor can be caught by evaluating the pair kernel at \(h=0\), where the model integral must be \(x/3\). The CRT reflection should fail if one flips only the first of the two residues under reflection. In the fixed-box identity, changing the coefficient total from \(3c/2\) leaves a constant term. The theorem for the reconstructed Fourier tail should expose the squared norm, since interpreting it as a pointwise bound would silently strengthen the result. For the Mellin interface a hypothetical pole at \(\rho\) with real part \(>1/2\) gives a diagnostic example showing why the growth assumption matters.
+
+\chapter{Conclusion and disclosure}\label{ch:close}
+\section{Conclusions}
+This investigation carried the modulo-three question through two independent-looking descriptions of its cancellation. The gap expansion exposes the cancellation of the model and relates the actual residual to the imbalance of two residue classes. The divisor expansion removes actual odd gaps, invokes the Möbius inverse, and captures the remaining work in a balanced signed product sum. A direct mean-square argument controls an additional range of products and removes the high harmonics. The measured first-harmonic cross terms are strongly negative in all three recorded instances. The classical zero-free region bounds the signed aggregate by \(X\exp(-\gamma\Phi(X))\), and nearby second factors have an absolute total of order at most \(X^{3/4}\) at distance \(X^{1/4}\). For distant pairs the compensated prime factor vanishes at frequency zero. A smooth outer cutoff localizes to smaller products and also saves a power. For the fixed positive band the analytic lower product cutoff can be removed. Joint residues remain nonzero with independent cutoffs and on a selected prime-zero component without a finite gap. A lower bound for the full balanced band still requires isolating the combined contribution of the other zeros. The unconditional fixed-power estimate for the joint integral on the retained frequencies remains open. The independent nonvanishing route still requires a uniform subpower bound for the surviving low harmonics and large products.
+
+The public proof line through Alpöge and Sernau and the earlier FM-06 kernel verdicts supply a fixed mathematical and formal reference. The present study shows which steps can be established from the alternative setup, gives a proven consequence of the smaller external \(7/8\) zero-free strip, and identifies the remaining analytic proposition. It is an exploratory sequel to the verified consequence work. A later Lean artifact would make the identities and conditional interface reproducible in a second verification setting.
+
+\section{What the results preserve for follow-on work}
+The current reduction allows a future investigation to restart at a specified stage. Work on congruence and pair errors should use the signed gap identity and the two model controls. Work on divisor methods can begin with the exact periodic kernel and the fixed coefficient box, without rederiving the singular-series calculation. Researchers studying phase separation can test their estimates directly on \(C_X\) and retain the full product cross terms. The first-harmonic numerical result supplies a small diagnostic for all three paths.
+
+The methods differ in what a plausible new estimate must control. A local-density argument must outrun the finite-local-factor perturbation. A divisor method must use arithmetic signs in the nearly coherent rectangle. A Fourier proof must state whether its conclusion applies to a complex harmonic, its real reconstruction, or the full low-harmonic sum. These distinctions provide concrete controls for candidate proofs and help prevent a change of method from silently changing the analytic target.
+
+\section*{Human--AI Collaboration and Author Responsibility}
+\addcontentsline{toc}{section}{Human--AI Collaboration and Author Responsibility}
+Justin Candler directed the research and chose to pursue an independent mathematical route after the shorter-provider verification. He supplied the project repository, supporting papers and context for the preceding experiments, worked jointly on experimental design and implementation, funded the cloud verification work, and selected the sequence of mathematical questions explored here. He requested the modulus-three focus, the signed even-gap and Möbius reductions, and the first-harmonic analysis. Cinna Davis shared the repository finding that initiated the earlier FM-06 work.
+
+The work used Uriel, a project-level research harness developed through this collaboration and configured within OpenAI's ChatGPT environment. Uriel brings together project instructions, retained research materials, retrieval rules, and documented tool and verification workflows. For this study, OpenAI Codex, identified in the session as based on GPT-6, assisted with mathematical derivations, literature retrieval, numerical controls, and preparation of the TeX and replay material using the conversation and available research artifacts. A more specific deployment identifier was unavailable in the session record. Exact rational controls, direct prime-power sums and a second quadrature order cross-checked the applicable numerical outputs. The earlier stock Lean and verified \texttt{con-ron} results are traceable through the cited Git checkpoint. Anthropic's Claude, with the deployment identifier unrecorded in the supplied note, investigated the band around frequency one and supplied an independent finite-zero residue argument. That note informed the explicit-formula decomposition and the analysis of joint residue isolation in \cref{sec:crowdedEdge}. The present derivation checks the formulas against the Mellin transforms and the cited explicit formula. This whitepaper's analytic derivations await independent human specialist review. Justin Candler retains responsibility for contributor attribution, interpretation, the final claims, and release.
+
+\appendix
+\chapter{Exact finite controls and endpoint conventions}\label{app:controls}
+\section{A worked residue and gap example}
+The modulus-three signs in \cref{eq:gap} can be illustrated without any analytic approximation. Take the support of \(\Lambda(n)\) at \(n<10\) and discard multiples of three. With weights \(w_{10}(n)\), the eligible entries are
+\[
+\begin{array}{c|rrrrrr}
+n&2&4&5&7&8&\text{all others}\\
+\hline
+\Lambda(n)&\log2&\log2&\log5&\log7&\log2&0\\
+\chithree(n)&-1&1&-1&1&-1&\text{irrelevant}.
+\end{array}
+\]
+The positive class has weight \(S_1=\frac35\log2+\frac3{10}\log7\). The negative class has \(S_2=\log2+\frac12\log5\). There are four distinct same-class pairs: \((4,7)\), \((2,5)\), \((2,8)\), \((5,8)\). Their gaps are all multiples of three. The six opposite-class pairs have gaps of residues 1 or 2. Their total weight is exactly \(S_1S_2\). The two orientations in the square yield \(2S_1S_2\), and the signed term has the opposite sign. This example can serve as a finite normalization check in either Lean or code because the \(\log p\) values may be replaced by indeterminates.
+
+The same example checks the factorization of the odd gaps. Every surviving even input is a power of two, and the even signed sum is \(-\frac25\log2\). Multiplying it by \(\frac3{10}\log7-\frac12\log5\) produces the six cross-parity terms before orientation doubling. The only odd inputs here are \(5\) and \(7\), and their mutual gap is two. Dropping the even part keeps that pair with its negative sign and keeps the diagonal contributions from the odd inputs.
+
+\section{Integrated weight, boundary and normalization}
+For distinct inputs \(n<m\le X\), the integral of their smoothed weights vanishes if \(m=X\). The limiting reciprocal-coordinate formula in \cref{ch:checks} gives the same zero because its two integration limits coincide. For \(n=m\), integrating a square yields the factor \(1/3\), which is needed both for the numerical diagonal and for the asymptotic coefficient in \cref{prop:model}. If all \(w_x(n)\) were replaced with step weights, neither of these smoothing constants would persist. Thus the formula for the mean-square frontier must specify its kernel as well as its exponent.
+
+The exact integrated kernel admits an independent oracle. At \(n<m<X\),
+\[
+ K_X(n,m)=
+ \left[u-\frac{n+m}{2}u^2+\frac{nm}{3}u^3\right]_{u=1/X}^{1/m}.
+\]
+For integer inputs this value is rational. The replay uses a quadratic-in-\(u\) evaluation so that weights near the cutoff are represented by individual factors \(1-nu\) and \(1-mu\). This avoids subtracting several large antiderivative terms when the exact result is small. The two forms give a simple way to separate arithmetic cancellation in the research problem from cancellation introduced by floating-point evaluation.
+
+\section{Exact kernels without logarithms}
+For integer \(x,s\ge1\), \(xB(x/s)\) is an integer. Let \(N=\lfloor x/s\rfloor\), let \(A=\lfloor(N+5)/6\rfloor\) be the number of indices \(1\bmod6\) through \(N\), and \(B_5=\lfloor(N+1)/6\rfloor\) the number of indices \(5\bmod6\). Summing the corresponding arithmetic progressions gives the exact numerator
+\[
+ x(A-B_5)-s\left[A+3A(A-1)-5B_5-3B_5(B_5-1)\right].
+\]
+The replay uses the formula for each summand of the first inverse identity in \cref{eq:comp}. As a result an exact check of \(\sum_d a_d xB(x/(kd))=(x-k)_+\) can use a standard prime-factor sieve and integer arithmetic. It neither evaluates the logarithmic kernel nor depends on a tolerance.
+
+This also locates the natural boundary between executable and analytic parts of a Lean development. The formulas for \(\mu\), the residue signs, the floor expressions, and the fixed-box support are finite identities. They can be compared against direct evaluation. The growth estimate for \(F(y)-c\), the Fourier tail and the Mellin continuation require quantified estimates or theorems about functions, which should be stated independently of the finite controls.
+
+\chapter{Why the largest-product estimate needs extra arithmetic}\label{app:barrier}
+\section{An obstruction to phase spacing and magnitude bounds alone}
+There is a simple control for the loss at \(n\asymp X\) that retains the shape of a two-factor sum and even allows a zero coefficient total on the second factor. Let two disjoint integer intervals for \(k\) have equal cardinality, with the first in \([0.8\sqrt X,0.9\sqrt X]\) and the second in \([1.5\sqrt X,1.6\sqrt X]\). Set its weights to \(+1\) on the first and \(-1\) on the second. Let \(d\) range over \([0.8\sqrt X,0.9\sqrt X]\) with weights \(+1\). The integer intervals can be trimmed by \(O(1)\) endpoints to have equal cardinality. This construction does not assign the prime or Möbius signs. It tests what follows from the shape and coefficient bounds of the sum.
+
+For \(X\le x\le1.1X\), a product \(dk_+\) in the first group lies in \([0.64X,0.81X]\) and \(y=x/(dk_+)\) lies in \([1,2]\). In that range \((dk_+/x)p(x/(dk_+))=1/3-dk_+/x\). A product \(dk_-\) in the second group exceeds \(x\), and then \((dk_-/x)p(x/(dk_-))=-2/3\) by the first piece of \cref{eq:p}. Pairing the two \(k\) entries therefore leaves \(1-dk_+/x\ge0.19\) for each \(d\). The sum has magnitude \(\gg X\) throughout a fixed fraction of the dyad, and its mean square is \(\gg X\). For sufficiently large \(X\) all these products exceed \(X^{4/5}\). A zero total of the second-factor coefficients and control of their magnitudes are thus compatible with nearly complete coherence. The actual signs are a mathematical input.
+
+The same example localizes the geometry behind \cref{thm:mean}. Frequencies \(1/(6n)\) indexed by \(n\asymp X\) are too close for a general spacing estimate to distinguish them in time \(X\). Restricting to the first harmonic replaces the straight pieces of \(p\) by a smooth function of \(x/n\), but nearby reciprocal frequencies still change by only \(O(1)\) over the dyad. An argument must use features of the actual coefficients that the artificial rectangle lacks.
+
+\section{A useful distinction between two partial successes}
+The diagonal by product refers to all terms contributing to a single \(n\) after the convolution \cref{eq:CX}. Two different factorizations may produce this same product. The diagonal by second factor refers to all terms in \(|R_k|^2\), including distinct products \(dk,d'k\). For example, if \(d,d'\) differ by one, their product difference is \(k\); those terms are off the product diagonal but on the factor diagonal. A proof using both decompositions needs to place their overlap explicitly.
+
+The same-product bound \(O(\log^5 X)\) is already subpower. The factor-diagonal bound \(O(\sqrt X\log X)\) is a power saving from the fully unsigned scale \(X\), and remains above the target. It can be retained as a controlled part of a signed correlation analysis. In particular it does not show that all factor off-diagonal terms have either sign. The numerical negative value refers to the signed product off-diagonal aggregate and should be compared to the exact expression \cref{eq:hdiag}.
+
+\section{A dyadic target checklist}
+For a bound on a single dyad \([X,2X]\), a constant depending on the fixed character and \(\varepsilon\) is allowed. The power of \(X\) is the decisive issue. A fixed power of \(\log X\) is harmless and may be absorbed into \(X^\varepsilon\). A fixed positive power of \(X\) would produce a zero-free boundary strictly to the right of the critical line. Sums over dyads use the same parameter \(\varepsilon\) with a possible fixed rescaling, so a log factor in the cumulative integral does not change this criterion.
+
+One sufficient next input is a bound for the signed sum over pairs \((n,m)\) with \(n,m>X^{4/5}\), weighted by the explicit oscillatory integrals of their phase differences, uniform through the low harmonics. Another is an estimate directly on the arithmetic sum \(U_X\) defined in \cref{ch:next}. A bound on the absolute values of the individual correlations is a stronger requirement and need not be pursued if the signed total can be estimated. An algorithmic search can compare candidate decompositions using both the synthetic control of \cref{prop:synthetic} and the phase-coherent rectangle above.
+
+\chapter{External input and first-harmonic reproducibility}\label{app:transfer}
+\section{Why the benchmark exponent is three quarters}
+The zero-free input is a half-plane statement about a fixed character. The missing Euler factor at 2 has zeros only on the imaginary axis, so the imported \(7/8\) half-plane applies to the odd character used here. The relevant Dirichlet series have no poles to the right of that boundary. Perron gives a sharp sum of length \(N_0\) of size \(N_0^{7/8+\varepsilon}\) with the small vertical-twist losses recorded in \cref{prop:strip}. In the balanced product calculation each length is \(O(X^{1/2})\). A factor therefore costs \(X^{7/16+\varepsilon}\), and multiplying both costs \(X^{7/8+\varepsilon}\). Squaring and using the measurement \(dx/x^2\) over a length comparable to \(X\) gives \(X^{3/4+\varepsilon}\). This exponent concerns the first harmonic itself. It does not follow from the full GRH theorem and it neither implies the square-root mean square for the surviving harmonics nor supplies an independent proof of the external half-plane.
+
+It is possible to run the same implication with a fixed zero-free boundary \(\beta\) other than \(7/8\), which gives \(2\beta-1\) after integration. The revised quasi-Riemann analysis of \citet{liu} supplies a slightly smaller \(\beta\). We retain the \(7/8\) boundary in the benchmark statement so the reference can be followed directly to the readily identified formal challenge. No independent kernel run of the external quasi-Riemann artifact was carried out for this whitepaper.
+
+\section{A simpler transfer bound using one arithmetic factor}
+A useful intermediate benchmark uses only the prime factor in the rectangular decomposition. If a fixed strip \(\Repart s>\beta\) is supplied, standard partial summation from the explicit formula gives \(\sum_{k\le t}b_k\ll_\varepsilon t^{\beta+\varepsilon}\) for the fixed character. The compensating interval preserves a prefix bound \(O_\varepsilon(K^{\beta+\varepsilon})\) by its definition. At each \(d\) in the outer sum, the inner first-harmonic factor \(dk\,\e{x/(6dk)}/x\) has derivative in \(k\) bounded by a constant times \(d/x+1/k\). Even with the sharp product cutoff it has total variation \(O(\log(2X))\) on its interval of summation. Therefore each \(k\)-sum costs \(O_\varepsilon(X^{\beta/2+\varepsilon})\). Bounding the outer sum trivially by \(O(\sqrt X)\) yields a first-harmonic squared norm of order at most \(X^{\beta+\varepsilon}\).
+
+At \(\beta=7/8\) this simpler argument already saves a power relative to the unsigned scale. The proof in \cref{prop:strip} improves the exponent from \(7/8\) to \(3/4\) by using the reciprocal series of the Möbius factor too. It needs the smooth band decomposition to separate the two arithmetic sums. This comparison makes explicit why both signed bounds are used in the stronger transfer. It also gives a bound that can be checked separately when auditing the vertical-twist estimate in the two-factor proof.
+
+\section{Finite precision bookkeeping}
+The raw first-harmonic comparison integrates analytic exponentials at real nodes of two deterministic quadrature rules. Agreement of the rules catches ordinary sampling and normalization errors and supplies a finite reproducibility check. The paper reports rounded values. The difference between quadrature orders is recorded in \texttt{replay-results.json}. Neither a quadrature convergence check nor the use of two routes through the finite sum provides outward-rounded bounds on the displayed transcendental values. The exact CRT, singular-series-prefix and \(B\)-kernel controls are identified in the output independently of these floating-point tests.
+
+A reproduction can include two further controls. First, reverse the sign of the Fourier transform and verify that the complex values conjugate while the mean square is unchanged. Second, remove the factor \(x^{-2}\) from the quadrature weight and observe that the result changes scale. The latter is a useful failure test when comparing to literature using unnormalized \(dx\) or to a squared norm formed after multiplying by \(\widehat p(1)\). The reported expression includes the entire \(x^{-4}\) in the squared-numerator formulation and leaves the harmonic coefficient outside.
+
+\section{Scope of the record}
+This is the first numbered edition of a research whitepaper. The source citations identify the mathematical lineage, the original analytic estimates and the proof-interface source. The public checkpoint of the previous FM-06 project supports the description of its results. There is no DOI for this whitepaper in the accompanying package. Its evidence is the source, the derivations, the result record and the consolidated numerical replay.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem[Alpöge(2026)]{alpoge} Alpöge, L. (2026, November 20).
+\emph{Announcement and outline of the proof of the Riemann hypothesis and its Dirichlet generalization}. \url{https://alpo.ge/remark.pdf}
+
+\bibitem[Bach(1990)]{bach} Bach, E. (1990). Explicit bounds for primality testing and related problems. \emph{Mathematics of Computation, 55}(191), 355--380. \url{https://doi.org/10.1090/S0025-5718-1990-1023756-8}
+
+\bibitem[Candler(2026)]{candler2026} Candler, J. (2026). \emph{The Finite Proof and the Open Premise: A Connected Study of the Dirichlet GRH Consequence Experiments}. Git publication checkpoint after the shorter-provider replay, \texttt{d1301e54df026f4c510b647f05ef928383a49da5}. \url{https://github.com/nousentllc/riemann-hypothesis/commit/d1301e54df026f4c510b647f05ef928383a49da5}
+
+\bibitem[Davenport(1937)]{davenport1937} Davenport, H. (1937). On some infinite series involving arithmetical functions (II). \emph{Quarterly Journal of Mathematics, os-8}(1), 313--320. \url{https://doi.org/10.1093/qmath/os-8.1.313}
+
+\bibitem[Davenport(2000)]{davenportbook} Davenport, H. (2000). \emph{Multiplicative Number Theory} (3rd ed., revised by H. L. Montgomery). Springer. \url{https://link.springer.com/book/9780387950976}
+
+\bibitem[Drappeau and Fiorilli(2021)]{drappeaufiorilli} Drappeau, S., \& Fiorilli, D. (2021). The first moment of primes in arithmetic progressions: beyond the Siegel--Walfisz range. \emph{Transactions of the London Mathematical Society, 8}, 174--185. See Eq.~(1.4). \url{https://doi.org/10.1112/tlm3.12030}
+
+\bibitem[Khale(2024)]{khale} Khale, T. (2024). An explicit Vinogradov--Korobov zero-free region for Dirichlet \(L\)-functions. \emph{The Quarterly Journal of Mathematics, 75}(1), 299--332. \url{https://doi.org/10.1093/qmath/haae010}. Theorem~1.1 and Lemma~5.1 in \url{https://arxiv.org/abs/2210.06457}.
+
+\bibitem[Li(2026)]{li} Li, X. (2026, December 5). \emph{The Liouville Function on a Sum: Communication Complexity, Discrepancy, and Dirichlet L-Functions}. Hexagon preprint 2612.00503v1, Appendix A. \url{https://hexagonmath.org/pdf/2612.00503v1}
+
+\bibitem[Lichtman(2026)]{lichtman} Lichtman, J. D. (2026). \emph{Improved bounds for the binary Chowla conjecture}. arXiv:2611.28392. \url{https://arxiv.org/abs/2611.28392}
+
+\bibitem[Liu(2026)]{liu} Liu, B. (2026). \emph{Improved zero-free half-planes for the quasi-Riemann hypothesis}. arXiv:2610.12234v2. \url{https://arxiv.org/abs/2610.12234v2}
+
+\bibitem[Miller(1976)]{miller} Miller, G. L. (1976). Riemann's hypothesis and tests for primality. \emph{Journal of Computer and System Sciences, 13}(3), 300--317. \url{https://doi.org/10.1016/S0022-0000(76)80043-8}
+
+\bibitem[Montgomery and Soundararajan(2004)]{montsound} Montgomery, H. L., \& Soundararajan, K. (2004). Primes in short intervals. \emph{Communications in Mathematical Physics, 252}, 589--617. \url{https://doi.org/10.1007/s00220-004-1222-4}
+
+\bibitem[Montgomery and Vaughan(2006)]{montvaughan} Montgomery, H. L., \& Vaughan, R. C. (2006). \emph{Multiplicative Number Theory I: Classical Theory}. Cambridge University Press. Theorems~10.17 and~12.10. \url{https://doi.org/10.1017/CBO9780511618314}.
+
+\bibitem[NIST(2026a)]{dlmf} National Institute of Standards and Technology. (2026a). Inversion formulas. \emph{Digital Library of Mathematical Functions}, \S27.5, especially Eq.~27.5.5. \url{https://dlmf.nist.gov/27.5.E5}
+
+\bibitem[NIST(2026b)]{dlmfdir} National Institute of Standards and Technology. (2026b). Dirichlet \(L\)-functions. \emph{Digital Library of Mathematical Functions}, \S25.15(i), Eq.~25.15.2. \url{https://dlmf.nist.gov/25.15.E2}.
+
+\bibitem[NIST(2026c)]{dlmfhurwitz} National Institute of Standards and Technology. (2026c). Hurwitz zeta function. \emph{Digital Library of Mathematical Functions}, \S25.11, especially Eq.~25.11.18. \url{https://dlmf.nist.gov/25.11.E18}
+
+\bibitem[OpenAI(2026)]{quasi} OpenAI. (2026, September 30). \emph{The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane \(\Repart s>7/8\)}. \url{https://github.com/openai/math/tree/main/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026}. Formalization scope and comparator files \url{https://github.com/openai/math/blob/main/lean/docs/003.md}.
+
+\bibitem[Sernau(2026)]{sernau} Sernau, L. (2026, November 25). \emph{GRH for Dirichlet L-functions, in Lean 4}. Git commit \texttt{72fead102f663d5c7a407964a13dc0cf9d977207}. \url{https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207}
+
+\bibitem[Skorobogatov and Sofos(2023)]{bsm} Skorobogatov, A. N., \& Sofos, E. (2023). Schinzel Hypothesis on average and rational points. \emph{Inventiones Mathematicae, 231}, 673--739. See Lemma 3.2 for the Davenport bound. \url{https://doi.org/10.1007/s00222-022-01153-6}
+
+\bibitem[Sutherland(2026)]{sutherland} Sutherland, A. V. (2026, November 27). \emph{Verification files for the shorter Lean proof of RH and of GRH for Dirichlet L-functions}. Massachusetts Institute of Technology. \url{https://math.mit.edu/~drew/shortgrh/}
+
+\bibitem[Wrench(1961)]{wrench} Wrench, J. W., Jr. (1961). Evaluation of Artin's constant and the twin-prime constant. \emph{Mathematics of Computation, 15}, 396--398. \url{https://doi.org/10.1090/S0025-5718-1961-0124305-0}. Decimal readback \url{https://oeis.org/A005597}.
+\end{thebibliography}
+\end{document}
