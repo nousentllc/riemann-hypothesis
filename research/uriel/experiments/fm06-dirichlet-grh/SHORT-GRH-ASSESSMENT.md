@@ -16,6 +16,8 @@ The shorter times and peaks are Sutherland’s standalone runs on his larger AWS
 
 ## Interface and toolchain check
 
+For the analytic proof’s divisibility step, [The Change of Directions](reports/supplements/null-frame-lemma/README.md) gives a prose derivation of `New.exists_newDirection_dvd` at the pinned readable revision and explains its role in the count. Its finite computation checks the cost and coverage model. The existing joint replay supplies the kernel verdict for the FM-06 applications.
+
 We fetched the four pinned Lean sources below. Both shorter `Statements.lean` files match byte for byte. The body of `DirichletLNonvanishingRightOfHalf` is also byte-identical across those two files, our provider’s statement file, and the pinned `Erdos985` consumer definition. To repeat the comparison, read the bytes after the line `def DirichletLNonvanishingRightOfHalf : Prop :=` through the first blank line, excluding the line ending immediately before that blank line. The SHA-256 of that body is `cb53a15ce9cc8e9a5aa13e54df8879d02de3b5aa551a569391b1bd0a6b1c7981`. [Readable](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Statements.lean) · [Compact](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Statements.lean) · [FM-06 provider](https://github.com/leanprover-community/riemann-hypothesis/blob/507a75d91d131d627b380df4e32f6e9fb21dd067/src/Statements.lean) · [FM-06 consumer](https://github.com/senamakel/erdos-985/blob/9538edb73dc72c8fdc04b4e0df076c8930ee2fba/Erdos985/Statement.lean)
 
 | Environment | Lean | Mathlib |

@@ -16,6 +16,8 @@ The manuscript develops the finite certification argument, the two Dirichlet-non
 
 | Study | Subject |
 | --- | --- |
+| [Three Verifiable Corrections](supplements/verifiable-corrections/README.md) | Bach–Huelsbergen records, exact Miller cutoffs and Lean exporter binder annotations, with runnable evidence |
+| [The Change of Directions](supplements/null-frame-lemma/README.md) | Prose derivation of Sernau’s null-frame lemma and its role in the divisibility count, with a finite cost and coverage control |
 | [Post-Sernau Dirichlet GRH](supplements/post-sernau-dirichlet-grh/) | Supplemental analytic study of cancellation for the nonprincipal character modulo three |
 | [Inside One Lean Kernel Call](../records/provider-declaration-logging/expanded-edition/FM06-Inside-One-Lean-Kernel-Call-Expanded.pdf) | Expanded 46-page study of declaration-level memory growth |
 | [Bach–Huelsbergen Table 1](Legacy%20Reports/connected-edition-table1-review/edition/companions/Bach-Huelsbergen-Table-1.pdf) | Record-table comparison, errata and finite calculations |

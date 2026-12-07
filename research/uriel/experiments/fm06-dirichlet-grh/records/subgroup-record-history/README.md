@@ -1,5 +1,7 @@
 # Earlier subgroup checks and their relation to the companion notes
 
+[Three Verifiable Corrections](../../reports/supplements/verifiable-corrections/README.md) supplies the later sweep, direct subgroup-closure checks and separate checks of the two lists at all 27 distinct printed moduli.
+
 The [revised Table 1 note](../../reports/Legacy%20Reports/connected-edition-table1-review/edition/companions/Bach-Huelsbergen-Table-1.pdf) compares the printed table, Bach’s 2023 errata crediting Steven Finch, and every strict record through ten million. The two records at 2,225,685 and 3,442,296 appear in the original table and in both computations. [Source identities, transcribed entries and comparison results](../../reports/connected-edition-table1-review/edition/manuscript/evidence/table1-errata/)
 
 The [one-million sweep](one-million-sweep.zip) contains the original C++ sweep, 999,998 values, strict-record table, independent enumeration controls, checks of all 23 printed moduli, commands and a SHA-256 manifest. During reconciliation every value agreed with the corresponding entry of the later ten-million byte table. The finite ranges and their data encodings differ. The record at 715,236,599 was checked at that modulus. The maximum through one billion has not been exhaustively reproduced.

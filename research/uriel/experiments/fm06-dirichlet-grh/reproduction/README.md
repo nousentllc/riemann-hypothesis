@@ -12,6 +12,8 @@ Choose the route that matches your question:
 | Inspect earlier independent proof checks | [Conditional Bach and Miller replay](../records/conditional-challenge-final/README.md) and [export matrix](export-matrix.csv) |
 | Investigate large-export resource use | [Joint 25-declaration replay](../linux-bounded-results/joint-25/README.md) and [full-provider measurements](../linux-bounded-results/full-provider/README.md) |
 | Reproduce an earlier manuscript | [Legacy Reports](../reports/Legacy%20Reports/README.md) |
+| Recompute the subgroup record and cutoff surveys or run the exporter fixture | [Three Verifiable Corrections](../reports/supplements/verifiable-corrections/README.md) |
+| Check the null-frame cost and coverage examples | [The Change of Directions](../reports/supplements/null-frame-lemma/README.md) |
 
 The [historical replay notes](HISTORICAL-REPLAY.md) retain the previous edition-specific paths and context.
 

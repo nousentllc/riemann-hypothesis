@@ -4,6 +4,8 @@
 
 **Current research · v6, 185 pages (7 December 2026).** FM-06 completes the certified coefficient-2 unit-subgroup reduction and connects it to the terminating exact-cutoff Lean Miller reference. Stock Lean and source-built con-ron accepted the same 4.96 GB solution; con-ron additionally justified the three application theorems against a separate Mathlib challenge. [Current PDF](https://github.com/nousentllc/riemann-hypothesis/blob/e332fa43826532542c509a6a81f90dd7d92e8fe6/research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-evidence-linked/The-Finite-Proof-and-the-Open-Premise-v6.pdf) · [Zenodo v6](https://doi.org/10.5281/zenodo.24922454) · [Replay receipts](https://github.com/nousentllc/riemann-hypothesis/blob/e332fa43826532542c509a6a81f90dd7d92e8fe6/research/uriel/experiments/fm06-dirichlet-grh/records/shorter-provider-replay/README.md).
 
+**Companion studies.** [Three Verifiable Corrections](research/uriel/experiments/fm06-dirichlet-grh/reports/supplements/verifiable-corrections/README.md) · [The Change of Directions](research/uriel/experiments/fm06-dirichlet-grh/reports/supplements/null-frame-lemma/README.md).
+
 [![checks](https://github.com/leanprover-community/riemann-hypothesis/actions/workflows/checks.yml/badge.svg)](https://github.com/leanprover-community/riemann-hypothesis/actions/workflows/checks.yml)
 
 A [Comparator](https://github.com/leanprover/comparator) setup and community build cache for the Lean formalization that

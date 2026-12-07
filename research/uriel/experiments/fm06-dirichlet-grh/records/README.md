@@ -14,9 +14,13 @@ These materials support the mathematical and computational studies in [The Finit
 
 ## Consequences and arithmetic
 
+[Three Verifiable Corrections](../reports/supplements/verifiable-corrections/README.md) collects the ten-million subgroup sweep, the 64-bit cutoff survey and the exporter’s root-order control.
+
 [Conditional Bach and Miller theorems](conditional-challenge-final/README.md) · [Subgroup witness lifting](witness-lifting/README.md) · [Record-table computations](subgroup-record-history/README.md) · [Integration](integration/)
 
 ## Proof verification and computational performance
+
+[Null-frame lemma in the readable proof](../reports/supplements/null-frame-lemma/README.md) gives a prose explanation and a separate computational cost and coverage control.
 
 [Combined Bach, Miller and primality replay](shorter-provider-replay/README.md) · [Provider dependencies](provider-replay/README.md) · [Two-theorem Linux comparison](../linux-runner-results/README.md) · [Joint 25-declaration replay](../linux-bounded-results/joint-25/README.md) · [Full-provider replay](../linux-bounded-results/full-provider/README.md) · [Declaration-level memory study](provider-declaration-logging/expanded-edition/README.md)
 

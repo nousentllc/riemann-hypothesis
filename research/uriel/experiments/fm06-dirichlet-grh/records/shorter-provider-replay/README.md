@@ -2,6 +2,8 @@
 
 The pinned readable provider (`72fead102f663d5c7a407964a13dc0cf9d977207`) and the narrowed FM-06 consumer compiled together under Lean 4.35.0 and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
 
+[The Change of Directions](../../reports/supplements/null-frame-lemma/README.md) explains a null-frame lemma from the pinned readable provider and supplies a separate computational check of its congruence cost and coverage model.
+
 Stock Lean and verified con-ron accepted the same 4,960,411,841-byte export. It contains the discharged Bach and Miller bounds and the all-input correctness theorem for the terminating Lean primality test. All three proofs use `propext`, `Classical.choice` and `Quot.sound`.
 
 | Check | Disposition | Wall time | Peak RSS |

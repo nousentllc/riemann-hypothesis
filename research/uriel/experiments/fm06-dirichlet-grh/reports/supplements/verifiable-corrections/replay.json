@@ -1,0 +1,208 @@
+{
+  "date": "2026-12-07",
+  "supplied_zip_sha256": "1d800fc55c567a10dcda64e437d45fd5795f6a02fbb2340fa5b91e8f56041bc5",
+  "public_zip_sha256": "bf2712e5aec22ee1d8362992809f38ab6b100900b9bc540f7d43ff7bf2d0e732",
+  "numerical_replay": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 bash run_all.sh",
+    "compiler": "Apple clang 21.0.0 (clang-2100.1.1.101)",
+    "numpy": "2.3.5",
+    "results": {
+      "bh_closure_moduli.json": {
+        "supplied_sha256": "2a236ddcda51e3b44d1eb98c057e0f7f514303911f00908b337a09e825da0563",
+        "replay_sha256": "2a236ddcda51e3b44d1eb98c057e0f7f514303911f00908b337a09e825da0563",
+        "byte_identical": true
+      },
+      "bh_closure_sweep_20000.json": {
+        "supplied_sha256": "02df9dfb06ff8fcbfdb6fb9dcaf6398905b42277eee009e6eac033e231643b7f",
+        "replay_sha256": "02df9dfb06ff8fcbfdb6fb9dcaf6398905b42277eee009e6eac033e231643b7f",
+        "byte_identical": true
+      },
+      "bh_crosscheck.json": {
+        "supplied_sha256": "986d18ffc6230fb9ae5f022fd9b8d2bf3f3b63c9e295cea24cbedc0276867878",
+        "replay_sha256": "986d18ffc6230fb9ae5f022fd9b8d2bf3f3b63c9e295cea24cbedc0276867878",
+        "byte_identical": true
+      },
+      "bh_records_1e7.txt": {
+        "supplied_sha256": "446463f712bb9e91ce40e03787fb0a80e506a1e3ca713af17ae184231191be72",
+        "replay_sha256": "446463f712bb9e91ce40e03787fb0a80e506a1e3ca713af17ae184231191be72",
+        "byte_identical": true
+      },
+      "bh_single_moduli.json": {
+        "supplied_sha256": "9e715224c9a6429b93361d1d22e115c211f52cac41780ebfba9b6e64bf179e85",
+        "replay_sha256": "9e715224c9a6429b93361d1d22e115c211f52cac41780ebfba9b6e64bf179e85",
+        "byte_identical": true
+      },
+      "bh_tables_vs_sweep.json": {
+        "supplied_sha256": "be12c4a0602a1652811322cca4072fc363045caea70960aaabd49df379aa4bd2",
+        "replay_sha256": "be12c4a0602a1652811322cca4072fc363045caea70960aaabd49df379aa4bd2",
+        "byte_identical": true
+      },
+      "cutoff_float_vs_exact.json": {
+        "supplied_sha256": "cb494c87ce03743c353dd4d887bf5e70a9b28fc7d8ef65f0c453b77b9918b50f",
+        "replay_sha256": "39171e7cc13cf6003f12bfd2721de4b1ed5fb3514beeff8bee547446d9c42544",
+        "byte_identical": false
+      },
+      "cutoff_ideal_rounding.json": {
+        "supplied_sha256": "29d8d00c58f7e78af22d15d67b9832e38a0dbf36340248aed7e142c7ee5b297c",
+        "replay_sha256": "29d8d00c58f7e78af22d15d67b9832e38a0dbf36340248aed7e142c7ee5b297c",
+        "byte_identical": true
+      },
+      "cutoff_summary.json": {
+        "supplied_sha256": "ba7638cb742e8a7a58d598a02f7cc9f82a2bc6c19df41ee8d3c77a8b2e9ea291",
+        "replay_sha256": "eab3cf4a77b7a1ba740c5e195e9478a69419b81a88c753f7a027df79630ec8ab",
+        "byte_identical": false
+      },
+      "cutoff_transitions.json": {
+        "supplied_sha256": "bbfe22860a6deff0eee247201ad54b8373f678af9d6d6a26a709eb2ae2a47cff",
+        "replay_sha256": "bbfe22860a6deff0eee247201ad54b8373f678af9d6d6a26a709eb2ae2a47cff",
+        "byte_identical": true
+      },
+      "cutoff_verdicts.json": {
+        "supplied_sha256": "09652ab5053db29ba3ee280fa9a7a21196b2fb3b59eed211baffe005197ac455",
+        "replay_sha256": "9d600caf2781d576e5143ee8b632352894bbbf3c2607443304f8b7cd90a1a681",
+        "byte_identical": false
+      },
+      "g_values.bin": {
+        "supplied_sha256": "dd532adcf4617e214239cb9c58aee029d632a1469ade1baf322a7209a2fa203d",
+        "replay_sha256": "dd532adcf4617e214239cb9c58aee029d632a1469ade1baf322a7209a2fa203d",
+        "byte_identical": true
+      }
+    },
+    "cutoff_rows_different": [
+      {
+        "n": 25115272447804,
+        "exact_floor": 1903,
+        "linux_floor": 1904,
+        "macos_floor": 1903
+      }
+    ],
+    "summary": {
+      "F_2_64": 3935,
+      "distinct_locations": 3933,
+      "inputs": 7854,
+      "platform": {
+        "python": "3.13.2",
+        "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+        "libc": " ",
+        "machine": "arm64"
+      },
+      "float_low": 457,
+      "float_high": 1269,
+      "ideal_intervals": 1748,
+      "ideal_integers": 4185541,
+      "ideal_odd": 2092750,
+      "widest": [
+        3935,
+        23524
+      ],
+      "first_any": [
+        1755,
+        7327287341932
+      ],
+      "first_odd": [
+        39093006657469,
+        1959
+      ],
+      "cross_tab": {
+        "ideal_exact / exact": 5601,
+        "ideal_exact / high": 48,
+        "ideal_high / high": 1221,
+        "ideal_high / exact": 527,
+        "ideal_exact / low": 457
+      },
+      "decisions": {
+        "even_early": 874,
+        "odd_both_witness_base2": 811,
+        "odd_both_pass": 41,
+        "odd_other": 0,
+        "decision_changed": 0,
+        "oracle_disagreements": 0
+      }
+    }
+  },
+  "exporter_replay": {
+    "toolchain": "Lean 4.35.0 eb6cafb7290e8bd5f2937522d8d804f58f02bafc, arm64-apple-darwin24.6.0",
+    "build": "lake build ExportOrder",
+    "export": "lake env leanexport ExportOrder -- <root1> <root2>",
+    "reader": "python3 read_binders.py <stream> (exit 1 means annotation mismatch)",
+    "stock": "lake env leanchecker --from-export <stream>",
+    "independent": "con-ron --verified --jobs=1 <stream>",
+    "con_ron_binary_sha256": "6dcaaedd9795c49f3c0aec79c5d51c2dee82693cf0e650a48c3da8feeee525b8",
+    "streams": {
+      "forward": {
+        "root_order": [
+          "addExplicit",
+          "addImplicit"
+        ],
+        "sha256": "3092f93c2157d7e591529e8da701314335004421dfd9758ea23db659cba99404",
+        "binder_readback": {
+          "addExplicit": {
+            "type": {
+              "name": "n",
+              "binderInfo": "default"
+            },
+            "value": {
+              "name": "b",
+              "binderInfo": "default"
+            },
+            "expected": "default"
+          },
+          "addImplicit": {
+            "type": {
+              "name": "n",
+              "binderInfo": "default"
+            },
+            "value": {
+              "name": "b",
+              "binderInfo": "default"
+            },
+            "expected": "implicit"
+          },
+          "matches_source": false
+        },
+        "stock_exit": 0,
+        "stock_verdict": "Lean default kernel accepts the solution",
+        "con_ron_exit": 0,
+        "con_ron_accepted_declarations": 19
+      },
+      "reverse": {
+        "root_order": [
+          "addImplicit",
+          "addExplicit"
+        ],
+        "sha256": "91423480881d0bd4e934a1a9dee5f9696b9f1acddd863a10d4f6705d84482c87",
+        "binder_readback": {
+          "addExplicit": {
+            "type": {
+              "name": "n",
+              "binderInfo": "default"
+            },
+            "value": {
+              "name": "b",
+              "binderInfo": "implicit"
+            },
+            "expected": "default"
+          },
+          "addImplicit": {
+            "type": {
+              "name": "n",
+              "binderInfo": "default"
+            },
+            "value": {
+              "name": "b",
+              "binderInfo": "implicit"
+            },
+            "expected": "implicit"
+          },
+          "matches_source": false
+        },
+        "stock_exit": 0,
+        "stock_verdict": "Lean default kernel accepts the solution",
+        "con_ron_exit": 0,
+        "con_ron_accepted_declarations": 19
+      }
+    },
+    "proposed_patch_applied": false,
+    "nanoda_run": false
+  }
+}

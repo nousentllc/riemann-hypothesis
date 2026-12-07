@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-07",
+  "zip_sha256": "f939565e686f221e5a0aa44d1708cc44e700ae9158a0573e4ffbb3b25efc8fff",
+  "cmd": "python3 -I scripts/check_congruence_choice.py",
+  "python": "3.13.2",
+  "machine": "arm64",
+  "exit": 0,
+  "output_byte_identical": true,
+  "output_sha256": "b32c1a1c64f5db01a5a2fbbb58b6bf37e7481f10c90fca4309aa36259b3e482b",
+  "output": [
+    "A: trials 3000, cost != deduction: 0, cover failures: 0",
+    "B: heights >= 1, samples 150, deduction strictly above minimum: 125",
+    "    (5, 0, [0, 0, 1, 1], [0, 0, 0, 2], False, False, '7', '5')",
+    "    (2, 2, [0, 1, 1, 2], [0, 2, 2, 2], True, True, '11/4', '2')",
+    "    (5, 0, [0, 2, 0, 2], [0, 1, 1, 0], False, False, '6', '3')",
+    "    (3, 1, [0, 2, 0, 2], [0, 1, 1, 0], False, True, '10/3', '8/3')",
+    "    (2, 0, [0, 1, 1, 2], [0, 1, 1, 0], False, True, '6', '3')",
+    "    (5, 1, [0, 1, 0, 1], [0, 1, 0, 1], False, True, '1', '4/5')",
+    "    (5, 0, [0, 2, 0, 1], [0, 2, 1, 0], False, False, '5', '4')",
+    "    (2, 1, [0, 2, 1, 0], [0, 0, 0, 1], False, False, '5/2', '2')"
+  ],
+  "upstream_commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "upstream_sha256": {
+    "grh/src/New/Derivatives/Divisibility/Count.lean": "71a7ed662fcbe56b7fa6a24e88221c3a62804ca7cddf5890326d2ad5ce28429c",
+    "grh/src/New/Derivatives/Divisibility/NormalForm.lean": "aad0b208262a05780668f10e2d6816816ac3b80493094f6af22574081d0f09b8",
+    "grh/src/New/Derivatives/Divisibility/NullFrames.lean": "6cd228ee96db624968df776dd51636a76a59e96085cdc87512453e7b631e8da4"
+  },
+  "lean_proof_replay_for_note": false
+}

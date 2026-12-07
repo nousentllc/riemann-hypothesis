@@ -12,4 +12,6 @@ Section 16.6 and Formal Result 16.1 present the joint export accepted by stock L
 
 [Proof-route diagram](FM06-Proof-Routes-v6.pdf) · [SHA-256 checksums](SHA256SUMS-v6)
 
+Companion reading and reproduction materials include [Three Verifiable Corrections](../supplements/verifiable-corrections/README.md) for Chapters 13, 16 and 17 and [The Change of Directions](../supplements/null-frame-lemma/README.md) for the shorter provider’s divisibility argument.
+
 [Research overview](../../README.md) · [Other reports](../README.md)
