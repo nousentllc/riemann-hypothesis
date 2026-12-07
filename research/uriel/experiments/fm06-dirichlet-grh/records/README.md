@@ -18,6 +18,6 @@ These materials support the mathematical and computational studies in [The Finit
 
 ## Proof verification and computational performance
 
-[Provider dependencies](provider-replay/README.md) · [Two-theorem Linux comparison](../linux-runner-results/README.md) · [Joint 25-declaration replay](../linux-bounded-results/joint-25/README.md) · [Full-provider replay](../linux-bounded-results/full-provider/README.md) · [Declaration-level memory study](provider-declaration-logging/expanded-edition/README.md)
+[Combined Bach, Miller and primality replay](shorter-provider-replay/README.md) · [Provider dependencies](provider-replay/README.md) · [Two-theorem Linux comparison](../linux-runner-results/README.md) · [Joint 25-declaration replay](../linux-bounded-results/joint-25/README.md) · [Full-provider replay](../linux-bounded-results/full-provider/README.md) · [Declaration-level memory study](provider-declaration-logging/expanded-edition/README.md)
 
 The original run directories and filenames are retained for reproducibility. For replay instructions, see the [reproduction guide](../reproduction/README.md).

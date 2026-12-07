@@ -1,0 +1,78 @@
+{
+  "bytes": 4960411841,
+  "sha256": "7449de79b0ce3d17208f8cabdf519af37e161a228c43b6fd8211480d7bab5ecc",
+  "challenge_sha256": "4fe14cc9da59607621229282d98223793b7f8f322c3655f410025c2c751860b8",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "roots": {
+    "LFunction_ne_zero_of_half_lt_re": {
+      "type_id": 88730412,
+      "proof_id": 88730933
+    },
+    "FM06.ShortProvider.premise": {
+      "type_id": 9814412,
+      "proof_id": 88730934
+    },
+    "FM06.ShortProvider.bach": {
+      "type_id": 17511660,
+      "proof_id": 88730937
+    },
+    "FM06.ShortProvider.miller": {
+      "type_id": 88747261,
+      "proof_id": 88747269
+    },
+    "FM06.ShortProvider.decidesPrime": {
+      "type_id": 88811568,
+      "proof_id": 88811888
+    }
+  },
+  "stock": {
+    "checker": "stock",
+    "input_sha256": "7449de79b0ce3d17208f8cabdf519af37e161a228c43b6fd8211480d7bab5ecc",
+    "input_bytes": 4960411841,
+    "binary_sha256": "d70e645ea2b0e597d0ff4cf67aa0c268483fac0b5b2b991ca2d4cd7fb78ab73c",
+    "command": [
+      "leanchecker",
+      "--from-export",
+      "ShortApplications.ndjson"
+    ],
+    "exit": 0,
+    "accepted": true,
+    "wall_seconds": 4208.292885000003,
+    "peak_rss_bytes": 12389089280,
+    "user_seconds": 4036.380191,
+    "system_seconds": 99.680517,
+    "declarations": null,
+    "stdout_sha256": "b4a5a2119e1d34b46527d63317f417c74261b65eeb93f14026389da2519c2ead",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "con_ron_compare": {
+    "command": [
+      "$WORKSPACE/FM06_W05_ClosedPrimality_2026-12-05/private/rust/build/release/con-ron",
+      "--verified",
+      "--jobs=2",
+      "--progress=60s",
+      "--compare",
+      "ShortChallenge.ndjson",
+      "ShortApplications.ndjson"
+    ],
+    "checker_sha256": "6dcaaedd9795c49f3c0aec79c5d51c2dee82693cf0e650a48c3da8feeee525b8",
+    "exit": 0,
+    "accepted": true,
+    "matched_theorems": [
+      "FM06.ShortProvider.bach",
+      "FM06.ShortProvider.miller",
+      "FM06.ShortProvider.decidesPrime"
+    ],
+    "wall_seconds": 824.5399897500174,
+    "peak_rss_bytes": 5317001216,
+    "user_seconds": 1546.692715,
+    "system_seconds": 37.43251
+  },
+  "con_ron_proof_only": null,
+  "con_ron_solution_declarations": 493483,
+  "con_ron_challenge_declarations": 15990
+}

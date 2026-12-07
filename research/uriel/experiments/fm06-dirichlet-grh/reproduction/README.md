@@ -1,6 +1,6 @@
 # Reproducing FM-06
 
-For the current paper, begin with the [171-page manuscript and its reproducibility package](../reports/README.md). The package contains the evidence referenced in the paper and the instructions for rebuilding its source materials.
+For the current paper, begin with the [v5 manuscript and its reproducibility package](../reports/README.md). The package contains the evidence referenced in the paper and the instructions for rebuilding its source materials.
 
 Choose the route that matches your question:
 
@@ -8,7 +8,8 @@ Choose the route that matches your question:
 | --- | --- |
 | Explore the mathematical examples | [Bounded witness lifting](../records/witness-lifting/README.md) and [subgroup record computations](../records/subgroup-record-history/README.md) |
 | Rebuild finite certificates | The source instructions below |
-| Inspect independent proof checks | [Conditional Bach and Miller replay](../records/conditional-challenge-final/README.md) and [export matrix](export-matrix.csv) |
+| Replay the discharged Bach and Miller bounds and the terminating primality reference | [Joint Lean 4.35 replay](../records/shorter-provider-replay/README.md) |
+| Inspect earlier independent proof checks | [Conditional Bach and Miller replay](../records/conditional-challenge-final/README.md) and [export matrix](export-matrix.csv) |
 | Investigate large-export resource use | [Joint 25-declaration replay](../linux-bounded-results/joint-25/README.md) and [full-provider measurements](../linux-bounded-results/full-provider/README.md) |
 | Reproduce an earlier manuscript | [Legacy Reports](../reports/Legacy%20Reports/README.md) |
 

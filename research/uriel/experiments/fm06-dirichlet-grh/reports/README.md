@@ -4,13 +4,13 @@
 
 *Finite certificates, two consequences of Dirichlet nonvanishing, and the correctness of a terminating primality test*
 
-Justin Candler · Nous Enterprises · v4 · 5 December 2026 · 171 pages
+Justin Candler · Nous Enterprises · v5 · 6 December 2026 · 174 pages
 
-[Read the manuscript (PDF)](connected-edition-evidence-linked/The-Finite-Proof-and-the-Open-Premise-v4.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.24888042) · [alphaXiv](https://www.alphaxiv.org/abs/2612.finite-proof-open-premise-dirichlet-grh-consequences)
+[Read the manuscript (PDF)](connected-edition-evidence-linked/The-Finite-Proof-and-the-Open-Premise-v5.pdf) · [LaTeX source](connected-edition-evidence-linked/The-Finite-Proof-and-the-Open-Premise-v5.tex) · [Reproducibility package](connected-edition-evidence-linked/The-Finite-Proof-and-the-Open-Premise-v5.zip) · [Proof-route diagram](connected-edition-evidence-linked/FM06-Proof-Routes-v5.pdf)
 
-[LaTeX source](connected-edition-evidence-linked/The-Finite-Proof-and-the-Open-Premise-v4.tex) · [Reproducibility package](connected-edition-evidence-linked/The-Finite-Proof-and-the-Open-Premise-v4.zip)
+[Published v4 deposit](https://doi.org/10.5281/zenodo.24888042) · [alphaXiv record](https://www.alphaxiv.org/abs/2612.finite-proof-open-premise-dirichlet-grh-consequences)
 
-The manuscript develops the finite certification argument, the two Dirichlet-nonvanishing consequences, the exact Miller reference and the independent replay experiments.
+The manuscript develops the finite certification argument, the two Dirichlet-nonvanishing consequences, the exact Miller reference and the independent replay experiments. In v5, both checkers completed the combined Bach, Miller and primality replay. [Replay evidence](../records/shorter-provider-replay/README.md)
 
 ## Companion studies
 

@@ -1,0 +1,9 @@
+theorem FM06.ShortProvider.premise : Erdos985.DirichletLNonvanishingRightOfHalf :=
+LFunction_ne_zero_of_half_lt_re
+FM06.ShortProvider.bach : Ankeny.BachSubgroupBound 2
+FM06.ShortProvider.miller : Miller.MillerStatement 2
+FM06.ShortProvider.decidesPrime (n : ℕ) : FM06.LogGap.unlimitedMiller n = true ↔ Nat.Prime n
+'FM06.ShortProvider.premise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.ShortProvider.bach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.ShortProvider.miller' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.ShortProvider.decidesPrime' depends on axioms: [propext, Classical.choice, Quot.sound]

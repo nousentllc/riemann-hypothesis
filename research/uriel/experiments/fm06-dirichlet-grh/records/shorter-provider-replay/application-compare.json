@@ -1,0 +1,23 @@
+{
+  "command": [
+    "$WORKSPACE/FM06_W05_ClosedPrimality_2026-12-05/private/rust/build/release/con-ron",
+    "--verified",
+    "--jobs=2",
+    "--progress=60s",
+    "--compare",
+    "ShortChallenge.ndjson",
+    "ShortApplications.ndjson"
+  ],
+  "checker_sha256": "6dcaaedd9795c49f3c0aec79c5d51c2dee82693cf0e650a48c3da8feeee525b8",
+  "exit": 0,
+  "accepted": true,
+  "matched_theorems": [
+    "FM06.ShortProvider.bach",
+    "FM06.ShortProvider.miller",
+    "FM06.ShortProvider.decidesPrime"
+  ],
+  "wall_seconds": 824.5399897500174,
+  "peak_rss_bytes": 5317001216,
+  "user_seconds": 1546.692715,
+  "system_seconds": 37.43251
+}
