@@ -1,6 +1,6 @@
 # The shorter Dirichlet GRH proof and FM-06
 
-Assessment dated 6 December 2026; current-edition pointers refreshed 7 December. The 185-page v6 paper is available at [Zenodo v6](https://doi.org/10.5281/zenodo.24922454) and in the [current Git edition](reports/connected-edition-evidence-linked/README.md). The earlier [v5](https://doi.org/10.5281/zenodo.24888042) remains historical.
+Assessment dated 6 December 2026; current-edition pointers refreshed 7 December. The 185-page v7 paper is available at [Zenodo v7](https://doi.org/10.5281/zenodo.24949703) and in the [current Git edition](reports/connected-edition-evidence-linked/README.md). The earlier [v5](https://doi.org/10.5281/zenodo.24888042) remains historical.
 
 ## What the shorter proof changes
 

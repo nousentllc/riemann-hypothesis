@@ -1,6 +1,6 @@
 # Research records
 
-These materials support the mathematical and computational studies in [The Finite Proof and the Open Premise](../reports/README.md). Start with the [185-page v6 manuscript](../reports/connected-edition-evidence-linked/README.md) for the argument and the [completed joint replay](shorter-provider-replay/README.md) for the three discharged application theorems. Use the links below to examine individual results; earlier Iowa proof objects retain their own checker outcomes.
+These materials support the mathematical and computational studies in [The Finite Proof and the Open Premise](../reports/README.md). Start with the [185-page v7 manuscript](../reports/connected-edition-evidence-linked/README.md) for the argument and the [completed joint replay](shorter-provider-replay/README.md) for the three discharged application theorems. Use the links below to examine individual results; earlier Iowa proof objects retain their own checker outcomes.
 
 ## Finite certificates
 

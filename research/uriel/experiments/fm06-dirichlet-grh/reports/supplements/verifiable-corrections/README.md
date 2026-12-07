@@ -1,12 +1,12 @@
 # Three Verifiable Corrections from the FM-06 Program
 
-This companion report and its computational packet were prepared by Anthropic Claude Opus 5.5 under Justin Candler’s direction. They support Chapters 13, 16 and 17 of the [185-page v6 paper](../../connected-edition-evidence-linked/README.md).
+This companion report and its computational packet were prepared by Anthropic Claude Opus 5.5 under Justin Candler’s direction. They support Chapters 13, 16 and 17 of the [185-page v6 paper](https://doi.org/10.5281/zenodo.24922454).
 
 **Standalone report · v2 · 16 pages**
 
 [Read the short paper (PDF)](Three-Verifiable-Corrections-v2.pdf) · [Editable TeX](Three-Verifiable-Corrections-v2.tex) · [Reproducibility ZIP](Three-Verifiable-Corrections-v2.zip) · [Zenodo DOI](https://doi.org/10.5281/zenodo.24949053)
 
-[Full FM-06 monograph, v6](https://doi.org/10.5281/zenodo.24922454) · [macOS replay receipt](replay.json)
+[Current FM-06 monograph, v7](https://doi.org/10.5281/zenodo.24949703) · [Cited monograph, v6](https://doi.org/10.5281/zenodo.24922454) · [macOS replay receipt](replay.json)
 
 ## Results
 
