@@ -2,9 +2,9 @@
 
 ## The Finite Proof and the Open Premise
 
-**Current paper, 171 pages.** [PDF](reports/connected-edition-evidence-linked/The-Finite-Proof-and-the-Open-Premise-v4.pdf) · [Editable TeX](reports/connected-edition-evidence-linked/The-Finite-Proof-and-the-Open-Premise-v4.tex) · [Reproducibility ZIP](reports/connected-edition-evidence-linked/The-Finite-Proof-and-the-Open-Premise-v4.zip) · [Zenodo](https://doi.org/10.5281/zenodo.24888042) · [alphaXiv](https://www.alphaxiv.org/abs/2612.finite-proof-open-premise-dirichlet-grh-consequences)
+**Current paper · v5, 174 pages.** [174-page PDF](https://github.com/nousentllc/riemann-hypothesis/blob/d1301e54df026f4c510b647f05ef928383a49da5/research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-evidence-linked/The-Finite-Proof-and-the-Open-Premise-v5.pdf) · [Editable TeX](https://github.com/nousentllc/riemann-hypothesis/blob/d1301e54df026f4c510b647f05ef928383a49da5/research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-evidence-linked/The-Finite-Proof-and-the-Open-Premise-v5.tex) · [Reproducibility ZIP](https://github.com/nousentllc/riemann-hypothesis/blob/d1301e54df026f4c510b647f05ef928383a49da5/research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-evidence-linked/The-Finite-Proof-and-the-Open-Premise-v5.zip) · [Proof-route diagram](https://github.com/nousentllc/riemann-hypothesis/blob/d1301e54df026f4c510b647f05ef928383a49da5/research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-evidence-linked/FM06-Proof-Routes-v5.pdf)
 
-FM-06 studies how an explicit subgroup bound leads to a terminating, exact Lean implementation of Miller's test. The study replaced fifteen native-computation dependencies across 16,927 scheduled blocks. Stock Lean and verified con-ron accepted the finite certificates and the conditional Bach and Miller theorems with the three standard Lean axioms. Source-built con-ron accepted the discharged Bach and Miller bounds and matched their independent Mathlib specifications. The accepted Bach bound and the checked arithmetic implication give correctness for all natural inputs by modus ponens. Both replays of the earlier linked primality stream stopped at the local memory guard.
+FM-06 studies how an explicit subgroup bound leads to a terminating, exact Lean implementation of Miller’s test. The study replaced fifteen native-computation dependencies across 16,927 scheduled blocks. Both checkers accepted the combined export of the discharged Bach and Miller bounds and the all-input primality theorem.
 
 The paper follows the full argument from finite certificates and the analytic tail through the proof-export experiments, cutoff and paging measurements, theorem challenges, and subgroup-witness follow-ups. Alpöge's development and its community port supply the original nonvanishing proof. The LLS, Ankeny and Miller projects supply the reductions. Sutherland's verification record provides the replay benchmark. Cinna Davis supplied the repository lead.
 
@@ -19,7 +19,7 @@ The paper follows the full argument from finite certificates and the analytic ta
 
 ## Current verification work
 
-Sernau's shorter readable proof supplies a second source for Dirichlet nonvanishing. The provider and consumer premise types match in Lean. A build under the shorter proof's Lean 4.35 and Mathlib pins is underway. The combined Bach, Miller, and primality export awaits its two checker verdicts. [Provider comparison](SHORT-GRH-ASSESSMENT.md)
+The completed joint replay uses Sernau’s shorter readable proof for the nonvanishing premise. The [canonical FM-06 record](https://github.com/nousentllc/riemann-hypothesis/blob/experiments/fm06-dirichlet-grh-public/research/uriel/experiments/fm06-dirichlet-grh/README.md) tracks the current paper and verification result. [Code and checker receipts](https://github.com/nousentllc/riemann-hypothesis/blob/d1301e54df026f4c510b647f05ef928383a49da5/research/uriel/experiments/fm06-dirichlet-grh/records/shorter-provider-replay/README.md)
 
 The matched-compute experiment on certificate search remains prospective. [Protocol](records/baseline/protocols/W06_MATCHED_COMPUTE.md)
 
