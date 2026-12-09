@@ -608,7 +608,12 @@ theorem exactOddPrimeCountClosed {n l : ℕ} [NeZero n] (hn : n ≠ 1)
       _ = _ := by simp
   · push_neg at h
     obtain ⟨p, hp, hbad⟩ := h
-    exact Finset.prod_eq_zero hp (if_neg hbad)
+    have hn : ¬ ((p = l ∧ n.factorization p = 2) ∨
+        (p ≠ l ∧ n.factorization p = 1 ∧ l ∣ p - 1)) := by
+      rintro (⟨he, ha⟩ | ⟨he, ha, hd⟩)
+      · exact hbad.1 he ha
+      · exact hbad.2 he ha hd
+    exact Finset.prod_eq_zero hp (ite_eq_right hn)
 
 /-- The conductor-one boundary contributes no exact prime-order character. -/
 theorem exactPrimeCountAtOne (l : ℕ) (hl : l.Prime) :
@@ -628,7 +633,7 @@ abbrev ExactPrimitive (n l : ℕ) :=
 abbrev PrimitiveLines (n l : ℕ) :=
   ↥(Set.range (fun χ : ExactPrimitive n l => Subgroup.zpowers χ.1))
 
-def primitiveLineMap {n l : ℕ} (χ : ExactPrimitive n l) : PrimitiveLines n l :=
+noncomputable def primitiveLineMap {n l : ℕ} (χ : ExactPrimitive n l) : PrimitiveLines n l :=
   ⟨Subgroup.zpowers χ.1, ⟨χ, rfl⟩⟩
 
 /-- Character conductor is constant on generators of the same subgroup. -/
@@ -654,7 +659,9 @@ theorem primeGeneratorOfMem {n l : ℕ} [NeZero n]
   have hψ : orderOf ψ = l := (Nat.dvd_prime hl).mp hd |>.resolve_left
     (fun h => hne (orderOf_eq_one_iff.mp h))
   refine ⟨hψ, Subgroup.eq_of_le_of_card_ge (Subgroup.zpowers_le.mpr hm) ?_⟩
-  simp [Nat.card_zpowers, ho, hψ]
+  calc
+    Nat.card (Subgroup.zpowers χ) = l := (Nat.card_zpowers _).trans ho
+    _ = Nat.card (Subgroup.zpowers ψ) := ((Nat.card_zpowers _).trans hψ).symm
 
 /-- Each line has exactly l-1 primitive exact-order generators. -/
 theorem primitiveLineFiberCard {n l : ℕ} [NeZero n] (hl : l.Prime)
@@ -662,6 +669,7 @@ theorem primitiveLineFiberCard {n l : ℕ} [NeZero n] (hl : l.Prime)
     Nat.card {χ : ExactPrimitive n l // primitiveLineMap χ = H} = l - 1 := by
   classical
   obtain ⟨χ, hχ⟩ := H.2
+  change Subgroup.zpowers χ.1 = H.1 at hχ
   have hcard : Nat.card H.1 = l := by
     calc
       _ = Nat.card (Subgroup.zpowers χ.1) :=
