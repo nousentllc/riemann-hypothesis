@@ -29,6 +29,9 @@ Run 48358433521, job 148497976265, workflow commit e14e414c1526131ed3d3d193a12c5
 
 [Accepted numerical and Stage A benchmark receipts](continuation-2026-12-09/W14D3-W09-ACCEPTED-RECEIPTS.md). New workflows are candidates pending actual job and artifact verdicts.
 
+## New classical and bounded preflight (C/N)
+[Quadratic wheel and sufficient finite bands](continuation-2026-12-09/W14E-W09-WHEEL-PREFLIGHT.md) · [exact verdict](continuation-2026-12-09/W14E-W09-WHEEL-PREFLIGHT.json). Classical local-sign/discriminant and wheel completeness derivation; independently tested bounded sign, count and enumeration controls. W09 8 sufficient bands, directed rational endpoint inequalities, direct generation through 22901 (not the last band or a Lean certificate). Existing numerical 10M table independently recomputed historically. No new K/R roots claimed.
+
 ## Ordered execution queue
 1. W14D.3: integrated block proof and controls accepted; stage A matched-workload benchmark run 48365259754 accepted (caps 64/512); Stage B at fixed cap 20000, cutoffs 13/139 staged; distinguish per-pair arithmetic from routing and storage. Establish exact global coverage, not extrapolated performance.
 2. W14E: reference full-order pilot accepted. Complete scalable quadratic local coordinates, including 2-primary factors, and enumeration/exclusion route; use existing discriminant census as untrusted producer evidence.

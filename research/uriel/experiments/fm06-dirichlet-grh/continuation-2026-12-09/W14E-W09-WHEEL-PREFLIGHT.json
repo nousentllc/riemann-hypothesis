@@ -1,0 +1,146 @@
+{
+  "status": "PASS",
+  "quadratic": {
+    "domain": 100000,
+    "wheel": 1680,
+    "conductor_classifications": 100000,
+    "fundamental_discriminants": 60786,
+    "local_sign_checks": 413440,
+    "periodicity_checks": 800004,
+    "annihilator_count_checks": 2040,
+    "rows": [
+      {
+        "cutoff": 2,
+        "brute_fundamental": 60786,
+        "wheel_visits": 175000,
+        "surviving_conductors": 50654,
+        "incidences": 531007
+      },
+      {
+        "cutoff": 7,
+        "brute_fundamental": 60786,
+        "wheel_visits": 58555,
+        "surviving_conductors": 15848,
+        "incidences": 132523
+      },
+      {
+        "cutoff": 13,
+        "brute_fundamental": 60786,
+        "wheel_visits": 58555,
+        "surviving_conductors": 5235,
+        "incidences": 33930
+      },
+      {
+        "cutoff": 31,
+        "brute_fundamental": 60786,
+        "wheel_visits": 58555,
+        "surviving_conductors": 162,
+        "incidences": 526
+      },
+      {
+        "cutoff": 47,
+        "brute_fundamental": 60786,
+        "wheel_visits": 58555,
+        "surviving_conductors": 3,
+        "incidences": 3
+      },
+      {
+        "cutoff": 97,
+        "brute_fundamental": 60786,
+        "wheel_visits": 58555,
+        "surviving_conductors": 0,
+        "incidences": 0
+      },
+      {
+        "cutoff": 139,
+        "brute_fundamental": 60786,
+        "wheel_visits": 58555,
+        "surviving_conductors": 0,
+        "incidences": 0
+      }
+    ]
+  },
+  "finite": {
+    "cap": 22901,
+    "moduli_checked": 22899,
+    "visited_units": 159426006,
+    "bands": [
+      {
+        "lo": 3,
+        "hi": 3,
+        "cutoff": 2,
+        "directed_positive": "symbolic equality",
+        "slack_numerator": null,
+        "slack_denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+      },
+      {
+        "lo": 4,
+        "hi": 5,
+        "cutoff": 3,
+        "directed_positive": true,
+        "slack_numerator": "25795840769741574976411355317250790306433201027390781347405726225465046124405",
+        "slack_denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+      },
+      {
+        "lo": 6,
+        "hi": 11,
+        "cutoff": 5,
+        "directed_positive": true,
+        "slack_numerator": "44702599840545949282207148139155893681134795598984216598301351654970409179243",
+        "slack_denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+      },
+      {
+        "lo": 12,
+        "hi": 19,
+        "cutoff": 7,
+        "directed_positive": true,
+        "slack_numerator": "451690974504204036424513783184850624759039566258636218932518736555257648904875",
+        "slack_denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+      },
+      {
+        "lo": 20,
+        "hi": 69,
+        "cutoff": 13,
+        "directed_positive": true,
+        "slack_numerator": "261514953611007127541975619319632677735505955507687577116172381370012845444035",
+        "slack_denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+      },
+      {
+        "lo": 70,
+        "hi": 713,
+        "cutoff": 29,
+        "directed_positive": true,
+        "slack_numerator": "127128572452370214524598581022203559394367554385240445542734677233989020795909",
+        "slack_denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+      },
+      {
+        "lo": 714,
+        "hi": 22901,
+        "cutoff": 71,
+        "directed_positive": true,
+        "slack_numerator": "76379888561442027143661034276935287345596695050971339838849518951470148997227",
+        "slack_denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+      },
+      {
+        "lo": 22902,
+        "hi": 10000000,
+        "cutoff": 167,
+        "directed_positive": true,
+        "slack_numerator": "201852185446570486531517834537056030085008642177711178565342472367639186121",
+        "slack_denominator": "115792089237316195423570985008687907853269984665640564039457584007913129639936"
+      }
+    ],
+    "remaining_band": [
+      22902,
+      10000000,
+      167
+    ]
+  },
+  "rejection_controls": [
+    "omitted wheel survivor",
+    "wrong 2-primary sign",
+    "inadequate cutoff n=24,y=11",
+    "unsafe logarithmic band n=4,y=5"
+  ],
+  "scope": "Exact bounded integer preflight; directed rational logarithm checks; no Lean or global finite proof."
+}
