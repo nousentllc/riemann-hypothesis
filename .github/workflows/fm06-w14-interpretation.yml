@@ -104,9 +104,16 @@ jobs:
           lake env lean -o ConductorReduction.olean ConductorReduction.lean 2>&1 | tee "$out/w07-kernel.log"
           lake env bash -c 'export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"; exec lean -o CertificateBridge.olean CertificateBridge.lean' 2>&1 | tee "$out/w11-kernel.log"
           lake env bash -c 'export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"; exec lean -o CoordinateRank.olean CoordinateRank.lean' 2>&1 | tee "$out/w12-kernel.log"
-          lake env bash -c 'export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"; exec lean Interpretation.lean' 2>&1 | tee "$out/kernel.log"
+          lake env bash -c 'export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"; exec lean -o Interpretation.olean Interpretation.lean' 2>&1 | tee "$out/kernel.log"
           python3 "$out/audit.py" "$out" "$GITHUB_SHA" "$expected_blob" "$audit_blob"
           cat "$out/verdict.json" >> "$GITHUB_STEP_SUMMARY"
+          # The producer is not trusted: the generated acceptance statements
+          # must reduce through stock Lean's kernel with decide, not native_decide.
+          python3 "$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14/generate_typed_pilot.py" --producer "$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w13/pilot.py" --out "$out"
+          cp "$out/TypedPilot.lean" .
+          lake env bash -c 'export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"; exec lean TypedPilot.lean' 2>&1 | tee "$out/pilot-kernel.log"
+          python3 "$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14/pilot_audit.py" "$out"
+          cat "$out/pilot-verdict.json" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
