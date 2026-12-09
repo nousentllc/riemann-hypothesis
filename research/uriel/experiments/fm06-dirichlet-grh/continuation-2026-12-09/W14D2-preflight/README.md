@@ -1,0 +1,7 @@
+# W14D.2 preflight — bounded integer cross-check
+
+The supplied pilot interval is 3..63 at cutoff 13. Independent JavaScript exact-small-integer routing plus direct subgroup closure found 47 relevant (modulus, order) pairs across all moduli, 42 candidate-order-list entries, three shape-pruned entries, and 39 checked entries, with no missing supplied pair and no rank failure. This was executed directly as an integer preflight; it does not validate the Lean implementation or substitute for a formal interval proof.
+
+Run `node preflight.mjs` and compare its output to `verdict.json`. The source records the same algorithm evaluated in the preflight; all arithmetic intermediates are within the exact safe-integer range. No large-range extrapolation.
+
+W14D.1 accepted 29 roots, immutable source d4b113c6a4c553dec56ccd5016e237bd17d04c10, run 48296218946. Typed checker candidate d0d50bc02c7327bafb6359c92b0f5bf18dda78f9 failed initial compilation (explicit reductions, Decidable guards and factorization argument). Protocol and generator frozen in 85b5bb3324cf98ec6357849d602450275b8110d8. Repair f0cfdc1569d4e661ecb4c8f3cbd05ab64ffd23a3, run 48348044837; acceptance not yet asserted. No canonical promotion or 100B certificate.
