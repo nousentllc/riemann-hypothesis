@@ -113,12 +113,17 @@ theorem wildPowerKernel {p t : ℕ}
       (u : R) = 1 + w := by dsimp [w]; ring
       _ = _ := by rw [← hw]
   have hzero : (p : R) * (t : R) * (p : R) = 0 := by
+    have hcast : ((p * (p * t) : ℕ) : R) = 0 := ZMod.natCast_self _
+    rw [Nat.cast_mul, Nat.cast_mul] at hcast
     calc
-      _ = ((p * (p * t) : ℕ) : R) := by push_cast <;> ring
-      _ = 0 := ZMod.natCast_self _
+      _ = (p : R) * ((p : R) * (t : R)) := by ring
+      _ = 0 := hcast
   obtain ⟨s, hs⟩ := ht
   have hts : (t : R) = (p : R) * (s : R) := by
-    simpa only [Nat.cast_mul] using congrArg (fun k : ℕ => (k : R)) hs
+    have hcast := congrArg (fun k : ℕ => (k : R)) hs
+    change (t : R) = ((p * s : ℕ) : R) at hcast
+    rw [Nat.cast_mul] at hcast
+    exact hcast
   have ht3 : (t : R) ^ 3 = 0 := by
     calc
       _ = ((p : R) * (t : R) * (p : R)) * (s : R) ^ 2 := by
@@ -149,7 +154,9 @@ theorem wildPowerKernel {p t : ℕ}
     rw [← pow_succ', show p - 1 + 1 = p by omega, hz]
   have hzinv : z * (z ^ (p - 1) * (↑(u⁻¹) : R)) = 1 := by
     calc
-      _ = (u : R) * (↑(u⁻¹) : R) := by rw [← mul_assoc, hmul]
+      _ = (z * z ^ (p - 1)) * (↑(u⁻¹) : R) := (mul_assoc _ _ _).symm
+      _ = (u : R) * (↑(u⁻¹) : R) :=
+        congrArg (fun x : R => x * (↑(u⁻¹) : R)) hmul
       _ = 1 := by simp
   refine ⟨⟨z, z ^ (p - 1) * (↑(u⁻¹) : R), hzinv,
     (mul_comm _ _).trans hzinv⟩, ?_⟩
