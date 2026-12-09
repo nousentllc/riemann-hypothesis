@@ -26,6 +26,10 @@ Formalization accepted at scoped K level: [protocol](ci/w14-quadratic-correspond
 
 [Technical report](reports/technical/W14E4-CRT-Semantics-v0.1.0/REPORT.md) · [exact verdict](reports/technical/W14E4-CRT-Semantics-v0.1.0/verdict.json) · [claim IDs](reports/technical/W14E4-CRT-Semantics-v0.1.0/CLAIMS.json) · [formalization](reports/technical/W14E4-CRT-Semantics-v0.1.0/FORMALIZATION.md). Direct CRT audit through 512 covers 12287 character decomposition/conductor product checks and 1604675 unit evaluations; signed sign and shape semantics through stated bounds. Forward local primitivity uses conductor divisibility and cancellation rather than a general dependent kernel argument. First run 48431439462 accepted the CRT job (13 roots) and failed semantics on two elaboration details. Repaired run 48432045221 passed all three independent scoped jobs: 13 CRT (unchanged), 9 reference semantics and 12 prime-star/list transport declarations; 34 distinct new K roots in this wave, not 47. [Exact combined kernel receipt](reports/technical/W14E4-CRT-Semantics-v0.1.0/KERNEL-RECEIPT.json). Global recursive character decomposition, signed discriminant shape construction from actual primitive characters, cost equality, scalable sieve/refinement and full kernel 10M exclusion remain open. No independent replay of the new roots.
 
+## W14E.5 representation and W06 cost integration (C; K candidates)
+
+[Technical report](reports/technical/W14E5-Global-Representation-v0.1.0/REPORT.md) · [formalization](reports/technical/W14E5-Global-Representation-v0.1.0/FORMALIZATION.md). Three distinct formal gates staged: symbol/shape, recursive odd-core and two-primary character representation, and actual W06 cost equality plus signed-list exclusion. Representation consumes explicit previously verified conductor restrictions; separate import/assembly and large-domain emptiness remain open. No K/R increment until terminal receipts.
+
 ## Current accepted frontier
 | Wave | Status | Evidence / limitation |
 |---|---|---|

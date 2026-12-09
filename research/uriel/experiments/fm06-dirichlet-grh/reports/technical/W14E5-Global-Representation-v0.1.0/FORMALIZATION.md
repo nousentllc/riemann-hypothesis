@@ -1,0 +1,3 @@
+# W14E.5 gate status
+
+Candidate source: [symbols and shape](../../../ci/w14-quadratic-representation/RepresentationSymbols.lean), [recursive representation](../../../ci/w14-quadratic-representation/QuadraticGlobal.lean), [W06 cost integration](../../../ci/w14-quadratic-representation/QuadraticCost.lean), [protocol](../../../ci/w14-quadratic-representation/PROTOCOL.md). No K/R increment before terminal receipts. Scope boundaries in REPORT.md.

@@ -1,0 +1,105 @@
+name: FM-06 W14E.5 global quadratic representation and cost
+on:
+  push:
+    branches: [experiments/fm06-dirichlet-grh-public, experiments/fm06-w07-formal-closure]
+    paths:
+      - '.github/workflows/fm06-w14-quadratic-representation.yml'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/ci/w14-quadratic-representation/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fm06-w14-quadratic-representation.yml-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PYTHONOPTIMIZE: '0'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  kernel:
+    strategy:
+      fail-fast: false
+      matrix:
+        layer: [symbols, global, cost]
+    if: github.repository == 'nousentllc/riemann-hypothesis' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      LEAN_ABORT_ON_PANIC: '1'
+      MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: wheel
+          sparse-checkout: |
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wheel-lean/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-quadratic-correspondence/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-global-quadratic/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-quadratic-representation/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/repair_prime_order.py
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 107a1194d4f48458a66340935fb889d03b13ab09
+          path: checkpoint
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen
+          persist-credentials: false
+      - name: Pinned input and Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C checkpoint rev-parse HEAD)" = "107a1194d4f48458a66340935fb889d03b13ab09"
+          python3 checkpoint/research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen/verify.py --materialize w04-w06 --output "$RUNNER_TEMP/w04"
+          (cd "$RUNNER_TEMP/w04" && sha256sum -c SHA256SUMS)
+          cd "$RUNNER_TEMP"
+          curl --retry 4 -fsSL https://github.com/leanprover/elan/releases/download/v4.2.2/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo '40ec208731c4696ac80982ca29e7ad4c2c7c4fe410964d0131c581dd3240de79  elan.tar.gz' | sha256sum -c
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile and audit scoped roots
+        shell: bash
+        env:
+          LAYER: ${{ matrix.layer }}
+        run: |
+          set -euo pipefail
+          test "$(git -C wheel rev-parse HEAD)" = "$GITHUB_SHA"
+          out="$RUNNER_TEMP/w14-quadratic-representation"
+          mkdir -p "$out"
+          src="wheel/research/uriel/experiments/fm06-dirichlet-grh/ci"
+          case "$LAYER" in symbols) name=RepresentationSymbols;; global) name=QuadraticGlobal;; cost) name=QuadraticCost;; esac
+          cp "$src/w14-quadratic-representation/"{RepresentationSymbols.lean,QuadraticGlobal.lean,QuadraticCost.lean,audit.py,PROTOCOL.md} "$out/"
+          cp "$src/w14-wheel-lean/WheelArithmetic.lean" "$src/w14-quadratic-correspondence/"{LocalQuadratic.lean,SignedEnumerator.lean} "$src/w14-global-quadratic/"{QuadraticCRT.lean,QuadraticSemantics.lean,QuadraticPrimeStar.lean} "$out/"
+          echo "059f05b37d59a80d03b3cbf8b60579b51816e0bedd5386e55257982b34ae4126  $out/WheelArithmetic.lean" | sha256sum -c -
+          echo "3d73deb6fff04db064f31dda693709aa6010ed0341e439b7e91a84c7115b9545  $out/LocalQuadratic.lean" | sha256sum -c -
+          echo "a09acd57ce530ddf1e27e544d97da248164c7ec9b89c4e86ecf90e1df8463fca  $out/SignedEnumerator.lean" | sha256sum -c -
+          echo "f274bb1c1857f8ba11318ef2a423851ceec9e3fff9081c8643f9d7639378e8e7  $out/QuadraticCRT.lean" | sha256sum -c -
+          echo "79aac4580a258db000817e986dc946540d8423cb9491d8d9a65d29d743fd9cc5  $out/QuadraticSemantics.lean" | sha256sum -c -
+          echo "fe5db94051cf8bdd606a8451befb63db89abc88a0c0ef9ae48267c5b8ee46d49  $out/QuadraticPrimeStar.lean" | sha256sum -c -
+          if [ "$LAYER" = cost ]; then python3 "$src/repair_prime_order.py" "$RUNNER_TEMP/w04" "$out"; fi
+          cd "$RUNNER_TEMP/w04/lean"
+          lean --version | tee "$out/lean-version.log"
+          grep -E 'version 4\.35\.0(,| |$)' "$out/lean-version.log"
+          lake update 2>&1 | tee "$out/lake-update.log"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+          cp lake-manifest.json "$out/lake-manifest.json"
+          lake exe cache get 2>&1 | tee "$out/cache.log"
+          if [ "$LAYER" = cost ]; then lake build FM06 2>&1 | tee "$out/w06-build.log"; fi
+          export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"
+          deps=(WheelArithmetic SignedEnumerator QuadraticSemantics QuadraticPrimeStar)
+          if [ "$LAYER" = global ]; then deps+=(LocalQuadratic QuadraticCRT); fi
+          if [ "$LAYER" != symbols ]; then deps+=(RepresentationSymbols); fi
+          for dep in "${deps[@]}"; do cp "$out/$dep.lean" .; lake env lean -o "$dep.olean" "$dep.lean" 2>&1 | tee "$out/$dep.log"; done
+          cp "$out/$name.lean" .
+          lake env lean -o "$name.olean" "$name.lean" 2>&1 | tee "$out/kernel.log"
+          cp "$name.olean" "$out/"
+          python3 "$out/audit.py" "$out" "$LAYER" | tee "$out/verdict.json"
+          (cd "$out" && sha256sum *.lean "$name.olean" audit.py PROTOCOL.md kernel.log verdict.json lake-manifest.json > SHA256SUMS)
+          cat "$out/verdict.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-w14-quadratic-representation-${{ matrix.layer }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w14-quadratic-representation
+          if-no-files-found: warn
+          retention-days: 90

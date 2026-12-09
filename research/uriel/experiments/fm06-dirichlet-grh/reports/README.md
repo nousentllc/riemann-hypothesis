@@ -32,6 +32,8 @@ The 94-page series is prepared locally; the PDF/TeX/ZIP transfer is pending. Exi
 
 ## Technical reports
 
+[W14E.5 — Global representation and obstruction-cost composition](technical/W14E5-Global-Representation-v0.1.0/README.md). Classical derivation and candidate proof interfaces; terminal kernel receipts pending.
+
 [W14E.4 — CRT factorization and executable sign semantics](technical/W14E4-CRT-Semantics-v0.1.0/README.md). Bounded direct character-product/conductor audit and forward local-primitivity proof; 34 scoped K roots accepted (13 CRT, 9 reference semantics, 12 prime-star/list transport). [Exact terminal receipt](technical/W14E4-CRT-Semantics-v0.1.0/KERNEL-RECEIPT.json). Global representation and full finite kernel certificate remain open.
 
 [FM-06 synthesis register](SYNTHESIS-REGISTER.md): versioned claim IDs, sources, exact outcomes, and open gates for future manuscript revisions.
