@@ -100,6 +100,11 @@ jobs:
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"
           cp lake-manifest.json "$out/lake-manifest.json"
           lake exe cache get 2>&1 | tee "$out/cache.log"
+          # Minimal computation gate before rebuilding the long proof stack.
+          cp "$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14/"{RawArithmetic.lean,RawBridge.lean,RawSmoke.lean,raw_audit.py} "$out/"
+          cp "$out/"{RawArithmetic.lean,RawBridge.lean,RawSmoke.lean} .
+          lake env lean -o RawArithmetic.olean RawArithmetic.lean 2>&1 | tee "$out/raw-arithmetic.log"
+          lake env bash -c 'export LEAN_PATH="$PWD:${LEAN_PATH:-}"; exec lean RawSmoke.lean' 2>&1 | tee "$out/raw-smoke.log"
           lake build FM06 2>&1 | tee "$out/w06-build.log"
           lake env lean -o ConductorReduction.olean ConductorReduction.lean 2>&1 | tee "$out/w07-kernel.log"
           lake env bash -c 'export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"; exec lean -o CertificateBridge.olean CertificateBridge.lean' 2>&1 | tee "$out/w11-kernel.log"
@@ -107,6 +112,9 @@ jobs:
           lake env bash -c 'export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"; exec lean -o Interpretation.olean Interpretation.lean' 2>&1 | tee "$out/kernel.log"
           python3 "$out/audit.py" "$out" "$GITHUB_SHA" "$expected_blob" "$audit_blob"
           cat "$out/verdict.json" >> "$GITHUB_STEP_SUMMARY"
+          lake env bash -c 'export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"; exec lean -o RawBridge.olean RawBridge.lean' 2>&1 | tee "$out/raw-bridge.log"
+          python3 "$out/raw_audit.py" "$out"
+          cat "$out/raw-verdict.json" >> "$GITHUB_STEP_SUMMARY"
           # The producer is not trusted: the generated acceptance statements
           # must reduce through stock Lean's kernel with decide, not native_decide.
           python3 "$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14/generate_typed_pilot.py" --producer "$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w13/pilot.py" --out "$out"
