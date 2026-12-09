@@ -72,7 +72,7 @@ theorem signedIntegerMagnitude (D : ℤ) :
     ∃ s : Bool, signedInteger s D.natAbs = D := by
   cases D with
   | ofNat a => exact ⟨false,rfl⟩
-  | negSucc a => exact ⟨true,by simp [signedInteger]⟩
+  | negSucc a => exact ⟨true,rfl⟩
 
 theorem signedScale (s : Bool) (a k : ℕ) :
     signedInteger s (k*a) = (k : ℤ)*signedInteger s a := by
