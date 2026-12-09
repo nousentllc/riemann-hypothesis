@@ -1,0 +1,131 @@
+name: FM-06 combined W11-W13 report package
+on:
+  push:
+    branches: [experiments/fm06-w07-formal-closure]
+    paths:
+      - '.github/workflows/fm06-w11-w13-report.yml'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/reports/technical/W11-W13-Certified-Character-Obstructions-v0.1.0/Report.tex'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/reports/technical/W11-W13-Certified-Character-Obstructions-v0.1.0/README.md'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/reports/technical/W11-W13-Certified-Character-Obstructions-v0.1.0/CLAIM-LEDGER.md'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/reports/technical/W11-W13-Certified-Character-Obstructions-v0.1.0/reproduce.sh'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/reports/technical/W11-W13-Certified-Character-Obstructions-v0.1.0/package.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: fm06-w11-w13-report-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.repository == 'nousentllc/riemann-hypothesis' && github.ref == 'refs/heads/experiments/fm06-w07-formal-closure'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          persist-credentials: false
+          sparse-checkout: |
+            research/uriel/experiments/fm06-dirichlet-grh/reports/technical/W11-W13-Certified-Character-Obstructions-v0.1.0/
+            research/uriel/experiments/fm06-dirichlet-grh/ci
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 448121ad0e29a5a77983471d1b3dc7456d7f6ae0
+          path: prior
+          persist-credentials: false
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w07
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 107a1194d4f48458a66340935fb889d03b13ab09
+          path: checkpoint
+          persist-credentials: false
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen
+      - name: Retrieve original receipts and materialize W06
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git -C control rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C prior rev-parse HEAD)" = "448121ad0e29a5a77983471d1b3dc7456d7f6ae0"
+          test "$(git -C checkpoint rev-parse HEAD)" = "107a1194d4f48458a66340935fb889d03b13ab09"
+          mkdir "$RUNNER_TEMP/report-receipts"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16257523320/zip" > "$RUNNER_TEMP/report-receipts/w06.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16268497848/zip" > "$RUNNER_TEMP/report-receipts/w07.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16271278957/zip" > "$RUNNER_TEMP/report-receipts/w11.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16275312302/zip" > "$RUNNER_TEMP/report-receipts/w12.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/16273624726/zip" > "$RUNNER_TEMP/report-receipts/w13.zip"
+          python3 checkpoint/research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen/verify.py --materialize w04-w06 --output "$RUNNER_TEMP/w04"
+          (cd "$RUNNER_TEMP/w04" && sha256sum -c SHA256SUMS)
+          python3 control/research/uriel/experiments/fm06-dirichlet-grh/ci/repair_prime_order.py "$RUNNER_TEMP/w04" "$RUNNER_TEMP/repair"
+      - name: Compile report and validate package
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq texlive-latex-base texlive-latex-recommended texlive-fonts-recommended texlive-latex-extra lmodern poppler-utils
+          report="$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/reports/technical/W11-W13-Certified-Character-Obstructions-v0.1.0/"
+          out="$RUNNER_TEMP/report-publish"
+          mkdir "$out"
+          cd "$report"
+          bash -n reproduce.sh
+          export SOURCE_DATE_EPOCH="$(date -u -d '2026-12-09' +%s)"
+          pdflatex -interaction=nonstopmode -halt-on-error Report.tex > "$out/latex-pass1.log"
+          pdflatex -interaction=nonstopmode -halt-on-error Report.tex > "$out/latex-pass2.log"
+          ! grep -E 'LaTeX Warning: (Reference|Citation).*undefined|There were undefined references' Report.log
+          pdfinfo Report.pdf | tee "$out/pdfinfo.txt"
+          pdftotext Report.pdf "$out/pdf-text.txt"
+          grep -F '2,604' "$out/pdf-text.txt"
+          grep -F 'Human+AI' "$out/pdf-text.txt"
+          pdftoppm -r 90 -png Report.pdf "$out/preview"
+          python3 package.py "$report" "$GITHUB_WORKSPACE/prior/research/uriel/experiments/fm06-dirichlet-grh/ci/w07" "$RUNNER_TEMP/w04" "$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci" "$RUNNER_TEMP/report-receipts" "$out"
+          cp Report.pdf "$out/"
+          cd "$out"
+          sha256sum Report.pdf Reproducibility.zip > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fm06-w11-w13-report-package-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/report-publish/Report.pdf
+            ${{ runner.temp }}/report-publish/Reproducibility.zip
+            ${{ runner.temp }}/report-publish/SHA256SUMS
+            ${{ runner.temp }}/report-publish/pdfinfo.txt
+            ${{ runner.temp }}/report-publish/latex-pass2.log
+            ${{ runner.temp }}/report-publish/preview-*.png
+          if-no-files-found: error
+          retention-days: 90
+  archive:
+    needs: build
+    if: github.repository == 'nousentllc/riemann-hypothesis' && github.ref == 'refs/heads/experiments/fm06-w07-formal-closure'
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/reports/technical/W11-W13-Certified-Character-Obstructions-v0.1.0/
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: fm06-w11-w13-report-package-${{ github.run_id }}
+          path: ${{ runner.temp }}/report-built
+      - name: Archive generated files if the branch has not advanced
+        run: |
+          set -euo pipefail
+          branch=experiments/fm06-w07-formal-closure
+          git fetch --no-tags origin "$branch"
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          cd "$RUNNER_TEMP/report-built"
+          sha256sum -c SHA256SUMS
+          cp Report.pdf Reproducibility.zip SHA256SUMS "$GITHUB_WORKSPACE/research/uriel/experiments/fm06-dirichlet-grh/reports/technical/W11-W13-Certified-Character-Obstructions-v0.1.0/"
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "research/uriel/experiments/fm06-dirichlet-grh/reports/technical/W11-W13-Certified-Character-Obstructions-v0.1.0/Report.pdf" "research/uriel/experiments/fm06-dirichlet-grh/reports/technical/W11-W13-Certified-Character-Obstructions-v0.1.0/Reproducibility.zip" "research/uriel/experiments/fm06-dirichlet-grh/reports/technical/W11-W13-Certified-Character-Obstructions-v0.1.0/SHA256SUMS"
+          git diff --cached --stat
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive combined W11-W13 technical report PDF and reproducibility package"
+            git push origin HEAD:refs/heads/"$branch"
+          fi
