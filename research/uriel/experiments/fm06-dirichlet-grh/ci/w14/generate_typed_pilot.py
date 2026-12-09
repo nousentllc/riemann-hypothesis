@@ -18,10 +18,10 @@ def lookup2(pairs):
 
 def lean_data(c, coords):
     ps=[p for _,p in coords]
-    return ("{ root := "+lookup1([(p,0 if v is None else v) for p,v in zip(ps,c["roots"])])+
-            ",\n  label := "+lookup1([(p,row[0]) for p,row in zip(ps,c["rows"])])+
-            ",\n  entry := "+lookup2([(p,q,c["rows"][i][1][j]) for i,p in enumerate(ps) for j,q in enumerate(ps)])+
-            ",\n  inverse := "+lookup2([(p,q,c["inverse"][i][j]) for i,p in enumerate(ps) for j,q in enumerate(ps)])+" }")
+    return ("FullRankData.mk "+lookup1([(p,0 if v is None else v) for p,v in zip(ps,c["roots"])])+
+            " "+lookup1([(p,row[0]) for p,row in zip(ps,c["rows"])])+
+            " "+lookup2([(p,q,c["rows"][i][1][j]) for i,p in enumerate(ps) for j,q in enumerate(ps)])+
+            " "+lookup2([(p,q,c["inverse"][i][j]) for i,p in enumerate(ps) for j,q in enumerate(ps)]))
 
 def main():
     ap=argparse.ArgumentParser()
