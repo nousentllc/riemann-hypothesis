@@ -9,9 +9,12 @@ This register indexes new small technical checkpoints, not revised manuscript ed
 
 | W14E4-C1; W14E4-C2; W14E4-N1; W14E4-N2; W14E4-K1/K2/K3 | [CRT and sign semantics](technical/W14E4-CRT-Semantics-v0.1.0/README.md) · [claims](technical/W14E4-CRT-Semantics-v0.1.0/CLAIMS.json) | W09/W14 representation completeness | 34 scoped K declarations accepted; global recursive representation and finite certificate open |
 
-| W14E5-C1/C2 | [Global representation and cost](technical/W14E5-Global-Representation-v0.1.0/README.md) · [claims](technical/W14E5-Global-Representation-v0.1.0/CLAIMS.json) | W09 finite coverage, W14 | Formal gates pending; full finite evaluation and independent replay open |
+| W14E5-C1/C2; W14E5-N1 | [Global representation and cost](technical/W14E5-Global-Representation-v0.1.0/README.md) · [claims](technical/W14E5-Global-Representation-v0.1.0/CLAIMS.json) | W09 finite coverage, W14 | Formal gates pending; full finite evaluation and independent replay open |
 
 ## State recovery
+
+W14E.5 arithmetic: 1248 primitive nonprincipal signatures, 8736 cost equalities, 14322 direct/induced incidence comparisons. [Exact verdict](technical/W14E5-Global-Representation-v0.1.0/verdict.json). Formal gates separately judged.
+
 
 1. W14E.2 numerical source commit `17069b6e9acc16bd7391687f8b4dff6a7c5bcfa8`: 312 exact primitive signatures; eight quadratic-only bands; y=89 survivor D=-5,053,620 and cost 5,053,620, empty at y=97. No change to the odd branch.
 2. W14E.3 numerical source commit `cd1dfb5736b6389351d8480ced6e1501b7d169de`: 19,999,996 signed-magnitude membership comparisons; prefix-13 1,972,035 → prefix-19 605,868; 161,437 fundamental leaves. Child expansion is separately counted, not a speedup measurement.

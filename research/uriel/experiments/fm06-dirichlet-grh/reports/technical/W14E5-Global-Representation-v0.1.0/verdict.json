@@ -1,0 +1,109 @@
+{
+  "status": "PASS",
+  "scope": "Exact bounded quotient, global representation and induced incidence equality; no formal theorem",
+  "cap": 2048,
+  "cutoffs": [
+    2,
+    3,
+    7,
+    13,
+    31,
+    97,
+    167
+  ],
+  "counts": {
+    "moduli": 2048,
+    "allQuadraticTorsion": 10678,
+    "primitiveNonprincipal": 1248,
+    "primitiveSignatures": 1278951,
+    "nonunitChecks": 379767,
+    "primeValueChecks": 48672,
+    "costChecks": 8736,
+    "inducedCountChecks": 14322,
+    "identityChecks": 2512260,
+    "distinctDiscriminants": 1248,
+    "signParityChecks": 1248
+  },
+  "strata": {
+    "odd": 829,
+    "four": 209,
+    "eight": 210
+  },
+  "incidence": [
+    {
+      "y": 2,
+      "direct": 6849,
+      "cost": 6849,
+      "obstructedModuli": 1871
+    },
+    {
+      "y": 3,
+      "direct": 4730,
+      "cost": 4730,
+      "obstructedModuli": 1518
+    },
+    {
+      "y": 7,
+      "direct": 1467,
+      "cost": 1467,
+      "obstructedModuli": 743
+    },
+    {
+      "y": 13,
+      "direct": 282,
+      "cost": 282,
+      "obstructedModuli": 218
+    },
+    {
+      "y": 31,
+      "direct": 1,
+      "cost": 1,
+      "obstructedModuli": 1
+    },
+    {
+      "y": 97,
+      "direct": 0,
+      "cost": 0,
+      "obstructedModuli": 0
+    },
+    {
+      "y": 167,
+      "direct": 0,
+      "cost": 0,
+      "obstructedModuli": 0
+    }
+  ],
+  "controls": [
+    {
+      "test": "odd core sign: χ_-3(-1)=-1",
+      "pass": true
+    },
+    {
+      "test": "two primitive sign choices at 8",
+      "pass": true
+    },
+    {
+      "test": "conductor 4 only negative sign",
+      "pass": true
+    },
+    {
+      "test": "nonunit zero: D=-3 at p=3",
+      "pass": true
+    },
+    {
+      "test": "imprimitive character excluded at conductor 9",
+      "pass": true
+    },
+    {
+      "test": "cost mutation at D=5,y=2",
+      "pass": true
+    }
+  ],
+  "mutations": {
+    "n": 10,
+    "y": 2,
+    "actual": 1,
+    "omitted": 0,
+    "duplicatedSuppressionPrime": 0
+  }
+}

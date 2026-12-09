@@ -23,6 +23,26 @@
       "level": "O",
       "claim": "Terminal scoped gates, import of conductor necessity, optimized complete finite evaluation and independent replay.",
       "source": "FORMALIZATION.md"
+    },
+    {
+      "id": "W14E5-N1",
+      "level": "N",
+      "claim": "Exact bounded global representation and suppression-cost equality, and induced quadratic incidence equality on every modulus/cutoff.",
+      "source": "verdict.json",
+      "values": {
+        "moduli": 2048,
+        "allQuadraticTorsion": 10678,
+        "primitiveNonprincipal": 1248,
+        "primitiveSignatures": 1278951,
+        "nonunitChecks": 379767,
+        "primeValueChecks": 48672,
+        "costChecks": 8736,
+        "inducedCountChecks": 14322,
+        "identityChecks": 2512260,
+        "distinctDiscriminants": 1248,
+        "signParityChecks": 1248
+      },
+      "limits": "Through 2048 and seven cutoffs; no all-order or formal full-domain certificate."
     }
   ],
   "targets": [

@@ -13,3 +13,37 @@ Define primeSymbol(D,q) by the Legendre symbol at odd prime q and Mathlib chi8(D
 The representation module consumes the conductor restrictions already verified in W14E reference, but a new import of that theorem and composition into the all-order generation theorem must still be checked. The cost module is separate; the 10M-scale optimized checker, full finite evaluation, directed log composition, independent replay and specialist review remain open.
 
 Human–AI collaboration: Justin Candler directs scientific priorities and acceptance standards; ChatGPT assisted proof design, implementation, experiments and reporting. No claim of new priority for the classical discriminant correspondence; contribution is the proof-producing path to actual cost exclusion.
+
+## Executed bounded end-to-end audit (N)
+
+All levels 1–2048, seven fixed prime cutoffs (2, 3, 7, 13, 31, 97, 167). Enumerate all square-quotient linear characters from actual cosets, verify each basis action on every unit, find actual conductor by testing every divisor kernel. For each primitive nonprincipal character infer the discriminant sign from its value at -1 (not from the signed-discriminant classifier); compare every residue and every prime through 167 with the independently implemented signed numerator symbol. Evaluate the actual suppression cost from direct character values and independently from D using BigInt. For every modulus 3–2048 and all cutoffs, compare the number of direct nontrivial quadratic annihilators to the number of induced primitive discriminant costs dividing the modulus. The latter uses the complete independently checked signed-discriminant inventory. Count incidences rather than merely existence.
+
+| Metric | Exact count |
+| --- | ---: |
+| moduli | 2048 |
+| allQuadraticTorsion | 10678 |
+| primitiveNonprincipal | 1248 |
+| primitiveSignatures | 1278951 |
+| nonunitChecks | 379767 |
+| primeValueChecks | 48672 |
+| costChecks | 8736 |
+| inducedCountChecks | 14322 |
+| identityChecks | 2512260 |
+| distinctDiscriminants | 1248 |
+| signParityChecks | 1248 |
+
+Primitive signed shapes by two-exponent: odd 829, four 209, eight 210. All comparisons agree.
+
+| Cutoff | Direct quadratic incidences | Cost-divisibility incidences | Distinct obstructed moduli |
+| ---: | ---: | ---: | ---: |
+| 2 | 6849 | 6849 | 1871 |
+| 3 | 4730 | 4730 | 1518 |
+| 7 | 1467 | 1467 | 743 |
+| 13 | 282 | 282 | 218 |
+| 31 | 1 | 1 | 1 |
+| 97 | 0 | 0 | 0 |
+| 167 | 0 | 0 | 0 |
+
+The nonempty control n=10,y=2 has 1 direct obstruction(s); omitting D=5 or duplicating its suppressed prime 2 changes the cost prediction to 0 and 0. Other controls cover the sign of the odd core, the two choices at 8, conductor-zero signs and nonfundamental 9. The quotient route independently constructs signatures, but shares the standard integer arithmetic domain; this is not external replication. All modular products at this cap fit exactly in JavaScript integer arithmetic; costs use BigInt. No full kernel certificate or all-order result follows from the audit.
+
+Reproduce: node experiment.js > reproduced.json; compare the exact output with verdict.json.

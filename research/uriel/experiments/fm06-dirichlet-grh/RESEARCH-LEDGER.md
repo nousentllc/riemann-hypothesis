@@ -28,7 +28,7 @@ Formalization accepted at scoped K level: [protocol](ci/w14-quadratic-correspond
 
 ## W14E.5 representation and W06 cost integration (C; K candidates)
 
-[Technical report](reports/technical/W14E5-Global-Representation-v0.1.0/REPORT.md) · [formalization](reports/technical/W14E5-Global-Representation-v0.1.0/FORMALIZATION.md). Three distinct formal gates staged: symbol/shape, recursive odd-core and two-primary character representation, and actual W06 cost equality plus signed-list exclusion. Representation consumes explicit previously verified conductor restrictions; separate import/assembly and large-domain emptiness remain open. No K/R increment until terminal receipts.
+[Technical report](reports/technical/W14E5-Global-Representation-v0.1.0/REPORT.md) · [formalization](reports/technical/W14E5-Global-Representation-v0.1.0/FORMALIZATION.md). Three distinct formal gates staged: symbol/shape, recursive odd-core and two-primary character representation, and actual W06 cost equality plus signed-list exclusion. Representation consumes explicit previously verified conductor restrictions; separate import/assembly and large-domain emptiness remain open. [Executed bounded audit](reports/technical/W14E5-Global-Representation-v0.1.0/verdict.json): 1248 primitive quadratic signatures, 1278951 residue comparisons, 8736 exact cost checks and 14322 direct/induced count comparisons through 2048, all agree. No K/R increment until terminal receipts.
 
 ## Current accepted frontier
 | Wave | Status | Evidence / limitation |
