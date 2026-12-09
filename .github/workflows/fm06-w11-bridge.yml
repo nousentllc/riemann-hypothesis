@@ -84,7 +84,7 @@ jobs:
           lake exe cache get 2>&1 | tee "$out/cache.log"
           lake build FM06 2>&1 | tee "$out/w06-build.log"
           lake env lean -o ConductorReduction.olean ConductorReduction.lean 2>&1 | tee "$out/w07-kernel.log"
-          lake env bash -c 'export LEAN_PATH="$PWD:${LEAN_PATH:-}"; exec lean CertificateBridge.lean' 2>&1 | tee "$out/kernel.log"
+          lake env bash -c 'export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"; exec lean CertificateBridge.lean' 2>&1 | tee "$out/kernel.log"
           python3 "$out/audit.py" "$out" "$GITHUB_SHA" "$expected_blob" "$audit_blob"
           cat "$out/verdict.json" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
