@@ -149,15 +149,7 @@ jobs:
           grep -F 'Lean default kernel accepts the solution' "$out/stock.log"
           sha256sum -c "$out/export-before.sha256" | tee "$out/after-stock.log"
           /usr/bin/time -v -o "$out/con-ron.time" "$sysroot/bin/con-ron" --verified --jobs=2 "$stream" 2>&1 | tee "$out/con-ron.log"
-          grep -E '^con-ron: accepted [1-9][0-9]* declarations \(--verified\)
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: fm06-w14-replay-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/w14-replay
-          if-no-files-found: warn
-          retention-days: 90
- "$out/con-ron.log"
+          grep -E '^con-ron: accepted [1-9][0-9]* declarations \(--verified\)$' "$out/con-ron.log"
           sha256sum -c "$out/export-before.sha256" | tee "$out/after-con-ron.log"
           printf '%s\n' "proof_commit=9424678bb699c8aca2f156e9bec4880cdc001a38" "workflow_commit=$GITHUB_SHA" "roots=166" "stock_replay=accepted" "con_ron_verified=accepted" > "$out/replay-verdict.txt"
           cat "$out/replay-verdict.txt" >> "$GITHUB_STEP_SUMMARY"
