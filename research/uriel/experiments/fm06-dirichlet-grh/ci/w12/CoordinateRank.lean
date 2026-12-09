@@ -329,7 +329,7 @@ theorem wildFermatSurjective {p : ℕ} [NeZero (p ^ 2)] (hp : p.Prime)
   have hz : Nat.card (Multiplicative (ZMod p)) = p := by
     change Nat.card (ZMod p) = p
     rw [Nat.card_eq_fintype_card, ZMod.card]
-  exact MonoidHom.range_eq_top.mp (Subgroup.eq_top_of_card_eq (hr.trans hz.symm))
+  exact MonoidHom.range_eq_top.mp (Subgroup.eq_top_of_card_eq f.range (hr.trans hz.symm))
 
 /-- A specified prime-order root calibrates the cyclic coordinate. A discrete
     log witness k is correct exactly when g^k equals the power-map value. -/
@@ -355,7 +355,7 @@ theorem cyclicRootCoordinate {G : Type*} [CommGroup G] [Finite G] [IsCyclic G]
     rw [← orderOf_injective f.range.subtype Subtype.coe_injective gg]
     exact hg
   have htop : Subgroup.zpowers gg = ⊤ :=
-    Subgroup.eq_top_of_card_eq (by rw [Nat.card_zpowers, hgg, hc])
+    Subgroup.eq_top_of_card_eq (Subgroup.zpowers gg) (by rw [Nat.card_zpowers, hgg, hc])
   have hgen : ∀ x : f.range, x ∈ Subgroup.zpowers gg := fun x => by
     rw [htop]
     trivial
@@ -438,7 +438,7 @@ theorem inverseRowsSpan {l : ℕ} [Fact l.Prime]
     Submodule.span (ZMod l) S = ⊤ := by
   classical
   let K := Submodule.span (ZMod l) S
-  have hBA : B * A = 1 := Matrix.mul_eq_one_comm.mp h
+  have hBA : B * A = 1 := mul_eq_one_comm.mp h
   have hs (i : ι) : (Pi.single i (1 : ZMod l)) ∈ K := by
     have he : (∑ k, B i k • A k) = Pi.single i (1 : ZMod l) := by
       funext j
