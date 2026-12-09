@@ -1,4 +1,4 @@
-name: FM-06 W07 immutable 34-target proof export replay
+name: FM-06 W07 immutable 43-target proof export replay
 on:
   push:
     branches: [experiments/fm06-dirichlet-grh-public, experiments/fm06-w07-formal-closure]
@@ -31,7 +31,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: 448121ad0e29a5a77983471d1b3dc7456d7f6ae0
+          ref: a6bba169f68508ab6d7865182f8c8a4a43907fb2
           path: proof
           sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w07
           persist-credentials: false
@@ -58,14 +58,14 @@ jobs:
           tar -xzf elan.tar.gz elan-init
           ./elan-init -y --default-toolchain none --no-modify-path
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Export and replay the exact 34-target proof
+      - name: Export and replay the exact 43-target proof
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git -C proof rev-parse HEAD)" = "448121ad0e29a5a77983471d1b3dc7456d7f6ae0"
+          test "$(git -C proof rev-parse HEAD)" = "a6bba169f68508ab6d7865182f8c8a4a43907fb2"
           test "$(git -C control rev-parse HEAD)" = "$GITHUB_SHA"
           source_path=research/uriel/experiments/fm06-dirichlet-grh/ci/w07/ConductorReduction.lean
-          test "$(git -C proof rev-parse "HEAD:$source_path")" = "68dba3d957f0f81198152d047c25669e85f87409"
+          test "$(git -C proof rev-parse "HEAD:$source_path")" = "b29456b7fbf129149a7890a1bd85755ed50bb678"
           out="$RUNNER_TEMP/w07-replay"
           mkdir -p "$out"
           cp "proof/$source_path" "$RUNNER_TEMP/w04/lean/ConductorReduction.lean"
@@ -73,7 +73,7 @@ jobs:
           cp "control/research/uriel/experiments/fm06-dirichlet-grh/ci/w07-replay/roots.txt" "$out/roots.txt"
           cp "control/research/uriel/experiments/fm06-dirichlet-grh/ci/w07-replay/inspect_export.py" "$out/inspect_export.py"
           cd "$RUNNER_TEMP/w04/lean"
-          echo "da9a2e0a4bb89d21785bd59ccbfae69180bfd31b154dc458f8c316cab9ebb04c  ConductorReduction.lean" | sha256sum -c
+          echo "0c8de8d7861856d004f2162278774f053287455b1775f6368ac8eb0322853b65  ConductorReduction.lean" | sha256sum -c
           lean --version | tee "$out/lean-version.log"
           grep -E 'version 4\.35\.0(,| |$)' "$out/lean-version.log"
           lake update 2>&1 | tee "$out/lake-update.log"
@@ -81,9 +81,9 @@ jobs:
           cp lake-manifest.json "$out/lake-manifest.json"
           lake exe cache get 2>&1 | tee "$out/cache.log"
           lake env lean -o ConductorReduction.olean ConductorReduction.lean 2>&1 | tee "$out/kernel.log"
-          python3 "$GITHUB_WORKSPACE/proof/research/uriel/experiments/fm06-dirichlet-grh/ci/w07/audit.py" "$out" "448121ad0e29a5a77983471d1b3dc7456d7f6ae0" "68dba3d957f0f81198152d047c25669e85f87409" "68eade1dc61b436d08244849ecdca00a4fb896d1"
+          python3 "$GITHUB_WORKSPACE/proof/research/uriel/experiments/fm06-dirichlet-grh/ci/w07/audit.py" "$out" "a6bba169f68508ab6d7865182f8c8a4a43907fb2" "b29456b7fbf129149a7890a1bd85755ed50bb678" "a77cbb81ada1ffb0344718e34d3004af19bb69e7"
           mapfile -t roots < "$out/roots.txt"
-          test "${#roots[@]}" = 34
+          test "${#roots[@]}" = 43
           sysroot="$(lean --print-prefix)"
           sha256sum "$sysroot/bin/lean" "$sysroot/bin/leanexport" "$sysroot/bin/leanchecker" | tee "$out/binaries.sha256"
           # Explicitly import the local compiled module in the pinned Lake environment.
@@ -102,7 +102,7 @@ jobs:
           /usr/bin/time -v -o "$out/con-ron.time" "$sysroot/bin/con-ron" --verified --jobs=2 "$stream" 2>&1 | tee "$out/con-ron.log"
           grep -E '^con-ron: accepted [1-9][0-9]* declarations \(--verified\)$' "$out/con-ron.log"
           sha256sum -c "$out/export-before.sha256" | tee "$out/after-con-ron.log"
-          printf '%s\n' "proof_commit=448121ad0e29a5a77983471d1b3dc7456d7f6ae0" "workflow_commit=$GITHUB_SHA" "stock_replay=accepted" "con_ron_verified=accepted" > "$out/replay-verdict.txt"
+          printf '%s\n' "proof_commit=a6bba169f68508ab6d7865182f8c8a4a43907fb2" "workflow_commit=$GITHUB_SHA" "stock_replay=accepted" "con_ron_verified=accepted" > "$out/replay-verdict.txt"
           cat "$out/replay-verdict.txt" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

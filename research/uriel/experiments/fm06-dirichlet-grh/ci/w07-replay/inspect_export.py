@@ -8,7 +8,7 @@ from pathlib import Path
 
 stream, rootfile, output = map(Path, sys.argv[1:4])
 expected = set(rootfile.read_text().splitlines())
-if len(expected) != 34:
+if len(expected) != 43:
     raise ValueError("wrong root inventory")
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 names = {0: ""}
