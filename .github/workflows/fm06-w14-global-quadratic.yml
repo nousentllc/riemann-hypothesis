@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        layer: [crt, semantics]
+        layer: [crt, semantics, star]
     if: github.repository == 'nousentllc/riemann-hypothesis' && github.event.repository.private == false
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -65,7 +65,7 @@ jobs:
           out="$RUNNER_TEMP/w14-global-quadratic"
           mkdir -p "$out"
           src="wheel/research/uriel/experiments/fm06-dirichlet-grh/ci"
-          if [ "$LAYER" = crt ]; then name=QuadraticCRT; else name=QuadraticSemantics; fi
+          case "$LAYER" in crt) name=QuadraticCRT;; semantics) name=QuadraticSemantics;; star) name=QuadraticPrimeStar;; esac
           cp "$src/w14-global-quadratic/$name.lean" "$src/w14-global-quadratic/audit.py" "$src/w14-global-quadratic/PROTOCOL.md" "$out/"
           cp "$src/w14-wheel-lean/WheelArithmetic.lean" "$src/w14-quadratic-correspondence/"{LocalQuadratic.lean,SignedEnumerator.lean} "$out/"
           echo "3d73deb6fff04db064f31dda693709aa6010ed0341e439b7e91a84c7115b9545  $out/LocalQuadratic.lean" | sha256sum -c -
@@ -78,7 +78,7 @@ jobs:
           cp lake-manifest.json "$out/lake-manifest.json"
           lake exe cache get 2>&1 | tee "$out/cache.log"
           export LEAN_PATH=".:${LEAN_PATH:-}"
-          if [ "$LAYER" = crt ]; then deps=(LocalQuadratic); else deps=(WheelArithmetic SignedEnumerator); fi
+          case "$LAYER" in crt) deps=(LocalQuadratic);; semantics) deps=(WheelArithmetic SignedEnumerator);; star) deps=();; esac
           for dep in "${deps[@]}"; do cp "$out/$dep.lean" .; lake env lean -o "$dep.olean" "$dep.lean" 2>&1 | tee "$out/$dep.log"; done
           cp "$out/$name.lean" .
           lake env lean -o "$name.olean" "$name.lean" 2>&1 | tee "$out/kernel.log"

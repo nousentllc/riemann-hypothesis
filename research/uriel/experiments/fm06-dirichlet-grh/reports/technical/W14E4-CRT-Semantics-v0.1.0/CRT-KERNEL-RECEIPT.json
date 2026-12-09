@@ -1,0 +1,84 @@
+{
+  "schema": "fm06-lean-gate-receipt-v1",
+  "date": "2026-12-09",
+  "sourceCommit": "bd7d378a3a627abb095c2df7f39b4e53c023885f",
+  "run": 48431439462,
+  "job": 148758811322,
+  "level": "K",
+  "toolchain": "Lean 4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "artifact": 16346688107,
+  "artifact_zip_sha256": "ca782221b445a5b0dccadd3c76d42523a683708f236a89082dfc68337921a425",
+  "independentReplay": false,
+  "status": "PASS",
+  "layer": "crt",
+  "roots": {
+    "FM06.QuadraticCRT.crtUnits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticCRT.crtFst": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticCRT.crtSnd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticCRT.leftCharacter": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticCRT.rightCharacter": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticCRT.leftEval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticCRT.rightEval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticCRT.crtEval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticCRT.crtFactor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticCRT.leftTorsion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticCRT.rightTorsion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticCRT.localPrimitive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticCRT.primitiveQuadraticFactors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "source_sha256": "f274bb1c1857f8ba11318ef2a423851ceec9e3fff9081c8643f9d7639378e8e7",
+  "scope": "Binary CRT decomposition and forward local primitivity. No recursive/global discriminant representation or finite coverage."
+}

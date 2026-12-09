@@ -28,7 +28,7 @@ theorem squareResidueSpec {p r : ℕ} [NeZero p] (hr : r < p) :
       rw [Nat.cast_mul,ZMod.natCast_zmod_val]
       exact hz.symm
     have hv := congrArg ZMod.val hc
-    simpa [ZMod.val_natCast,Nat.mod_eq_of_lt hr] using hv
+    simpa only [ZMod.val_natCast,Nat.mod_eq_of_lt hr] using hv
 
 theorem oddBitSpec (s : Bool) (a p : ℕ) [Fact p.Prime] (hp : p ≠ 2) :
     negativeBit s a p = true ↔ legendreSym p (signedInteger s a) = -1 := by
@@ -38,23 +38,24 @@ theorem oddBitSpec (s : Bool) (a p : ℕ) [Fact p.Prime] (hp : p ≠ 2) :
   have hs := squareResidueSpec hr
   have hc := signedResidueCast s a p
   change (if p=2 then _ else (r != 0) && !((List.range p).any (fun z => z*z%p == r))) = true ↔ _
-  rw [if_neg hp, Bool.and_eq_true, Bool.not_eq_true, bne_iff_ne]
-  rw [legendreSym.eq_neg_one_iff, ← hc]
-  change (r ≠ 0 ∧ ((List.range p).any (fun z => z*z%p == r)) = false) ↔
+  rw [if_neg hp, legendreSym.eq_neg_one_iff, ← hc]
+  change ((r != 0) && !((List.range p).any (fun z => z*z%p == r))) = true ↔
     ¬ IsSquare (r : ZMod p)
   constructor
-  · rintro ⟨_,hfalse⟩ hsq
+  · intro h hsq
     have ht := hs.mpr hsq
-    rw [hfalse] at ht
-    contradiction
+    rw [ht] at h
+    simp at h
   · intro hsq
-    refine ⟨?_,?_⟩
-    · intro h
+    have hn : r ≠ 0 := by
+      intro h
       apply hsq
       simp [h]
-    · cases he : (List.range p).any (fun z => z*z%p == r) with
+    have hfalse : ((List.range p).any (fun z => z*z%p == r)) = false := by
+      cases he : (List.range p).any (fun z => z*z%p == r) with
       | false => rfl
       | true => exact False.elim (hsq (hs.mp he))
+    simp [hn,hfalse]
 
 theorem twoBitSpec (s : Bool) (a : ℕ) :
     negativeBit s a 2 = true ↔ ZMod.χ₈ (signedInteger s a : ZMod 8) = -1 := by
