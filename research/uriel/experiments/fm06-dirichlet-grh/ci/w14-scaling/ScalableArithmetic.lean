@@ -93,10 +93,6 @@ instance routeValidDecidable (m y : ℕ) (f : ℕ →₀ ℕ)
     Decidable (RouteValid m y f pm gfac) := by
   unfold RouteValid
   apply instDecidableAnd
-  · infer_instance
-  · split
-    · infer_instance
-    · split <;> infer_instance
 
 def routeCheck (m y : ℕ) (f : ℕ →₀ ℕ)
     (pm : ℕ → (ℕ →₀ ℕ)) (gfac : ℕ →₀ ℕ) : Bool :=
