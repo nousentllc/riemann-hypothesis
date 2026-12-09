@@ -1,0 +1,46 @@
+# FM-06 — single continuation handoff
+
+**Checkpoint: 9 December 2026.** This is a routing and recovery index, not a new proof, numerical run or publication deposit.
+
+## Canonical live research
+
+- [FM-06 overview](../README.md) and [monograph v8 (187 pages per recorded landing)](../reports/connected-edition-evidence-linked/README.md).
+- [Bach–Huelsbergen campaign](../bach-huelsbergen/README.md), deployed at commit [5a690897](https://github.com/nousentllc/riemann-hypothesis/commit/5a690897d49a91b4f7619ec4dee7954e28057de9), includes source-verified Paper I, W03–W05 and W04/W06, and the selected baseline audits. [Reproduction and materialization](../bach-huelsbergen/REPRODUCIBILITY.md) · [historical lineage](../bach-huelsbergen/LINEAGE.md) · [payload map](../bach-huelsbergen/provenance/payload-lineage.json).
+- [Earlier Three Verifiable Corrections v5](../reports/supplements/verifiable-corrections/README.md) is distinct from the frozen v6 input of the new specialist campaign.
+- [Checked earlier integrated Lean applications](../records/shorter-provider-replay/verified-joint.json) are separate from the uncompiled W06 Lean candidates.
+
+## Full-scope portable Git branch
+
+The subsequent local handoff recovered **all six original conversation archives**, including the exact Reviewer 2 ZIP previously unavailable to Work. All 456 original manifest entries were checked before extraction; 450 retained original entries and 463 aggregate file digests passed a fresh Git clone verification. The six intentional omissions concern unsent correspondence and the nested archive containing it. Original journal/errata PDFs are not redistributed. The existing live campaign is narrower than the portable bundle, which includes cutoff, exporter, and methods drafts and their supporting data.
+
+| Identity | Value |
+| --- | --- |
+| Portable file (delivered in ChatGPT) | FM06-Research-Handoff-2026-12-09.bundle |
+| SHA-256 | 5f502c63d8b54cdc29b5276fe9ae1d2706ee3d05d5e73c299c1327121e58bc65 |
+| Bytes | 36,350,970 |
+| Branch | fm06-handoff-2026-12-09 |
+| Head | c5babe4ec7f8f104e2be133c15c77031ed33a055 |
+| Tree | c0b0b369f107f56d5d659b711f1c894e5c1a9e7b |
+| Tracked files / chronological commits | 464 / 8 |
+
+The bundle is an independent complete Git history, not a remote branch at the above head. Full bundle bytes are **not hosted on this GitHub branch**. The authenticated connector transferred the two exact recovered Reviewer 2 dependencies below, and this index. Direct filesystem-to-Git transport was unavailable. Use the downloaded bundle to recover the remaining materials, comparing digests against the live payload map rather than duplicating existing files.
+
+### Recovered Reviewer 2 source dependencies
+
+The exact original Reviewer 2 archive hash is `618257e0972a6a34f022fde51a45005f673d07b9c4ba643854af1a6ef1623b7a`; 36/36 original manifest entries verified in the local archive. The following two files are byte-identical to its members and can now be used for the Paper I source audit:
+
+- [exact_cutoff.py](reviewer2-recovery/code/exact_cutoff.py)
+- [uniform_hnf_sample.py](reviewer2-recovery/code/uniform_hnf_sample.py)
+- [Recovery checksums](reviewer2-recovery/SHA256SUMS)
+
+For a source audit, pass this recovery directory as `--revision-dir`, materialize the other inputs as described in the existing reproduction guide, and supply an authorized local copy of the two source PDFs. The historical deployment's missing-archive statements described its input custody at commit 5a690897; they are retained rather than retroactively overwritten. The full recovered Reviewer 2 manuscript and receipts remain in the portable bundle.
+
+## Current research gates
+
+- All-order computational record frontier: **12,200,000,000**, 21 strict records, maximum 139. The quadratic-only cap 100 billion is not an all-order result.
+- At cutoff 139, nine primitive quadratic characters yield 11 pointwise candidates. Three prospective record locations are 37,764,610,555 (149), 48,194,014,340 (157), 83,441,524,724 (167); global strict-record status remains open.
+- Remaining exact inclusive interval: 12,200,000,001–99,980,000,000, 87,780,000,000 minimal-obstruction candidates in 88 shards. The disjoint upper-end 20-million check does not close the gap.
+- [Extension receipt](../bach-huelsbergen/versions/w04-w06/receipts/extension-summary.json) · [shard plan](../bach-huelsbergen/versions/w04-w06/shard-plan.csv).
+- W06: five proof candidates, pinned Lean 4.35.0/Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Build exited 127 before elaboration; zero new checked targets. [Formalization status](../bach-huelsbergen/versions/w04-w06/receipts/formalization-status.json).
+
+For immediate work, materialize W04/W06 using the existing live archive's verifier, execute the missing shards, and require full coverage validation before upgrading the record claim. Run the pinned Lean build and inspect all named theorem/axiom reports separately. No external submission or public claim upgrade is authorized merely by the handoff.
