@@ -1,0 +1,2 @@
+# W09 reduced finite frontier candidate
+Restore original frozen cells 1–5 and independently re-evaluate all 12 cells through log n=58.04575811833818 at 256 bits, maintaining original 18-cell receipt replay and immutable input SHA. No tuning. Check log(10000001) overlap, 58 tail overlap, old/new positivity and rounded margin agreement; include four input-condition negative controls. This closes arithmetic only if workflow verdict PASS; analytic derivation, LLS tail, finite all-order certificate and specialist review remain open.
