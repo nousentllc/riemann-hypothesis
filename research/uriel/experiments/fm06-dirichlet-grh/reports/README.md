@@ -32,6 +32,8 @@ The 94-page series is prepared locally; the PDF/TeX/ZIP transfer is pending. Exi
 
 ## Technical reports
 
+[W14E.4 — CRT factorization and executable sign semantics](technical/W14E4-CRT-Semantics-v0.1.0/README.md). Bounded direct character-product/conductor audit and forward local-primitivity proof; separate CRT and semantics Lean candidates. No full finite kernel certificate.
+
 [FM-06 synthesis register](SYNTHESIS-REGISTER.md): versioned claim IDs, sources, exact outcomes, and open gates for future manuscript revisions.
 
 [W14E.3 — Hierarchical signed-wheel coverage](technical/W14E3-Hierarchical-Wheel-v0.1.0/REPORT.md). Exact disjoint-child coverage derivation and all 19999996 signed magnitude membership comparisons. Prefix-19 refinement yields singleton candidate magnitudes; matched proof timing and Lean integration open.

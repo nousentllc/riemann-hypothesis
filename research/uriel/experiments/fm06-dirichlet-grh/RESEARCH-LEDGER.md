@@ -22,6 +22,10 @@ Formalization accepted at scoped K level: [protocol](ci/w14-quadratic-correspond
 
 [Technical report](reports/technical/W14E3-Hierarchical-Wheel-v0.1.0/REPORT.md) · [exact verdict](reports/technical/W14E3-Hierarchical-Wheel-v0.1.0/verdict.json). Disjoint residue refinement with prefix budget rejection: period 38798760 exceeds 10M, yielding singleton leaves. 19999996 exact signed-magnitude membership comparisons with flat Euler route, zero disagreements. Prefix-13 1972035 magnitudes → prefix-19 605868; 161437 fundamental candidates. Positive 89 and empty 97 outcomes reproduced. Candidate counts are not timing results; formal recursive coverage and character bridge open. No new K/R.
 
+## W14E.4 binary CRT and executable sign semantics (C/N; K candidate)
+
+[Technical report](reports/technical/W14E4-CRT-Semantics-v0.1.0/REPORT.md) · [exact verdict](reports/technical/W14E4-CRT-Semantics-v0.1.0/verdict.json) · [claim IDs](reports/technical/W14E4-CRT-Semantics-v0.1.0/CLAIMS.json) · [formalization](reports/technical/W14E4-CRT-Semantics-v0.1.0/FORMALIZATION.md). Direct CRT audit through 512 covers 12287 character decomposition/conductor product checks and 1604675 unit evaluations; signed sign and shape semantics through stated bounds. Forward local primitivity uses conductor divisibility and cancellation rather than a general dependent kernel argument. Two scoped Lean modules staged (13 CRT and 9 semantic declarations); no K/R increase before terminal audit. Global recursive CRT, signed prime-star transport, magnitude-shape construction, cost equality and full kernel 10M exclusion remain open.
+
 ## Current accepted frontier
 | Wave | Status | Evidence / limitation |
 |---|---|---|

@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "scope": "Bounded exact CRT character decomposition, direct conductor products and sign semantics; not Lean or independent external replication.",
+  "domains": {
+    "conductorCap": 512,
+    "shapeCap": 20000,
+    "primeCap": 167
+  },
+  "count": {
+    "moduli": 512,
+    "characters": 2236,
+    "primitive": 313,
+    "splits": 2347,
+    "characterSplitChecks": 12287,
+    "unitEvaluationChecks": 1604675,
+    "conductorProductChecks": 12287,
+    "primitivePairChecks": 12287,
+    "primitivePairPositive": 1271,
+    "edgeLevelOne": 1023
+  },
+  "sem": {
+    "oddResidueChecks": 11648,
+    "twoResidueChecks": 40002,
+    "oddPrimeReciprocityChecks": 1444,
+    "twoReciprocityChecks": 38,
+    "twoPrimaryChecks": 117,
+    "squarefreeChecks": 20000,
+    "fundamentalShapeChecks": 40002,
+    "positiveFundamentals": 12160
+  },
+  "controls": [
+    {
+      "test": "principal at 8 has conductor 1",
+      "pass": true
+    },
+    {
+      "test": "nonprincipal imprimitive at 8 has conductor 4",
+      "pass": true
+    },
+    {
+      "test": "two primitive characters at 8",
+      "pass": true
+    },
+    {
+      "test": "level one is primitive despite being principal",
+      "pass": true
+    },
+    {
+      "test": "incorrect conductor product rejected for trivial character at 15",
+      "pass": true
+    },
+    {
+      "test": "zero sign not negative",
+      "pass": true
+    },
+    {
+      "test": "prime-star sign necessary",
+      "pass": true
+    },
+    {
+      "test": "nonfundamental +4 and +9",
+      "pass": true
+    }
+  ]
+}

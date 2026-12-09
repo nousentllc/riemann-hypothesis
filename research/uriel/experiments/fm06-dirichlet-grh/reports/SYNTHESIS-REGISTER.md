@@ -7,6 +7,8 @@ This register indexes new small technical checkpoints, not revised manuscript ed
 | W14E2-C1; W14E2-N1; W14E2-N2; W14E2-K1; W14E2-K2 | [Quadratic correspondence](technical/W14E2-Quadratic-Correspondence-v0.1.0/README.md) · [claims](technical/W14E2-Quadratic-Correspondence-v0.1.0/CLAIMS.json) | W09 finite bands; W14 quadratic branch | Global primitive complex-character correspondence, sign-bit semantics, formal 10M exclusion |
 | W14E3-C1; W14E3-N1; W14E3-N2 | [Hierarchical wheel](technical/W14E3-Hierarchical-Wheel-v0.1.0/README.md) · [claims](technical/W14E3-Hierarchical-Wheel-v0.1.0/CLAIMS.json) | W14 scalable certificate architecture | Recursive coverage theorem and matched resource benchmarks |
 
+| W14E4-C1; W14E4-C2; W14E4-N1; W14E4-N2 | [CRT and sign semantics](technical/W14E4-CRT-Semantics-v0.1.0/README.md) · [claims](technical/W14E4-CRT-Semantics-v0.1.0/CLAIMS.json) | W09/W14 representation completeness | Binary CRT and semantic kernel gate pending; global recursive transport and finite certificate open |
+
 ## State recovery
 
 1. W14E.2 numerical source commit `17069b6e9acc16bd7391687f8b4dff6a7c5bcfa8`: 312 exact primitive signatures; eight quadratic-only bands; y=89 survivor D=-5,053,620 and cost 5,053,620, empty at y=97. No change to the odd branch.

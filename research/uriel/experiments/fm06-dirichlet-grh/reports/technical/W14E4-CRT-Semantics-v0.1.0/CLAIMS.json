@@ -1,0 +1,66 @@
+{
+  "schema": "fm06-technical-claims-v1",
+  "version": "0.1.0",
+  "date": "2026-12-09",
+  "baseCommit": "1fd2b814918f4dea88d80995035eeeb7eed44e9c",
+  "claims": [
+    {
+      "id": "W14E4-C1",
+      "level": "C",
+      "claim": "CRT actual local restrictions multiply to global character and primitive global conductor forces local primitive conductors by divisibility.",
+      "source": "REPORT.md#2-forward-primitivity-without-a-dependent-kernel-argument",
+      "limits": "Classical proof; binary formal gate pending."
+    },
+    {
+      "id": "W14E4-C2",
+      "level": "C",
+      "claim": "Reference square and signed residue predicates have the stated character-symbol and magnitude-shape semantics.",
+      "source": "REPORT.md#3-exact-sign-and-shape-interface",
+      "limits": "No global representation or scalable sieve refinement."
+    },
+    {
+      "id": "W14E4-N1",
+      "level": "N",
+      "claim": "Exhaustive bounded CRT character decomposition, actual conductor product and primitivity comparisons.",
+      "source": "verdict.json",
+      "values": {
+        "moduli": 512,
+        "characters": 2236,
+        "primitive": 313,
+        "splits": 2347,
+        "characterSplitChecks": 12287,
+        "unitEvaluationChecks": 1604675,
+        "conductorProductChecks": 12287,
+        "primitivePairChecks": 12287,
+        "primitivePairPositive": 1271,
+        "edgeLevelOne": 1023
+      }
+    },
+    {
+      "id": "W14E4-N2",
+      "level": "N",
+      "claim": "Bounded sign, reciprocity, squarefree and fundamental-shape controls.",
+      "source": "verdict.json",
+      "values": {
+        "oddResidueChecks": 11648,
+        "twoResidueChecks": 40002,
+        "oddPrimeReciprocityChecks": 1444,
+        "twoReciprocityChecks": 38,
+        "twoPrimaryChecks": 117,
+        "squarefreeChecks": 20000,
+        "fundamentalShapeChecks": 40002,
+        "positiveFundamentals": 12160
+      }
+    },
+    {
+      "id": "W14E4-O1",
+      "level": "O",
+      "claim": "Terminal Lean gate, recursive global representation, cost equality and full kernel finite proof.",
+      "source": "FORMALIZATION.md"
+    }
+  ],
+  "targets": [
+    "W09",
+    "W14"
+  ]
+}
