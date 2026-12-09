@@ -1,0 +1,113 @@
+name: FM-06 W07 immutable 34-target proof export replay
+on:
+  push:
+    branches: [experiments/fm06-dirichlet-grh-public, experiments/fm06-w07-formal-closure]
+    paths:
+      - '.github/workflows/fm06-w07-replay.yml'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/ci/w07-replay/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fm06-w07-replay.yml-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PYTHONOPTIMIZE: '0'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  kernel:
+    if: github.repository == 'nousentllc/riemann-hypothesis' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      LEAN_ABORT_ON_PANIC: '1'
+      MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w07-replay
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 448121ad0e29a5a77983471d1b3dc7456d7f6ae0
+          path: proof
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w07
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 107a1194d4f48458a66340935fb889d03b13ab09
+          path: checkpoint
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen
+          persist-credentials: false
+      - name: Verify pinned campaign and materialize disposable input
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C checkpoint rev-parse HEAD)" = "107a1194d4f48458a66340935fb889d03b13ab09"
+          python3 checkpoint/research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen/verify.py --materialize w04-w06 --output "$RUNNER_TEMP/w04"
+          (cd "$RUNNER_TEMP/w04" && sha256sum -c SHA256SUMS)
+      - name: Install pinned elan release
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --retry 4 -fsSL https://github.com/leanprover/elan/releases/download/v4.2.2/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo '40ec208731c4696ac80982ca29e7ad4c2c7c4fe410964d0131c581dd3240de79  elan.tar.gz' | sha256sum -c
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Export and replay the exact 34-target proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C proof rev-parse HEAD)" = "448121ad0e29a5a77983471d1b3dc7456d7f6ae0"
+          test "$(git -C control rev-parse HEAD)" = "$GITHUB_SHA"
+          source_path=research/uriel/experiments/fm06-dirichlet-grh/ci/w07/ConductorReduction.lean
+          test "$(git -C proof rev-parse "HEAD:$source_path")" = "68dba3d957f0f81198152d047c25669e85f87409"
+          out="$RUNNER_TEMP/w07-replay"
+          mkdir -p "$out"
+          cp "proof/$source_path" "$RUNNER_TEMP/w04/lean/ConductorReduction.lean"
+          cp "proof/$source_path" "$out/ConductorReduction.lean"
+          cp "control/research/uriel/experiments/fm06-dirichlet-grh/ci/w07-replay/roots.txt" "$out/roots.txt"
+          cp "control/research/uriel/experiments/fm06-dirichlet-grh/ci/w07-replay/inspect_export.py" "$out/inspect_export.py"
+          cd "$RUNNER_TEMP/w04/lean"
+          echo "da9a2e0a4bb89d21785bd59ccbfae69180bfd31b154dc458f8c316cab9ebb04c  ConductorReduction.lean" | sha256sum -c
+          lean --version | tee "$out/lean-version.log"
+          grep -E 'version 4\.35\.0(,| |$)' "$out/lean-version.log"
+          lake update 2>&1 | tee "$out/lake-update.log"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+          cp lake-manifest.json "$out/lake-manifest.json"
+          lake exe cache get 2>&1 | tee "$out/cache.log"
+          lake env lean -o ConductorReduction.olean ConductorReduction.lean 2>&1 | tee "$out/kernel.log"
+          python3 "$GITHUB_WORKSPACE/proof/research/uriel/experiments/fm06-dirichlet-grh/ci/w07/audit.py" "$out" "448121ad0e29a5a77983471d1b3dc7456d7f6ae0" "68dba3d957f0f81198152d047c25669e85f87409" "68eade1dc61b436d08244849ecdca00a4fb896d1"
+          mapfile -t roots < "$out/roots.txt"
+          test "${#roots[@]}" = 34
+          sysroot="$(lean --print-prefix)"
+          sha256sum "$sysroot/bin/lean" "$sysroot/bin/leanexport" "$sysroot/bin/leanchecker" | tee "$out/binaries.sha256"
+          # Explicitly import the local compiled module in the pinned Lake environment.
+          lake env bash -c 'export LEAN_PATH="$PWD:${LEAN_PATH:-}"; exec leanexport "$@"' _ ConductorReduction -- "${roots[@]}" > "$RUNNER_TEMP/ConductorReduction.ndjson" 2> "$out/export.stderr"
+          stream="$RUNNER_TEMP/ConductorReduction.ndjson"
+          sha256sum "$stream" | tee "$out/export-before.sha256"
+          wc -c "$stream" | tee "$out/export-bytes.txt"
+          python3 "$out/inspect_export.py" "$stream" "$out/roots.txt" "$out/export-inventory.json"
+          /usr/bin/time -v -o "$out/stock.time" "$sysroot/bin/leanchecker" --from-export "$stream" 2>&1 | tee "$out/stock.log"
+          grep -F 'Lean default kernel accepts the solution' "$out/stock.log"
+          sha256sum -c "$out/export-before.sha256" | tee "$out/after-stock.log"
+          # A stock replay is not independent implementation verification.
+          # Require the release-bundled Rust checker in verified mode.
+          test -x "$sysroot/bin/con-ron"
+          sha256sum "$sysroot/bin/con-ron" | tee -a "$out/binaries.sha256"
+          /usr/bin/time -v -o "$out/con-ron.time" "$sysroot/bin/con-ron" --verified --jobs=2 "$stream" 2>&1 | tee "$out/con-ron.log"
+          grep -E '^con-ron: accepted [1-9][0-9]* declarations \(--verified\)$' "$out/con-ron.log"
+          sha256sum -c "$out/export-before.sha256" | tee "$out/after-con-ron.log"
+          printf '%s\n' "proof_commit=448121ad0e29a5a77983471d1b3dc7456d7f6ae0" "workflow_commit=$GITHUB_SHA" "stock_replay=accepted" "con_ron_verified=accepted" > "$out/replay-verdict.txt"
+          cat "$out/replay-verdict.txt" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-w07-replay-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w07-replay
+          if-no-files-found: warn
+          retention-days: 90
