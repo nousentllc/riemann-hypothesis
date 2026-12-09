@@ -423,6 +423,10 @@ abbrev ArithmeticRowValid (p l r b k : ℕ) : Prop :=
     certificateModPow r k p = certificateModPow b ((p - 1) / l) p
   else certificateModPow b (p - 1) (p ^ 2) = 1 + p * k
 
+instance arithmeticRowDecidable (p l r b k : ℕ) : Decidable (ArithmeticRowValid p l r b k) := by
+  unfold ArithmeticRowValid
+  split <;> infer_instance
+
 /-- A checked nonidentity residue of prime-order torsion is an actual unit
     of exact order l, with the advertised representative. -/
 theorem rootFromResidue {p l r : ℕ} (hp : p.Prime) (hl : l.Prime)
@@ -476,11 +480,12 @@ theorem localCoordinateFromArithmetic {p l a : ℕ}
     refine ⟨ρ, hs, hk, ?_⟩
     intro u b k hu hh
     have hh' : certificateModPow r k p =
-        certificateModPow b ((p - 1) / l) p := if_pos ht ▸ hh
+        certificateModPow b ((p - 1) / l) p := by
+      simpa only [ArithmeticRowValid, if_pos ht] using hh
     apply (hcal u k).mpr
     apply Units.ext
     rw [Units.val_pow_eq_pow_val, Units.val_pow_eq_pow_val, hgr,
-      ZMod.unitsMap_val, hu, ZMod.cast_natCast]
+      ZMod.unitsMap_val, hu, ZMod.cast_natCast (dvd_pow_self p ha.ne')]
     have hv := congrArg (fun x : ℕ => (x : ZMod p)) hh'
     simpa only [certificateModPowCast] using hv
   · obtain ⟨he, ha2⟩ := hactive.resolve_left ht
@@ -490,10 +495,10 @@ theorem localCoordinateFromArithmetic {p l a : ℕ}
     refine ⟨ρ, hs, hk, ?_⟩
     intro u b k hu hh
     have hh' : certificateModPow b (p - 1) (p ^ 2) = 1 + p * k :=
-      if_neg ht ▸ hh
+      by simpa only [ArithmeticRowValid, if_neg ht] using hh
     rw [hcal]
     unfold wildFermatNat
-    rw [ZMod.unitsMap_val, hu, ZMod.cast_natCast]
+    rw [ZMod.unitsMap_val, hu, ZMod.cast_natCast (Nat.pow_dvd_pow p ha2)]
     change (((certificateModPow b (p - 1) (p ^ 2) - 1) / p : ℕ) : ZMod p) = _
     rw [hh']
     have hsub : 1 + p * k - 1 = p * k := by omega
@@ -527,6 +532,11 @@ abbrev FullCertificateValid (n l y : ℕ) (f : ℕ →₀ ℕ) (c : FullRankData
       (certificateMatrix f l c.entry * certificateMatrix f l c.inverse) i j =
         (1 : Matrix (FactorActive f l) (FactorActive f l) (ZMod l)) i j)
 
+instance fullCertificateDecidable (n l y : ℕ) (f : ℕ →₀ ℕ) (c : FullRankData) :
+    Decidable (FullCertificateValid n l y f c) := by
+  unfold FullCertificateValid
+  infer_instance
+
 /-- The acceptance bit is computed by finite arithmetic and bounded quantifiers. -/
 def fullCertificateCheck (n l y : ℕ) (f : ℕ →₀ ℕ) (c : FullRankData) : Bool :=
   decide (FullCertificateValid n l y f c)
@@ -537,10 +547,10 @@ theorem fullCertificateCheckSound {n l y : ℕ} (f : ℕ →₀ ℕ) (c : FullRa
     (h : fullCertificateCheck n l y f c = true) :
     ¬ ∃ ψ : DirichletCharacter ℂ n, orderOf ψ = l ∧
         ∀ u ∈ smallPrimeUnits n y, ψ u = 1 := by
-  classical
   have hv : FullCertificateValid n l y f c := of_decide_eq_true h
+  classical
   obtain ⟨hn, hl, hl3, hp, hprod, hroot, hrow, hinv⟩ := hv
-  have hf := factorizationCertificate hp hprod
+  have hf := factorizationCertificate f hp hprod
   subst f
   have hn0 : n ≠ 0 := by omega
   letI : NeZero n := ⟨hn0⟩
@@ -580,6 +590,10 @@ theorem fullCertificateCheckSound {n l y : ℕ} (f : ℕ →₀ ℕ) (c : FullRa
   apply hcal p _ (c.label i.1) (c.entry i.1 p.1)
   · rw [ZMod.unitsMap_val, hu, ZMod.cast_natCast]
   · exact (hentries p).2
+
+instance shapeFilterDecidable (m : ℕ) : Decidable (shapeFilter m) := by
+  unfold shapeFilter
+  infer_instance
 
 /-- Shape pruning is allowed only at the minimal-cost routing boundary. -/
 def checkedOddCandidate (y : ℕ) (supply : ℕ → ℕ → (ℕ →₀ ℕ) × FullRankData)
