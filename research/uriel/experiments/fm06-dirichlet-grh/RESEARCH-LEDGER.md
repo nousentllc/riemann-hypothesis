@@ -14,6 +14,8 @@ The 94-page working series adds a separate 12-cell numerical formulation (experi
 
 [Technical checkpoint](reports/technical/W14E2-Quadratic-Correspondence-v0.1.0/REPORT.md) · [exact arithmetic verdict](reports/technical/W14E2-Quadratic-Correspondence-v0.1.0/verdict.json). Direct square-quotient audit of all moduli 3–512 matches 312 primitive quadratic character signatures; 19241612 unit multiplication identities and 79546 local/Kronecker residue comparisons. Direct/wheel exact enumeration supports all eight quadratic finite bands; last band 22,902–10,000,000 needs only cutoff 97 (positive control 89 has 1 signed survivors). This does not lower the required odd-order cutoff or certify the bands in Lean. Global character/sign bridge and exact kernel coverage open. No new K/R roots.
 
+Formalization candidate staged: [protocol](ci/w14-quadratic-correspondence/PROTOCOL.md) · [local classification](ci/w14-quadratic-correspondence/LocalQuadratic.lean) · [signed enumerator](ci/w14-quadratic-correspondence/SignedEnumerator.lean). Two separately scoped CI jobs, no new K/R acceptance before actual receipts. Global CRT/reciprocity transport and fundamental-bit interpretation remain open even if both jobs pass.
+
 ## Current accepted frontier
 | Wave | Status | Evidence / limitation |
 |---|---|---|
