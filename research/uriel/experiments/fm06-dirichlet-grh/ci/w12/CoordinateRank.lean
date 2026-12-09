@@ -128,9 +128,10 @@ theorem wildFermatNatMul {p : ℕ} [NeZero (p ^ 2)] (hp : p.Prime)
       (wildFermatNat u : ZMod p) + (wildFermatNat v : ZMod p) := by
   let R := ZMod (p ^ 2)
   have hzero : (p : R) * (p : R) = 0 := by
-    have h : ((p ^ 2 : ℕ) : R) = 0 := ZMod.natCast_self _
-    rw [pow_two, Nat.cast_mul] at h
-    exact h
+    calc
+      _ = ((p * p : ℕ) : R) := (Nat.cast_mul _ _).symm
+      _ = ((p ^ 2 : ℕ) : R) := congrArg (fun k : ℕ => (k : R)) (pow_two p).symm
+      _ = 0 := ZMod.natCast_self _
   have ha := (wildFermatNatRepresentative hp u).2
   have hb := (wildFermatNatRepresentative hp v).2
   have hc := (wildFermatNatRepresentative hp (u*v)).2
@@ -146,7 +147,11 @@ theorem wildFermatNatMul {p : ℕ} [NeZero (p ^ 2)] (hp : p.Prime)
       _ = _ := by rw [hzero, zero_mul, add_zero]
   have hcast : ((1 + p * wildFermatNat (u*v) : ℕ) : R) =
       ((1 + p * (wildFermatNat u + wildFermatNat v) : ℕ) : R) := by
-    simpa only [Nat.cast_add, Nat.cast_one, Nat.cast_mul] using he
+    calc
+      _ = (1 : R) + (p : R) * (wildFermatNat (u*v) : R) := by
+        rw [Nat.cast_add, Nat.cast_one, Nat.cast_mul]
+      _ = (1 : R) + (p : R) * ((wildFermatNat u : R) + (wildFermatNat v : R)) := he
+      _ = _ := by rw [Nat.cast_add, Nat.cast_one, Nat.cast_mul, Nat.cast_add]
   have hm := (ZMod.natCast_eq_natCast_iff _ _ (p ^ 2)).mp hcast
   have hm' := Nat.ModEq.add_left_cancel' 1 hm
   have hm'' : p * wildFermatNat (u*v) ≡ p * (wildFermatNat u + wildFermatNat v) [MOD p*p] := by
@@ -160,7 +165,8 @@ def wildFermatHom {p : ℕ} [NeZero (p ^ 2)] (hp : p.Prime) :
   toFun u := Multiplicative.ofAdd (wildFermatNat u : ZMod p)
   map_one' := by
     change (wildFermatNat (1 : (ZMod (p ^ 2))ˣ) : ZMod p) = 0
-    simp [wildFermatNat]
+    have hsq : p ^ 2 ≠ 1 := by nlinarith [hp.two_le]
+    simp [wildFermatNat, ZMod.val_one'' hsq]
   map_mul' u v := wildFermatNatMul hp u v
 
 theorem wildFermatKernel {p : ℕ} [NeZero (p ^ 2)] (hp : p.Prime)
@@ -184,7 +190,8 @@ theorem wildFermatKernel {p : ℕ} [NeZero (p ^ 2)] (hp : p.Prime)
   · intro h
     have hv := congrArg (fun v : (ZMod (p ^ 2))ˣ => (v : ZMod (p ^ 2))) h
     change (u : ZMod (p ^ 2)) ^ (p-1) = 1 at hv
-    simp [wildFermatNat, hv]
+    have hsq : p ^ 2 ≠ 1 := by nlinarith [hp.two_le]
+    simp [wildFermatNat, hv, ZMod.val_one'' hsq]
 
 /-- Every element of a module over Z/lZ has additive exponent dividing l. -/
 theorem zmodModuleExponent {l : ℕ} {V : Type*} [AddCommGroup V] [Module (ZMod l) V]
