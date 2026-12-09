@@ -107,14 +107,14 @@ theorem primePowerDvd {n : ℕ} (hn : n ≠ 0) (p : n.primeFactors) :
 
 noncomputable def unitsCRT {n : ℕ} (hn : n ≠ 0) :
     (ZMod n)ˣ ≃* ((p : n.primeFactors) → (ZMod (PrimePower n p))ˣ) :=
-  (Units.mapEquiv (ZMod.equivPi hn).toMulEquiv).trans MulEquiv.piUnits
+  (Units.mapEquiv (ZMod.equivPi n hn).toMulEquiv).trans MulEquiv.piUnits
 
 /-- The finite CRT projection is the actual reduction map, not an
     unspecified group isomorphism. -/
 theorem unitsCRTProjection {n : ℕ} (hn : n ≠ 0)
     (u : (ZMod n)ˣ) (p : n.primeFactors) :
     unitsCRT hn u p = ZMod.unitsMap (primePowerDvd hn p) u := by
-  let e := ZMod.equivPi hn
+  let e := ZMod.equivPi n hn
   have he : (Pi.evalRingHom (fun p : n.primeFactors => ZMod (PrimePower n p)) p).comp
       e.toRingHom = ZMod.castHom (primePowerDvd hn p) _ := Subsingleton.elim _ _
   apply Units.ext
