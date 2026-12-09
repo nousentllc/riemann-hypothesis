@@ -519,18 +519,41 @@ def certificateMatrix (f : ℕ →₀ ℕ) (l : ℕ) (v : ℕ → ℕ → ℕ) :
     Matrix (FactorActive f l) (FactorActive f l) (ZMod l) :=
   fun i j => v i.1 j.1
 
+
+/-- The executable loop uses a Finset of natural keys, rather than a
+    dependent universal quantifier over the matrix index type. -/
+def activeFactorSet (f : ℕ →₀ ℕ) (l : ℕ) : Finset ℕ :=
+  f.support.filter (fun p => l ∣ p - 1 ∨ (p = l ∧ 2 ≤ f p))
+
+def factorActiveEquiv (f : ℕ →₀ ℕ) (l : ℕ) :
+    FactorActive f l ≃ ↥(activeFactorSet f l) where
+  toFun p := ⟨p.1, Finset.mem_filter.mpr ⟨p.1.2,p.2⟩⟩
+  invFun p := ⟨⟨p.1,(Finset.mem_filter.mp p.2).1⟩,(Finset.mem_filter.mp p.2).2⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+theorem certificateMatrixProductEntry (f : ℕ →₀ ℕ) (l : ℕ)
+    (a b : ℕ → ℕ → ℕ) (i j : FactorActive f l) :
+    (certificateMatrix f l a * certificateMatrix f l b) i j =
+      ((∑ k ∈ activeFactorSet f l, a i.1 k * b k j.1 : ℕ) : ZMod l) := by
+  rw [Matrix.mul_apply, Nat.cast_sum]
+  simp only [certificateMatrix, Nat.cast_mul]
+  calc
+    _ = ∑ k : activeFactorSet f l, (a i.1 k : ZMod l) * (b k j.1 : ZMod l) :=
+      Fintype.sum_equiv (factorActiveEquiv f l) _ _ (fun _ => rfl)
+    _ = _ := Finset.sum_coe_sort _ _
+
 abbrev FullCertificateValid (n l y : ℕ) (f : ℕ →₀ ℕ) (c : FullRankData) : Prop :=
   3 ≤ n ∧ l.Prime ∧ 3 ≤ l ∧
   (∀ p ∈ f.support, Nat.Prime p) ∧ f.prod (· ^ ·) = n ∧
-  (∀ p : FactorActive f l, l ∣ (p.1 : ℕ) - 1 →
-      RootResidueValid p.1 l (c.root p.1)) ∧
-  (∀ i : FactorActive f l, (c.label i.1).Prime ∧ c.label i.1 ≤ y ∧
-      (c.label i.1).Coprime n ∧
-      ∀ p : FactorActive f l, c.entry i.1 p.1 < l ∧
-        ArithmeticRowValid p.1 l (c.root p.1) (c.label i.1) (c.entry i.1 p.1)) ∧
-  (∀ i j : FactorActive f l, c.inverse i.1 j.1 < l ∧
-      (certificateMatrix f l c.entry * certificateMatrix f l c.inverse) i j =
-        (1 : Matrix (FactorActive f l) (FactorActive f l) (ZMod l)) i j)
+  (∀ p ∈ activeFactorSet f l, l ∣ p - 1 → RootResidueValid p l (c.root p)) ∧
+  (∀ i ∈ activeFactorSet f l, (c.label i).Prime ∧ c.label i ≤ y ∧
+      Nat.gcd (c.label i) n = 1 ∧
+      ∀ p ∈ activeFactorSet f l, c.entry i p < l ∧
+        ArithmeticRowValid p l (c.root p) (c.label i) (c.entry i p)) ∧
+  (∀ i ∈ activeFactorSet f l, ∀ j ∈ activeFactorSet f l, c.inverse i j < l ∧
+      (∑ k ∈ activeFactorSet f l, c.entry i k * c.inverse k j) % l =
+        if i = j then 1 else 0)
 
 instance fullCertificateDecidable (n l y : ℕ) (f : ℕ →₀ ℕ) (c : FullRankData) :
     Decidable (FullCertificateValid n l y f c) := by
@@ -554,6 +577,8 @@ theorem fullCertificateCheckSound {n l y : ℕ} (f : ℕ →₀ ℕ) (c : FullRa
   subst f
   have hn0 : n ≠ 0 := by omega
   letI : NeZero n := ⟨hn0⟩
+  have hmem (p : ActivePrime n l) : (p.1 : ℕ) ∈ activeFactorSet n.factorization l :=
+    Finset.mem_filter.mpr ⟨p.1.2,p.2⟩
   have hlocal : ∀ p : ActivePrime n l,
       ∃ ρ : (ZMod (PrimePower n p.1))ˣ →* Multiplicative (ZMod l),
         Function.Surjective ρ ∧
@@ -567,7 +592,7 @@ theorem fullCertificateCheckSound {n l y : ℕ} (f : ℕ →₀ ℕ) (c : FullRa
     have ha : 0 < n.factorization p.1 := by
       apply Nat.pos_of_ne_zero
       exact Finsupp.mem_support_iff.mp (by simpa only [Nat.support_factorization] using p.1.2)
-    exact localCoordinateFromArithmetic hprime hl hl3 ha p.2 (c.root p.1) (hroot p)
+    exact localCoordinateFromArithmetic hprime hl hl3 ha p.2 (c.root p.1) (hroot p.1 (hmem p))
   choose ρ hsurj hker hcal using hlocal
   let R := coordinateProduct hn0 ρ
   have hs : Function.Surjective R := coordinateProductSurjective hn0 ρ hsurj
@@ -577,10 +602,23 @@ theorem fullCertificateCheckSound {n l y : ℕ} (f : ℕ →₀ ℕ) (c : FullRa
   let B := certificateMatrix n.factorization l c.inverse
   have hAB : A * B = 1 := by
     ext i j
-    exact (hinv i j).2
+    have hnat := (hinv i.1 (hmem i) j.1 (hmem j)).2
+    have hcast := congrArg (fun x : ℕ => (x : ZMod l)) hnat
+    rw [ZMod.natCast_mod] at hcast
+    calc
+      (A * B) i j = ((∑ k ∈ activeFactorSet n.factorization l,
+          c.entry i.1 k * c.inverse k j.1 : ℕ) : ZMod l) :=
+        certificateMatrixProductEntry _ _ _ _ _ _
+      _ = ((if (i.1 : ℕ) = (j.1 : ℕ) then 1 else 0 : ℕ) : ZMod l) := hcast
+      _ = (1 : Matrix (FactorActive n.factorization l) (FactorActive n.factorization l) (ZMod l)) i j := by
+        by_cases hij : i = j
+        · subst j; simp [Matrix.one_apply]
+        · have hne : (i.1 : ℕ) ≠ (j.1 : ℕ) := fun h => hij (Subtype.ext (Subtype.ext h))
+          simp [Matrix.one_apply, hij, hne]
   apply fullRankCertificateSound hl R hs (le_of_eq hk) A B hAB
   intro i
-  obtain ⟨hprime, hy, hc, hentries⟩ := hrow i
+  obtain ⟨hprime, hy, hgcd, hentries⟩ := hrow i.1 (hmem i)
+  have hc : (c.label i.1).Coprime n := hgcd
   let u := ZMod.unitOfCoprime (c.label i.1) hc
   have hu : (u : ZMod n) = c.label i.1 := ZMod.coe_unitOfCoprime _ _
   refine ⟨u, ⟨c.label i.1, hprime, hy, hu⟩, ?_⟩
@@ -588,8 +626,8 @@ theorem fullCertificateCheckSound {n l y : ℕ} (f : ℕ →₀ ℕ) (c : FullRa
   change (coordinateProduct hn0 ρ u).toAdd p = (c.entry i.1 p.1 : ZMod l)
   rw [coordinateProductProjection]
   apply hcal p _ (c.label i.1) (c.entry i.1 p.1)
-  · rw [ZMod.unitsMap_val, hu, ZMod.cast_natCast]
-  · exact (hentries p).2
+  · rw [ZMod.unitsMap_val, hu, ZMod.cast_natCast (primePowerDvd hn0 p.1)]
+  · exact (hentries p.1 (hmem p)).2
 
 instance shapeFilterDecidable (m : ℕ) : Decidable (shapeFilter m) := by
   unfold shapeFilter
@@ -658,4 +696,7 @@ theorem boundedGenerationFromExecutableCertificates (B n y : ℕ) [NeZero n] (hn
 #print axioms fullCertificateCheckSound
 #print axioms checkedOddCandidate
 #print axioms boundedGenerationFromExecutableCertificates
+#print axioms activeFactorSet
+#print axioms factorActiveEquiv
+#print axioms certificateMatrixProductEntry
 end FM06.Interpretation
