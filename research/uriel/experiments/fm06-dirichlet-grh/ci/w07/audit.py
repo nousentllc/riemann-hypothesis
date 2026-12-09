@@ -1,17 +1,60 @@
 #!/usr/bin/env python3
-import hashlib,json,re,sys
+"""Fail-closed audit of named W07 kernel targets and Git source identity."""
+import hashlib
+import json
+import re
+import sys
 from pathlib import Path
-p=Path(sys.argv[1]);names=['unitValuePowOne','reductionKernelCard','factorsThroughOfCoprimeKernel','primitiveProperReduction','primitivePrimeStep','factorsThroughOfPowerKernel'];prefix='FM06.Conductor.'
-s=(p/'kernel.log').read_text();allowed={'propext','Classical.choice','Quot.sound'}
-roots={}
-for n in names:
-    t=prefix+n
-    m=re.findall(r"'"+re.escape(t)+r"' depends on axioms:\s*\[([^\]]*)\]",s)
-    z=re.findall(r"'"+re.escape(t)+r"' does not depend on any axioms",s)
-    assert len(m)+len(z)==1,(t,m,z)
-    a={x.strip() for x in m[0].split(',') if x.strip()} if m else set()
-    assert a<=allowed,(t,a);roots[t]=sorted(a)
-assert len(roots)==6
-j={'scope':'W07 reduction-kernel lemmas only; wild root-lifting premise remains explicit','toolchain':'leanprover/lean4:v4.35.0','mathlib':'56a005855ea17e0b0958f73ec801ae140b0a1679','source_sha256':hashlib.sha256((p/'ConductorReduction.lean').read_bytes()).hexdigest(),'kernel_checked_targets':6,'axioms':roots}
-(p/'verdict.json').write_text(json.dumps(j,indent=2)+'\n')
-print(json.dumps(j,indent=2))
+
+NAMES = ["unitValuePowOne","reductionKernelCard","factorsThroughOfCoprimeKernel","primitiveProperReduction","primitivePrimeStep","factorsThroughOfPowerKernel","wildPowerKernel","primitiveWildExclusion","primitivePrimeDivisorShape","exactOddPrimeConductorNecessary"]
+PREFIX = 'FM06.Conductor.'
+ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+def git_blob_sha(data):
+    return hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\x00' + data).hexdigest()
+
+def audit_log(log):
+    require(not re.search(r"\bsorryAx\b|declaration uses ['\"]sorry['\"]", log),
+            "sorry dependency or warning detected")
+    pattern = r"'(FM06\.Conductor\.[^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)"
+    roots = {}
+    for name, axioms in re.findall(pattern, log):
+        require(name not in roots, f"duplicate audit entry: {name}")
+        deps = {x.strip() for x in axioms.split(',') if x.strip()}
+        require(deps <= ALLOWED, f"unexpected axioms in {name}: {deps - ALLOWED}")
+        roots[name] = sorted(deps)
+    require(set(roots) == {PREFIX + n for n in NAMES},
+            f"audit target mismatch: {sorted(roots)}")
+    return roots
+
+def main():
+    p = Path(sys.argv[1])
+    commit, expected_source_blob, expected_audit_blob = sys.argv[2:5]
+    require(bool(re.fullmatch(r'[0-9a-f]{40}', commit)), "invalid commit")
+    source = (p / 'ConductorReduction.lean').read_bytes()
+    audit = Path(__file__).read_bytes()
+    require(git_blob_sha(source) == expected_source_blob, "source blob mismatch")
+    require(git_blob_sha(audit) == expected_audit_blob, "audit blob mismatch")
+    roots = audit_log((p / 'kernel.log').read_text())
+    verdict = {
+        'scope': 'W07 conductor reduction, wild lifting and prime-divisor necessity only; sufficiency/counting and independent export replay remain open',
+        'verification_kind': 'stock Lean source kernel check; not independent export replay',
+        'commit': commit,
+        'toolchain': 'leanprover/lean4:v4.35.0',
+        'mathlib': '56a005855ea17e0b0958f73ec801ae140b0a1679',
+        'source_git_blob_sha': expected_source_blob,
+        'source_sha256': hashlib.sha256(source).hexdigest(),
+        'audit_git_blob_sha': expected_audit_blob,
+        'audit_sha256': hashlib.sha256(audit).hexdigest(),
+        'kernel_checked_targets': len(roots),
+        'axioms': roots,
+    }
+    (p / 'verdict.json').write_text(json.dumps(verdict, indent=2) + '\n')
+    print(json.dumps(verdict, indent=2))
+
+if __name__ == '__main__':
+    main()

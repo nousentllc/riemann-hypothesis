@@ -1,7 +1,7 @@
 import Mathlib
 
 /- W07: local conductor-reduction obligations.
-   The wild prime-power root-lifting premise is explicit and remains separate. -/
+   The root-lifting and necessity extensions below are candidate declarations until audited. -/
 namespace FM06.Conductor
 
 lemma unitValuePowOne {n l : ℕ} (χ : DirichletCharacter ℂ n)
@@ -82,11 +82,154 @@ theorem factorsThroughOfPowerKernel {n d l : ℕ} [NeZero n]
   rw [← hv, map_pow]
   exact unitValuePowOne χ hχ v
 
+
+/-- Every unit in the reduction kernel from p²t to pt is a pth power
+    when p is an odd prime dividing t. No CRT or cyclicity premise. -/
+theorem wildPowerKernel {p t : ℕ}
+    [NeZero (p * (p * t))]
+    (hp : p.Prime) (hp3 : 3 ≤ p)
+    (ht : p ∣ t)
+    (u : (ZMod (p * (p * t)))ˣ)
+    (hu : u ∈ (ZMod.unitsMap (dvd_mul_left (p * t) p)).ker) :
+    ∃ v : (ZMod (p * (p * t)))ˣ, v ^ p = u := by
+  let R := ZMod (p * (p * t))
+  let w : R := (u : R) - 1
+  have hu1 : ZMod.cast (u : R) = (1 : ZMod (p * t)) := by
+    have h := congrArg
+      (fun v : (ZMod (p * t))ˣ => (v : ZMod (p * t)))
+      (MonoidHom.mem_ker.mp hu)
+    simpa only [ZMod.unitsMap_val, Units.val_one] using h
+  have hw0 : (ZMod.val w : ZMod (p * t)) = 0 := by
+    rw [ZMod.natCast_val]
+    change ZMod.castHom (dvd_mul_left (p * t) p)
+      (ZMod (p * t)) ((u : R) - 1) = 0
+    rw [map_sub, map_one, ZMod.castHom_apply, hu1, sub_self]
+  obtain ⟨a, ha⟩ :=
+    (ZMod.natCast_eq_zero_iff (ZMod.val w) (p * t)).mp hw0
+  have hw : (ZMod.val w : R) = w := ZMod.natCast_zmod_val w
+  rw [ha, Nat.cast_mul, Nat.cast_mul] at hw
+  have hrepr : (u : R) = 1 + (p : R) * (t : R) * (a : R) := by
+    calc
+      (u : R) = 1 + w := by dsimp [w]; ring
+      _ = _ := by rw [← hw]
+  have hzero : (p : R) * (t : R) * (p : R) = 0 := by
+    calc
+      _ = ((p * (p * t) : ℕ) : R) := by push_cast <;> ring
+      _ = 0 := ZMod.natCast_self _
+  obtain ⟨s, hs⟩ := ht
+  have hts : (t : R) = (p : R) * (s : R) := by
+    simpa only [Nat.cast_mul] using congrArg (fun k : ℕ => (k : R)) hs
+  have ht3 : (t : R) ^ 3 = 0 := by
+    calc
+      _ = ((p : R) * (t : R) * (p : R)) * (s : R) ^ 2 := by
+        rw [hts]; ring
+      _ = 0 := by rw [hzero, zero_mul]
+  have htp : (t : R) ^ p = 0 := by
+    have he : 3 + (p - 3) = p := by omega
+    calc
+      _ = (t : R) ^ (3 + (p - 3)) := by rw [he]
+      _ = 0 := by rw [pow_add, ht3, zero_mul]
+  have hdiv : (p : R) * (t : R) * (p : R) ∣ (t : R) ^ p := by
+    rw [htp]
+    exact dvd_zero _
+  obtain ⟨b, hb⟩ :=
+    ZMod.exists_one_add_mul_pow_prime_eq
+      (R := R) (u := (t : R)) (v := (p : R))
+      hp ⟨(s : R), hts⟩ hdiv (a : R)
+  let z : R := 1 + (t : R) * (a : R)
+  have hz : z ^ p = (u : R) := by
+    calc
+      z ^ p = 1 + (p : R) * (t : R) *
+          ((a : R) + (p : R) * (b : R)) := hb
+      _ = 1 + (p : R) * (t : R) * (a : R) +
+          ((p : R) * (t : R) * (p : R)) * (b : R) := by ring
+      _ = (u : R) := by rw [hzero, zero_mul, add_zero, hrepr]
+  -- Construct the inverse after proving the power identity.
+  have hmul : z * z ^ (p - 1) = (u : R) := by
+    rw [← pow_succ', show p - 1 + 1 = p by omega, hz]
+  have hzinv : z * (z ^ (p - 1) * (↑(u⁻¹) : R)) = 1 := by
+    calc
+      _ = (u : R) * (↑(u⁻¹) : R) := by rw [← mul_assoc, hmul]
+      _ = 1 := by simp
+  refine ⟨⟨z, z ^ (p - 1) * (↑(u⁻¹) : R), hzinv,
+    (mul_comm _ _).trans hzinv⟩, ?_⟩
+  apply Units.ext
+  simpa only [Units.val_pow_eq_pow_val] using hz
+
+/-- The wild prime cannot occur to exponent at least three in the
+    conductor of a primitive character whose order divides that prime. -/
+theorem primitiveWildExclusion {p t : ℕ}
+    [NeZero (p * (p * t))] [NeZero (p * t)]
+    (χ : DirichletCharacter ℂ (p * (p * t)))
+    (hp : p.Prime) (hp3 : 3 ≤ p)
+    (hχ : χ ^ p = 1) (hprim : χ.IsPrimitive) :
+    ¬ p ∣ t := by
+  intro ht
+  have hf := factorsThroughOfPowerKernel χ (dvd_mul_left (p * t) p) hχ
+    (fun u hu => wildPowerKernel hp hp3 ht u hu)
+  have hc := χ.conductor_dvd_of_mem_conductorSet
+    (show p * t ∈ χ.conductorSet from hf)
+  have he : χ.conductor = p * (p * t) := hprim
+  rw [he] at hc
+  have hm : 0 < p * t := Nat.pos_of_ne_zero (NeZero.ne (p * t))
+  have hlt : p * t < p * (p * t) := by
+    simpa only [one_mul] using Nat.mul_lt_mul_of_pos_right hp.one_lt hm
+  exact (not_le_of_gt hlt) (Nat.le_of_dvd hm hc)
+
+/-- Prime-divisor form of the global necessity theorem, allowing order
+    dividing l. Each tame factor is simple and congruent to 1 mod l;
+    the only possible wild factor has exponent exactly two. -/
+theorem primitivePrimeDivisorShape {n l : ℕ} [NeZero n]
+    (χ : DirichletCharacter ℂ n) (hl : l.Prime) (hl3 : 3 ≤ l)
+    (hχ : χ ^ l = 1) (hprim : χ.IsPrimitive)
+    (p : ℕ) (hp : p.Prime) (hpn : p ∣ n) :
+    (p ≠ l ∧ l ∣ p - 1 ∧ ¬ p ^ 2 ∣ n) ∨
+      (p = l ∧ p ^ 2 ∣ n ∧ ¬ p ^ 3 ∣ n) := by
+  obtain ⟨m, rfl⟩ := hpn
+  letI : NeZero m := ⟨fun hm => (NeZero.ne (p * m)) (by simp [hm])⟩
+  rcases primitivePrimeStep χ hp hl hχ hprim with ⟨hpm, he⟩ | ⟨hn, hd⟩
+  · subst l
+    obtain ⟨t, rfl⟩ := hpm
+    refine Or.inr ⟨rfl, ⟨t, by rw [pow_two, Nat.mul_assoc]⟩, ?_⟩
+    intro hcube
+    apply primitiveWildExclusion χ hp hl3 hχ hprim
+    have h1 : p * (p * p) ∣ p * (p * t) := by
+      simpa only [pow_succ, pow_zero, one_mul, Nat.mul_assoc] using hcube
+    exact Nat.dvd_of_mul_dvd_mul_left hp.pos
+      (Nat.dvd_of_mul_dvd_mul_left hp.pos h1)
+  · have hle : l ≤ p - 1 := Nat.le_of_dvd (Nat.sub_pos_of_lt hp.one_lt) hd
+    refine Or.inl ⟨by omega, hd, ?_⟩
+    intro hsq
+    apply hn
+    exact Nat.dvd_of_mul_dvd_mul_left hp.pos (by simpa only [pow_two] using hsq)
+
+/-- Exact odd prime order rules out the empty conductor as well as
+    imposing the prime-divisor classification. -/
+theorem exactOddPrimeConductorNecessary {n l : ℕ} [NeZero n]
+    (χ : DirichletCharacter ℂ n) (hl : l.Prime) (hl3 : 3 ≤ l)
+    (hord : orderOf χ = l) (hprim : χ.IsPrimitive) :
+    n ≠ 1 ∧ ∀ p : ℕ, p.Prime → p ∣ n →
+      (p ≠ l ∧ l ∣ p - 1 ∧ ¬ p ^ 2 ∣ n) ∨
+        (p = l ∧ p ^ 2 ∣ n ∧ ¬ p ^ 3 ∣ n) := by
+  have hχ : χ ^ l = 1 := by rw [← hord]; exact pow_orderOf_eq_one χ
+  refine ⟨?_, fun p hp hpn =>
+    primitivePrimeDivisorShape χ hl hl3 hχ hprim p hp hpn⟩
+  intro hn
+  subst n
+  have he : χ = 1 := Subsingleton.elim _ _
+  rw [he, orderOf_one] at hord
+  omega
+
 #print axioms unitValuePowOne
 #print axioms reductionKernelCard
 #print axioms factorsThroughOfCoprimeKernel
 #print axioms primitiveProperReduction
 #print axioms primitivePrimeStep
 #print axioms factorsThroughOfPowerKernel
+
+#print axioms wildPowerKernel
+#print axioms primitiveWildExclusion
+#print axioms primitivePrimeDivisorShape
+#print axioms exactOddPrimeConductorNecessary
 
 end FM06.Conductor

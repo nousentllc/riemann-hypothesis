@@ -1,9 +1,10 @@
 name: FM-06 W07 conductor reduction verification
 on:
   push:
-    branches: [experiments/fm06-dirichlet-grh-public]
+    branches: [experiments/fm06-dirichlet-grh-public, experiments/fm06-w07-formal-closure]
     paths:
       - '.github/workflows/fm06-w07-conductor.yml'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/ci/w07/**'
   workflow_dispatch:
 permissions:
   contents: read
@@ -51,10 +52,17 @@ jobs:
           tar -xzf elan.tar.gz elan-init
           ./elan-init -y --default-toolchain none --no-modify-path
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Test W07 audit negative controls
+        run: python3 control/research/uriel/experiments/fm06-dirichlet-grh/ci/w07/test_audit.py
       - name: Build W07 reduction lemmas and audit axioms
         shell: bash
         run: |
           set -euo pipefail
+          test "$(git -C control rev-parse HEAD)" = "$GITHUB_SHA"
+          source_path=research/uriel/experiments/fm06-dirichlet-grh/ci/w07/ConductorReduction.lean
+          audit_path=research/uriel/experiments/fm06-dirichlet-grh/ci/w07/audit.py
+          source_blob="$(git -C control rev-parse "HEAD:$source_path")"
+          audit_blob="$(git -C control rev-parse "HEAD:$audit_path")"
           mkdir -p "$RUNNER_TEMP/w07-audit"
           cp control/research/uriel/experiments/fm06-dirichlet-grh/ci/w07/ConductorReduction.lean "$RUNNER_TEMP/w04/lean/ConductorReduction.lean"
           cp control/research/uriel/experiments/fm06-dirichlet-grh/ci/w07/ConductorReduction.lean "$RUNNER_TEMP/w07-audit/ConductorReduction.lean"
@@ -66,7 +74,7 @@ jobs:
           cp lake-manifest.json "$RUNNER_TEMP/w07-audit/lake-manifest.json"
           lake exe cache get 2>&1 | tee "$RUNNER_TEMP/w07-audit/cache.log"
           lake env lean ConductorReduction.lean 2>&1 | tee "$RUNNER_TEMP/w07-audit/kernel.log"
-          python3 "$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w07/audit.py" "$RUNNER_TEMP/w07-audit"
+          python3 "$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w07/audit.py" "$RUNNER_TEMP/w07-audit" "$GITHUB_SHA" "$source_blob" "$audit_blob"
           cat "$RUNNER_TEMP/w07-audit/verdict.json" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
