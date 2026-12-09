@@ -1,0 +1,9 @@
+# W14C verified stress checkpoint and W14D routing extension
+
+W14C prospective protocol/source commit 3aa19d602e8b56e1cc36412f6371994ef88e9216; run 48295749068; artifact 16280855142; artifact ZIP SHA-256 6b9f3a3d055578b7c3f9092c9cba6bd0588857ee63095b20826dde63933e610f. Rank certificate stream SHA-256 5b4a48b0adcbea4870d2c2f886f7f4c1ea9339a5f929b4baeda1582b93545904.
+
+4346 modular-power tests (4039 above 32-bit boundary), 504 discrete logs (280 BSGS branch; orders to 65537), 53 factor/p-1 cases (9 large modulus residuals and 2 large p-1 residual cases), 159 rank certificates across cutoffs 2/7/139; full counts 34/51/53, deficient 19/2/0; 19 multicoordinate and 2 zero-dimensional pairs per cutoff. Zero discrepancies; all 16 artifact files uploaded, 15 inner manifest entries checked. Targeted one-point intervals, not long-interval exhaustive coverage. Python exact integer reference and determinant-minor rank comparator, with shared helpers for factorization/primality and W13 certificate checks. No formal C++ verification.
+
+W14A/B first run 48295283678 failed only at two omitted explicit modulus arguments in pinned ZMod.equivPi. Repair e07d17eb6c2ac3f0a0227e639404ab224db981fc, run 48295800658. Preserve this run separately.
+
+W14D adds 12 named candidate roots: square and large-simple filters, gcd, finite order list, necessity of shape, true-order inclusion across all branches, decidable interval check, sound extraction of per-pair verdicts, adjacent interval composition and bounded generation conditional on the Boolean checker soundness and quadratic premise. The current checkInterval enumerates the exact finite candidate list; it is a mathematical reference, not a proposed efficient full-scale execution method. No accepted 100B coverage assertion. Need actual interpreter soundness and scalable executable refinements, quadratic costs, endpoint and record envelope. All new roots candidates until pinned CI acceptance.

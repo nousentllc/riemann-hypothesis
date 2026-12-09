@@ -295,6 +295,113 @@ theorem boundedGenerationFromRankChecks (B n y : ℕ) [NeZero n] (hn : n ≤ B)
   letI : NeZero m := ⟨by omega⟩
   exact oddCostNoWitnessFromRank (hodd m l hm hB hc) f χ ho
 
+
+/-- The actual finite routing set, mirroring the W04 candidate-order branches
+    at the mathematical level (not machine integer operations). -/
+def squarePrimes (m : ℕ) : Finset ℕ :=
+  m.primeFactors.filter (fun p => p ^ 2 ∣ m)
+
+def largeSimplePrimes (m y : ℕ) : Finset ℕ :=
+  m.primeFactors.filter (fun p => y < p ∧ ¬ p ^ 2 ∣ m)
+
+def largeSimpleGcd (m y : ℕ) : ℕ :=
+  (largeSimplePrimes m y).gcd (fun p => p - 1)
+
+def shapeFilter (m : ℕ) : Prop :=
+  ¬ 4 ∣ m ∧ (∀ p ∈ m.primeFactors, ¬ p ^ 3 ∣ m) ∧
+    (squarePrimes m).card ≤ 1
+
+def oddOrderCandidates (m y : ℕ) : Finset ℕ :=
+  if (squarePrimes m).Nonempty then
+    (squarePrimes m).filter (fun l => 3 ≤ l ∧
+      (largeSimpleGcd m y = 0 ∨ l ∣ largeSimpleGcd m y))
+  else if largeSimpleGcd m y = 0 then
+    (m.primeFactors.biUnion (fun p => (p - 1).primeFactors)).filter (fun l => 3 ≤ l)
+  else (largeSimpleGcd m y).primeFactors.filter (fun l => 3 ≤ l)
+
+theorem oddCandidatePassesShape {m y l : ℕ} (hc : OddMinimalCandidate m y l) :
+    shapeFilter m := by
+  refine ⟨hc.notFour, fun p hp => hc.noCube p (Nat.prime_of_mem_primeFactors hp), ?_⟩
+  have hsub : squarePrimes m ⊆ {l} := by
+    intro p hp
+    obtain ⟨hp, hs⟩ := Finset.mem_filter.mp hp
+    exact Finset.mem_singleton.mpr (hc.onlyWildSquare p (Nat.prime_of_mem_primeFactors hp) hs)
+  simpa using Finset.card_le_card hsub
+
+theorem oddCandidateDividesGcd {m y l : ℕ} (hc : OddMinimalCandidate m y l) :
+    l ∣ largeSimpleGcd m y := by
+  apply Finset.dvd_gcd_iff.mpr
+  intro p hp
+  obtain ⟨hp, hy, hs⟩ := Finset.mem_filter.mp hp
+  exact hc.largeTame p (Nat.prime_of_mem_primeFactors hp) (Nat.dvd_of_mem_primeFactors hp) hy hs
+
+/-- Completeness of the order list for genuine minimal obstruction costs.
+    The square branch, gcd branch, and union branch all retain the true order. -/
+theorem oddCandidateOrderListed {m y l : ℕ} (hm : m ≠ 0)
+    (hc : OddMinimalCandidate m y l) : l ∈ oddOrderCandidates m y := by
+  have hd := oddCandidateDividesGcd hc
+  unfold oddOrderCandidates
+  split_ifs with hs hg
+  · obtain ⟨p, hp⟩ := hs
+    have hpm := (Finset.mem_filter.mp hp).1
+    have he := hc.onlyWildSquare p (Nat.prime_of_mem_primeFactors hpm)
+      (Finset.mem_filter.mp hp).2
+    exact Finset.mem_filter.mpr ⟨he ▸ hp, hc.oddOrder, Or.inr hd⟩
+  · obtain ⟨p, hp, hpd⟩ | ⟨p, hp, hpd, hld⟩ := hc.orderSource
+    · have hmem : p ∈ squarePrimes m := by
+        apply Finset.mem_filter.mpr
+        exact ⟨Nat.mem_primeFactors.mpr
+          ⟨hp, dvd_trans (dvd_pow_self _ (by decide : 2 ≠ 0)) hpd, hm⟩, hpd⟩
+      exact False.elim (hs ⟨p,hmem⟩)
+    · have hmem : p ∈ m.primeFactors := Nat.mem_primeFactors.mpr ⟨hp,hpd,hm⟩
+      have hp1 : p - 1 ≠ 0 := (Nat.sub_pos_of_lt hp.one_lt).ne'
+      exact Finset.mem_filter.mpr ⟨Finset.mem_biUnion.mpr
+        ⟨p,hmem,Nat.mem_primeFactors.mpr ⟨hc.primeOrder,hld,hp1⟩⟩,hc.oddOrder⟩
+  · exact Finset.mem_filter.mpr
+      ⟨Nat.mem_primeFactors.mpr ⟨hc.primeOrder,hd,hg⟩,hc.oddOrder⟩
+
+/-- A finite interval checker deliberately exposes a Boolean pair checker
+    as input. Its soundness premise is still to be instantiated by an
+    executable certificate interpreter. The bounded quantifiers are decidable. -/
+def checkInterval (lo hi y : ℕ) (check : ℕ → ℕ → Bool) : Bool :=
+  decide (∀ m ∈ Finset.Icc lo hi, ∀ l ∈ oddOrderCandidates m y, check m l = true)
+
+theorem checkIntervalSound {lo hi y : ℕ} {check : ℕ → ℕ → Bool}
+    (h : checkInterval lo hi y check = true)
+    (m l : ℕ) (hm : lo ≤ m ∧ m ≤ hi) (hl : l ∈ oddOrderCandidates m y) :
+    check m l = true := by
+  have h' := of_decide_eq_true h
+  exact h' m (Finset.mem_Icc.mpr hm) l hl
+
+/-- Adjacent verified interval blocks compose; no gap is permitted. -/
+theorem checkAdjacentIntervals {lo mid hi y : ℕ} {check : ℕ → ℕ → Bool}
+    (h₁ : checkInterval lo mid y check = true)
+    (h₂ : checkInterval (mid+1) hi y check = true) :
+    checkInterval lo hi y check = true := by
+  unfold checkInterval
+  apply decide_eq_true
+  intro m hm l hl
+  obtain ⟨ha,hb⟩ := Finset.mem_Icc.mp hm
+  by_cases h : m ≤ mid
+  · exact checkIntervalSound h₁ m l ⟨ha,h⟩ hl
+  · exact checkIntervalSound h₂ m l ⟨by omega,hb⟩ hl
+
+/-- A checked list covers the odd branch without trusting the producer's
+    enumeration. No premise is asserted for the actual 100B dataset. -/
+theorem boundedGenerationFromListedChecks (B n y : ℕ) [NeZero n] (hn : n ≤ B)
+    (check : ℕ → ℕ → Bool) (hcheck : checkInterval 3 B y check = true)
+    (hsound : ∀ m l, 3 ≤ m → m ≤ B → l ∈ oddOrderCandidates m y →
+      check m l = true →
+      ¬ ∃ ψ : DirichletCharacter ℂ m, orderOf ψ = l ∧
+        ∀ u ∈ smallPrimeUnits m y, ψ u = 1)
+    (hquad : ∀ f (χ : DirichletCharacter ℂ f), f ≠ 0 → χ.IsPrimitive →
+      orderOf χ = 2 → ¬ obstructionCost f y χ ∣ n) :
+    ¬ generationFails n y := by
+  apply boundedGenerationFromRankChecks B n y hn hquad
+  intro m l hm hB hc
+  have hl := oddCandidateOrderListed (by omega : m ≠ 0) hc
+  exact hsound m l hm hB hl (checkIntervalSound hcheck m l ⟨hm,hB⟩ hl)
+
 #print axioms factorizationCertificate
 #print axioms scalarKernelFromSurj
 #print axioms tamePrimePowerCoordinate
@@ -312,4 +419,16 @@ theorem boundedGenerationFromRankChecks (B n y : ℕ) [NeZero n] (hn : n ≤ B)
 #print axioms eligibleUnitReduction
 #print axioms oddCostNoWitnessFromRank
 #print axioms boundedGenerationFromRankChecks
+#print axioms squarePrimes
+#print axioms largeSimplePrimes
+#print axioms largeSimpleGcd
+#print axioms shapeFilter
+#print axioms oddOrderCandidates
+#print axioms oddCandidatePassesShape
+#print axioms oddCandidateDividesGcd
+#print axioms oddCandidateOrderListed
+#print axioms checkInterval
+#print axioms checkIntervalSound
+#print axioms checkAdjacentIntervals
+#print axioms boundedGenerationFromListedChecks
 end FM06.Interpretation
