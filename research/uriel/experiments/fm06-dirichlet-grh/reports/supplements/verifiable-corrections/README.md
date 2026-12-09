@@ -1,5 +1,7 @@
 # Three Verifiable Corrections
 
+**Later Bach–Huelsbergen campaign:** [source-verified Paper I, W03–W05 and W04/W06](../../../bach-huelsbergen/README.md). Recorded all-order certification reaches 12.2 billion with 21 strict records; the 100-billion frontier is quadratic-only. The later archive preserves this v5 edition and documents its missing Reviewer 2 predecessor ZIP.
+
 **Current report · v5 · 19 pages**
 
 [PDF](Three-Verifiable-Corrections-v5.pdf) · [Editable TeX](Three-Verifiable-Corrections-v5.tex) · [Reproducibility ZIP](Three-Verifiable-Corrections-v5.zip) · [SHA-256 checksums](SHA256SUMS-v5)

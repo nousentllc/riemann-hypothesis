@@ -12,7 +12,7 @@ How can Dirichlet nonvanishing be used to obtain explicit bounds on witnesses ou
 
 [Zenodo archive (v7)](https://doi.org/10.5281/zenodo.24949703) · [alphaXiv archive (monograph v7)](https://www.alphaxiv.org/abs/2612.finite-proof-open-premise-dirichlet-grh-consequences)
 
-**Bach–Huelsbergen record table.** The complete sweep below one billion gives 19 strict records and a maximum of 127, first attained at 313,114,620. [Exact sweep and independent checks](records/subgroup-record-sweep/README.md)
+**Bach–Huelsbergen research campaign.** All-order record certification is recorded through **12.2 billion**, with **21 strict records** and maximum **139**. Quadratic-only coverage reaches **100 billion** at cutoff **139**, producing **11 pointwise candidates**; **87.78 billion** minimal-obstruction candidates remain across **88 shards**. Lean source candidates are **uncompiled**. [Campaign reports, reproducibility and lineage](bach-huelsbergen/README.md). No global 100-billion all-order closure is claimed; the exact Reviewer 2 ZIP remains a documented archive gap.
 
 ## What the study establishes
 

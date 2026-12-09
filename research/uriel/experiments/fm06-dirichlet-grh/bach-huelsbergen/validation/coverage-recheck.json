@@ -1,0 +1,108 @@
+{
+  "baseline_inclusive": 10000000000,
+  "target_inclusive": 100000000000,
+  "cutoff": 139,
+  "contiguous_all_order_frontier": 12200000000,
+  "certified_extension_moduli": 2220000000,
+  "coverage_gaps": [
+    [
+      12200000001,
+      99980000000
+    ]
+  ],
+  "remaining_minimal_moduli": 87780000000,
+  "full_target_complete": false,
+  "counts": {
+    "shape_excluded": 649657295,
+    "incompatible": 662316453,
+    "tested": 908026252,
+    "odd_obstructions": 0,
+    "ell_tests": 2151177366
+  },
+  "coverage_runs": [
+    {
+      "name": "harmonic-pilot",
+      "first": 10000000001,
+      "last": 10020000000,
+      "moduli": 20000000,
+      "blocks": 20,
+      "sha256": "daee4c3476af854451c5bf9913f218d460308c209415e13af939457c739fc554",
+      "shape_excluded": 5852726,
+      "incompatible": 5936969,
+      "tested": 8210305,
+      "odd_obstructions": 0,
+      "ell_tests": 19443376
+    },
+    {
+      "name": "odd139-block02",
+      "first": 10020000001,
+      "last": 10200000000,
+      "moduli": 180000000,
+      "blocks": 180,
+      "sha256": "9c13fba3f1f6e508c78b1a07259edcf25fd05a0b5486904286d219c69c608ba7",
+      "shape_excluded": 52674956,
+      "incompatible": 53454950,
+      "tested": 73870094,
+      "odd_obstructions": 0,
+      "ell_tests": 174921344
+    },
+    {
+      "name": "odd139-block03",
+      "first": 10200000001,
+      "last": 11200000000,
+      "moduli": 1000000000,
+      "blocks": 1000,
+      "sha256": "e3358d763a54665b73ffdce122c2bcccfdc8f67d6ef6103c35a8aabbe1a0a66f",
+      "shape_excluded": 292638396,
+      "incompatible": 297671518,
+      "tested": 409690086,
+      "odd_obstructions": 0,
+      "ell_tests": 970357814
+    },
+    {
+      "name": "odd139-block04",
+      "first": 11200000001,
+      "last": 12200000000,
+      "moduli": 1000000000,
+      "blocks": 1000,
+      "sha256": "b54ff08fc442f89d65b26b464d4763a0a3413f4fdc796f96282c7e74d41c24a5",
+      "shape_excluded": 292638376,
+      "incompatible": 298786963,
+      "tested": 408574661,
+      "odd_obstructions": 0,
+      "ell_tests": 968105862
+    },
+    {
+      "name": "odd139-high-end",
+      "first": 99980000001,
+      "last": 100000000000,
+      "moduli": 20000000,
+      "blocks": 20,
+      "sha256": "f4df6b23acf957528e23ccb6ca090ba446faf2d142c489767d66f4b1256fd743",
+      "shape_excluded": 5852841,
+      "incompatible": 6466053,
+      "tested": 7681106,
+      "odd_obstructions": 0,
+      "ell_tests": 18348970
+    }
+  ],
+  "quadratic_candidates_at_139": 9,
+  "quadratic_candidate_multiples": 11,
+  "quadratic_only_record_candidates": [
+    {
+      "n": 37764610555,
+      "G": 149
+    },
+    {
+      "n": 48194014340,
+      "G": 157
+    },
+    {
+      "n": 83441524724,
+      "G": 167
+    }
+  ],
+  "record_count_at_contiguous_frontier": 21,
+  "maximum_at_contiguous_frontier": 139,
+  "scope": "Cutoff-139 odd-prime-order minimal obstruction exclusion; quadratic enumeration and exact local endpoint checks. Baseline certificate is inherited; disjoint blocks beyond the prefix do not certify all ordinary moduli there."
+}

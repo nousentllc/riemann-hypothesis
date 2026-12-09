@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,geometry,xcolor,hyperref,microtype,array}
+\geometry{margin=1in}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\G}{G}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\U}{U}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathcal N}
+\newcommand{\cut}{127}
+\title{Minimal Obstruction Moduli for Small Generating Sets\\\large FM-06 W03--W05: inverse character search, extended records, and a conditional random-generation audit}
+\author{Justin Candler with Uriel (AI-assisted research)\\Nous Enterprises LLC}
+\date{8 December 2026 (America/Detroit)\\Research checkpoint; not submitted for publication}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bach and Huelsbergen's generating threshold $G(n)$ is the least prime cutoff sufficient to generate the unit group modulo $n$. We develop an inverse formulation of the classical character obstruction: a primitive prime-order character of conductor $f$ has a minimal obstructing modulus equal to $f$ multiplied by precisely those small nonresidue primes that must be excluded from the generating set. The formula converts a finite record search into a union of divisibility families. Using a residue-wheel quadratic search and a separate odd-order exclusion computation, we extend the previously source-verified nineteen-record table. \input{extension-abstract.tex} In addition, an exact conditional random-generation model evaluated on a stratified sample of 12,997 moduli over the original domain overpredicts the mean generating threshold and the number of extreme thresholds. These are finite computations and a model diagnostic, not a proof of the conjectured asymptotics. All code, coverage receipts and pointwise checks are supplied; historical priority and independent specialist review remain open.
+\end{abstract}
+
+\section{Scope and scientific positioning}
+For $n\ge3$, write $U_n=(\Z/n\Z)^\times$ and define
+\[
+H_y(n)=\langle p\bmod n:p\text{ prime},\ p\le y,\ p\nmid n\rangle,
+\qquad G(n)=\min\{y:H_y(n)=U_n\}.
+\]
+The cutoff is integral and the threshold is a prime. Every coprime integer at most $y$ is a product of eligible primes at most $y$; thus using all such integers gives the same group. A strict record is a modulus $r$ for which $G(r)>G(n)$ for every $3\le n<r$. Neither a large value nor a repeated attainment establishes record status.
+
+The source-verified predecessor study compared the actual journal Table~1 (Bach--Huelsbergen, p.~77) with the author's 2023 errata (p.~5), confirmed the ancillary definitions on p.~78, and established nineteen strict records through $10^9$. The original sweep over $3\le n<10^9$ was reproduced with matching block digests; an independently implemented envelope verifier checked the entire range. The endpoint $G(10^9)=11$ was separately checked. This campaign preserves that baseline rather than repeating its full exact-threshold computation. The predecessor evidence is identified in \texttt{inputs/} and its source package hash is recorded. The original copyrighted article is cited rather than redistributed.
+
+The question here is whether an inverse character search can locate rare extremal thresholds without computing all intermediate values, and whether the actual finite distribution supports the original random-generation mechanism. W03 develops and tests the inverse reduction; W04 searches an extended range with explicit exclusion of odd-order obstructions; W05 measures the original distribution and audits the conditional random model. W06 (Lean formalization) is not executed.
+
+\section{Relation to the literature}
+The starting point is not a new characterization of generating sets. Bach and Huelsbergen \cite{BH} already used finite abelian group ranks (p.~71) and prime-order characters with rank matrices (pp.~75--77); their discussion of the probabilistic approximation acknowledges arithmetic nonuniformity (p.~80). Their proposed extremal scale is $\log n\log\log n/\log2$; their average scale is $\log\log N\log\log\log N$. Their computation used a CM-5 and about 54 hours (p.~77). Bach's 2023 errata explicitly credits Finch \cite{errata,finch}. It is the classification of pointwise thresholds as strict records, not the printed pointwise values, that the predecessor study corrects.
+
+Burthe \cite{burthe} gives the characterization of $G(n)$ via the maximum of least character nonresidues (Proposition 2.1). Norton \cite{norton} uses the connection in sharper unconditional bounds; these results are not finite exact record certificates. The explicit conditional estimates of Bach \cite{bach90} and Lamzouri, Li and Soundararajan \cite{LLS,LLSc} address universal bounds with explicit constants rather than the inverse minimal-modulus problem. Our finite search uses neither GRH nor a presumed analytic bound. Burthe's companion paper on the average least compositeness witness \cite{burtheavg} must not be identified with the average generating threshold.
+
+Pollack \cite{pollack12} treats means of least quadratic nonresidues and, conditionally on GRH, a mean of the generating threshold for prime moduli. Martin and Pollack \cite{MP} study the mean of the least nonresidue over nonprincipal characters. Their averages do not interchange with a maximum over characters at fixed modulus. Pollack's result on numerous small prime nonresidues \cite{pollack17} is directly relevant to the cost of suppressing successive character witnesses, but does not by itself enumerate the minimum conductor-product modulus. These analytical advances should guide a future large-scale search.
+
+The extremal discriminants appearing in the new record locations have prior numerical history. OEIS A241482 and A306218 \cite{OEISp,OEISn} catalogue positive and negative fundamental discriminants with delayed quadratic nonresidues; the two new record locations occur in the latter (2019 data). Finch's generating-threshold sequence A232928 and related sequence A285512 are relevant numerical baselines \cite{OEISg,OEISg2}. The integers are not claimed to have been discovered here. The contribution is verification of the full unit-group thresholds and the strict-record property, not simply a quadratic nonresidue table.
+
+Recent work on short products of small primes provides a distinct motivation. Pilatte's 2026 journal article \cite{pilatte} proves correctness of modified quantum factoring and discrete logarithm algorithms using analytic generation results. Klurman, Shparlinski and Ter\"av\"ainen's September 2026 preprint \cite{KST} constructs polylogarithmically small sets of primes whose Boolean products cover unit groups for almost all moduli. Hughes's October 2026 preprint \cite{hughes} reports the first-order optimal cardinality $(1/\log2+o(1))\log Q$ for such covering sets. Boolean products are a stronger representation requirement than unrestricted subgroup generation, and an almost-all assertion is not an exhaustive finite record search. The use of exceptional primitive characters and their multiples is methodologically related. These papers do not supply the present record certification, and their reported theorems have not been independently reproduced here. The literature audit is targeted, not exhaustive; no historical firstness is asserted for the conductor-product identity or the extended table.
+
+\section{W03: minimal obstruction moduli}
+For a primitive nonprincipal Dirichlet character $\chi$ of prime order $\ell$, let $f_\chi$ be its conductor and define
+\[
+\N_y(\chi)=f_\chi\prod_{\substack{p\le y\\\chi(p)\notin\{0,1\}}}p.
+\]
+All factors in the product are prime and coprime to $f_\chi$. The product is an explicit arithmetic cost for excluding the primes that would otherwise invalidate the obstruction.
+\begin{proposition}[Inverse obstruction identity]
+For every $y\ge2$,
+\[
+\{n\ge3:G(n)>y\}=
+\bigcup_{\substack{\chi\ \mathrm{primitive,\ nonprincipal}\\\mathrm{ord}(\chi)\ \mathrm{prime}}}
+\{n\ge3:\N_y(\chi)\mid n\}.
+\]
+Consequently, for a finite cap $B$, the smallest obstructed modulus at most $B$ is the minimum of $\N_y(\chi)$ among the characters with $\N_y(\chi)\le B$, with empty minimum interpreted as infinity.
+\end{proposition}
+\begin{proof}
+If $H_y(n)$ is proper, the nontrivial finite abelian quotient $U_n/H_y(n)$ has a quotient of prime order $\ell$. Composing with the quotient map gives a nonprincipal character of order $\ell$ trivial on the eligible primes. Its unique inducing primitive character $\chi$ has conductor dividing $n$; reduction of unit groups onto the conductor is surjective, so its order remains $\ell$. Every prime $p\le y$ with $\chi(p)\notin\{0,1\}$ must divide $n$, since otherwise it is an eligible generator on which the induced character is nontrivial. These primes are coprime to the conductor, so $\N_y(\chi)\mid n$. Conversely, if $\N_y(\chi)\mid n$, the induced character modulo $n$ is nonprincipal and every eligible prime has character value one: primes with zero character value divide the conductor, and all other nontrivial nonzero character values have been excluded by the product. Hence $H_y(n)$ lies in a proper kernel. Finally, a nonprincipal primitive character has conductor at least three, so every minimal modulus lies in the specified domain.
+\end{proof}
+The identity recovers the full exceptional set as a union of multiples, not merely its minimum. For a finite cap one need not generate the full threshold array. A fixed threshold $y$ suffices to exclude all new records above $y$; the precise values at the surviving moduli can then be checked separately. This is a reformulation of established character theory. The claim here is its constructive use and tested finite consequences, not ownership of the underlying character criterion.
+
+\subsection{Quadratic specialization}
+Primitive order-two characters are parametrized by signed fundamental discriminants $D\ne1$. With the Kronecker symbol, the minimal modulus is
+\[
+\N_y(D)=|D|\prod_{p\le y:(D/p)=-1}p.
+\]
+A fundamental-discriminant-only search would miss records for which the product is larger than one. For example, the previously known record $70$ has $D=-35$ and the prime $2$ is suppressed. The conductor product explains precisely why additional divisors can delay generation. The set of eligible small primes for an induced character is a function of the actual modulus, not only of the primitive conductor.
+
+\subsection{Odd-prime-order specialization}
+\begin{lemma}[Possible minimal shapes]
+For a primitive character of odd prime order $\ell$, its conductor has no factor two. The conductor is a product of distinct primes $p\equiv1\pmod\ell$, possibly multiplied by $\ell^2$. Thus a minimal obstruction modulus has no factor four, has at most one squared odd prime, and has no higher prime powers. All primes exceeding $y$ dividing the minimal modulus must occur in the conductor.
+\end{lemma}
+\begin{proof}
+The unit group at a power of two is a 2-group. For an odd prime $p$, reduction from $U_{p^a}$ to $U_p$ has $p$-power kernel; if $p\ne\ell$, an order-$\ell$ character factors through $U_p$, and nontriviality requires $\ell\mid p-1$. If $p=\ell$, cyclicity of $U_{\ell^a}$ implies that a nontrivial order-$\ell$ character has conductor exactly $\ell^2$. Chinese remaindering gives the conductor statement. The suppression product is squarefree and coprime to the conductor, with all its prime factors at most $y$.
+\end{proof}
+For a squarefree candidate minimal modulus, all factors $p>y$ impose the congruence $\ell\mid p-1$. Thus their gcd yields the only possible orders. If no such factors occur, the union of odd prime factors of the local orders is used. A squared factor $p^2$ forces $\ell=p$. These tests are exclusions of potential \emph{minimal} moduli; we do not claim a skipped general modulus has no odd-order character. The union-of-multiples identity supplies the needed global inference.
+
+\section{W04: extended search and computational verification}
+\subsection{Quadratic search}
+The C++ implementation enumerates both signs of fundamental discriminants, subject to the bound on the conductor product. It uses a wheel of modulus
+\[
+W=16\cdot3\cdot5\cdot7\cdot11\cdot13\cdot17\cdot19=77{,}597{,}520.
+\]
+For each sign and residue class it determines the product of suppressed wheel primes. Only $f\le B/c$ need be visited, where $c$ is that product. Further prime-symbol tests multiply the cost until the budget is exceeded. The fundamental-discriminant conditions are checked exactly: an odd $D\equiv1\pmod4$ is squarefree, or $D=4d$ with squarefree $d\equiv2,3\pmod4$. Positive $D=1$ is omitted. Legendre lookup tables and the Kronecker rule at two implement the symbol evaluations. No floating-point arithmetic enters candidate acceptance.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Cap $B$ & $y$ & Progression values & Primitive survivors\\
+\midrule
+$10^9$ &97&21,628,593&75\\
+$10^{10}$&127&216,293,935&9\\
+$10^{11}$&127&2,162,926,793&144\\
+\bottomrule
+\end{tabular}
+\end{center}
+These counts refer to signed progression candidates admitted by the wheel budget, not distinct moduli with large $G$. All 144 survivors of the larger search were independently checked using exact Kronecker symbols and factorization; the smaller-cap candidate list matches its restriction. A brute signed-discriminant pilot at $B=20{,}000,y=19$ matches all 284 surviving characters. The predecessor extreme tail ($G\ge101$) is reconstructed exactly from the $y=97$ search: 75 characters generate 190 multiples, each with one obstructing quadratic character and the correct threshold. This is an independent test of the inverse enumeration against the archived full-range result.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Cutoff $y$ & Least quadratic obstruction $n\le10^{11}$ & Signed $D$\\
+\midrule
+127&2,710,139,064&$-2{,}710{,}139{,}064$\\
+131&3,356,929,784&$-3{,}356{,}929{,}784$\\
+137&3,356,929,784&$-3{,}356{,}929{,}784$\\
+139&37,764,610,555&$-91{,}439{,}735$\\
+149&48,194,014,340&$-48{,}194{,}014{,}340$\\
+151&48,194,014,340&$-48{,}194{,}014{,}340$\\
+157&83,441,524,724&$-83{,}441{,}524{,}724$\\
+163&83,441,524,724&$-83{,}441{,}524{,}724$\\
+167&none&---\\
+\bottomrule
+\end{tabular}
+\end{center}
+The nine survivors through $10^{10}$ generate fourteen distinct moduli. Every one was checked by two exact local calculations: prime-order rank and full cyclic-coordinate Hermite normal form (HNF). At the last prime the lattice index drops from two to one. The complete list is in \texttt{extended-quadratic-tail.csv}. The three later minima have exact pointwise thresholds 149, 157 and 167, respectively. At $37{,}764{,}610{,}555$, the conductor $91{,}439{,}735$ is multiplied by $7\cdot59$. The larger search yields 432 distinct moduli with quadratic threshold above 127. None of the later minima is claimed to be an all-order record beyond the certified range.
+
+\subsection{Odd-order exclusion and exact local rank}
+The independent integer verifier uses the lemma's shape and congruence reductions, and tests every remaining possible order by rank. For a tame local component $p\equiv1\pmod\ell$, use $a^{(p-1)/\ell}\bmod p$. When a discrete-log coordinate is needed, the first nonidentity value generates the group of order $\ell$, and its logarithm is computed by exact search or baby-step/giant-step. For a wild factor $\ell^2$, use $(a^{\ell-1}-1)/\ell\bmod\ell$, evaluated modulo $\ell^2$. These nonzero homomorphisms give coordinates on $U_n/U_n^\ell$ over $\F_\ell$; full rank is equivalent to the absence of a nontrivial order-$\ell$ character trivial on the eligible primes. Testing all coordinates, including ones that may not belong to a primitive character of the selected conductor, is conservative.
+
+The 32-bit implementation covers the first extended interval. A separate 64-bit implementation extends coverage, using a compressed smallest-prime-factor table (residues coprime to 30) and segmented factorization of larger odd moduli. Large-modulus powering uses Montgomery arithmetic checked against 100,000 deterministic direct 128-bit arithmetic cases. The two implementations reproduce the same small-domain pilot counts. A separate factorization control over 2,048 deterministic pseudorandom moduli and 14 boundary cases throughout the full 64-bit run domain agrees with independent SymPy factorization in all 2,062 cases. The positive-control version at cutoff seven detects 619 candidate obstruction moduli: the union of their multiples matches exactly the 1,378 moduli with an odd-order obstruction in a direct rank computation on $3\le n\le20{,}000$. This tests actual positive detections and the completeness of the minimal-shape reductions. Every main-run block records its inclusive bounds, disjoint disposition counts, order tests and failures.
+
+\input{extension-results.tex}
+
+\section{W05: the distribution and the conditional random model}
+\subsection{Exact original population}
+The previously reproduced histogram, with the separately verified endpoint $G(10^9)=11$, gives the exact distribution over 999,999,998 moduli. The mean is 13.032222082 (confirming the reported 13.032 to its stated precision); the population variance is 67.39783033 and standard deviation 8.20961816. The median is 11; the 90th, 99th, 99.9th and 99.99th percentile thresholds are 23, 41, 53 and 67, respectively. These are descriptive population summaries, not sample estimates.
+
+All nineteen original strict records and all 190 moduli with $G(n)\ge101$ were checked in the new character census. The new prime-order rank calculation reproduces the thresholds; the original independently computed full lattice index before the final prime is two for every member of these sets. Exact enumeration of fundamental characters dividing the modulus finds one nontrivial quadratic character trivial on all earlier eligible primes and nontrivial at the final prime. The nineteen records involve seventeen distinct primitive discriminants and nine suppressed-prime products greater than one. Among the 190 extreme-tail moduli, 100 require suppression relative to the primitive conductor, with 75 distinct conductors (signed discriminants counted separately). Quadratic dominance is thus a verified finite phenomenon, not an assumption used to exclude odd-order failures.
+
+\subsection{A conditional null without fitted parameters}
+Let $r_\ell(n)=\dim_{\F_\ell}U_n/U_n^\ell$. Condition on the actual factorization and on the ordered eligible prime labels $p_j(n)$. Under the null each such prime is represented by an independent uniform element of $U_n$; the labels retain their actual numerical sizes. Independence of Sylow projections follows from the product decomposition of the uniform measure, not from any assertion of independence of actual prime residues. The exact conditional rank probability after $k$ draws is
+\[
+F_n(k)=\prod_{\ell\mid |U_n|}\left[\prod_{i=0}^{r_\ell(n)-1}(1-\ell^{i-k})\right],
+\]
+with value zero when any $k<r_\ell(n)$. This follows by counting full-rank random matrices over the respective finite fields. The expected threshold is
+\[
+\mathbb E_0[G\mid n]=p_1(n)+\sum_{k\ge1}(p_{k+1}(n)-p_k(n))(1-F_n(k)).
+\]
+The code uses 80 eligible primes, evaluates survival probabilities with \texttt{log1p} and \texttt{expm1}, and records the first and second moments. This is numerical evaluation of an exact probability formula, not interval-certified probability arithmetic. The omitted series is negligible here: for $k\ge\max r_\ell$, a union bound gives $1-F_n(k)\le C_n 2^{-k}$ with $C_n=\sum_{\ell,i}\ell^i\le30\cdot10^9$ on this range. The elementary prime bound $p_j<j^2$ for $j\ge6$ and at most 30 excluded prime labels bounds the remainder after 80 by a convergent geometric-polynomial tail, below $10^{-8}$. This also makes truncation negligible compared with sampling uncertainty. No Monte Carlo assumption is needed for the conditional expectation.
+
+\subsection{Design and results}
+The sample is the census of $3\le n\le999$ and 2,000 uniformly drawn distinct moduli in each of six subsequent decades up to $10^9-1$, totaling 12,997. The deterministic seed is 202612090305; sampling is frozen before computing outcomes in the script. The sample is not externally preregistered. The estimate weights each stratum by its population share; standard errors use the finite-population correction within each stratum. The endpoint excluded from the sample design is included in the exact histogram. The observed threshold and null expectation are paired at the same modulus, and the residual is observed minus conditional mean.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Modulus range & Sample & Mean observed & Mean null & Residual\\
+\midrule
+$3$--$999$ &997&7.595&9.980&$-2.385$\\
+$10^3$--$10^4-1$ &2,000&9.302&11.320&$-2.018$\\
+$10^4$--$10^5-1$ &2,000&10.461&12.110&$-1.649$\\
+$10^5$--$10^6-1$ &2,000&11.552&13.017&$-1.465$\\
+$10^6$--$10^7-1$ &2,000&12.375&13.627&$-1.252$\\
+$10^7$--$10^8-1$ &2,000&12.823&13.944&$-1.121$\\
+$10^8$--$10^9-1$ &2,000&12.938&14.131&$-1.193$\\
+\midrule
+Weighted &12,997&12.921&14.109&$-1.188$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The weighted paired residual is $-1.18757$ (SE $0.09961$; normal-approximation design interval $[-1.38280,-0.99234]$). The full population's observed mean is 13.03222; the sample-based null mean is 14.10860 (SE 0.14252). These are two distinct comparisons, not independent replications. The null predicts about 3,633 moduli with $G\ge101$ (design SE 262 for its estimated expectation); the exact count is 190. The roughly 19-fold ratio concerns the model expectation versus observed count. No independence across moduli is assumed or asserted; in particular the design SE is not a stochastic-model prediction interval or a p-value for the observed extreme count.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Last primary component & Weighted observed & Conditional null\\
+\midrule
+Strictly quadratic &84.46\%&83.40\%\\
+Strictly odd-order &5.62\%&5.10\%\\
+Tie &9.92\%&11.51\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+The model reproduces broad quadratic dominance reasonably well but overpredicts generating thresholds, especially rare extremes. This is compatible with the original authors' caveats about replacing actual prime residues with independent samples. It does not isolate the mechanism causing the discrepancy: sampling without replacement, residue constraints, dependencies among characters and other arithmetic effects are not controlled here. The three hypotheses are therefore separated: quadratic bottlenecks are a strong finite observation; suppression is an exact mechanism at individual moduli; odd-order components matter for ordinary thresholds but are excluded at the stated high cutoff only within the verified range. None proves or disproves the asymptotic conjectures.
+
+\section{Adjudication, limitations and continuation}
+The inverse identity is a short mathematical deduction with a precise finite test. The record extension is computational, depending on the stated reductions, integer implementations, complete coverage and independent pointwise checks; it is not a Lean theorem. Our literature comparison identifies related character formulations and recent generation work but cannot establish historical uniqueness. The more recent Boolean-generation papers also address different targets. The current 64-bit search is intentionally bounded at $10^{10}$; a compressed or segmented approach to the odd-order exclusion through $10^{11}$ is the next genuine gate. The quadratic-only cap at $10^{11}$ must not be promoted to a global record certificate. The statistical study is finite, model-based and stratified; it is not a causal or asymptotic claim. External specialist review and outside-team reproduction are outstanding. No contact, publication, Git changes or submissions have been made in this campaign.
+
+The immediate deliverable for Bach is the source-verified correction plus this focused companion: the new verified record locations, all repeated high-threshold attainments in the completed range, the inverse-search method and the quantified null-model discrepancy. Further work should include a rigorous independent reimplementation of the odd-order coverage, stronger rare-event diagnostics and a formalized certificate of the obstruction identity. Additional experiments should serve these gates, rather than merely increase manuscript length.
+
+\paragraph{Human--AI disclosure.} Justin Candler directs the research and provided the original journal article and errata. Uriel (ChatGPT) assisted in the literature search, derivations, algorithm design, coding, execution, numerical checks and drafting. The current computations are identified by source, commands and receipts; the earlier human--AI project evidence is separately attributed in its own package. No outside human specialist has endorsed these results. The author retains responsibility for scientific claims and release decisions.
+
+\begin{thebibliography}{99}
+\bibitem{BH} E. Bach and L. Huelsbergen, Statistical evidence for small generating sets, \emph{Math. Comp.} 61 (1993), 69--82. \href{https://doi.org/10.1090/S0025-5718-1993-1195432-5}{doi:10.1090/S0025-5718-1993-1195432-5}.
+\bibitem{errata} E. Bach, \emph{Errata and Addenda to Published Papers}, 20 February 2023, p.~5. \url{https://pages.cs.wisc.edu/~bach/errata.pdf}.
+\bibitem{finch} S. Finch, Least quadratic nonresidues (2013), numerical notes and OEIS contributions; see Bach's acknowledgment in \cite{errata} and \cite{OEISg}.
+\bibitem{bach90} E. Bach, Explicit bounds for primality testing and related problems, \emph{Math. Comp.} 55 (1990), 355--380.
+\bibitem{burthe} R. J. Burthe, Jr., Upper bounds for least witnesses and generating sets, \emph{Acta Arith.} 80 (1997), 311--326. \href{https://doi.org/10.4064/aa-80-4-311-326}{doi:10.4064/aa-80-4-311-326}.
+\bibitem{burtheavg} R. J. Burthe, Jr., The average least witness is 2, \emph{Acta Arith.} 80 (1997), 327--341. \href{https://doi.org/10.4064/aa-80-4-327-341}{doi:10.4064/aa-80-4-327-341}.
+\bibitem{norton} K. Norton, A character-sum estimate and applications, \emph{Acta Arith.} 85 (1998), 51--78. \href{https://doi.org/10.4064/aa-85-1-51-78}{doi:10.4064/aa-85-1-51-78}.
+\bibitem{pollack12} P. Pollack, The average least quadratic nonresidue modulo $m$ and other variations on a theme of Erd\H{o}s, \emph{J. Number Theory} 132 (2012), 1185--1202. \href{https://doi.org/10.1016/j.jnt.2011.12.015}{doi:10.1016/j.jnt.2011.12.015}.
+\bibitem{MP} G. Martin and P. Pollack, The average least character non-residue and further variations on a theme of Erd\H{o}s, \emph{J. Lond. Math. Soc.} 87 (2013), 22--42. \href{https://doi.org/10.1112/jlms/jds036}{doi:10.1112/jlms/jds036}.
+\bibitem{LLS} Y. Lamzouri, X. Li and K. Soundararajan, Conditional bounds for the least quadratic non-residue and related problems, \emph{Math. Comp.} 84 (2015), 2391--2412. \href{https://doi.org/10.1090/S0025-5718-2015-02925-1}{doi:10.1090/S0025-5718-2015-02925-1}.
+\bibitem{LLSc} Y. Lamzouri, X. Li and K. Soundararajan, Corrigendum to ``Conditional bounds for the least quadratic non-residue and related problems'', \href{https://doi.org/10.1090/mcom/3261}{doi:10.1090/mcom/3261}.
+\bibitem{pollack17} P. Pollack, Bounds for the first several prime character nonresidues, \emph{Proc. Amer. Math. Soc.} 145 (2017), 2815--2826. \href{https://doi.org/10.1090/proc/13432}{doi:10.1090/proc/13432}.
+\bibitem{OEISp} OEIS A241482, positive fundamental discriminants, \url{https://oeis.org/A241482}.
+\bibitem{OEISn} OEIS A306218, negative fundamental discriminants (absolute values), \url{https://oeis.org/A306218}.
+\bibitem{OEISg} OEIS A232928, small generating sets, \url{https://oeis.org/A232928}.
+\bibitem{OEISg2} OEIS A285512, generating thresholds, \url{https://oeis.org/A285512}.
+\bibitem{pilatte} C. Pilatte, Unconditional correctness of recent quantum algorithms for factoring and computing discrete logarithms, \emph{Forum Math. Pi} 14 (2026), e5. \href{https://doi.org/10.1017/fmp.2025.10023}{doi:10.1017/fmp.2025.10023}.
+\bibitem{KST} O. Klurman, I. E. Shparlinski and J. Ter\"av\"ainen, On the generation of multiplicative groups by small primes, preprint, 21 September 2026. \url{https://arxiv.org/abs/2609.25393}.
+\bibitem{hughes} S. D. Hughes, Few small primes suffice to cover unit groups, preprint, 3 October 2026. \url{https://arxiv.org/abs/2610.04678}.
+\end{thebibliography}
+\end{document}

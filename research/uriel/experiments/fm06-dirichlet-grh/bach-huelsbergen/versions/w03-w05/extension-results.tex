@@ -1,0 +1,13 @@
+\begin{center}\small\begin{tabular}{lrrr}\toprule
+Run & Shape excluded & Order incompatible & Rank tested\\\midrule
+32-bit & 689,727,602 & 667,955,388 & 999,246,794\\
+64-bit & 1,944,016,913 & 1,983,427,470 & 2,715,625,833\\
+Combined & 2,633,744,515 & 2,651,382,858 & 3,714,872,627\\
+\bottomrule\end{tabular}\end{center}
+The two successful runs cover exactly 9,000,000,000 consecutive moduli, from $10^9+1$ through $10^{10}$, with 8,731,162,577 order tests and zero failures. Their block receipts were sorted, checked for gaps and overlaps, and independently summed. The predecessor gives $G(n)\le127$ through $10^9$. Hence no odd-order minimal obstruction at cutoff 127 occurs anywhere in $3\le n\le10^{10}$. By the inverse identity every modulus in that domain having $G>127$ must arise from the nine quadratic candidates. All fourteen distinct multiples have been evaluated exactly. The two new record endpoints are therefore global strict records in the stated domain, not merely local discriminant examples.
+\begin{center}\begin{tabular}{rrr}\toprule
+Record modulus & $G(n)$ & Preceding index\\\midrule
+313,114,620&127&2\\
+2,710,139,064&131&2\\
+3,356,929,784&139&2\\\bottomrule\end{tabular}\end{center}
+The complete strict-record count through $10^{10}$ is 21, and the maximum is 139. The last value is also attained at $5{,}526{,}454{,}902$ and $6{,}713{,}859{,}568$; these are not strict records. The complete 21-row list and ancillary normalizations are supplied as CSV. The larger quadratic frontier does not exclude higher-order obstructions above $10^{10}$.

@@ -12,7 +12,7 @@ Justin Candler · Nous Enterprises · v8 · 7 December 2026 · 187 pages
 
 The manuscript develops the finite certification argument, the two Dirichlet-nonvanishing consequences, the exact Miller reference and the independent replay experiments. The manuscript records both checker verdicts for the combined Bach, Miller and primality replay. Formal Result 16.1 identifies the three Lean declarations. The final solution uses only the three standard Lean axioms; source-built con-ron checked it in verified comparison mode against the separate Mathlib challenge. The related-work discussion distinguishes the unit-subgroup bound, the Miller witness domain and conservative versus exact integer cutoffs. [Replay evidence](../records/shorter-provider-replay/README.md)
 
-**Bach–Huelsbergen record table.** The complete sweep below one billion gives 19 strict records and a maximum of 127, first attained at 313,114,620. [Exact sweep and independent checks](../records/subgroup-record-sweep/README.md)
+**Bach–Huelsbergen campaign.** [Dedicated research directory](../bach-huelsbergen/README.md): source-verified Paper I, W03–W05 and W04/W06 reports, sources, receipts, exact shard plan and uncompiled Lean candidates. Recorded all-order certification: **12.2 billion / 21 strict records**. Quadratic-only frontier: **100 billion / 11 pointwise candidates at cutoff 139**. **87.78 billion** minimal-obstruction candidates remain; no global 100-billion closure. The exact Reviewer 2 ZIP is still unavailable and is not represented as verified.
 
 ## Companion studies
 

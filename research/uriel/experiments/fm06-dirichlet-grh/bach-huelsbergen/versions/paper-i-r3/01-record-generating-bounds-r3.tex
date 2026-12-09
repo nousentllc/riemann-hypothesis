@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,tabularx,longtable,graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0.18em}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}\newcommand{\N}{\mathbb N}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Nous Enterprises LLC}\rhead{\small Specialist draft}\cfoot{\thepage}
+\hypersetup{pdfauthor={Justin Candler}}
+
+\title{A Correction to Bach and Huelsbergen's Record Generating Bounds}
+\author{Justin Candler\\\small Independent researcher, Nous Enterprises LLC}
+\date{8 December 2026 --- source-verified referee-response revision}
+\begin{document}\maketitle
+\begin{abstract}
+We reconstruct the strict records of the least generating-prime cutoff $G(n)$ for $(\Z/n\Z)^\times$ over $3\le n\le10^9$. There are 19 records, ending at $G(47{,}973{,}864)=103$ and $G(313{,}114{,}620)=127$. Direct inspection of Bach--Huelsbergen's 1993 Table~1 and Bach's 2023 errata establishes that the original list contains ten nonrecords and omits six strict records, while the errata retains four nonrecords and omits four. All printed pointwise thresholds and all 84 printed ancillary entries are reproduced. An independently implemented fixed-envelope verifier covers $3\le n<10^9$ with 628,964,789 direct tests and proved reductions, with no failures; a separate exact subgroup-index calculation gives $G(10^9)=11$. All 19 record endpoints are verified on both sides. We supply a complete replacement table using the original definitions of the ancillary columns, explain the shared quadratic-character obstruction at the three attainments of 127, and update the mean normalized record ratio from 1.187062 to 1.266508. The finite calculations are unconditional.
+\end{abstract}
+\noindent\textbf{Keywords:} multiplicative groups; small generators; strict records; Kronecker characters; exact computation
+
+\section{Problem, context and scope}
+For $n\ge3$ put $U_n=(\Z/n\Z)^\times$ and
+\[
+H_n(y)=\langle p\bmod n:p\text{ prime},\ p\le y,\ p\nmid n\rangle,\qquad
+G(n)=\min\{y\in\N:H_n(y)=U_n\}.
+\]
+The minimum is prime: the subgroup changes only when an eligible prime is admitted. The group is nontrivial for $n\ge3$; every unit representative factors into eligible primes, so the minimum exists and is less than $n$. We use the inclusive prime cutoff, as explicitly defined by Bach and Huelsbergen on p.~69 \citep{bh1993}. Their Table~1 and Section~7 on p.~77 specify $n\le10^9$. Our archived sweep covers $3\le n<10^9$; the remaining endpoint is checked separately below. A \emph{strict record} is a modulus $n$ such that $G(n)>\max_{3\le m<n}G(m)$, with the first modulus included by convention. Equality is a tie, not a record.
+
+Bach and Huelsbergen \citep{bh1993} investigated the size of small generating sets, in particular the conjectured scale $(\log 2)^{-1}\log n\log\log n$, and tabulated extreme values. Their Section~7 (pp.~77--78) defines the rows of Table~1 by strict improvement over every earlier value of $G(n)$; the comparison in this study uses that definition. Bach's 2023 errata explicitly corrects Table~1 and credits Steven Finch \citep{bacherrata}. We inspected the supplied 14-page journal scan (printed pp.~69--82) and the six-page errata. All 23 original and all 19 errata $(n,G(n))$ pairs agree exactly with the frozen archival transcriptions \citep{parent}. We also transcribed all ancillary cells directly from the printed tables, checked them against the PDF text layers, and evaluated the definitions on p.~78 with directed-integer rounding. Our question is whether the tabulated values are correct and whether the corresponding moduli are strict records. The revised statistics address the table and its immediate numerical interpretation, not the truth of the asymptotic conjectures.
+
+The question is closely related to least character nonresidues and witness bounds. If $a\le y$ is coprime to $n$, its prime factors are eligible, so its class lies in $H_n(y)$. Consequently a bound for a coprime witness outside every proper subgroup is equivalent to a bound for $G(n)$. Bach's Theorem~2 allows nonunit witnesses; the coprime domain relevant here corresponds to his Theorem~3 \citep{bach1990}. Burthe studies the same generating function and least witnesses \citep{burthe}; Lamzouri, Li and Soundararajan give explicit GRH-conditional bounds for primes outside proper subgroups \citep{lls}. Mean-value results for least nonresidues and for the prime-modulus generating threshold \citep{pollack,martin} answer different distributional questions from an exact finite record census. Finch's OEIS A232928 records this generating-threshold function \citep{oeisG}. The computation below is unconditional finite group arithmetic. It neither proves a uniform analytic coefficient nor estimates an asymptotic extreme-value law.
+
+\section{Exact generation by prime-order quotients}
+Bach and Huelsbergen already use prime-order character evaluation and rank to compute $G(n)$ in Sections~2 and~6 (pp.~71 and 75--76). The following standard criterion is recalled to specify the mathematical basis of our separate fixed-envelope verification and its reductions.
+\begin{lemma}\label{lem:rank}
+Let $A$ be a finite abelian group and $S\subseteq A$. The subgroup generated by $S$ equals $A$ if and only if, for every prime $\ell\mid |A|$, the image of $S$ spans $A/A^\ell$ as an $\F_\ell$-vector space.
+\end{lemma}
+\begin{proof}
+The forward direction is immediate. If $H=\langle S\rangle$ is proper, $A/H$ is a nontrivial finite abelian group. It admits a quotient of prime order $\ell$. The induced surjection $A\to\Z/\ell\Z$ kills $H$ and every $\ell$-th power. Its nonzero induced linear functional on $A/A^\ell$ vanishes on $S$, preventing full span. This proves the converse.
+\end{proof}
+
+Equivalently, for a nonprincipal character $\chi$ of prime order on $U_n$, let $r_n(\chi)$ be the first prime unit on which $\chi$ is not one. Character separation of proper subgroups, as in the proof, gives
+\[
+ G(n)=\max_{\substack{\chi\ne1\\\operatorname{ord}(\chi)\text{ prime}}}r_n(\chi).
+\]
+This expresses a record threshold as the latest surviving obstruction rather than a primitive-root search. A quadratic character establishes one lower bound; another character might persist longer, so an upper certificate must establish generation in the entire group.
+
+By the Chinese remainder theorem, $U_n$ is a product of prime-power unit groups. For odd $p^e$ the local group is cyclic of order $p^{e-1}(p-1)$. Its tame coordinate for a prime $\ell\mid p-1$ is the discrete logarithm of $a^{(p-1)/\ell}\bmod p$ relative to a generator of the order-$\ell$ roots of unity. Reduction modulo $p$ detects that quotient because the kernel has $p$-power order. When $e\ge2$, the additional order-$p$ quotient is detected by
+\[
+ a\longmapsto \frac{(a^{p-1}\bmod p^2)-1}{p}\pmod p.
+\]
+This is additive on multiplication of units: the product of residues $1+pu$ and $1+pv$ is $1+p(u+v)$ modulo $p^2$. It is nonzero on a generator of principal units and so supplies the needed rank-one coordinate. For the factor $2^e$, the group is trivial at $e=1$, has a sign coordinate modulo four at $e=2$, and for $e\ge3$ has two binary quotient coordinates determined by the residue modulo eight: $[a\equiv3\pmod4]$ and $[a\equiv3,5\pmod8]$. The underlying cyclic factors are generated by $-1$ and $5$ for $e\ge3$.
+
+The sweep factors $n$, constructs the local coordinates, and maintains a row-echelon basis for each $\ell$. Scan primes in increasing order, skipping divisors of $n$. On each insertion update only the quotients not yet full. The first prime for which every quotient has full rank is exactly $G(n)$ by Lemma~\ref{lem:rank}. For a one-dimensional quotient any nonzero coordinate suffices; for repeated cyclic factors the actual vector is essential. Choosing a different generator of an order-$\ell$ coordinate scales that coordinate by a nonzero scalar, preserving rank. Thus the implementation need not use canonical discrete logarithm bases.
+
+\subsection{A worked record obstruction}
+At $n=70$, CRT gives $U_{70}\simeq C_4\times C_6$. The quadratic character $\chi(a)=(a/5)(a/7)$ is $+1$ on the eligible primes $3,11,13,17$ below 19 and $-1$ at 19. The class of 3 has order 12, equal to the size of the index-two kernel. Adding 19 therefore generates all 24 units. Hence $G(70)=19$. The printed value $G(120)=17$ can be correct and nevertheless cannot be a record because $70<120$. The local lower and upper witnesses establish $G(70)$; determining that 70 itself is a strict record additionally requires the earlier prefix maximum.
+
+\section{Computation and verification design}
+The archived C++17 sweep uses a sieve for least prime factors of odd composites (16-bit entries suffice since $\sqrt{10^9}<2^{16}$), exact modular arithmetic with 64-bit products, fixed-capacity quotient bases, and disjoint inclusive shards. It fails explicitly if the eligible prime list (primes below 5,000) is exhausted. For the target range the product of local cyclic orders is $\varphi(n)<10^9<2^{30}$, so the bound of 30 prime-order coordinates is sufficient. Ten distinct prime factors of a group order would have product exceeding this range; the implementation permits nine distinct quotient primes. No stopping argument depends on an unproved analytic witness estimate. The merger verifies continuity of modulus coverage, one unsigned 16-bit threshold per modulus, primality and coprimality of the threshold, and ascending strict-record and tie classification.
+
+For a separate local test, write $U_n\simeq\prod_{i=1}^d\Z/m_i\Z$, where $m_i$ are the full cyclic orders, and use a chosen primitive generator in each cyclic factor. Let $v_p$ be its full discrete-log coordinate vector and $M=\operatorname{diag}(m_i)$. The exact subgroup index is
+\[
+ I_n(y)=[\Z^d:M\Z^d+\sum_{p\le y,p\nmid n}\Z v_p].
+\]
+The inverse image of $H_n(y)$ under the quotient map is the displayed lattice. Smith normal form of the matrix with columns $M$ and $v_p$ gives the index as the product of its nonzero Smith invariants. A column Hermite basis yields the same index as the absolute determinant. Thus a pointwise certificate is $I_n(G(n)^-)>1$ and $I_n(G(n))=1$, where the superscript minus excludes the last eligible prime. In contrast to quotient ranks, this validates the full subgroup index. It is still a computation in the same CRT group, and not an independent proof of the entire ordered sweep.
+
+The archived Smith-normal-form checks cover 526 moduli, including all 190 cases reported at $G\ge101$, every distinct printed modulus, every record and every maximum. A fresh outcome-independent sample of 256 distinct moduli, drawn uniformly without replacement from $[10^7+1,10^9-1]$ with seed 2026120807, was independently evaluated by baby-step/giant-step logarithms and Hermite normal form. Each exact threshold satisfies the record envelope, with index greater than one before the last prime and index one after it. This is a local third check, not the evidence of full-range completeness. Our new audit uses independently written baby-step/giant-step discrete logs with explicit modular readback and Hermite normal form, rather than importing the archived coordinate or rank routines. It agrees at all 526 selected moduli, including both indices, using the archived set of targets. We additionally reran the C++ sweep through $10^7$, obtaining exactly the 19,999,996-byte slice of the archived threshold array for $3\le n\le10^7$. All 17 strict records in that prefix were reproduced. The parent also reports explicit residue closure for every $3\le n\le20{,}000$ and a separate implementation on 5,000 sampled moduli. These are complementary implementation checks, not four independent research teams.
+
+\section{Independent certification of record completeness}\label{sec:envelope}
+A second exact-threshold sweep is not necessary to certify strict records. Let $r_1<\cdots<r_{19}$ be the proposed record moduli and $g_1<\cdots<g_{19}$ their proposed thresholds. Put $r_{20}=10^9$ and define the record envelope $E(n)=g_i$ for $r_i\le n<r_{i+1}$. The following criterion separates local witnesses from coverage.
+
+\begin{proposition}\label{prop:envelope}
+If $G(r_i)=g_i$ for every proposed record, and $H_n(E(n))=U_n$ for every $3\le n<10^9$, then the proposed list is exactly the strict record list on that interval.
+\end{proposition}
+\begin{proof}
+Before $r_i$ the envelope is strictly below $g_i$, so every proposed endpoint is a record. Between endpoints, generation at $E(n)$ proves that no threshold exceeds the preceding record. The first modulus is a record by convention.
+\end{proof}
+
+We exploit two exact covering rules. First, $d\mid n$ implies $G(d)\le G(n)$ for $d\ge3$: reduction $U_n\to U_d$ is surjective (by the CRT and prime-power reductions), and each prime eligible at $n$ remains eligible at $d$. Second, define
+\[
+ c(n)=2^{\min(v_2(n),3)}\prod_{p\mid n,\,p\text{ odd}}p^{\min(v_p(n),2)}.
+\]
+The local prime-order quotients and their evaluation maps described in Section~2 are unchanged by this exponent cap. Prime support is unchanged, so $G(c(n))=G(n)$ by Lemma~\ref{lem:rank}. For $n\ge3$ we have $c(n)\ge3$ and $c(n)\le n$. Since $E$ is nondecreasing, certification of $c(n)$ at its own bound implies certification of $n$. On the capped moduli, if $8\nmid n$ and $2n$ belongs to the same envelope interval, certification of $2n$ suffices for $n$. Repeated doubling stays capped and in the interval; it stops after finitely many steps at a directly checked representative. These rules are acyclic: first decrease to the cap, then increase within a single interval. They do not depend on previously computed thresholds.
+
+The implementation \texttt{verify\_record\_envelope.cpp} tests fixed bounds rather than scanning for the first successful prime. It independently factors each required modulus, groups its local characters by prime order $\ell$, and tests row rank of the character-evaluation matrix with columns indexed by eligible prime bases. The row space is the image of the dual of $U_n/U_n^\ell$ under evaluation. Full row rank is equivalent to generation, by Lemma~\ref{lem:rank}. For binary characters the implementation uses quadratic reciprocity and bit-vector row elimination instead of modular-power column insertion; odd repeated quotients use separate row reduction and order-$\ell$ discrete logarithms with modular readback in the BSGS branch. The program first attempts a small eligible prefix and checks the full allowed column set on failure. Single-coordinate quotients need only one nonzero evaluation. The factor sieve, arithmetic and row-rank implementation are independently written; the underlying CRT and prime-order character-rank criterion are already used in Bach--Huelsbergen (Section~6), as well as in the previous sweep. Our distinction is the fixed-bound envelope certificate and its covering reductions, not priority for character-rank generation. No exact-threshold array or original sweep code is read. Every proposed endpoint is tested directly at $g_i$ and at $g_i-1$, regardless of coverage reduction.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lr}\toprule
+Coverage disposition & Moduli\\\midrule
+Direct fixed-bound generation & 628,964,789\\
+Covered by doubling in the same envelope cell & 262,364,539\\
+Covered by prime-power exponent reduction & 108,670,669\\\midrule
+Total & 999,999,997\\
+Direct generation failures & 0\\
+Record endpoints checked at both bounds & 19\\\bottomrule
+\end{tabular}
+\caption{Independent record-envelope certification. Coverage categories are disjoint; endpoint checks are additional to the count.}\label{tab:envelope}
+\end{table}
+The executable completed with exit zero on Linux x86-64 using four workers in 156.01 seconds (peak RSS 978,432 KiB). Its 1,000 block receipts cover the entire inclusive interval $[3,999{,}999{,}999]$ without gaps or overlaps. Every block reconciles its counts; the sum is the domain cardinality. Before the sweep it passed 15,810 explicit residue-closure comparisons ($3\le n\le512$, every prime cutoff through 127). The separately computed endpoint decisions and coverage proof give the conclusion of Proposition~\ref{prop:envelope}, subject to the correctness of the exact implementation. This directly excludes missed strict records; it is not a second reconstruction of every individual threshold or an external team's replication. Source, logs, block counts and a machine-readable summary are included in the revision artifact.
+
+\section{Reconstructed records and published-row dispositions}
+\begin{table}[htbp]\centering\small
+\begin{tabular}{rrrrcc}\toprule
+$n$ & $G(n)$ & $a(n)$ & $a'(n)$ & 1993 & 2023\\\midrule
+3 & 2 & 13.417211 & 1.000000 & yes & yes\\
+4 & 3 & 4.592292 & 1.000000 & yes & yes\\
+6 & 5 & 3.316650 & 1.666667 & yes & yes\\
+12 & 7 & 2.145161 & 1.400000 & yes & yes\\
+20 & 11 & 2.319711 & 1.571429 & yes & yes\\
+24 & 13 & 2.452159 & 1.857143 & yes & yes\\
+70 & 19 & 2.142920 & 1.461538 & no & yes\\
+714 & 31 & 1.736978 & 1.347826 & no & yes\\
+1,364 & 37 & 1.797547 & 1.275862 & yes & yes\\
+2,706 & 43 & 1.824282 & 1.387097 & no & yes\\
+26,220 & 47 & 1.380249 & 1.093023 & yes & yes\\
+53,570 & 53 & 1.412988 & 1.127660 & yes & yes\\
+67,044 & 59 & 1.528140 & 1.113208 & yes & yes\\
+164,220 & 71 & 1.648685 & 1.203390 & no & yes\\
+2,225,685 & 73 & 1.290801 & 1.000000 & yes & no\\
+3,442,296 & 79 & 1.341717 & 1.082192 & yes & no\\
+5,053,620 & 97 & 1.591658 & 1.227848 & yes & yes\\
+47,973,864 & 103 & 1.405161 & 1.061856 & no & no\\
+313,114,620 & 127 & 1.513326 & 1.186916 & no & no\\
+\bottomrule\end{tabular}
+\caption{Complete replacement of the strict-record table on $3\le n\le10^9$, with the original ancillary definitions (Section~\ref{sec:ancillary}). Both membership columns were checked directly against the published tables.}\label{tab:records}
+\end{table}
+
+The two directly inspected lists and the reconstruction compare as follows. All 23 original values are reproduced by fresh full-group lattice calculations; 13 are strict records, ten are not, and six are missing. The 2023 list has 19 rows, 15 strict records, four nonrecords, and four omissions. There are 27 distinct printed moduli across the lists. The four additions in the errata are genuine records: $(70,19),(714,31),(2706,43),(164220,71)$. Two genuine records present in the 1993 table, $(2225685,73),(3442296,79)$, were dropped in the errata and should be restored. The last two strict records are absent from both lists.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{rrrrl}\toprule
+$n$ & printed $G(n)$ & earlier record modulus & earlier max & 2023 list\\\midrule
+120&17&70&19&removed\\
+780&23&714&31&removed\\
+920&29&714&31&removed\\
+6,090&41&2,706&43&removed\\
+205,608&61&164,220&71&removed\\
+249,690&67&164,220&71&removed\\
+60,369,855&101&47,973,864&103&retained\\
+191,895,456&103&47,973,864&103&retained (tie)\\
+475,528,443&107&313,114,620&127&retained\\
+715,236,599&109&313,114,620&127&retained\\\bottomrule
+\end{tabular}
+\caption{Nonrecords in the original table, according to the reported full sweep. The pointwise values are correct.}\label{tab:nonrecord}
+\end{table}
+
+The distinction is consequential even when the pointwise upper-tail computations are correct. For instance, the row $191{,}895{,}456$ ties the earlier 103; the final two printed values are both below 127. These classifications can be disproved by a single earlier counterexample, while certifying a new strict record requires excluding every earlier modulus.
+
+\section{The original ancillary columns and revised statistics}\label{sec:ancillary}
+On p.~78, Bach and Huelsbergen \citep{bh1993} define the following normalizations, with $p_j$ denoting the $j$th prime:
+\[
+ a(n)=\frac{G(n)\ln 2}{\ln n\,\ln\ln n},\qquad
+ a'(n)=\frac{G(n)}{p_{\lfloor\log_2 n\rfloor}}.
+\]
+The first compares the observed threshold with the asymptotic prime-number-theorem scale; the second compares it with the exact prime at the predicted discrete index. We had previously inferred these formulas from the errata numerically. The recovered 1993 scan now verifies both definitions directly. All 46 ancillary cells in the original table and all 38 in the errata agree to six decimal places with recalculation. The computation uses directed 128-bit integer logarithm enclosures for $\ln n$ and the nested logarithm, positive rational interval arithmetic for $a(n)$, and exact integer bit length and rational division for $a'(n)$. Both interval endpoints give the same six-decimal rounding in every case. The 19-row replacement in Table~\ref{tab:records} therefore uses the authors' confirmed definitions, not a provisional normalization.
+
+\subsection{Effect on the reported numerical comparisons}
+The original introduction (p.~70) reports 23 records and a mean $a'$ of 1.187. The printed ratios do average to this value at the stated precision; it is their classification as strict records that requires revision. Computing each mean from the exact rational ratios, rather than the rounded cells, gives:
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrrr}\toprule
+List & Rows & True records & Nonrecords & Mean $a'$\\\midrule
+1993 Table~1 & 23 & 13 & 10 & 1.187062\\
+2023 errata & 19 & 15 & 4 & 1.251259\\
+Reconstructed strict records & 19 & 19 & 0 & 1.266508\\\bottomrule
+\end{tabular}
+\caption{Recalculated mean of the discrete normalizing ratio $a'$. The minimum 1 and maximum $13/7=1.857142\ldots$ are unchanged across these three lists.}\label{tab:normalized-means}
+\end{table}
+The original comparison with an extreme-value prediction of approximately 21.300 records (p.~78) should use 19 rather than 23. Both counts are within roughly two or three records of that heuristic number; the corrected count and ratios neither establish nor refute the authors' asymptotic conjecture. This is a finite correction to the numerical evidence.
+
+The original paper also reports a mean of 13.032 for $G(n)$ (p.~78). The archived histogram gives exact sum $13{,}032{,}222{,}045$ over the $999{,}999{,}997$ moduli from 3 through $10^9-1$. A fresh full-group HNF calculation gives $G(10^9)=11$, with index 2 before the final prime and index 1 at it. Consequently the complete nontrivial-modulus range $3\le n\le10^9$ has mean $13{,}032{,}222{,}056/999{,}999{,}998=13.032222082\ldots$, agreeing with the reported 13.032 to its displayed precision. Conventions for the two trivial groups do not affect this three-decimal comparison. In contrast to the record classifications, this aggregate statistic reproduces the original report. The additional endpoint cannot introduce a new record or attain the maximum. It does not alter the archived sweep, its interval counts or digest.
+
+\section{Structure of the two high records and their ties}
+Let $D_1=47{,}973{,}864=2^3\cdot3\cdot17\cdot31\cdot3793$ and $D=313{,}114{,}620=2^2\cdot3\cdot5\cdot7\cdot13\cdot57347$. These are positive fundamental discriminants. Both already appear in OEIS A241482, entries 24--26 and 27--30, respectively \citep{oeisD}. That sequence concerns nonnegative Kronecker symbols at initial primes, allowing ramification; we do not claim priority for either discriminant or its character behavior. Our full-unit-group calculation establishes the generation threshold, and the ordered sweep supplies strict-record membership.
+
+For $D_1$, $\chi(a)=(D_1/a)$ is one on every eligible prime below 103 and minus one at 103. For $D$, the analogous statement holds with 127. The lower bound is character-theoretic; the full integer-lattice index gives the matching upper bound. The new HNF audit yields the following exact indices:
+\begin{table}[htbp]\centering\small
+\begin{tabular}{rrrrr}\toprule
+$n$&$|U_n|$&$G(n)$&$I_n(G^-)$&$I_n(G)$\\\midrule
+47,973,864&14,561,280&103&2&1\\
+191,895,456&58,245,120&103&2&1\\
+313,114,620&66,062,592&127&2&1\\
+626,229,240&132,125,184&127&2&1\\
+939,343,860&198,187,776&127&2&1\\\bottomrule
+\end{tabular}
+\caption{Separate HNF index recheck. These local certificates do not establish that no other moduli attain the same thresholds.}\label{tab:high}
+\end{table}
+
+The three occurrences of 127 are explained by a shared obstruction. The moduli $D,2D,3D$ have the same prime support. For $k=2,3$, reduction modulo $D$ gives a surjective unit-group homomorphism $\pi_k:U_{kD}\to U_D$ (CRT and prime-power reduction are surjective). The character $\chi_D\circ\pi_k$ is therefore nonprincipal, and the eligible prime sets are identical. Every eligible prime below 127 maps into its kernel; the prime 127 does not. This proves $G(kD)\ge127$ without a new search. It does not by itself imply equality: the larger group has an additional prime-order coordinate, at 2 for $2D$ and at 3 for $3D$. The index-one computations at 127 in \cref{tab:high} establish that these extra coordinates cause no later obstruction. The character is pulled back from $D$, not the Kronecker symbol with numerator $kD$ treated as a new fundamental discriminant.
+
+A separate invariance explains the tie at $4D_1$. For odd $m$, all $U_{2^e m}$ with $e\ge3$ have the same prime-order quotients and the same images of eligible primes under the coordinate descriptions above. Therefore $G(2^em)=G(8m)$ for every $e\ge3$ by Lemma~\ref{lem:rank}. The identical index-two obstruction at $4D_1$ is thus consistent with an exact structural reduction, not an unexplained numerical coincidence. More generally, for fixed odd prime support the exponents of odd prime factors can be capped at two and the exponent of two at three without changing $G$: those caps preserve each prime-order quotient and all eligible prime images. This is a simple consequence of the finite-group criterion, not a historical novelty assertion. It offers a prospective reduction for independent large-range scans, provided multiplicities are recovered when reconstructing record locations and tie counts.
+
+\section{Evidence custody, distribution and limitations}
+The archived full-range computation reports 999,999,997 moduli in 1,000 contiguous shards, with 19 records, maximum 127, and exactly three maximizers as in \cref{tab:high}. The separately checked endpoint $10^9$ has threshold 11, so the record list and maximum attainments also hold over the authors' inclusive range. Its histogram records 518,485,400 moduli with $G\le11$ and 864,735,179 with $G\le19$; the finite-range median is 11. The count 190 at $G\ge101$ is small enough for the separate local index cross-check. The empirical distribution does not bound an infinite tail. The recorded full concatenated threshold array has 1,999,999,994 bytes and SHA-256
+\begin{center}\small\nolinkurl{2e0bee700d7902b611a764632580567e03dff15081be5317368249d2ebdd9683}.\end{center}
+The frozen archive contains source, raw-block digest records, high-tail rows and pointwise indices, but not that entire raw array. The 1,000 recorded intervals and histogram totals were independently reconciled. A fresh complete same-code replay on Linux regenerated every one of the 999,999,997 thresholds. All 1,000 raw block digests, the concatenated array digest, summary, strict-record and high-tail files matched the archive. The two C++ passes took 210.88 and 90.04 seconds on four workers; verification and merging were separate. The fresh full replay is not a second exact-threshold algorithm. The fixed-envelope verifier in Section~\ref{sec:envelope} supplies independent full-domain record certification; the separate HNF implementation checks full local indices. Compressed shard hashes depend on compression versions; the uncompressed little-endian threshold bytes and strict-record table are the appropriate deterministic comparison objects. An external team can rerun the fixed-envelope verifier and independently implement an exact-threshold or group-index approach. The envelope proof establishes record membership without requiring a second full histogram. The accompanying reproduction protocol distinguishes same-code reproduction from an independently authored algorithm. Neither sample agreement nor digest identity alone proves the mathematical correctness of a program.
+
+The finite values imply lower bounds for a proposed uniform $G(n)\le c(\log n)^2$, but not an optimal coefficient. In particular $G(3)=2$ already forces $c\ge2/(\log3)^2$. The raw threshold 127 at a large modulus is a different statistic. No new GRH proof, infinite-range sharp bound, or conclusion about the cause of the original table omissions is claimed.
+
+\section*{Reproduction and disclosure}
+The parent archive is retained unchanged \citep{parent}. From its root, \path{subgroup-record-sweep/reproduce.sh} with an output-directory argument and worker count \texttt{6} rebuilds the full sweep with a C++17 compiler, zlib, NumPy and SymPy; the raw shards are regenerated locally. The present supplement's \path{audit/recheck_points.py} and \path{audit/coverage-audit.json} document the new point and prefix checks; the \path{audit/full-replay/} directory records the complete Linux regeneration and comparison. The public source evidence is pinned at \href{https://github.com/nousentllc/riemann-hypothesis/tree/9e44d5e39ab05b808f741174cd134b3ce92af833/research/uriel/experiments/fm06-dirichlet-grh/records/subgroup-record-sweep}{FM-06 subgroup-record-sweep checkpoint}. The source-verification supplement provides the exact hashes of the recovered PDFs, both complete table transcriptions, the row-disposition CSV, the 19-row replacement, and fresh local HNF threshold checks for 30 distinct moduli (the union of the two printed tables and the strict records, plus $10^9$). All passed. Its source-audit JSON records the original definitions on p.~78 and the inclusive range on pp.~70 and 77--78. The original scan and errata are identified rather than redistributed. External specialist review and outside-team reproduction remain distinct from the internal independent implementation checks.
+
+Justin Candler directed and commissioned the investigation, supplied its source context and retains responsibility for attribution, interpretation and release. The parent credits Claude Opus 5.5 with the original sweep and Codex/Uriel with the full-range computation, Smith-form and receipt reconciliation. Claude separately reviewed selected moduli. This preparation used ChatGPT to write the HNF/BSGS cross-check, rerun the prefix and the complete sweep, inspect source and literature and produce the manuscript. The independent implementations are checks within a human--AI collaboration, not external peer review. The referee-response revision adds the independently implemented envelope verifier, the uniform HNF sample and the directed-integer ancillary audit. The source-verified successor incorporates the user-supplied journal scan and errata and reruns the local and ancillary checks. Its additional audit files accompany this manuscript; earlier implementations and receipts remain in the frozen referee-response package. No new publication identifier is asserted for this draft.
+\begin{thebibliography}{99}
+\bibitem{bh1993} Bach, E., \& Huelsbergen, L. (1993). Statistical evidence for small generating sets. \emph{Mathematics of Computation, 61}(203), 69--82, Table~1, p.~77; definitions and interpretation, p.~78. \href{https://doi.org/10.1090/S0025-5718-1993-1195432-5}{DOI 10.1090/S0025-5718-1993-1195432-5}
+\bibitem{bacherrata} Bach, E. (2023, February 20). \emph{Errata and Addenda to Published Papers}. University of Wisconsin. \href{https://pages.cs.wisc.edu/~bach/errata.pdf\#page=5}{Corrected Table 1 and Finch acknowledgment}
+\bibitem{parent} Candler, J. (2026). \emph{Three Verifiable Corrections}, v6, December 8. Nous Enterprises LLC. Frozen source and evidence archive supplied with this study; public earlier edition: \href{https://doi.org/10.5281/zenodo.24949053}{10.5281/zenodo.24949053} (the parent v6 is not identified by that earlier version DOI).
+\bibitem{bach1990} Bach, E. (1990). Explicit bounds for primality testing and related problems. \emph{Mathematics of Computation, 55}(191), 355--380. \href{https://api.crossref.org/works/10.1090/S0025-5718-1990-1023756-8}{DOI 10.1090/S0025-5718-1990-1023756-8}
+\bibitem{burthe} Burthe, R. J., Jr. (1997). Upper bounds for least witnesses and generating sets. \emph{Acta Arithmetica, 80}, 311--326. \url{https://doi.org/10.4064/aa-80-4-311-326}.
+\bibitem{lls} Lamzouri, Y., Li, X., \& Soundararajan, K. (2015). Conditional bounds for the least quadratic non-residue and related problems. \emph{Mathematics of Computation, 84}, 2391--2412. \href{https://doi.org/10.1090/S0025-5718-2015-02925-1}{doi:10.1090/S0025-5718-2015-02925-1}; revised version \url{https://arxiv.org/abs/1309.3595v3}.
+\bibitem{pollack} Pollack, P. (2012). The average least quadratic nonresidue modulo $m$ and other variations on a theme of Erd\H{o}s. \emph{Journal of Number Theory, 132}, 1185--1202. \url{https://doi.org/10.1016/j.jnt.2011.12.015}.
+\bibitem{martin} Martin, G., \& Pollack, P. (2013). The average least character non-residue and further variations on a theme of Erd\H{o}s. \emph{Journal of the London Mathematical Society, 87}, 22--42. \url{https://doi.org/10.1112/jlms/jds036}.
+\bibitem{oeisG} Finch, S. R. (2013). OEIS A232928: smallest prime cutoff generating the multiplicative group modulo $n$. \url{https://oeis.org/A232928} (accessed December 8, 2026).
+\bibitem{oeisD} Greathouse, C. R., IV (2014). OEIS A241482: least fundamental discriminant with nonnegative Kronecker symbols at the first specified primes. \url{https://oeis.org/A241482} (accessed December 8, 2026).
+\end{thebibliography}\end{document}
