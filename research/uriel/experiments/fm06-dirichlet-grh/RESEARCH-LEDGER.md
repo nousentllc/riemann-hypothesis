@@ -10,6 +10,10 @@ C = classical derivation; N = exact integer/numerical computation with bounded s
 
 The 94-page working series adds a separate 12-cell numerical formulation (experimental mpmath.iv backend, both parities pass), a direct 22,899-modulus small-band check, 82,020 odd-order/cutoff arithmetic classifications with zero disagreements, and an executed quadratic-population decomposition plus locally frozen holdout on (2B,3B]. At cutoff 97, 394 incidences observed, 317.7929 pooled and 366.4485 magnitude-stratified predictions; 63.8465% absolute error reduction on the same training population. These additions are C/N or descriptive, not K/R upgrades or external replication. Full ZIP/PDF/source transfer is pending; local hashes are recorded. No change to the canonical v8 monograph.
 
+## W14E.2 quadratic correspondence audit (C/N)
+
+[Technical checkpoint](reports/technical/W14E2-Quadratic-Correspondence-v0.1.0/REPORT.md) · [exact arithmetic verdict](reports/technical/W14E2-Quadratic-Correspondence-v0.1.0/verdict.json). Direct square-quotient audit of all moduli 3–512 matches 312 primitive quadratic character signatures; 19241612 unit multiplication identities and 79546 local/Kronecker residue comparisons. Direct/wheel exact enumeration supports all eight quadratic finite bands; last band 22,902–10,000,000 needs only cutoff 97 (positive control 89 has 1 signed survivors). This does not lower the required odd-order cutoff or certify the bands in Lean. Global character/sign bridge and exact kernel coverage open. No new K/R roots.
+
 ## Current accepted frontier
 | Wave | Status | Evidence / limitation |
 |---|---|---|

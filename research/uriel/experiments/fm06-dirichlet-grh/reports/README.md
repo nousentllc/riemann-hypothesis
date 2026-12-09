@@ -32,6 +32,8 @@ The 94-page series is prepared locally; the PDF/TeX/ZIP transfer is pending. Exi
 
 ## Technical reports
 
+[W14E.2 — Quadratic character correspondence and tightened finite exclusion](technical/W14E2-Quadratic-Correspondence-v0.1.0/REPORT.md). New C/N checkpoint: exhaustive small direct character-space audit, eight quadratic bands, last-band cutoff 97 instead of 167; source and exact verdict archived. General Lean bridge remains open.
+
 [W07: Primitive Dirichlet Characters of Odd Prime Order, v1.0.0](technical/W07-Conductor-Classification-v1.0.0/README.md). All 43 named roots passed source and independent export verification. LaTeX source and report-package build are in the report folder; The numerical certificate is separate. Author review pending.
 
 [W11–W13: From Character Obstructions to Certified Computation, v0.1.0](technical/W11-W13-Certified-Character-Obstructions-v0.1.0/README.md). 31 accepted new roots and a 2,604-certificate pilot; the 31 W11/W12 roots subsequently passed independent replay in run 48358433521. Full global numerical coverage remains open.

@@ -1,0 +1,157 @@
+{
+  "status": "PASS",
+  "scope": "bounded arithmetic; direct quotient/classical correspondence cross-check and exact signed cost enumeration, no Lean proof",
+  "local": {
+    "cap": 512,
+    "moduli": 510,
+    "unitProducts": 19241612,
+    "quadraticCharacters": 1724,
+    "primitiveCharacters": 312,
+    "discriminants": 312,
+    "valueChecks": 79546,
+    "nonunitChecks": 23286,
+    "primitiveKernelTests": 2450,
+    "countsByTwoExponent": {
+      "0": 208,
+      "2": 52,
+      "3": 52
+    }
+  },
+  "wheel": 120120,
+  "bands": [
+    {
+      "A": 3,
+      "B": 3,
+      "y": 2,
+      "directFundamentals": 1,
+      "wheelVisits": 0,
+      "wheelFundamentals": 0,
+      "survivors": 0
+    },
+    {
+      "A": 4,
+      "B": 5,
+      "y": 3,
+      "directFundamentals": 3,
+      "wheelVisits": 1,
+      "wheelFundamentals": 0,
+      "survivors": 0
+    },
+    {
+      "A": 6,
+      "B": 11,
+      "y": 5,
+      "directFundamentals": 7,
+      "wheelVisits": 7,
+      "wheelFundamentals": 0,
+      "survivors": 0
+    },
+    {
+      "A": 12,
+      "B": 19,
+      "y": 7,
+      "directFundamentals": 12,
+      "wheelVisits": 7,
+      "wheelFundamentals": 0,
+      "survivors": 0
+    },
+    {
+      "A": 20,
+      "B": 69,
+      "y": 13,
+      "directFundamentals": 44,
+      "wheelVisits": 10,
+      "wheelFundamentals": 0,
+      "survivors": 0
+    },
+    {
+      "A": 70,
+      "B": 713,
+      "y": 29,
+      "directFundamentals": 435,
+      "wheelVisits": 130,
+      "wheelFundamentals": 27,
+      "survivors": 0
+    },
+    {
+      "A": 714,
+      "B": 22901,
+      "y": 71,
+      "directFundamentals": 13920,
+      "wheelVisits": 4510,
+      "wheelFundamentals": 1234,
+      "survivors": 0
+    },
+    {
+      "A": 22902,
+      "B": 10000000,
+      "y": 97,
+      "directFundamentals": 6079285,
+      "wheelVisits": 1972035,
+      "wheelFundamentals": 528026,
+      "survivors": 0,
+      "firstCrossing": {
+        "2": 1013236,
+        "3": 1266517,
+        "5": 1266520,
+        "7": 949901,
+        "11": 659606,
+        "13": 395479,
+        "17": 234808,
+        "19": 131781,
+        "23": 73637,
+        "29": 41013,
+        "31": 22349,
+        "37": 12118,
+        "41": 6264,
+        "43": 3131,
+        "47": 1570,
+        "53": 734,
+        "59": 342,
+        "61": 156,
+        "67": 67,
+        "71": 40,
+        "73": 12,
+        "79": 3,
+        "97": 1
+      }
+    }
+  ],
+  "control89": {
+    "A": 22902,
+    "B": 10000000,
+    "y": 89,
+    "directFundamentals": 6079285,
+    "wheelVisits": 1972035,
+    "wheelFundamentals": 528026,
+    "survivors": [
+      [
+        -5053620,
+        5053620
+      ]
+    ],
+    "allCrossAt97": 1
+  },
+  "controls": [
+    {
+      "id": "missing survivor",
+      "rejected": true
+    },
+    {
+      "id": "corrupt cost",
+      "rejected": true
+    },
+    {
+      "id": "wrong signed modulus-four discriminant",
+      "rejected": true
+    },
+    {
+      "id": "nonfundamental square",
+      "rejected": true
+    },
+    {
+      "id": "zero not a negative sign",
+      "rejected": true
+    }
+  ]
+}
