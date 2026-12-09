@@ -14,6 +14,10 @@ The manuscript develops the finite certification argument, the two Dirichlet-non
 
 **Bach–Huelsbergen campaign (9 December 2026).** All-order computational certification now reaches **100 billion / 24 strict records / maximum 167**. All 88 remaining shards and the aggregation gate passed. W06 has five and W07 six kernel-checked roots with only the three standard Lean axioms; full wild-prime arithmetic, the global certificate bridge and independent export replay remain open. W08 gives the exact finite quadratic-null expectation 3,886.7774 versus 190 observed failures at cutoff 97; W09 reduces the sharp-constant middle certificate to seven inherited intervals. [Current continuation checkpoint](../continuation-2026-12-09/README.md) · [W07–W09 report](../continuation-2026-12-09/REPORT.md) · [Historical campaign](../bach-huelsbergen/README.md). The portable continuation ZIP (64-entry manifest) has SHA-256 `60b656ae5169d0f07ea9d7ba5ea639b00913d4dd1fe0042fc93b2fcfab136e29`; hosted artifact IDs and hashes are in the continuation README. The ZIP itself is not imported here. 
 
+## Technical reports
+
+[W07: Primitive Dirichlet Characters of Odd Prime Order, v1.0.0](technical/W07-Conductor-Classification-v1.0.0/README.md). All 43 named roots passed source and independent export verification. LaTeX source and report-package build are in the report folder; W11 and the numerical certificate are separate. Author review pending.
+
 ## Companion studies
 
 [Unified FM-06 handoff](../handoff/README.md) · [Recovered Reviewer 2 manuscript sources and protocol](../handoff/reviewer2-recovery/INDEX.md).

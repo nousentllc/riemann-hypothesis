@@ -1,0 +1,226 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,tabularx,geometry,microtype,hyperref,xcolor}
+\geometry{margin=1in}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black,pdftitle={Primitive Dirichlet Characters of Odd Prime Order},pdfauthor={Justin Candler}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\cond}{\operatorname{cond}}
+\newcommand{\U}{\mathrm U}
+\title{Primitive Dirichlet Characters of Odd Prime Order\\[4pt]\large Conductor classification, exact enumeration, and independently replayed formal proofs\\[6pt]\normalsize FM-06 Technical Report W07 \textbullet\ v1.0.0}
+\author{Justin Candler\\Nous Enterprises LLC\\\small Human+AI research with Uriel}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+\begin{center}
+\small\textsc{Technical preprint candidate --- author review pending}
+\end{center}
+\begin{abstract}
+We present two complementary derivations of the conductor restrictions for primitive complex Dirichlet characters of exact odd prime order, a multiplicative formula for their cardinalities, and a finite-fiber argument for counting cyclic character lines. A direct residue-ring lifting argument removes the wild-prime reduction premise without a choice of primitive root. A separate arithmetic-function derivation uses finite character duality, conductor fibers, the Chinese remainder theorem, and M\"obius inversion to establish existence and exact counting. The accompanying Lean development contains 43 audited declaration roots, all accepted under the standard three axioms or a subset thereof. A single 385,219,975-byte dependency-closed export was accepted by stock Lean's export checker and con-ron in verified mode; the latter accepted 56,578 declarations. The formal result concerns unconditional character arithmetic, not the correctness of the prior finite numerical search or a proof of generalized Riemann hypothesis. The contribution is the documented formal integration, verification, and interface to the FM-06 obstruction program, rather than a claim of novelty for classical conductor theory.
+\end{abstract}
+\tableofcontents
+\section{Scope and main result}
+The FM-06 program studies generation of finite unit groups by small eligible primes and its relation to character obstructions, in the tradition of Bach and Huelsbergen \cite{BH}. Earlier computational waves reduced generation failure to enumeration of minimal obstruction costs. This report isolates the odd-prime-order classification and exact enumeration needed for that reduction. The result below does not depend on a bound on the modulus, a numerical search, or GRH.
+\begin{definition}
+For a positive integer \(f\), write \(\U_f=(\Z/f\Z)^\times\). A complex Dirichlet character modulo \(f\) is a unit-group character extended by zero on nonunits. Its conductor is the least positive divisor through which it factors. It is primitive if its conductor is \(f\). For an odd prime \(\ell\), set
+\[
+X_\ell(f)=\{\chi\bmod f:\cond(\chi)=f,\ \ord(\chi)=\ell\},
+\quad N_\ell(f)=|X_\ell(f)|.
+\]
+Let \(L_\ell(f)\) be the cardinality of the image of \(X_\ell(f)\) under the map \(\chi\mapsto\langle\chi\rangle\) to generated cyclic subgroups of the character group.
+\end{definition}
+\begin{theorem}[Classification and exact count]\label{thm:main}
+Let \(\ell\ge3\) be prime. At \(f=1\) both exact-order counts vanish. For \(f>1\), \(X_\ell(f)\) is nonempty if and only if
+\[
+ f=\ell^{2\varepsilon}\prod_{i=1}^{k}p_i,\qquad
+ \varepsilon\in\{0,1\},\quad k+\varepsilon\ge1,
+\]
+where the \(p_i\) are distinct primes different from \(\ell\) satisfying \(p_i\equiv1\pmod\ell\). For such \(f\),
+\[
+ N_\ell(f)=(\ell-1)^{k+\varepsilon},\qquad
+ L_\ell(f)=(\ell-1)^{k+\varepsilon-1}.
+\]
+At inadmissible \(f\) both counts vanish. Equivalently, for \(f>1\),
+\[
+ N_\ell(f)=\prod_{p^a\parallel f}C_\ell(p,a),\qquad
+ C_\ell(p,a)=
+ \begin{cases}
+ \ell-1 &p=\ell,\ a=2,\\
+ \ell-1 &p\ne\ell,\ a=1,\ \ell\mid p-1,\\
+ 0 &\text{otherwise}.
+ \end{cases}
+\]
+\end{theorem}
+The checked source contains the prime-divisor necessity statement, factorization-product and power-or-zero character counts, conductor-one boundary, and identity \(N_\ell(f)=(\ell-1)L_\ell(f)\). The exponent form of the line count in Theorem~\ref{thm:main} is an elementary corollary, not a separate named Lean root.
+\section{Reduction kernels and direct necessity}
+If \(d\mid n\) are positive, reduction induces a surjective homomorphism \(r_{n,d}:\U_n\to\U_d\). The first isomorphism theorem gives
+\[
+|K_{n,d}|=\frac{\varphi(n)}{\varphi(d)},\qquad K_{n,d}=\ker r_{n,d}.
+\]
+A character factors through \(d\) exactly when it is trivial on \(K_{n,d}\). If \(\chi^\ell=1\) and \(\gcd(\ell,|K_{n,d}|)=1\), every image of a kernel element has order dividing both integers, hence is one. Primitivity rules out a proper such reduction. For \(n=pm\) and prime \(p\),
+\[
+\frac{\varphi(pm)}{\varphi(m)}=
+\begin{cases}p&p\mid m,\\p-1&p\nmid m.\end{cases}
+\]
+The prime-order condition therefore forces either \(p\mid m\) and \(p=\ell\), or \(p\nmid m\) and \(\ell\mid p-1\). This excludes repeated tame primes and exponent one at the wild prime, but does not exclude wild exponents at least three.
+\begin{lemma}[Constructive wild-prime lifting]\label{lem:wild}
+For prime \(p\ge3\), positive \(t\) with \(p\mid t\), every unit in the kernel of \(\U_{p^2t}\to\U_{pt}\) is a \(p\)-th power in \(\U_{p^2t}\).
+\end{lemma}
+\begin{proof}
+In \(R=\Z/(p^2t)\Z\), a kernel unit has a representative \(u=1+pta\). Set \(z=1+ta\). Then
+\[
+ z^p=1+pta+\sum_{j=2}^{p-1}\binom pj t^ja^j+t^pa^p.
+\]
+For \(2\le j\le p-1\), \(p\mid\binom pj\) and \(p\mid t\), so \(p^2t\mid\binom pj t^j\). Since \(p-1\ge2\), also \(p^2t\mid t^p\). Thus \(z^p=u\). The element \(z\) is a unit because \(z^{p-1}u^{-1}\) is its inverse.
+\end{proof}
+The Lean proof uses the pinned binomial lifting lemma \texttt{ZMod.exists\_one\_add\_mul\_pow\_prime\_eq}, together with \(ptp=0\) and \(t^3=0\) in \(R\), and constructs the inverse explicitly. Its scope includes arbitrary \(t>0\) divisible by \(p\), not only pure prime powers.
+\begin{corollary}
+A primitive character of order dividing an odd prime \(p\) cannot have conductor divisible by \(p^3\).
+\end{corollary}
+\begin{proof}
+Write \(n=p^2t\) with \(p\mid t\). By Lemma~\ref{lem:wild}, each element of the reduction kernel is a \(p\)-th power; its image under \(\chi\) is one. Thus \(\chi\) factors through \(pt<n\), contrary to primitivity.
+\end{proof}
+Combining the prime-step condition and the wild exclusion gives the necessary prime-divisor restrictions. The principal primitive character at conductor one has order one, so it is excluded from the exact odd-prime-order count.
+\section{The arithmetic-function derivation}
+Define the all-character and primitive torsion counts
+\[
+ A_\ell(n)=\#\{\chi\bmod n:\chi^\ell=1\},\qquad
+ P_\ell(n)=\#\{\chi\bmod n:\cond(\chi)=n,\ \chi^\ell=1\}.
+\]
+Both are one at level one. We normalize their integer-valued arithmetic-function extensions at zero by setting them equal to zero there; no character interpretation of modulus zero is asserted.
+\subsection{Local torsion and CRT}
+Finite character duality gives a noncanonical isomorphism between \(\U_n\) and its complex character group \cite{dual,char}. Thus \(A_\ell(n)\) is the number of elements killed by the \(\ell\)-th-power map on \(\U_n\). In a cyclic group of order \(h\), this number is \(\gcd(h,\ell)\). Since \(\U_{p^a}\) is cyclic of size \(p^{a-1}(p-1)\) for odd prime \(p\) and \(a\ge1\),
+\[
+ A_\ell(p^a)=
+ \begin{cases}
+ \ell & (p=\ell,\ a\ge2)\ \text{or}\ \ell\mid p-1,\\
+ 1 &\text{otherwise}.
+ \end{cases}
+\]
+For \(p=2\), the unit group need not be cyclic, but its order is a power of two. Its odd-prime torsion is trivial, so \(A_\ell(2^a)=1\) for all \(a\ge0\). This exceptional branch is explicitly handled in Lean rather than using an invalid cyclicity premise.
+For coprime \(m,n\), CRT gives the product decomposition of unit groups and their torsion subtypes. Consequently
+\[
+ A_\ell(mn)=A_\ell(m)A_\ell(n).
+\]
+This is an exact cardinality identity and uses no probabilistic independence assumption.
+\subsection{Conductor fibers}
+Inflation from \(d\mid n\) preserves the conductor and reflects the torsion constraint, because change of level is injective for nonzero target modulus. Each character of conductor \(d\) has a unique primitive inducing character. In particular,
+\[
+ \{\chi\bmod d:\cond(\chi)=d,\chi^\ell=1\}
+ \simeq
+ \{\psi\bmod n:\cond(\psi)=d,\psi^\ell=1\}.
+\]
+The torsion subtype is partitioned into these finite fibers. Therefore
+\begin{equation}\label{eq:divsum}
+A_\ell(n)=\sum_{d\mid n}P_\ell(d),\qquad n>0 .
+\end{equation}
+The implementation represents the fibers by dependent subtypes and applies a sigma-type equivalence and cardinality theorem. There is no enumeration premise.
+\subsection{M\"obius inversion and prime powers}
+Let \(*\) denote Dirichlet convolution, \(\zeta(n)=1\) for \(n>0\) (zero at \(n=0\)), and \(\mu\) the M\"obius function. Equation~\eqref{eq:divsum} gives \(A_\ell=\zeta*P_\ell\). In the ring of integer-valued arithmetic functions,
+\[
+\mu*\zeta=1,\qquad P_\ell=\mu*A_\ell,\qquad
+P_\ell(n)=\sum_{d\mid n}\mu(n/d)A_\ell(d).
+\]
+Here \(1\) is the convolution identity. Because both factors are multiplicative, \(P_\ell\) is multiplicative. At a prime power the divisor sums telescope:
+\[
+ P_\ell(p^a)=A_\ell(p^a)-A_\ell(p^{a-1}) \quad(a\ge1).
+\]
+The local formula now gives \(P_\ell(p^a)=C_\ell(p,a)\). The integer-valued ring permits subtraction without truncation; the ultimate count is a natural-number cardinality embedded into the integers.
+If \(n>1\), primitivity excludes the principal character, so \(\chi^\ell=1\) for prime \(\ell\) is equivalent to exact order \(\ell\) on the primitive subtype. Hence \(N_\ell(n)=P_\ell(n)\) and the product of local factors proves both necessity and sufficiency. At \(n=1\), \(P_\ell(1)=1\) but \(N_\ell(1)=0\).
+\section{The cyclic-line quotient}
+For an order-\(\ell\) character, the generated cyclic subgroup has \(\ell\) elements. Every nonidentity element in it has order \(\ell\) and generates the same subgroup. If two characters generate the same subgroup, each is an integer power of the other. The conductor of a power divides the original conductor, so divisibility in both directions forces equality. Thus all \(\ell-1\) nonidentity generators in a primitive line have the same conductor.
+The finite partition by generated subgroup gives
+\[
+ N_\ell(f)=L_\ell(f)(\ell-1).
+\]
+The formal type \texttt{PrimitiveLines} is the actual image of the generated-subgroup map. The proof counts every fiber over the image and accommodates empty domains; it does not assume a free group action or choose arbitrary class labels. Division by \(\ell-1>0\) yields the exponent formula in Theorem~\ref{thm:main}.
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrrl}
+\toprule
+\(\ell\)&\(f\)&\(N_\ell(f)\)&\(L_\ell(f)\)&Reason\\
+\midrule
+3&1&0&0&Exact order excludes the identity\\
+3&7&2&1&One tame prime\\
+3&9&2&1&Wild square\\
+3&27&0&0&Wild exponent three\\
+3&49&0&0&Repeated tame prime\\
+3&819&8&4&\(3^2\cdot7\cdot13\)\\
+5&8525&64&16&\(5^2\cdot11\cdot31\)\\
+\bottomrule
+\end{tabular}
+\caption{Illustrative evaluations of the closed formula, not additional computational evidence.}
+\end{table}
+\section{Formal implementation}
+The pinned source \texttt{ConductorReduction.lean} uses complex Dirichlet characters, positive moduli expressed by \texttt{NeZero}, finite-group cardinalities, and Mathlib's duality and conductor APIs. Two proof routes are intentional: direct necessity uses the kernel and constructive wild argument, while the arithmetic-function route derives an exact count from a conductor-fiber partition. Their conclusions overlap, providing an internal mathematical cross-check without claiming statistical independence of the proofs.
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}p{.27\linewidth}rX@{}}
+\toprule
+Proof layer&Roots&Representative declarations\\
+\midrule
+Reduction and necessity&10&\texttt{wildPowerKernel}, \texttt{primitiveWildExclusion}, \texttt{exactOddPrimeConductorNecessary}\\
+Fibers and cyclic torsion&5&\texttt{primitiveTorsionFiberEquiv}, \texttt{torsionCountCyclicUnits}\\
+CRT and divisor sum&5&\texttt{torsionCountMulCoprime}, \texttt{twoPowerOddTorsionCount}, \texttt{torsionCountDivisorSum}\\
+Arithmetic inversion and product&14&\texttt{primitiveArithmeticMobius}, \texttt{primitivePrimePowerClosed}, \texttt{exactOddPrimeCountProduct}\\
+Closed form and line quotient&9&\texttt{exactOddPrimeCountClosed}, \texttt{primitiveLineFiberCard}, \texttt{primitiveLineCardinality}\\
+\midrule
+Total&43&Exact inventory in \texttt{roots.txt}.\\
+\bottomrule
+\end{tabularx}
+\caption{Audited roots include definitions and lemmas, not 43 independent mathematical results.}
+\end{table}
+\subsection{Rejected runs and repair history}
+The first wild-prime extension failed on natural-number casts and a dependent rewrite. Explicit cast normalization and an equality transported under fixed ring multiplication resolved these failures. The first global-count extension failed on finite-sum coercion, rewriting through a decidable predicate, two arithmetic simplifications, and a dependent projection. The repair used an explicitly typed intermediate sum, a proposition equivalence, and the exact prime-order API. The line quotient failed on negation normalization, a noncomputable annotation, a cardinality comparison and a reducible subgroup-map application. A subsequent run left a reflexive inequality unclosed; the final repair made it explicit. All failures were retained in CI history and no failed run is treated as proof acceptance.
+\section{Verification, evidence and reproduction}
+The source gate pins Lean 4.35.0 and Mathlib commit \url{56a005855ea17e0b0958f73ec801ae140b0a1679}. It binds the source and audit script to Git blob identities, rejects missing or duplicate roots, rejects forbidden axioms and \texttt{sorryAx}, and runs eight audit controls. These controls test the parser and identity checks, not the mathematical proof.
+The final source commit \url{a6bba169f68508ab6d7865182f8c8a4a43907fb2} passed run 48276342572 \cite{sourceRun}. Workflow commit \url{47fd245a1f59a1c095913e5ff91d8f62b276df92} then compiled the same source, exported all 43 named roots and their dependencies, and checked that each root had a proof or value record. Stock \texttt{leanchecker --from-export} and con-ron \texttt{--verified --jobs=2} accepted the same stream \cite{replayRun}; its hash was rechecked after each run.
+\begin{table}[ht]
+\centering
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Measure&Recorded outcome\\
+\midrule
+Source roots&43/43 accepted\\
+Audit controls&8/8 passed\\
+Export bytes&385,219,975\\
+NDJSON records&7,124,347\\
+con-ron declarations&56,578 accepted in verified mode\\
+Stock export checker&Accepted\\
+Export axioms&\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\\
+Export integrity&Same SHA-256 after both checks\\
+\bottomrule
+\end{tabularx}
+\caption{Final W07 source and serialized verification outcomes.}
+\end{table}
+\paragraph{Byte identities.}
+Source SHA-256: \url{0c8de8d7861856d004f2162278774f053287455b1775f6368ac8eb0322853b65}.
+Export SHA-256: \url{2f7a1dcdd01dcc805dc2f8cdba5c8f1088a1412dad93b20c4c787ffa658ef172}.
+Replay receipt ZIP SHA-256 (reported by Actions): \url{1e2be58961edb93f887affb9a0c5679b605cdc5d648390034dd02a772823d661}.
+The reproducibility archive is designed to contain the original receipt ZIPs, exact Lean source, audit and inventory scripts, root list, toolchain and recorded dependency manifest, with a fresh-directory reproduction script. It does not redistribute the 385 MB serialized stream. Regeneration and checking are distinct from historical byte reproduction; the script checks the recorded export digest and reports any difference. The independent checker is a distinct implementation run in our workflow, not third-party replication or external peer review.
+\section{Relation to finite obstruction certificates}
+Let \(H_y(n)\) be the subgroup generated by primes \(p\le y\) that are units modulo \(n\). The prior W06 inverse-obstruction theorem relates a proper \(H_y(n)\) to primitive prime-order characters. Define
+\[
+S_y(\chi)=\{p\le y:p\text{ prime},\ \chi(p)\notin\{0,1\}\},\qquad
+M_y(\chi)=f\prod_{p\in S_y(\chi)}p .
+\]
+Generation fails exactly when some primitive prime-order character has \(M_y(\chi)\mid n\). The suppression product is squarefree, coprime to \(f\), and supported on primes at most \(y\). The conductor classification therefore gives necessary conditions on an odd-order minimal cost: no factor four, no prime cube, at most one squared prime (the order), and every simple prime above \(y\) is a tame conductor prime congruent to one modulo \(\ell\). In the squarefree case at least one tame prime supplies a possible order. Nonzero powers of a prime-order character have identical triviality sets on units, and hence the same suppression cost.
+These consequences motivate W11, a separate formal bridge to the mathematical pruning tests in the archived numerical verifier. The 43-root W07 export does not include W11. The modular-coordinate maps, rank test, factorization implementation, quadratic coverage and exact numerical certificate remain separate obligations. The 100-billion-modulus sweep is not converted to a Lean theorem by this result alone. Analytic sharp-bound and nonvanishing obligations are outside the report.
+\section{Contribution and limitations}
+The classification, finite duality and M\"obius inversion are classical. No historical priority is asserted. The contribution is the explicit formal reduction, integration of the counting proof with the character-line quotient, and replayable evidence with source-bound axiom inventories. No unconditional GRH, general prime generation bound, or formal correctness of the external numerical implementation is asserted.
+\paragraph{Human+AI research disclosure.}
+Justin Candler directs the FM-06 research agenda, scope, publication decisions, and evidentiary standards. Uriel (ChatGPT, GPT-6.2) assisted with proof decomposition, Lean implementation, debugging, Git and CI orchestration, receipt analysis, and drafting. Formal acceptance is determined by the recorded checkers, not conversational assertions. This candidate requires human author review; it does not represent independent human validation of every proof or an external referee's endorsement.
+\begin{thebibliography}{9}
+\bibitem{BH} E. Bach and L. Huelsbergen, \emph{Statistical evidence for small generating sets}, Mathematics of Computation 61 (1993), 69--82. \url{https://doi.org/10.1090/S0025-5718-1993-1195432-5}.
+\bibitem{dual} Mathlib contributors, \emph{Multiplicative character duality}, pinned Mathlib sources. \url{https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/MulChar}.
+\bibitem{char} Mathlib contributors, \emph{Dirichlet character theory}, pinned Mathlib sources. \url{https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/NumberTheory/DirichletCharacter}.
+\bibitem{sourceRun} Nous Enterprises LLC, FM-06 W07 pinned source verification, 9 December 2026. \url{https://github.com/nousentllc/riemann-hypothesis/actions/runs/48276342572}.
+\bibitem{replayRun} Nous Enterprises LLC, FM-06 W07 immutable 43-target proof export replay, 9 December 2026. \url{https://github.com/nousentllc/riemann-hypothesis/actions/runs/48277289764}.
+\end{thebibliography}
+\end{document}
