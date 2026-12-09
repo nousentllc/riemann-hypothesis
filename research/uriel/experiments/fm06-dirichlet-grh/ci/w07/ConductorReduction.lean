@@ -402,6 +402,185 @@ theorem torsionCountDivisorSum {n l : ℕ} [NeZero n] :
           right_inv := fun χ => Subtype.ext rfl }
       rw [Nat.card_congr e, ← primitiveTorsionFiberCard (Nat.mem_divisors.mp d.2).1]
 
+
+/-- Integer-valued arithmetic functions, normalized at zero. The normalization
+    does not assign a character interpretation to level zero. -/
+noncomputable def torsionArithmetic (l : ℕ) : ArithmeticFunction ℤ :=
+  ⟨fun n => if n = 0 then 0 else
+    (Nat.card {χ : DirichletCharacter ℂ n // χ ^ l = 1} : ℤ), by simp⟩
+
+noncomputable def primitiveArithmetic (l : ℕ) : ArithmeticFunction ℤ :=
+  ⟨fun n => if n = 0 then 0 else
+    (Nat.card {χ : DirichletCharacter ℂ n // χ.IsPrimitive ∧ χ ^ l = 1} : ℤ), by simp⟩
+
+theorem torsionArithmeticApply {n l : ℕ} [NeZero n] :
+    torsionArithmetic l n = (Nat.card {χ : DirichletCharacter ℂ n // χ ^ l = 1} : ℤ) := by
+  simp [torsionArithmetic, NeZero.ne n]
+
+theorem primitiveArithmeticApply {n l : ℕ} [NeZero n] :
+    primitiveArithmetic l n =
+      (Nat.card {χ : DirichletCharacter ℂ n // χ.IsPrimitive ∧ χ ^ l = 1} : ℤ) := by
+  simp [primitiveArithmetic, NeZero.ne n]
+
+theorem torsionArithmeticMultiplicative (l : ℕ) :
+    (torsionArithmetic l).IsMultiplicative := by
+  apply ArithmeticFunction.IsMultiplicative.iff_ne_zero.mpr
+  refine ⟨?_, ?_⟩
+  · rw [torsionArithmeticApply, torsionCountCoprimeTotient (n := 1) (l := l) (by simp)]
+    rfl
+  · intro m n hm hn hc
+    letI : NeZero m := ⟨hm⟩
+    letI : NeZero n := ⟨hn⟩
+    letI : NeZero (m * n) := ⟨mul_ne_zero hm hn⟩
+    rw [torsionArithmeticApply, torsionArithmeticApply, torsionArithmeticApply,
+      torsionCountMulCoprime hc, Nat.cast_mul]
+
+theorem torsionArithmeticConvolution (l : ℕ) :
+    torsionArithmetic l = (ArithmeticFunction.zeta : ArithmeticFunction ℤ) *
+      primitiveArithmetic l := by
+  classical
+  ext n
+  by_cases hn : n = 0
+  · subst n; simp
+  letI : NeZero n := ⟨hn⟩
+  rw [ArithmeticFunction.coe_zeta_mul_apply, torsionArithmeticApply]
+  have h := torsionCountDivisorSum (n := n) (l := l)
+  rw [h, Nat.cast_sum]
+  rw [← Finset.sum_coe_sort]
+  apply Finset.sum_congr rfl
+  intro d _
+  letI : NeZero d.val := ⟨(Nat.pos_of_mem_divisors d.2).ne'⟩
+  exact primitiveArithmeticApply.symm
+
+/-- Exact global Möbius inversion, with no analytic or enumeration premise. -/
+theorem primitiveArithmeticMobius (l : ℕ) :
+    primitiveArithmetic l = ArithmeticFunction.moebius * torsionArithmetic l := by
+  rw [torsionArithmeticConvolution, ← mul_assoc,
+    ArithmeticFunction.moebius_mul_coe_zeta, one_mul]
+
+theorem primitiveArithmeticMultiplicative (l : ℕ) :
+    (primitiveArithmetic l).IsMultiplicative := by
+  rw [primitiveArithmeticMobius]
+  exact ArithmeticFunction.isMultiplicative_moebius.mul (torsionArithmeticMultiplicative l)
+
+/-- At a positive prime power, primitive count is a first difference. -/
+theorem primitivePrimePowerDifference {p l : ℕ} (hp : p.Prime) (a : ℕ) :
+    primitiveArithmetic l (p ^ (a + 1)) =
+      torsionArithmetic l (p ^ (a + 1)) - torsionArithmetic l (p ^ a) := by
+  have h (k : ℕ) : torsionArithmetic l (p ^ k) =
+      ∑ j ∈ Finset.range (k + 1), primitiveArithmetic l (p ^ j) := by
+    rw [torsionArithmeticConvolution, ArithmeticFunction.coe_zeta_mul_apply,
+      Nat.sum_divisors_prime_pow hp]
+  rw [h (a + 1), h a, Finset.sum_range_succ]
+  ring
+
+/-- All odd-prime torsion at a prime power, including p=2. -/
+theorem primePowerTorsionSucc {p l : ℕ} (hp : p.Prime) (hl : l.Prime)
+    (hl3 : 3 ≤ l) (a : ℕ) :
+    torsionArithmetic l (p ^ (a + 1)) =
+      if (p = l ∧ a ≠ 0) ∨ l ∣ p - 1 then (l : ℤ) else 1 := by
+  classical
+  letI : NeZero (p ^ (a + 1)) := ⟨pow_ne_zero _ hp.ne_zero⟩
+  have hpow : l ∣ p ^ a ↔ p = l ∧ a ≠ 0 := by
+    constructor
+    · intro h
+      have he := (Nat.prime_dvd_prime_iff_eq hl hp).mp (hl.dvd_of_dvd_pow h)
+      refine ⟨he.symm, ?_⟩
+      intro ha
+      simp [ha, hl.not_dvd_one] at h
+    · rintro ⟨rfl, ha⟩
+      exact dvd_pow_self _ ha
+  by_cases h2 : p = 2
+  · subst p
+    rw [torsionArithmeticApply, twoPowerOddTorsionCount hl hl3]
+    have hne : (2 : ℕ) ≠ l := by omega
+    simp [hne, hl.not_dvd_one]
+  · rw [torsionArithmeticApply, oddPrimePowerTorsionCount (l := l) hp h2,
+      Nat.totient_prime_pow_succ hp, ← hpow, ← hl.dvd_mul]
+    by_cases hd : l ∣ p ^ a * (p - 1)
+    · rw [if_pos hd, Nat.gcd_eq_right hd]
+    · rw [if_neg hd, Nat.gcd_comm, (hl.coprime_iff_not_dvd.mpr hd).gcd_eq_one]
+      rfl
+
+/-- Closed local primitive count; a indexes the exponent a+1. -/
+theorem primitivePrimePowerClosed {p l : ℕ} (hp : p.Prime) (hl : l.Prime)
+    (hl3 : 3 ≤ l) (a : ℕ) :
+    primitiveArithmetic l (p ^ (a + 1)) =
+      if (p = l ∧ a = 1) ∨ (p ≠ l ∧ a = 0 ∧ l ∣ p - 1)
+        then (l : ℤ) - 1 else 0 := by
+  classical
+  have hnot : p = l → ¬ l ∣ p - 1 := by
+    intro he hd
+    have hh := Nat.le_of_dvd (Nat.sub_pos_of_lt hp.one_lt) hd
+    omega
+  rw [primitivePrimePowerDifference hp]
+  cases a with
+  | zero =>
+    rw [primePowerTorsionSucc hp hl hl3, pow_zero,
+      (torsionArithmeticMultiplicative l).map_one]
+    by_cases he : p = l
+    · simp [he, hnot he]
+    · by_cases hd : l ∣ p - 1 <;> simp [he, hd]
+  | succ a =>
+    rw [primePowerTorsionSucc hp hl hl3, primePowerTorsionSucc hp hl hl3]
+    cases a with
+    | zero =>
+      by_cases he : p = l
+      · simp [he, hnot he]
+      · by_cases hd : l ∣ p - 1 <;> simp [he, hd]
+    | succ a =>
+      by_cases he : p = l
+      · simp [he]
+      · by_cases hd : l ∣ p - 1 <;> simp [he, hd]
+
+/-- Fully factored count including the unique order-one primitive character
+    at conductor 1 (empty product). No condition on n other than positivity. -/
+theorem primitiveArithmeticClosedProduct {n l : ℕ} (hn : n ≠ 0)
+    (hl : l.Prime) (hl3 : 3 ≤ l) :
+    primitiveArithmetic l n =
+      n.factorization.prod (fun p a =>
+        if (p = l ∧ a = 2) ∨ (p ≠ l ∧ a = 1 ∧ l ∣ p - 1)
+          then (l : ℤ) - 1 else 0) := by
+  classical
+  rw [ArithmeticFunction.IsMultiplicative.multiplicative_factorization _
+    (primitiveArithmeticMultiplicative l) hn]
+  apply Finsupp.prod_congr
+  intro p hp
+  have hp' : p.Prime := Nat.prime_of_mem_primeFactors (by
+    simpa only [Nat.support_factorization] using hp)
+  have ha : n.factorization p ≠ 0 := Finsupp.mem_support_iff.mp hp
+  obtain ⟨a, ha'⟩ := Nat.exists_eq_succ_of_ne_zero ha
+  rw [ha', primitivePrimePowerClosed hp' hl hl3]
+  congr 1
+  simp
+
+/-- For n>1, a primitive l-torsion character has exact prime order l. -/
+noncomputable def exactPrimeTorsionEquiv {n l : ℕ} [NeZero n]
+    (hn : n ≠ 1) (hl : l.Prime) :
+    {χ : DirichletCharacter ℂ n // χ.IsPrimitive ∧ orderOf χ = l} ≃
+      {χ : DirichletCharacter ℂ n // χ.IsPrimitive ∧ χ ^ l = 1} := by
+  letI : Fact l.Prime := ⟨hl⟩
+  exact
+    { toFun := fun χ => ⟨χ.1, χ.2.1, by
+        rw [← χ.2.2]; exact pow_orderOf_eq_one _⟩
+      invFun := fun χ => ⟨χ.1, χ.2.1, orderOf_eq_prime χ.2.2 (by
+        intro he
+        have hcond : χ.1.conductor = n := χ.2.1
+        rw [he, DirichletCharacter.conductor_one] at hcond
+        exact hn hcond.symm)⟩
+      left_inv := fun _ => Subtype.ext rfl
+      right_inv := fun _ => Subtype.ext rfl }
+
+/-- Exact global primitive odd-prime-order count as a product over prime factors. -/
+theorem exactOddPrimeCountProduct {n l : ℕ} [NeZero n] (hn : n ≠ 1)
+    (hl : l.Prime) (hl3 : 3 ≤ l) :
+    (Nat.card {χ : DirichletCharacter ℂ n // χ.IsPrimitive ∧ orderOf χ = l} : ℤ) =
+      n.factorization.prod (fun p a =>
+        if (p = l ∧ a = 2) ∨ (p ≠ l ∧ a = 1 ∧ l ∣ p - 1)
+          then (l : ℤ) - 1 else 0) := by
+  rw [Nat.card_congr (exactPrimeTorsionEquiv hn hl), ← primitiveArithmeticApply]
+  exact primitiveArithmeticClosedProduct (NeZero.ne n) hl hl3
+
 #print axioms unitValuePowOne
 #print axioms reductionKernelCard
 #print axioms factorsThroughOfCoprimeKernel
@@ -425,5 +604,20 @@ theorem torsionCountDivisorSum {n l : ℕ} [NeZero n] :
 #print axioms torsionCountCoprimeTotient
 #print axioms twoPowerOddTorsionCount
 #print axioms torsionCountDivisorSum
+
+#print axioms torsionArithmetic
+#print axioms primitiveArithmetic
+#print axioms torsionArithmeticApply
+#print axioms primitiveArithmeticApply
+#print axioms torsionArithmeticMultiplicative
+#print axioms torsionArithmeticConvolution
+#print axioms primitiveArithmeticMobius
+#print axioms primitiveArithmeticMultiplicative
+#print axioms primitivePrimePowerDifference
+#print axioms primePowerTorsionSucc
+#print axioms primitivePrimePowerClosed
+#print axioms primitiveArithmeticClosedProduct
+#print axioms exactPrimeTorsionEquiv
+#print axioms exactOddPrimeCountProduct
 
 end FM06.Conductor
