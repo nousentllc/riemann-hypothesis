@@ -1,0 +1,2 @@
+# Stage B2 — fixed representative 512-case shards
+Exact prior Stage B artifact data and hashes; freeze slices [0,512), [20480,20992), [40499,41011). Same checker proof statements, matched data, 180s limit and three AB/BA/AB paired trials. Distinguish generation from compilation and checker timing. 1536/41011 cases per cutoff only, not coverage. Preserve all failures. No extrapolation or claim that Stage B passed.

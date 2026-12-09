@@ -1,0 +1,171 @@
+name: FM-06 W14D.3 matched kernel benchmark stage B2 (frozen representative shards)
+on:
+  push:
+    branches: [experiments/fm06-dirichlet-grh-public, experiments/fm06-w07-formal-closure]
+    paths:
+      - '.github/workflows/fm06-w14-benchmark-b2.yml'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/ci/w14-benchmark-b2/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: fm06-w14-benchmark-b2.yml-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PYTHONOPTIMIZE: '0'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  kernel:
+    if: github.repository == 'nousentllc/riemann-hypothesis' && github.event.repository.private == false
+    strategy:
+      fail-fast: false
+      matrix:
+        cutoff: [13, 139]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    env:
+      LEAN_ABORT_ON_PANIC: '1'
+      MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: benchmark
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w14-benchmark-b2/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: cc1f33b3ed90df372d5ee3f69871cee0d50b1de5
+          path: control
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 448121ad0e29a5a77983471d1b3dc7456d7f6ae0
+          path: proof
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w07
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 5ee7a74ba404b304e390f6738fa066e236e9f7d2
+          path: bridge
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w11
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: e2760f6e3e5e3c4e859bb6d5fc6d928387957215
+          path: coordinates
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w12
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: a92ca1f8abb4f3fdda3f309ebd58c96c228e2e3e
+          path: interpretation
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w14
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9424678bb699c8aca2f156e9bec4880cdc001a38
+          path: raw
+          sparse-checkout: |
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w13
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 107a1194d4f48458a66340935fb889d03b13ab09
+          path: checkpoint
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen
+          persist-credentials: false
+      - name: Verify pinned campaign and materialize disposable input
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C checkpoint rev-parse HEAD)" = "107a1194d4f48458a66340935fb889d03b13ab09"
+          python3 checkpoint/research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen/verify.py --materialize w04-w06 --output "$RUNNER_TEMP/w04"
+          (cd "$RUNNER_TEMP/w04" && sha256sum -c SHA256SUMS)
+      - name: Install pinned elan release
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --retry 4 -fsSL https://github.com/leanprover/elan/releases/download/v4.2.2/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo '40ec208731c4696ac80982ca29e7ad4c2c7c4fe410964d0131c581dd3240de79  elan.tar.gz' | sha256sum -c
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build pinned W06/W07/W11/W12 and W14 interpretation
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C proof rev-parse HEAD)" = "448121ad0e29a5a77983471d1b3dc7456d7f6ae0"
+          test "$(git -C control rev-parse HEAD)" = "cc1f33b3ed90df372d5ee3f69871cee0d50b1de5"
+          test "$(git -C benchmark rev-parse HEAD)" = "$GITHUB_SHA"
+          out="$RUNNER_TEMP/w14-benchmark-b2-audit"
+          mkdir -p "$out"
+          python3 "control/research/uriel/experiments/fm06-dirichlet-grh/ci/repair_prime_order.py" "$RUNNER_TEMP/w04" "$out"
+          cp "proof/research/uriel/experiments/fm06-dirichlet-grh/ci/w07/ConductorReduction.lean" "$RUNNER_TEMP/w04/lean/"
+          test "$(git -C bridge rev-parse HEAD)" = "5ee7a74ba404b304e390f6738fa066e236e9f7d2"
+          cp "bridge/research/uriel/experiments/fm06-dirichlet-grh/ci/w11/CertificateBridge.lean" "$RUNNER_TEMP/w04/lean/"
+          test "$(git -C coordinates rev-parse HEAD)" = "e2760f6e3e5e3c4e859bb6d5fc6d928387957215"
+          cp "coordinates/research/uriel/experiments/fm06-dirichlet-grh/ci/w12/CoordinateRank.lean" "$RUNNER_TEMP/w04/lean/"
+          test "$(git -C interpretation rev-parse HEAD)" = "a92ca1f8abb4f3fdda3f309ebd58c96c228e2e3e"
+          cp "interpretation/research/uriel/experiments/fm06-dirichlet-grh/ci/w14/Interpretation.lean" "$RUNNER_TEMP/w04/lean/"
+          cp "control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-scaling/ScalableArithmetic.lean" "$RUNNER_TEMP/w04/lean/"
+          cp "control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-scaling/ScalableArithmetic.lean" "$out/"
+          cp "control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-scaling/audit.py" "$out/"
+          expected_blob="$(git -C control rev-parse "HEAD:research/uriel/experiments/fm06-dirichlet-grh/ci/w14-scaling/ScalableArithmetic.lean")"
+          audit_blob="$(git -C control rev-parse "HEAD:research/uriel/experiments/fm06-dirichlet-grh/ci/w14-scaling/audit.py")"
+          cd "$RUNNER_TEMP/w04/lean"
+          echo "da9a2e0a4bb89d21785bd59ccbfae69180bfd31b154dc458f8c316cab9ebb04c  ConductorReduction.lean" | sha256sum -c
+          echo "d03b42170d99e26b0cdb4db5329b8e0665790c3e7b056acee777d20e5bdea95f  CertificateBridge.lean" | sha256sum -c
+          echo "7b3c7ef913da2a26d8edf04fb7be52985b7a522fa132e16e9c0b3d524e705875  CoordinateRank.lean" | sha256sum -c
+          echo "b2ce61831b79c50c8aa319c375dc5eca0af0b329c23897fd4d90a9af8d48d5b2  Interpretation.lean" | sha256sum -c
+          sha256sum FM06/PrimeOrder.lean FM06/InverseObstruction.lean ConductorReduction.lean CertificateBridge.lean CoordinateRank.lean Interpretation.lean ScalableArithmetic.lean | tee "$out/source.sha256"
+          lean --version | tee "$out/lean-version.log"
+          grep -E 'version 4\.35\.0(,| |$)' "$out/lean-version.log"
+          lake update 2>&1 | tee "$out/lake-update.log"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+          cp lake-manifest.json "$out/lake-manifest.json"
+          lake exe cache get 2>&1 | tee "$out/cache.log"
+          lake build FM06 2>&1 | tee "$out/w06-build.log"
+          lake env lean -o ConductorReduction.olean ConductorReduction.lean 2>&1 | tee "$out/w07-kernel.log"
+          lake env bash -c 'export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"; exec lean -o CertificateBridge.olean CertificateBridge.lean' 2>&1 | tee "$out/w11-kernel.log"
+          lake env bash -c 'export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"; exec lean -o CoordinateRank.olean CoordinateRank.lean' 2>&1 | tee "$out/w12-kernel.log"
+          lake env bash -c 'export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"; exec lean -o Interpretation.olean Interpretation.lean' 2>&1 | tee "$out/w14-kernel.log"
+          lake env bash -c 'export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"; exec lean -o ScalableArithmetic.olean ScalableArithmetic.lean' 2>&1 | tee "$out/kernel.log"
+          python3 "$out/audit.py" "$out" "cc1f33b3ed90df372d5ee3f69871cee0d50b1de5" "$expected_blob" "$audit_blob"
+          cat "$out/verdict.json" >> "$GITHUB_STEP_SUMMARY"
+          test "$(git -C "$GITHUB_WORKSPACE/raw" rev-parse HEAD)" = "9424678bb699c8aca2f156e9bec4880cdc001a38"
+          cp "$GITHUB_WORKSPACE/raw/research/uriel/experiments/fm06-dirichlet-grh/ci/w14/"{RawArithmetic.lean,RawBridge.lean,RawSmoke.lean} .
+          echo "dcaf8d5d8d6c9ae02bed79e42276cf4af6c78d3952cc7c42142bdf666962d02f  RawArithmetic.lean" | sha256sum -c
+          echo "f43118fb0ef013373cfbe795d75bb8d1cb2ccab59fb91e7368fcf87187f80faf  RawBridge.lean" | sha256sum -c
+          lake env lean -o RawArithmetic.olean RawArithmetic.lean 2>&1 | tee "$out/raw-arithmetic.log"
+          lake env bash -c 'export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"; exec lean -o RawBridge.olean RawBridge.lean' 2>&1 | tee "$out/raw-bridge.log"
+          cp "$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-scaling/"{FastArithmetic.lean,FastRouting.lean,FastPilot.lean,fast_audit.py} "$out/"
+          cp "$out/"{FastArithmetic.lean,FastRouting.lean,FastPilot.lean} .
+          lake env bash -c 'export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"; exec lean -o FastArithmetic.olean FastArithmetic.lean' 2>&1 | tee "$out/fast-arithmetic.log"
+          lake env bash -c 'export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"; exec lean -o FastRouting.olean FastRouting.lean' 2>&1 | tee "$out/fast-routing.log"
+          python3 "$GITHUB_WORKSPACE/raw/research/uriel/experiments/fm06-dirichlet-grh/ci/w14/generate_typed_pilot.py" --producer "$GITHUB_WORKSPACE/raw/research/uriel/experiments/fm06-dirichlet-grh/ci/w13/pilot.py" --out "$out"
+          echo "e7352ecd91a9673ea91cd4f4328445c22575c61d9ab5e9f6c5de5ff3b9317d13  $out/TypedPilot.lean" | sha256sum -c
+          cp "$out/TypedPilot.lean" .
+          lake env bash -c 'export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"; exec lean -o TypedPilot.olean TypedPilot.lean' 2>&1 | tee "$out/typed-pilot.log"
+          lake env bash -c 'export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"; exec lean FastPilot.lean' 2>&1 | tee "$out/fast-pilot.log"
+          python3 "$out/fast_audit.py" "$out"
+          cat "$out/fast-verdict.json" >> "$GITHUB_STEP_SUMMARY"
+          cp "$GITHUB_WORKSPACE/benchmark/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-benchmark-b2/"{benchmark.py,shard_benchmark.py,PROTOCOL.md} "$out/"
+          # Reuse the exact previously generated monolithic input; never silently regenerate.
+          mkdir "$RUNNER_TEMP/stage-b-input"
+          GH_TOKEN="${{ github.token }}" gh run download 48387299978 --repo "$GITHUB_REPOSITORY" -n "fm06-w14-benchmark-b-${{ matrix.cutoff }}-48387299978-1" -D "$RUNNER_TEMP/stage-b-input"
+          input="$RUNNER_TEMP/stage-b-input/benchmark/20000-${{ matrix.cutoff }}/BenchmarkData.lean"
+          test -f "$input"
+          lake env bash -c 'export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"; exec python3 "$@"' _ "$out/shard_benchmark.py" --input "$input" --out "$out/benchmark" --cutoff ${{ matrix.cutoff }}
+          cat "$out/benchmark/verdict.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-w14-benchmark-b2-${{ matrix.cutoff }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w14-benchmark-b2-audit
+          if-no-files-found: warn
+          retention-days: 90
