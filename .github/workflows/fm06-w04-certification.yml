@@ -1,0 +1,166 @@
+name: FM-06 W04 all-order record certification
+on:
+  push:
+    branches: [experiments/fm06-dirichlet-grh-public]
+    paths:
+      - '.github/workflows/fm06-w04-certification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fm06-w04-certification.yml-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PYTHONOPTIMIZE: '0'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  preflight:
+    if: github.repository == 'nousentllc/riemann-hypothesis' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 107a1194d4f48458a66340935fb889d03b13ab09
+          path: checkpoint
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen
+          persist-credentials: false
+      - name: Verify pinned campaign and materialize disposable input
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C checkpoint rev-parse HEAD)" = "107a1194d4f48458a66340935fb889d03b13ab09"
+          python3 checkpoint/research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen/verify.py --materialize w04-w06 --output "$RUNNER_TEMP/w04"
+          (cd "$RUNNER_TEMP/w04" && sha256sum -c SHA256SUMS)
+      - name: Install independent arithmetic control dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/controls-env"
+          "$RUNNER_TEMP/controls-env/bin/python" -m pip install --disable-pip-version-check sympy==1.14.0 numpy==2.2.6
+          echo "$RUNNER_TEMP/controls-env/bin" >> "$GITHUB_PATH"
+      - name: Exact shard plan and mutation controls
+        id: plan
+        shell: bash
+        run: |
+          set -euo pipefail
+          gate=control/research/uriel/experiments/fm06-dirichlet-grh/ci/w04_gate.py
+          python3 "$gate" selftest --root "$RUNNER_TEMP/w04"
+          matrix=$(python3 "$gate" plan --root "$RUNNER_TEMP/w04")
+          printf 'matrix=%s\n' "$matrix" >> "$GITHUB_OUTPUT"
+      - name: Reproduce arithmetic controls and build common verifier
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 control/research/uriel/experiments/fm06-dirichlet-grh/ci/w04_gate.py prepare --root "$RUNNER_TEMP/w04" --out "$RUNNER_TEMP/build" --threads 4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-w04-build-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/build
+          if-no-files-found: warn
+          retention-days: 90
+  shards:
+    needs: preflight
+    if: needs.preflight.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.preflight.outputs.matrix) }}
+    name: W04 ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 107a1194d4f48458a66340935fb889d03b13ab09
+          path: checkpoint
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen
+          persist-credentials: false
+      - name: Verify pinned campaign and materialize disposable input
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C checkpoint rev-parse HEAD)" = "107a1194d4f48458a66340935fb889d03b13ab09"
+          python3 checkpoint/research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen/verify.py --materialize w04-w06 --output "$RUNNER_TEMP/w04"
+          (cd "$RUNNER_TEMP/w04" && sha256sum -c SHA256SUMS)
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: fm06-w04-build-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/build
+      - name: Exact odd-order exclusion
+        shell: bash
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          python3 control/research/uriel/experiments/fm06-dirichlet-grh/ci/w04_gate.py shard --root "$RUNNER_TEMP/w04" --build "$RUNNER_TEMP/build" --out "$RUNNER_TEMP/receipt" --name "$SHARD" --threads 4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-w04-shard-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.shard }}
+          path: ${{ runner.temp }}/receipt
+          if-no-files-found: warn
+          retention-days: 90
+  aggregate:
+    needs: [preflight, shards]
+    if: always() && needs.preflight.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 107a1194d4f48458a66340935fb889d03b13ab09
+          path: checkpoint
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen
+          persist-credentials: false
+      - name: Verify pinned campaign and materialize disposable input
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C checkpoint rev-parse HEAD)" = "107a1194d4f48458a66340935fb889d03b13ab09"
+          python3 checkpoint/research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen/verify.py --materialize w04-w06 --output "$RUNNER_TEMP/w04"
+          (cd "$RUNNER_TEMP/w04" && sha256sum -c SHA256SUMS)
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: fm06-w04-build-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: fm06-w04-shard-${{ github.run_id }}-${{ github.run_attempt }}-missing-*
+          path: ${{ runner.temp }}/shards
+          merge-multiple: false
+      - name: Require successful matrix and complete authenticated receipts
+        shell: bash
+        env:
+          MATRIX_RESULT: ${{ needs.shards.result }}
+        run: |
+          set -euo pipefail
+          test "$MATRIX_RESULT" = success
+          python3 control/research/uriel/experiments/fm06-dirichlet-grh/ci/w04_gate.py aggregate --root "$RUNNER_TEMP/w04" --build "$RUNNER_TEMP/build" --shards "$RUNNER_TEMP/shards" --out "$RUNNER_TEMP/aggregate"
+          cat "$RUNNER_TEMP/aggregate/verdict.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-w04-aggregate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/aggregate
+          if-no-files-found: warn
+          retention-days: 90
