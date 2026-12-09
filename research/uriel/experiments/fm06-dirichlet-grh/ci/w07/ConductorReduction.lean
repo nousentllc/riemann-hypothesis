@@ -446,11 +446,13 @@ theorem torsionArithmeticConvolution (l : ℕ) :
   rw [ArithmeticFunction.coe_zeta_mul_apply, torsionArithmeticApply]
   have h := torsionCountDivisorSum (n := n) (l := l)
   rw [h, Nat.cast_sum]
-  rw [← Finset.sum_coe_sort]
-  apply Finset.sum_congr rfl
-  intro d _
-  letI : NeZero d.val := ⟨(Nat.pos_of_mem_divisors d.2).ne'⟩
-  exact primitiveArithmeticApply.symm
+  calc
+    _ = ∑ d : n.divisors, primitiveArithmetic l d.val := by
+      apply Finset.sum_congr rfl
+      intro d _
+      letI : NeZero d.val := ⟨(Nat.pos_of_mem_divisors d.2).ne'⟩
+      exact primitiveArithmeticApply.symm
+    _ = _ := Finset.sum_coe_sort _ _
 
 /-- Exact global Möbius inversion, with no analytic or enumeration premise. -/
 theorem primitiveArithmeticMobius (l : ℕ) :
@@ -496,10 +498,13 @@ theorem primePowerTorsionSucc {p l : ℕ} (hp : p.Prime) (hl : l.Prime)
     have hne : (2 : ℕ) ≠ l := by omega
     simp [hne, hl.not_dvd_one]
   · rw [torsionArithmeticApply, oddPrimePowerTorsionCount (l := l) hp h2,
-      Nat.totient_prime_pow_succ hp, ← hpow, ← hl.dvd_mul]
+      Nat.totient_prime_pow_succ hp]
+    have hiff : l ∣ p ^ a * (p - 1) ↔ (p = l ∧ a ≠ 0) ∨ l ∣ p - 1 :=
+      hl.dvd_mul.trans (or_congr hpow Iff.rfl)
     by_cases hd : l ∣ p ^ a * (p - 1)
-    · rw [if_pos hd, Nat.gcd_eq_right hd]
-    · rw [if_neg hd, Nat.gcd_comm, (hl.coprime_iff_not_dvd.mpr hd).gcd_eq_one]
+    · rw [if_pos (hiff.mp hd), Nat.gcd_eq_right hd]
+    · rw [if_neg (fun h => hd (hiff.mpr h)), Nat.gcd_comm,
+        (hl.coprime_iff_not_dvd.mpr hd).gcd_eq_one]
       rfl
 
 /-- Closed local primitive count; a indexes the exponent a+1. -/
@@ -519,14 +524,14 @@ theorem primitivePrimePowerClosed {p l : ℕ} (hp : p.Prime) (hl : l.Prime)
     rw [primePowerTorsionSucc hp hl hl3, pow_zero,
       (torsionArithmeticMultiplicative l).map_one]
     by_cases he : p = l
-    · simp [he, hnot he]
+    · simp [he, hnot he, show ¬ l ≤ 1 by omega]
     · by_cases hd : l ∣ p - 1 <;> simp [he, hd]
   | succ a =>
     rw [primePowerTorsionSucc hp hl hl3, primePowerTorsionSucc hp hl hl3]
     cases a with
     | zero =>
       by_cases he : p = l
-      · simp [he, hnot he]
+      · simp [he, hnot he, show ¬ l ≤ 1 by omega]
       · by_cases hd : l ∣ p - 1 <;> simp [he, hd]
     | succ a =>
       by_cases he : p = l
@@ -562,7 +567,7 @@ noncomputable def exactPrimeTorsionEquiv {n l : ℕ} [NeZero n]
   letI : Fact l.Prime := ⟨hl⟩
   exact
     { toFun := fun χ => ⟨χ.1, χ.2.1, by
-        rw [← χ.2.2]; exact pow_orderOf_eq_one _⟩
+        exact (orderOf_eq_prime_iff.mp χ.2.2).1⟩
       invFun := fun χ => ⟨χ.1, χ.2.1, orderOf_eq_prime χ.2.2 (by
         intro he
         have hcond : χ.1.conductor = n := χ.2.1
