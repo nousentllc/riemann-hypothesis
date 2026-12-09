@@ -661,7 +661,7 @@ theorem primeGeneratorOfMem {n l : ℕ} [NeZero n]
   refine ⟨hψ, Subgroup.eq_of_le_of_card_ge (Subgroup.zpowers_le.mpr hm) ?_⟩
   calc
     Nat.card (Subgroup.zpowers χ) = l := (Nat.card_zpowers _).trans ho
-    _ = Nat.card (Subgroup.zpowers ψ) := ((Nat.card_zpowers _).trans hψ).symm
+    _ ≤ Nat.card (Subgroup.zpowers ψ) := le_of_eq ((Nat.card_zpowers _).trans hψ).symm
 
 /-- Each line has exactly l-1 primitive exact-order generators. -/
 theorem primitiveLineFiberCard {n l : ℕ} [NeZero n] (hl : l.Prime)
