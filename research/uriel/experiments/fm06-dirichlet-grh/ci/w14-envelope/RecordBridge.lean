@@ -65,28 +65,27 @@ theorem upperCheckSound {n y : ℕ} [NeZero n] (w : ℕ → List ℕ)
   rw [he,orderOf_one] at ho
   exact hl.ne_one ho.symm
 
+theorem containsSpec {α : Type*} [BEq α] [LawfulBEq α] (xs : List α) (a : α) :
+    xs.contains a = true ↔ a ∈ xs := by simp
+
+theorem notContainsSpec {α : Type*} [BEq α] [LawfulBEq α] (xs : List α) (a : α) :
+    (!xs.contains a) = true ↔ a ∉ xs := by
+  simp [containsSpec]
+
+theorem guardContainsSpec (n y p : ℕ) (ks : List ℕ) :
+    (if eligible n y p then ks.contains (p%n) else true) = true ↔
+      (eligible n y p = true → p%n ∈ ks) := by
+  cases h : eligible n y p <;> simp [h,containsSpec]
+
 theorem lowerCheckSpec (n y : ℕ) (c : LowerData) :
     lowerCheck n y c = true ↔ 3 ≤ n ∧ 1 ∈ c.keys ∧
       (∀ a ∈ c.keys, (a < n ∧ a.Coprime n) ∧ c.inverse a ∈ c.keys ∧
         a*c.inverse a % n = 1 ∧ ∀ b ∈ c.keys, a*b % n ∈ c.keys) ∧
       (∀ p < y+1, eligible n y p = true → p%n ∈ c.keys) ∧
       (c.outsider < n ∧ c.outsider.Coprime n) ∧ c.outsider ∉ c.keys := by
-  simp only [lowerCheck,lowerRows,Bool.and_eq_true,decide_eq_true_eq,List.contains_iff_mem,
-    List.all_eq_true,List.mem_range,validUnitSpec,beq_iff_eq,Bool.not_eq_true']
-  constructor
-  · rintro ⟨hn,h1,hr,hp,ho,hnm⟩
-    refine ⟨hn,h1,hr,?_,ho,?_⟩
-    · intro p hlt he
-      simpa only [he,if_true,List.contains_iff_mem] using hp p hlt
-    · simpa using hnm
-  · rintro ⟨hn,h1,hr,hp,ho,hnm⟩
-    refine ⟨hn,h1,hr,?_,ho,?_⟩
-    · intro p hlt
-      by_cases h : eligible n y p = true
-      · simpa only [h,if_true,List.contains_iff_mem] using hp p hlt h
-      · have hf : eligible n y p = false := by simpa using h
-        simp [hf]
-    · simpa using hnm
+  simp only [lowerCheck,lowerRows,Bool.and_eq_true,decide_eq_true_eq,
+    notContainsSpec,containsSpec,List.all_eq_true,List.mem_range,validUnitSpec,
+    beq_iff_eq,guardContainsSpec]
 
 theorem lowerCheckSound {n y : ℕ} [NeZero n] (c : LowerData)
     (h : lowerCheck n y c = true) : generationFails n y := by
@@ -169,7 +168,10 @@ theorem recordEnvelopeCorrect (B : ℕ) (R : List (ℕ × ℕ))
     · rintro ⟨hn3,z,hz,hmin,hprev⟩
       obtain ⟨r,hr,hle,hu⟩ := hcover n hn3 hn
       by_cases he : r.1 = n
-      · exact ⟨r.2,by simpa only [← he,Prod.eta] using hr⟩
+      · rcases r with ⟨a,b⟩
+        change a = n at he
+        subst a
+        exact ⟨b,hr⟩
       · obtain ⟨hr3,_,hy,_,hl⟩ := hends r hr
         have hzle : z ≤ r.2 := by
           by_contra! hgt
@@ -201,7 +203,7 @@ theorem envelopeCheckSound (B : ℕ) (R : List (ℕ × ℕ))
     have hx := List.all_eq_true.mp hh.1 m (List.mem_range.mpr (by omega))
     have hr : assign m ∈ R ∧ (assign m).1 ≤ m ∧
         upperCheck m (assign m).2 (words m) = true := by
-      simpa only [if_neg (not_lt.mpr hm),Bool.and_eq_true,List.contains_iff_mem,decide_eq_true_eq] using hx
+      simpa only [if_neg (not_lt.mpr hm),Bool.and_eq_true,containsSpec,decide_eq_true_eq] using hx
     letI : NeZero m := ⟨by omega⟩
     exact ⟨assign m,hr.1,hr.2.1,upperCheckSound _ hr.2.2⟩
   have he (r : ℕ × ℕ) (hr : r ∈ R) :
@@ -225,6 +227,9 @@ theorem envelopeCheckSound (B : ℕ) (R : List (ℕ × ℕ))
 #print axioms generationMonotone
 #print axioms wordTrivial
 #print axioms upperCheckSound
+#print axioms containsSpec
+#print axioms notContainsSpec
+#print axioms guardContainsSpec
 #print axioms lowerCheckSpec
 #print axioms lowerCheckSound
 #print axioms leastCutoff
