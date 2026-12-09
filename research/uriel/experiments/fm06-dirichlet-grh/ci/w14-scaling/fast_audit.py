@@ -3,11 +3,11 @@ import hashlib,json,re,sys
 from pathlib import Path
 p=Path(sys.argv[1])
 groups={
- "fast-arithmetic.log":("FM06.Fast.",["primeFast","primeFastSpec","primeFastEq","binaryPowEq","factorFast","rootFast","rootGuardFast","rowFast","rowsFast","fullFast","factorFastEq","rootFastEq","rootGuardFastEq","rowFastEq","rowsFastEq","fullFastEq","fullFastSound","fastPrimeSmoke","fastPowerSmoke","fastPowerReduction","fastFullSmoke","fastRejectSmoke"]),
+ "fast-arithmetic.log":("FM06.Fast.",["primeFast","primeFastSpec","primeFastEq","binaryPowEq","factorFast","rootFast","rootGuardFast","rowFast","rowsFast","fullFast","factorFastEq","rootFastEq","rootGuardFastEq","rowFastEq","rowsFastEq","fullFastEq","fullFastSound","fastPrimeSmoke","fastPowerSmoke","fastPowerReduction","fastFullSmoke","fastRejectSmoke","trialFast","trialFastSpec","powFuel","powFuelEq","powFast","powFastEq"]),
  "fast-routing.log":("FM06.Fast.",["squareKeys","largeKeys","listGcd","gcdKeysSpec","gcdFast","shapeFast","dedupKeys","memDedupKeys","tableCheck","orderKeys","factorKeys","squareKeysSet","largeKeysSet","gcdFastCorrect","shapeFastSpec","orderKeysCorrect","blockFast","blockFastSound","boundedGenerationFromFastBlocks"]),
  "fast-pilot.log":("FM06.FastPilot.",["blockLeft","blockRight","blockWhole","missingFactor","missingRank","missingUnionTable","missingGcdTable","corruptUnionTable","ignoredSquareTables","covers","acceptedBlocks","composedOddExclusion"])
 }
-no_choice={"primeFast","factorFast","rootFast","rootGuardFast","rowFast","rowsFast","fullFast","squareKeys","largeKeys","listGcd","gcdFast","shapeFast","dedupKeys","tableCheck","orderKeys","blockFast","fastPrimeSmoke","fastPowerReduction","fastFullSmoke","fastRejectSmoke","blockLeft","blockRight","blockWhole","missingFactor","missingRank","missingUnionTable","missingGcdTable","corruptUnionTable","ignoredSquareTables"}
+no_choice={"trialFast","powFuel","powFast","primeFast","factorFast","rootFast","rootGuardFast","rowFast","rowsFast","fullFast","squareKeys","largeKeys","listGcd","gcdFast","shapeFast","dedupKeys","tableCheck","orderKeys","blockFast","fastPrimeSmoke","fastPowerReduction","fastFullSmoke","fastRejectSmoke","blockLeft","blockRight","blockWhole","missingFactor","missingRank","missingUnionTable","missingGcdTable","corruptUnionTable","ignoredSquareTables"}
 result={}
 for log,(prefix,names) in groups.items():
     s=(p/log).read_text()

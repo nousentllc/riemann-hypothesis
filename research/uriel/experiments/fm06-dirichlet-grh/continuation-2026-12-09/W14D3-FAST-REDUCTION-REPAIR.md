@@ -1,0 +1,5 @@
+# W14D.3 first integrated gate: reference equivalences accepted, reduction failed
+
+Run 48357999407, job 148496437100, candidate ced28c76c67851ef52aee7ee22a5294bd9c37359. The 11-root ScalableArithmetic re-audit passed. FastArithmetic equivalence statements and fullFastSound elaborated with only standard axioms; the overall run failed on four concrete kernel reduction smoke statements (sqrt and well-founded binary power did not reduce in decide). Preserve the failed result; no block proof or performance claim. Artifact 16309309066.
+
+Repair the actual executable boundary: structural recursion with explicit fuel; trial division stops at d*d>p and never computes Nat.sqrt, with equivalence to the prime specification established in proof-only code. Binary power uses exponent-halving with a fuel parameter and an exact rawPow fallback; prove agreement with the previously accepted binaryModPow for all fuel and arbitrary inputs. The runtime fullFast predicate uses powFast instead. The original smoke cases, theorem statements about acceptance and no-choice policy are unchanged. Add six audited definitions/lemmas. No native_decide, no reduced control domain.
