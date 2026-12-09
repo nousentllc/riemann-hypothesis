@@ -1,0 +1,65 @@
+name: FM-06 W14 arithmetic stress pilot
+on:
+  push:
+    branches: [experiments/fm06-w07-formal-closure]
+    paths:
+      - '.github/workflows/fm06-w14-stress.yml'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/ci/w14-stress/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stress:
+    if: github.repository == 'nousentllc/riemann-hypothesis' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w14-stress/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 107a1194d4f48458a66340935fb889d03b13ab09
+          path: checkpoint
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen/versions/w04-w06/code
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 16944ed3b56c5bcbeb63b57d7fa6637dc25f65dd
+          path: pilot
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w13
+          persist-credentials: false
+      - name: Compile original implementation and execute fixed stress protocol
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C control rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C checkpoint rev-parse HEAD)" = "107a1194d4f48458a66340935fb889d03b13ab09"
+          test "$(git -C pilot rev-parse HEAD)" = "16944ed3b56c5bcbeb63b57d7fa6637dc25f65dd"
+          mkdir "$RUNNER_TEMP/stress-build"
+          cp "checkpoint/research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen/versions/w04-w06/code/odd_harmonic.cpp" "$RUNNER_TEMP/stress-build/"
+          cp "pilot/research/uriel/experiments/fm06-dirichlet-grh/ci/w13/pilot.py" "$RUNNER_TEMP/stress-build/"
+          cp control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-stress/{stress.py,harness.cpp,PROTOCOL.md} "$RUNNER_TEMP/stress-build/"
+          cd "$RUNNER_TEMP/stress-build"
+          echo "c36f44f53419859ad338678a900872cb2d72152a6b0885d6ca413b3a091c87bb  odd_harmonic.cpp" | sha256sum -c
+          for y in 2 7 139; do g++ -std=c++17 -O2 -pthread -DCUTOFF="$y" harness.cpp -o "stress-$y"; done
+          python3 -u stress.py --out "$RUNNER_TEMP/stress-evidence" --bin "$PWD"
+          cp {stress.py,harness.cpp,PROTOCOL.md,odd_harmonic.cpp,pilot.py} "$RUNNER_TEMP/stress-evidence/"
+          cd "$RUNNER_TEMP/stress-evidence"
+          printf '%s\n' "$GITHUB_SHA" > commit.txt
+          python3 --version > environment.txt
+          g++ --version >> environment.txt
+          sha256sum * > "$RUNNER_TEMP/stress-manifest"
+          mv "$RUNNER_TEMP/stress-manifest" SHA256SUMS
+          sha256sum -c SHA256SUMS
+          cat verdict.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-w14-stress-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/stress-evidence
+          if-no-files-found: warn
+          retention-days: 90
