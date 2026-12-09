@@ -1,5 +1,9 @@
 # FM-06 — single continuation handoff
 
+**Current continuation (supersedes the numerical and Lean status in the historical sections below).** All-order computational certification now reaches **100 billion / 24 strict records / maximum 167**. All 88 remaining shards and the aggregation gate passed. W06 has five and W07 six kernel-checked roots with only the three standard Lean axioms; full wild-prime arithmetic, the global certificate bridge and independent export replay remain open. W08 gives the exact finite quadratic-null expectation 3,886.7774 versus 190 observed failures at cutoff 97; W09 reduces the sharp-constant middle certificate to seven inherited intervals. [Current continuation checkpoint](../continuation-2026-12-09/README.md) · [W07–W09 report](../continuation-2026-12-09/REPORT.md). The portable continuation ZIP (64-entry manifest) has SHA-256 `60b656ae5169d0f07ea9d7ba5ea639b00913d4dd1fe0042fc93b2fcfab136e29`; hosted artifact IDs and hashes are in the continuation README. The ZIP itself is not imported here. 
+
+## Historical handoff (preserved)
+
 **Checkpoint: 9 December 2026.** This is a routing and recovery index, not a new proof, numerical run or publication deposit.
 
 ## Canonical live research
