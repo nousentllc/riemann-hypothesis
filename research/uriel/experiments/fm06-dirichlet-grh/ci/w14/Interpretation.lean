@@ -402,6 +402,210 @@ theorem boundedGenerationFromListedChecks (B n y : ℕ) [NeZero n] (hn : n ≤ B
   have hl := oddCandidateOrderListed (by omega : m ≠ 0) hc
   exact hsound m l hm hB hl (checkIntervalSound hcheck m l ⟨hm,hB⟩ hl)
 
+
+/-! W14D.2. Executable typed certificate checker. The input is a finite
+factorization plus lookup functions; the external serialization/decoder and
+efficient block producer are separate obligations. No classical choice is
+used to compute the acceptance bit. -/
+
+/-- Canonical residue of an integer modular power. -/
+def certificateModPow (b k m : ℕ) : ℕ := ((b : ZMod m) ^ k).val
+
+theorem certificateModPowCast {m : ℕ} [NeZero m] (b k : ℕ) :
+    (certificateModPow b k m : ZMod m) = (b : ZMod m) ^ k :=
+  ZMod.natCast_zmod_val _
+
+abbrev RootResidueValid (p l r : ℕ) : Prop :=
+  1 < r ∧ r < p ∧ certificateModPow r l p = 1
+
+abbrev ArithmeticRowValid (p l r b k : ℕ) : Prop :=
+  if l ∣ p - 1 then
+    certificateModPow r k p = certificateModPow b ((p - 1) / l) p
+  else certificateModPow b (p - 1) (p ^ 2) = 1 + p * k
+
+/-- A checked nonidentity residue of prime-order torsion is an actual unit
+    of exact order l, with the advertised representative. -/
+theorem rootFromResidue {p l r : ℕ} (hp : p.Prime) (hl : l.Prime)
+    (h : RootResidueValid p l r) :
+    ∃ g : (ZMod p)ˣ, orderOf g = l ∧ (g : ZMod p) = r := by
+  letI : NeZero p := ⟨hp.ne_zero⟩
+  letI : Fact l.Prime := ⟨hl⟩
+  have hcop : r.Coprime p :=
+    (hp.coprime_iff_not_dvd.mpr (fun hd =>
+      (not_le_of_gt h.2.1) (Nat.le_of_dvd (by omega) hd))).symm
+  let g := ZMod.unitOfCoprime r hcop
+  have hg : (g : ZMod p) = r := ZMod.coe_unitOfCoprime _ _
+  have hpow : g ^ l = 1 := by
+    apply Units.ext
+    rw [Units.val_pow_eq_pow_val, hg, Units.val_one]
+    have he := congrArg (fun k : ℕ => (k : ZMod p)) h.2.2
+    simpa only [certificateModPowCast, Nat.cast_one] using he
+  have hne : g ≠ 1 := by
+    intro he
+    have hh : (r : ZMod p) = 1 := hg.symm.trans
+      (congrArg (fun u : (ZMod p)ˣ => (u : ZMod p)) he)
+    have hv := congrArg ZMod.val hh
+    rw [ZMod.val_natCast_of_lt h.2.1, ZMod.val_one'' hp.ne_one] at hv
+    omega
+  exact ⟨g, orderOf_eq_prime hpow hne, hg⟩
+
+/-- Interpret the raw modular arithmetic identity as a genuine local
+    scalar coordinate value. This handles arbitrary positive exponents. -/
+theorem localCoordinateFromArithmetic {p l a : ℕ}
+    (hp : p.Prime) (hl : l.Prime) (hl3 : 3 ≤ l) (ha : 0 < a)
+    (hactive : l ∣ p - 1 ∨ (p = l ∧ 2 ≤ a))
+    (r : ℕ) (hr : l ∣ p - 1 → RootResidueValid p l r) :
+    ∃ ρ : (ZMod (p ^ a))ˣ →* Multiplicative (ZMod l),
+      Function.Surjective ρ ∧
+      ρ.ker = (powMonoidHom l : (ZMod (p ^ a))ˣ →* (ZMod (p ^ a))ˣ).range ∧
+      ∀ (u : (ZMod (p ^ a))ˣ) (b k : ℕ),
+        (u : ZMod (p ^ a)) = b → ArithmeticRowValid p l r b k →
+        (ρ u).toAdd = (k : ZMod l) := by
+  letI : NeZero p := ⟨hp.ne_zero⟩
+  letI : NeZero (p ^ a) := ⟨pow_ne_zero _ hp.ne_zero⟩
+  by_cases ht : l ∣ p - 1
+  · obtain ⟨g, hg, hgr⟩ := rootFromResidue hp hl (hr ht)
+    have he : p - 1 = l * ((p - 1) / l) := (Nat.mul_div_cancel' ht).symm
+    have hq : 0 < (p - 1) / l := by
+      apply Nat.pos_of_ne_zero
+      intro hz
+      rw [hz, mul_zero] at he
+      exact (Nat.sub_pos_of_lt hp.one_lt).ne' he
+    obtain ⟨ρ, hs, hk, hcal⟩ :=
+      tamePrimePowerCoordinate hp hl hl3 ha he hq g hg
+    refine ⟨ρ, hs, hk, ?_⟩
+    intro u b k hu hh
+    have hh' : certificateModPow r k p =
+        certificateModPow b ((p - 1) / l) p := if_pos ht ▸ hh
+    apply (hcal u k).mpr
+    apply Units.ext
+    rw [Units.val_pow_eq_pow_val, Units.val_pow_eq_pow_val, hgr,
+      ZMod.unitsMap_val, hu, ZMod.cast_natCast]
+    have hv := congrArg (fun x : ℕ => (x : ZMod p)) hh'
+    simpa only [certificateModPowCast] using hv
+  · obtain ⟨he, ha2⟩ := hactive.resolve_left ht
+    subst l
+    letI : NeZero (p ^ 2) := ⟨pow_ne_zero _ hp.ne_zero⟩
+    obtain ⟨ρ, hs, hk, hcal⟩ := wildPrimePowerCoordinate hp hl3 ha2
+    refine ⟨ρ, hs, hk, ?_⟩
+    intro u b k hu hh
+    have hh' : certificateModPow b (p - 1) (p ^ 2) = 1 + p * k :=
+      if_neg ht ▸ hh
+    rw [hcal]
+    unfold wildFermatNat
+    rw [ZMod.unitsMap_val, hu, ZMod.cast_natCast]
+    change (((certificateModPow b (p - 1) (p ^ 2) - 1) / p : ℕ) : ZMod p) = _
+    rw [hh']
+    have hsub : 1 + p * k - 1 = p * k := by omega
+    rw [hsub, Nat.mul_div_cancel_left _ hp.pos]
+
+/-- Input lookup tables indexed by natural prime labels. Only the finite
+    active support is read. No proof object or asserted result bit is input. -/
+structure FullRankData where
+  root : ℕ → ℕ
+  label : ℕ → ℕ
+  entry : ℕ → ℕ → ℕ
+  inverse : ℕ → ℕ → ℕ
+
+abbrev FactorActive (f : ℕ →₀ ℕ) (l : ℕ) :=
+  {p : f.support // l ∣ (p : ℕ) - 1 ∨ ((p : ℕ) = l ∧ 2 ≤ f p)}
+
+def certificateMatrix (f : ℕ →₀ ℕ) (l : ℕ) (v : ℕ → ℕ → ℕ) :
+    Matrix (FactorActive f l) (FactorActive f l) (ZMod l) :=
+  fun i j => v i.1 j.1
+
+abbrev FullCertificateValid (n l y : ℕ) (f : ℕ →₀ ℕ) (c : FullRankData) : Prop :=
+  3 ≤ n ∧ l.Prime ∧ 3 ≤ l ∧
+  (∀ p ∈ f.support, Nat.Prime p) ∧ f.prod (· ^ ·) = n ∧
+  (∀ p : FactorActive f l, l ∣ (p.1 : ℕ) - 1 →
+      RootResidueValid p.1 l (c.root p.1)) ∧
+  (∀ i : FactorActive f l, (c.label i.1).Prime ∧ c.label i.1 ≤ y ∧
+      (c.label i.1).Coprime n ∧
+      ∀ p : FactorActive f l, c.entry i.1 p.1 < l ∧
+        ArithmeticRowValid p.1 l (c.root p.1) (c.label i.1) (c.entry i.1 p.1)) ∧
+  (∀ i j : FactorActive f l, c.inverse i.1 j.1 < l ∧
+      (certificateMatrix f l c.entry * certificateMatrix f l c.inverse) i j =
+        (1 : Matrix (FactorActive f l) (FactorActive f l) (ZMod l)) i j)
+
+/-- The acceptance bit is computed by finite arithmetic and bounded quantifiers. -/
+def fullCertificateCheck (n l y : ℕ) (f : ℕ →₀ ℕ) (c : FullRankData) : Bool :=
+  decide (FullCertificateValid n l y f c)
+
+/-- Soundness for the exact executable typed checker, not an assumed
+    relation between the supplied rows and a character representation. -/
+theorem fullCertificateCheckSound {n l y : ℕ} (f : ℕ →₀ ℕ) (c : FullRankData)
+    (h : fullCertificateCheck n l y f c = true) :
+    ¬ ∃ ψ : DirichletCharacter ℂ n, orderOf ψ = l ∧
+        ∀ u ∈ smallPrimeUnits n y, ψ u = 1 := by
+  classical
+  have hv : FullCertificateValid n l y f c := of_decide_eq_true h
+  obtain ⟨hn, hl, hl3, hp, hprod, hroot, hrow, hinv⟩ := hv
+  have hf := factorizationCertificate hp hprod
+  subst f
+  have hn0 : n ≠ 0 := by omega
+  letI : NeZero n := ⟨hn0⟩
+  have hlocal : ∀ p : ActivePrime n l,
+      ∃ ρ : (ZMod (PrimePower n p.1))ˣ →* Multiplicative (ZMod l),
+        Function.Surjective ρ ∧
+        ρ.ker = (powMonoidHom l : (ZMod (PrimePower n p.1))ˣ →* (ZMod (PrimePower n p.1))ˣ).range ∧
+        ∀ (u : (ZMod (PrimePower n p.1))ˣ) (b k : ℕ),
+          (u : ZMod (PrimePower n p.1)) = b →
+          ArithmeticRowValid p.1 l (c.root p.1) b k →
+          (ρ u).toAdd = (k : ZMod l) := by
+    intro p
+    have hprime : (p.1 : ℕ).Prime := Nat.prime_of_mem_primeFactors p.1.2
+    have ha : 0 < n.factorization p.1 := by
+      apply Nat.pos_of_ne_zero
+      exact Finsupp.mem_support_iff.mp (by simpa only [Nat.support_factorization] using p.1.2)
+    exact localCoordinateFromArithmetic hprime hl hl3 ha p.2 (c.root p.1) (hroot p)
+  choose ρ hsurj hker hcal using hlocal
+  let R := coordinateProduct hn0 ρ
+  have hs : Function.Surjective R := coordinateProductSurjective hn0 ρ hsurj
+  have hk : R.ker = (powMonoidHom l : (ZMod n)ˣ →* (ZMod n)ˣ).range :=
+    coordinateProductKernel hn0 ρ hker (inactiveFactorKernel hl)
+  let A := certificateMatrix n.factorization l c.entry
+  let B := certificateMatrix n.factorization l c.inverse
+  have hAB : A * B = 1 := by
+    ext i j
+    exact (hinv i j).2
+  apply fullRankCertificateSound hl R hs (le_of_eq hk) A B hAB
+  intro i
+  obtain ⟨hprime, hy, hc, hentries⟩ := hrow i
+  let u := ZMod.unitOfCoprime (c.label i.1) hc
+  have hu : (u : ZMod n) = c.label i.1 := ZMod.coe_unitOfCoprime _ _
+  refine ⟨u, ⟨c.label i.1, hprime, hy, hu⟩, ?_⟩
+  funext p
+  change (coordinateProduct hn0 ρ u).toAdd p = (c.entry i.1 p.1 : ZMod l)
+  rw [coordinateProductProjection]
+  apply hcal p _ (c.label i.1) (c.entry i.1 p.1)
+  · rw [ZMod.unitsMap_val, hu, ZMod.cast_natCast]
+  · exact (hentries p).2
+
+/-- Shape pruning is allowed only at the minimal-cost routing boundary. -/
+def checkedOddCandidate (y : ℕ) (supply : ℕ → ℕ → (ℕ →₀ ℕ) × FullRankData)
+    (m l : ℕ) : Bool :=
+  if decide (shapeFilter m) then
+    fullCertificateCheck m l y (supply m l).1 (supply m l).2
+  else true
+
+/-- End-to-end odd-branch composition for the typed checker: the previous
+    assumed pair-checker-soundness argument is discharged. The interval
+    acceptance and the quadratic exclusion premise remain explicit. -/
+theorem boundedGenerationFromExecutableCertificates (B n y : ℕ) [NeZero n] (hn : n ≤ B)
+    (supply : ℕ → ℕ → (ℕ →₀ ℕ) × FullRankData)
+    (hcheck : checkInterval 3 B y (checkedOddCandidate y supply) = true)
+    (hquad : ∀ f (χ : DirichletCharacter ℂ f), f ≠ 0 → χ.IsPrimitive →
+      orderOf χ = 2 → ¬ obstructionCost f y χ ∣ n) :
+    ¬ generationFails n y := by
+  apply boundedGenerationFromRankChecks B n y hn hquad
+  intro m l hm hB hc
+  have hl := oddCandidateOrderListed (by omega : m ≠ 0) hc
+  have hv := checkIntervalSound hcheck m l ⟨hm,hB⟩ hl
+  have hshape := oddCandidatePassesShape hc
+  have hh : fullCertificateCheck m l y (supply m l).1 (supply m l).2 = true := by
+    simpa only [checkedOddCandidate, decide_eq_true hshape, if_true] using hv
+  exact fullCertificateCheckSound _ _ hh
+
 #print axioms factorizationCertificate
 #print axioms scalarKernelFromSurj
 #print axioms tamePrimePowerCoordinate
@@ -431,4 +635,13 @@ theorem boundedGenerationFromListedChecks (B n y : ℕ) [NeZero n] (hn : n ≤ B
 #print axioms checkIntervalSound
 #print axioms checkAdjacentIntervals
 #print axioms boundedGenerationFromListedChecks
+#print axioms certificateModPow
+#print axioms certificateModPowCast
+#print axioms rootFromResidue
+#print axioms localCoordinateFromArithmetic
+#print axioms certificateMatrix
+#print axioms fullCertificateCheck
+#print axioms fullCertificateCheckSound
+#print axioms checkedOddCandidate
+#print axioms boundedGenerationFromExecutableCertificates
 end FM06.Interpretation
