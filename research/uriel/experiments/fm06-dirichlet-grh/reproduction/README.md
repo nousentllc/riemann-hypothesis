@@ -1,6 +1,6 @@
 # Reproducing FM-06
 
-For the current paper, begin with the [v6 manuscript and its reproducibility package](../reports/README.md). The package contains the evidence referenced in the paper and the instructions for rebuilding its source materials.
+For the current paper, begin with the [v8 manuscript and its reproducibility package](../reports/README.md). The package contains the evidence referenced in the paper and the instructions for rebuilding its source materials.
 
 Choose the route that matches your question:
 
@@ -12,6 +12,7 @@ Choose the route that matches your question:
 | Inspect earlier independent proof checks | [Conditional Bach and Miller replay](../records/conditional-challenge-final/README.md) and [export matrix](export-matrix.csv) |
 | Investigate large-export resource use | [Joint 25-declaration replay](../linux-bounded-results/joint-25/README.md) and [full-provider measurements](../linux-bounded-results/full-provider/README.md) |
 | Reproduce an earlier manuscript | [Legacy Reports](../reports/Legacy%20Reports/README.md) |
+| Resume the later Bach–Huelsbergen certification and W06 candidates | [Unified handoff](../handoff/README.md) · [Campaign reproduction guide](../bach-huelsbergen/REPRODUCIBILITY.md) |
 | Recompute the subgroup record and cutoff surveys or run the exporter fixture | [Three Verifiable Corrections](../reports/supplements/verifiable-corrections/README.md) |
 | Check the null-frame cost and coverage examples | [The Change of Directions](../reports/supplements/null-frame-lemma/README.md) |
 
@@ -21,7 +22,7 @@ Start in the experiment directory. Python 3.11 or later runs the numerical contr
 
 ## Inputs for the historical finite-certification route (Lean 4.36)
 
-For the completed integrated Lean 4.35 route, use the [shorter-provider reproduction guide](../records/shorter-provider-replay/README.md) and its v6 package. Do not substitute the older toolchain for the final replay.
+For the completed integrated Lean 4.35 route, use the [shorter-provider reproduction guide](../records/shorter-provider-replay/README.md) and its pinned integrated replay package. Do not substitute the older toolchain for the final replay.
 
 Use LLS revision `649ccd812871bba1c41e7a9783ac267d4bdce574` and the Lean 4.36.0 Darwin arm64 distribution with `lean`, `leanexport`, `leanchecker` and `con-ron`. Set `FM06_BIN` to its absolute `bin` directory and `FM06_LLS_CHECKOUT` to the absolute path of a disposable checkout built with that toolchain.
 

@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,tabularx,longtable,graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0.18em}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}\newcommand{\N}{\mathbb N}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Nous Enterprises LLC}\rhead{\small Technical report}\cfoot{\thepage}
+\hypersetup{pdfauthor={Justin Candler}}
+
+\title{Binder Annotation Fidelity in Lean's NDJSON Exporter: A Cross-Toolchain Evaluation}
+\author{Justin Candler\\\small Independent researcher, Nous Enterprises LLC}
+\date{8 December 2026 --- archival technical report; upstream contribution}
+\begin{document}\maketitle
+\begin{abstract}
+Lean's NDJSON proof exporter represents binder names and binder annotations explicitly, although the kernel's default expression equivalence ignores them. A previously reported mismatch between the cache key and the exported representation can therefore change the recorded calling convention without invalidating kernel typing. We evaluate the existing structural-key remedy in the bundled exporter, including both the expression-index and metadata-removal caches. On pinned Lean 4.36.0 and 7 December 2026 nightly toolchains, stock and matched-control exporters lose binder information on selected closures; the two-cache patch eliminates all detected discrepancies in the normalized readback tests. Ablation identifies the second cache as necessary for certain within-expression examples. Full-Mathlib exports on an M2 Mac increase by 1.78\% in raw bytes and 10.3\% in mean export time across three runs per build; checker timing effects vary by checker and sample size. We distinguish the earlier discovery and remedy from the present empirical evaluation, representation fidelity from soundness, declared axioms from transitive dependencies, and field-level tests from whole-environment acceptance. All claims are restricted to the pinned implementations, workloads and receipts.
+This report documents independent evaluation of an existing upstream remedy; it is retained as technical documentation supporting the existing issue discussion, rather than a priority or novelty submission.\end{abstract}
+\noindent\textbf{Keywords:} Lean; serialization; structural equality; binder annotations; proof replay; reproducible benchmarks
+
+\section{Problem and related reports}
+Lean's exported proof streams support independent checking, cross-toolchain comparison and downstream tooling \citep{leanref,release435}. The NDJSON format records binder names and binder information, including explicit, implicit and instance-implicit arguments \citep{fmt}. The kernel's equality intentionally abstracts over binder names and annotations: these distinctions do not change the typing of the underlying dependent function. An exporter using the same coarser equality for deduplication can nevertheless lose information required by an annotation-sensitive consumer. We study this as a representation-fidelity issue, not a demonstrated kernel soundness defect.
+
+The issue and proposed fix have direct prior art. On 24 October 2026, \texttt{ascrivener} reported export-order dependence of binder names and information in standalone \texttt{lean4export}, including its effects on content hashing, and proposed structural key equality \citep{issue58}. On 28 October \texttt{JoAdo07} opened PR 59. The 27 November discussion with \texttt{nyapicom} identified the separate metadata-removal cache as another source of within-expression collisions; the revised patch keys both caches structurally and includes a mixed-binder regression test \citep{pr59}. Core issue 16672, opened by \texttt{ericeallen} on 22 November, reports the analogous bundled exporter and statement-comparison behavior. The 27 November comment explicitly identifies both caches \citep{issue16672}. Core issue 16705 addresses exporter memory with a different indexing representation, preserving its equality relation; it is relevant to scaling, not a substitute for the fidelity fix \citep{issue16705}. These reports precede the present work. Our contributions are independent evaluation of the known remedy in core, two-cache ablation, field-level comparisons across pinned toolchains, and full-Mathlib cost measurements. We do not claim discovery or priority for the bug or its two-cache fix.
+
+\section{Mechanism and patch}
+Let $E$ be expressions prior to serialization, $\sim$ the equality used in the cache and $R(e)$ the intended annotation-sensitive expression record (after specified metadata normalization). Reusing an entry based on $e\sim e'$ is sound for the \emph{representation contract} only when $R(e)=R(e')$; it can be sound for kernel validity under a strictly weaker condition. In the pinned exporter, the default equality of \texttt{Expr} identifies expressions differing in binder information and names \citep{lean4stable,lean4master}. The wire representation preserves these fields. Reusing an index for two such expressions can make the first visited representative determine the annotation attached to the later expression. This behavior is order-dependent even though the resulting kernel-checkable proof is valid.
+
+There are two sites at which this occurs. \texttt{visitedExprs} assigns numbered expression nodes; its equivalence relation governs which records can share an index. \texttt{noMDataExprs} memoizes the removal of expression metadata within a dump. Although that cache resets for each top-level dump, it can identify distinct annotation-bearing subtrees in a single expression before the numbering cache sees them. Repairing only the numbering cache cannot recover information already discarded in the earlier stage.
+
+The archived patch \citep{parent} changes both map key types to \texttt{ExprStructEq}, using its structural equality instead of the default \texttt{Expr} equality. The relevant state change in the bundled exporter is schematically
+\begin{verbatim}
+- visitedExprs : HashMap Expr Nat
++ visitedExprs : HashMap ExprStructEq Nat
+- noMDataExprs : HashMap Expr Expr
++ noMDataExprs : HashMap ExprStructEq Expr
+\end{verbatim}
+with matching key wrapping at lookup and insertion sites. This implements the same structural-key principle as the earlier PR 59; we do not propose it as a novel algorithm. A hash coarser than equality is permissible if equal keys hash equally; it may change collision and sharing costs. The full pinned diff is in the parent archive and the outreach supplement. A stricter key does not imply byte-for-byte export invariance under arbitrary root order; it preserves the compared annotation-sensitive fields modulo the specified normalization.
+
+\section{Experimental design and fidelity metric}
+The archived fixtures run under Lean 4.36.0 at commit \nolinkurl{611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9} and the 7 December nightly at \nolinkurl{6cb9bf8b09f224acd014db1b28f06c7608bc102b}. The stable Mathlib benchmark pins commit \nolinkurl{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}. These are exact tested revisions, not an assertion about an evolving \texttt{master} branch.
+
+A minimal fixture uses definitions with the same function type up to binder annotation, and reverses their order in the selected root list. The decoded export can attach the first visited calling convention to both declarations. The archive's \texttt{ExportOrder.lean} includes this and a real core closure. The readback program resolves serialized expression indices, compares the type and value fields against the compiled environment using structural equality after explicitly erasing metadata and normalizing the nondependent-let flag, and counts remaining mismatches after additionally erasing binder names. The latter isolates residual binder-information or other structural differences in these fixtures; it is not a complete independent semantic verifier. The normalization is part of the measured contract. The fixture and source-level expected values are distinct from a mere count of accepted declarations.
+
+Each stable/nightly matrix crosses three exporter configurations (stock, source-built unchanged copy, both-cache patch), two root sets and two orders. The unchanged copy controls for rebuilding the executable. We also examine a separate four-way ablation on three Mathlib/FM-06 closures, changing neither cache, each alone, or both. Checker acceptance and field fidelity are reported separately. The present preparation re-ran the archived receipt auditors and reconciled all 24 stable/nightly rows; the actual Lean binaries and full raw proof streams are not included in the archive, so the kernel runs remain archived observations rather than newly performed runs.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrrrr}\toprule
+Closure & Fields & Stock & Metadata & Index & Both\\\midrule
+FM-06 six roots &62&11&11&0&0\\
+Galois &686&97&97&1&0\\
+Nat prime &1111&152&152&1&0\\\bottomrule
+\end{tabular}
+\caption{Archived ablation, numbers of mismatched normalized type/value fields. Metadata and Index denote single-cache changes. The last two closures demonstrate that changing the index cache alone is insufficient.}\label{tab:ablation}
+\end{table}
+
+For the Linux stable/nightly demo closure (44 fields), stock reports seven differences, two remaining after binder-name erasure, in either root order. For the stable core closure (982 fields) the corresponding stock counts are 204/196 and residual 14/16 in forward/reverse order. For the nightly core closure (996 fields) they are 200/192, residual 14/16. Both-cache patched comparisons report zero normalized differences in every tested cell. The stock and unchanged-copy readbacks and digests agree. All 24 exports receive recorded stock Lean and verified con-ron acceptance; Nanoda 0.4.17 records acceptance of the 12 stable cells, while the nightly wire-format compatibility case does not produce a verdict. The earlier 26 FM-06 runs have 52 paired acceptances and 18 distinct stream digests. These observations are consistent with the separation of annotation-sensitive equality from kernel typing.
+
+\section{Large-workload costs}
+To investigate tradeoffs beyond the minimal fixture, the parent benchmark exports pinned Mathlib on an Apple M2 Mac with 24 GiB unified memory. The ordered declaration inventory matches between stock and patched streams: 739,167 ordered names and 721,845 declaration records under the archived counting convention. This is not a proof that every source expression field agrees; the exhaustive normalized readback tests in the preceding section are scoped to the selected closures. Compression settings and raw sizes are reported separately.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrr}\toprule
+Metric & Stock & Patched & Change\\\midrule
+Raw bytes &6,326,141,213&6,438,862,485&+1.78\%\\
+Expression records &107,037,712&108,318,705&+1.20\%\\
+Gzip level 6 bytes &996,713,573&1,012,030,472&+1.54\%\\
+Zstd level 3 bytes &1,051,292,121&1,068,394,078&+1.63\%\\\bottomrule
+\end{tabular}
+\caption{Matched full-Mathlib exports, M2 workload. Byte increases are measured consequences of less sharing under structural keys in these streams.}\label{tab:bytes}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrrl}\toprule
+Operation & Stock (s)&Patched (s)&Change & Sample\\\midrule
+Export &286.4&315.7&+10.3\%&3 per build\\
+Stock leanchecker &1535.5&1548.9&+0.9\%&3 per build\\
+Verified con-ron &1832.7&2195.0&+19.8\%&1 per build\\\bottomrule
+\end{tabular}
+\caption{Overnight same-host timing comparison. Three-run entries are means; single-run entries are individual observations. No confidence interval is inferred from one pair.}\label{tab:timing}
+\end{table}
+
+Export times range from 281.7--295.6 s stock and 313.9--318.3 s patched. Stock leanchecker ranges overlap (1515.6--1560.7 and 1521.6--1579.4 s), so the small difference of means does not establish a reliable checker slowdown. The single verified con-ron pair gives an observed increase but no variance estimate. Both full streams are accepted by stock Lean and source-built verified con-ron (one worker in the recorded con-ron run). The original non-overnight trial encountered different memory load and swap behavior; its substantially larger timing differences are not pooled with the three-repeat series. Nanoda's stock full-Mathlib attempt reached its watchdog limit, and the patched full run was not attempted.
+
+A separate two-vCPU Linux VM with 7.84 GiB and no swap was used for smaller Mathlib workloads. \texttt{Mathlib.Data.Nat.Prime.Basic} increased from 729,228,517 to 764,436,507 bytes (+4.83\%); \texttt{Mathlib.NumberTheory.LSeries.Dirichlet} increased from 2,512,382,284 to 2,577,297,980 (+2.58\%). Prime export medians over three runs were 47.04 and 67.88 s, and stock checking medians 163.29 and 166.54 s; the measured con-ron pair was essentially unchanged (342.56 and 342.52 s). Dirichlet export and stock-checking single pairs were 181.53/223.70 and 758.18/779.32 s. Both con-ron Dirichlet attempts were terminated by signal 9. The full Linux stock export was incomplete after about 2.91 GB, with the last numbered expression near a hypothesized hash-table growth threshold. Neither the proximity of that index nor the observed memory pressure identifies an allocation mechanism. Earlier reports already describe full-Mathlib stalls \citep{issue58,issue16705}. The different configurations do not identify a causal scaling law or predict the cost on the 61 GB RH provider.
+
+\section{Trust scope and practical implications}
+The whole-environment streams carry four declared axiom records, including \texttt{sorryAx}. Presence in a serialized environment is not the same as a transitive dependency of a selected theorem. The archived checks do not supply a complete transitive dependency census for every declaration of the full Mathlib exports; in particular the relaxed Nanoda policy is not a three-axiom guarantee. The acceptance results establish the recorded checker outcomes under their respective configurations. They neither establish an unrestricted absence of sorry-dependent declarations nor contradict the separately audited three-axiom inventories of the FM-06 application theorems. This distinction matters for auditing exported proof environments.
+
+An appropriate regression criterion is to compare resolved expression fields against the pinned environment, on both a root-order reversal and a mixed-binder within-expression case. Declaration counts and successful kernel replay are insufficient for that particular criterion. A separate terminal verdict remains essential for proof validation. We recommend adding the core readback fixtures and reporting the matched full-Mathlib byte and runtime costs in the existing issue 16672; PR 59 and its contributors should be acknowledged. A new duplicate issue would obscure the antecedent work. Any change to sharing policy should be reviewed by maintainers, with memory, performance and serialization compatibility measured against their workloads.
+
+\section*{Reproducibility and disclosure}
+The preserved parent archive contains \path{exporter-repro/ExportOrder.lean}, the core patch, exact source pins, parser/readback code, benchmark instructions and checker receipts. The supplement re-runs receipt validation and the benchmark audit scripts; it does not contain newly generated Lean proof streams or repeat the full kernel experiments. The data in \cref{tab:ablation,tab:bytes,tab:timing} refer to the archived runs. The proposed follow-up is drafted, not submitted. Justin Candler directed the study and retains responsibility for release; the parent records Claude's patch and experimental contributions and Codex's reconciliation. ChatGPT assisted in the prior-art review, receipt audit, and specialist drafting. Independent checker implementations and internally independent review should not be described as external peer review.
+\begin{thebibliography}{99}
+\bibitem{leanref} Lean FRO. Validating a Lean proof. \emph{Lean Language Reference}. \url{https://lean-lang.org/doc/reference/latest/ValidatingProofs/} (accessed December 8, 2026).
+\bibitem{release435} Lean FRO (2026). Lean 4.35.0 release notes. \url{https://lean-lang.org/doc/reference/latest/releases/v4.35.0/}.
+\bibitem{fmt} Lean FRO. \emph{Lean 4 export format}, \texttt{format\_ndjson.md}. \url{https://github.com/leanprover/lean4export/blob/master/format_ndjson.md} (accessed December 8, 2026).
+\bibitem{issue58} ascrivener (2026, October 24 UTC). Exported binder names and binder info depend on what else is exported. \emph{lean4export}, issue 58. \url{https://github.com/leanprover/lean4export/issues/58}.
+\bibitem{pr59} JoAdo07 (2026, October 28 UTC; revised November 27). Fix: key visited expressions by structural equality. \emph{lean4export}, PR 59, head \texttt{ad0cfd019e0a43635bb369956371e42454d7e6eb}; nyapicom comments November 27 and 29. \url{https://github.com/leanprover/lean4export/pull/59}.
+\bibitem{issue16672} ericeallen (2026, November 22 UTC). leanexport: types that differ only in binder annotations share one node. \emph{lean4}, issue 16672; nyapicom comment November 27. \url{https://github.com/leanprover/lean4/issues/16672}.
+\bibitem{issue16705} alonbase (2026, November 23 UTC). Reduce leanexport memory usage on large exports (patch available). \emph{lean4}, issue 16705. \url{https://github.com/leanprover/lean4/issues/16705}.
+\bibitem{lean4stable} Lean FRO. \emph{lean4}, commit \texttt{611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9}. \href{https://github.com/leanprover/lean4/blob/611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9/src/LeanExport/Basic.lean#L46-L103}{Pinned exporter state and expression insertion}.
+\bibitem{lean4master} Lean FRO. \emph{lean4}, Nightly 2026-12-07, \texttt{src/LeanExport/Basic.lean} and \texttt{src/Lean/Expr.lean} at commit \texttt{6cb9bf8b09f224acd014db1b28f06c7608bc102b}. \href{https://github.com/leanprover/lean4/blob/6cb9bf8b09f224acd014db1b28f06c7608bc102b/src/LeanExport/Basic.lean}{Pinned exporter source} and \href{https://github.com/leanprover/lean4/blob/6cb9bf8b09f224acd014db1b28f06c7608bc102b/src/Lean/Expr.lean}{expression equality}.
+\bibitem{parent} Candler, J. (2026). \emph{Three Verifiable Corrections}, v6, December 8. Nous Enterprises LLC. Frozen source and evidence archive supplied with this study; public earlier edition: \href{https://doi.org/10.5281/zenodo.24949053}{10.5281/zenodo.24949053} (the parent v6 is not identified by that earlier version DOI).
+\bibitem{lean4export} Lean FRO. \emph{lean4export} (deprecated; merged into core as of v4.35.0), commit \texttt{26cd00e}. \href{https://github.com/leanprover/lean4export/tree/26cd00e}{Pinned standalone exporter}.
+\end{thebibliography}\end{document}

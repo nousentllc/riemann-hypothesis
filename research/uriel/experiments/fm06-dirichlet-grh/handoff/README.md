@@ -23,17 +23,17 @@ The subsequent local handoff recovered **all six original conversation archives*
 | Tree | c0b0b369f107f56d5d659b711f1c894e5c1a9e7b |
 | Tracked files / chronological commits | 464 / 8 |
 
-The bundle is an independent complete Git history, not a remote branch at the above head. Full bundle bytes are **not hosted on this GitHub branch**. The authenticated connector transferred the two exact recovered Reviewer 2 dependencies below, and this index. Direct filesystem-to-Git transport was unavailable. Use the downloaded bundle to recover the remaining materials, comparing digests against the live payload map rather than duplicating existing files.
+The bundle is an independent complete Git history, not a remote branch at the above head. Full bundle bytes are **not hosted on this GitHub branch**. The authenticated connector has transferred the four original Reviewer 2 TeX drafts and selected source files, claim ledger, protocol and receipts in addition to the two initially recovered audit dependencies. [Recovered files and SHA-256 manifest](reviewer2-recovery/INDEX.md). Full binary transfer is not available through this route. Use the downloaded bundle to recover the remaining materials, comparing digests against the live payload map rather than duplicating existing files.
 
 ### Recovered Reviewer 2 source dependencies
 
-The exact original Reviewer 2 archive hash is `618257e0972a6a34f022fde51a45005f673d07b9c4ba643854af1a6ef1623b7a`; 36/36 original manifest entries verified in the local archive. The following two files are byte-identical to its members and can now be used for the Paper I source audit:
+The exact original Reviewer 2 archive hash is `618257e0972a6a34f022fde51a45005f673d07b9c4ba643854af1a6ef1623b7a`; 36/36 original manifest entries verified in the local archive. The following two files are byte-identical to its members and can now be used for the Paper I source audit (the recovery directory also contains the other recovered text files):
 
 - [exact_cutoff.py](reviewer2-recovery/code/exact_cutoff.py)
 - [uniform_hnf_sample.py](reviewer2-recovery/code/uniform_hnf_sample.py)
 - [Recovery checksums](reviewer2-recovery/SHA256SUMS)
 
-For a source audit, pass this recovery directory as `--revision-dir`, materialize the other inputs as described in the existing reproduction guide, and supply an authorized local copy of the two source PDFs. The historical deployment's missing-archive statements described its input custody at commit 5a690897; they are retained rather than retroactively overwritten. The full recovered Reviewer 2 manuscript and receipts remain in the portable bundle.
+For a source audit, pass this recovery directory as `--revision-dir`, materialize the other inputs as described in the existing reproduction guide, and supply an authorized local copy of the two source PDFs. The historical deployment's missing-archive statements described its input custody at commit 5a690897; they are retained rather than retroactively overwritten. The exact TeX sources are now on Git; the PDFs and larger receipts not listed in the recovery manifest remain in the portable bundle.
 
 ## Current research gates
 

@@ -12,7 +12,7 @@ How can Dirichlet nonvanishing be used to obtain explicit bounds on witnesses ou
 
 [Zenodo archive (v7)](https://doi.org/10.5281/zenodo.24949703) · [alphaXiv archive (monograph v7)](https://www.alphaxiv.org/abs/2612.finite-proof-open-premise-dirichlet-grh-consequences)
 
-**Bach–Huelsbergen research campaign.** All-order record certification is recorded through **12.2 billion**, with **21 strict records** and maximum **139**. Quadratic-only coverage reaches **100 billion** at cutoff **139**, producing **11 pointwise candidates**; **87.78 billion** minimal-obstruction candidates remain across **88 shards**. Lean source candidates are **uncompiled**. [Campaign reports, reproducibility and lineage](bach-huelsbergen/README.md). No global 100-billion all-order closure is claimed; the exact Reviewer 2 ZIP remains a documented archive gap.
+**Bach–Huelsbergen research campaign.** All-order record certification is recorded through **12.2 billion**, with **21 strict records** and maximum **139**. Quadratic-only coverage reaches **100 billion** at cutoff **139**, producing **11 pointwise candidates**; **87.78 billion** minimal-obstruction candidates remain across **88 shards**. Lean source candidates are **uncompiled**. [Campaign reports, reproducibility and lineage](bach-huelsbergen/README.md). No global 100-billion all-order closure is claimed. The exact Reviewer 2 input archive was subsequently recovered locally and verified. Its four editable drafts, selected technical sources and receipts now have a [partial Git recovery](handoff/reviewer2-recovery/INDEX.md); remaining PDFs, larger receipts and frozen archives are in the identified portable Git bundle, not yet all on GitHub. [Unified continuation handoff](handoff/README.md).
 
 ## What the study establishes
 
@@ -46,6 +46,7 @@ These are source-level comparisons of pinned projects, not an exhaustive histori
 
 | Resource | Description |
 | --- | --- |
+| [Unified research handoff](handoff/README.md) | Current continuation state, exact Reviewer 2 recovery and portable-bundle identity |
 | [Reports](reports/README.md) | Current paper, companion studies and previous editions |
 | [Three Verifiable Corrections v5](reports/supplements/verifiable-corrections/README.md) · [Zenodo archive (v2)](https://doi.org/10.5281/zenodo.24949053) | 19 pages on the full record sweep, the Miller cutoff and the matched Mathlib import benchmarks |
 | [The Change of Directions v3](reports/supplements/null-frame-lemma/README.md) | 12-page prose proof of the null-frame lemma and divisibility count, including the exact minimum congruence cost |

@@ -4,7 +4,7 @@ FM-06 · archival research checkpoint · 9 December 2026
 
 This directory consolidates the source-verified table correction, W03–W05 investigation, and W04/W06 extension. It preserves reports, editable sources, exact computation code, receipts, the remaining shard plan, and **uncompiled Lean proof candidates**. It is separate from the FM-06 monograph and does not change that monograph's formal claims.
 
-**Archive completeness:** the exact Reviewer 2 ZIP has not been recovered. Its expected hash and successor-carried evidence are identified in [LINEAGE.md](LINEAGE.md). The other four requested packages and the v6 parent were inspected and their manifests verified. This is an explicitly incomplete lineage archive, not a reconstruction of the missing package.
+**Archive completeness (updated 9 December):** The earlier packaging pass lacked the exact Reviewer 2 ZIP. It was subsequently recovered locally and all 36 original manifest entries matched. Its four manuscript sources and selected technical files are now available in the [Reviewer 2 recovery index](../handoff/reviewer2-recovery/INDEX.md). The complete portable bundle remains separate from this Git tree. [Lineage](LINEAGE.md) preserves the original packaging limitation; [unified handoff](../handoff/README.md) records the new recovery.
 
 ## What the evidence establishes
 

@@ -2,7 +2,7 @@
 
 These materials support the mathematical and computational studies in [The Finite Proof and the Open Premise](../reports/README.md). Start with the [187-page v8 manuscript](../reports/connected-edition-evidence-linked/README.md) for the argument and the [completed joint replay](shorter-provider-replay/README.md) for the three discharged application theorems. Use the links below to examine individual results; earlier Iowa proof objects retain their own checker outcomes.
 
-**Bach–Huelsbergen record table.** The complete sweep below one billion gives 19 strict records and a maximum of 127, first attained at 313,114,620. [Exact sweep and independent checks](subgroup-record-sweep/README.md)
+**Bach–Huelsbergen record table (baseline).** The complete sweep below one billion gives 19 strict records and a maximum of 127, first attained at 313,114,620. [Exact sweep and independent checks](subgroup-record-sweep/README.md). The [later campaign](../bach-huelsbergen/README.md) records the 12.2-billion all-order frontier and 21 strict records. See the [unified handoff](../handoff/README.md) for current continuation gates.
 
 ## Finite certificates
 
@@ -16,7 +16,7 @@ These materials support the mathematical and computational studies in [The Finit
 
 ## Consequences and arithmetic
 
-[Three Verifiable Corrections](../reports/supplements/verifiable-corrections/README.md) collects the ten-million subgroup sweep, the 64-bit cutoff survey and the exporter’s root-order control.
+[Three Verifiable Corrections](../reports/supplements/verifiable-corrections/README.md) collects the billion-modulus subgroup sweep, the 64-bit cutoff survey and the exporter’s root-order control.
 
 [Conditional Bach and Miller theorems](conditional-challenge-final/README.md) · [Subgroup witness lifting](witness-lifting/README.md) · [Record-table computations](subgroup-record-history/README.md) · [Integration](integration/)
 

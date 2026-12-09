@@ -28,7 +28,7 @@ The default repeats the quadratic search, local endpoint checks, factorization c
 
 For W03–W05, materialize `w03-w05` into another new directory. `bash reproduce.sh full` reproduces its ten-billion extension. The original generation routines may overwrite derived summaries in that disposable copy. The v6 baseline sweep is retained under `versions/parent-v6/subgroup-record-sweep`; materialize `parent-v6` before following its README. The specialist Paper I point-check script takes the materialized parent root and a fresh output filename.
 
-Paper I's PDF-source audit requires legally obtained source PDFs and files from the **missing Reviewer 2 package**, including `uniform_hnf_sample.py` and `exact_cutoff.py`. The recorded source audit is preserved, but a complete replay of that entry point is currently blocked. Do not substitute a different implementation without documenting a new audit.
+Paper I's PDF-source audit requires legally obtained source PDFs and the exact Reviewer 2 `uniform_hnf_sample.py` and `exact_cutoff.py`. Both dependencies are now recovered at `../handoff/reviewer2-recovery/code/` and verified against the original archive. Pass that recovery directory as `--revision-dir` to the unchanged audit script, with the materialized parent sweep and prior point audit described in `versions/paper-i-r3/README.md`. The original PDFs are not redistributed. The audit was not rerun during this documentation refresh. See the [recovery index](../handoff/reviewer2-recovery/INDEX.md).
 
 ## Exact remaining shard plan
 

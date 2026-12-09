@@ -1,6 +1,6 @@
 # Three Verifiable Corrections
 
-**Later Bach–Huelsbergen campaign:** [source-verified Paper I, W03–W05 and W04/W06](../../../bach-huelsbergen/README.md). Recorded all-order certification reaches 12.2 billion with 21 strict records; the 100-billion frontier is quadratic-only. The later archive preserves this v5 edition and documents its missing Reviewer 2 predecessor ZIP.
+**Later Bach–Huelsbergen campaign:** [source-verified Paper I, W03–W05 and W04/W06](../../../bach-huelsbergen/README.md). Recorded all-order certification reaches 12.2 billion with 21 strict records; the 100-billion frontier is quadratic-only. The later archive preserves this v5 edition. The previously missing Reviewer 2 archive was recovered and verified locally; its [partial Git recovery and complete portable-bundle identity](../../../handoff/README.md) distinguish the later specialist sources from this published companion.
 
 **Current report · v5 · 19 pages**
 

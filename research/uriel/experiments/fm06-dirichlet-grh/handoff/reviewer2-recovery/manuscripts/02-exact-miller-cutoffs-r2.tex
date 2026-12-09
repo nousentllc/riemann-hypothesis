@@ -1,0 +1,191 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,tabularx,longtable,graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{fancyhdr}
+\setlength{\headheight}{14pt}
+\setlength{\emergencystretch}{2.5em}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0.18em}
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}\newcommand{\N}{\mathbb N}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Nous Enterprises LLC}\rhead{\small Specialist draft}\cfoot{\thepage}
+\hypersetup{pdfauthor={Justin Candler}}
+
+\title{Exact Integer Cutoffs in Deterministic Miller Primality Testing}
+\author{Justin Candler\\\small Independent researcher, Nous Enterprises LLC}
+\date{8 December 2026 --- quantitative revision for specialist review}
+\begin{document}\maketitle
+\begin{abstract}
+We prove a quantitative bound for computing the exact integer endpoint $K(n)=\lfloor2(\ln n)^2\rfloor$ in a deterministic Miller schedule. For an integer $n\ge2$ of binary length $b$, an application of Nesterenko--Waldschmidt's quantitative Hermite--Lindemann theorem gives distance from $2(\ln n)^2$ to the integers at least $\exp[-350000b\ln(6b)]$. A directed dyadic Horner enclosure therefore requires $O(b\log b)$ working precision and admits an $O(b^3\log^3 b)$ schoolbook bit-operation bound. The algorithm reproduces all 7,854 archived transition-neighbor endpoints and passes 224 additional generated inputs of up to 8,192 bits. Over $2\le n\le2^{64}$ the independently checked ideal-final-rounding census identifies 1,748 nonempty intervals containing 4,185,541 integers. Actual binary64 evaluation also undershoots on selected inputs; one Linux discrepancy is isolated to the squaring operation at a fixed stored logarithm. No observed primality verdict changes. Exact endpoint computation is polynomial-time but is not necessary for correctness if a proved conservative integer schedule is used. The complexity result is an ordinary mathematical derivation for the specified algorithm, not a new Lean theorem.
+\end{abstract}
+\noindent\textbf{Keywords:} deterministic primality; integer thresholds; rational enclosures; floating-point rounding; formal arithmetic
+
+\section{The numerical contract}
+Miller's deterministic primality criterion is an analytic-to-arithmetic implication: a sufficiently small strong witness exists for every odd composite, under the relevant hypothesis \citep{miller1976,bach1990}. The coefficient-two witness result and its formal discharge are treated in the FM-06 parent monograph \citep{fm06}; this note concerns the integer boundary, not the proof of nonvanishing. The related explicit subgroup estimates of Lamzouri, Li and Soundararajan \citep{lls} address the mathematical bound. Parallel formalizations, including \texttt{amrehan/grh-miller}, already supply a correct Lean Miller implementation with an integer upper schedule \citep{amrehan}. We make no firstness claim for the deterministic algorithm or the coefficient-two witness theorem.
+
+Write $x(n)=2(\ln n)^2$ and $K(n)=\lfloor x(n)\rfloor$ for $n\ge2$. Here $\ln$ denotes the natural logarithm. The integer-floor specification asks that the computed endpoint equal $K(n)$. A weaker but sufficient coverage specification asks that it be at least $K(n)$. These must not be conflated with the necessary-and-sufficient specification that the output boolean equal primality.
+
+For an odd input $n>2$, decompose $n-1=2^s d$ with $d$ odd. A base $1<a<n$ exposes compositeness if it has a nontrivial common factor with $n$, or if the usual strong probable-prime congruences fail: $a^d\not\equiv1\pmod n$ and $a^{2^r d}\not\equiv-1\pmod n$ for all $0\le r<s$. A prime passes every such base. Where the coefficient-two theorem supplies a rejecting base in $1<a<n$ with $a\le x(n)$, testing through $\min(n-1,K(n))$ includes it. The verified FM-06 reference derives its all-input result from the discharged unit-subgroup bound. For very small inputs the ordinary small-case rules suffice. The reference rejects 0 and 1, accepts 2 and rejects every larger even integer. This formulation states precisely the arithmetic premise used here; it does not infer the witness theorem from finite tests.
+
+A computed endpoint below $K(n)$ removes one or more bases from the prescribed sufficient schedule. That may invalidate the coverage argument, but need not change a verdict: the omitted bases may be redundant. A larger endpoint is also compatible with correctness if the range is capped below $n$ and the usual strong-witness predicate is used. It can increase work. The exact logarithmic endpoint is therefore a schedule-refinement objective, not a necessary condition for a correct deterministic test.
+
+\section{Exact rational enclosure and termination}
+For $n\ge2$, let $k=\lfloor\log_2 n\rfloor$ and $p=2^k$. Then
+\[
+ \ln n=k\ln2+2\operatorname{atanh}\left(\frac{n-p}{n+p}\right),
+ \qquad \ln2=2\operatorname{atanh}(1/3).
+\]
+For $0\le t\le1/3$,
+\begin{align*}
+ L_m(t)&=2\sum_{i=0}^{m-1}\frac{t^{2i+1}}{2i+1},\\
+ U_m(t)&=L_m(t)+\frac{2t^{2m+1}}{(2m+1)(1-t^2)}.
+\end{align*}
+The positive power series and geometric tail bound prove $L_m(t)\le2\operatorname{atanh}(t)\le U_m(t)$. Both bounds are rational and converge. Multiplying the enclosure for $\ln2$ by $k$ and adding the enclosure for the second term gives nonnegative bounds $l_m,u_m$ for $\ln n$. Thus $2l_m^2\le x(n)\le2u_m^2$. Exact rational arithmetic or scaled integers with directed rounding implement the inequalities without reliance on floating-point logarithms.
+
+\begin{theorem}[Pointwise termination]\label{thm:term}
+For each natural $n\ge2$, any refinement that makes both rational enclosure endpoints converge to $x(n)$ eventually yields equal endpoint floors. The common floor is $K(n)$.
+\end{theorem}
+\begin{proof}
+If $x(n)$ were an integer (indeed rational), the positive real $\ln n$ would be nonzero algebraic, since its square would be rational. Hermite--Lindemann says the exponential of a nonzero algebraic number is transcendental \citep{hermite}, whereas $\exp(\ln n)=n$ is algebraic. Therefore $x(n)$ lies strictly between consecutive integers. Its positive distance to both boundaries gives an open interval in which both enclosure endpoints must eventually lie. Monotonicity of floor proves the result.
+\end{proof}
+
+The FM-06 Lean reference formalizes the pointwise argument in its pinned environment. Qualitative nonintegrality alone gives no uniform precision bound. The next section obtains such a bound from a quantitative transcendence theorem and analyses a specific directed-integer algorithm. An implementation with a fixed precision cap must either certify floor equality, report an unresolved case, or fall back to a separately verified upper schedule. A finite observation of adequate precision is not an all-input theorem.
+
+A simple conservative alternative uses $b=\lfloor\log_2 n\rfloor+1$. Then $\ln n<b\ln2$ and $2(\ln2)^2<1$ (for example by the positive series bound at $1/3$). Hence $K(n)<b^2$. Testing all bases through $\min(n-1,b^2)$ therefore covers the exact schedule, with no logarithm calculation. Its excess relative to $K(n)$ near $n=2^b$ is asymptotically $1/(2\ln^2 2)-1\simeq4.07\%$, before capping or early rejection. In \texttt{amrehan/grh-miller} the integer schedule is $2(\lfloor7b/10\rfloor+1)^2$; it also covers the bound because $\ln2<0.7$. Both are sufficient alternatives; neither purports to compute the exact floor. A quantitative performance comparison would need matched complete executions on appropriate prime and composite cohorts, not just counts of scheduled bases.
+
+\section{Uniform separation and bit complexity}\label{sec:quant}
+High-precision approximation of logarithms is classical; in particular Brent \citep{brent} gives much faster asymptotic elementary-function evaluation than direct Taylor summation. The extra question for a floor is how much precision suffices to determine the discrete result. A bound for homogeneous linear forms in logarithms with integer coefficients does not immediately address approximation of $\ln n$ by an algebraic number $\sqrt{m/2}$. We use the quantitative Hermite--Lindemann estimate of Nesterenko and Waldschmidt \citep[Theorem 1]{nw}, which bounds $|e^\theta-\alpha|+|\theta-\beta|$ for algebraic $\alpha,\beta$ and nonzero $\theta\in\mathbb C$. Its parameters satisfy $D=[\mathbb Q(\alpha,\beta):\mathbb Q]$, $E\ge e$, $\ln A\ge\max(h(\alpha),D^{-1})$, and $\ln B\ge h(\beta)$, where $h$ is absolute logarithmic Weil height. We specialize the published estimate rather than assert a new transcendence measure.
+
+\begin{theorem}[Effective separation]\label{thm:sep}
+For integer $n\ge2$, put $b=\lfloor\log_2 n\rfloor+1$ and $x=2(\ln n)^2$. Then
+\[
+ \operatorname{dist}(x,\mathbb Z)\ge \exp[-350000b\ln(6b)].
+\]
+\end{theorem}
+\begin{proof}
+Take $m$ a nearest integer to $x$, $\theta=\ln n$, $\alpha=n$ and $\beta=\sqrt{m/2}$ (nonnegative root). Since $n\ge2$, $b\ge2$, $m\ge1$ and $m\le2b^2$. Thus $D\le2$, $0\le\beta\le b$, $h(\alpha)=\ln n<b$, and $2h(\beta)=h(m/2)\le\ln(2b^2)$. In particular $h(\beta)\le\ln(2b)$. Choose $E=e$, $A=e^b$ and $B=2b$. All hypotheses of the main theorem hold. Since $e^\theta=\alpha$, its first error term vanishes. With $\theta_+=\max(1,|\theta|)$, the negative exponent in the bound for $|\theta-\beta|$ has magnitude
+\begin{align*}
+ 211D&\bigl(\ln B+\ln\ln A+4\ln D+2\ln(E\theta_+)+10\bigr)\\
+ &\cdot(D\ln A+2E|\theta|+6\ln E)\\
+ &\cdot(3.3D\ln(D+2)+\ln E)(\ln E)^{-2}.
+\end{align*}
+The first parenthesis is at most $4\ln b+5\ln2+12<8\ln(6b)$ for $b\ge2$. The second is at most $2b+2eb\ln2+6<9b$ (use $2e\ln2<4$ and $6\le3b$). The third is at most $6.6\ln4+1<11$, and $\ln E=1$. The total is less than $211\cdot2\cdot8\cdot9\cdot11\,b\ln(6b)=334224b\ln(6b)$. The stated rounded constant is conservative. Finally
+\[
+ |x-m|=2|\theta-\beta|(\theta+\beta)\ge |\theta-\beta|,
+\]
+since $2\theta\ge2\ln2>1$. This proves the bound. As a redundant check on the choice of transcendence result, the authors' Theorem 5(2), with $\ln A=3b$ and $E=e$, also applies: its parameter $D^{-1}|\beta|E$ is at most $eb<3b$, and its exponent is less than $7\cdot10^6b\ln(6b)$. The main theorem gives the tighter displayed bound without needing that specialization.
+\end{proof}
+
+This is a uniform estimate in both the input integer and the nearest integer $m$. A bound whose constant is allowed to depend arbitrarily on $n$ would not give the required uniform bit complexity. The constant above is not optimized and is far larger than observed working precisions.
+
+\begin{theorem}[Directed-integer cutoff algorithm]\label{thm:bits}
+With schoolbook integer arithmetic there is an algorithm computing $K(n)$ in $O(b^3(\log b)^3)$ bit operations and $O(b\log b)$ working bits, for $n\ge2$ of binary length $b$. An adaptive doubling schedule uses the same asymptotic upper bound.
+\end{theorem}
+\begin{proof}
+Let $p\ge6$ be working precision, $S=2^p$, and $M=\lceil p/3\rceil$. For $t=a/d\in[0,1/3]$ evaluate the finite Horner sum for $2\operatorname{atanh}t$ with directed integer rounding. Start $L_M=U_M=0$ and use, for $i=M-1,\ldots,0$,
+\begin{align*}
+ L_i&=\left\lfloor\frac S{2i+1}\right\rfloor+\left\lfloor\frac{a^2L_{i+1}}{d^2}\right\rfloor,\\
+ U_i&=\left\lceil\frac S{2i+1}\right\rceil+\left\lceil\frac{a^2U_{i+1}}{d^2}\right\rceil.
+\end{align*}
+Induction encloses the exact scaled Horner sum. Its interval width obeys $U_i-L_i\le3+(U_{i+1}-L_{i+1})/9$, hence is less than 4. The output endpoints are
+\[
+ \left\lfloor\frac{2aL_0}d\right\rfloor,\quad
+ \left\lceil\frac{2aU_0}d\right\rceil+1.
+\]
+The final extra unit covers the omitted positive series tail: it is at most $9^{-M}\le2^{-3M}\le1/S$. The resulting integer width is at most 8 (a deliberately loose bound). Apply this construction to $t=1/3$ and $t=(n-2^k)/(n+2^k)$, where $k=b-1$. Summing the appropriately scaled endpoints encloses $\ln n$ with width at most $8b/S$; the endpoints are nonnegative and the upper endpoint is at most $b\ln2+8b/S<b$. Consequently the interval for $x=2(\ln n)^2$ has width at most $32b^2/S$. Define
+\[
+ s=350000b\lceil\log_2(6b)\rceil,\qquad
+ p_*=s+2\lceil\log_2 b\rceil+6.
+\]
+Theorem~\ref{thm:sep} gives $\operatorname{dist}(x,\mathbb Z)\ge2^{-s}$. At $p=p_*$ the width is at most $2^{-s-1}$, so the exact floors of the two rational endpoints agree. This certifies $K(n)$ with no floating-point operation. The integer precision cap is computable from bit lengths and does not require evaluating a logarithm.
+
+Each Horner step manipulates $O(p+b)$-bit integers: $a,d$ have $O(b)$ bits, the scaled accumulators have $p+O(1)$ bits before the final multiplication by $k$, and $2i+1$ has $O(\log p)$ bits. With schoolbook multiplication and division each step costs $O((p+b)^2)$ bit operations; there are $O(p)$ steps. The final squared integer comparison has the same operand-size order. Thus $p_*=O(b\log b)$ gives the stated bit bound and linear-in-precision working storage. Doubling $p$ starting at 32, truncating the last step at $p_*$, sums a geometric sequence of polynomial costs and has the same bound. The theorem concerns this bounded algorithm, not the particular complexity of the prior Lean implementation.
+\end{proof}
+
+The supplied \texttt{exact\_cutoff.py} implements the directed Horner recurrence with exact integer floor division. On all 7,854 archived boundary inputs the resulting floors matched the exact archived values: 1,266 resolved at 32 bits, 4,911 at 64 bits and 1,677 at 128 bits. In a separately generated fixed-seed cohort of 224 integers (32 at each of 128, 256, 512, 1,024, 2,048, 4,096 and 8,192 bits), all returned floors agreed with a wider directed enclosure. These tests exercise the implementation and do not establish the worst-case bound; that bound follows from the analytic estimate and arithmetic proof above. The proof is presently conventional mathematics, not a machine-checked complexity theorem. An implementation using a different logarithm routine needs its own accuracy and complexity argument. We have not measured whether exact refinement outperforms a conservative schedule in a complete primality-testing workload.
+
+\section{An exhaustive boundary construction in a finite range}
+We use $N=2^{64}$. Since $x(n)$ is increasing, each integer level $j\in\{1,\ldots,K(N)\}$ has a first natural integer
+\[
+ b_j=\min\{n\ge2:x(n)>j\}.
+\]
+The strict sign is equivalent to weak comparison by Theorem~\ref{thm:term}. Each transition can be certified by exact inequalities $x(b_j-1)<j<x(b_j)$, using the domain extension to $n=1$ for a boundary if needed. The parent archive \citep{parent} gives all $b_j$. We check their consecutiveness in level, their range, and the two sides, rather than treating a high-precision approximate exponential as a proof of the integer transition. Several levels can be crossed by one integer step, and duplicate neighboring inputs are removed. Here $K(N)=3935$, with 3933 distinct locations. The resulting corpus consists of the union of both neighbors and the domain endpoints, totaling 7854 distinct inputs.
+
+Even ideal rounding of the \emph{final} real expression to binary64 can cross an integer boundary. Let $f_j$ denote the binary64 predecessor of the exactly representable integer $j$, and let $h_j=(f_j+j)/2$. With $j\le3936$, the integer boundaries and their predecessors are representable and all midpoints are exact rationals. The real $x(n)$ cannot equal a rational midpoint by the preceding proof. A correctly rounded final value can round up from the floor $j-1$ to $j$ precisely when $h_j<x(n)<j$. Define $a_j$ as the least integer $n\ge2$ with $x(n)>h_j$. A nonempty interval is $[a_j,b_j)$, intersected with $[2,N]$. The same exact inequality tests certify endpoints, or verify emptiness using $x(b_j-1)<h_j$. The next possible boundary beyond $K(N)$ is also checked. Because each integer boundary is exactly representable in this range, correctly rounding the final exact value cannot decrease its floor. Undershoot of a multistep expression is therefore a different phenomenon, introduced before the final rounding of $x$.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lr}\toprule
+Quantity & Count\\\midrule
+Integer levels certified & 3,935\\
+Distinct transition locations & 3,933\\
+Distinct transition-neighbor inputs & 7,854\\
+Nonempty ideal final-rounding intervals & 1,748\\
+Integers in their union & 4,185,541\\
+Odd integers in their union & 2,092,750\\
+Largest interval width (level 3,935) & 23,524\\\bottomrule
+\end{tabular}
+\caption{Exact finite-range boundary and ideal-rounding census. These intervals are not a census of the behavior of an actual multioperation floating-point implementation.}\label{tab:ideal}
+\end{table}
+
+The independent implementation in \path{audit/recheck_cutoffs.py} evaluates the series by integer Horner recurrences with 288-bit scale and 88 terms; each division has separate lower and upper directed integer rounding and a proved remainder bound. The parent uses a different 320-bit, 80-term computation. The new code verifies all levels, all nonempty intervals, all absent intervals and the next boundary above $N$. The counts in \cref{tab:ideal} are reproduced exactly. The census is exhaustive for this ideal-rounding question and range, not a uniform random error sample.
+
+\section{Observed platform and operation dependence}
+The archived reference expression is the Python evaluation of \texttt{int(2*math.log(n)**2)}. Floating-point arithmetic involves input conversion, the transcendental implementation, exponentiation or multiplication, and final rounding. Goldberg's exposition of floating-point rounding \citep{goldberg} explains why a guarantee on each operation does not in general imply correct rounding of a composite expression. In this experiment the Linux and Darwin measurements are recorded separately. We re-evaluate the same boundary set on a Linux x86-64 host running Python 3.13.5 and glibc 2.41.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrr}\toprule
+Expression / environment & Below & Equal & Above\\\midrule
+Archived Darwin, power &457&6128&1269\\
+Archived Linux, power &457&6127&1270\\
+Fresh Linux, power &457&6127&1270\\
+Fresh Linux, \texttt{math.pow} &457&6127&1270\\
+Fresh Linux, multiplication &457&6128&1269\\\bottomrule
+\end{tabular}
+\caption{Endpoint comparison on the identical 7,854-input transition corpus. The fresh power results match the archived Linux results row for row. These are boundary-selected inputs.}\label{tab:platform}
+\end{table}
+
+The sole row where changing the squaring operation changes the current-host floor is $n=25{,}115{,}272{,}447{,}804$. Rational bounds locate its exact value at
+\[
+ x(n)=1903.999999999999999979029196989081834\ldots.
+\]
+The integer $n$ itself is exactly representable in binary64. The stored logarithm is \nolinkurl{0x1.edac054c8f94cp+4}; the rational enclosure lies strictly between the midpoints with its adjacent binary64 values, certifying that this logarithm is correctly rounded. The square from \texttt{l**2} and \texttt{math.pow(l,2)} is \nolinkurl{0x1.dc00000000000p+9}, whereas the product \texttt{l*l} is \nolinkurl{0x1.dbfffffffffffp+9}. The latter equals the nearest binary64 rounding of the exact square of the stored logarithm, checked with integer fractions. Multiplying by two is exact for these values. The resulting floors are 1904 and 1903. Thus on this host, holding the logarithm fixed and changing the squaring operation suffices to alter the endpoint. The original Darwin/Linux difference cannot be attributed solely to different logarithm implementations from these observations. A complete cross-platform causal explanation would require recording and comparing every intermediate operation on both historical environments.
+
+At $n=96{,}685{,}482{,}341{,}217$, a different error has the opposite direction:
+\[
+ x(n)=2074.000000000000032463099719847833599\ldots.
+\]
+The stored logarithm \nolinkurl{0x1.019eb020ee283p+5} is likewise correctly rounded, but both tested squares lead to endpoint 2073. A correctly rounded intermediate logarithm does not prevent this undershoot. This input is divisible by three and already rejected at base two; the missing terminal base is not needed in this case. The two cases separate numerical mechanisms from mathematical decision consequences.
+
+\section{Primality outcomes and implementation implications}
+The archived tests report no changed decisions on the transition corpus. For the mismatched endpoints the recorded arithmetic checks include easy even inputs, odd composites with early witnesses, and passing inputs. The fresh independent predicate in the audit checks each mismatched case, with SymPy as an additional finite oracle, and reports zero decision differences and zero oracle disagreements. This is not a proof of universal equivalence of the approximate and exact schedules. It is also distinct from fixed-base results for a bounded word size: the study of strong pseudoprimes by Sorenson and Webster \citep{sorensonwebster} illustrates why finite range witness guarantees require their own specific arguments.
+
+A safe specification for a deployed reference is one of (i) exact certified floor, (ii) integer conservative upper endpoint, (iii) approximate value plus a proved error enclosure and a conservative ceiling. Blindly adding one to the approximate floor is sufficient only under an appropriate bound on the possible underestimate; the observed one-unit discrepancies alone do not prove such a bound for all inputs or platforms. Likewise replacing \texttt{**2} with multiplication removes one observed disagreement but not the underestimates and does not establish exactness. An implementation audit should report integer-to-float conversion, logarithm values, square and scaling results, exact bound certificate, and tested range. A performance study should measure actual bases attempted and precision cost, separating prime cases from early-rejecting composites.
+
+\section{Scope, reproducibility and attribution}
+The separation and bit-complexity bounds are uniform in binary input length; the transition census is limited to $[2,2^{64}]$. The exact cutoff implementation in Lean belongs to the FM-06 proof; this note's fresh Python arithmetic rechecks finite claims rather than replacing that proof or verifying the Python reference for every natural input. The related Miller tests and analytic bounds are credited to their respective authors. The operation sensitivity check is new to this preparation; its integer rounding assertions and exact binary64 bit patterns are in \path{audit/operation-sensitivity.json}. The source archive and executable audit provide the transition and ideal-rounding inputs. The new uniform precision bound concerns the specified directed-integer algorithm. No claims are made about optimality of the coefficient, hardware-independent behavior of \texttt{pow}, or a measured error rate among randomly sampled inputs.
+
+Justin Candler directed the research and retains responsibility for interpretation and release. The parent records Claude and Codex contributions to the enclosure and transition experiments; the fresh Horner audit and operation comparison were conducted with ChatGPT. The historical kernel proofs and original platform records are preserved as separate evidence. The quantitative transcendence application, explicit bit-complexity analysis and adaptive algorithm were developed in the present revision with ChatGPT, under the author's direction; they have not been checked in Lean or externally refereed. External specialist review is not claimed.
+\begin{thebibliography}{99}
+\bibitem{miller1976} Miller, G. L. (1976). Riemann's hypothesis and tests for primality. \emph{Journal of Computer and System Sciences, 13}(3), 300--317. \url{https://doi.org/10.1016/S0022-0000(76)80043-8}
+\bibitem{bach1990} Bach, E. (1990). Explicit bounds for primality testing and related problems. \emph{Mathematics of Computation, 55}(191), 355--380. \href{https://api.crossref.org/works/10.1090/S0025-5718-1990-1023756-8}{DOI 10.1090/S0025-5718-1990-1023756-8}
+\bibitem{lls} Lamzouri, Y., Li, X., \& Soundararajan, K. (2015). Conditional bounds for the least quadratic non-residue and related problems. \emph{Mathematics of Computation, 84}, 2391--2412. \href{https://doi.org/10.1090/S0025-5718-2015-02925-1}{doi:10.1090/S0025-5718-2015-02925-1}; revised version \url{https://arxiv.org/abs/1309.3595v3}.
+\bibitem{fm06} Candler, J. (2026). \emph{The Finite Proof and the Open Premise: From Dirichlet Nonvanishing to Verified Primality}. FM-06 monograph, especially Chapters 13--17. \href{https://doi.org/10.5281/zenodo.24949703}{Archived v7 cited by the parent report}; \url{https://github.com/nousentllc/riemann-hypothesis/tree/experiments/fm06-dirichlet-grh-public/research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-evidence-linked}.
+\bibitem{amrehan} amrehan (2026, November 23 UTC). \emph{grh-miller}, commit \texttt{e3e573a104d39b2f211a68dd5f1b64829942fa6b}, \texttt{GRHMiller/MillerTest.lean}. \url{https://github.com/amrehan/grh-miller/tree/e3e573a104d39b2f211a68dd5f1b64829942fa6b}.
+\bibitem{nw} Nesterenko, Yu. V., \& Waldschmidt, M. (1996). On the approximation of the values of exponential function and logarithm by algebraic numbers. In \emph{Diophantine approximations}, Mat. Zapiski 2, 23--42. English version arXiv:math/0002047 (2000), Theorems 1 and 5(2), pp.~1--4. \url{https://arxiv.org/abs/math/0002047}
+\bibitem{brent} Brent, R. P. (1976). Fast multiple-precision evaluation of elementary functions. \emph{Journal of the ACM, 23}(2), 242--251. \url{https://doi.org/10.1145/321941.321944}
+\bibitem{hermite} Baker, A. (1975). \emph{Transcendental Number Theory}. Cambridge University Press. See the Hermite--Lindemann theorem.
+\bibitem{goldberg} Goldberg, D. (1991). What every computer scientist should know about floating-point arithmetic. \emph{ACM Computing Surveys, 23}(1), 5--48. \url{https://doi.org/10.1145/103162.103163}.
+\bibitem{parent} Candler, J. (2026). \emph{Three Verifiable Corrections}, v6, December 8. Nous Enterprises LLC. Frozen source and evidence archive supplied with this study; public earlier edition: \href{https://doi.org/10.5281/zenodo.24949053}{10.5281/zenodo.24949053} (the parent v6 is not identified by that earlier version DOI).
+\bibitem{sorensonwebster} Sorenson, J., \& Webster, J. (2017). Strong pseudoprimes to twelve prime bases. \emph{Mathematics of Computation, 86}(304), 985--1003. \href{https://api.crossref.org/works/10.1090/mcom/3134}{DOI 10.1090/mcom/3134}
+\end{thebibliography}\end{document}

@@ -12,8 +12,8 @@ Section 16.6 and Formal Result 16.1 present the joint export accepted by stock L
 
 [Proof-route diagram](FM06-Proof-Routes-v6.pdf) · [SHA-256 checksums](SHA256SUMS-v8)
 
-**Bach–Huelsbergen record table.** The complete sweep below one billion gives 19 strict records and a maximum of 127, first attained at 313,114,620. [Exact sweep and independent checks](../../records/subgroup-record-sweep/README.md)
+**Bach–Huelsbergen record table (monograph baseline).** The complete sweep below one billion gives 19 strict records and a maximum of 127, first attained at 313,114,620. [Exact sweep and independent checks](../../records/subgroup-record-sweep/README.md). The later [Bach–Huelsbergen campaign](../../bach-huelsbergen/README.md) records all-order certification through 12.2 billion, 21 strict records and maximum 139; its 100-billion quadratic-only search and uncompiled W06 Lean candidates are separate. [Continuation handoff](../../handoff/README.md).
 
-Companion reading and reproduction materials include [Three Verifiable Corrections](../supplements/verifiable-corrections/README.md), a standalone 16-page v3 report on Chapters 13, 16 and 17 ([Zenodo archive (v2)](https://doi.org/10.5281/zenodo.24949053)) and [The Change of Directions](../supplements/null-frame-lemma/README.md) for the shorter provider’s divisibility argument.
+Companion reading and reproduction materials include [Three Verifiable Corrections](../supplements/verifiable-corrections/README.md), a separately versioned companion (v5, 19 pages) ([Zenodo archive (v2)](https://doi.org/10.5281/zenodo.24949053)) and [The Change of Directions](../supplements/null-frame-lemma/README.md) for the shorter provider’s divisibility argument.
 
 [Research overview](../../README.md) · [Other reports](../README.md)

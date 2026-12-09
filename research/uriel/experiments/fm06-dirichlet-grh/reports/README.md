@@ -12,9 +12,11 @@ Justin Candler · Nous Enterprises · v8 · 7 December 2026 · 187 pages
 
 The manuscript develops the finite certification argument, the two Dirichlet-nonvanishing consequences, the exact Miller reference and the independent replay experiments. The manuscript records both checker verdicts for the combined Bach, Miller and primality replay. Formal Result 16.1 identifies the three Lean declarations. The final solution uses only the three standard Lean axioms; source-built con-ron checked it in verified comparison mode against the separate Mathlib challenge. The related-work discussion distinguishes the unit-subgroup bound, the Miller witness domain and conservative versus exact integer cutoffs. [Replay evidence](../records/shorter-provider-replay/README.md)
 
-**Bach–Huelsbergen campaign.** [Dedicated research directory](../bach-huelsbergen/README.md): source-verified Paper I, W03–W05 and W04/W06 reports, sources, receipts, exact shard plan and uncompiled Lean candidates. Recorded all-order certification: **12.2 billion / 21 strict records**. Quadratic-only frontier: **100 billion / 11 pointwise candidates at cutoff 139**. **87.78 billion** minimal-obstruction candidates remain; no global 100-billion closure. The exact Reviewer 2 ZIP is still unavailable and is not represented as verified.
+**Bach–Huelsbergen campaign.** [Dedicated research directory](../bach-huelsbergen/README.md): source-verified Paper I, W03–W05 and W04/W06 reports, sources, receipts, exact shard plan and uncompiled Lean candidates. Recorded all-order certification: **12.2 billion / 21 strict records**. Quadratic-only frontier: **100 billion / 11 pointwise candidates at cutoff 139**. **87.78 billion** minimal-obstruction candidates remain; no global 100-billion closure. The exact Reviewer 2 input archive was subsequently recovered locally and verified. Its four editable drafts, selected technical sources and receipts now have a [partial Git recovery](../handoff/reviewer2-recovery/INDEX.md); remaining PDFs, larger receipts and frozen archives are in the identified portable Git bundle, not yet all on GitHub.
 
 ## Companion studies
+
+[Unified FM-06 handoff](../handoff/README.md) · [Recovered Reviewer 2 manuscript sources and protocol](../handoff/reviewer2-recovery/INDEX.md).
 
 | Study | Subject |
 | --- | --- |
