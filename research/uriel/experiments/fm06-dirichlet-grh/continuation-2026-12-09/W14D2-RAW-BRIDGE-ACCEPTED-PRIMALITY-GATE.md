@@ -1,0 +1,7 @@
+# W14D.2 structural repair: proof and smoke accepted; stricter primality audit
+
+Run 48354740911 (source commit d2c2c26ae3c90fb98752ee5133d8af1649fcec18, job 148484703622) successfully elaborated RawArithmetic, all four RawSmoke theorems using kernel decide, the original 41 Interpretation roots and all 20 RawBridge roots including rawFullEquiv, rawFullSound and boundedGenerationFromRawCertificates. No Lean source error and no sorryAx in these named roots. The overall workflow stopped at raw_audit.py because the explicit stricter executable-boundary policy rejects Classical.choice in primeBit. The original Mathlib Nat.decidablePrime decision reduced on the smoke cases but carries this transitive dependency. The pilot was not run.
+
+Receipt: artifact 16309948180, workflow-reported ZIP SHA-256 c76969ef2ff82bc474c96d8390bb895ca9891c92fca02656c17faa24f457d95e. Keep the failed workflow status and the successful component logs separate.
+
+Repair: use explicit finite trial division and prove primeBitSpec via Nat.prime_def_lt'. Do not relax the no-choice executable gate. Retain the same 3..63 cutoff-13 domain and original six positives/ten negatives. Strengthen the duplicate-key test so its product remains correct, preserve the zero-exponent test with a correct product, add missing whole-interval factor and rank cases. The independent integer model accepted all 47 relevant pairs and rejected the product-preserving malformed factor representations. The final kernel pilot and stricter audit still require actual acceptance.

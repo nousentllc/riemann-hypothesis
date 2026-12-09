@@ -12,7 +12,12 @@ structure RankData where
   entry : ℕ → ℕ → ℕ
   inverse : ℕ → ℕ → ℕ
 
-def primeBit (p : ℕ) : Bool := decide (Nat.Prime p)
+/-- Explicit finite trial division. Unlike the library's prime decision,
+    the computation does not carry a transitive Classical.choice dependency.
+    This is a bounded reference, not the large-modulus primality refinement. -/
+def primeBit (p : ℕ) : Bool :=
+  decide (2 ≤ p) && (List.range p).all
+    (fun d => if d < 2 then true else decide (¬ d ∣ p))
 def rawPow (b e m : ℕ) : ℕ := b ^ e % m
 def nodupBit : List ℕ → Bool
   | [] => true

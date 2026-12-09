@@ -7,7 +7,21 @@ namespace FM06.Raw
 open FM06.Obstruction FM06.Conductor FM06.Certificate FM06.Coordinates FM06.Interpretation
 
 theorem primeBitSpec (p : ℕ) : primeBit p = true ↔ p.Prime := by
-  simp [primeBit]
+  rw [Nat.prime_def_lt']
+  simp only [primeBit, Bool.and_eq_true, decide_eq_true_eq,
+    List.all_eq_true, List.mem_range]
+  constructor
+  · rintro ⟨hp,h⟩
+    refine ⟨hp,?_⟩
+    intro d hd hlt
+    have hh := h d hlt
+    simpa only [if_neg (not_lt.mpr hd), decide_eq_true_eq] using hh
+  · rintro ⟨hp,h⟩
+    refine ⟨hp,?_⟩
+    intro d hlt
+    by_cases hd : d < 2
+    · simp [hd]
+    · simp [hd,h d (Nat.le_of_not_gt hd) hlt]
 
 theorem nodupBitSpec (ks : List ℕ) : nodupBit ks = true ↔ ks.Nodup := by
   induction ks with

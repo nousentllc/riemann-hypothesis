@@ -74,11 +74,17 @@ def main():
            ("missing",7,3,13,"emptyFactors","invalidData",False),
            ("badOrder",7,9,13,"(factors 7)","c_7_3",False),
            ("badWildResidue",9,3,13,"(factors 9)","{ c_9_3 with entry := fun _ _ => 2 }",False),
-           ("duplicateKeys",7,3,13,"(Factors.mk [7,7] (fun _ => 1))","c_7_3",False),
+           ("duplicateKeys",49,3,13,"(Factors.mk [7,7] (fun _ => 1))","c_49_3",False),
            ("zeroExponent",7,3,13,"(Factors.mk [7,2] (fun p => if p = 7 then 1 else 0))","c_7_3",False),
-           ("missingFactorInterval",7,3,13,"emptyFactors","c_7_3",False)]
+           ("missingFactorWithValidRows",7,3,13,"emptyFactors","c_7_3",False)]
     for name,n,l,y,fac,data,expect in cases:
         lines.append(f"theorem {name} : rawFullCheck {n} {l} {y} {fac} {data} = {str(expect).lower()} := by decide")
+    interval_cases=[
+        ("missingIntervalFactor","rawIntervalCheck 63 13 (fun n => if n = 5 then emptyFactors else factors n) certificates",False),
+        ("missingIntervalRank","rawIntervalCheck 63 13 factors (fun n l => if n = 7 ∧ l = 3 then invalidData else certificates n l)",False)]
+    for name,expr,expect in interval_cases:
+        lines.append(f"theorem {name} : {expr} = {str(expect).lower()} := by decide")
+    cases += [(name,0,0,0,"","",expect) for name,_,expect in interval_cases]
     lines += ["theorem intervalAccepted : rawIntervalCheck 63 13 factors certificates = true := by decide",
               "theorem oddExclusion {n : ℕ} [NeZero n] (hn : n ≤ 63)",
               "    (hq : ∀ f (χ : DirichletCharacter ℂ f), f ≠ 0 → χ.IsPrimitive →",
