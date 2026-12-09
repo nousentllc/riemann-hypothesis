@@ -302,6 +302,106 @@ theorem oddPrimePowerTorsionCount {p a l : ℕ} [NeZero (p ^ a)]
   letI : IsCyclic (ZMod (p ^ a))ˣ := ZMod.isCyclic_units_of_prime_pow p hp hp2 a
   exact torsionCountCyclicUnits
 
+
+/-- Multiplicative isomorphisms restrict to power-torsion equivalences. -/
+noncomputable def powerTorsionEquiv {G H : Type*} [Monoid G] [Monoid H]
+    (e : G ≃* H) (l : ℕ) :
+    {g : G // g ^ l = 1} ≃ {h : H // h ^ l = 1} where
+  toFun x := ⟨e x.1, by rw [← map_pow, x.2, map_one]⟩
+  invFun x := ⟨e.symm x.1, by rw [← map_pow, x.2, map_one]⟩
+  left_inv x := Subtype.ext (e.symm_apply_apply x.1)
+  right_inv x := Subtype.ext (e.apply_symm_apply x.1)
+
+/-- CRT multiplicativity for all torsion characters, not yet the primitive subset. -/
+theorem torsionCountMulCoprime {m n l : ℕ}
+    [NeZero m] [NeZero n] [NeZero (m * n)] (h : m.Coprime n) :
+    Nat.card {χ : DirichletCharacter ℂ (m * n) // χ ^ l = 1} =
+      Nat.card {χ : DirichletCharacter ℂ m // χ ^ l = 1} *
+      Nat.card {χ : DirichletCharacter ℂ n // χ ^ l = 1} := by
+  classical
+  let em := (DirichletCharacter.mulEquiv_units ℂ m).some
+  let en := (DirichletCharacter.mulEquiv_units ℂ n).some
+  let eu : (ZMod (m * n))ˣ ≃* (ZMod m)ˣ × (ZMod n)ˣ :=
+    (Units.mapEquiv (ZMod.chineseRemainder h).toMulEquiv).trans MulEquiv.prodUnits
+  let e : DirichletCharacter ℂ (m * n) ≃*
+      DirichletCharacter ℂ m × DirichletCharacter ℂ n :=
+    ((DirichletCharacter.mulEquiv_units ℂ (m * n)).some.trans eu).trans
+      (em.symm.prodCongr en.symm)
+  let f : {χ : DirichletCharacter ℂ m × DirichletCharacter ℂ n // χ ^ l = 1} ≃
+      {χ : DirichletCharacter ℂ m // χ ^ l = 1} ×
+      {χ : DirichletCharacter ℂ n // χ ^ l = 1} :=
+    { toFun := fun x => (⟨x.1.1, congrArg Prod.fst x.2⟩,
+        ⟨x.1.2, congrArg Prod.snd x.2⟩)
+      invFun := fun x => ⟨(x.1.1, x.2.1), Prod.ext x.1.2 x.2.2⟩
+      left_inv := fun x => Subtype.ext (Prod.ext rfl rfl)
+      right_inv := fun x => Prod.ext (Subtype.ext rfl) (Subtype.ext rfl) }
+  rw [Nat.card_congr (powerTorsionEquiv e l), Nat.card_congr f, Nat.card_prod]
+
+/-- If the torsion exponent is coprime to the totient, the principal character is alone. -/
+theorem torsionCountCoprimeTotient {n l : ℕ} [NeZero n]
+    (h : l.Coprime n.totient) :
+    Nat.card {χ : DirichletCharacter ℂ n // χ ^ l = 1} = 1 := by
+  classical
+  have hcard := DirichletCharacter.card_eq_totient_of_hasEnoughRootsOfUnity ℂ n
+  let e : {χ : DirichletCharacter ℂ n // χ ^ l = 1} ≃ Unit :=
+    { toFun := fun _ => ()
+      invFun := fun _ => ⟨1, by simp⟩
+      left_inv := fun χ => by
+        apply Subtype.ext
+        have h1 := orderOf_dvd_of_pow_eq_one χ.2
+        have h2 := orderOf_dvd_natCard χ.1
+        rw [hcard] at h2
+        have h3 := Nat.dvd_gcd h1 h2
+        rw [h.gcd_eq_one] at h3
+        exact (orderOf_eq_one_iff.mp (Nat.dvd_one.mp h3)).symm
+      right_inv := fun x => by cases x; rfl }
+  rw [Nat.card_congr e]
+  simp
+
+/-- All 2-primary unit groups have trivial odd-prime torsion in their character dual,
+    including the noncyclic levels. -/
+theorem twoPowerOddTorsionCount {a l : ℕ} [NeZero (2 ^ a)]
+    (hl : l.Prime) (hl3 : 3 ≤ l) :
+    Nat.card {χ : DirichletCharacter ℂ (2 ^ a) // χ ^ l = 1} = 1 := by
+  apply torsionCountCoprimeTotient
+  cases a with
+  | zero => simp
+  | succ a =>
+    rw [Nat.totient_prime_pow_succ Nat.prime_two]
+    have hc : l.Coprime 2 := hl.coprime_iff_not_dvd.mpr (by
+      intro h
+      have hh := Nat.le_of_dvd (by decide : 0 < 2) h
+      omega)
+    simpa using hc.pow_right a
+
+/-- Exact divisor-sum identity using the finite partition into conductor fibers.
+    The index is the subtype of positive divisors of n, avoiding dependent casts. -/
+theorem torsionCountDivisorSum {n l : ℕ} [NeZero n] :
+    Nat.card {χ : DirichletCharacter ℂ n // χ ^ l = 1} =
+      ∑ d : n.divisors, Nat.card
+        {χ : DirichletCharacter ℂ d.val // χ.IsPrimitive ∧ χ ^ l = 1} := by
+  classical
+  let f : {χ : DirichletCharacter ℂ n // χ ^ l = 1} → n.divisors :=
+    fun χ => ⟨χ.1.conductor, Nat.mem_divisors.mpr
+      ⟨χ.1.conductor_dvd_level, NeZero.ne n⟩⟩
+  calc
+    _ = Nat.card (Σ d : n.divisors,
+        {χ : {χ : DirichletCharacter ℂ n // χ ^ l = 1} // f χ = d}) :=
+      Nat.card_congr (Equiv.sigmaFiberEquiv f).symm
+    _ = ∑ d : n.divisors,
+        Nat.card {χ : {χ : DirichletCharacter ℂ n // χ ^ l = 1} // f χ = d} :=
+      Nat.card_sigma
+    _ = _ := by
+      apply Finset.sum_congr rfl
+      intro d _
+      let e : {χ : {χ : DirichletCharacter ℂ n // χ ^ l = 1} // f χ = d} ≃
+          {χ : DirichletCharacter ℂ n // χ.conductor = d.val ∧ χ ^ l = 1} :=
+        { toFun := fun χ => ⟨χ.1.1, congrArg Subtype.val χ.2, χ.1.2⟩
+          invFun := fun χ => ⟨⟨χ.1, χ.2.2⟩, Subtype.ext χ.2.1⟩
+          left_inv := fun χ => Subtype.ext (Subtype.ext rfl)
+          right_inv := fun χ => Subtype.ext rfl }
+      rw [Nat.card_congr e, ← primitiveTorsionFiberCard (Nat.mem_divisors.mp d.2).1]
+
 #print axioms unitValuePowOne
 #print axioms reductionKernelCard
 #print axioms factorsThroughOfCoprimeKernel
@@ -319,5 +419,11 @@ theorem oddPrimePowerTorsionCount {p a l : ℕ} [NeZero (p ^ a)]
 #print axioms primitiveTorsionFiberCard
 #print axioms torsionCountCyclicUnits
 #print axioms oddPrimePowerTorsionCount
+
+#print axioms powerTorsionEquiv
+#print axioms torsionCountMulCoprime
+#print axioms torsionCountCoprimeTotient
+#print axioms twoPowerOddTorsionCount
+#print axioms torsionCountDivisorSum
 
 end FM06.Conductor
