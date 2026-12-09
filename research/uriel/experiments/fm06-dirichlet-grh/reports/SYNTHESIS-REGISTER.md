@@ -7,13 +7,15 @@ This register indexes new small technical checkpoints, not revised manuscript ed
 | W14E2-C1; W14E2-N1; W14E2-N2; W14E2-K1; W14E2-K2 | [Quadratic correspondence](technical/W14E2-Quadratic-Correspondence-v0.1.0/README.md) · [claims](technical/W14E2-Quadratic-Correspondence-v0.1.0/CLAIMS.json) | W09 finite bands; W14 quadratic branch | Global primitive complex-character correspondence, sign-bit semantics, formal 10M exclusion |
 | W14E3-C1; W14E3-N1; W14E3-N2 | [Hierarchical wheel](technical/W14E3-Hierarchical-Wheel-v0.1.0/README.md) · [claims](technical/W14E3-Hierarchical-Wheel-v0.1.0/CLAIMS.json) | W14 scalable certificate architecture | Recursive coverage theorem and matched resource benchmarks |
 
-| W14E4-C1; W14E4-C2; W14E4-N1; W14E4-N2; W14E4-K1 | [CRT and sign semantics](technical/W14E4-CRT-Semantics-v0.1.0/README.md) · [claims](technical/W14E4-CRT-Semantics-v0.1.0/CLAIMS.json) | W09/W14 representation completeness | Binary CRT accepted (13 K); semantic repair and star gate pending; global recursive transport and finite certificate open |
+| W14E4-C1; W14E4-C2; W14E4-N1; W14E4-N2; W14E4-K1/K2/K3 | [CRT and sign semantics](technical/W14E4-CRT-Semantics-v0.1.0/README.md) · [claims](technical/W14E4-CRT-Semantics-v0.1.0/CLAIMS.json) | W09/W14 representation completeness | 34 scoped K declarations accepted; global recursive representation and finite certificate open |
 
 ## State recovery
 
 1. W14E.2 numerical source commit `17069b6e9acc16bd7391687f8b4dff6a7c5bcfa8`: 312 exact primitive signatures; eight quadratic-only bands; y=89 survivor D=-5,053,620 and cost 5,053,620, empty at y=97. No change to the odd branch.
 2. W14E.3 numerical source commit `cd1dfb5736b6389351d8480ced6e1501b7d169de`: 19,999,996 signed-magnitude membership comparisons; prefix-13 1,972,035 → prefix-19 605,868; 161,437 fundamental leaves. Child expansion is separately counted, not a speedup measurement.
 3. Formal candidate and initial failed run `48423714217` are preserved; repair commit `86fc3ca95a5cd26d3ccff1ef72978711739c1e03` is scoped to the exact errors, with run `48424341763` accepted in both jobs: 35 new K roots, no R upgrade. [Exact receipt](technical/W14E2-Quadratic-Correspondence-v0.1.0/KERNEL-RECEIPT.json). See [formalization handoff](technical/W14E2-Quadratic-Correspondence-v0.1.0/FORMALIZATION.md). Treat only terminal validated receipts as K; independent proof-export replay is R.
+
+4. W14E.4 source commit `0a646429cd6c4dec841e90d95bc33729653cf5ef`, accepted three-layer run `48432045221`: [receipt](technical/W14E4-CRT-Semantics-v0.1.0/KERNEL-RECEIPT.json). 34 new audited declarations (13 CRT + 9 reference semantics + 12 prime-star transport), cumulative 387/175 K/R. The exact arithmetic experiment is preserved at bd7d378a3a627abb095c2df7f39b4e53c023885f. Next global representation proof must consume these interfaces, not redo the local results.
 
 ## Required future checkpoint format
 

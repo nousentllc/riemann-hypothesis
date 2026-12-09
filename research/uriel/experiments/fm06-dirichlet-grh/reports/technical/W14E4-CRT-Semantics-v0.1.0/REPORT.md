@@ -2,6 +2,8 @@
 
 Justin Candler · Nous Enterprises LLC · 9 December 2026 · technical checkpoint v0.1.0. Base 1fd2b814918f4dea88d80995035eeeb7eed44e9c. This report records classical derivations and bounded arithmetic checks; formal candidates have separate CI acceptance.
 
+**Status addendum (same date):** the scoped CRT, reference semantics and prime-star transport gates now passed; see [FORMALIZATION.md](FORMALIZATION.md) and [KERNEL-RECEIPT.json](KERNEL-RECEIPT.json). The report's original candidate language below describes the initial checkpoint. The new proof gates establish 34 declarations, not the complete global representation. The numerical verdict field `positiveFundamentals` counts accepted signed shapes across both signs (12,160), not positive discriminants alone; the eight recorded controls are deterministic edge-case checks rather than an adversarial parser audit.
+
 ## 1. The dependency we must actually close
 
 W14E.2 proved the necessary local classification (odd prime, 4, 8) and complete signed-list arithmetic under explicit hypotheses. The missing link is **representation completeness**: for every primitive complex quadratic character at conductor f, find a signed candidate D with magnitude f and the same negative-prime support. The exclusion direction alone suffices for W09. A converse is useful for exact character enumeration, but not a prerequisite to rule out all such obstructions. This observation changes the proof-engineering critical path.

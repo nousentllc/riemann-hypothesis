@@ -1,6 +1,6 @@
 {
   "schema": "fm06-technical-claims-v1",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "date": "2026-12-09",
   "baseCommit": "1fd2b814918f4dea88d80995035eeeb7eed44e9c",
   "claims": [
@@ -9,14 +9,14 @@
       "level": "C",
       "claim": "CRT actual local restrictions multiply to global character and primitive global conductor forces local primitive conductors by divisibility.",
       "source": "REPORT.md#2-forward-primitivity-without-a-dependent-kernel-argument",
-      "limits": "Classical proof; binary formal gate pending."
+      "limits": "Classical derivation; forward binary formal proof now K in W14E4-K1, reverse conductor equality only C/N."
     },
     {
       "id": "W14E4-C2",
       "level": "C",
       "claim": "Reference square and signed residue predicates have the stated character-symbol and magnitude-shape semantics.",
       "source": "REPORT.md#3-exact-sign-and-shape-interface",
-      "limits": "No global representation or scalable sieve refinement."
+      "limits": "Reference semantic equivalences now K in W14E4-K2; actual global character representation and scalable sieve remain open."
     },
     {
       "id": "W14E4-N1",
@@ -55,7 +55,7 @@
     {
       "id": "W14E4-O1",
       "level": "O",
-      "claim": "Semantic repair and prime-star transport gates; recursive global representation, shape, cost equality and full kernel finite proof.",
+      "claim": "Recursive global primitive-character representation, signed shape construction from actual conductors, suppression cost equality, scalable finite kernel computation and independent replay.",
       "source": "FORMALIZATION.md"
     },
     {
@@ -66,10 +66,41 @@
       "rootCount": 13,
       "run": 48431439462,
       "limits": "No reverse formal conductor product theorem, global representation, or new independent replay."
+    },
+    {
+      "id": "W14E4-K2",
+      "level": "K",
+      "claim": "Signed natural magnitude/residue cast, reference square enumeration, odd and two negative sign specifications, reference squarefree and fundamental shape bit equivalences.",
+      "source": "KERNEL-RECEIPT.json",
+      "rootCount": 9,
+      "run": 48432045221,
+      "limits": "Reference arithmetic only; no optimized sieve proof, global representation, or independent replay."
+    },
+    {
+      "id": "W14E4-K3",
+      "level": "K",
+      "claim": "Signed prime-star transport for odd primes including equality, supplementary law at 2, local -4,8,-8 symbol identities and multiplicative list products.",
+      "source": "KERNEL-RECEIPT.json",
+      "rootCount": 12,
+      "run": 48432045221,
+      "limits": "Proof-carrying prime lists; no proof that every primitive conductor character has this product representation or signed shape; no independent replay."
     }
   ],
   "targets": [
     "W09",
     "W14"
-  ]
+  ],
+  "artifacts": {
+    "numerical": {
+      "sourceCommit": "bd7d378a3a627abb095c2df7f39b4e53c023885f",
+      "protocol": "PROTOCOL.md",
+      "code": "experiment.js",
+      "verdict": "verdict.json"
+    },
+    "formal": {
+      "sourceCommit": "0a646429cd6c4dec841e90d95bc33729653cf5ef",
+      "run": 48432045221,
+      "receipt": "KERNEL-RECEIPT.json"
+    }
+  }
 }

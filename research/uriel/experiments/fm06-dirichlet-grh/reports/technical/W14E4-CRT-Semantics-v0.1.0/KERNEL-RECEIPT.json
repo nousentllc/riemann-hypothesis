@@ -1,0 +1,212 @@
+{
+  "schema": "fm06-lean-gate-receipt-v1",
+  "date": "2026-12-09",
+  "status": "PASS",
+  "level": "K",
+  "workflow_run": 48432045221,
+  "source_commit": "0a646429cd6c4dec841e90d95bc33729653cf5ef",
+  "toolchain": "Lean 4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "first_run": 48431439462,
+  "root_count": 34,
+  "new_since_first_run": 21,
+  "independent_replay": false,
+  "results": [
+    {
+      "job_id": 148760943351,
+      "conclusion": "success",
+      "artifact_id": 16345624584,
+      "artifact_zip_sha256": "128a91c471afce0f249a68c15555fe4046b158022c310163911a2ef1eaaade71",
+      "artifact_url": "https://github.com/nousentllc/riemann-hypothesis/actions/runs/48432045221/artifacts/16345624584",
+      "status": "PASS",
+      "layer": "semantics",
+      "roots": {
+        "FM06.QuadraticSemantics.signedInteger": [],
+        "FM06.QuadraticSemantics.signedResidueLt": [
+          "propext"
+        ],
+        "FM06.QuadraticSemantics.signedResidueCast": [
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticSemantics.squareResidueSpec": [
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticSemantics.oddBitSpec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticSemantics.twoBitSpec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticSemantics.squarefreeBitSpec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticSemantics.FundamentalShape": [
+          "propext"
+        ],
+        "FM06.QuadraticSemantics.fundamentalBitSpec": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source_sha256": "79aac4580a258db000817e986dc946540d8423cb9491d8d9a65d29d743fd9cc5",
+      "scope": "Binary CRT, reference sign/shape semantics or prime-star/list symbol transport; no global signed-discriminant representation or 10M theorem."
+    },
+    {
+      "job_id": 148760943756,
+      "conclusion": "success",
+      "artifact_id": 16348800018,
+      "artifact_zip_sha256": "bc31095ec8f20794cbf7405a6ed42af921c8bf4949952964c5e40c52830f3332",
+      "artifact_url": "https://github.com/nousentllc/riemann-hypothesis/actions/runs/48432045221/artifacts/16348800018",
+      "status": "PASS",
+      "layer": "star",
+      "roots": {
+        "FM06.QuadraticPrimeStar.primeStar": [
+          "propext"
+        ],
+        "FM06.QuadraticPrimeStar.primeStarOdd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticPrimeStar.primeStarTwo": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticPrimeStar.twoSymbolSquare": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticPrimeStar.fourSymbol": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticPrimeStar.minusFourSymbol": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticPrimeStar.eightSymbol": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticPrimeStar.minusEightSymbol": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticPrimeStar.OddPrime": [
+          "propext"
+        ],
+        "FM06.QuadraticPrimeStar.localSymbol": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticPrimeStar.listOddSymbols": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticPrimeStar.listTwoSymbols": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source_sha256": "fe5db94051cf8bdd606a8451befb63db89abc88a0c0ef9ae48267c5b8ee46d49",
+      "scope": "Binary CRT, reference sign/shape semantics or prime-star/list symbol transport; no global signed-discriminant representation or 10M theorem."
+    },
+    {
+      "job_id": 148760943975,
+      "conclusion": "success",
+      "artifact_id": 16348380064,
+      "artifact_zip_sha256": "3550bb989c453a7778b1c83301d01afd33890393f7e4d77fc24c06d08a21d5b4",
+      "artifact_url": "https://github.com/nousentllc/riemann-hypothesis/actions/runs/48432045221/artifacts/16348380064",
+      "status": "PASS",
+      "layer": "crt",
+      "roots": {
+        "FM06.QuadraticCRT.crtUnits": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticCRT.crtFst": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticCRT.crtSnd": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticCRT.leftCharacter": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticCRT.rightCharacter": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticCRT.leftEval": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticCRT.rightEval": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticCRT.crtEval": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticCRT.crtFactor": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticCRT.leftTorsion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticCRT.rightTorsion": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticCRT.localPrimitive": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticCRT.primitiveQuadraticFactors": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source_sha256": "f274bb1c1857f8ba11318ef2a423851ceec9e3fff9081c8643f9d7639378e8e7",
+      "scope": "Binary CRT, reference sign/shape semantics or prime-star/list symbol transport; no global signed-discriminant representation or 10M theorem."
+    }
+  ],
+  "scope": "Binary CRT character decomposition and forward local primitivity; reference odd/2 sign, squarefree and signed shape equivalences; prime-star reciprocity, supplementary law, -4/8/-8 local symbol identities and list products. Not a global signed-discriminant representation theorem, scalable sieve or full finite kernel proof."
+}
