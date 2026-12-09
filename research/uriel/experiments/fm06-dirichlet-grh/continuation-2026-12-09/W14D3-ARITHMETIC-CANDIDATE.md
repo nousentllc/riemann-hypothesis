@@ -1,0 +1,5 @@
+# W14D.3 — bounded-residue arithmetic and supplied-factor route (candidate)
+
+Source-level candidates: logarithmic-depth square-and-multiply with exact ZMod reference equivalence and residue bounds; factor validation by prime support and product; branch-specific validated p-1/gcd tables; equality of the supplied order list with the W14D.1 reference; preservation of the actual obstruction order. The squared branch need not validate unused p-1 or gcd factorization inputs. No assertion of performance or full-domain coverage.
+
+This is a separate candidate module, not a modification of the W14D.2 checker under verification. Do not promote or benchmark as a formally verified implementation until the prerequisite typed-checker source and this module pass kernel and axiom gates. The fixed D.3 protocol remains the benchmark boundary.
