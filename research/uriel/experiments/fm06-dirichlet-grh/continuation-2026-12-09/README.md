@@ -2,6 +2,8 @@
 
 **Current status:** [FM-06 authoritative research ledger](../RESEARCH-LEDGER.md) supersedes all dated status summaries below. Historical counts and claims are retained for provenance. Consult the ledger for accepted results, open obligations, and next execution gates.
 
+**New 9 December v0.2.0 synthesis:** [current four-paper catalog](../reports/research-synthesis-v0.2.0/README.md). The research ledger and Stage B2 reconciliation there supersede older status prose. New manuscript binaries and source archive remain pending Git transfer.
+
 
 **9 December 2026.** New checkpoint after W04, W06 and the W07 reduction-kernel build. This package contains the actual four hosted GitHub ZIP artifacts, exact source and receipt hashes, the 24-record replacement table, the new finite-population statistical analysis and the sharp-constant tail refinement. It is not a publication deposit.
 

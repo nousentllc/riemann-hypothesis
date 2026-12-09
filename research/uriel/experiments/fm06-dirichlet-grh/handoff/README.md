@@ -2,6 +2,8 @@
 
 **Current status:** [FM-06 authoritative research ledger](../RESEARCH-LEDGER.md) supersedes all dated status summaries below. Historical counts and claims are retained for provenance. Consult the ledger for accepted results, open obligations, and next execution gates.
 
+**New 9 December v0.2.0 synthesis:** [current four-paper catalog](../reports/research-synthesis-v0.2.0/README.md). The research ledger and Stage B2 reconciliation there supersede older status prose. New manuscript binaries and source archive remain pending Git transfer.
+
 
 **Current continuation (supersedes the numerical and Lean status in the historical sections below).** All-order computational certification now reaches **100 billion / 24 strict records / maximum 167**. All 88 remaining shards and the aggregation gate passed. W06 has five and W07 six kernel-checked roots with only the three standard Lean axioms; full wild-prime arithmetic, the global certificate bridge and independent export replay remain open. W08 gives the exact finite quadratic-null expectation 3,886.7774 versus 190 observed failures at cutoff 97; W09 reduces the sharp-constant middle certificate to seven inherited intervals. [Current continuation checkpoint](../continuation-2026-12-09/README.md) · [W07–W09 report](../continuation-2026-12-09/REPORT.md). The portable continuation ZIP (64-entry manifest) has SHA-256 `60b656ae5169d0f07ea9d7ba5ea639b00913d4dd1fe0042fc93b2fcfab136e29`; hosted artifact IDs and hashes are in the continuation README. The ZIP itself is not imported here. 
 
