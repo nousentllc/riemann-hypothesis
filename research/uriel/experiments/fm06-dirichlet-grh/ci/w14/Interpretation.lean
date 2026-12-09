@@ -541,7 +541,8 @@ theorem certificateMatrixProductEntry (f : ℕ →₀ ℕ) (l : ℕ)
   calc
     _ = ∑ k : activeFactorSet f l, (a i.1 k : ZMod l) * (b k j.1 : ZMod l) :=
       Fintype.sum_equiv (factorActiveEquiv f l) _ _ (fun _ => rfl)
-    _ = _ := Finset.sum_coe_sort _ _
+    _ = _ := Finset.sum_coe_sort (activeFactorSet f l)
+      (fun k : ℕ => (a i.1 k : ZMod l) * (b k j.1 : ZMod l))
 
 abbrev FullCertificateValid (n l y : ℕ) (f : ℕ →₀ ℕ) (c : FullRankData) : Prop :=
   3 ≤ n ∧ l.Prime ∧ 3 ≤ l ∧
