@@ -586,6 +586,143 @@ theorem exactOddPrimeCountProduct {n l : ℕ} [NeZero n] (hn : n ≠ 1)
   rw [Nat.card_congr (exactPrimeTorsionEquiv hn hl), ← primitiveArithmeticApply]
   exact primitiveArithmeticClosedProduct (NeZero.ne n) hl hl3
 
+
+/-- Explicit power-or-zero form of the exact character count. -/
+theorem exactOddPrimeCountClosed {n l : ℕ} [NeZero n] (hn : n ≠ 1)
+    (hl : l.Prime) (hl3 : 3 ≤ l) :
+    (Nat.card {χ : DirichletCharacter ℂ n // χ.IsPrimitive ∧ orderOf χ = l} : ℤ) =
+      if ∀ p ∈ n.primeFactors,
+          (p = l ∧ n.factorization p = 2) ∨
+          (p ≠ l ∧ n.factorization p = 1 ∧ l ∣ p - 1)
+      then ((l : ℤ) - 1) ^ n.primeFactors.card else 0 := by
+  classical
+  rw [exactOddPrimeCountProduct hn hl hl3]
+  unfold Finsupp.prod
+  rw [Nat.support_factorization]
+  split_ifs with h
+  · calc
+      _ = ∏ _p ∈ n.primeFactors, ((l : ℤ) - 1) := by
+        apply Finset.prod_congr rfl
+        intro p hp
+        exact if_pos (h p hp)
+      _ = _ := by simp
+  · push_neg at h
+    obtain ⟨p, hp, hbad⟩ := h
+    exact Finset.prod_eq_zero hp (if_neg hbad)
+
+/-- The conductor-one boundary contributes no exact prime-order character. -/
+theorem exactPrimeCountAtOne (l : ℕ) (hl : l.Prime) :
+    Nat.card {χ : DirichletCharacter ℂ 1 // χ.IsPrimitive ∧ orderOf χ = l} = 0 := by
+  letI : IsEmpty {χ : DirichletCharacter ℂ 1 // χ.IsPrimitive ∧ orderOf χ = l} :=
+    ⟨fun χ => by
+      have he : χ.1 = 1 := Subsingleton.elim _ _
+      have ho := χ.2.2
+      rw [he, orderOf_one] at ho
+      exact hl.ne_one ho.symm⟩
+  simp
+
+abbrev ExactPrimitive (n l : ℕ) :=
+  {χ : DirichletCharacter ℂ n // χ.IsPrimitive ∧ orderOf χ = l}
+
+/-- Lines are actual cyclic subgroups in the image, not arbitrary labels. -/
+abbrev PrimitiveLines (n l : ℕ) :=
+  ↥(Set.range (fun χ : ExactPrimitive n l => Subgroup.zpowers χ.1))
+
+def primitiveLineMap {n l : ℕ} (χ : ExactPrimitive n l) : PrimitiveLines n l :=
+  ⟨Subgroup.zpowers χ.1, ⟨χ, rfl⟩⟩
+
+/-- Character conductor is constant on generators of the same subgroup. -/
+theorem conductorEqOfZpowersEq {n : ℕ} (χ ψ : DirichletCharacter ℂ n)
+    (h : Subgroup.zpowers χ = Subgroup.zpowers ψ) : χ.conductor = ψ.conductor := by
+  have hχ : χ ∈ Subgroup.zpowers ψ := h ▸ Subgroup.mem_zpowers χ
+  have hψ : ψ ∈ Subgroup.zpowers χ := h.symm ▸ Subgroup.mem_zpowers ψ
+  obtain ⟨a, ha⟩ := Subgroup.mem_zpowers_iff.mp hχ
+  obtain ⟨b, hb⟩ := Subgroup.mem_zpowers_iff.mp hψ
+  apply Nat.dvd_antisymm
+  · rw [← ha]
+    exact DirichletCharacter.conductor_zpow_dvd ψ a
+  · rw [← hb]
+    exact DirichletCharacter.conductor_zpow_dvd χ b
+
+/-- Every nonidentity member of a prime-order cyclic subgroup generates it. -/
+theorem primeGeneratorOfMem {n l : ℕ} [NeZero n]
+    (hl : l.Prime) (χ ψ : DirichletCharacter ℂ n) (ho : orderOf χ = l)
+    (hm : ψ ∈ Subgroup.zpowers χ) (hne : ψ ≠ 1) :
+    orderOf ψ = l ∧ Subgroup.zpowers ψ = Subgroup.zpowers χ := by
+  have hd := orderOf_dvd_of_mem_zpowers hm
+  rw [ho] at hd
+  have hψ : orderOf ψ = l := (Nat.dvd_prime hl).mp hd |>.resolve_left
+    (fun h => hne (orderOf_eq_one_iff.mp h))
+  refine ⟨hψ, Subgroup.eq_of_le_of_card_ge (Subgroup.zpowers_le.mpr hm) ?_⟩
+  simp [Nat.card_zpowers, ho, hψ]
+
+/-- Each line has exactly l-1 primitive exact-order generators. -/
+theorem primitiveLineFiberCard {n l : ℕ} [NeZero n] (hl : l.Prime)
+    (H : PrimitiveLines n l) :
+    Nat.card {χ : ExactPrimitive n l // primitiveLineMap χ = H} = l - 1 := by
+  classical
+  obtain ⟨χ, hχ⟩ := H.2
+  have hcard : Nat.card H.1 = l := by
+    calc
+      _ = Nat.card (Subgroup.zpowers χ.1) :=
+        congrArg (fun K : Subgroup (DirichletCharacter ℂ n) => Nat.card K) hχ.symm
+      _ = _ := (Nat.card_zpowers _).trans χ.2.2
+  let f : {ψ : ExactPrimitive n l // primitiveLineMap ψ = H} →
+      {u : H.1 // u ≠ 1} := fun x => ⟨⟨x.1.1, by
+        have he : Subgroup.zpowers x.1.1 = H.1 := congrArg Subtype.val x.2
+        exact he ▸ Subgroup.mem_zpowers x.1.1⟩, by
+          intro he
+          have hv : x.1.1 = 1 := congrArg Subtype.val he
+          have ho := x.1.2.2
+          rw [hv, orderOf_one] at ho
+          exact hl.ne_one ho.symm⟩
+  have hf : Function.Bijective f := by
+    constructor
+    · intro x y he
+      apply Subtype.ext
+      apply Subtype.ext
+      exact congrArg (fun u : {v : H.1 // v ≠ 1} =>
+        (u.1 : DirichletCharacter ℂ n)) he
+    · intro u
+      have hm : (u.1 : DirichletCharacter ℂ n) ∈ Subgroup.zpowers χ.1 := by
+        rw [hχ]
+        exact u.1.2
+      have hne : (u.1 : DirichletCharacter ℂ n) ≠ 1 :=
+        fun he => u.2 (Subtype.ext he)
+      obtain ⟨ho, hz⟩ := primeGeneratorOfMem hl χ.1 u.1 χ.2.2 hm hne
+      have hprim : (u.1 : DirichletCharacter ℂ n).IsPrimitive :=
+        (conductorEqOfZpowersEq _ _ hz).trans χ.2.1
+      let y : ExactPrimitive n l := ⟨u.1, hprim, ho⟩
+      have hy : primitiveLineMap y = H := Subtype.ext (hz.trans hχ)
+      refine ⟨⟨y, hy⟩, ?_⟩
+      apply Subtype.ext
+      apply Subtype.ext
+      rfl
+  rw [Nat.card_congr (Equiv.ofBijective f hf)]
+  rw [Nat.card_eq_fintype_card, Fintype.card_subtype_compl (fun u : H.1 => u = 1),
+    Fintype.card_subtype_eq, ← Nat.card_eq_fintype_card, hcard]
+
+/-- Exact quotient cardinality, including empty sets of lines. -/
+theorem primitiveLineCardinality {n l : ℕ} [NeZero n] (hl : l.Prime) :
+    Nat.card (ExactPrimitive n l) = Nat.card (PrimitiveLines n l) * (l - 1) := by
+  classical
+  have hs : Function.Surjective (primitiveLineMap (n := n) (l := l)) := by
+    intro H
+    obtain ⟨χ, hχ⟩ := H.2
+    exact ⟨χ, Subtype.ext hχ⟩
+  letI : Finite (PrimitiveLines n l) := Finite.of_surjective _ hs
+  letI : Fintype (PrimitiveLines n l) := Fintype.ofFinite _
+  calc
+    _ = Nat.card (Σ H : PrimitiveLines n l,
+        {χ : ExactPrimitive n l // primitiveLineMap χ = H}) :=
+      Nat.card_congr (Equiv.sigmaFiberEquiv primitiveLineMap).symm
+    _ = ∑ H : PrimitiveLines n l,
+        Nat.card {χ : ExactPrimitive n l // primitiveLineMap χ = H} :=
+      Nat.card_sigma
+    _ = _ := by
+      simp only [primitiveLineFiberCard hl]
+      simp [Nat.card_eq_fintype_card, mul_comm]
+
 #print axioms unitValuePowOne
 #print axioms reductionKernelCard
 #print axioms factorsThroughOfCoprimeKernel
@@ -624,5 +761,15 @@ theorem exactOddPrimeCountProduct {n l : ℕ} [NeZero n] (hn : n ≠ 1)
 #print axioms primitiveArithmeticClosedProduct
 #print axioms exactPrimeTorsionEquiv
 #print axioms exactOddPrimeCountProduct
+
+#print axioms exactOddPrimeCountClosed
+#print axioms exactPrimeCountAtOne
+#print axioms ExactPrimitive
+#print axioms PrimitiveLines
+#print axioms primitiveLineMap
+#print axioms conductorEqOfZpowersEq
+#print axioms primeGeneratorOfMem
+#print axioms primitiveLineFiberCard
+#print axioms primitiveLineCardinality
 
 end FM06.Conductor

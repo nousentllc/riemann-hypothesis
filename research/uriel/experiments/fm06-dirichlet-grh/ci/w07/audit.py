@@ -6,7 +6,7 @@ import re
 import sys
 from pathlib import Path
 
-NAMES = ["unitValuePowOne","reductionKernelCard","factorsThroughOfCoprimeKernel","primitiveProperReduction","primitivePrimeStep","factorsThroughOfPowerKernel","wildPowerKernel","primitiveWildExclusion","primitivePrimeDivisorShape","exactOddPrimeConductorNecessary","changeLevelTorsionIff","primitiveTorsionFiberEquiv","primitiveTorsionFiberCard","torsionCountCyclicUnits","oddPrimePowerTorsionCount","powerTorsionEquiv","torsionCountMulCoprime","torsionCountCoprimeTotient","twoPowerOddTorsionCount","torsionCountDivisorSum","torsionArithmetic","primitiveArithmetic","torsionArithmeticApply","primitiveArithmeticApply","torsionArithmeticMultiplicative","torsionArithmeticConvolution","primitiveArithmeticMobius","primitiveArithmeticMultiplicative","primitivePrimePowerDifference","primePowerTorsionSucc","primitivePrimePowerClosed","primitiveArithmeticClosedProduct","exactPrimeTorsionEquiv","exactOddPrimeCountProduct"]
+NAMES = ["unitValuePowOne","reductionKernelCard","factorsThroughOfCoprimeKernel","primitiveProperReduction","primitivePrimeStep","factorsThroughOfPowerKernel","wildPowerKernel","primitiveWildExclusion","primitivePrimeDivisorShape","exactOddPrimeConductorNecessary","changeLevelTorsionIff","primitiveTorsionFiberEquiv","primitiveTorsionFiberCard","torsionCountCyclicUnits","oddPrimePowerTorsionCount","powerTorsionEquiv","torsionCountMulCoprime","torsionCountCoprimeTotient","twoPowerOddTorsionCount","torsionCountDivisorSum","torsionArithmetic","primitiveArithmetic","torsionArithmeticApply","primitiveArithmeticApply","torsionArithmeticMultiplicative","torsionArithmeticConvolution","primitiveArithmeticMobius","primitiveArithmeticMultiplicative","primitivePrimePowerDifference","primePowerTorsionSucc","primitivePrimePowerClosed","primitiveArithmeticClosedProduct","exactPrimeTorsionEquiv","exactOddPrimeCountProduct","exactOddPrimeCountClosed","exactPrimeCountAtOne","ExactPrimitive","PrimitiveLines","primitiveLineMap","conductorEqOfZpowersEq","primeGeneratorOfMem","primitiveLineFiberCard","primitiveLineCardinality"]
 PREFIX = 'FM06.Conductor.'
 ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 
@@ -41,7 +41,7 @@ def main():
     require(git_blob_sha(audit) == expected_audit_blob, "audit blob mismatch")
     roots = audit_log((p / 'kernel.log').read_text())
     verdict = {
-        'scope': 'W07 necessity, conductor fibers, CRT, Mobius inversion, local and global exact prime-order count; line quotient and independent replay remain open',
+        'scope': 'W07 necessity, conductor fibers, CRT, Mobius inversion, global exact prime-order count and line cardinality; independent replay remains open',
         'verification_kind': 'stock Lean source kernel check; not independent export replay',
         'commit': commit,
         'toolchain': 'leanprover/lean4:v4.35.0',
