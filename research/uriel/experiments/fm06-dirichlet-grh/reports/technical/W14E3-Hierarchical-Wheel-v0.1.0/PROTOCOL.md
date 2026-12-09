@@ -1,0 +1,3 @@
+# Frozen test scope
+
+Fixed prefix 2,3,5,7,11,13,17,19; signs ±; magnitude 3..10^7; interval 22902..10^7; cutoffs 89 and 97. Independent residue table algorithms (square enumeration and Euler power), shared exact fundamental-discriminant sieve. Verify exact membership of every signed magnitude at the final prefix and exact survivor tuples. Record each stage's branch tests, rejected nodes, active residues and represented magnitudes; require nonincreasing candidate counts and unique singleton leaves once M>B. Check positive control and omission mutation. This protocol is embedded in the executed source, not external preregistration. No timing comparison or formal acceptance claimed.

@@ -1,0 +1,99 @@
+{
+  "status": "PASS",
+  "domain": [
+    3,
+    10000000
+  ],
+  "interval": [
+    22902,
+    10000000
+  ],
+  "prefix": [
+    2,
+    3,
+    5,
+    7,
+    11,
+    13,
+    17,
+    19
+  ],
+  "stage": [
+    {
+      "p": 2,
+      "modulus": 8,
+      "branchTests": 16,
+      "pruned": 0,
+      "activeResidues": 16,
+      "magnitudeVisits": 17499996
+    },
+    {
+      "p": 3,
+      "modulus": 24,
+      "branchTests": 48,
+      "pruned": 0,
+      "activeResidues": 48,
+      "magnitudeVisits": 13611106
+    },
+    {
+      "p": 5,
+      "modulus": 120,
+      "branchTests": 240,
+      "pruned": 0,
+      "activeResidues": 240,
+      "magnitudeVisits": 9255555
+    },
+    {
+      "p": 7,
+      "modulus": 840,
+      "branchTests": 1680,
+      "pruned": 0,
+      "activeResidues": 1680,
+      "magnitudeVisits": 5855552
+    },
+    {
+      "p": 11,
+      "modulus": 9240,
+      "branchTests": 18480,
+      "pruned": 84,
+      "activeResidues": 18396,
+      "magnitudeVisits": 3435909
+    },
+    {
+      "p": 13,
+      "modulus": 120120,
+      "branchTests": 239148,
+      "pruned": 76882,
+      "activeResidues": 162266,
+      "magnitudeVisits": 1972035
+    },
+    {
+      "p": 17,
+      "modulus": 2042040,
+      "branchTests": 2758522,
+      "pruned": 2171084,
+      "activeResidues": 587438,
+      "magnitudeVisits": 1098652
+    },
+    {
+      "p": 19,
+      "modulus": 38798760,
+      "branchTests": 11161322,
+      "pruned": 10555454,
+      "activeResidues": 605868,
+      "magnitudeVisits": 605868
+    }
+  ],
+  "comparedSignedMagnitudes": 19999996,
+  "leafFundamental": 161437,
+  "flatEligible": 605868,
+  "cutoff89": [
+    [
+      -5053620,
+      5053620
+    ]
+  ],
+  "cutoff97": [],
+  "omissionRejected": true,
+  "scope": "exact finite prefix membership; tree square-table signs vs flat Euler-table signs; shared prime-square sieve; not formal proof"
+}

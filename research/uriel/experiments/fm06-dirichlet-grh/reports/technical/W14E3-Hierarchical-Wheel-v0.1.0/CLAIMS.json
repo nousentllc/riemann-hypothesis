@@ -1,0 +1,50 @@
+{
+  "version": "0.1.0",
+  "date": "2026-12-09",
+  "parent": "99f9e1768a7ddfe8faa27c80282ada66c775fa7b",
+  "claims": [
+    {
+      "id": "W14E3-C1",
+      "level": "C",
+      "claim": "Canonical child residue partition and monotone prefix-budget pruning preserve candidate coverage.",
+      "source": "REPORT.md#1-disjoint-lift-theorem-c",
+      "limits": "Classical derivation; no Lean theorem yet."
+    },
+    {
+      "id": "W14E3-N1",
+      "level": "N",
+      "claim": "Exact final prefix membership agrees with flat Euler route for every signed magnitude in the fixed cap.",
+      "source": "verdict.json",
+      "value": 19999996,
+      "limits": "Shared prime-square sieve; not independent external replication."
+    },
+    {
+      "id": "W14E3-N2",
+      "level": "N",
+      "claim": "Prefix-19 candidate magnitude count lower than prefix-13 count; 89/97 survivor outputs preserved.",
+      "source": "verdict.json",
+      "value": {
+        "prefix13": 1972035,
+        "prefix19": 605868,
+        "cutoff89": [
+          [
+            -5053620,
+            5053620
+          ]
+        ],
+        "cutoff97": []
+      },
+      "limits": "No CPU or memory speedup claim; not all-order generation."
+    }
+  ],
+  "open": [
+    "Lean child coverage and implementation equivalence",
+    "global primitive quadratic character/discriminant bridge",
+    "full finite kernel exclusion",
+    "matched resource benchmark"
+  ],
+  "targets": [
+    "W09",
+    "W14"
+  ]
+}
