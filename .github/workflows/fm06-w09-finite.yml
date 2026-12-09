@@ -1,0 +1,40 @@
+name: FM-06 W09 finite upper-bound primitive-cost preflight
+on:
+  push:
+    branches: [experiments/fm06-w07-formal-closure]
+    paths:
+      - '.github/workflows/fm06-w09-finite.yml'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/ci/w09-finite/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact:
+    if: github.repository == 'nousentllc/riemann-hypothesis' && github.ref == 'refs/heads/experiments/fm06-w07-formal-closure'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w09-finite/
+      - name: Exact independent integer upper-bound preflight
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/w09-finite"
+          mkdir "$out"
+          cp "research/uriel/experiments/fm06-dirichlet-grh/ci/w09-finite/"{finite.cpp,PROTOCOL.md} "$out/"
+          cd "$out"
+          g++ --version | tee compiler.txt
+          g++ -std=c++17 -O3 -Wall -Wextra finite.cpp -o finite
+          /usr/bin/time -v -o time.txt timeout 1200 ./finite | tee run.log
+          sha256sum finite.cpp PROTOCOL.md finite compiler.txt time.txt run.log > SHA256SUMS
+          cat run.log >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-w09-finite-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w09-finite
+          if-no-files-found: warn
+          retention-days: 90

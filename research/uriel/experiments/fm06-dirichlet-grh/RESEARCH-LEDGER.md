@@ -34,6 +34,9 @@ Run 48358433521, job 148497976265, workflow commit e14e414c1526131ed3d3d193a12c5
 
 [W09 reduced-frontier accepted numerical and analytic audit](continuation-2026-12-09/W09-REDUCED-ANALYTIC-AUDIT.md) · [directed tail verdict](continuation-2026-12-09/W09-REDUCED-TAIL-VERDICT.json).
 
+## Staged next verification gates (not accepted)
+W14E wheel arithmetic candidate in ci/w14-wheel-lean: 13 audited roots (including definitions/controls), residue/cost/progression completeness, not full quadratic correspondence. W09 last-band N preflight in ci/w09-finite: independent exact odd minimal-cost shape/rank route and brute/wheel quadratic check through 10M at cutoff 167. Preserve outcomes, no claim of K or full W14 closure.
+
 ## Ordered execution queue
 1. W14D.3: integrated block proof and controls accepted; stage A matched-workload benchmark run 48365259754 accepted (caps 64/512); Stage B at fixed cap 20000, cutoffs 13/139 staged; distinguish per-pair arithmetic from routing and storage. Establish exact global coverage, not extrapolated performance.
 2. W14E: reference full-order pilot accepted. Complete scalable quadratic local coordinates, including 2-primary factors, and enumeration/exclusion route; use existing discriminant census as untrusted producer evidence.

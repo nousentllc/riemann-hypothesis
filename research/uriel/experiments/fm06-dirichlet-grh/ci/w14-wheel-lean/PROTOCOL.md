@@ -1,0 +1,2 @@
+# Candidate arithmetic-only wheel gate
+Prove local residue preservation, signed residue preservation, divisibility-based magnitude bound, completeness and soundness of finite progression enumeration. Four concrete controls. Exact list of 13 roots (definitions included); no sorry or native_decide, executable controls no Classical.choice. No claim of primitive character correspondence, Kronecker semantics or global coverage. Pin Lean 4.35.0 and mathlib from existing W14. Preserve failures and receipts.
