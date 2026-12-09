@@ -43,7 +43,7 @@ theorem memDedupKeys (p : ℕ) (ks : List ℕ) :
       simp only [dedupKeys,he,if_true,ih,List.mem_cons]
       exact ⟨Or.inr,fun h' => h'.elim (fun e => by simpa [e] using h) id⟩
     · have he : qs.contains q = false := by simpa using h
-      simp [dedupKeys,he,ih]
+      simp [dedupKeys,h,he,ih]
 
 /-- Only factors that affect the chosen routing branch need validation.
 The table is keyed by the integer being factored. -/

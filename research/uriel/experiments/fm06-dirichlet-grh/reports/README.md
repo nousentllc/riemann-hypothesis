@@ -1,5 +1,8 @@
 # Papers and companion studies
 
+**Current status:** [FM-06 authoritative research ledger](../RESEARCH-LEDGER.md) supersedes all dated status summaries below. Historical counts and claims are retained for provenance. Consult the ledger for accepted results, open obligations, and next execution gates.
+
+
 ## The Finite Proof and the Open Premise
 
 *From Dirichlet Nonvanishing to Verified Primality*

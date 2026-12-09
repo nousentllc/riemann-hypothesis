@@ -1,5 +1,8 @@
 # Bach–Huelsbergen research campaign
 
+**Current status:** [FM-06 authoritative research ledger](../RESEARCH-LEDGER.md) supersedes all dated status summaries below. Historical counts and claims are retained for provenance. Consult the ledger for accepted results, open obligations, and next execution gates.
+
+
 FM-06 · archival research checkpoint · 9 December 2026
 
 This directory consolidates the source-verified table correction, W03–W05 investigation, and W04/W06 extension. It preserves reports, editable sources, exact computation code, receipts, the remaining shard plan, and **uncompiled Lean proof candidates**. It is separate from the FM-06 monograph and does not change that monograph's formal claims.
