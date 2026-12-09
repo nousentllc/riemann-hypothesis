@@ -32,7 +32,8 @@ theorem twoPowerKernel {t : ℕ} [NeZero (2 * (8*t))]
       _ = _ := by rw [← hw]
   have hzero : (16 : R)*(t : R) = 0 := by
     have hcast : ((2*(8*t) : ℕ) : R) = 0 := ZMod.natCast_self _
-    push_cast at hcast
+    rw [Nat.cast_mul, Nat.cast_mul] at hcast
+    norm_num at hcast ⊢
     linear_combination hcast
   let z : R := 1 + 4*(t : R)*(a : R)
   have hz : z^2 = (u : R) := by
@@ -52,6 +53,7 @@ theorem primitiveTwoFourthExcluded {n : ℕ} [NeZero n]
     ¬ 2^4 ∣ n := by
   rintro ⟨t,ht⟩
   have hn : n = 2*(8*t) := by omega
+  clear ht
   subst n
   have hf := factorsThroughOfPowerKernel χ (dvd_mul_left (8*t) 2) hχ
     (fun u hu => twoPowerKernel u hu)
@@ -144,8 +146,9 @@ theorem squareRowSpec (n y b : ℕ) (c : SquareData) :
 theorem squareCheckRow {n y b : ℕ} (c : SquareData)
     (h : squareCheck n y c = true) (hb : b < n) (hc : b.Coprime n) :
     squareRow n y b c = true := by
-  have h' := (Bool.and_eq_true.mp h).2
-  have hr := List.all_eq_true.mp h' b (List.mem_range.mpr hb)
+  unfold squareCheck at h
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+  have hr := List.all_eq_true.mp h.2 b (List.mem_range.mpr hb)
   simpa only [if_pos hc] using hr
 
 theorem wordValueOne {n y : ℕ} [NeZero n] (χ : DirichletCharacter ℂ n)

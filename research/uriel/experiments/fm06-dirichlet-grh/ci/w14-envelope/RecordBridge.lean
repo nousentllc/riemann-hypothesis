@@ -43,7 +43,9 @@ theorem upperCheckSound {n y : ℕ} [NeZero n] (w : ℕ → List ℕ)
     (h : upperCheck n y w = true) : ¬ generationFails n y := by
   intro hf
   obtain ⟨l,χ,hl,ho,hχ⟩ := (fails_iff_primeOrder n y).mp hf
-  have h' := (Bool.and_eq_true.mp h).2
+  unfold upperCheck at h
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+  have h' := h.2
   have he : χ = 1 := by
     apply MulChar.ext
     intro u
@@ -190,7 +192,9 @@ theorem envelopeCheckSound (B : ℕ) (R : List (ℕ × ℕ))
     (lower : ℕ → LowerData) (h : envelopeCheck B R assign words lower = true) :
     (∀ n, n ≤ B → (strictRecord n ↔ ∃ y,(n,y) ∈ R)) ∧
       (∀ r ∈ R, leastCutoff r.1 r.2) := by
-  have hh := Bool.and_eq_true.mp h
+  unfold envelopeCheck at h
+  simp only [Bool.and_eq_true] at h
+  have hh := h
   have hc : ∀ m,3 ≤ m → m ≤ B →
       ∃ r ∈ R,r.1 ≤ m ∧ ¬ generationFails m r.2 := by
     intro m hm hB
