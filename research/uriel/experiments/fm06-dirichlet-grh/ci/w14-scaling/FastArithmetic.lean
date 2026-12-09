@@ -181,7 +181,7 @@ theorem fastRejectSmoke :
 #print axioms primeFast
 #print axioms primeFastSpec
 #print axioms primeFastEq
-#print axioms powFastEq
+#print axioms binaryPowEq
 #print axioms factorFast
 #print axioms rootFast
 #print axioms rootGuardFast

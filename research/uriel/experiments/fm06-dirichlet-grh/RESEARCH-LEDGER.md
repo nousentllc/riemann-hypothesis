@@ -20,8 +20,8 @@ C = classical derivation; N = exact integer/numerical computation with bounded s
 | W13 | N | 2604 certificates, 7812 route evaluations, 0 disagreement, 8/8 corruption rejections; run 48287639280. |
 | W14A–D.2 | R | 41 interpretation + 32 raw/bridge/smoke + 23 pilot roots; verified reference checker, 47 relevant pairs at n=3..63 cutoff 13, 6 positive and 15 negative controls, run 48355430805. Quadratic hypothesis explicit. |
 | W14D.3 reference | K | 11 arithmetic/routing roots, 2187394ae1ef18ba5aad39c95bbec304f5b62408, run 48356987948. |
-| W14D.3 integrated | O | 48359032549 failed at memDedupKeys negative case; structural arithmetic source and smoke statements elaborated. Repair underway; no accepted fast block theorem yet. |
-| W14E | O | Quadratic local coordinates / fundamental-discriminant correspondence and cost enumeration certificate. |
+| W14D.3 integrated | O | 48361687796 compiled FastArithmetic, FastRouting and FastPilot, including whole/two-block acceptance and composition. Final audit failed due to duplicate powFastEq print and omitted binaryPowEq print (not a proof failure). Repair changes only printed root inventory; full workflow acceptance pending. |
+| W14E | O | Quadratic conductor lowering and square-times-word reference checker implemented; frozen all-order 3..63 cutoff-13 pilot run 48362669672. Integer preflight 1226 unit witnesses, zero failures. Scalable fundamental-discriminant/local-sign correspondence and enumeration remain open. |
 | W14F | O | Full bounded odd and quadratic coverage, endpoint witnesses, exact strict-record envelope. No automatic extrapolation from small tests. |
 
 ## Independent replay accepted
