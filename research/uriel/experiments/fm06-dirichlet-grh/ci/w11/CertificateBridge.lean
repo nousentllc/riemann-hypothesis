@@ -168,9 +168,9 @@ theorem boundedGenerationFromCostChecks (B n y : ℕ) [NeZero n] (hn : n ≤ B)
   · have hl2 := hl.two_le
     have hl3 : 3 ≤ l := by omega
     letI : NeZero f := ⟨hf⟩
-    have hm3 := oddPrimitiveCostGeThree χ hl hl3 ho hprim
+    have hm3 := oddPrimitiveCostGeThree (y := y) χ hl hl3 ho hprim
     have hmB := le_trans (Nat.le_of_dvd (Nat.pos_of_ne_zero (NeZero.ne n)) hd) hn
-    have hc := oddPrimitiveCostCandidate χ hl hl3 ho hprim
+    have hc := oddPrimitiveCostCandidate (y := y) χ hl hl3 ho hprim
     exact hodd (obstructionCost f y χ) l hm3 hmB hc f χ hf hprim ho rfl
 
 #print axioms primeDvdPrimeProduct
