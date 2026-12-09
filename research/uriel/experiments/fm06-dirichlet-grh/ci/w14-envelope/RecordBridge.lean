@@ -125,7 +125,7 @@ theorem lowerCheckSound {n y : ℕ} [NeZero n] (c : LowerData)
         rw [← he,hv,ZMod.val_natCast_of_lt hc.1]
         exact hav.1 }
   have hle : Subgroup.closure (smallPrimeUnits n y) ≤ H := by
-    apply Subgroup.closure_le.mpr
+    apply (Subgroup.closure_le (K:=H)).mpr
     rintro u ⟨p,hprime,hy,hu⟩
     have hc : p.Coprime n := (ZMod.isUnit_iff_coprime p n).mp (by rw [← hu]; exact u.isUnit)
     change (u : ZMod n).val ∈ c.keys
@@ -151,8 +151,9 @@ theorem leastCutoffFromEndpoints {n y : ℕ} (hy : 0 < y)
     (hU : ¬ generationFails n y) (hL : generationFails n (y-1)) :
     leastCutoff n y := by
   refine ⟨hU,?_⟩
-  intro t ht hn
-  exact hL (generationMonotone (by omega : t ≤ y-1) hn)
+  intro t ht htop
+  have hgen : ¬ generationFails n t := fun hfail => hfail htop
+  exact generationMonotone (by omega : t ≤ y-1) hgen hL
 
 theorem recordEnvelopeCorrect (B : ℕ) (R : List (ℕ × ℕ))
     (hcover : ∀ m, 3 ≤ m → m ≤ B →
@@ -176,8 +177,8 @@ theorem recordEnvelopeCorrect (B : ℕ) (R : List (ℕ × ℕ))
         have hzle : z ≤ r.2 := by
           by_contra! hgt
           exact hu (hmin.2 _ hgt)
-        exact False.elim (hl (generationMonotone (by omega : z-1 ≤ r.2-1)
-          (hprev r.1 hr3 (by omega))))
+        exact False.elim (generationMonotone (by omega : z-1 ≤ r.2-1)
+          (hprev r.1 hr3 (by omega)) hl)
     · rintro ⟨y,hy⟩
       obtain ⟨hn3,_,hypos,hu,hl⟩ := hends (n,y) hy
       refine ⟨hn3,y,hypos,leastCutoffFromEndpoints hypos hu hl,?_⟩
