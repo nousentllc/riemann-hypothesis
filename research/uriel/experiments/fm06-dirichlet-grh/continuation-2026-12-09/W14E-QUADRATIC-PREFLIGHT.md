@@ -1,0 +1,3 @@
+# W14E bounded reference preflight
+
+Independent integer BFS at cutoff 13, n=3..63, generated 1226 square-times-eligible-word witnesses covering every unit residue, zero deficient moduli. This is a finite integer check, not Lean acceptance. Independent direct subgroup generation produced the strict records (3,2), (4,3), (6,5), (12,7), (20,11), (24,13). These are preflight targets for later W14F, not yet a formal record theorem. The quadratic generator and formal gate preserve the frozen domain and exact W14D.2 odd certificate bytes.
