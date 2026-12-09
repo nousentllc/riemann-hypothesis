@@ -41,6 +41,11 @@ jobs:
           test "$(git -C checkpoint rev-parse HEAD)" = "107a1194d4f48458a66340935fb889d03b13ab09"
           python3 checkpoint/research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen/verify.py --materialize w04-w06 --output "$RUNNER_TEMP/w04"
           (cd "$RUNNER_TEMP/w04" && sha256sum -c SHA256SUMS)
+      - name: Apply recorded W06 source-level repair
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 control/research/uriel/experiments/fm06-dirichlet-grh/ci/repair_prime_order.py "$RUNNER_TEMP/w04" "$RUNNER_TEMP/lean-audit"
       - name: Install pinned elan release
         shell: bash
         run: |
