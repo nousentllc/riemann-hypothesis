@@ -1,0 +1,81 @@
+{
+  "schema": "fm06-technical-claims-v1",
+  "version": "0.1.0",
+  "date": "2026-12-09",
+  "scope": "W14E.2; classical and bounded arithmetic claims, formal gate separate",
+  "baseCommit": "5b380225fa6477e7fdf82dff292bcc4bf1c2ee37",
+  "sourceCommit": "17069b6e9acc16bd7391687f8b4dff6a7c5bcfa8",
+  "artifacts": {
+    "REPORT.md": {
+      "gitBlob": "fdaa4afe02276fcfa6be811946f47f1414963403"
+    },
+    "PROTOCOL.md": {
+      "gitBlob": "99367710ea5c5ee97dcc1c8091d66669880b8776"
+    },
+    "experiment.js": {
+      "gitBlob": "7e9e15e5e6f36be28b9267195e5bde66be09e143"
+    },
+    "verdict.json": {
+      "gitBlob": "851a343ab5f2fa66e3f033fba3ff953630238b05"
+    },
+    "FORMALIZATION.md": {
+      "gitBlob": "60dbebf4588909ee6f97105920656aef4e4d7142"
+    }
+  },
+  "claims": [
+    {
+      "id": "W14E2-C1",
+      "level": "C",
+      "claim": "Prime-removal kernel criterion and local primitive quadratic character classification give signed fundamental-discriminant correspondence, using CRT and quadratic reciprocity.",
+      "source": "REPORT.md#1-objective-and-mathematical-bridge",
+      "limits": "Classical established mathematics; no claim of novelty or global Lean implementation."
+    },
+    {
+      "id": "W14E2-N1",
+      "level": "N",
+      "claim": "Direct square-quotient character enumeration agrees with all primitive signed discriminant signatures for conductors 3–512.",
+      "source": "verdict.json",
+      "values": {
+        "moduli": 510,
+        "primitiveCharacters": 312,
+        "unitProducts": 19241612,
+        "valueChecks": 79546
+      },
+      "limits": "Finite exact arithmetic; no general formal proof."
+    },
+    {
+      "id": "W14E2-N2",
+      "level": "N",
+      "claim": "All eight finite bands have no quadratic cost obstruction; last band excludes quadratic costs at prime cutoff 97, with one witness at 89.",
+      "source": "verdict.json",
+      "values": {
+        "lastBand": [
+          22902,
+          10000000
+        ],
+        "quadraticCutoff": 97,
+        "positiveControl": [
+          -5053620,
+          5053620
+        ],
+        "directFundamentals": 6079285,
+        "wheelVisits": 1972035,
+        "wheelFundamentals": 528026
+      },
+      "limits": "Quadratic branch only; shared signed tables and squarefree sieve in direct and wheel routes; no global kernel certificate or reduction of odd-order cutoff."
+    },
+    {
+      "id": "W14E2-O1",
+      "level": "O",
+      "claim": "Local character and signed-list proof candidates await accepted axiom-audited CI; global CRT/reciprocity transport and bit interpretation remain separate.",
+      "source": "FORMALIZATION.md",
+      "firstRun": 48423714217,
+      "repairRun": 48424341763
+    }
+  ],
+  "targets": [
+    "W09",
+    "W14"
+  ],
+  "supersedes": "No historic receipt; numerically tightens only the quadratic branch of the final finite band."
+}

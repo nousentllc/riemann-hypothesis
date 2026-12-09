@@ -16,6 +16,8 @@ The 94-page working series adds a separate 12-cell numerical formulation (experi
 
 Formalization candidate staged: [protocol](ci/w14-quadratic-correspondence/PROTOCOL.md) · [local classification](ci/w14-quadratic-correspondence/LocalQuadratic.lean) · [signed enumerator](ci/w14-quadratic-correspondence/SignedEnumerator.lean). Two separately scoped CI jobs. Initial run 48423714217 failed at source elaboration in both jobs; exact repairs staged, no new K/R acceptance before actual receipts. Global CRT/reciprocity transport and fundamental-bit interpretation remain open even if both jobs pass.
 
+[Synthesis register](reports/SYNTHESIS-REGISTER.md) · [W14E.2 claim IDs](reports/technical/W14E2-Quadratic-Correspondence-v0.1.0/CLAIMS.json).
+
 ## W14E.3 hierarchical coverage (C/N)
 
 [Technical report](reports/technical/W14E3-Hierarchical-Wheel-v0.1.0/REPORT.md) · [exact verdict](reports/technical/W14E3-Hierarchical-Wheel-v0.1.0/verdict.json). Disjoint residue refinement with prefix budget rejection: period 38798760 exceeds 10M, yielding singleton leaves. 19999996 exact signed-magnitude membership comparisons with flat Euler route, zero disagreements. Prefix-13 1972035 magnitudes → prefix-19 605868; 161437 fundamental candidates. Positive 89 and empty 97 outcomes reproduced. Candidate counts are not timing results; formal recursive coverage and character bridge open. No new K/R.
