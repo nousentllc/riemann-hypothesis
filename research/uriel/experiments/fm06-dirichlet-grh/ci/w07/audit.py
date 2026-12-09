@@ -6,7 +6,7 @@ import re
 import sys
 from pathlib import Path
 
-NAMES = ["unitValuePowOne","reductionKernelCard","factorsThroughOfCoprimeKernel","primitiveProperReduction","primitivePrimeStep","factorsThroughOfPowerKernel","wildPowerKernel","primitiveWildExclusion","primitivePrimeDivisorShape","exactOddPrimeConductorNecessary"]
+NAMES = ["unitValuePowOne","reductionKernelCard","factorsThroughOfCoprimeKernel","primitiveProperReduction","primitivePrimeStep","factorsThroughOfPowerKernel","wildPowerKernel","primitiveWildExclusion","primitivePrimeDivisorShape","exactOddPrimeConductorNecessary","changeLevelTorsionIff","primitiveTorsionFiberEquiv","primitiveTorsionFiberCard","torsionCountCyclicUnits","oddPrimePowerTorsionCount"]
 PREFIX = 'FM06.Conductor.'
 ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 
@@ -41,7 +41,7 @@ def main():
     require(git_blob_sha(audit) == expected_audit_blob, "audit blob mismatch")
     roots = audit_log((p / 'kernel.log').read_text())
     verdict = {
-        'scope': 'W07 conductor reduction, wild lifting and prime-divisor necessity only; sufficiency/counting and independent export replay remain open',
+        'scope': 'W07 necessity plus conductor-fiber and cyclic torsion counting lemmas; global count and independent export replay remain open',
         'verification_kind': 'stock Lean source kernel check; not independent export replay',
         'commit': commit,
         'toolchain': 'leanprover/lean4:v4.35.0',

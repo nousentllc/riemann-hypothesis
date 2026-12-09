@@ -227,6 +227,81 @@ theorem exactOddPrimeConductorNecessary {n l : ℕ} [NeZero n]
   rw [he, orderOf_one] at hord
   omega
 
+
+/-- Inflation preserves and reflects the prime-torsion predicate (indeed for any l). -/
+theorem changeLevelTorsionIff {n d l : ℕ} [NeZero n]
+    (hd : d ∣ n) (χ : DirichletCharacter ℂ d) :
+    (DirichletCharacter.changeLevel hd χ) ^ l = 1 ↔ χ ^ l = 1 := by
+  rw [← map_pow, DirichletCharacter.changeLevel_eq_one_iff]
+
+/-- A conductor fiber is equivalent to its primitive inducing characters,
+    with the torsion constraint retained. No enumeration premise. -/
+noncomputable def primitiveTorsionFiberEquiv {n d l : ℕ} [NeZero n]
+    (hd : d ∣ n) :
+    {χ : DirichletCharacter ℂ d // χ.IsPrimitive ∧ χ ^ l = 1} ≃
+      {χ : DirichletCharacter ℂ n // χ.conductor = d ∧ χ ^ l = 1} := by
+  classical
+  let f : {χ : DirichletCharacter ℂ d // χ.IsPrimitive ∧ χ ^ l = 1} →
+      {χ : DirichletCharacter ℂ n // χ.conductor = d ∧ χ ^ l = 1} :=
+    fun χ => ⟨DirichletCharacter.changeLevel hd χ.1,
+      (DirichletCharacter.conductor_changeLevel χ.1 hd).trans χ.2.1,
+      (changeLevelTorsionIff hd χ.1).2 χ.2.2⟩
+  refine Equiv.ofBijective f ⟨?_, ?_⟩
+  · intro x y h
+    apply Subtype.ext
+    apply DirichletCharacter.changeLevel_injective hd
+    exact congrArg Subtype.val h
+  · intro y
+    have hfac : y.1.FactorsThrough d :=
+      (DirichletCharacter.mem_conductorSet_iff_conductor_dvd y.1 hd).2
+        (by rw [y.2.1])
+    obtain ⟨hd', ψ, hψ⟩ := hfac
+    have hψ' : y.1 = DirichletCharacter.changeLevel hd ψ := hψ
+    have hprim : ψ.IsPrimitive := by
+      change ψ.conductor = d
+      rw [← DirichletCharacter.conductor_changeLevel ψ hd, ← hψ']
+      exact y.2.1
+    have ht : ψ ^ l = 1 := by
+      apply (changeLevelTorsionIff hd ψ).mp
+      rw [← hψ']
+      exact y.2.2
+    refine ⟨⟨ψ, hprim, ht⟩, ?_⟩
+    apply Subtype.ext
+    exact hψ'.symm
+
+theorem primitiveTorsionFiberCard {n d l : ℕ} [NeZero n] (hd : d ∣ n) :
+    Nat.card {χ : DirichletCharacter ℂ d // χ.IsPrimitive ∧ χ ^ l = 1} =
+      Nat.card {χ : DirichletCharacter ℂ n // χ.conductor = d ∧ χ ^ l = 1} :=
+  Nat.card_congr (primitiveTorsionFiberEquiv hd)
+
+/-- Exact cardinality of the torsion subgroup at any cyclic unit-group level. -/
+theorem torsionCountCyclicUnits {n l : ℕ} [NeZero n] [IsCyclic (ZMod n)ˣ] :
+    Nat.card {χ : DirichletCharacter ℂ n // χ ^ l = 1} = n.totient.gcd l := by
+  classical
+  let e : DirichletCharacter ℂ n ≃* (ZMod n)ˣ :=
+    (DirichletCharacter.mulEquiv_units ℂ n).some
+  let f : {χ : DirichletCharacter ℂ n // χ ^ l = 1} ≃
+      (powMonoidHom l : (ZMod n)ˣ →* (ZMod n)ˣ).ker :=
+    { toFun := fun χ => ⟨e χ.1, MonoidHom.mem_ker.mpr (by
+        change (e χ.1) ^ l = 1
+        rw [← map_pow, χ.2, map_one])⟩
+      invFun := fun u => ⟨e.symm u.1, by
+        have h := MonoidHom.mem_ker.mp u.2
+        change u.1 ^ l = 1 at h
+        rw [← map_pow, h, map_one]⟩
+      left_inv := fun χ => Subtype.ext (e.symm_apply_apply χ.1)
+      right_inv := fun u => Subtype.ext (e.apply_symm_apply u.1) }
+  rw [Nat.card_congr f, IsCyclic.card_powMonoidHom_ker,
+      Nat.card_eq_fintype_card, ZMod.card_units_eq_totient]
+
+/-- Odd-prime-power local torsion count, before subtracting the lower conductor. -/
+theorem oddPrimePowerTorsionCount {p a l : ℕ} [NeZero (p ^ a)]
+    (hp : p.Prime) (hp2 : p ≠ 2) :
+    Nat.card {χ : DirichletCharacter ℂ (p ^ a) // χ ^ l = 1} =
+      (p ^ a).totient.gcd l := by
+  letI : IsCyclic (ZMod (p ^ a))ˣ := ZMod.isCyclic_units_of_prime_pow p hp hp2 a
+  exact torsionCountCyclicUnits
+
 #print axioms unitValuePowOne
 #print axioms reductionKernelCard
 #print axioms factorsThroughOfCoprimeKernel
@@ -238,5 +313,11 @@ theorem exactOddPrimeConductorNecessary {n l : ℕ} [NeZero n]
 #print axioms primitiveWildExclusion
 #print axioms primitivePrimeDivisorShape
 #print axioms exactOddPrimeConductorNecessary
+
+#print axioms changeLevelTorsionIff
+#print axioms primitiveTorsionFiberEquiv
+#print axioms primitiveTorsionFiberCard
+#print axioms torsionCountCyclicUnits
+#print axioms oddPrimePowerTorsionCount
 
 end FM06.Conductor
