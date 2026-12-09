@@ -1,8 +1,8 @@
 {
   "schema": "fm06-technical-claims-v1",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "date": "2026-12-09",
-  "scope": "W14E.2; classical and bounded arithmetic claims, formal gate separate",
+  "scope": "W14E.2; classical, bounded arithmetic and scoped Lean source/axiom audit; no independent replay",
   "baseCommit": "5b380225fa6477e7fdf82dff292bcc4bf1c2ee37",
   "sourceCommit": "17069b6e9acc16bd7391687f8b4dff6a7c5bcfa8",
   "artifacts": {
@@ -19,7 +19,13 @@
       "gitBlob": "851a343ab5f2fa66e3f033fba3ff953630238b05"
     },
     "FORMALIZATION.md": {
-      "gitBlob": "60dbebf4588909ee6f97105920656aef4e4d7142"
+      "gitBlob": "60dbebf4588909ee6f97105920656aef4e4d7142",
+      "ref": "269bf6d5cc080f6bdde9cc8548b066aaf8ae5d30"
+    },
+    "KERNEL-RECEIPT.json": {
+      "workflowRun": 48424341763,
+      "sourceCommit": "86fc3ca95a5cd26d3ccff1ef72978711739c1e03",
+      "scope": "exact per-root axiom readbacks and workflow-reported source SHA-256"
     }
   },
   "claims": [
@@ -65,12 +71,28 @@
       "limits": "Quadratic branch only; shared signed tables and squarefree sieve in direct and wheel routes; no global kernel certificate or reduction of odd-order cutoff."
     },
     {
+      "id": "W14E2-K1",
+      "level": "K",
+      "claim": "Local complex quadratic character uniqueness/classification at odd primes, four and eight; primitive eight character negative at five and identification with the two named Mathlib characters.",
+      "source": "KERNEL-RECEIPT.json",
+      "rootCount": 12,
+      "workflowRun": 48424341763,
+      "limits": "Necessary local classification, not global CRT correspondence or independent export replay."
+    },
+    {
+      "id": "W14E2-K2",
+      "level": "K",
+      "claim": "Complete signed wheel candidate list under explicit positivity, period and prefix-divisibility hypotheses; filtered interval acceptance, soundness and empty-list exclusion; exact small controls.",
+      "source": "KERNEL-RECEIPT.json",
+      "rootCount": 23,
+      "workflowRun": 48424341763,
+      "limits": "Includes definitions and controls. The general character and fundamental-discriminant interpretation and scalable actual 10M proof remain open. No independent replay."
+    },
+    {
       "id": "W14E2-O1",
       "level": "O",
-      "claim": "Local character and signed-list proof candidates await accepted axiom-audited CI; global CRT/reciprocity transport and bit interpretation remain separate.",
-      "source": "FORMALIZATION.md",
-      "firstRun": 48423714217,
-      "repairRun": 48424341763
+      "claim": "Global CRT/local primitivity, reciprocity sign transport, semantic discriminant-bit equivalence, scalable kernel-covered finite exclusion, independent proof export replay.",
+      "source": "FORMALIZATION.md"
     }
   ],
   "targets": [

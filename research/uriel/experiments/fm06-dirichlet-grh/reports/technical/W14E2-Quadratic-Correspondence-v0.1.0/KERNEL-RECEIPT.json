@@ -1,0 +1,171 @@
+{
+  "schema": "fm06-lean-gate-receipt-v1",
+  "date": "2026-12-09",
+  "status": "PASS",
+  "level": "K",
+  "workflow_run": 48424341763,
+  "source_commit": "86fc3ca95a5cd26d3ccff1ef72978711739c1e03",
+  "toolchain": "Lean 4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "prior_failed_run": 48423714217,
+  "root_count": 35,
+  "independent_replay": false,
+  "results": [
+    {
+      "job_id": 148733786397,
+      "conclusion": "success",
+      "artifact_id": 16342204174,
+      "artifact_url": "https://github.com/nousentllc/riemann-hypothesis/actions/runs/48424341763/artifacts/16342204174",
+      "artifact_log_excerpt": [
+        "SHA256 digest of uploaded artifact zip is 47baf59a5905e53770cc792969d1fc350d3e3020a3109badefb1a3211c8d8e5a",
+        "Artifact fm06-w14-quadratic-correspondence-enumerator-48424341763-1.zip successfully finalized. Artifact ID 16342204174",
+        "Artifact download URL: https://github.com/nousentllc/riemann-hypothesis/actions/runs/48424341763/artifacts/16342204174"
+      ],
+      "status": "PASS",
+      "layer": "enumerator",
+      "roots": {
+        "FM06.SignedEnumerator.signPeriod": [],
+        "FM06.SignedEnumerator.negativeBit": [],
+        "FM06.SignedEnumerator.negativeBitPeriod": [
+          "propext"
+        ],
+        "FM06.SignedEnumerator.suppression": [],
+        "FM06.SignedEnumerator.suppressionAppend": [
+          "propext"
+        ],
+        "FM06.SignedEnumerator.suppressionPositive": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.SignedEnumerator.suppressionPeriod": [
+          "propext"
+        ],
+        "FM06.SignedEnumerator.signedCandidates": [],
+        "FM06.SignedEnumerator.signedCandidatesComplete": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.SignedEnumerator.multipleInBandIff": [
+          "propext"
+        ],
+        "FM06.SignedEnumerator.squarefreeBit": [
+          "propext"
+        ],
+        "FM06.SignedEnumerator.fundamentalBit": [
+          "propext"
+        ],
+        "FM06.SignedEnumerator.acceptedCandidates": [],
+        "FM06.SignedEnumerator.acceptedCandidatesComplete": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.SignedEnumerator.acceptedCandidatesSound": [
+          "propext"
+        ],
+        "FM06.SignedEnumerator.emptyExcludes": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.SignedEnumerator.oddTwoNegative": [],
+        "FM06.SignedEnumerator.zeroTwoNotNegative": [],
+        "FM06.SignedEnumerator.oddThreeNegative": [],
+        "FM06.SignedEnumerator.primitiveFourSignControl": [
+          "propext"
+        ],
+        "FM06.SignedEnumerator.primitiveEightSignControl": [
+          "propext"
+        ],
+        "FM06.SignedEnumerator.finiteEmptyControl": [
+          "propext"
+        ],
+        "FM06.SignedEnumerator.finiteNonemptyControl": [
+          "propext"
+        ]
+      },
+      "source_sha256": "a09acd57ce530ddf1e27e544d97da248164c7ec9b89c4e86ecf90e1df8463fca",
+      "scope": "Named local classification or signed enumeration arithmetic only; global CRT/Kronecker bridge and large-domain certification separate."
+    },
+    {
+      "job_id": 148733786994,
+      "conclusion": "success",
+      "artifact_id": 16344775701,
+      "artifact_url": "https://github.com/nousentllc/riemann-hypothesis/actions/runs/48424341763/artifacts/16344775701",
+      "artifact_log_excerpt": [
+        "SHA256 digest of uploaded artifact zip is ef89929873ee54042a1cb30749ba07ee05aa4e2c4a2651b4744e3b39805dab21",
+        "Artifact fm06-w14-quadratic-correspondence-local-48424341763-1.zip successfully finalized. Artifact ID 16344775701",
+        "Artifact download URL: https://github.com/nousentllc/riemann-hypothesis/actions/runs/48424341763/artifacts/16344775701"
+      ],
+      "status": "PASS",
+      "layer": "local",
+      "roots": {
+        "FM06.QuadraticLocal.unitSign": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticLocal.cyclicQuadraticUnique": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticLocal.oddPrimeQuadraticClassified": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticLocal.unitsFourCases": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticLocal.unitsEightCases": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticLocal.modFourDetermined": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticLocal.modEightDetermined": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticLocal.modFourThreeNegative": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticLocal.modFourClassified": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticLocal.kernelEightCases": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticLocal.primitiveEightFiveNegative": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.QuadraticLocal.modEightClassified": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "source_sha256": "3d73deb6fff04db064f31dda693709aa6010ed0341e439b7e91a84c7115b9545",
+      "scope": "Named local classification or signed enumeration arithmetic only; global CRT/Kronecker bridge and large-domain certification separate."
+    }
+  ],
+  "scope": "Local complex character classification at odd primes, four and eight; signed residue list construction, complete candidate enumeration under prefix assumptions, interval membership/exclusion and small controls. No global CRT/reciprocity transport, semantic fundamental-discriminant bit equivalence, or all-order 10M certificate."
+}

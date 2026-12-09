@@ -4,14 +4,14 @@ This register indexes new small technical checkpoints, not revised manuscript ed
 
 | Stable claim IDs | Report and evidence | Reuse target | Unclosed boundary |
 | --- | --- | --- | --- |
-| W14E2-C1; W14E2-N1; W14E2-N2 | [Quadratic correspondence](technical/W14E2-Quadratic-Correspondence-v0.1.0/README.md) · [claims](technical/W14E2-Quadratic-Correspondence-v0.1.0/CLAIMS.json) | W09 finite bands; W14 quadratic branch | Global primitive complex-character correspondence, sign-bit semantics, formal 10M exclusion |
+| W14E2-C1; W14E2-N1; W14E2-N2; W14E2-K1; W14E2-K2 | [Quadratic correspondence](technical/W14E2-Quadratic-Correspondence-v0.1.0/README.md) · [claims](technical/W14E2-Quadratic-Correspondence-v0.1.0/CLAIMS.json) | W09 finite bands; W14 quadratic branch | Global primitive complex-character correspondence, sign-bit semantics, formal 10M exclusion |
 | W14E3-C1; W14E3-N1; W14E3-N2 | [Hierarchical wheel](technical/W14E3-Hierarchical-Wheel-v0.1.0/README.md) · [claims](technical/W14E3-Hierarchical-Wheel-v0.1.0/CLAIMS.json) | W14 scalable certificate architecture | Recursive coverage theorem and matched resource benchmarks |
 
 ## State recovery
 
 1. W14E.2 numerical source commit `17069b6e9acc16bd7391687f8b4dff6a7c5bcfa8`: 312 exact primitive signatures; eight quadratic-only bands; y=89 survivor D=-5,053,620 and cost 5,053,620, empty at y=97. No change to the odd branch.
 2. W14E.3 numerical source commit `cd1dfb5736b6389351d8480ced6e1501b7d169de`: 19,999,996 signed-magnitude membership comparisons; prefix-13 1,972,035 → prefix-19 605,868; 161,437 fundamental leaves. Child expansion is separately counted, not a speedup measurement.
-3. Formal candidate and initial failed run `48423714217` are preserved; repair commit `86fc3ca95a5cd26d3ccff1ef72978711739c1e03` is scoped to the exact errors, with new run `48424341763`. See [formalization handoff](technical/W14E2-Quadratic-Correspondence-v0.1.0/FORMALIZATION.md). Treat only terminal validated receipts as K; independent proof-export replay is R.
+3. Formal candidate and initial failed run `48423714217` are preserved; repair commit `86fc3ca95a5cd26d3ccff1ef72978711739c1e03` is scoped to the exact errors, with run `48424341763` accepted in both jobs: 35 new K roots, no R upgrade. [Exact receipt](technical/W14E2-Quadratic-Correspondence-v0.1.0/KERNEL-RECEIPT.json). See [formalization handoff](technical/W14E2-Quadratic-Correspondence-v0.1.0/FORMALIZATION.md). Treat only terminal validated receipts as K; independent proof-export replay is R.
 
 ## Required future checkpoint format
 

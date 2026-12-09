@@ -2,6 +2,8 @@
 
 **Current status:** [FM-06 authoritative research ledger](../RESEARCH-LEDGER.md) supersedes all dated status summaries below. Historical counts and claims are retained for provenance. Consult the ledger for accepted results, open obligations, and next execution gates.
 
+**W14E continuation:** [synthesis register](../reports/SYNTHESIS-REGISTER.md) records W14E.2–3 technical checkpoints and the accepted 35-root local/signed-list gate. Current K/R totals 353/175; global quadratic semantic integration and full kernel coverage remain open.
+
 **New 9 December v0.2.0 synthesis:** [current four-paper catalog](../reports/research-synthesis-v0.2.0/README.md). The research ledger and Stage B2 reconciliation there supersede older status prose. New manuscript binaries and source archive remain pending Git transfer.
 
 
