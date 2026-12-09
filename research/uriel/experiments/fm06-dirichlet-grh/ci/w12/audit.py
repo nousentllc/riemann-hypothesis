@@ -3,7 +3,7 @@
 import hashlib,json,re,sys
 from pathlib import Path
 
-NAMES = ["cyclicPowerKernel","cyclicPowerImageCard","cyclicCoordinateExists","tameExponentKernel","wildExponentKernel","wildFermatNat","wildFermatNatRepresentative","wildFermatNatMul","wildFermatHom","wildFermatKernel","zmodModuleExponent","fullSpanKillsCharacter","properSpanPrimeWitness","rankCriterion"]
+NAMES = ["cyclicPowerKernel","cyclicPowerImageCard","cyclicCoordinateExists","tameExponentKernel","wildExponentKernel","wildFermatNat","wildFermatNatRepresentative","wildFermatNatMul","wildFermatHom","wildFermatKernel","zmodModuleExponent","fullSpanKillsCharacter","properSpanPrimeWitness","rankCriterion","coprimePowerRangeTop","wildFermatSurjective","cyclicRootCoordinate","crtCoordinateProduct","inverseRowsSpan","annihilatorRowsProper"]
 ALLOW={"propext","Classical.choice","Quot.sound"}
 def need(ok,msg):
     if not ok:
@@ -36,7 +36,7 @@ def main():
         else:
             raise ValueError("negative control accepted")
     roots=parse((p/"kernel.log").read_text())
-    verdict={"commit":commit,"w07_proof_commit":"448121ad0e29a5a77983471d1b3dc7456d7f6ae0","w06_checkpoint":"107a1194d4f48458a66340935fb889d03b13ab09","toolchain":"leanprover/lean4:v4.35.0","mathlib":"56a005855ea17e0b0958f73ec801ae140b0a1679","source_git_blob_sha":source_blob,"source_sha256":hashlib.sha256(source).hexdigest(),"audit_git_blob_sha":audit_blob,"audit_sha256":hashlib.sha256(audit).hexdigest(),"kernel_checked_targets":len(roots),"axioms":roots,"scope":"Cyclic and wild coordinate arithmetic and abstract rank criterion only; no verified global concrete CRT map, elimination code, or finite record envelope."}
+    verdict={"commit":commit,"w07_proof_commit":"448121ad0e29a5a77983471d1b3dc7456d7f6ae0","w06_checkpoint":"107a1194d4f48458a66340935fb889d03b13ab09","toolchain":"leanprover/lean4:v4.35.0","mathlib":"56a005855ea17e0b0958f73ec801ae140b0a1679","source_git_blob_sha":source_blob,"source_sha256":hashlib.sha256(source).hexdigest(),"audit_git_blob_sha":audit_blob,"audit_sha256":hashlib.sha256(audit).hexdigest(),"kernel_checked_targets":len(roots),"axioms":roots,"scope":"Coordinate arithmetic, abstract rank criterion, CRT composition, and matrix witness soundness; no verified factorization/coverage implementation or finite record envelope."}
     (p/"verdict.json").write_text(json.dumps(verdict,indent=2)+"\n")
     print(json.dumps(verdict,indent=2))
 if __name__=="__main__":
