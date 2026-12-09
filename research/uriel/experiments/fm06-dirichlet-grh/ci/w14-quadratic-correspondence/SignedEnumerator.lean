@@ -23,8 +23,7 @@ theorem negativeBitPeriod (s : Bool) (a W p : ℕ)
   by_cases h : p = 2
   · subst p
     have he : 8 ∣ W := by simpa [signPeriod] using hd
-    simp only [negativeBit, if_pos rfl]
-    rw [signedResiduePeriod s a W 8 he]
+    simp [negativeBit, signedResiduePeriod s a W 8 he]
   · have he : p ∣ W := by simpa [signPeriod,h] using hd
     simp only [negativeBit, if_neg h]
     rw [signedResiduePeriod s a W p he]
@@ -96,7 +95,7 @@ theorem multipleInBandIff {A B C : ℕ} (hC : 0 < C) :
     (∃ k : ℕ, A ≤ k*C ∧ k*C ≤ B) ↔ A ≤ (B/C)*C := by
   constructor
   · rintro ⟨k,hA,hB⟩
-    have hk : k ≤ B/C := (Nat.le_div_iff_mul_le hC).mp hB
+    have hk : k ≤ B/C := (Nat.le_div_iff_mul_le hC).mpr hB
     exact hA.trans (Nat.mul_le_mul_right C hk)
   · intro h
     exact ⟨B/C,h,Nat.div_mul_le_self B C⟩

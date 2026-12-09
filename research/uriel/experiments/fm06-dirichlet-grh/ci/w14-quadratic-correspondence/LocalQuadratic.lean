@@ -36,9 +36,8 @@ theorem oddPrimeQuadraticClassified (p : ℕ) (hp : p.Prime) (hp2 : p ≠ 2)
     [Fact p.Prime] (χ : DirichletCharacter ℂ p)
     (hχ : χ ^ 2 = 1) (hne : χ ≠ 1) :
     χ = (quadraticChar (ZMod p)).ringHomComp (Int.castRingHom ℂ) := by
-  letI : IsCyclic (ZMod p)ˣ := by
-    simpa only [pow_one] using ZMod.isCyclic_units_of_prime_pow p hp hp2 1
-  have hc : ringChar (ZMod p) ≠ 2 := (ringChar_zmod_n p).substr hp2
+  letI : IsCyclic (ZMod p)ˣ := ZMod.isCyclic_units_prime hp
+  have hc : ringChar (ZMod p) ≠ 2 := (ZMod.ringChar_zmod_n p).substr hp2
   apply cyclicQuadraticUnique χ _ hχ
   · exact ((quadraticChar_isQuadratic (ZMod p)).comp (Int.castRingHom ℂ)).sq_eq_one
   · exact hne

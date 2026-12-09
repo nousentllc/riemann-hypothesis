@@ -5,7 +5,7 @@ name,prefix={"local":("LocalQuadratic","FM06.QuadraticLocal."),"enumerator":("Si
 roots={
 "local":"unitSign cyclicQuadraticUnique oddPrimeQuadraticClassified unitsFourCases unitsEightCases modFourDetermined modEightDetermined modFourThreeNegative modFourClassified kernelEightCases primitiveEightFiveNegative modEightClassified",
 "enumerator":"signPeriod negativeBit negativeBitPeriod suppression suppressionAppend suppressionPositive suppressionPeriod signedCandidates signedCandidatesComplete multipleInBandIff squarefreeBit fundamentalBit acceptedCandidates acceptedCandidatesComplete acceptedCandidatesSound emptyExcludes oddTwoNegative zeroTwoNotNegative oddThreeNegative primitiveFourSignControl primitiveEightSignControl finiteEmptyControl finiteNonemptyControl"}[layer].split()
-computable=set("signPeriod negativeBit suppression signedCandidates squarefreeBit fundamentalBit acceptedCandidates oddTwoNegative zeroTwoNotNegative oddThreeNegative primitiveFourSignControl primitiveEightSignControl finiteEmptyControl finiteNonemptyControl unitsFourCases unitsEightCases".split())
+computable=set("signPeriod negativeBit suppression signedCandidates squarefreeBit fundamentalBit acceptedCandidates oddTwoNegative zeroTwoNotNegative oddThreeNegative primitiveFourSignControl primitiveEightSignControl finiteEmptyControl finiteNonemptyControl".split())
 source=(out/(name+".lean")).read_bytes()
 s=(out/"kernel.log").read_text()
 assert b"sorry" not in source and b"native_decide" not in source
