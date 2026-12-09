@@ -1,0 +1,79 @@
+name: FM-06 W09 pinned middle-cell arithmetic replay
+on:
+  push:
+    branches: [experiments/fm06-w07-formal-closure]
+    paths:
+      - '.github/workflows/fm06-w09-middle.yml'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/ci/w09/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fm06-w09-middle-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PYTHONOPTIMIZE: '0'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  replay:
+    if: github.repository == 'nousentllc/riemann-hypothesis' && github.ref == 'refs/heads/experiments/fm06-w07-formal-closure'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w09/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 79e0640cadf824f99fa5b002b620da5b981e2a65
+          path: historical
+          sparse-checkout: |
+            research/uriel/experiments/fm06-dirichlet-grh/reports/Legacy Reports/connected-edition-table1-review/edition/manuscript/evidence/bach-companions/
+          persist-credentials: false
+      - name: Verify immutable input and independent numerical replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C control rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C historical rev-parse HEAD)" = "79e0640cadf824f99fa5b002b620da5b981e2a65"
+          test "$(git -C historical rev-parse 'HEAD:research/uriel/experiments/fm06-dirichlet-grh/reports/Legacy Reports/connected-edition-table1-review/edition/manuscript/evidence/bach-companions/bach-inputs.zip')" = "bbe7e3a26eb86fb759c02b5faf9253d63d18d6f4"
+          test "$(git -C historical rev-parse 'HEAD:research/uriel/experiments/fm06-dirichlet-grh/reports/Legacy Reports/connected-edition-table1-review/edition/manuscript/evidence/bach-companions/check_margins.py')" = "00b6fbd8be370b143104b349197a68a6dc469ba1"
+          test "$(git -C historical rev-parse 'HEAD:research/uriel/experiments/fm06-dirichlet-grh/reports/Legacy Reports/connected-edition-table1-review/edition/manuscript/evidence/bach-companions/arb-paired.json')" = "420e8680eaebced028653ffcaa4b79de9c7068ad"
+          out="$RUNNER_TEMP/w09-middle"
+          mkdir "$out" "$RUNNER_TEMP/w09-wheel"
+          cp "historical/research/uriel/experiments/fm06-dirichlet-grh/reports/Legacy Reports/connected-edition-table1-review/edition/manuscript/evidence/bach-companions/"{bach-inputs.zip,check_margins.py,arb-paired.json} "$out/"
+          cp "control/research/uriel/experiments/fm06-dirichlet-grh/ci/w09/"{recheck_middle.py,PROTOCOL.md} "$out/"
+          cd "$out"
+          echo "e59718c792a7a617e1261ba7f2216e05015bc74c6be3c0c56ae61b5156bb656c  bach-inputs.zip" | sha256sum -c
+          python3 -m venv "$RUNNER_TEMP/w09-venv"
+          source "$RUNNER_TEMP/w09-venv/bin/activate"
+          python -m pip download --only-binary=:all: --no-deps python-flint==0.9.0 -d "$RUNNER_TEMP/w09-wheel"
+          sha256sum "$RUNNER_TEMP/w09-wheel/"* > wheel.sha256
+          python -m pip install --no-index --no-deps --find-links "$RUNNER_TEMP/w09-wheel" python-flint==0.9.0
+          python --version > environment.txt
+          python -m pip freeze >> environment.txt
+          /usr/bin/time -v -o original.time python check_margins.py bach-inputs.zip > original-replay.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          a=json.loads(Path("arb-paired.json").read_text())
+          b=json.loads(Path("original-replay.json").read_text())
+          if a!=b:raise ValueError("archived 18-cell replay mismatch")
+          print("PASS: original 18-cell Arb receipt reproduced exactly")
+          PY
+          /usr/bin/time -v -o middle.time python recheck_middle.py --inputs bach-inputs.zip --archived arb-paired.json --out middle-verdict.json | tee middle.log
+          printf '%s\n' "$GITHUB_SHA" > workflow-commit.txt
+          sha256sum * > "$RUNNER_TEMP/w09-sha"
+          mv "$RUNNER_TEMP/w09-sha" SHA256SUMS
+          sha256sum -c SHA256SUMS
+          cat middle-verdict.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-w09-middle-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w09-middle
+          if-no-files-found: warn
+          retention-days: 90
