@@ -4,21 +4,11 @@ a byte-preserving, optionally compressed filesystem. Never invent proof roots.""
 import csv,hashlib,json,os,pathlib,re,shutil,subprocess,sys,zipfile
 out,imports,common=map(pathlib.Path,sys.argv[1:4]); limit=int(sys.argv[4])
 assert limit in (20,100)
-repo=os.environ["GITHUB_REPOSITORY"]; assert repo=="nousentllc/riemann-hypothesis"
-run=48485480115; pin="9df5699ca30b30774eaa2a22379af533887532ec"
-token=os.environ["GH_TOKEN"]
+from production_sources import RUN as run, PIN as pin, inventory, fetch_zip
+if not __debug__:
+    raise RuntimeError("Recovery requires assertions")
 out.mkdir(exist_ok=True,parents=True);imports.mkdir(exist_ok=True,parents=True)
-def gh(*args): return json.loads(subprocess.check_output(["gh",*args],text=True))
-def pages(ep,key): return [x for page in gh("api","--paginate","--slurp",ep+"?per_page=100") for x in page[key]]
-m=gh("api",f"repos/{repo}/actions/runs/{run}")
-assert m["head_sha"]==pin and m["head_branch"]=="experiments/fm06-w07-formal-closure"
-if limit==100: assert m["status"]=="completed" and m["conclusion"]=="success"
-jobs=pages(f"repos/{repo}/actions/runs/{run}/jobs","jobs")
-for i in range(limit):
-    match=[j for j in jobs if j["name"]==f"kernel ({i})"]
-    assert len(match)==1 and match[0]["conclusion"]=="success",(i,match)
-arts=pages(f"repos/{repo}/actions/runs/{run}/artifacts","artifacts")
-assert len({a["name"] for a in arts})==len(arts)
+selected = inventory(limit)
 def sha(p):
     with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
 def digest(b):return hashlib.sha256(b).hexdigest()
@@ -29,11 +19,9 @@ assert digest(partition)=="6188b28ce6c8e3c8283bbcb8391495987b93c129e494e8d579f38
 rows=list(csv.DictReader(partition.decode().splitlines()));assert len(rows)==1000
 records=[];root_names=set(); modules=set(); total_bytes=0
 for i in range(limit):
-    matches=[a for a in arts if a["name"]==f"fm06-w14-odd-packed-10m-batch-{i}-{run}-1"]
-    assert len(matches)==1,(i,matches);a=matches[0]
-    assert not a["expired"] and a["digest"].startswith("sha256:")
+    a=selected[i]
     path=out/"batch-download.zip"
-    subprocess.run(["curl","--retry","4","-fsSL","-H","Authorization: Bearer "+token,a["archive_download_url"],"-o",str(path)],check=True)
+    origin=fetch_zip(a,path)
     assert path.stat().st_size==a["size_in_bytes"] and sha(path)==a["digest"][7:]
     with zipfile.ZipFile(path) as z:
         entries={f.filename:f for f in z.infolist() if not f.is_dir()}
@@ -103,7 +91,7 @@ for i in range(limit):
                 assert v["olean_sha256"][kind]==hashes[dr+"/"+n+".olean"]
         assert part_count==bplan["part_root_count"]
         root_names.add(root);total_bytes+=bytes_i
-        records.append({"batch":i,"lo":lo,"hi":hi,"module":module,"root":root,"part_root_count":part_count,"source_sha256":bv["source_sha256"],"olean_sha256":bv["olean_sha256"],"artifact_id":a["id"],"artifact_sha256":a["digest"][7:],"zip_bytes":a["size_in_bytes"],"import_bytes":bytes_i,"scope":"all original compiled module bytes and manifest entries verified"})
+        records.append({"batch":i,"lo":lo,"hi":hi,"module":module,"root":root,"part_root_count":part_count,"source_sha256":bv["source_sha256"],"olean_sha256":bv["olean_sha256"],"job_id":a["job_id"],"run_attempt":a["run_attempt"],"artifact_name":a["name"],"origin":origin,"artifact_id":a["id"],"artifact_sha256":a["digest"][7:],"zip_bytes":a["size_in_bytes"],"import_bytes":bytes_i,"scope":"all original compiled module bytes and manifest entries verified"})
     path.unlink()
     print("Accepted artifact",i,"raw import bytes",bytes_i,"cumulative",total_bytes,flush=True)
 assert len(modules)==21*limit and len(records)==limit
