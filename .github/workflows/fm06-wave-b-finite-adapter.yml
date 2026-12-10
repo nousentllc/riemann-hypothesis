@@ -1,0 +1,101 @@
+name: FM-06 Wave B finite interface preflight
+on:
+  push:
+    branches: [experiments/fm06-w07-formal-closure]
+    paths: ['.github/workflows/fm06-wave-b-finite-adapter.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  PYTHONOPTIMIZE: '0'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  adapter:
+    if: github.repository == 'nousentllc/riemann-hypothesis' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      LEAN_ABORT_ON_PANIC: '1'
+      MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: study
+          sparse-checkout: |
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-adapters/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w09-global-envelope/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w09-analytic-bridge/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 43d56d64a4dabf989810f1b8e71196e83b68e13e
+          path: repair
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/repair_prime_order.py
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 107a1194d4f48458a66340935fb889d03b13ab09
+          path: checkpoint
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen
+          persist-credentials: false
+      - name: Recover accepted finite imports and pinned W06 source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          control="$GITHUB_WORKSPACE/study/research/uriel/experiments/fm06-dirichlet-grh/ci"
+          out="$RUNNER_TEMP/wave-b-adapter"
+          mkdir -p "$out"
+          test "$(git -C checkpoint rev-parse HEAD)" = 107a1194d4f48458a66340935fb889d03b13ab09
+          python3 checkpoint/research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen/verify.py --materialize w04-w06 --output "$RUNNER_TEMP/w04"
+          (cd "$RUNNER_TEMP/w04" && sha256sum -c SHA256SUMS)
+          python3 "$control/w14-wave-b-adapters/recover_g3.py" "$RUNNER_TEMP/g3"
+          cp "$RUNNER_TEMP/g3/g3-recovery-receipt.json" "$RUNNER_TEMP/g3/g3-source-metadata.json" "$out/"
+          python3 repair/research/uriel/experiments/fm06-dirichlet-grh/ci/repair_prime_order.py "$RUNNER_TEMP/w04" "$out"
+          cmp "$out/repair.json" "$RUNNER_TEMP/g3/repair.json"
+          cmp "$control/w09-analytic-bridge/W09Elementary.lean" "$RUNNER_TEMP/g3/W09Elementary.lean"
+          cd "$RUNNER_TEMP"
+          curl --retry 4 -fsSL https://github.com/leanprover/elan/releases/download/v4.2.2/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo '40ec208731c4696ac80982ca29e7ad4c2c7c4fe410964d0131c581dd3240de79  elan.tar.gz' | sha256sum -c
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile the finite interface with its explicit odd premise
+        shell: bash
+        run: |
+          set -euo pipefail
+          control="$GITHUB_WORKSPACE/study/research/uriel/experiments/fm06-dirichlet-grh/ci"
+          out="$RUNNER_TEMP/wave-b-adapter"
+          cd "$RUNNER_TEMP/w04/lean"
+          lean --version | tee "$out/lean-version.log"
+          cmp "$out/lean-version.log" "$RUNNER_TEMP/g3/lean-version.log"
+          lake update 2>&1 | tee "$out/lake-update.log"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 56a005855ea17e0b0958f73ec801ae140b0a1679
+          cmp lake-manifest.json "$RUNNER_TEMP/g3/lake-manifest.json"
+          cp lake-manifest.json "$out/"
+          lake exe cache get 2>&1 | tee "$out/cache.log"
+          lake build FM06 2>&1 | tee "$out/w06-build.log"
+          export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:$RUNNER_TEMP/g3/imports:${LEAN_PATH:-}"
+          cp "$control/w09-global-envelope/W09CoefficientLower.lean" "$control/w09-global-envelope/W09GlobalEnvelope.lean" .
+          cp "$control/w14-wave-b-adapters/W14WaveBAdapter.lean" .
+          for module in W09CoefficientLower W09GlobalEnvelope W14WaveBAdapter; do
+            /usr/bin/time -v -o "$out/$module-resource.log" timeout 900 lake env lean -o "$module.olean" "$module.lean" 2>&1 | tee "$out/$module.log"
+            cp "$module.lean" "$module.olean" "$out/"
+          done
+          stage="$out/W14WaveBAdapter"
+          mkdir -p "$stage"
+          cp "$out/W14WaveBAdapter.log" "$stage/kernel.log"
+          cp "$out/"*.lean "$RUNNER_TEMP/g3/W09Elementary.lean" "$RUNNER_TEMP/g3/FiniteSharpFromOdd.lean" "$stage/"
+          python3 "$control/w14-wave-b-adapters/audit.py" "$out" preflight | tee "$out/adapter-verdict.json"
+          (cd "$out" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          echo 'Finite interface preflight passed. OddPremise remains an explicit argument.' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-wave-b-adapter-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/wave-b-adapter
+          if-no-files-found: warn
+          retention-days: 90

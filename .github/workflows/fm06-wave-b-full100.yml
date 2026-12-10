@@ -1,0 +1,290 @@
+name: FM-06 Wave B full 100-batch assembly and finite adapter
+on:
+  push:
+    branches: [experiments/fm06-w07-formal-closure]
+    paths: ['.github/workflows/fm06-wave-b-full100.yml']
+  workflow_dispatch:
+concurrency:
+  group: fm06-wave-b-full100-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+  actions: read
+env:
+  PYTHONOPTIMIZE: '0'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  assemble:
+    if: github.repository == 'nousentllc/riemann-hypothesis' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      LEAN_ABORT_ON_PANIC: '1'
+      MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: assembly-control
+          sparse-checkout: |
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14d10-streamed-assembly/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-adapters/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w09-global-envelope/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w09-analytic-bridge/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9df5699ca30b30774eaa2a22379af533887532ec
+          path: wheel
+          sparse-checkout: |
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wheel-lean/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-quadratic-correspondence/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-global-quadratic/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-quadratic-representation/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-budget-refinement/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-scaling/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-odd-execution/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-odd-scale/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/repair_prime_order.py
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14d9-packed-prime/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14d9-production/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9424678bb699c8aca2f156e9bec4880cdc001a38
+          path: control
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w14/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 448121ad0e29a5a77983471d1b3dc7456d7f6ae0
+          path: proof
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w07/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 5ee7a74ba404b304e390f6738fa066e236e9f7d2
+          path: bridge
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w11/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: e2760f6e3e5e3c4e859bb6d5fc6d928387957215
+          path: coordinates
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w12/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 04e67c653c83d59a78dbc09b42099e1905f9da66
+          path: qref
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w14-quadratic/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 107a1194d4f48458a66340935fb889d03b13ab09
+          path: checkpoint
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen
+          persist-credentials: false
+      - name: Pinned input and Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C checkpoint rev-parse HEAD)" = "107a1194d4f48458a66340935fb889d03b13ab09"
+          python3 checkpoint/research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen/verify.py --materialize w04-w06 --output "$RUNNER_TEMP/w04"
+          (cd "$RUNNER_TEMP/w04" && sha256sum -c SHA256SUMS)
+          cd "$RUNNER_TEMP"
+          curl --retry 4 -fsSL https://github.com/leanprover/elan/releases/download/v4.2.2/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo '40ec208731c4696ac80982ca29e7ad4c2c7c4fe410964d0131c581dd3240de79  elan.tar.gz' | sha256sum -c
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Rebuild common packed dependencies
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BATCH_LIMIT: '100'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C wheel rev-parse HEAD)" = "9df5699ca30b30774eaa2a22379af533887532ec"
+          base="$RUNNER_TEMP/w14-odd-scale"
+          out="$base/common"
+          mkdir -p "$out" "$base/groups" "$base/result"
+          src="wheel/research/uriel/experiments/fm06-dirichlet-grh/ci"
+          cp "$src/w14-odd-execution/"{OddExecution.lean,OddPilot.lean} "$out/"
+          cp "$src/w14-odd-scale/"{OddScaleCommon.lean,generate.js,audit.py,assemble.py,assembly_audit.py,PROTOCOL.md} "$out/"
+          cp "$src/w14-budget-refinement/OddBudget.lean" "$src/w14-scaling/"{ScalableArithmetic.lean,FastArithmetic.lean,FastRouting.lean} "$out/"
+          cp "proof/research/uriel/experiments/fm06-dirichlet-grh/ci/w07/ConductorReduction.lean" "$out/"
+          cp "bridge/research/uriel/experiments/fm06-dirichlet-grh/ci/w11/CertificateBridge.lean" "$out/"
+          cp "coordinates/research/uriel/experiments/fm06-dirichlet-grh/ci/w12/CoordinateRank.lean" "$out/"
+          cp "control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14/"{Interpretation.lean,RawArithmetic.lean,RawBridge.lean} "$out/"
+          (cd "$out" && sha256sum *.lean > source.sha256)
+          test "$(git hash-object "$out/OddScaleCommon.lean")" = 90bd1905177c56abc71a3f82813f657b7083d56a
+          test "$(git hash-object "$out/generate.js")" = a395120825bb933370e57c3a51c4f5e7a9277370
+          test "$(git hash-object "$out/audit.py")" = 8286a4ed57788779db343d4cfd47b47bb77184d3
+          cp "$GITHUB_WORKSPACE/wheel/research/uriel/experiments/fm06-dirichlet-grh/ci/w14d9-production/"{partition10m.cpp,compare_partition.py,batch_assemble.py,batch_audit.py} "$out/"
+          echo "734fd38b98330c52fd84ef97dad7d25e986c0ab43cc035cfe579cb5c611314cb  $out/partition10m.cpp" | sha256sum -c -
+          g++ -std=c++17 -O3 "$out/partition10m.cpp" -o "$out/partition10m"
+          "$out/partition10m" > "$out/partition.csv"
+          echo "6188b28ce6c8e3c8283bbcb8391495987b93c129e494e8d579f381fc4f40b4d8  $out/partition.csv" | sha256sum -c -
+          echo "da9a2e0a4bb89d21785bd59ccbfae69180bfd31b154dc458f8c316cab9ebb04c  $out/ConductorReduction.lean" | sha256sum -c -
+          echo "d03b42170d99e26b0cdb4db5329b8e0665790c3e7b056acee777d20e5bdea95f  $out/CertificateBridge.lean" | sha256sum -c -
+          echo "7b3c7ef913da2a26d8edf04fb7be52985b7a522fa132e16e9c0b3d524e705875  $out/CoordinateRank.lean" | sha256sum -c -
+          echo "b2ce61831b79c50c8aa319c375dc5eca0af0b329c23897fd4d90a9af8d48d5b2  $out/Interpretation.lean" | sha256sum -c -
+          echo "dcaf8d5d8d6c9ae02bed79e42276cf4af6c78d3952cc7c42142bdf666962d02f  $out/RawArithmetic.lean" | sha256sum -c -
+          echo "f43118fb0ef013373cfbe795d75bb8d1cb2ccab59fb91e7368fcf87187f80faf  $out/RawBridge.lean" | sha256sum -c -
+          echo "74c3a3d73a07ea1ada9351bb17e3f00338f045fb89eedaba97668f9368b1bdc6  $out/OddBudget.lean" | sha256sum -c -
+          test "$(git hash-object "$out/ScalableArithmetic.lean")" = 19095bd1dbb59d37fef64dc7c7cb81725215d772
+          test "$(git hash-object "$out/FastArithmetic.lean")" = cf50f60a1a2da7c4cda73df13e8827bd7954d041
+          test "$(git hash-object "$src/w14d9-packed-prime/FastArithmeticPacked.lean")" = 378958a686d6e88601d2cb72efc708b5a00bedba
+          cp "$src/w14d9-packed-prime/FastArithmeticPacked.lean" "$out/FastArithmetic.lean"
+          (cd "$out" && sha256sum *.lean > source.sha256)
+          test "$(git hash-object "$out/FastRouting.lean")" = 1d2ef66e35d41ea33d015673b1a2b1b4ab970a8a
+          echo "f4f0d494315e9e2a302ad66d9f1c1fc062eb2e175f4a46fe1523514e38bc7d32  $out/OddExecution.lean" | sha256sum -c -
+          python3 "$src/repair_prime_order.py" "$RUNNER_TEMP/w04" "$out"
+          cd "$RUNNER_TEMP/w04/lean"
+          lean --version | tee "$out/lean-version.log"
+          lake update 2>&1 | tee "$out/lake-update.log"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+          cp lake-manifest.json "$out/lake-manifest.json"
+          lake exe cache get 2>&1 | tee "$out/cache.log"
+          lake build FM06 2>&1 | tee "$out/w06-build.log"
+          export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"
+          for dep in ConductorReduction CertificateBridge CoordinateRank Interpretation RawArithmetic RawBridge ScalableArithmetic FastArithmetic FastRouting OddBudget; do cp "$out/$dep.lean" .; lake env lean -o "$dep.olean" "$dep.lean" 2>&1 | tee "$out/$dep.log"; done
+          python3 "$GITHUB_WORKSPACE/wheel/research/uriel/experiments/fm06-dirichlet-grh/ci/w14d9-packed-prime/audit_packed.py" "$out/FastArithmetic.log" | tee "$out/packed-verdict.json"
+          cp "$out/OddExecution.lean" "$out/OddScaleCommon.lean" .
+          lake env lean -o OddExecution.olean OddExecution.lean 2>&1 | tee "$out/interface.log"
+          lake env lean -o OddScaleCommon.olean OddScaleCommon.lean 2>&1 | tee "$out/common.log"
+
+          common="$out"
+          result="$RUNNER_TEMP/w14-odd-scale/result"; mkdir -p "$result"
+          control="$GITHUB_WORKSPACE/assembly-control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14d10-streamed-assembly"
+          imports="$RUNNER_TEMP/w14d10-imports"; mkdir -p "$imports"
+          image="$RUNNER_TEMP/w14d10-imports.btrfs"
+          # Sparse backing file; compression changes disk representation, not the bytes Lean reads.
+          fs=plain
+          if grep -qw btrfs /proc/filesystems || sudo modprobe btrfs; then
+            if command -v mkfs.btrfs >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq btrfs-progs); then
+              truncate -s 128G "$image"
+              if sudo mkfs.btrfs -f "$image" && sudo mount -o loop,compress-force=zstd:3 "$image" "$imports"; then
+                sudo chown "$(id -u):$(id -g)" "$imports"
+                fs=btrfs-zstd
+              else
+                rm -f "$image"
+              fi
+            fi
+          fi
+          echo "$fs" | tee "$result/filesystem.txt"
+          if [ "$BATCH_LIMIT" = 100 ] && [ "$fs" != btrfs-zstd ]; then
+            echo 'Full import requires successful compression gate or a separately provisioned runner' >&2
+            exit 2
+          fi
+          df -h "$RUNNER_TEMP" "$imports" | tee "$result/disk-before.log"
+          cat /proc/meminfo > "$result/memory-before.log"
+          free -b > "$result/free-before.log"
+          for metric in memory.max memory.swap.max memory.current memory.swap.current; do
+            if [ -f "/sys/fs/cgroup/$metric" ]; then
+              printf '%s ' "$metric" >> "$result/cgroup-before.log"
+              cat "/sys/fs/cgroup/$metric" >> "$result/cgroup-before.log"
+            fi
+          done
+          swap="$RUNNER_TEMP/wave-b.swap"
+          # The accepted 20-batch peak was 9.63 GiB. Extra backing permits the
+          # full import study to measure its actual memory requirement.
+          available=$(df --output=avail -B1 "$RUNNER_TEMP" | tail -n1)
+          if [ "$available" -lt 51539607552 ]; then
+            echo "Insufficient observed free disk for 24 GiB swap and measured compressed imports" >&2
+            exit 2
+          fi
+          sudo fallocate -l 24G "$swap"
+          sudo chmod 600 "$swap"
+          sudo mkswap "$swap"
+          sudo swapon "$swap"
+          swapon --show --bytes > "$result/swap-configured.log"
+          /usr/bin/time -v -o "$result/control-tests-resource.log" python3 "$control/test_assembly.py" 2>&1 | tee "$result/control-tests.log"
+          /usr/bin/time -v -o "$result/recovery-resource.log" python3 "$control/recover.py" "$result" "$imports" "$common" "$BATCH_LIMIT" 2>&1 | tee "$result/recovery.log"
+          sync
+          df -h "$RUNNER_TEMP" "$imports" | tee "$result/disk-after.log"
+          du -sh "$imports" | tee "$result/import-du.log"
+          if [ "$fs" = btrfs-zstd ]; then
+            du -h "$image" | tee "$result/backing-du.log"
+            sudo btrfs filesystem usage "$imports" | tee "$result/btrfs-usage.log"
+          fi
+          export LEAN_PATH="$imports:$LEAN_PATH"
+          m=$(python3 "$control/assemble.py" "$result" 100)
+          probe=OddScaleImports100
+          cp "$result/$probe.lean" .
+          /usr/bin/time -v -o "$result/$probe-resource.log" timeout 1800 lake env lean -o "$probe.olean" "$probe.lean" 2>&1 | tee "$result/$probe.log"
+          cp "$probe.olean" "$result/"
+          python3 "$control/audit.py" "$result" "$probe" | tee "$result/$probe-verdict.json"
+          cp "$result/$m.lean" .
+          /usr/bin/time -v -o "$result/$m-resource.log" timeout 1800 lake env lean -o "$m.olean" "$m.lean" 2>&1 | tee "$result/$m.log"
+          cp "$m.olean" "$result/"
+          python3 "$control/audit.py" "$result" "$m" | tee "$result/$m-verdict.json"
+          # Insert while the complete production import filesystem is still mounted.
+          adapters="$GITHUB_WORKSPACE/assembly-control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-adapters"
+          global_sources="$GITHUB_WORKSPACE/assembly-control/research/uriel/experiments/fm06-dirichlet-grh/ci/w09-global-envelope"
+          elementary_source="$GITHUB_WORKSPACE/assembly-control/research/uriel/experiments/fm06-dirichlet-grh/ci/w09-analytic-bridge/W09Elementary.lean"
+          g3="$RUNNER_TEMP/wave-b-g3"
+          /usr/bin/time -v -o "$result/g3-recovery-resource.log" python3 "$adapters/recover_g3.py" "$g3" --common "$PWD" --production-imports "$imports" 2>&1 | tee "$result/g3-recovery.log"
+          cp "$g3/g3-recovery-receipt.json" "$g3/g3-source-metadata.json" "$result/"
+          cmp "$elementary_source" "$g3/W09Elementary.lean"
+          cmp lake-manifest.json "$g3/lake-manifest.json"
+          lean --version > "$result/finite-lean-version.log"
+          cmp "$result/finite-lean-version.log" "$g3/lean-version.log"
+          export LEAN_PATH="$g3/imports:$LEAN_PATH"
+          cp "$global_sources/W09CoefficientLower.lean" "$global_sources/W09GlobalEnvelope.lean" .
+          cp "$adapters/W14WaveBAdapter.lean" "$adapters/W14WaveBFinite.lean" .
+          finite_sources="$result/finite-sources"
+          mkdir -p "$finite_sources"
+          cp "$g3/W09Elementary.lean" "$g3/FiniteSharpFromOdd.lean" "$finite_sources/"
+          for module in W09CoefficientLower W09GlobalEnvelope W14WaveBAdapter W14WaveBFinite; do
+            /usr/bin/time -v -o "$result/$module-resource.log" timeout 3600 lake env lean -o "$module.olean" "$module.lean" 2>&1 | tee "$result/$module.log"
+            cp "$module.lean" "$finite_sources/"
+            cp "$module.olean" "$result/"
+          done
+          for module in W14WaveBAdapter W14WaveBFinite; do
+            mkdir -p "$result/$module"
+            cp "$result/$module.log" "$result/$module/kernel.log"
+            cp "$finite_sources/"*.lean "$result/$module/"
+          done
+          python3 "$adapters/audit.py" "$result" full | tee "$result/finite-adapter-verdict.json"
+          cp "$common/source.sha256" "$common/packed-verdict.json" "$result/"
+          (cd "$result" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          echo "Exact aggregate compilation passed for $BATCH_LIMIT batches" >> "$GITHUB_STEP_SUMMARY"
+      - name: Record final resource and file evidence
+        if: always()
+        shell: bash
+        run: |
+          result="$RUNNER_TEMP/w14-odd-scale/result"
+          mkdir -p "$result"
+          free -b > "$result/free-after.log"
+          swapon --show --bytes > "$result/swap-after.log"
+          df -h "$RUNNER_TEMP" > "$result/disk-final.log"
+          if mountpoint -q "$RUNNER_TEMP/w14d10-imports"; then
+            sudo btrfs filesystem usage "$RUNNER_TEMP/w14d10-imports" > "$result/btrfs-final.log"
+          fi
+          if [ -f "$RUNNER_TEMP/w14d10-imports.btrfs" ]; then
+            stat --format='logical_bytes=%s allocated_blocks=%b bytes_per_block=%B' "$RUNNER_TEMP/w14d10-imports.btrfs" > "$result/backing-final.log"
+          fi
+          for metric in memory.max memory.swap.max memory.current memory.swap.current memory.events; do
+            if [ -f "/sys/fs/cgroup/$metric" ]; then
+              printf '%s\n' "$metric" >> "$result/cgroup-after.log"
+              cat "/sys/fs/cgroup/$metric" >> "$result/cgroup-after.log"
+            fi
+          done
+          (cd "$result" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - name: Unmount temporary import filesystem
+        if: always()
+        run: |
+          if mountpoint -q "$RUNNER_TEMP/w14d10-imports"; then sudo umount "$RUNNER_TEMP/w14d10-imports"; fi
+          if swapon --show=NAME --noheadings | grep -Fxq "$RUNNER_TEMP/wave-b.swap"; then sudo swapoff "$RUNNER_TEMP/wave-b.swap"; fi
+          rm -f "$RUNNER_TEMP/w14d10-imports.btrfs"
+          sudo rm -f "$RUNNER_TEMP/wave-b.swap"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-wave-b-full100-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w14-odd-scale/result
+          if-no-files-found: warn
+          retention-days: 90
+
