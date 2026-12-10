@@ -1,3 +1,3 @@
-# W14E.7 concrete quadratic execution
+# W14E.7 — all eight concrete quadratic bands accepted
 
-[Report](REPORT.md) · [pilot receipt](PILOT-RECEIPT.json) · [protocol](../../../ci/w14-quadratic-execution/PROTOCOL.md). First seven bands K, final band complete execution and assembly submitted. 482 generated declarations, tracked separately from research-interface count; no new independent replay.
+[Report](REPORT.md) · [initial pilot receipt](PILOT-RECEIPT.json) · [rerun and groups 0–7](FULL-RUN-PART-A.json) · [groups 8–15](FULL-RUN-PART-B.json) · [final assembly receipt](FINAL-RECEIPT.json) · [claims](CLAIMS.json). All eight reference quadratic empty-list theorems accepted in stock Lean; 4388 generated declarations, no new independent replay or complete odd/all-order theorem.

@@ -1,3 +1,3 @@
-# W14D.5 — raw conductor budget
+# W14D.5 — accepted raw odd-conductor budget and 512 pilot
 
-Candidate zero-cutoff reuse and executable budget-checker binding. No new K/R or finite coverage prior to actual terminal receipts. [Protocol](../../../ci/w14-odd-execution/PROTOCOL.md).
+[Report](REPORT.md) · [kernel receipt](KERNEL-RECEIPT.json) · [claims](CLAIMS.json). 13 new interface roots and 32 generated roots, complete odd domain through 512 at cutoff 167. Next complete-domain scaling and mixed-band integration. No independent replay.

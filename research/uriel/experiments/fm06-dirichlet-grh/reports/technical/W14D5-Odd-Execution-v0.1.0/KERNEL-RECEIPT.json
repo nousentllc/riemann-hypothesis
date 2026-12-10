@@ -1,0 +1,407 @@
+{
+  "schema": "fm06-lean-gate-receipt-v1",
+  "date": "2026-12-09",
+  "level": "K",
+  "source_commit": "d4b2ea5573cb71339d730e3ed0a76ee7da55cec1",
+  "workflow_run": 48466015553,
+  "job_id": 148878119005,
+  "toolchain": "Lean 4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "independent_replay": false,
+  "artifact_id": 16363613589,
+  "artifact_zip_sha256": "70157e81f3d8d2d0c52467abc30042180ec0dc3e81dcc1156f65ae24fcb30753",
+  "status": "PASS",
+  "interface": {
+    "status": "PASS",
+    "roots": {
+      "FM06.OddExecution.BudgetBlock": [],
+      "FM06.OddExecution.labels": [
+        "propext"
+      ],
+      "FM06.OddExecution.labelsSpec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FM06.OddExecution.blocksDisjoint": [
+        "propext"
+      ],
+      "FM06.OddExecution.asBudget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FM06.OddExecution.blocksDisjointSpec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FM06.OddExecution.budgetCheck": [
+        "propext"
+      ],
+      "FM06.OddExecution.budgetCheckSound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FM06.OddExecution.zeroCost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FM06.OddExecution.conductorCandidate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FM06.OddExecution.blockBudget": [
+        "propext"
+      ],
+      "FM06.OddExecution.blockBudgetSound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FM06.OddExecution.coveredOddBudgets": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "root_count": 13,
+    "source_sha256": "f4f0d494315e9e2a302ad66d9f1c1fc062eb2e175f4a46fe1523514e38bc7d32",
+    "scope": "Concrete raw data checker soundness and zero-cutoff conductor routing; no concrete finite acceptance."
+  },
+  "pilot": {
+    "status": "PASS",
+    "roots": {
+      "FM06.OddPilot.PackedBlock": [],
+      "FM06.OddPilot.lookup": [],
+      "FM06.OddPilot.decode": [],
+      "FM06.OddPilot.factorData": [],
+      "FM06.OddPilot.certificateData": [],
+      "FM06.OddPilot.factors": [],
+      "FM06.OddPilot.supply": [],
+      "FM06.OddPilot.chunk_3_34": [
+        "propext"
+      ],
+      "FM06.OddPilot.chunk_35_66": [
+        "propext"
+      ],
+      "FM06.OddPilot.chunk_67_98": [
+        "propext"
+      ],
+      "FM06.OddPilot.chunk_99_130": [
+        "propext"
+      ],
+      "FM06.OddPilot.chunk_131_162": [
+        "propext"
+      ],
+      "FM06.OddPilot.chunk_163_194": [
+        "propext"
+      ],
+      "FM06.OddPilot.chunk_195_226": [
+        "propext"
+      ],
+      "FM06.OddPilot.chunk_227_258": [
+        "propext"
+      ],
+      "FM06.OddPilot.chunk_259_290": [
+        "propext"
+      ],
+      "FM06.OddPilot.chunk_291_322": [
+        "propext"
+      ],
+      "FM06.OddPilot.chunk_323_354": [
+        "propext"
+      ],
+      "FM06.OddPilot.chunk_355_386": [
+        "propext"
+      ],
+      "FM06.OddPilot.chunk_387_418": [
+        "propext"
+      ],
+      "FM06.OddPilot.chunk_419_450": [
+        "propext"
+      ],
+      "FM06.OddPilot.chunk_451_482": [
+        "propext"
+      ],
+      "FM06.OddPilot.chunk_483_512": [
+        "propext"
+      ],
+      "FM06.OddPilot.cover": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FM06.OddPilot.completeOdd": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FM06.OddPilot.validControl": [
+        "propext"
+      ],
+      "FM06.OddPilot.missingRank": [
+        "propext"
+      ],
+      "FM06.OddPilot.reusedLabels": [
+        "propext"
+      ],
+      "FM06.OddPilot.corruptInverse": [
+        "propext"
+      ],
+      "FM06.OddPilot.corruptLower": [
+        "propext"
+      ],
+      "FM06.OddPilot.missingFactor": [
+        "propext"
+      ],
+      "FM06.OddPilot.missingOrderTable": [
+        "propext"
+      ]
+    },
+    "root_count": 32,
+    "source_sha256": "632ac090dfbab5350d8c807fc791378a8981bf1411b5a3947c9de76c5c54ba11",
+    "plan": {
+      "cap": 512,
+      "y": 167,
+      "pairs": 168,
+      "bases": 168,
+      "labels": 188,
+      "rankHistogram": {
+        "1": 148,
+        "2": 20
+      },
+      "mutations": [],
+      "shards": [
+        {
+          "lo": 3,
+          "hi": 34,
+          "name": "chunk_3_34"
+        },
+        {
+          "lo": 35,
+          "hi": 66,
+          "name": "chunk_35_66"
+        },
+        {
+          "lo": 67,
+          "hi": 98,
+          "name": "chunk_67_98"
+        },
+        {
+          "lo": 99,
+          "hi": 130,
+          "name": "chunk_99_130"
+        },
+        {
+          "lo": 131,
+          "hi": 162,
+          "name": "chunk_131_162"
+        },
+        {
+          "lo": 163,
+          "hi": 194,
+          "name": "chunk_163_194"
+        },
+        {
+          "lo": 195,
+          "hi": 226,
+          "name": "chunk_195_226"
+        },
+        {
+          "lo": 227,
+          "hi": 258,
+          "name": "chunk_227_258"
+        },
+        {
+          "lo": 259,
+          "hi": 290,
+          "name": "chunk_259_290"
+        },
+        {
+          "lo": 291,
+          "hi": 322,
+          "name": "chunk_291_322"
+        },
+        {
+          "lo": 323,
+          "hi": 354,
+          "name": "chunk_323_354"
+        },
+        {
+          "lo": 355,
+          "hi": 386,
+          "name": "chunk_355_386"
+        },
+        {
+          "lo": 387,
+          "hi": 418,
+          "name": "chunk_387_418"
+        },
+        {
+          "lo": 419,
+          "hi": 450,
+          "name": "chunk_419_450"
+        },
+        {
+          "lo": 451,
+          "hi": 482,
+          "name": "chunk_451_482"
+        },
+        {
+          "lo": 483,
+          "hi": 512,
+          "name": "chunk_483_512"
+        }
+      ],
+      "roots": [
+        {
+          "name": "PackedBlock",
+          "no_choice": true
+        },
+        {
+          "name": "lookup",
+          "no_choice": true
+        },
+        {
+          "name": "decode",
+          "no_choice": true
+        },
+        {
+          "name": "factorData",
+          "no_choice": true
+        },
+        {
+          "name": "certificateData",
+          "no_choice": true
+        },
+        {
+          "name": "factors",
+          "no_choice": true
+        },
+        {
+          "name": "supply",
+          "no_choice": true
+        },
+        {
+          "name": "chunk_3_34",
+          "no_choice": true
+        },
+        {
+          "name": "chunk_35_66",
+          "no_choice": true
+        },
+        {
+          "name": "chunk_67_98",
+          "no_choice": true
+        },
+        {
+          "name": "chunk_99_130",
+          "no_choice": true
+        },
+        {
+          "name": "chunk_131_162",
+          "no_choice": true
+        },
+        {
+          "name": "chunk_163_194",
+          "no_choice": true
+        },
+        {
+          "name": "chunk_195_226",
+          "no_choice": true
+        },
+        {
+          "name": "chunk_227_258",
+          "no_choice": true
+        },
+        {
+          "name": "chunk_259_290",
+          "no_choice": true
+        },
+        {
+          "name": "chunk_291_322",
+          "no_choice": true
+        },
+        {
+          "name": "chunk_323_354",
+          "no_choice": true
+        },
+        {
+          "name": "chunk_355_386",
+          "no_choice": true
+        },
+        {
+          "name": "chunk_387_418",
+          "no_choice": true
+        },
+        {
+          "name": "chunk_419_450",
+          "no_choice": true
+        },
+        {
+          "name": "chunk_451_482",
+          "no_choice": true
+        },
+        {
+          "name": "chunk_483_512",
+          "no_choice": true
+        },
+        {
+          "name": "cover",
+          "no_choice": false
+        },
+        {
+          "name": "completeOdd",
+          "no_choice": false
+        },
+        {
+          "name": "validControl",
+          "no_choice": true
+        },
+        {
+          "name": "missingRank",
+          "no_choice": true
+        },
+        {
+          "name": "reusedLabels",
+          "no_choice": true
+        },
+        {
+          "name": "corruptInverse",
+          "no_choice": true
+        },
+        {
+          "name": "corruptLower",
+          "no_choice": true
+        },
+        {
+          "name": "missingFactor",
+          "no_choice": true
+        },
+        {
+          "name": "missingOrderTable",
+          "no_choice": true
+        }
+      ]
+    },
+    "scope": "Complete concrete odd-order conductor-budget exclusion through 512 at y=167, no larger coverage implied."
+  },
+  "resource": {
+    "interface": {
+      "user_s": 2.56,
+      "sys_s": 1.9,
+      "wall_s": 4.22,
+      "max_rss_kib": 7398180
+    },
+    "pilot": {
+      "user_s": 14.66,
+      "sys_s": 1.85,
+      "wall_s": 15.76,
+      "max_rss_kib": 7902684
+    }
+  },
+  "scope": "13 raw conductor routing and budget interface declarations; concrete complete odd primitive conductor domain 3..512 at y=167, B=512; 32 generated declarations. No larger odd domain, all-band assembly or independent checker replay."
+}

@@ -13,7 +13,9 @@ This register indexes new small technical checkpoints, not revised manuscript ed
 
 | W14D4-C1/N1/K1; W14E6-N1/K1; W14D4-E6-N2 | [Conductor budgets and cost-first wheel](technical/W14E6-D4-Conductor-Budget-v0.1.0/README.md) | W14 scaling, W09 finite coverage | Exact N with separate C++ corroboration; 7 budget + 20 quadratic K roots; full finite kernel coverage open |
 
-| W14E7-K1 | [Concrete quadratic pilot](technical/W14E7-Quadratic-Execution-v0.1.0/README.md) · [receipt](technical/W14E7-Quadratic-Execution-v0.1.0/PILOT-RECEIPT.json) | W14/W09 | First seven complete quadratic bands K; last band and aggregate open; pilot artifact upload error |
+| W14E7-K1 | [Concrete quadratic pilot](technical/W14E7-Quadratic-Execution-v0.1.0/README.md) · [receipt](technical/W14E7-Quadratic-Execution-v0.1.0/PILOT-RECEIPT.json) | W14/W09 | All eight complete quadratic bands K; final assembly passed; earlier artifact upload error repaired |
+
+| W14D5-K1; W14D5-K2 | [Odd raw checker and complete 512-domain pilot](technical/W14D5-Odd-Execution-v0.1.0/README.md) | W14/W09 | Raw routing K; actual y=167 cap512 K; larger odd domain and mixed assembly open |
 
 ## State recovery
 
@@ -31,6 +33,8 @@ W14E.5 arithmetic: 1248 primitive nonprincipal signatures, 8736 cost equalities,
 6. W14D.4/E.6 numerical source 967af6d38ef4c994963030633c2ff814406f86a2. Odd gate 48453369324 accepts seven roots; repaired quadratic gate 48454061207 accepts twenty. Current 445/175. [Report](technical/W14E6-D4-Conductor-Budget-v0.1.0/README.md). Full finite acceptance remains open.
 
 [Completion roadmap](FM06-COMPLETION-ROADMAP-2026-12-09.md): prioritized closure gates and manuscript finish criteria.
+
+7. W14E.7 final source fc6e3267c561c00c07e76f8c675f73ebe066e141, run 48465806668 all 18 jobs PASS; 4388 generated concrete declarations, all eight signed quadratic empty-list theorems, exact final assembly [receipt](technical/W14E7-Quadratic-Execution-v0.1.0/FINAL-RECEIPT.json). W14D.5 source d4b2ea5573cb71339d730e3ed0a76ee7da55cec1 run 48466015553 PASS: 13 new mathematical interface declarations and 32 generated odd-pilot declarations, cumulative 458 interface K / 175 independent replay; 4420 distinct new generated declarations tracked separately. No complete 10M odd or mixed all-order theorem.
 
 ## Required future checkpoint format
 
