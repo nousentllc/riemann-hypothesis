@@ -1,6 +1,6 @@
 {
   "schema": "fm06-technical-claims-v1",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "claims": [
     {
       "id": "W14D7-N1",
@@ -13,6 +13,13 @@
       "id": "W14D7-O1",
       "level": "O",
       "claim": "Six local Lean pilots, complete 1M/10M assembly, final mixed band and independent replay remain to be accepted."
+    },
+    {
+      "id": "W14D7-N2",
+      "level": "N",
+      "claim": "Complete exact numerical rank-budget preflight through conductor 1000000 at cutoff167; 259798 admissible pairs, 261693 basis blocks, no failures.",
+      "source": "1M-FULL-PREFLIGHT.json",
+      "limits": "No kernel acceptance or independent proof-export replay."
     }
   ]
 }

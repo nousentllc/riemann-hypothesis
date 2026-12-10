@@ -21,7 +21,7 @@ This register indexes new small technical checkpoints, not revised manuscript ed
 
 | W14G-K1 | [First seven mixed bands](technical/W14G-Small-Bands-v0.1.0/README.md) · [odd groups](technical/W14G-Small-Bands-v0.1.0/GROUP-RECEIPTS.json) | W09 | Seven actual mixed-band K theorems; [terminal receipt](technical/W14G-Small-Bands-v0.1.0/FINAL-RECEIPT.json); final band and R open |
 
-| W14D7-N1/O1 | [Matched-width high-conductor pilot](technical/W14D7-High-Conductor-Scaling-v0.1.0/README.md) | W14/W09 | Six exact numerical intervals pass; Lean pilot candidate, not complete 1M/10M |
+| W14D7-N1/N2/O1 | [Matched-width high-conductor pilot](technical/W14D7-High-Conductor-Scaling-v0.1.0/README.md) | W14/W09 | Six exact numerical intervals and full 1M numerical rank-budget preflight pass; Lean pilot in progress, no complete 1M/10M K |
 
 ## State recovery
 
