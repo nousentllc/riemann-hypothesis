@@ -1,0 +1,47 @@
+name: FM-06 preserve explicit formula and GRH artifacts
+on:
+  push:
+    branches: [experiments/fm06-w07-formal-closure]
+    paths:
+      - '.github/workflows/fm06-w09-explicit-formula-custody.yml'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/ci/w09-explicit-formula-custody/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: fm06-w09-explicit-formula-custody-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  preserve:
+    if: github.repository == 'nousentllc/riemann-hypothesis' && github.ref_name == 'experiments/fm06-w07-formal-closure'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w09-explicit-formula-custody/
+            research/uriel/experiments/fm06-dirichlet-grh/reports/technical/W09-Explicit-Formula-2026-12-10/
+          persist-credentials: true
+      - name: Verify and preserve exact archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          study=research/uriel/experiments/fm06-dirichlet-grh/ci/w09-explicit-formula-custody
+          out=research/uriel/experiments/fm06-dirichlet-grh/reports/technical/W09-Explicit-Formula-2026-12-10/evidence
+          mkdir -p "$out"
+          cp "$study/restore_archive.py" "$out/"
+          python3 "$study/preserve.py" "$out" "$RUNNER_TEMP/explicit-formula-custody"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse -- "$out"
+          if git diff --cached --quiet; then
+            echo 'All exact proof archives already preserved.'
+          else
+            git commit -m 'FM06: preserve exact explicit formula and GRH composition artifacts'
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
