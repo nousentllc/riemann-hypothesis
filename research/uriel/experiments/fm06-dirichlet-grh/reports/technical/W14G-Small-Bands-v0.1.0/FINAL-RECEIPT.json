@@ -1,0 +1,1030 @@
+{
+  "schema": "fm06-terminal-log-receipt-v1",
+  "source": "GitHub Actions decoded terminal job log (verbatim JSON verdict; artifact ZIP digest reported by workflow, not locally recomputed)",
+  "workflow_run": 48469592132,
+  "job_id": 148892211693,
+  "head_sha": "43d56d64a4dabf989810f1b8e71196e83b68e13e",
+  "conclusion": "success",
+  "verdict": {
+    "status": "PASS",
+    "roots": {
+      "FM06.SmallBandIntegration.band1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FM06.SmallBandIntegration.band2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FM06.SmallBandIntegration.band3": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FM06.SmallBandIntegration.band4": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FM06.SmallBandIntegration.band5": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FM06.SmallBandIntegration.band6": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FM06.SmallBandIntegration.band7": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "source_sha256": "56bbdc831f952b4f9aa6e420f3ed9bd9101d013805c375ce1bb14e1dca315e7c",
+    "bands": [
+      {
+        "A": 3,
+        "B": 3,
+        "y": 2,
+        "odd_receipt": {
+          "status": "PASS",
+          "roots": {
+            "FM06.OddScale.B3Y2.completeOdd": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "source_sha256": "bb9be9f73009956168d16665c35891dd79b2648299f869746b3dda6a22d21de3",
+          "B": 3,
+          "y": 2,
+          "groups": 1,
+          "width": 64,
+          "records": [
+            {
+              "plan": {
+                "B": 3,
+                "y": 2,
+                "k": 0,
+                "groups": 1,
+                "width": 64,
+                "lo": 3,
+                "hi": 3,
+                "conductors": 1,
+                "pairs": 0,
+                "distinctAdmissible": 0,
+                "bases": 0,
+                "labels": 0,
+                "rankHistogram": {},
+                "basisHistogram": {},
+                "minLower": null,
+                "tableEntries": 1,
+                "tag": "B3Y2G0",
+                "namespace": "FM06.OddScale.B3Y2G0",
+                "dataModule": "OddScaleDataB3Y2G0",
+                "proofModule": "OddScaleProofB3Y2G0",
+                "sourceChars": {
+                  "data": 303,
+                  "proof": 690
+                }
+              },
+              "root_count": 3,
+              "source_sha256": {
+                "data": "edda46518dfc5eec97baaf7c72554050df0f1c788401de04bfedc69ace92a168",
+                "proof": "965c4c49fa749616fe2cf9125420f4d04c323ff49398d1890830e264ee9ae1c7"
+              },
+              "olean_sha256": {
+                "data": "fd0e2c5a94ef9e6d508db3e6c2251c5f7d8c948b05eb4e7221bc6e2eacd65d50",
+                "proof": "129358d547298dae73dcfe95b48dbf19e2f4ecf372def1f8558514daa10d7fe9"
+              },
+              "resources": {
+                "data": {
+                  "user_s": 2.9,
+                  "sys_s": 2.17,
+                  "max_rss_kib": 7369932,
+                  "wall": "0:05.03"
+                },
+                "proof": {
+                  "user_s": 2.84,
+                  "sys_s": 2.19,
+                  "max_rss_kib": 7373316,
+                  "wall": "0:04.98"
+                }
+              },
+              "shard_count": 1
+            }
+          ],
+          "part_root_count": 3,
+          "scope": "Complete concrete odd-order conductor exclusion at fixed B,y"
+        }
+      },
+      {
+        "A": 4,
+        "B": 5,
+        "y": 3,
+        "odd_receipt": {
+          "status": "PASS",
+          "roots": {
+            "FM06.OddScale.B5Y3.completeOdd": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "source_sha256": "353d1c012fc3956b5f76f4d4726b3731a628b2e5fd582866dba5c61f03e8c4ea",
+          "B": 5,
+          "y": 3,
+          "groups": 1,
+          "width": 64,
+          "records": [
+            {
+              "plan": {
+                "B": 5,
+                "y": 3,
+                "k": 0,
+                "groups": 1,
+                "width": 64,
+                "lo": 3,
+                "hi": 5,
+                "conductors": 3,
+                "pairs": 0,
+                "distinctAdmissible": 0,
+                "bases": 0,
+                "labels": 0,
+                "rankHistogram": {},
+                "basisHistogram": {},
+                "minLower": null,
+                "tableEntries": 2,
+                "tag": "B5Y3G0",
+                "namespace": "FM06.OddScale.B5Y3G0",
+                "dataModule": "OddScaleDataB5Y3G0",
+                "proofModule": "OddScaleProofB5Y3G0",
+                "sourceChars": {
+                  "data": 341,
+                  "proof": 690
+                }
+              },
+              "root_count": 3,
+              "source_sha256": {
+                "data": "39dcf607e89ea3192f8e07e07743f88e3cf2bf47b6ec9eeb3a78a6adce10f749",
+                "proof": "a94139ae6e7288d8ed9f319a5774990f7b3a63f40a22bfd37d80e8c45cd47ee2"
+              },
+              "olean_sha256": {
+                "data": "8cf6f100ec22c4252462f34209ce6ce7a641b26cde977b4a1652dbb42690a616",
+                "proof": "47350f9df0f8e93cda37ecf5d5e0a795f810e350974c833c0898d377ba78542c"
+              },
+              "resources": {
+                "data": {
+                  "user_s": 2.11,
+                  "sys_s": 1.02,
+                  "max_rss_kib": 7367596,
+                  "wall": "0:03.11"
+                },
+                "proof": {
+                  "user_s": 2.16,
+                  "sys_s": 0.98,
+                  "max_rss_kib": 7370956,
+                  "wall": "0:03.11"
+                }
+              },
+              "shard_count": 1
+            }
+          ],
+          "part_root_count": 3,
+          "scope": "Complete concrete odd-order conductor exclusion at fixed B,y"
+        }
+      },
+      {
+        "A": 6,
+        "B": 11,
+        "y": 5,
+        "odd_receipt": {
+          "status": "PASS",
+          "roots": {
+            "FM06.OddScale.B11Y5.completeOdd": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "source_sha256": "853d80b82c18c7c58981ebaab739f2f3125f27fc6de446220936a76252368d22",
+          "B": 11,
+          "y": 5,
+          "groups": 1,
+          "width": 64,
+          "records": [
+            {
+              "plan": {
+                "B": 11,
+                "y": 5,
+                "k": 0,
+                "groups": 1,
+                "width": 64,
+                "lo": 3,
+                "hi": 11,
+                "conductors": 9,
+                "pairs": 3,
+                "distinctAdmissible": 3,
+                "bases": 3,
+                "labels": 3,
+                "rankHistogram": {
+                  "1": 3
+                },
+                "basisHistogram": {
+                  "1": 3
+                },
+                "minLower": 35,
+                "tableEntries": 5,
+                "tag": "B11Y5G0",
+                "namespace": "FM06.OddScale.B11Y5G0",
+                "dataModule": "OddScaleDataB11Y5G0",
+                "proofModule": "OddScaleProofB11Y5G0",
+                "sourceChars": {
+                  "data": 644,
+                  "proof": 1068
+                }
+              },
+              "root_count": 5,
+              "source_sha256": {
+                "data": "9efc8256c68f31f190e1f52f30707266c8fe00e3af79348803ed2c628bb4096e",
+                "proof": "8536bd4fd4382e6c2d17005ee3874da53719d0eee7cda18152d0da6a41ba246d"
+              },
+              "olean_sha256": {
+                "data": "4bdd60363378b6184358969ec5d37cf1ad8cf5bb3e39688790dff039650c3249",
+                "proof": "d6faa3c540e72b34bbbdf3e4c7b2376a08bd888ea62ac4132234e43728615343"
+              },
+              "resources": {
+                "data": {
+                  "user_s": 2.78,
+                  "sys_s": 2.12,
+                  "max_rss_kib": 7371888,
+                  "wall": "0:04.86"
+                },
+                "proof": {
+                  "user_s": 2.74,
+                  "sys_s": 2.05,
+                  "max_rss_kib": 7375444,
+                  "wall": "0:04.70"
+                }
+              },
+              "shard_count": 1
+            }
+          ],
+          "part_root_count": 5,
+          "scope": "Complete concrete odd-order conductor exclusion at fixed B,y"
+        }
+      },
+      {
+        "A": 12,
+        "B": 19,
+        "y": 7,
+        "odd_receipt": {
+          "status": "PASS",
+          "roots": {
+            "FM06.OddScale.B19Y7.completeOdd": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "source_sha256": "10ab166eb9289f623d7bbf70d83dcc75002aad819e66e5f8d809bd7b048289d5",
+          "B": 19,
+          "y": 7,
+          "groups": 1,
+          "width": 64,
+          "records": [
+            {
+              "plan": {
+                "B": 19,
+                "y": 7,
+                "k": 0,
+                "groups": 1,
+                "width": 64,
+                "lo": 3,
+                "hi": 19,
+                "conductors": 17,
+                "pairs": 5,
+                "distinctAdmissible": 5,
+                "bases": 5,
+                "labels": 5,
+                "rankHistogram": {
+                  "1": 5
+                },
+                "basisHistogram": {
+                  "1": 5
+                },
+                "minLower": 35,
+                "tableEntries": 8,
+                "tag": "B19Y7G0",
+                "namespace": "FM06.OddScale.B19Y7G0",
+                "dataModule": "OddScaleDataB19Y7G0",
+                "proofModule": "OddScaleProofB19Y7G0",
+                "sourceChars": {
+                  "data": 944,
+                  "proof": 1068
+                }
+              },
+              "root_count": 5,
+              "source_sha256": {
+                "data": "9b726bf0589aa59721823624db6626546bbcacca9ba9f9fb33638af5873e7947",
+                "proof": "6b8e05bbd5f9d9417f85a49506c714820346cabf699bfc6c6818eb63944ac423"
+              },
+              "olean_sha256": {
+                "data": "f3a730d6bfa6a78ab6326af348e0c9a0f38abe48d0574d143908b5f43cb88ab7",
+                "proof": "271a4d6e36c21ae273b8eafa0feffdf84ef9d6f69f34b1189bf5921044cecabd"
+              },
+              "resources": {
+                "data": {
+                  "user_s": 2.55,
+                  "sys_s": 1.07,
+                  "max_rss_kib": 7374204,
+                  "wall": "0:03.59"
+                },
+                "proof": {
+                  "user_s": 2.6,
+                  "sys_s": 1.06,
+                  "max_rss_kib": 7375644,
+                  "wall": "0:03.61"
+                }
+              },
+              "shard_count": 1
+            }
+          ],
+          "part_root_count": 5,
+          "scope": "Complete concrete odd-order conductor exclusion at fixed B,y"
+        }
+      },
+      {
+        "A": 20,
+        "B": 69,
+        "y": 13,
+        "odd_receipt": {
+          "status": "PASS",
+          "roots": {
+            "FM06.OddScale.B69Y13.completeOdd": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "source_sha256": "555d84d4698d5cba411c76a98d92858b56500889848443db255aea85dc78b59a",
+          "B": 69,
+          "y": 13,
+          "groups": 1,
+          "width": 64,
+          "records": [
+            {
+              "plan": {
+                "B": 69,
+                "y": 13,
+                "k": 0,
+                "groups": 1,
+                "width": 64,
+                "lo": 3,
+                "hi": 69,
+                "conductors": 67,
+                "pairs": 23,
+                "distinctAdmissible": 19,
+                "bases": 23,
+                "labels": 24,
+                "rankHistogram": {
+                  "1": 22,
+                  "2": 1
+                },
+                "basisHistogram": {
+                  "1": 23
+                },
+                "minLower": 77,
+                "tableEntries": 20,
+                "tag": "B69Y13G0",
+                "namespace": "FM06.OddScale.B69Y13G0",
+                "dataModule": "OddScaleDataB69Y13G0",
+                "proofModule": "OddScaleProofB69Y13G0",
+                "sourceChars": {
+                  "data": 3362,
+                  "proof": 1352
+                }
+              },
+              "root_count": 7,
+              "source_sha256": {
+                "data": "20a52a5b4c858a3e776809b68745a341f299d0912a47a8cdd3d09654a957921c",
+                "proof": "cb22f3101d4bec3bd27fd529f328a37c72e5025de6d895a8ebc41651691c8544"
+              },
+              "olean_sha256": {
+                "data": "89574e19070433971caea4305bc864be19e4c7d0254e1f416c1c559036bea3fb",
+                "proof": "1cf3c51c082b9dd54486a8b9e7ffcb022feba25d7546dab7b06513c34963ab0e"
+              },
+              "resources": {
+                "data": {
+                  "user_s": 2.65,
+                  "sys_s": 1.04,
+                  "max_rss_kib": 7387300,
+                  "wall": "0:03.63"
+                },
+                "proof": {
+                  "user_s": 2.7,
+                  "sys_s": 1.07,
+                  "max_rss_kib": 7442376,
+                  "wall": "0:03.70"
+                }
+              },
+              "shard_count": 2
+            }
+          ],
+          "part_root_count": 7,
+          "scope": "Complete concrete odd-order conductor exclusion at fixed B,y"
+        }
+      },
+      {
+        "A": 70,
+        "B": 713,
+        "y": 29,
+        "odd_receipt": {
+          "status": "PASS",
+          "roots": {
+            "FM06.OddScale.B713Y29.completeOdd": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "source_sha256": "876ebcc76d94d930031873fb771d7da3c256ab23d16d505e37b26047b9a6e4bf",
+          "B": 713,
+          "y": 29,
+          "groups": 1,
+          "width": 64,
+          "records": [
+            {
+              "plan": {
+                "B": 713,
+                "y": 29,
+                "k": 0,
+                "groups": 1,
+                "width": 64,
+                "lo": 3,
+                "hi": 713,
+                "conductors": 711,
+                "pairs": 235,
+                "distinctAdmissible": 160,
+                "bases": 244,
+                "labels": 274,
+                "rankHistogram": {
+                  "1": 205,
+                  "2": 30
+                },
+                "basisHistogram": {
+                  "1": 226,
+                  "2": 9
+                },
+                "minLower": 725,
+                "tableEntries": 174,
+                "tag": "B713Y29G0",
+                "namespace": "FM06.OddScale.B713Y29G0",
+                "dataModule": "OddScaleDataB713Y29G0",
+                "proofModule": "OddScaleProofB713Y29G0",
+                "sourceChars": {
+                  "data": 37876,
+                  "proof": 5291
+                }
+              },
+              "root_count": 32,
+              "source_sha256": {
+                "data": "6126a5590358262b0b3a2bb64e0382d497a21c2cf9cf510a594db87151efb68a",
+                "proof": "5053e4a83106d86c3bede86433ece489026ab37544cfe63fb287f4b5d8f449b5"
+              },
+              "olean_sha256": {
+                "data": "4509f2dc26d977d417255959e0df9c6750327e7f94edda09522bdb3966b44c7f",
+                "proof": "620901af33d0271fd9d63bcc01875cdbc4ca249f43b55152f7053b31a1a937a4"
+              },
+              "resources": {
+                "data": {
+                  "user_s": 5.51,
+                  "sys_s": 1.02,
+                  "max_rss_kib": 7509988,
+                  "wall": "0:05.57"
+                },
+                "proof": {
+                  "user_s": 5.85,
+                  "sys_s": 1.12,
+                  "max_rss_kib": 7515392,
+                  "wall": "0:06.69"
+                }
+              },
+              "shard_count": 12
+            }
+          ],
+          "part_root_count": 32,
+          "scope": "Complete concrete odd-order conductor exclusion at fixed B,y"
+        }
+      },
+      {
+        "A": 714,
+        "B": 22901,
+        "y": 71,
+        "odd_receipt": {
+          "status": "PASS",
+          "roots": {
+            "FM06.OddScale.B22901Y71.completeOdd": [
+              "Classical.choice",
+              "Quot.sound",
+              "propext"
+            ]
+          },
+          "source_sha256": "1b470a3168c762ebf110f4fd804ffab0e81ce7ebd9059deae3e2e7b335d3aa79",
+          "B": 22901,
+          "y": 71,
+          "groups": 8,
+          "width": 64,
+          "records": [
+            {
+              "plan": {
+                "B": 22901,
+                "y": 71,
+                "k": 0,
+                "groups": 8,
+                "width": 64,
+                "lo": 3,
+                "hi": 2864,
+                "conductors": 2862,
+                "pairs": 921,
+                "distinctAdmissible": 572,
+                "bases": 1029,
+                "labels": 1197,
+                "rankHistogram": {
+                  "1": 774,
+                  "2": 139,
+                  "3": 8
+                },
+                "basisHistogram": {
+                  "1": 813,
+                  "2": 108
+                },
+                "minLower": 23501,
+                "tableEntries": 621,
+                "tag": "B22901Y71G0",
+                "namespace": "FM06.OddScale.B22901Y71G0",
+                "dataModule": "OddScaleDataB22901Y71G0",
+                "proofModule": "OddScaleProofB22901Y71G0",
+                "sourceChars": {
+                  "data": 166776,
+                  "proof": 15897
+                }
+              },
+              "root_count": 98,
+              "source_sha256": {
+                "data": "787760e588d086d8361aa3154e88d7db23d6a5bebf96aa404d1807a3dab59836",
+                "proof": "41798423084ab0c594a3d9e6470f35344996df9f7f3951867ceaff7b125c2d76"
+              },
+              "olean_sha256": {
+                "data": "24f717d4b8d7d97c011d37daf5b7e80e9ac5e8554967a7730f90157736b94ff5",
+                "proof": "e52a955689060edef7735158a34ea78a21bee2a943fb84e81b10ffb8abe9f69a"
+              },
+              "resources": {
+                "data": {
+                  "user_s": 15.91,
+                  "sys_s": 1.12,
+                  "max_rss_kib": 7984936,
+                  "wall": "0:13.09"
+                },
+                "proof": {
+                  "user_s": 18.24,
+                  "sys_s": 1.38,
+                  "max_rss_kib": 7639312,
+                  "wall": "0:18.69"
+                }
+              },
+              "shard_count": 45
+            },
+            {
+              "plan": {
+                "B": 22901,
+                "y": 71,
+                "k": 1,
+                "groups": 8,
+                "width": 64,
+                "lo": 2865,
+                "hi": 5726,
+                "conductors": 2862,
+                "pairs": 858,
+                "distinctAdmissible": 500,
+                "bases": 858,
+                "labels": 1033,
+                "rankHistogram": {
+                  "1": 697,
+                  "2": 147,
+                  "3": 14
+                },
+                "basisHistogram": {
+                  "1": 858
+                },
+                "minLower": 150071,
+                "tableEntries": 560,
+                "tag": "B22901Y71G1",
+                "namespace": "FM06.OddScale.B22901Y71G1",
+                "dataModule": "OddScaleDataB22901Y71G1",
+                "proofModule": "OddScaleProofB22901Y71G1",
+                "sourceChars": {
+                  "data": 162709,
+                  "proof": 14748
+                }
+              },
+              "root_count": 91,
+              "source_sha256": {
+                "data": "1c9d8d11f70ae053087eeceebd822d6a5bd3cc177baa551343db2137f4869d43",
+                "proof": "0cd0d40a70057c448a9c97431b970029d45355b0e9b54172b7b41697e65becd5"
+              },
+              "olean_sha256": {
+                "data": "e4d7735a6e9aecce815c1da0836b1b197099dc0fceef44088af0b1d7686f75af",
+                "proof": "bc9ecce6eacf581711b4baa3c72b39343cfe8e04311f44f7a72cdcffe3d3df0e"
+              },
+              "resources": {
+                "data": {
+                  "user_s": 27.76,
+                  "sys_s": 2.43,
+                  "max_rss_kib": 7981748,
+                  "wall": "0:23.73"
+                },
+                "proof": {
+                  "user_s": 32.19,
+                  "sys_s": 3.08,
+                  "max_rss_kib": 7617368,
+                  "wall": "0:33.90"
+                }
+              },
+              "shard_count": 45
+            },
+            {
+              "plan": {
+                "B": 22901,
+                "y": 71,
+                "k": 2,
+                "groups": 8,
+                "width": 64,
+                "lo": 5727,
+                "hi": 8589,
+                "conductors": 2863,
+                "pairs": 857,
+                "distinctAdmissible": 489,
+                "bases": 857,
+                "labels": 1046,
+                "rankHistogram": {
+                  "1": 684,
+                  "2": 157,
+                  "3": 16
+                },
+                "basisHistogram": {
+                  "1": 857
+                },
+                "minLower": 259075,
+                "tableEntries": 551,
+                "tag": "B22901Y71G2",
+                "namespace": "FM06.OddScale.B22901Y71G2",
+                "dataModule": "OddScaleDataB22901Y71G2",
+                "proofModule": "OddScaleProofB22901Y71G2",
+                "sourceChars": {
+                  "data": 165382,
+                  "proof": 14748
+                }
+              },
+              "root_count": 91,
+              "source_sha256": {
+                "data": "cf6570c494a7e7e505fb1075ad20e84763f577dfdf48d4189cf411d22a4d6ebe",
+                "proof": "17991ebdc0a1ad13cca9efa27ad6c96e55ad70ac111b54625e3c8dc76a9361d2"
+              },
+              "olean_sha256": {
+                "data": "89eafad37da8dfba8c7acb700c0b253e395bc413636e6ebc91c9d156336eae28",
+                "proof": "e9d63e7998f9afa01bf078772eef120ba681fbb8a032365872925c45911b8185"
+              },
+              "resources": {
+                "data": {
+                  "user_s": 27.76,
+                  "sys_s": 2.38,
+                  "max_rss_kib": 7999992,
+                  "wall": "0:23.57"
+                },
+                "proof": {
+                  "user_s": 33.92,
+                  "sys_s": 3.27,
+                  "max_rss_kib": 7609320,
+                  "wall": "0:35.82"
+                }
+              },
+              "shard_count": 45
+            },
+            {
+              "plan": {
+                "B": 22901,
+                "y": 71,
+                "k": 3,
+                "groups": 8,
+                "width": 64,
+                "lo": 8590,
+                "hi": 11451,
+                "conductors": 2862,
+                "pairs": 855,
+                "distinctAdmissible": 478,
+                "bases": 855,
+                "labels": 1041,
+                "rankHistogram": {
+                  "1": 689,
+                  "2": 146,
+                  "3": 20
+                },
+                "basisHistogram": {
+                  "1": 855
+                },
+                "minLower": 460199,
+                "tableEntries": 548,
+                "tag": "B22901Y71G3",
+                "namespace": "FM06.OddScale.B22901Y71G3",
+                "dataModule": "OddScaleDataB22901Y71G3",
+                "proofModule": "OddScaleProofB22901Y71G3",
+                "sourceChars": {
+                  "data": 168774,
+                  "proof": 15017
+                }
+              },
+              "root_count": 91,
+              "source_sha256": {
+                "data": "6f9b9fcb7272ea5631629b3221f692b99afbae09a95c1d13a4a0e499075d780a",
+                "proof": "c91923a21d9d127c93d4e7a474e51a6ef6e2f18a08e98f2f2181b1c5726f79d8"
+              },
+              "olean_sha256": {
+                "data": "388713420ac1240be7810c08e069c8f9f162e86057a4ff68c4604e81aa3cd8b6",
+                "proof": "0ff4cee5a5b00ab14a93d15f29c8224fed3ea00d0cfe2473e29bab0a0aa593c7"
+              },
+              "resources": {
+                "data": {
+                  "user_s": 16.65,
+                  "sys_s": 1.15,
+                  "max_rss_kib": 8002780,
+                  "wall": "0:13.60"
+                },
+                "proof": {
+                  "user_s": 25.09,
+                  "sys_s": 1.46,
+                  "max_rss_kib": 7622060,
+                  "wall": "0:25.73"
+                }
+              },
+              "shard_count": 45
+            },
+            {
+              "plan": {
+                "B": 22901,
+                "y": 71,
+                "k": 4,
+                "groups": 8,
+                "width": 64,
+                "lo": 11452,
+                "hi": 14313,
+                "conductors": 2862,
+                "pairs": 819,
+                "distinctAdmissible": 474,
+                "bases": 819,
+                "labels": 1016,
+                "rankHistogram": {
+                  "1": 640,
+                  "2": 161,
+                  "3": 18
+                },
+                "basisHistogram": {
+                  "1": 819
+                },
+                "minLower": 541769,
+                "tableEntries": 529,
+                "tag": "B22901Y71G4",
+                "namespace": "FM06.OddScale.B22901Y71G4",
+                "dataModule": "OddScaleDataB22901Y71G4",
+                "proofModule": "OddScaleProofB22901Y71G4",
+                "sourceChars": {
+                  "data": 169454,
+                  "proof": 15289
+                }
+              },
+              "root_count": 91,
+              "source_sha256": {
+                "data": "0c70b2842a98ae4ced7d7ec06bd723e9dd6bfa70536960d9bf379162a48dc034",
+                "proof": "eff38e44f5c728541bcc0145509b1a8f42bb0fb3fe353f890f5ba767591d6b7b"
+              },
+              "olean_sha256": {
+                "data": "2c00d3cfd712dc74ea2250a14048c1bfb922e980eb4ec2854c11414e64f017e0",
+                "proof": "7e14e64958f53a3ff18f5f6340f3353826b07e9c3d47a3064ca4a20a9f11972f"
+              },
+              "resources": {
+                "data": {
+                  "user_s": 20.29,
+                  "sys_s": 2.06,
+                  "max_rss_kib": 7989584,
+                  "wall": "0:17.52"
+                },
+                "proof": {
+                  "user_s": 29.18,
+                  "sys_s": 2.69,
+                  "max_rss_kib": 7606740,
+                  "wall": "0:30.89"
+                }
+              },
+              "shard_count": 45
+            },
+            {
+              "plan": {
+                "B": 22901,
+                "y": 71,
+                "k": 5,
+                "groups": 8,
+                "width": 64,
+                "lo": 14314,
+                "hi": 17176,
+                "conductors": 2863,
+                "pairs": 842,
+                "distinctAdmissible": 465,
+                "bases": 842,
+                "labels": 1034,
+                "rankHistogram": {
+                  "1": 672,
+                  "2": 149,
+                  "3": 20,
+                  "4": 1
+                },
+                "basisHistogram": {
+                  "1": 842
+                },
+                "minLower": 594131,
+                "tableEntries": 531,
+                "tag": "B22901Y71G5",
+                "namespace": "FM06.OddScale.B22901Y71G5",
+                "dataModule": "OddScaleDataB22901Y71G5",
+                "proofModule": "OddScaleProofB22901Y71G5",
+                "sourceChars": {
+                  "data": 172192,
+                  "proof": 15289
+                }
+              },
+              "root_count": 91,
+              "source_sha256": {
+                "data": "8f73515fed13739bf4adbff60b652783ac384f015b175aef3f1369582396d531",
+                "proof": "626235b9bc02b135d329f8db483722f183cf6a605040c8ed67c4fcab0e4cccd3"
+              },
+              "olean_sha256": {
+                "data": "d987c237b2be86ebd4aa2c580c9b97fdf641216d9a26c095059828307fbb40ed",
+                "proof": "580d6068eeac7018164ea4dfac5b3cd3562dc04c9874497c9435a58af5f007ad"
+              },
+              "resources": {
+                "data": {
+                  "user_s": 24.68,
+                  "sys_s": 2.13,
+                  "max_rss_kib": 8001508,
+                  "wall": "0:20.78"
+                },
+                "proof": {
+                  "user_s": 29.97,
+                  "sys_s": 2.85,
+                  "max_rss_kib": 7613112,
+                  "wall": "0:31.61"
+                }
+              },
+              "shard_count": 45
+            },
+            {
+              "plan": {
+                "B": 22901,
+                "y": 71,
+                "k": 6,
+                "groups": 8,
+                "width": 64,
+                "lo": 17177,
+                "hi": 20038,
+                "conductors": 2862,
+                "pairs": 831,
+                "distinctAdmissible": 450,
+                "bases": 831,
+                "labels": 1017,
+                "rankHistogram": {
+                  "1": 666,
+                  "2": 144,
+                  "3": 21
+                },
+                "basisHistogram": {
+                  "1": 831
+                },
+                "minLower": 859527,
+                "tableEntries": 514,
+                "tag": "B22901Y71G6",
+                "namespace": "FM06.OddScale.B22901Y71G6",
+                "dataModule": "OddScaleDataB22901Y71G6",
+                "proofModule": "OddScaleProofB22901Y71G6",
+                "sourceChars": {
+                  "data": 171005,
+                  "proof": 15289
+                }
+              },
+              "root_count": 91,
+              "source_sha256": {
+                "data": "9cf97cc888d84987cef225c65dc17c8db3c82366d240dfb0e800c684db2cdbc1",
+                "proof": "53c1eb5b88380ab45b71b07914e8ab428fb9996315e6ed834e694bec7906f9d2"
+              },
+              "olean_sha256": {
+                "data": "f37d45c6509141b8452c3aadd68e86ca04b52f2340371001de94cbe3d94bbc44",
+                "proof": "1098916040ec3c3ab1de4eaba6e698a69770698696e1992e2845387a34e6d9ad"
+              },
+              "resources": {
+                "data": {
+                  "user_s": 24.64,
+                  "sys_s": 1.95,
+                  "max_rss_kib": 8002820,
+                  "wall": "0:20.62"
+                },
+                "proof": {
+                  "user_s": 31.64,
+                  "sys_s": 2.83,
+                  "max_rss_kib": 7648308,
+                  "wall": "0:33.26"
+                }
+              },
+              "shard_count": 45
+            },
+            {
+              "plan": {
+                "B": 22901,
+                "y": 71,
+                "k": 7,
+                "groups": 8,
+                "width": 64,
+                "lo": 20039,
+                "hi": 22901,
+                "conductors": 2863,
+                "pairs": 823,
+                "distinctAdmissible": 460,
+                "bases": 823,
+                "labels": 1019,
+                "rankHistogram": {
+                  "1": 651,
+                  "2": 148,
+                  "3": 24
+                },
+                "basisHistogram": {
+                  "1": 823
+                },
+                "minLower": 917577,
+                "tableEntries": 531,
+                "tag": "B22901Y71G7",
+                "namespace": "FM06.OddScale.B22901Y71G7",
+                "dataModule": "OddScaleDataB22901Y71G7",
+                "proofModule": "OddScaleProofB22901Y71G7",
+                "sourceChars": {
+                  "data": 171997,
+                  "proof": 15289
+                }
+              },
+              "root_count": 91,
+              "source_sha256": {
+                "data": "4125fb20aa8a4bd311c7bb0fbc6154760156c76c481e42d0539d45706ff84bc1",
+                "proof": "dc30ab02304633bfebebb5ff56ab4b47234972426b5c1a514e08c2f23a4de16e"
+              },
+              "olean_sha256": {
+                "data": "514742db5fde959058ded21ea3f8b8b05f82043f5c91f930e3f2d5781bcb2f1d",
+                "proof": "b3e631704bc56e9d49a0c8ae9261ec43cf1bdcc6ff7f9397b0b3f53dfbca328d"
+              },
+              "resources": {
+                "data": {
+                  "user_s": 17.21,
+                  "sys_s": 1.13,
+                  "max_rss_kib": 8008232,
+                  "wall": "0:13.92"
+                },
+                "proof": {
+                  "user_s": 27.42,
+                  "sys_s": 1.33,
+                  "max_rss_kib": 7642348,
+                  "wall": "0:27.91"
+                }
+              },
+              "shard_count": 45
+            }
+          ],
+          "part_root_count": 735,
+          "scope": "Complete concrete odd-order conductor exclusion at fixed B,y"
+        }
+      }
+    ],
+    "scope": "Seven actual unconditional finite-band generationFails exclusion theorems through 22901. No claim about band8, analytic log bounds or independent replay."
+  },
+  "resources": [
+    "\tUser time (seconds): 3.07",
+    "\tSystem time (seconds): 2.36",
+    "\tElapsed (wall clock) time (h:mm:ss or m:ss): 0:05.33",
+    "\tMaximum resident set size (kbytes): 7438652",
+    "\tExit status: 0"
+  ],
+  "artifact": {
+    "id": 16366556448,
+    "workflow_reported_zip_sha256": "38b2df966194c13f11cfa158e8808488535a7b9cbfe5c3cc3551604afd529dc1",
+    "url": "https://github.com/nousentllc/riemann-hypothesis/actions/runs/48469592132/artifacts/16366556448"
+  },
+  "independent_replay": false
+}
