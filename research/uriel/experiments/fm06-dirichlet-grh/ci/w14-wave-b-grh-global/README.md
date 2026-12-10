@@ -50,14 +50,16 @@ After the fresh bridge preflight:
 
 The study does not rerun the older full-global workflow, the 100-batch import probe, the producer proofs, the aggregate, the finite adapter, or the eight tail roots. Its concurrency group is unique: `fm06-wave-b-grh-global-${{ github.ref }}`.
 
-## Resource bounds and retained outputs
+## Instrumented retry and retained outputs
 
-The earlier full100 import/aggregate operations measured roughly 11.4 GiB maximum RSS and seven-to-nine-minute heavy compiles after recovery. Those are precedents, not a guarantee for the added LLS closure. The new protocol retains the existing 128 GiB sparse compressed btrfs image, 24 GiB additional swap, 48 GiB free-disk check, 3,600-second heavy compiler limit, and 120-minute job limit. Each fresh adapter has a 600-second limit. The observed recovery precedent was about fourteen minutes.
+The unchanged theorem source now runs under the [instrumented retry protocol](RETRY-PROTOCOL.md): verified cgroup boundaries, a twenty-minute compiler budget, five-second resource observations, and early plus intermediate artifact uploads. The original failed run's cause remains undetermined beyond hosted-runner communication loss. The new boundaries are engineering safeguards, not a diagnosis.
 
-The artifact preserves the new Lean source/object, fresh bridge sources/objects and receipts, compiler and resource logs, exact accepted-input receipts, the accepted analytic ZIP, source/graph isolation inventories, and the final checksum manifest. It does not redundantly upload the extracted analytic closure; the exact retained ZIP reconstructs those bytes. The accepted cleanup helper preserves backing files if safe resource release cannot be confirmed.
+The job limit is 90 minutes. MemoryHigh is 12 GiB, MemoryMax 13 GiB, MemorySwapMax 4 GiB, and Lean uses two workers with a 200% CPU quota. The existing 128 GiB sparse compressed Btrfs image, 24 GiB swap backing, and safe cleanup helper remain. GNU time still measures the real compiler from inside the service. All seven individual root audits remain mandatory.
+
+The final artifact preserves the new Lean source/object if produced, fresh bridge sources/objects and receipts, compiler/resource logs, exact accepted-input receipts, the accepted analytic ZIP, source/graph inventories, the resource-control receipts and final checksum manifest. Earlier checkpoint artifacts preserve the compatibility and producer-recovery evidence before the expensive import. Intermediate telemetry artifacts survive independently of a later final upload.
 
 ## Controls and current local status
 
 Nineteen join controls and six inherited recovery controls pass in normal and optimized Python. They cover pending/mismatched analytic pins, forbidden shared-module dependencies, altered proof inputs, unwanted declarations, omitted readbacks, extra analytic parameters, and unsuccessful compiler resource records. Workflow YAML and embedded shell blocks are checked separately before staging.
 
-These controls are not theorem acceptance. Local Lean compilation is not available in this workspace. Only the hosted compilation and exact terminal audit can accept this study.
+The retry adds eight local resource controls and three small hosted service controls before producer recovery. These controls are not theorem acceptance. Local Lean compilation is not available in this workspace. Only the hosted compilation and exact terminal audit can accept this study.

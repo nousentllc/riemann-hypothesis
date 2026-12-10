@@ -1,0 +1,150 @@
+name: FM-06 W09 negative shift families and real Perron
+on:
+  push:
+    branches: [experiments/fm06-w07-formal-closure]
+    paths:
+      - '.github/workflows/fm06-w09-negative-shift-families.yml'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/ci/w09-negative-shift-families/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: fm06-w09-negative-shift-families-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  estimates:
+    if: github.repository == 'nousentllc/riemann-hypothesis' && github.ref_name == 'experiments/fm06-w07-formal-closure'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      LEAN_ABORT_ON_PANIC: '1'
+      PYTHONUNBUFFERED: '1'
+      MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w09-negative-shift-families/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 66e596421b8014ecbec10ab7ef3fe4249d018b1f
+          path: recovery-control
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-grh-global/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 8f5dd5fa3c2b69c8ffb8a5b6f67db03128cde1f3
+          path: accepted-report
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/reports/technical/Wave-B-2026-12-10/full100/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 107a1194d4f48458a66340935fb889d03b13ab09
+          path: checkpoint
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen
+          persist-credentials: false
+      - name: Recover the exact accepted analytic objects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          study="$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w09-negative-shift-families"
+          recovery="$GITHUB_WORKSPACE/recovery-control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-grh-global"
+          out="$RUNNER_TEMP/w09-negative-shift-families"
+          accepted="$RUNNER_TEMP/negative-shift-inputs"
+          mkdir -p "$out"
+          cp "$study/"*.lean "$study/"*.py "$study/protocol.json" "$study/README.md" "$out/"
+          full="$GITHUB_WORKSPACE/accepted-report/research/uriel/experiments/fm06-dirichlet-grh/reports/technical/Wave-B-2026-12-10/full100/fm06-wave-b-full100-48514539474-1.zip"
+          python3 "$recovery/recover_accepted.py" restore --full-archive "$full" --out "$accepted" 2>&1 | tee "$out/input-recovery.log"
+          python3 "$recovery/recover_analytic.py" restore --pin "$recovery/analytic-input.json" --accepted "$accepted" 2>&1 | tee "$out/analytic-recovery.log"
+          cp "$accepted/"{analytic-recovery.json,analytic.metadata.json} "$out/"
+          cp "$recovery/analytic-input.json" "$out/"
+          python3 "$out/test_audit.py" "$accepted/analytic/audit.py" | tee "$out/audit-controls.json"
+          python3 -O "$out/test_audit.py" "$accepted/analytic/audit.py" | tee "$out/audit-controls-optimized.json"
+          # The full100 result is used only by the existing receipt recovery helper.
+          # Its objects and the producer closure are not exposed to this Lean build.
+      - name: Prepare the pinned mathematical environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/w09-negative-shift-families"
+          python3 checkpoint/research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen/verify.py --materialize w04-w06 --output "$RUNNER_TEMP/w04" 2>&1 | tee "$out/materialize.log"
+          (cd "$RUNNER_TEMP/w04" && sha256sum -c SHA256SUMS) > "$out/checkpoint-hashes.log"
+          cd "$RUNNER_TEMP"
+          curl --retry 4 -fsSL https://github.com/leanprover/elan/releases/download/v4.2.2/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo '40ec208731c4696ac80982ca29e7ad4c2c7c4fe410964d0131c581dd3240de79  elan.tar.gz' | sha256sum -c
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd "$RUNNER_TEMP/w04/lean"
+          lean --version | tee "$out/lean-version.log"
+          lake update 2>&1 | tee "$out/lake-update.log"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 56a005855ea17e0b0958f73ec801ae140b0a1679
+          cp lake-manifest.json "$out/"
+          cmp lake-manifest.json "$RUNNER_TEMP/negative-shift-inputs/analytic/lake-manifest.json"
+          cmp "$out/lean-version.log" "$RUNNER_TEMP/negative-shift-inputs/analytic/lean-version.log"
+          lake exe cache get 2>&1 | tee "$out/cache.log"
+          python3 - "$out" <<'PYMETA'
+          import hashlib,json,subprocess,sys
+          from pathlib import Path
+          out=Path(sys.argv[1]);prefix=Path(subprocess.check_output(['lake','env','lean','--print-prefix'],text=True).strip())
+          manifest=json.loads(Path('lake-manifest.json').read_text());revisions={}
+          for pkg in manifest['packages']:
+              actual=subprocess.check_output(['git','-C',str(Path('.lake/packages')/pkg['name']),'rev-parse','HEAD'],text=True).strip()
+              if actual!=pkg['rev']: raise ValueError('package revision mismatch: '+pkg['name'])
+              revisions[pkg['name']]=actual
+          exe=prefix/'bin/lean'
+          data={'lean_binary_sha256':hashlib.file_digest(exe.open('rb'),'sha256').hexdigest(),'lean_binary_bytes':exe.stat().st_size,'package_revisions':revisions,'scope':'Fresh compiler binary identity and exact dependency revision check; cache-object identities are recorded separately by the optional environment bundle.'}
+          (out/'environment-identity.json').write_text(json.dumps(data,indent=2)+'\n')
+          PYMETA
+          touch "$out/environment-ready"
+      - name: Compile and audit the exact continuation roots
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/w09-negative-shift-families"
+          accepted="$RUNNER_TEMP/negative-shift-inputs"
+          cd "$RUNNER_TEMP/w04/lean"
+          export LEAN_PATH="$out:$accepted/analytic-upstream:$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"
+          lake env printenv LEAN_PATH > "$out/lean-path.txt"
+          python3 "$out/compile_study.py" "$out"
+          python3 "$out/audit.py" "$out" "$accepted" | tee "$out/verdict.json"
+      - name: Preserve portable public runtime for local proof development
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/w09-negative-shift-families"
+          test -f "$out/environment-ready"
+          python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1]))["export_portable_environment"] else 3)' "$out/protocol.json"
+          cd "$RUNNER_TEMP/w04/lean"
+          python3 "$out/bundle_environment.py" "$PWD" "$RUNNER_TEMP/w09-portable-environment" 2>&1 | tee "$out/environment-bundle.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-w09-portable-environment-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w09-portable-environment
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: warn
+      - name: Hash retained evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/w09-negative-shift-families"
+          mkdir -p "$out"
+          cd "$out"
+          find . -type f ! -path ./SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-w09-negative-shift-families-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w09-negative-shift-families
+          retention-days: 90

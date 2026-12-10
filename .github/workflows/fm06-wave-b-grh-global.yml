@@ -1,4 +1,4 @@
-name: FM-06 actual finite tail and precise GRH global composition
+name: FM-06 instrumented finite tail and precise GRH composition
 on:
   push:
     branches: [experiments/fm06-w07-formal-closure]
@@ -7,7 +7,7 @@ on:
       - 'research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-grh-global/**'
   workflow_dispatch:
 concurrency:
-  group: fm06-wave-b-grh-global-${{ github.ref }}
+  group: fm06-wave-b-grh-global-instrumented-${{ github.ref }}
   cancel-in-progress: false
 permissions:
   contents: read
@@ -19,7 +19,7 @@ jobs:
   compose:
     if: github.repository == 'nousentllc/riemann-hypothesis' && github.ref_name == 'experiments/fm06-w07-formal-closure' && github.event.repository.private == false
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 90
     env:
       LEAN_ABORT_ON_PANIC: '1'
       MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
@@ -66,7 +66,7 @@ jobs:
           study="$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-grh-global"
           out="$RUNNER_TEMP/w14-wave-b-grh-global"
           mkdir -p "$out"
-          cp "$study/"{W14WaveBGRHGlobal.lean,recover_accepted.py,recover_analytic.py,audit_join.py,test_recovery.py,test_join.py,graph-fixture.json,analytic-input.json,README.md} "$out/"
+          cp "$study/"{W14WaveBGRHGlobal.lean,recover_accepted.py,recover_analytic.py,audit_join.py,test_recovery.py,test_join.py,graph-fixture.json,analytic-input.json,README.md,resource_guard.py,guarded_worker.py,test_resource_guard.py,live_resource_controls.py,make_checkpoint.py,RETRY-PROTOCOL.md} "$out/"
           python3 "$study/test_recovery.py" 2>&1 | tee "$out/recovery-controls.log"
           python3 -O "$study/test_recovery.py" 2>&1 | tee "$out/recovery-controls-optimized.log"
           full="$GITHUB_WORKSPACE/accepted-report/research/uriel/experiments/fm06-dirichlet-grh/reports/technical/Wave-B-2026-12-10/full100/fm06-wave-b-full100-48514539474-1.zip"
@@ -75,6 +75,17 @@ jobs:
           python3 "$study/test_join.py" 2>&1 | tee "$out/join-controls.log"
           python3 -O "$study/test_join.py" 2>&1 | tee "$out/join-controls-optimized.log"
           python3 "$study/recover_analytic.py" restore --pin "$study/analytic-input.json" --accepted "$RUNNER_TEMP/wave-b-grh-global-inputs" 2>&1 | tee "$out/analytic-recovery.log"
+      - name: Validate isolated resource controls before heavy recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          study="$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-grh-global"
+          out="$RUNNER_TEMP/w14-wave-b-grh-global"
+          systemd-run --version > "$out/systemd-version.log"
+          cat /proc/cgroups > "$out/cgroup-controllers.log"
+          python3 "$study/test_resource_guard.py" 2>&1 | tee "$out/resource-controls-local.log"
+          python3 -O "$study/test_resource_guard.py" 2>&1 | tee "$out/resource-controls-optimized.log"
+          python3 "$study/live_resource_controls.py" "$out/resource-controls" --prefix "${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" 2>&1 | tee "$out/resource-controls-live.log"
       - name: Prepare pinned foundation and restore G3 common objects
         env:
           GH_TOKEN: ${{ github.token }}
@@ -124,6 +135,17 @@ jobs:
             /usr/bin/time -v -o "$out/$module-resource.log" timeout 600 lake env lean -o "$bridge/$module.olean" "$module.lean" 2>&1 | tee -a "$out/bridge-kernel.log"
           done
           python3 "$study/audit_join.py" bridge "$out" "$accepted" | tee "$out/bridge-verdict.json"
+      - name: Preserve compatibility checkpoint before producer recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          study="$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-grh-global"
+          python3 "$study/make_checkpoint.py" "$RUNNER_TEMP/w14-wave-b-grh-global" "$RUNNER_TEMP/wave-b-grh-global-inputs" preflight
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fm06-grh-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w14-wave-b-grh-global/checkpoints/preflight
+          retention-days: 90
       - name: Recover accepted producer closure once
         env:
           GH_TOKEN: ${{ github.token }}
@@ -163,7 +185,19 @@ jobs:
           /usr/bin/time -v -o "$out/producer-recovery-resource.log" python3 "$control/w14d10-streamed-assembly/recover.py" "$out/producer-recovery" "$imports" "$common" 100 2>&1 | tee "$out/producer-recovery.log"
           study="$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-grh-global"
           python3 "$study/recover_accepted.py" production --accepted "$RUNNER_TEMP/wave-b-grh-global-inputs" --receipt "$out/producer-recovery/recovery-receipt.json" --imports "$imports" 2>&1 | tee "$out/production-match.log"
-      - name: Compile actual finite tail and precise GRH composition in one environment
+      - name: Preserve producer identity checkpoint before heavy import
+        shell: bash
+        run: |
+          set -euo pipefail
+          study="$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-grh-global"
+          python3 "$study/make_checkpoint.py" "$RUNNER_TEMP/w14-wave-b-grh-global" "$RUNNER_TEMP/wave-b-grh-global-inputs" precompile
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fm06-grh-precompile-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w14-wave-b-grh-global/checkpoints/precompile
+          retention-days: 90
+      - name: Start exact global compiler in verified resource boundary
+        id: bounded_compile
         shell: bash
         run: |
           set -euo pipefail
@@ -172,9 +206,101 @@ jobs:
           accepted="$RUNNER_TEMP/wave-b-grh-global-inputs"
           cd "$RUNNER_TEMP/w04/lean"
           export LEAN_PATH="$out/fresh-bridge:$accepted/full100:$accepted/tail:$accepted/analytic-upstream:$RUNNER_TEMP/wave-b-grh-global-g3/imports:$RUNNER_TEMP/w14d10-imports:$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"
+          lake env printenv LEAN_PATH > "$out/global-lean-path.txt"
           cp "$study/W14WaveBGRHGlobal.lean" .
-          /usr/bin/time -v -o "$out/W14WaveBGRHGlobal-resource.log" timeout 3600 lake env lean -o W14WaveBGRHGlobal.olean W14WaveBGRHGlobal.lean 2>&1 | tee "$out/kernel.log"
-          cp W14WaveBGRHGlobal.olean "$out/"
+          python3 "$study/resource_guard.py" start --out "$out/telemetry" \
+            --unit "fm06-grh-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.service" --cwd "$PWD" \
+            --kernel-log "$out/kernel.log" --resource-log "$out/W14WaveBGRHGlobal-resource.log" -- \
+            /usr/bin/time -v -o "$out/W14WaveBGRHGlobal-resource.log" \
+            /usr/bin/timeout -k 15 1200 "$(command -v lake)" env lean -j 2 \
+            -o W14WaveBGRHGlobal.olean W14WaveBGRHGlobal.lean
+      - name: Observe bounded compiler window 1
+        if: ${{ !cancelled() && steps.bounded_compile.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          study="$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-grh-global"
+          python3 "$study/resource_guard.py" observe --out "$RUNNER_TEMP/w14-wave-b-grh-global/telemetry" --seconds 200
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() && steps.bounded_compile.outcome == 'success' }}
+        with:
+          name: fm06-grh-telemetry-1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w14-wave-b-grh-global/telemetry
+          retention-days: 90
+      - name: Observe bounded compiler window 2
+        if: ${{ !cancelled() && steps.bounded_compile.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          study="$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-grh-global"
+          python3 "$study/resource_guard.py" observe --out "$RUNNER_TEMP/w14-wave-b-grh-global/telemetry" --seconds 200
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() && steps.bounded_compile.outcome == 'success' }}
+        with:
+          name: fm06-grh-telemetry-2-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w14-wave-b-grh-global/telemetry
+          retention-days: 90
+      - name: Observe bounded compiler window 3
+        if: ${{ !cancelled() && steps.bounded_compile.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          study="$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-grh-global"
+          python3 "$study/resource_guard.py" observe --out "$RUNNER_TEMP/w14-wave-b-grh-global/telemetry" --seconds 200
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() && steps.bounded_compile.outcome == 'success' }}
+        with:
+          name: fm06-grh-telemetry-3-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w14-wave-b-grh-global/telemetry
+          retention-days: 90
+      - name: Observe bounded compiler window 4
+        if: ${{ !cancelled() && steps.bounded_compile.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          study="$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-grh-global"
+          python3 "$study/resource_guard.py" observe --out "$RUNNER_TEMP/w14-wave-b-grh-global/telemetry" --seconds 200
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() && steps.bounded_compile.outcome == 'success' }}
+        with:
+          name: fm06-grh-telemetry-4-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w14-wave-b-grh-global/telemetry
+          retention-days: 90
+      - name: Observe bounded compiler window 5
+        if: ${{ !cancelled() && steps.bounded_compile.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          study="$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-grh-global"
+          python3 "$study/resource_guard.py" observe --out "$RUNNER_TEMP/w14-wave-b-grh-global/telemetry" --seconds 200
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() && steps.bounded_compile.outcome == 'success' }}
+        with:
+          name: fm06-grh-telemetry-5-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w14-wave-b-grh-global/telemetry
+          retention-days: 90
+      - name: Observe bounded compiler window 6
+        if: ${{ !cancelled() && steps.bounded_compile.outcome == 'success' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          study="$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-grh-global"
+          python3 "$study/resource_guard.py" observe --out "$RUNNER_TEMP/w14-wave-b-grh-global/telemetry" --seconds 200
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() && steps.bounded_compile.outcome == 'success' }}
+        with:
+          name: fm06-grh-telemetry-6-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w14-wave-b-grh-global/telemetry
+          retention-days: 90
+      - name: Require terminal process success and unchanged seven-target audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          study="$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-grh-global"
+          out="$RUNNER_TEMP/w14-wave-b-grh-global"
+          accepted="$RUNNER_TEMP/wave-b-grh-global-inputs"
+          python3 "$study/resource_guard.py" finish --out "$out/telemetry" | tee "$out/process-verdict.log"
+          cp "$RUNNER_TEMP/w04/lean/W14WaveBGRHGlobal.olean" "$out/"
           python3 "$study/audit_join.py" global "$out" "$accepted" | tee "$out/verdict.json"
           echo 'Actual finite, tail, and fresh precise GRH-to-LLS proofs composed; MiddlePremises and DirichletLNonvanishingRightOfHalf remain explicit.' >> "$GITHUB_STEP_SUMMARY"
       - name: Preserve resources and exact input receipts
@@ -203,6 +329,8 @@ jobs:
         run: |
           set -euo pipefail
           cd "$GITHUB_WORKSPACE"
+          study="$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-grh-global"
+          python3 "$study/resource_guard.py" cleanup --out "$RUNNER_TEMP/w14-wave-b-grh-global/telemetry"
           cleanup="$GITHUB_WORKSPACE/cleanup-control/research/uriel/experiments/fm06-dirichlet-grh/ci/wave-b-cleanup/cleanup_resources.py"
           sudo python3 "$cleanup" --resource-root "$RUNNER_TEMP" --receipt "$RUNNER_TEMP/w14-wave-b-grh-global/cleanup-receipt.json"
       - name: Hash final receipt

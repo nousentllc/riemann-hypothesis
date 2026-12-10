@@ -1,0 +1,99 @@
+{
+  "status": "PASS",
+  "scope": "local engineering/source-identity controls only; no hosted cgroup or Lean acceptance",
+  "source_checkpoint": "0854b7ccf9a9111b6943f57d755621e715acddcb",
+  "unchanged_files": [
+    {
+      "file": "W14WaveBGRHGlobal.lean",
+      "sha256": "82b1f50b74b0a27b43dbe68834081182a3949c08a108d422f32d775f98dae54e",
+      "bytes": 2178
+    },
+    {
+      "file": "audit_join.py",
+      "sha256": "8e142b177b0fe728cb891e532b8841405413b730f4527ad402aff5aa98123f74",
+      "bytes": 6984
+    },
+    {
+      "file": "recover_accepted.py",
+      "sha256": "7ad4b9d8065b1175c0eb20ea173cff05962f8aa614df5b37dfe90e934c64f2e7",
+      "bytes": 12390
+    },
+    {
+      "file": "recover_analytic.py",
+      "sha256": "66deb651c5c239a48097bd4adf86f261a40b38bbca0a00d2c91ebd31d96b8bea",
+      "bytes": 12669
+    },
+    {
+      "file": "analytic-input.json",
+      "sha256": "f8a92d6b132d17ff7abaa55785abf90bcfad71124f1d5977fe43d59b509ee114",
+      "bytes": 612
+    },
+    {
+      "file": "graph-fixture.json",
+      "sha256": "5944c042508db0ebc26da908b35f32f0cca742ceb8153a1cf00249eea1c6ea47",
+      "bytes": 17675
+    },
+    {
+      "file": "test_join.py",
+      "sha256": "34a1a9219d640e4de65008f7c8b4dea345e65e099834c0702311dfb781d6e3cb",
+      "bytes": 4902
+    },
+    {
+      "file": "test_recovery.py",
+      "sha256": "18705b0391c1375764d1cff6a9f3cfa955cdc0c0efd4b247b5d85e37332bfa7b",
+      "bytes": 2059
+    },
+    {
+      "file": "initial-shared-comparison.json",
+      "sha256": "306ab5bc1c74bd4f188ce59a6fc7b47913dd63569613e1d778cc233385f53c28",
+      "bytes": 1548
+    },
+    {
+      "file": "local-upstream-isolation.json",
+      "sha256": "f62554b6d91ee0a7369afbe47b76b0ebe7c9ce4f3a59ec9e0c10ba1f5d814125",
+      "bytes": 338
+    }
+  ],
+  "shell_blocks_checked": 18,
+  "workflow_steps": 32,
+  "controls": [
+    {
+      "test": "test_resource_guard.py",
+      "optimized": false,
+      "exit": 0,
+      "log": "test_resource_guard.log"
+    },
+    {
+      "test": "test_resource_guard.py",
+      "optimized": true,
+      "exit": 0,
+      "log": "test_resource_guard-optimized.log"
+    },
+    {
+      "test": "test_join.py",
+      "optimized": false,
+      "exit": 0,
+      "log": "test_join.log"
+    },
+    {
+      "test": "test_join.py",
+      "optimized": true,
+      "exit": 0,
+      "log": "test_join-optimized.log"
+    },
+    {
+      "test": "test_recovery.py",
+      "optimized": false,
+      "exit": 0,
+      "log": "test_recovery.log"
+    },
+    {
+      "test": "test_recovery.py",
+      "optimized": true,
+      "exit": 0,
+      "log": "test_recovery-optimized.log"
+    }
+  ],
+  "hosted_live_controls": "NOT_YET_RUN",
+  "hosted_lean": "NOT_YET_RUN"
+}
