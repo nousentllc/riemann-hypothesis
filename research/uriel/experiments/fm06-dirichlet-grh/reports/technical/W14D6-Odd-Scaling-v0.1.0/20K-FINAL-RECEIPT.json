@@ -1,0 +1,541 @@
+{
+  "schema": "fm06-lean-gate-receipt-v1",
+  "status": "PASS",
+  "level": "K",
+  "source_commit": "786b5d7f960311b9d7aacf2b33bd8f40ebda568f",
+  "workflow_run": 48469251877,
+  "job_id": 148890797662,
+  "artifact_id": 16363744683,
+  "artifact_zip_sha256": "b82040c26dec419034461f7903a6b25b633d0c66990efacd223abf255b29a15d",
+  "toolchain": "Lean 4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "independent_replay": false,
+  "roots": {
+    "FM06.OddScale.B20000Y167.completeOdd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "source_sha256": "52887407915e754fd77972ce2803eaa0e556a5ef3223f5d712cd430aee1d2283",
+  "B": 20000,
+  "y": 167,
+  "groups": 8,
+  "width": 64,
+  "records": [
+    {
+      "plan": {
+        "B": 20000,
+        "y": 167,
+        "k": 0,
+        "groups": 8,
+        "width": 64,
+        "lo": 3,
+        "hi": 2501,
+        "conductors": 2499,
+        "pairs": 800,
+        "distinctAdmissible": 502,
+        "bases": 839,
+        "labels": 975,
+        "rankHistogram": {
+          "1": 673,
+          "2": 121,
+          "3": 6
+        },
+        "basisHistogram": {
+          "1": 761,
+          "2": 39
+        },
+        "minLower": 20207,
+        "tableEntries": 545,
+        "tag": "B20000Y167G0",
+        "namespace": "FM06.OddScale.B20000Y167G0",
+        "dataModule": "OddScaleDataB20000Y167G0",
+        "proofModule": "OddScaleProofB20000Y167G0",
+        "sourceChars": {
+          "data": 142345,
+          "proof": 14382
+        }
+      },
+      "root_count": 88,
+      "source_sha256": {
+        "data": "81abcf4fb37952552af94acf3475d84e4f09a5d12abf0282207703f8172e855b",
+        "proof": "4a53e069bf7249a5ceca371fd8b8ac672b2c4c62c8224f52d502a1c0b20441cb"
+      },
+      "olean_sha256": {
+        "data": "bc72eb344faac7b18ef73c663815e19bd14c4c701cfda25b4333401ea87e5911",
+        "proof": "a876394a5fa3381b344f864c719e5295698f76a01de342690e0284bc6cb80151"
+      },
+      "resources": {
+        "data": {
+          "user_s": 18.86,
+          "sys_s": 2.03,
+          "max_rss_kib": 7875736,
+          "wall": "0:16.48"
+        },
+        "proof": {
+          "user_s": 20.49,
+          "sys_s": 2.64,
+          "max_rss_kib": 7616704,
+          "wall": "0:22.14"
+        }
+      },
+      "shard_count": 40
+    },
+    {
+      "plan": {
+        "B": 20000,
+        "y": 167,
+        "k": 1,
+        "groups": 8,
+        "width": 64,
+        "lo": 2502,
+        "hi": 5001,
+        "conductors": 2500,
+        "pairs": 762,
+        "distinctAdmissible": 445,
+        "bases": 762,
+        "labels": 914,
+        "rankHistogram": {
+          "1": 622,
+          "2": 128,
+          "3": 12
+        },
+        "basisHistogram": {
+          "1": 762
+        },
+        "minLower": 386281,
+        "tableEntries": 497,
+        "tag": "B20000Y167G1",
+        "namespace": "FM06.OddScale.B20000Y167G1",
+        "dataModule": "OddScaleDataB20000Y167G1",
+        "proofModule": "OddScaleProofB20000Y167G1",
+        "sourceChars": {
+          "data": 144577,
+          "proof": 13218
+        }
+      },
+      "root_count": 81,
+      "source_sha256": {
+        "data": "cd5421d005454e71dd3e0531aba683e2a564236d3ec0473041215876a7469e32",
+        "proof": "f70d721513a8c974e09e1bdf37b4148572ae9fd09bcbd3eefa97424a06cefdf8"
+      },
+      "olean_sha256": {
+        "data": "6ae542428a6fed9f978a69fbf4e485a7186f0a82bd0994368e6bae2c6b43ca1d",
+        "proof": "8d2be67e37e0955a6089b16365543cec1aae9bc773685e8a6ad29a250b98485a"
+      },
+      "resources": {
+        "data": {
+          "user_s": 17.23,
+          "sys_s": 2,
+          "max_rss_kib": 7886696,
+          "wall": "0:15.17"
+        },
+        "proof": {
+          "user_s": 21.3,
+          "sys_s": 2.49,
+          "max_rss_kib": 7593708,
+          "wall": "0:22.94"
+        }
+      },
+      "shard_count": 40
+    },
+    {
+      "plan": {
+        "B": 20000,
+        "y": 167,
+        "k": 2,
+        "groups": 8,
+        "width": 64,
+        "lo": 5002,
+        "hi": 7501,
+        "conductors": 2500,
+        "pairs": 754,
+        "distinctAdmissible": 429,
+        "bases": 754,
+        "labels": 915,
+        "rankHistogram": {
+          "1": 606,
+          "2": 135,
+          "3": 13
+        },
+        "basisHistogram": {
+          "1": 754
+        },
+        "minLower": 704591,
+        "tableEntries": 480,
+        "tag": "B20000Y167G2",
+        "namespace": "FM06.OddScale.B20000Y167G2",
+        "dataModule": "OddScaleDataB20000Y167G2",
+        "proofModule": "OddScaleProofB20000Y167G2",
+        "sourceChars": {
+          "data": 145896,
+          "proof": 13218
+        }
+      },
+      "root_count": 81,
+      "source_sha256": {
+        "data": "f7d3a3ea71c0cf82459150bb2d5f14301fae500ff703285941645db40969e1e3",
+        "proof": "6078bcd18b158ed61da7c62b134741fcb5ed8323488ae9968afdaa147d50e5f0"
+      },
+      "olean_sha256": {
+        "data": "5aa899d39fd033b91d0c4b39bd63b1c0d75bf73130cbe6a2b248ba2e7e7f080a",
+        "proof": "addf62ec526df9114672a42c65b3c5036706ffb3bb814cd0ae99161395baa9ae"
+      },
+      "resources": {
+        "data": {
+          "user_s": 14.34,
+          "sys_s": 1.13,
+          "max_rss_kib": 7901708,
+          "wall": "0:11.85"
+        },
+        "proof": {
+          "user_s": 18.81,
+          "sys_s": 1.35,
+          "max_rss_kib": 7612756,
+          "wall": "0:19.43"
+        }
+      },
+      "shard_count": 40
+    },
+    {
+      "plan": {
+        "B": 20000,
+        "y": 167,
+        "k": 3,
+        "groups": 8,
+        "width": 64,
+        "lo": 7502,
+        "hi": 10001,
+        "conductors": 2500,
+        "pairs": 761,
+        "distinctAdmissible": 424,
+        "bases": 761,
+        "labels": 925,
+        "rankHistogram": {
+          "1": 615,
+          "2": 128,
+          "3": 18
+        },
+        "basisHistogram": {
+          "1": 761
+        },
+        "minLower": 1048477,
+        "tableEntries": 487,
+        "tag": "B20000Y167G3",
+        "namespace": "FM06.OddScale.B20000Y167G3",
+        "dataModule": "OddScaleDataB20000Y167G3",
+        "proofModule": "OddScaleProofB20000Y167G3",
+        "sourceChars": {
+          "data": 148199,
+          "proof": 13223
+        }
+      },
+      "root_count": 81,
+      "source_sha256": {
+        "data": "a215438fc5540b2c85f02b9ce74563e12e9649b335667e4c5dd5b45ae6327ea7",
+        "proof": "f3d7dcdd9f3e7bf00dbde517255c228beb880d1b331e76ac999683fc92499ff0"
+      },
+      "olean_sha256": {
+        "data": "60f879a31a2b26815a5467911c4d0cb0ea1ec40a86e04c02d93535fcab19d6e9",
+        "proof": "9a8d99b6799b81a1c13b18c6138469b0d4750c42b8b018dd61d4c00b56d37bc0"
+      },
+      "resources": {
+        "data": {
+          "user_s": 22.02,
+          "sys_s": 2.19,
+          "max_rss_kib": 7903876,
+          "wall": "0:18.90"
+        },
+        "proof": {
+          "user_s": 25.48,
+          "sys_s": 2.85,
+          "max_rss_kib": 7597304,
+          "wall": "0:27.28"
+        }
+      },
+      "shard_count": 40
+    },
+    {
+      "plan": {
+        "B": 20000,
+        "y": 167,
+        "k": 4,
+        "groups": 8,
+        "width": 64,
+        "lo": 10002,
+        "hi": 12500,
+        "conductors": 2499,
+        "pairs": 718,
+        "distinctAdmissible": 413,
+        "bases": 718,
+        "labels": 882,
+        "rankHistogram": {
+          "1": 569,
+          "2": 134,
+          "3": 15
+        },
+        "basisHistogram": {
+          "1": 718
+        },
+        "minLower": 1493725,
+        "tableEntries": 464,
+        "tag": "B20000Y167G4",
+        "namespace": "FM06.OddScale.B20000Y167G4",
+        "dataModule": "OddScaleDataB20000Y167G4",
+        "proofModule": "OddScaleProofB20000Y167G4",
+        "sourceChars": {
+          "data": 148906,
+          "proof": 13699
+        }
+      },
+      "root_count": 81,
+      "source_sha256": {
+        "data": "3e1d7a8f3b6858e04b77cf417a2d106fde6ea27e44caff187c954674c747a8c8",
+        "proof": "70ec1b4c6a5e26a115e429ba812ca98230c7183539d010552299ec2cd8848fac"
+      },
+      "olean_sha256": {
+        "data": "e73e372e23b44a98d8c567657bbedc67fbd59ad55b74f5ca8f26a32f0d57512b",
+        "proof": "2b5628a77a72c680ed7ca5435788ae64311f8405de14294a2211b6c5da6f1107"
+      },
+      "resources": {
+        "data": {
+          "user_s": 22.21,
+          "sys_s": 2.21,
+          "max_rss_kib": 7897624,
+          "wall": "0:19.35"
+        },
+        "proof": {
+          "user_s": 28.32,
+          "sys_s": 2.86,
+          "max_rss_kib": 7611960,
+          "wall": "0:30.22"
+        }
+      },
+      "shard_count": 40
+    },
+    {
+      "plan": {
+        "B": 20000,
+        "y": 167,
+        "k": 5,
+        "groups": 8,
+        "width": 64,
+        "lo": 12501,
+        "hi": 15000,
+        "conductors": 2500,
+        "pairs": 728,
+        "distinctAdmissible": 414,
+        "bases": 728,
+        "labels": 904,
+        "rankHistogram": {
+          "1": 571,
+          "2": 138,
+          "3": 19
+        },
+        "basisHistogram": {
+          "1": 728
+        },
+        "minLower": 1772667,
+        "tableEntries": 469,
+        "tag": "B20000Y167G5",
+        "namespace": "FM06.OddScale.B20000Y167G5",
+        "dataModule": "OddScaleDataB20000Y167G5",
+        "proofModule": "OddScaleProofB20000Y167G5",
+        "sourceChars": {
+          "data": 151680,
+          "proof": 13699
+        }
+      },
+      "root_count": 81,
+      "source_sha256": {
+        "data": "1381e63480871ac0290c4bf81b1810b3776c2a450f7171cb59f6d5785a2c5ca2",
+        "proof": "be7ed790baeeb1953fe6b39a7c73df494a263f5777ea8652bd6b8fd8f6d4dc17"
+      },
+      "olean_sha256": {
+        "data": "55963a7e8dbe17c60640f0745b073806a3285f1bebc727ef24c19db62a30be42",
+        "proof": "ddf25a1b1fd96f6b34febb25514fed58b085c26cee87e492e03bb7fdb295711d"
+      },
+      "resources": {
+        "data": {
+          "user_s": 16.29,
+          "sys_s": 1.19,
+          "max_rss_kib": 7906372,
+          "wall": "0:13.46"
+        },
+        "proof": {
+          "user_s": 26.66,
+          "sys_s": 1.57,
+          "max_rss_kib": 7623760,
+          "wall": "0:27.47"
+        }
+      },
+      "shard_count": 40
+    },
+    {
+      "plan": {
+        "B": 20000,
+        "y": 167,
+        "k": 6,
+        "groups": 8,
+        "width": 64,
+        "lo": 15001,
+        "hi": 17500,
+        "conductors": 2500,
+        "pairs": 726,
+        "distinctAdmissible": 401,
+        "bases": 726,
+        "labels": 886,
+        "rankHistogram": {
+          "1": 584,
+          "2": 125,
+          "3": 16,
+          "4": 1
+        },
+        "basisHistogram": {
+          "1": 726
+        },
+        "minLower": 2063357,
+        "tableEntries": 456,
+        "tag": "B20000Y167G6",
+        "namespace": "FM06.OddScale.B20000Y167G6",
+        "dataModule": "OddScaleDataB20000Y167G6",
+        "proofModule": "OddScaleProofB20000Y167G6",
+        "sourceChars": {
+          "data": 150682,
+          "proof": 13699
+        }
+      },
+      "root_count": 81,
+      "source_sha256": {
+        "data": "172f183989cdddb334399dd8b3988c03a4bcd340fd69f41764004ef2e580f21c",
+        "proof": "4899c7a167a1603e90e00a2e233be6d4610edc79557e69134e55200d87cb79b4"
+      },
+      "olean_sha256": {
+        "data": "cf0295d6958cb394fb2aad7427f4858ef1a6b0351656d17bb502b90bd3bb2302",
+        "proof": "f49c440bbb8326f318efd61673b7fefebad3223f75b67b97b7b14b4caf13e9fe"
+      },
+      "resources": {
+        "data": {
+          "user_s": 15.12,
+          "sys_s": 1.11,
+          "max_rss_kib": 7905452,
+          "wall": "0:12.42"
+        },
+        "proof": {
+          "user_s": 23.36,
+          "sys_s": 1.42,
+          "max_rss_kib": 7619464,
+          "wall": "0:24.03"
+        }
+      },
+      "shard_count": 40
+    },
+    {
+      "plan": {
+        "B": 20000,
+        "y": 167,
+        "k": 7,
+        "groups": 8,
+        "width": 64,
+        "lo": 17501,
+        "hi": 20000,
+        "conductors": 2500,
+        "pairs": 720,
+        "distinctAdmissible": 395,
+        "bases": 720,
+        "labels": 889,
+        "rankHistogram": {
+          "1": 569,
+          "2": 133,
+          "3": 18
+        },
+        "basisHistogram": {
+          "1": 720
+        },
+        "minLower": 2553291,
+        "tableEntries": 445,
+        "tag": "B20000Y167G7",
+        "namespace": "FM06.OddScale.B20000Y167G7",
+        "dataModule": "OddScaleDataB20000Y167G7",
+        "proofModule": "OddScaleProofB20000Y167G7",
+        "sourceChars": {
+          "data": 150963,
+          "proof": 13699
+        }
+      },
+      "root_count": 81,
+      "source_sha256": {
+        "data": "fa8bc00d6e8d9a1cb52071eeebb8b91f18e9056e7f667abe463f73c52d65dc57",
+        "proof": "49fff6530a378b456eba9da80f04a01cfad139e885ed29d6a6c347a02a2d7ec8"
+      },
+      "olean_sha256": {
+        "data": "84903f35b3567835e4d86519e95128b6f1164aa3adead083e3091f47c31fff26",
+        "proof": "d4461a928bb04563dfc23cd3d7ec8816048ad395b1fae2dac8e832dfbe12e5ad"
+      },
+      "resources": {
+        "data": {
+          "user_s": 22.83,
+          "sys_s": 2.18,
+          "max_rss_kib": 7907640,
+          "wall": "0:19.69"
+        },
+        "proof": {
+          "user_s": 27.83,
+          "sys_s": 2.36,
+          "max_rss_kib": 7631016,
+          "wall": "0:29.09"
+        }
+      },
+      "shard_count": 40
+    }
+  ],
+  "part_root_count": 655,
+  "scope": "Complete concrete odd-order conductor exclusion at fixed B,y",
+  "resource": {
+    "user_s": 3.1,
+    "sys_s": 1.3,
+    "wall_s": 4.3,
+    "max_rss_kib": 7423224
+  },
+  "distinct_new_data_and_generated_roots": 687,
+  "group_stats": {
+    "conductors": 19998,
+    "pairs": 5969,
+    "bases": 6008,
+    "labels": 7290,
+    "shards": 320,
+    "dataUser": 148.89999999999998,
+    "proofUser": 192.25,
+    "peakRSS": 7907640,
+    "generated": 655,
+    "dataWallRange": [
+      11.85,
+      19.69
+    ],
+    "proofWallRange": [
+      19.43,
+      30.22
+    ]
+  },
+  "baseline512": {
+    "user_s": 20.41,
+    "sys_s": 2.39,
+    "wall": "0:21.64",
+    "max_rss_kib": 7896428
+  },
+  "localized512": {
+    "data": {
+      "user_s": 6.26,
+      "sys_s": 2.1,
+      "max_rss_kib": 7468352,
+      "wall": "0:07.50"
+    },
+    "proof": {
+      "user_s": 6.23,
+      "sys_s": 2.18,
+      "max_rss_kib": 7487804,
+      "wall": "0:08.10"
+    }
+  }
+}

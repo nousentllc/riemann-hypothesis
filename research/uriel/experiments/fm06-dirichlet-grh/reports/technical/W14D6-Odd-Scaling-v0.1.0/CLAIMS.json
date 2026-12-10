@@ -1,6 +1,6 @@
 {
   "schema": "fm06-technical-claims-v1",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "claims": [
     {
       "id": "W14D6-C1",
@@ -28,7 +28,21 @@
     {
       "id": "W14D6-O1",
       "level": "O",
-      "claim": "Complete 20k kernel execution and aggregate, scaling and all-band composition."
+      "claim": "100k/1M/10M complete odd execution, actual finite bands and independent replay."
+    },
+    {
+      "id": "W14D6-K1",
+      "level": "K",
+      "claim": "Complete concrete odd-conductor cost exclusion through 20000 at cutoff167.",
+      "source": "20K-FINAL-RECEIPT.json",
+      "limits": "No other cutoff, 100k/1M/10M, independent replay or all-order theorem."
+    },
+    {
+      "id": "W14D6-N2",
+      "level": "N",
+      "claim": "Single matched-domain 512 resource trial and separate group compilation measurements.",
+      "source": "GROUP-RECEIPTS.json",
+      "limits": "No causal attribution to isolated optimization or general speedup."
     }
   ]
 }

@@ -17,7 +17,7 @@ This register indexes new small technical checkpoints, not revised manuscript ed
 
 | W14D5-K1; W14D5-K2 | [Odd raw checker and complete 512-domain pilot](technical/W14D5-Odd-Execution-v0.1.0/README.md) | W14/W09 | Raw routing K; actual y=167 cap512 K; larger odd domain and mixed assembly open |
 
-| W14D6-C1/N1 | [Localized odd scale](technical/W14D6-Odd-Scaling-v0.1.0/README.md) | W14/W09 | Complete 20k K candidate; full-domain execution open |
+| W14D6-C1/N1/N2/K1 | [Localized odd scale](technical/W14D6-Odd-Scaling-v0.1.0/README.md) | W14/W09 | Complete 20k K accepted; 100k and larger domains and mixed-band assembly open |
 
 ## State recovery
 
