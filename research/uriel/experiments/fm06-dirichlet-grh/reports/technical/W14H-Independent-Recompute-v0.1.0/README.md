@@ -11,3 +11,7 @@ Existing original runs: 20k (10 ZIPs), 100k (21), first seven bands (15), quadra
 
 ## Open high-scale gate
 W14D.7 run 48472881051: five of six pilots passed, 10M highest conductor group timed out (exit 124) after independent numeric plan agreement. No 1M/10M complete kernel theorem; final mixed band and W09 analytic global closure remain open. This campaign reproduces accepted finite results, not a replacement for the final odd proof. Source/axiom/root and replay scope fixed in [roots.json](../../../ci/w14h-recompute/roots.json).
+
+## Verified recovery and scope expansion
+
+Fresh independent numerical CI run 48476546264 passed, exact log diff matched. Six original aggregate/receipt/numeric archives are stored in personal Library and all six read-back ZIP SHA-256 values match the original GitHub digests; ZIP CRC checks passed. [Receipt](LIBRARY-CUSTODY-RECEIPT.json). The earlier 166-root and W07 43-root runs are separately resubmitted at their original immutable source pins with explicit compressed proof-stream and executable custody. Their old R status is retained; fresh replay and new proof-stream custody require terminal results. The 166 and 43 inventories overlap; do not sum them as distinct roots.

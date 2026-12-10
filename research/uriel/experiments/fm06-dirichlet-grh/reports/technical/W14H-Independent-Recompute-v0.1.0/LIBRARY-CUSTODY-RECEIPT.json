@@ -1,0 +1,72 @@
+{
+  "schema": "fm06-w14h-library-custody-v1",
+  "scope": "Independent Library readback of exact original aggregate artifact ZIPs, historical replay log artifact and fresh arithmetic binary artifact. Does not include all dependent group modules or the historical serialized proof streams.",
+  "directory": "/Mathematics/FM-06/W14H-Binary-Custody",
+  "verified": [
+    {
+      "name": "20k-assembly-48469251877.zip",
+      "artifact_id": 16363744683,
+      "bytes": 365384,
+      "sha256": "b82040c26dec419034461f7903a6b25b633d0c66990efacd223abf255b29a15d",
+      "library_readback_sha256": "b82040c26dec419034461f7903a6b25b633d0c66990efacd223abf255b29a15d",
+      "zip_crc": "PASS"
+    },
+    {
+      "name": "fm06-w14-100k-assembly-48470138979.zip",
+      "artifact_id": 16366311821,
+      "bytes": 1414964,
+      "sha256": "11513fed837b6c053162e8ede343db8d3c315a87e32b00f5d9854d2a0fa9fba8",
+      "library_readback_sha256": "11513fed837b6c053162e8ede343db8d3c315a87e32b00f5d9854d2a0fa9fba8",
+      "zip_crc": "PASS"
+    },
+    {
+      "name": "mixed7-assembly-48469592132.zip",
+      "artifact_id": 16366556448,
+      "bytes": 2537091,
+      "sha256": "38b2df966194c13f11cfa158e8808488535a7b9cbfe5c3cc3551604afd529dc1",
+      "library_readback_sha256": "38b2df966194c13f11cfa158e8808488535a7b9cbfe5c3cc3551604afd529dc1",
+      "zip_crc": "PASS"
+    },
+    {
+      "name": "quadratic8-assembly-48465806668.zip",
+      "artifact_id": 16363473311,
+      "bytes": 279800,
+      "sha256": "66e0fe63da9db8fb4f23de8a34f465b855c0422a2e8648e6cea1ad3db5635fb2",
+      "library_readback_sha256": "66e0fe63da9db8fb4f23de8a34f465b855c0422a2e8648e6cea1ad3db5635fb2",
+      "zip_crc": "PASS"
+    },
+    {
+      "name": "historical-166-replay-receipts-48358433521.zip",
+      "artifact_id": 16311333096,
+      "bytes": 43267,
+      "sha256": "7893fbd186f8abe9bedb0416c5f806b99d27381b0f1ee271d39f34eddfc699cc",
+      "library_readback_sha256": "7893fbd186f8abe9bedb0416c5f806b99d27381b0f1ee271d39f34eddfc699cc",
+      "zip_crc": "PASS"
+    },
+    {
+      "name": "fm06-w14h-numeric-48476546264-1.zip",
+      "artifact_id": 16368382066,
+      "bytes": 21479,
+      "sha256": "4f361eb36fd3c591f49e7a4c03ccc7ceece7192be6b0fb179ef37355dba4a6d4",
+      "library_readback_sha256": "4f361eb36fd3c591f49e7a4c03ccc7ceece7192be6b0fb179ef37355dba4a6d4",
+      "zip_crc": "PASS"
+    }
+  ],
+  "local_arithmetic": {
+    "source_blob": "7576b2b0f849405c7b25ee69706d57af29f80f04",
+    "source_sha256": "b4c957f312612e28d3142c43eae2f580b0e57dfc1140fa0f4852f184f366ee8e",
+    "compiler": "g++ Debian 14.2.0-19",
+    "binary_sha256": "32b88c411e29b8d96a78781b226c3a14fb7911e706da937d2ff57d7c3b780414",
+    "stdout_sha256": "b793b8f65d367fa5def91f5d1e8d9732a95f0eed5c8ef130fa8dc106a3fb996e",
+    "wall_s": 2.74,
+    "user_s": 2.69,
+    "peak_rss_kib": 55148,
+    "exit": 0
+  },
+  "ci_arithmetic": {
+    "run": 48476546264,
+    "job": 148913386565,
+    "conclusion": "success",
+    "artifact": 16368382066
+  }
+}
