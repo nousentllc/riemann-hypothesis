@@ -267,8 +267,8 @@ theorem sumDeviation (s t : Finset ℕ) (f : ℕ→ℝ) (c : ℝ)
       exact sub_nonneg.mpr (hin p hp)
   rw [Finset.sum_filter] at h2
   have h := h1.trans h2
-  simp only [Finset.sum_sub_distrib,Finset.sum_const,nsmul_eq_mul] at h
-  linarith
+  simp only [Finset.sum_sub_distrib,Finset.sum_const,nsmul_eq_mul] at h ⊢
+  linarith only [h]
 
 theorem primeCountBound (s : Finset ℕ) (L : ℝ) (hL : 58≤L)
     (hs : ∀ p∈s, p.Prime) (hlog : (∑ p∈s, Real.log (p:ℝ))≤L) :
@@ -278,7 +278,7 @@ theorem primeCountBound (s : Finset ℕ) (L : ℝ) (hL : 58≤L)
   by_cases hk : s.card≤19
   · have hk' : (s.card:ℝ)≤19 := by exact_mod_cast hk
     linarith
-  · have hk' : (20:ℝ)≤s.card := by exact_mod_cast (show 20≤s.card by omega)
+  · have hk' : (20:ℝ)≤(s.card:ℝ) := by exact_mod_cast (show 20≤s.card by omega)
     have hd := sumDeviation s smallPrimes (fun p=>-Real.log (p:ℝ)) (-Real.log 71)
       (by
         intro p hp hnot
@@ -387,7 +387,7 @@ theorem uniformRatio (L k S : ℝ) (hL : 58≤L) (hk0 : 0≤k)
       _ ≤ ((31/5+2*3.786-38*0.061-2*Real.log L)+2*0.061*k+2*k*(Real.log L)^2/L)/L :=
         div_le_div_of_nonneg_right hraw hL0.le
       _ = (31/5+2*3.786-38*0.061-2*Real.log L)/L+2*0.061*(k/L)+2*(k/L)*((Real.log L)^2/L) := by ring
-      _ ≤ (0.284:ℝ) := nlinarith only [hconst,hk,hterm]
+      _ ≤ (0.284:ℝ) := by nlinarith only [hconst,hk,hterm]
   apply (div_le_iff₀ hL0).2
   unfold llsB
   apply max_le
@@ -422,7 +422,9 @@ theorem uniformStrict (s : Finset ℕ) (L : ℝ) (hL : 58≤L)
 theorem primeLogLe (q : ℕ) (hq : 0<q) :
     (∑ p∈q.primeFactors, Real.log (p:ℝ)) ≤ Real.log (q:ℝ) := by
   have hprod := Nat.le_of_dvd hq (Nat.prod_primeFactors_dvd q)
-  have hcast : (∏ p∈q.primeFactors, (p:ℝ)) ≤ (q:ℝ) := by exact_mod_cast hprod
+  have hcast : (∏ p∈q.primeFactors, (p:ℝ)) ≤ (q:ℝ) := by
+    have h' : ((∏ p∈q.primeFactors, p : ℕ):ℝ) ≤ (q:ℝ) := by exact_mod_cast hprod
+    simpa only [Nat.cast_prod] using h'
   have hpos : 0<(∏ p∈q.primeFactors, (p:ℝ)) := by
     apply Finset.prod_pos
     intro p hp
@@ -437,6 +439,7 @@ theorem uniformLLSTail (q : ℕ) (hL : 58≤Real.log (q:ℝ)) :
     by_contra h
     have he : q=0 := by omega
     simp [he] at hL
+    linarith
   exact uniformStrict q.primeFactors (Real.log (q:ℝ)) hL
     (fun _ hp=>Nat.prime_of_mem_primeFactors hp) (primeLogLe q hq)
 
@@ -445,6 +448,7 @@ theorem tailQGe3000 (q : ℕ) (hL : 58≤Real.log (q:ℝ)) : 3000≤q := by
     by_contra h
     have he : q=0 := by omega
     simp [he] at hL
+    linarith
   by_contra h
   have hle : (q:ℝ)≤(2:ℝ)^12 := by
     have hq' : q≤4096 := by omega
