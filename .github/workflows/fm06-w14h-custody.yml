@@ -10,7 +10,7 @@ jobs:
   custody:
     if: github.repository == 'nousentllc/riemann-hypothesis' && github.event.repository.private == false
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 90
     permissions:
       contents: write
       actions: read
@@ -25,7 +25,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          python3 "research/uriel/experiments/fm06-dirichlet-grh/ci/w14h-recompute/archive_run.py" "research/uriel/experiments/fm06-dirichlet-grh/ci/w14h-recompute/original-runs.json" "$RUNNER_TEMP/custody"
+          python3 "research/uriel/experiments/fm06-dirichlet-grh/ci/w14h-recompute/archive_v2.py" "research/uriel/experiments/fm06-dirichlet-grh/ci/w14h-recompute/original-runs.json" "$RUNNER_TEMP/custody" all 476198405
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
