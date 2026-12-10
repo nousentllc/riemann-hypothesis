@@ -1,0 +1,45 @@
+{
+  "study": "W09 27-cell retrospective replication",
+  "stage": "Wave C preparatory study",
+  "version": "0.1.0",
+  "frozen_before_new_replay_utc": "2026-12-10T09:25:00Z",
+  "candidate_baseline": "46b470bc0b442fb0f61c3e183140edfda403deb1",
+  "exploratory_baseline": "a96e7937bb8ec22c4e63a8d7f2824393c7b9436b",
+  "selection_disclosure": "All15 additional cells and expected exploratory outputs were observed before this freeze. Retrospective replication, no prospective preregistration.",
+  "primary": "All27 paired margins positive for both parities, exact original12 control and old exploratory numerators reproduce.",
+  "sensitivity": "Positive even2F and oddQ2 bounds required independently of paired refinement.",
+  "precision_bits": [
+    256,
+    384
+  ],
+  "fixed_series": {
+    "interval_decimal_scale": 32,
+    "zeta_terms": 1023,
+    "digamma_terms": 512,
+    "trigamma_terms": 512,
+    "atanh_terms": 32,
+    "exp_terms": 36,
+    "atan_terms": 32
+  },
+  "finite_candidate_maximum": 22901,
+  "analytic_first_modulus": 22902,
+  "input_sha256": {
+    "GIT-PAPER-VERIFICATION.json": "97cbe151653bf72d7f3aefa054a352cc9151dc1cefecda5c33df6fe9698401ed",
+    "W09Elementary.lean": "bccaa8c49191b577865e0287c1ca7bdd2b227039c47d93093eca5ed04cd96a0e",
+    "W09TwentySevenEndpoints.lean": "405261cd1168dca00f2352188f53a10d16c7c7e3b93c7225f1e1165a61f2c913",
+    "arb27.py": "5244e820fe3cd880c5ab55727becd089f584484457e9c672ca78a39ec52a6a5f",
+    "audit_endpoints.py": "6399ad4f4cc41373abea0561ef151b736e1a9b875dcbaa9121e48649c1b65622",
+    "baseline/DIRECTED-VERDICT.json": "e486f15775de5f55a2f342b73c2092206ba1bf6523020a162d41d66d3f384cf7",
+    "baseline/cells12.json": "cd187bf0cc6ae9d63ccc1fe9d7935f74ec41d39329c85fee7d5bc9e021d71927",
+    "baseline/directed-middle.mjs": "bf90a6427c0547704c79e5a672af3adce09216069b3e6a3b2eac0ff7aa73f582",
+    "baseline/exploratory-arb27.json": "ecf6d6dcb56993c04680e4a74a84add568621ec766a6b5fd877c4c998c3f1e5f",
+    "baseline/exploratory-bigint27.json": "f82aa21898698fca796e043c1385edaf237a1308c9f7fa38b86e9a87a79f7609",
+    "cells27.json": "f506904c2a231a1b17c136ae8fca19833a7c2b1dfbeafd5fe111622046a1fa0c",
+    "directed27.mjs": "0ba2f0de8afd4df01702c138ff370ba140f33d0a850283b4c31aa3a6547eecb8",
+    "rational_endpoints.py": "548cceb97b17b47872ad5ef044e5dbbe5471603851dec4b0baeece2b8bcc93ad",
+    "requirements.txt": "4cef508304e84c21f73cf412712165dc26e40978cb784bc08a876948b559d90d",
+    "targets.txt": "e0900919009570c1d4ab077df07a80e5edfe1d7408f4b1e9ceaf3ba488c94178",
+    "test_audit_endpoints.py": "22630d514dbe904916cf51ada3a5cc8000c16ce3c9e5fadb79a1d6bf886d18cb",
+    "verify.py": "51c261e2ea8d29a00ac7416b5e68a68b1902aae3a148b46aca47fd7cf46573cb"
+  }
+}

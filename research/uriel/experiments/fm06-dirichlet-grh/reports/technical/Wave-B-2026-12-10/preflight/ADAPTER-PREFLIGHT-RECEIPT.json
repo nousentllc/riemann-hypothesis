@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "scope": "Finite adapter conditional on OddPremise. Full100 assembly and actual finite premise remain separate gates.",
+  "run": 48514539182,
+  "job": 149041059397,
+  "attempt": 1,
+  "source_head": "0fe9efe233b55ebd4b80b565fd34074abd56cda9",
+  "workflow": ".github/workflows/fm06-wave-b-finite-adapter.yml",
+  "terminal_conclusion": "success",
+  "job_conclusion": "success",
+  "artifact_id": 16387743100,
+  "artifact_name": "fm06-wave-b-adapter-48514539182-1",
+  "artifact_bytes": 222394,
+  "artifact_sha256": "d5414c65976a5617519f78c4f59221d193f6bbfdb675cf44b2bba819136baff8",
+  "artifact_crc": "PASS",
+  "inner_manifest_entries": 27,
+  "inner_manifest_check": "PASS",
+  "roots": {
+    "FM06.WaveB.finitePremiseFromOdd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.WaveB.globalSharpFromOdd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "source_sha256s": {
+    "W09Elementary.lean": "bccaa8c49191b577865e0287c1ca7bdd2b227039c47d93093eca5ed04cd96a0e",
+    "W09CoefficientLower.lean": "702204f1acc510beb344c29d5c72f09709c713ff2d984b3d9f9037f57bd22b00",
+    "W09GlobalEnvelope.lean": "8d7c0d7bffe160825aab40cae2a708c0230f64ca5534dc4de67983b0c48aed4b",
+    "FiniteSharpFromOdd.lean": "25ccd0a0c98b888ed2184b8c4632462ea5226686fa75423c2c96ce3c00743285",
+    "W14WaveBAdapter.lean": "9f02b9e443b5ce5a89dfd922ac7e51dded12639cf67712900e8f8754099eec73"
+  },
+  "compiled_modules": {
+    "W14WaveBAdapter": {
+      "sha256": "6b1537e91ffa6eb567700dfb77c2f5f5e1b7f1b8118c5acc99665b3d8a845f7f",
+      "bytes": 27752,
+      "exit_code": 0,
+      "peak_rss_kib": 7466844,
+      "wall_time": "0:04.98",
+      "resource_sha256": "5fbe0118bfaf530e8367a59739ec29ef654668a3778d895508e352d70cc44ca8"
+    }
+  },
+  "theorem_type": "FM06.FiniteSharp.OddPremise -> FM06.W09.Global.FinitePremise",
+  "global_remaining_arguments": [
+    "FM06.FiniteSharp.OddPremise",
+    "FM06.W09.Global.MiddlePremises",
+    "FM06.W09.Global.LLSOutside",
+    "FM06.W09.Global.TailArithmetic"
+  ],
+  "observed_completed_at": "2026-12-10T09:29:12Z"
+}
