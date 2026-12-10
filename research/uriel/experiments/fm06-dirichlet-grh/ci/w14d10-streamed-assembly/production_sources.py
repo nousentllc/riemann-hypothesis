@@ -100,9 +100,11 @@ def inventory(limit=None):
 
 
 def get(path, dest, digest, size):
-    with dest.open("wb") as f:
-        subprocess.run(["gh","api","-H","Accept: application/octet-stream",f"repos/{REPO}/{path}"],
-                       stdout=f,check=True)
+    accept = "application/octet-stream" if path.startswith("releases/assets/") else "application/vnd.github+json"
+    headers = f"Authorization: Bearer {os.environ['GH_TOKEN']}\nAccept: {accept}\n"
+    subprocess.run(["curl","--retry","3","--fail","--silent","--show-error","--location",
+                    "--header","@-","--output",str(dest),f"https://api.github.com/repos/{REPO}/{path}"],
+                   input=headers.encode(),check=True)
     require(dest.stat().st_size == size and sha(dest) == digest, "readback size or digest")
 
 

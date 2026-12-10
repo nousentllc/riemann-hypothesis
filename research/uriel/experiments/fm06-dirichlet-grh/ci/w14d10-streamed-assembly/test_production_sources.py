@@ -1,5 +1,9 @@
 """Offline controls for effective attempts and artifact identity."""
 import unittest
+import tempfile, os
+from pathlib import Path
+from unittest.mock import patch
+import production_sources as source
 from production_sources import select, asset_name, RUN, PIN, BRANCH, REPO
 
 
@@ -50,6 +54,18 @@ class TestInventory(unittest.TestCase):
     def test_digest(self):
         self.artifacts[-1]["digest"]="sha256:"
         self.assertRaises(ValueError,self.get)
+
+    def test_endpoint_accept_headers(self):
+        with tempfile.TemporaryDirectory() as t, patch.dict(os.environ, {"GH_TOKEN":"test"}):
+            dst=Path(t)/"a";dst.write_bytes(b"abc")
+            def request(cmd,input,check):
+                self.assertIn("--location",cmd)
+                self.assertEqual(input,b"Authorization: Bearer test\nAccept: "+self.accept+b"\n")
+            with patch.object(source.subprocess, "run", side_effect=request):
+                self.accept=b"application/vnd.github+json"
+                source.get("actions/artifacts/1/zip",dst,source.sha(dst),3)
+                self.accept=b"application/octet-stream"
+                source.get("releases/assets/1",dst,source.sha(dst),3)
 
     def test_partial(self):
         self.meta.update(status="in_progress",conclusion=None)
