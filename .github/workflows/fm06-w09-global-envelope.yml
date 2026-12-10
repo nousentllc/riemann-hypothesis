@@ -1,0 +1,72 @@
+name: FM-06 W09 global assembly envelope and sharpness witness
+on:
+  push:
+    branches: [experiments/fm06-w07-formal-closure]
+    paths:
+      - '.github/workflows/fm06-w09-global-envelope.yml'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/ci/w09-global-envelope/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    if: github.repository == 'nousentllc/riemann-hypothesis'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      LEAN_ABORT_ON_PANIC: '1'
+      MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w09-global-envelope/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 107a1194d4f48458a66340935fb889d03b13ab09
+          path: checkpoint
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen
+          persist-credentials: false
+      - name: Verify pinned input and Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 checkpoint/research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen/verify.py --materialize w04-w06 --output "$RUNNER_TEMP/w04"
+          (cd "$RUNNER_TEMP/w04" && sha256sum -c SHA256SUMS)
+          cd "$RUNNER_TEMP"
+          curl --retry 4 -fsSL https://github.com/leanprover/elan/releases/download/v4.2.2/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo '40ec208731c4696ac80982ca29e7ad4c2c7c4fe410964d0131c581dd3240de79  elan.tar.gz' | sha256sum -c
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check global envelope and lower coefficient
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/w09-analytic"; mkdir -p "$out"
+          cp "control/research/uriel/experiments/fm06-dirichlet-grh/ci/w09-global-envelope/"* "$out/"
+          cd "$RUNNER_TEMP/w04/lean"
+          lean --version | tee "$out/lean-version.log"
+          grep -E 'version 4\.35\.0(,| |$)' "$out/lean-version.log"
+          lake update 2>&1 | tee "$out/lake-update.log"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 56a005855ea17e0b0958f73ec801ae140b0a1679
+          cp lake-manifest.json "$out/"
+          lake exe cache get 2>&1 | tee "$out/cache.log"
+          test "$(git hash-object "$out/W09Elementary.lean")" = dda25cc3e48e16226ce67c4bb0b9ebd00204cf86
+          python3 "$out/repair_prime_order.py" "$RUNNER_TEMP/w04" "$out"
+          lake build FM06 2>&1 | tee "$out/fm06-build.log"
+          export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"
+          cp "$out/W09Elementary.lean" "$out/W09GlobalEnvelope.lean" .
+          lake env lean -o W09Elementary.olean W09Elementary.lean 2>&1 | tee "$out/elementary.log"
+          /usr/bin/time -v -o "$out/resource.log" timeout 1800 lake env lean -o W09GlobalEnvelope.olean W09GlobalEnvelope.lean 2>&1 | tee "$out/kernel.log"
+          cp W09Elementary.olean W09GlobalEnvelope.olean "$out/"
+          python3 "$out/audit.py" "$out" | tee "$out/verdict.json"
+          (cd "$out" && sha256sum *.lean *.olean *.json *.py *.log > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-w09-global-envelope-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w09-analytic
+          retention-days: 90
