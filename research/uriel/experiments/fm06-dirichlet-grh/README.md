@@ -48,7 +48,9 @@ These are source-level comparisons of pinned projects, not an exhaustive histori
 | --- | --- |
 | [Unified research handoff](handoff/README.md) | Current continuation state, exact Reviewer 2 recovery and portable-bundle identity |
 | [Reports](reports/README.md) | Current paper, companion studies and previous editions |
-| [Three Verifiable Corrections v5](reports/supplements/verifiable-corrections/README.md) · [Zenodo archive (v2)](https://doi.org/10.5281/zenodo.24949053) | 19 pages on the full record sweep, the Miller cutoff and the matched Mathlib import benchmarks |
+| [A Correction to Bach and Huelsbergen's Record Generating Bounds](reports/standalone-corrections/record-generating-bounds/README.md) | Corrected finite record table and reproducible subgroup checks |
+| [Exact Integer Cutoffs in Deterministic Miller Primality Testing](reports/standalone-corrections/exact-miller-cutoffs/README.md) | Certified integer cutoffs, floating-point comparisons, and a uniform precision bound |
+| [Binder Annotation Fidelity in Lean's NDJSON Exporter: A Cross-Toolchain Evaluation](reports/standalone-corrections/binder-annotation-fidelity/README.md) | Attribution, binder-annotation preservation, and matched exporter measurements |
 | [The Change of Directions v3](reports/supplements/null-frame-lemma/README.md) | 12-page prose proof of the null-frame lemma and divisibility count, including the exact minimum congruence cost |
 | [Post-Sernau Dirichlet GRH](reports/supplements/post-sernau-dirichlet-grh/) | Supplemental analytic investigation at modulus three |
 | [Research records](records/README.md) | Finite certificates, subgroup calculations and proof experiments, organized by topic |

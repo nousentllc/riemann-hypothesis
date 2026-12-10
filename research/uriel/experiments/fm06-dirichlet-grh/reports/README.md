@@ -20,7 +20,9 @@ The manuscript develops the finite certification argument, the two Dirichlet-non
 
 | Study | Subject |
 | --- | --- |
-| [Three Verifiable Corrections v5](supplements/verifiable-corrections/README.md) · [Zenodo archive (v2)](https://doi.org/10.5281/zenodo.24949053) | 19 pages on the full record sweep, the platform cutoff discrepancy and matched exporter tests on two Mathlib imports |
+| [A Correction to Bach and Huelsbergen's Record Generating Bounds](standalone-corrections/record-generating-bounds/README.md) | Corrected finite record table and reproducible subgroup checks |
+| [Exact Integer Cutoffs in Deterministic Miller Primality Testing](standalone-corrections/exact-miller-cutoffs/README.md) | Certified integer cutoffs, floating-point comparisons, and a uniform precision bound |
+| [Binder Annotation Fidelity in Lean's NDJSON Exporter: A Cross-Toolchain Evaluation](standalone-corrections/binder-annotation-fidelity/README.md) | Attribution, binder-annotation preservation, and matched exporter measurements |
 | [The Change of Directions v3](supplements/null-frame-lemma/README.md) | 12 pages on the null-frame lemma, the divisibility count and the exact minimum congruence cost |
 | [Post-Sernau Dirichlet GRH](supplements/post-sernau-dirichlet-grh/) | Supplemental analytic study of cancellation for the nonprincipal character modulo three |
 | [Inside One Lean Kernel Call](../records/provider-declaration-logging/expanded-edition/FM06-Inside-One-Lean-Kernel-Call-Expanded.pdf) | Expanded 46-page study of declaration-level memory growth |
@@ -29,6 +31,6 @@ The manuscript develops the finite certification argument, the two Dirichlet-non
 
 ## Previous editions
 
-[Legacy Reports](Legacy%20Reports/README.md) contains the superseded manuscript editions and earlier milestone reports, including their original sources and accompanying packages.
+[Legacy Reports](Legacy%20Reports/README.md) contains the superseded manuscript editions and earlier milestone reports, including their original sources and accompanying packages. The retired [Three Verifiable Corrections omnibus](Legacy%20Reports/verifiable-corrections/README.md) is preserved there as historical evidence; its three studies are maintained separately above.
 
 [Research overview](../README.md) · [Reproduction guide](../reproduction/README.md)

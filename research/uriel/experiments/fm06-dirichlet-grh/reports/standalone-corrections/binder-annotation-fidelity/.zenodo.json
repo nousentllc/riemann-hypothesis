@@ -1,0 +1,33 @@
+{
+  "title": "Binder Annotation Fidelity in Lean's NDJSON Exporter: A Cross-Toolchain Evaluation",
+  "upload_type": "publication",
+  "publication_type": "report",
+  "publication_date": "2026-12-10",
+  "creators": [
+    {
+      "name": "Candler, Justin",
+      "affiliation": "Independent researcher, Nous Enterprises LLC",
+      "orcid": "0009-0000-8579-5495"
+    }
+  ],
+  "description": "<p>An empirical evaluation of an existing structural-cache-key remedy for binder-annotation loss in Lean’s NDJSON exporter. The report covers a pinned 24-run stable/nightly matrix, distinguishes representation fidelity from kernel soundness, and reports full-Mathlib export and checking measurements with repetition counts and evidence limits. Prior discovery and the two-cache remedy are credited to the earlier upstream issue and pull-request discussions.</p><p>Results apply to the pinned toolchains, selected closures, workloads, and retained receipts. Nanoda has no nightly verdict in the matrix. The four-way ablation is explicitly parent-reported because the original per-run receipts are unavailable. Whole-environment acceptance is not a theorem-level axiom audit. No new kernel runs or external peer review were performed for this release.</p><p>Source and evidence accompany the manuscript. Earlier combined report: https://doi.org/10.5281/zenodo.24949053. Text and original data: CC BY 4.0; original code: MIT; third-party terms are retained.</p>",
+  "keywords": [
+    "Lean",
+    "NDJSON",
+    "proof export",
+    "binder annotations",
+    "representation fidelity",
+    "reproducible benchmarks"
+  ],
+  "version": "1.0.0",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24949053",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "doi": "10.5281/zenodo.25071983"
+}

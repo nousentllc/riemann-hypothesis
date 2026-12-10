@@ -1,0 +1,70 @@
+{
+  "derivative_notice": "Navigation and provenance derivative of this manuscript, not independent evidence.",
+  "claims": [
+    {
+      "claim_id": "P1-C01",
+      "version": "1.0.0",
+      "version_doi": "10.5281/zenodo.25071866",
+      "manuscript_anchor": "Problem, context and scope",
+      "summary": "Exactly 19 strict records occur on 3 <= n <= 10^9.",
+      "claim_type": "finite computational result",
+      "evidence_status": "finite computational result",
+      "evidence_path": "data/source-verified-replacement-table.csv",
+      "assumptions_and_limits": "Full envelope plus both-side endpoint checks; separate inclusive endpoint.",
+      "prior_work": "See the cited sources and attribution at the manuscript anchor.",
+      "supersedes": "Corresponding contribution in earlier omnibus DOI 10.5281/zenodo.24949053"
+    },
+    {
+      "claim_id": "P1-C02",
+      "version": "1.0.0",
+      "version_doi": "10.5281/zenodo.25071866",
+      "manuscript_anchor": "Exact generation by prime-order quotients",
+      "summary": "Prime-order quotient spanning detects full generation.",
+      "claim_type": "standard mathematical criterion",
+      "evidence_status": "standard mathematical criterion",
+      "evidence_path": "manuscript.tex",
+      "assumptions_and_limits": "Attributed to the prior finite-group method; not a novelty claim.",
+      "prior_work": "See the cited sources and attribution at the manuscript anchor.",
+      "supersedes": "Corresponding contribution in earlier omnibus DOI 10.5281/zenodo.24949053"
+    },
+    {
+      "claim_id": "P1-C03",
+      "version": "1.0.0",
+      "version_doi": "10.5281/zenodo.25071866",
+      "manuscript_anchor": "tab:records",
+      "summary": "The original table contains ten nonrecords and omits six records; the errata contains four nonrecords and omits four.",
+      "claim_type": "source comparison",
+      "evidence_status": "source comparison",
+      "evidence_path": "data/printed-row-adjudication.csv",
+      "assumptions_and_limits": "Source transcriptions plus strict-record list; pointwise thresholds remain correct.",
+      "prior_work": "See the cited sources and attribution at the manuscript anchor.",
+      "supersedes": "Corresponding contribution in earlier omnibus DOI 10.5281/zenodo.24949053"
+    },
+    {
+      "claim_id": "P1-C04",
+      "version": "1.0.0",
+      "version_doi": "10.5281/zenodo.25071866",
+      "manuscript_anchor": "sec:ancillary",
+      "summary": "All 84 printed ancillary values reproduce under their original definitions.",
+      "claim_type": "finite arithmetic audit",
+      "evidence_status": "finite arithmetic audit",
+      "evidence_path": "receipts/release/",
+      "assumptions_and_limits": "Earlier source inspection is historical; current arithmetic verification is fresh.",
+      "prior_work": "See the cited sources and attribution at the manuscript anchor.",
+      "supersedes": "Corresponding contribution in earlier omnibus DOI 10.5281/zenodo.24949053"
+    },
+    {
+      "claim_id": "P1-C05",
+      "version": "1.0.0",
+      "version_doi": "10.5281/zenodo.25071866",
+      "manuscript_anchor": "tab:high",
+      "summary": "The exact full-threshold sweep has maximum 127 at three moduli.",
+      "claim_type": "historical computational result with local rechecks",
+      "evidence_status": "historical computational result with local rechecks",
+      "evidence_path": "CLAIMS.md",
+      "assumptions_and_limits": "The envelope alone does not enumerate maximizers; original full-threshold evidence supplies this claim.",
+      "prior_work": "See the cited sources and attribution at the manuscript anchor.",
+      "supersedes": "Corresponding contribution in earlier omnibus DOI 10.5281/zenodo.24949053"
+    }
+  ]
+}

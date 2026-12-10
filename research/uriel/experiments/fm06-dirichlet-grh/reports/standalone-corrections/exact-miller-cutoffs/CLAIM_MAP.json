@@ -1,0 +1,70 @@
+{
+  "derivative_notice": "Navigation and provenance derivative of this manuscript, not independent evidence.",
+  "claims": [
+    {
+      "claim_id": "P2-C01",
+      "version": "1.0.0",
+      "version_doi": "10.5281/zenodo.25071897",
+      "manuscript_anchor": "thm:term",
+      "summary": "The exact floor algorithm terminates pointwise for every integer n >= 2.",
+      "claim_type": "conventional theorem",
+      "evidence_status": "conventional theorem",
+      "evidence_path": "manuscript.tex",
+      "assumptions_and_limits": "Uses Hermite\u2013Lindemann; no GRH assumption.",
+      "prior_work": "See the cited sources and attribution at the manuscript anchor.",
+      "supersedes": "Corresponding contribution in earlier omnibus DOI 10.5281/zenodo.24949053"
+    },
+    {
+      "claim_id": "P2-C02",
+      "version": "1.0.0",
+      "version_doi": "10.5281/zenodo.25071897",
+      "manuscript_anchor": "thm:sep",
+      "summary": "Distance of 2(log n)^2 to the integers is at least exp[-350000 b log(6b)].",
+      "claim_type": "conventional theorem",
+      "evidence_status": "conventional theorem",
+      "evidence_path": "manuscript.tex",
+      "assumptions_and_limits": "Specialization of Nesterenko\u2013Waldschmidt Theorem 1; not a new transcendence measure.",
+      "prior_work": "See the cited sources and attribution at the manuscript anchor.",
+      "supersedes": "Corresponding contribution in earlier omnibus DOI 10.5281/zenodo.24949053"
+    },
+    {
+      "claim_id": "P2-C03",
+      "version": "1.0.0",
+      "version_doi": "10.5281/zenodo.25071897",
+      "manuscript_anchor": "thm:bits",
+      "summary": "The specified directed-integer algorithm uses O(b log b) working bits and O(b^3 log^3 b) schoolbook bit operations.",
+      "claim_type": "conventional theorem",
+      "evidence_status": "conventional theorem",
+      "evidence_path": "code/exact_cutoff.py",
+      "assumptions_and_limits": "Applies to the specified algorithm and cost model; not a machine-checked complexity result.",
+      "prior_work": "See the cited sources and attribution at the manuscript anchor.",
+      "supersedes": "Corresponding contribution in earlier omnibus DOI 10.5281/zenodo.24949053"
+    },
+    {
+      "claim_id": "P2-C04",
+      "version": "1.0.0",
+      "version_doi": "10.5281/zenodo.25071897",
+      "manuscript_anchor": "tab:ideal",
+      "summary": "There are 1,748 ideal-final-rounding intervals containing 4,185,541 integers through 2^64.",
+      "claim_type": "certified finite census",
+      "evidence_status": "certified finite census",
+      "evidence_path": "evidence/release-audit/audit-summary.json",
+      "assumptions_and_limits": "Ideal final rounding is distinct from the complete floating-point evaluation path.",
+      "prior_work": "See the cited sources and attribution at the manuscript anchor.",
+      "supersedes": "Corresponding contribution in earlier omnibus DOI 10.5281/zenodo.24949053"
+    },
+    {
+      "claim_id": "P2-C05",
+      "version": "1.0.0",
+      "version_doi": "10.5281/zenodo.25071897",
+      "manuscript_anchor": "Scope, reproducibility and attribution",
+      "summary": "All 7,854 archived exact endpoints and 224 large generated inputs pass; no tested verdict changes.",
+      "claim_type": "finite implementation checks",
+      "evidence_status": "finite implementation checks",
+      "evidence_path": "evidence/release-audit/audit-summary.json",
+      "assumptions_and_limits": "No all-input Python correctness or global parent-proof closure follows.",
+      "prior_work": "See the cited sources and attribution at the manuscript anchor.",
+      "supersedes": "Corresponding contribution in earlier omnibus DOI 10.5281/zenodo.24949053"
+    }
+  ]
+}

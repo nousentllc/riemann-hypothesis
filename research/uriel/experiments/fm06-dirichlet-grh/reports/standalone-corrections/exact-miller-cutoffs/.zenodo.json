@@ -1,0 +1,32 @@
+{
+  "title": "Exact Integer Cutoffs in Deterministic Miller Primality Testing",
+  "upload_type": "publication",
+  "publication_type": "report",
+  "publication_date": "2026-12-10",
+  "creators": [
+    {
+      "name": "Candler, Justin",
+      "affiliation": "Independent researcher, Nous Enterprises LLC",
+      "orcid": "0009-0000-8579-5495"
+    }
+  ],
+  "description": "<p>A quantitative separation estimate for 2(log n)^2 from the integers gives an exact endpoint algorithm with O(b log b) working precision and O(b^3 log^3 b) schoolbook bit complexity. The report distinguishes exact floor computation, conservative witness coverage, and primality decisions. Its numerical evidence covers 7,854 transition-neighbor inputs, a complete ideal-final-rounding interval census through 2^64, and 224 additional generated inputs up to 8,192 bits.</p><p>The cutoff and complexity derivations are conventional mathematical proofs, not newly machine-checked Lean theorems. The deterministic primality application assumes the stated coefficient-two GRH-based witness guarantee. Finite code checks do not prove the Python implementation on all natural inputs. No tested primality verdict changed, and platform-specific floating-point observations are not universal error rates.</p><p>Source and evidence accompany the manuscript. Earlier combined report: https://doi.org/10.5281/zenodo.24949053. Text and original data: CC BY 4.0; original code: MIT; third-party terms are retained.</p>",
+  "keywords": [
+    "primality testing",
+    "exact integer cutoffs",
+    "quantitative transcendence",
+    "directed rounding",
+    "bit complexity"
+  ],
+  "version": "1.0.0",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24949053",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ],
+  "doi": "10.5281/zenodo.25071897"
+}
