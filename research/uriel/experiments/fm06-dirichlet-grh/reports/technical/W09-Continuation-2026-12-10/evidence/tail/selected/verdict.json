@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "mode": "tail-and-sharpness",
+  "roots": {
+    "FM06.W09.TailAdapter.tailArithmetic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.W09.TailAdapter.tailSharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.W09.TailAdapter.globalSharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.W09.SharpAssembly.sharpWitnessEquality": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.W09.SharpAssembly.globalSharpEquality": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.W09.SharpAssembly.globalStrict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.W09.SharpAssembly.weakUniversalIffCoefficient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.W09.SharpAssembly.noStrictAtThree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "informational_warnings": [],
+  "source_sha256": {
+    "W09TailAdapter.lean": "2ce679db0bb8f77caf457de98754600b011c5f701bcb3d645f0beb3c372dd93d",
+    "W09SharpAssembly.lean": "305c989e001aae8943f0d3763adcf609d2af125ff717d38b71d996970a3c1d03"
+  },
+  "scope": "TailArithmetic is supplied by the uniform arithmetic proof. Global results remain conditional on FinitePremise, MiddlePremises, and LLSOutside. This receipt is a Lean compilation/axiom audit, not independent replay."
+}

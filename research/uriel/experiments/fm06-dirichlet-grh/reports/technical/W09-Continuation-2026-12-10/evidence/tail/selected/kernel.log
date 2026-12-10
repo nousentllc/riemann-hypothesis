@@ -1,0 +1,22 @@
+FM06.W09.TailAdapter.tailArithmetic : Global.TailArithmetic
+'FM06.W09.TailAdapter.tailArithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.W09.TailAdapter.tailSharp (hLLS : Global.LLSOutside) (q : ℕ) (hL : 58 ≤ Real.log ↑q) : Global.SharpWitness q
+'FM06.W09.TailAdapter.tailSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.W09.TailAdapter.globalSharp (hf : Global.FinitePremise) (hm : Global.MiddlePremises) (hLLS : Global.LLSOutside)
+  (n : ℕ) (hn : 3 ≤ n) : Global.SharpWitness n
+'FM06.W09.TailAdapter.globalSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.W09.SharpAssembly.sharpWitnessEquality (n : ℕ) (hn : 3 ≤ n) (h : Global.SharpWitness n) :
+  ∃ y, ¬generationFails n y ∧ ↑y ≤ sharpBound n ∧ (↑y = sharpBound n ↔ n = 3)
+'FM06.W09.SharpAssembly.sharpWitnessEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.W09.SharpAssembly.globalSharpEquality (hf : Global.FinitePremise) (hm : Global.MiddlePremises)
+  (hLLS : Global.LLSOutside) (n : ℕ) (hn : 3 ≤ n) :
+  ∃ y, ¬generationFails n y ∧ ↑y ≤ sharpBound n ∧ (↑y = sharpBound n ↔ n = 3)
+'FM06.W09.SharpAssembly.globalSharpEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.W09.SharpAssembly.globalStrict (hf : Global.FinitePremise) (hm : Global.MiddlePremises) (hLLS : Global.LLSOutside)
+  (n : ℕ) (hn : 3 < n) : ∃ y, ¬generationFails n y ∧ ↑y < sharpBound n
+'FM06.W09.SharpAssembly.globalStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.W09.SharpAssembly.weakUniversalIffCoefficient (hf : Global.FinitePremise) (hm : Global.MiddlePremises)
+  (hLLS : Global.LLSOutside) (c : ℝ) : Global.WeakUniversal c ↔ sharpConstant ≤ c
+'FM06.W09.SharpAssembly.weakUniversalIffCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.W09.SharpAssembly.noStrictAtThree : ¬∃ y, ¬generationFails 3 y ∧ ↑y < sharpBound 3
+'FM06.W09.SharpAssembly.noStrictAtThree' depends on axioms: [propext, Classical.choice, Quot.sound]
