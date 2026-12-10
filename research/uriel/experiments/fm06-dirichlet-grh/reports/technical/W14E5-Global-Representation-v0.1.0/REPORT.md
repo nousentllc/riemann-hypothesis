@@ -47,3 +47,7 @@ Primitive signed shapes by two-exponent: odd 829, four 209, eight 210. All compa
 The nonempty control n=10,y=2 has 1 direct obstruction(s); omitting D=5 or duplicating its suppressed prime 2 changes the cost prediction to 0 and 0. Other controls cover the sign of the odd core, the two choices at 8, conductor-zero signs and nonfundamental 9. The quotient route independently constructs signatures, but shares the standard integer arithmetic domain; this is not external replication. All modular products at this cap fit exactly in JavaScript integer arithmetic; costs use BigInt. No full kernel certificate or all-order result follows from the audit.
 
 Reproduce: node experiment.js > reproduced.json; compare the exact output with verdict.json.
+
+## Final assembly candidate
+
+The cutoff monotonicity needed for the W09 final band is immediate from W06: if C_Y(χ)|n, f|n and χ is trivial on every eligible prime through Y. For y≤Y, it is trivial on the subset through y; the reverse W06 equivalence gives C_y(χ)|n. Thus excluding the quadratic cost at 97 suffices to exclude it at the all-order cutoff 167. The separate candidate integration module binds this argument and the previously accepted conductor restrictions to the actual raw odd certificate; see FORMALIZATION.md. It is not an acceptance of any full-band finite computation.
