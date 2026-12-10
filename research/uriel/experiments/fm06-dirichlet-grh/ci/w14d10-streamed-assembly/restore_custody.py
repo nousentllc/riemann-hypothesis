@@ -21,7 +21,7 @@ def readback(entry, destination):
     get(f'releases/assets/{entry["release_asset_id"]}',destination,entry["sha256"],entry["bytes"])
 
 
-def restore(receipts, folder):
+def restore(receipts, folder, verify_only=False):
     require(len(receipts) == 10 and {x["shard"] for x in receipts} == set(range(10)), "ten unique shards required")
     draft()
     folder.mkdir(parents=True,exist_ok=False)
@@ -54,14 +54,22 @@ def restore(receipts, folder):
     require(sorted(records) == snapshot, "coverage")
     require(all(len({r[key] for r in records.values()}) == len(records)
                 for key in ("release_asset_id","job_id","id")), "reused source identities")
+    verified = []
     for i in snapshot:
         row = records[i]
         dest = folder/asset_name(row)
         readback(row,dest)
-        require(all(row[k] == v for k,v in verify(dest,i).items()), "proof metadata")
+        proof = verify(dest,i)
+        require(all(row[k] == v for k,v in proof.items()), "proof metadata")
+        verified.append(dict(batch=i,job_id=row["job_id"],run_attempt=row["run_attempt"],
+                             artifact_id=row["id"],release_asset_id=row["release_asset_id"],
+                             source_head=PIN,sha256=row["sha256"],bytes=row["bytes"],proof=proof))
+        if verify_only:
+            dest.unlink()
+        print("RESTORED", i, row["sha256"], row["bytes"], flush=True)
     draft()
     summary = dict(status="PASS", scope="Verified draft retrieval only. No kernel acceptance.",
-                   run=RUN, source_head=PIN, batches=snapshot, zip_bytes=sum(r["bytes"] for r in records.values()))
+                   run=RUN, source_head=PIN, mode="verify-only" if verify_only else "restore", files=verified, batches=snapshot, zip_bytes=sum(r["bytes"] for r in records.values()))
     (folder/"RESTORE.json").write_text(json.dumps(summary,indent=2)+"\n")
     print(json.dumps(summary))
 
@@ -70,5 +78,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("trusted_receipts",type=Path)
     p.add_argument("new_directory",type=Path)
+    p.add_argument("--verify-only",action="store_true",help="Verify every ZIP, then delete it to bound disk use")
     args = p.parse_args()
-    restore(json.loads(args.trusted_receipts.read_bytes()),args.new_directory)
+    restore(json.loads(args.trusted_receipts.read_bytes()),args.new_directory,args.verify_only)
