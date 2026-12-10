@@ -50,7 +50,7 @@ def verify_log(text, roots=ROOTS):
         axioms = {x.strip() for x in matches[0].split(",") if x.strip()}
         require(axioms <= ALLOWED, "unexpected axioms: " + r)
         short = r.rsplit(".", 1)[1]
-        require(len(re.findall(r"(?m)^(?:" + re.escape(r) + "|" + re.escape(short) + r")(?:\s*:|\s+\()", text)) == 1,
+        require(len(re.findall(r"(?m)^(?:" + re.escape(r) + "|" + re.escape(short) + r")(?:\s*:|\s+(?:\(|\{|\[))", text)) == 1,
                 "missing or duplicate type record: " + r)
         result[r] = sorted(axioms)
     return result

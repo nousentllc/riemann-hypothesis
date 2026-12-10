@@ -26,6 +26,29 @@ class GateControls(unittest.TestCase):
     def test_admitted_warning(self):
         with self.assertRaises(ValueError):
             audit.verify_log(good_log() + "\nwarning: declaration uses 'sorry'")
+    def test_implicit_type_binder(self):
+        text = good_log().replace(audit.ROOTS[2] + " : Prop", audit.ROOTS[2] + " {f n y : Nat} : Prop")
+        self.assertEqual(len(audit.verify_log(text)), 6)
+    def test_instance_type_binder(self):
+        text = good_log().replace(audit.ROOTS[2] + " : Prop", audit.ROOTS[2] + " [Nonempty Nat] : Prop")
+        self.assertEqual(len(audit.verify_log(text)), 6)
+    def test_explicit_type_binder(self):
+        text = good_log().replace(audit.ROOTS[2] + " : Prop", audit.ROOTS[2] + " (n : Nat) : Prop")
+        self.assertEqual(len(audit.verify_log(text)), 6)
+    def test_missing_type_record(self):
+        with self.assertRaises(ValueError):
+            audit.verify_log(good_log().replace(audit.ROOTS[2] + " : Prop", ""))
+    def test_duplicate_type_record(self):
+        with self.assertRaises(ValueError):
+            audit.verify_log(good_log() + "\n" + audit.ROOTS[2] + " {n : Nat} : Prop")
+    def test_type_name_prefix_not_accepted(self):
+        text = good_log().replace(audit.ROOTS[2] + " : Prop", audit.ROOTS[2] + "Extra {n : Nat} : Prop")
+        with self.assertRaises(ValueError):
+            audit.verify_log(text)
+    def test_invalid_type_delimiter(self):
+        text = good_log().replace(audit.ROOTS[2] + " : Prop", audit.ROOTS[2] + " arbitrary text")
+        with self.assertRaises(ValueError):
+            audit.verify_log(text)
     def test_native_source(self):
         text = (Path(__file__).parent / "W09ConductorSaving.lean").read_text()
         with self.assertRaises(ValueError):
