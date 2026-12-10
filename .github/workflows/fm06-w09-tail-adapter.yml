@@ -1,0 +1,100 @@
+name: FM-06 W09 tail interface and sharpness assembly
+on:
+  push:
+    branches: [experiments/fm06-w07-formal-closure]
+    paths:
+      - '.github/workflows/fm06-w09-tail-adapter.yml'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/ci/w09-tail-adapter/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kernel:
+    if: github.repository == 'nousentllc/riemann-hypothesis'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      LEAN_ABORT_ON_PANIC: '1'
+      MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w09-tail-adapter/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 8f5dd5fa3c2b69c8ffb8a5b6f67db03128cde1f3
+          path: accepted
+          sparse-checkout: |
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w09-global-envelope/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w09-uniform-lls-tail/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 107a1194d4f48458a66340935fb889d03b13ab09
+          path: checkpoint
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen
+          persist-credentials: false
+      - name: Validate receipt controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          study="$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w09-tail-adapter"
+          python3 "$study/test_audit_tail.py"
+          python3 -O "$study/test_audit_tail.py"
+          bash -n "$study/check_tail.sh"
+      - name: Verify pinned input and Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/w09-tail-interface"
+          mkdir -p "$out"
+          python3 checkpoint/research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen/verify.py --materialize w04-w06 --output "$RUNNER_TEMP/w04" 2>&1 | tee "$out/materialize.log"
+          (cd "$RUNNER_TEMP/w04" && sha256sum -c SHA256SUMS) 2>&1 | tee "$out/checkpoint-hashes.log"
+          cd "$RUNNER_TEMP"
+          curl --retry 4 -fsSL https://github.com/leanprover/elan/releases/download/v4.2.2/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo '40ec208731c4696ac80982ca29e7ad4c2c7c4fe410964d0131c581dd3240de79  elan.tar.gz' | sha256sum -c
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build exact accepted prerequisites
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/w09-tail-interface"
+          base="$GITHUB_WORKSPACE/accepted/research/uriel/experiments/fm06-dirichlet-grh/ci"
+          cp "$base/w09-global-envelope/W09Elementary.lean" "$base/w09-global-envelope/W09CoefficientLower.lean" "$base/w09-global-envelope/W09GlobalEnvelope.lean" "$base/w09-global-envelope/repair_prime_order.py" "$out/"
+          cp "$base/w09-uniform-lls-tail/W09UniformTail.lean" "$out/"
+          test "$(git hash-object "$out/W09Elementary.lean")" = dda25cc3e48e16226ce67c4bb0b9ebd00204cf86
+          test "$(git hash-object "$out/W09CoefficientLower.lean")" = 351441354529a60d62a9446bfe81767356481c46
+          test "$(git hash-object "$out/W09GlobalEnvelope.lean")" = 4d4ffea0e4d79cc5e390f9c2d2c2096a3c0e937c
+          test "$(git hash-object "$out/W09UniformTail.lean")" = d161a2b0c444ce469f538744c845706ca17ee00f
+          cd "$RUNNER_TEMP/w04/lean"
+          lean --version | tee "$out/lean-version.log"
+          grep -E 'version 4\.35\.0(,| |$)' "$out/lean-version.log"
+          lake update 2>&1 | tee "$out/lake-update.log"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 56a005855ea17e0b0958f73ec801ae140b0a1679
+          cp lake-manifest.json "$out/"
+          lake exe cache get 2>&1 | tee "$out/cache.log"
+          python3 "$out/repair_prime_order.py" "$RUNNER_TEMP/w04" "$out"
+          lake build FM06 2>&1 | tee "$out/fm06-build.log"
+          export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"
+          for module in W09Elementary W09CoefficientLower W09GlobalEnvelope W09UniformTail; do
+            cp "$out/$module.lean" .
+            /usr/bin/time -v -o "$out/$module-resource.log" timeout 1800 lake env lean -o "$module.olean" "$module.lean" 2>&1 | tee "$out/$module.log"
+            cp "$module.olean" "$out/"
+          done
+      - name: Compile and audit tail and sharpness roots
+        shell: bash
+        run: |
+          set -euo pipefail
+          study="$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w09-tail-adapter"
+          bash "$study/check_tail.sh" "$RUNNER_TEMP/w04/lean" "$RUNNER_TEMP/w09-tail-interface" full
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-w09-tail-interface-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w09-tail-interface
+          retention-days: 90
