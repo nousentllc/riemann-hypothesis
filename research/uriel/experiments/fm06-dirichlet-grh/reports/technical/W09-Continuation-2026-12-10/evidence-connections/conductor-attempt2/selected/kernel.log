@@ -1,0 +1,12 @@
+FM06.W09.MiddleArithmetic.conductorLogBudget (f n : ℕ) (s : Finset ℕ) (hf0 : 0 < f) (hn0 : 0 < n) (hf : f ∣ n)
+  (hp : ∀ p ∈ s, Nat.Prime p) (hnf : ∀ p ∈ s, ¬p ∣ f) (hpn : ∀ p ∈ s, p ∣ n) :
+  Real.log ↑f + ∑ p ∈ s, Real.log ↑p ≤ Real.log ↑n
+'FM06.W09.MiddleArithmetic.conductorLogBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.W09.MiddleArithmetic.conductorSaving (f n : ℕ) (s : Finset ℕ) (c : ℝ) (hf0 : 0 < f) (hn0 : 0 < n) (hf : f ∣ n)
+  (hp : ∀ p ∈ s, Nat.Prime p) (hnf : ∀ p ∈ s, ¬p ∣ f) (hpn : ∀ p ∈ s, p ∣ n) (hc : 0 ≤ c) :
+  c * Real.log ↑f ≤ c * Real.log ↑n - ∑ p ∈ s, c * Real.log ↑p
+'FM06.W09.MiddleArithmetic.conductorSaving' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.W09.MiddleArithmetic.obstructionCostLogBudget {f n y : ℕ} (χ : DirichletCharacter ℂ f) (hf0 : 0 < f) (hn0 : 0 < n)
+  (hd : FM06.Obstruction.obstructionCost f y χ ∣ n) :
+  Real.log ↑f + ∑ p ∈ FM06.Obstruction.suppressed f y χ, Real.log ↑p ≤ Real.log ↑n
+'FM06.W09.MiddleArithmetic.obstructionCostLogBudget' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "mode": "conductor-only",
+  "roots": {
+    "FM06.W09.MiddleArithmetic.conductorLogBudget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.W09.MiddleArithmetic.conductorSaving": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.W09.MiddleArithmetic.obstructionCostLogBudget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "source_sha256": {
+    "W09ConductorSaving.lean": "0a558d798a1ec1b7a14055e628c10ca21d479f7930f1ce9e2c66f38ee2763905"
+  },
+  "informational_warnings": [],
+  "scope": "Three elementary conductor/log-budget lemmas. No LLS implication or middle-cell exclusion is established by this mode. No independent replay is claimed."
+}

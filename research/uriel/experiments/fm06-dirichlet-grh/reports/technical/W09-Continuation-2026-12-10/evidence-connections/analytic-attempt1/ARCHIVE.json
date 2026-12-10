@@ -1,0 +1,41 @@
+{
+  "label": "analytic-attempt1",
+  "source_run": 48530310104,
+  "source_head": "2451cb8332fa5877488ab29cd307f8dbdad1cc41",
+  "artifact_id": 16400170201,
+  "zip_bytes": 48525041,
+  "zip_sha256": "07555ab9c5fe219c1d93b5353097217aa45ca27c58dfe90b02b997c2efd962fc",
+  "zip_crc": "PASS",
+  "parts": [
+    {
+      "path": "artifact-16400170201.zip",
+      "bytes": 48525041,
+      "sha256": "07555ab9c5fe219c1d93b5353097217aa45ca27c58dfe90b02b997c2efd962fc"
+    }
+  ],
+  "selected_receipts": [
+    {
+      "archive_member": "kernel.log",
+      "status": "ABSENT"
+    },
+    {
+      "archive_member": "build.log",
+      "status": "COPIED",
+      "sha256": "97fe8f7c4fe71c7f319de5cb6c62cd74e05cfc7d7d6e9153f5336ee17445a95f",
+      "bytes": 8689
+    },
+    {
+      "archive_member": "build/summary.json",
+      "status": "COPIED",
+      "sha256": "2685aad3be1fcfd1ec56aca66f34d9a7e9ff81ee08f8e2262fb4fa1d4620f451",
+      "bytes": 7809
+    },
+    {
+      "archive_member": "build-resource.log",
+      "status": "COPIED",
+      "sha256": "ffd9f90a07ae099aee4ce8c3b0465b0d99b4bf2ff34400949b0e80b1f47e2ce6",
+      "bytes": 1284
+    }
+  ],
+  "scope": "Exact artifact custody only; scientific acceptance is stated in the study report."
+}
