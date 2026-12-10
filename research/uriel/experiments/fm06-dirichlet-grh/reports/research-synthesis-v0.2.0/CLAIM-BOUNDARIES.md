@@ -1,5 +1,9 @@
 # Claim boundaries — v0.2.0 catalog
 
+<!-- WAVE_A_ROUTING -->
+**Historical claim boundaries.** The table and counts below belong to the v0.2.0 checkpoint. The [current ledger](../../RESEARCH-LEDGER.md) records subsequent acceptance. Read [W09 v0.2.1](../research-synthesis-v0.2.1-w09/README.md) for the corrected phase domains. No historical numerical output or publication identity is overwritten.
+<!-- END_WAVE_A_ROUTING -->
+
 C = classical derivation; N = scoped exact or directed numerical computation; K = stock Lean source/kernel and axiom audit; R = identical serialized proof accepted by independent checker implementations; O = open. R does not mean outside-team replication.
 
 | Claim | Level | Boundary |

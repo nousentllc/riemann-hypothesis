@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "evidence": "N",
+  "run": 48500651109,
+  "job_id": 148993834486,
+  "source": "14d7935352615f1a2312fa8353d3fe63015ba1b9",
+  "partition_cells": 12,
+  "output_sha256": "e486f15775de5f55a2f342b73c2092206ba1bf6523020a162d41d66d3f384cf7",
+  "input_sha256": "cd187bf0cc6ae9d63ccc1fe9d7935f74ec41d39329c85fee7d5bc9e021d71927",
+  "malformed_or_unfrozen_controls_rejected": 25,
+  "phase_counterexamples": [
+    {
+      "cell": 1,
+      "p": 11,
+      "theta": "pi/2",
+      "excess_1e12": [
+        "261878868144",
+        "261878868145"
+      ]
+    },
+    {
+      "cell": 11,
+      "p": 23,
+      "theta": "2pi/3",
+      "excess_1e12": [
+        "1275885989239",
+        "1275885989240"
+      ]
+    }
+  ],
+  "artifact": {
+    "run": 48500651109,
+    "attempt": 1,
+    "head": "14d7935352615f1a2312fa8353d3fe63015ba1b9",
+    "workflow": ".github/workflows/fm06-w09-directed-middle.yml",
+    "artifact": 16379029395,
+    "name": "fm06-w09-directed-middle-48500651109-1",
+    "sha256": "b279dceebf90f0929f95e20a0813a30a70864f58c35f6a3308c525af33a219dd",
+    "bytes": 29188,
+    "job": 148993834486,
+    "job_name": "replay",
+    "must_include": [
+      "DIRECTED-VERDICT.json",
+      "CONTROLS.txt",
+      "PHASE-CONTROLS.json"
+    ]
+  },
+  "limits": "Exact fixed-input numerical replay and regressions. No new analytic premise or Lean evaluator soundness proof."
+}

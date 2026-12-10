@@ -1,5 +1,17 @@
 # W09 independent analytic re-derivation and reduced-frontier acceptance (C/N; no K/R)
 
+<!-- WAVE_A_ROUTING -->
+## Dated correction on 10 December 2026
+
+The text below retains the 9 December analytic audit. Two statements require the corrections in [W09 v0.2.1](../reports/research-synthesis-v0.2.1-w09/README.md).
+
+For unrestricted phases, define Q_all by the supremum over all theta. For quadratic phases, define Q_2 as the maximum at 0 and pi. Then Q_2 = 2 sum over odd j of C_{p,j}, with Q_2 ≤ Q_all ≤ 2F. Use the parity-appropriate valid bound in each conductor-saving and top-k step. The two original-cell counterexamples establish why an unrestricted maximum cannot be identified with the quadratic value.
+
+Section 4 must use the proper subgroup quantifier. Fix a candidate proper subgroup of the unit group. The analytic exclusion produces an eligible prime outside it. Applying this statement to every proper subgroup proves that the eligible primes generate the full unit group. Alternatively, assume their generated subgroup is proper, construct its annihilating character and derive a contradiction. An eligible generating prime cannot simultaneously lie outside its own generated subgroup. Require 0 < L0 < L1 and x > 1.
+
+The conclusion below belongs to the earlier audit and does not close the explicit-formula, contour or special-function obligations. The complete corrected source, claim ledger and executed regressions are in v0.2.1. The original twelve-cell numerical result is unchanged.
+<!-- END_WAVE_A_ROUTING -->
+
 ## Pinned source and numerical receipt
 Bach-Theorem-3.tex blob c6034d56fbf2985a2c994f228bb8bc710601b0e8. New numerical run 48387299940, workflow source 2ed12475c0565a9cb52d64d74ac6f7bad937cc62, job 148601156976, artifact 16326594194, ZIP SHA-256 28bd5c5f0af8f798d1acd05264c95fcf545837ee93aa80e6a8e4cc6becb70556. Original 18-cell 160-bit receipt reproduced exactly; rows 1–12 independently formulated 256-bit check PASS. Minimum paired even 17.119683352655, paired odd 4.082923055379, prime-order-refined odd 4.486189312405. Four negative input controls rejected: missing cell, endpoint gap, insufficient finite frontier and zero smoothing. Coverage starts at 16.11809565095832 and ends at 58.04575811833818; exact directed overlap log(10000001) and 58 passed. Same Arb library as previous; no independent numerical library claim.
 

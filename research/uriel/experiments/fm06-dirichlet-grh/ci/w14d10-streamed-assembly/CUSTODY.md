@@ -57,7 +57,7 @@ coverage across shards, unique archive and job identities, source pins and
 original artifact metadata. Then it retrieves each exact ZIP from the private
 draft and rechecks its digest, CRC and proof metadata.
 
-This path requires authenticated read access to the draft release. It has no
+This path requires authenticated access that can view the unpublished draft release. In the observed GitHub Actions environment, a contents-read token returned HTTP 403 for the draft metadata. The restoration job therefore has job-scoped contents-write permission, matching the existing custody writer. Its pinned code performs GET requests and local temporary-file operations only. Checkout credentials are not persisted. It has no
 dependency on an unexpired Actions download URL. The result remains archival
 recovery, without a new kernel result.
 

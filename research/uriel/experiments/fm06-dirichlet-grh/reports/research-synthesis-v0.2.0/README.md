@@ -1,5 +1,9 @@
 # FM-06 research synthesis and companion manuscripts — v0.2.0
 
+<!-- WAVE_A_ROUTING -->
+**Subsequent W09 correction.** The standalone [v0.2.1 paper](../research-synthesis-v0.2.1-w09/README.md) corrects the phase-domain statement. The four-paper v0.2.0 archive and its hashes remain unchanged. Subsequent formal acceptance is recorded in the [current ledger](../../RESEARCH-LEDGER.md).
+<!-- END_WAVE_A_ROUTING -->
+
 Justin Candler · Nous Enterprises LLC · 9 December 2026. Working academic manuscripts; author and specialist review pending. This is a catalog and evidence-status update, not a new canonical edition or publication deposit.
 
 | Manuscript | Pages | Contribution |

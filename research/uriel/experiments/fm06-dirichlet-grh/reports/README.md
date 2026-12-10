@@ -1,5 +1,13 @@
 # Papers and companion studies
 
+<!-- WAVE_A_ROUTING -->
+## Current working correction
+
+[W09 v0.2.1](research-synthesis-v0.2.1-w09/README.md), 18 pages, corrects the phase-domain statement throughout the argument. The original twelve-cell outputs are unchanged. The packet contains the PDF, editable source, historical numerical inputs and executed regressions.
+
+[Wave A receipts](technical/Wave-A-2026-12-10/README.md) and the [current ledger](../RESEARCH-LEDGER.md) supersede status prose below. The original four-paper v0.2.0 collection is retained as its 94-page checkpoint. The v8 monograph and deposited v7 are unchanged.
+<!-- END_WAVE_A_ROUTING -->
+
 **Current status:** [FM-06 authoritative research ledger](../RESEARCH-LEDGER.md) supersedes all dated status summaries below. Historical counts and claims are retained for provenance. Consult the ledger for accepted results, open obligations, and next execution gates.
 
 

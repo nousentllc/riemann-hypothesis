@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "source_commit": "909b32271dc35eab708872578eb6e2b03a5e55af",
+  "suites": [
+    {
+      "mode": "UNIFORM-TAIL-KERNEL",
+      "run": 48503302721,
+      "job": 149002762409,
+      "unittest_cases": 17,
+      "python_modes": [
+        "normal",
+        "optimized -O"
+      ],
+      "source_sha256": "44fb69589d55a7f588c64e95c2d06215af87b009ee4ea9561e41a421039f77e7"
+    },
+    {
+      "mode": "GLOBAL-KERNEL",
+      "run": 48503302733,
+      "job": 149002763266,
+      "unittest_cases": 17,
+      "python_modes": [
+        "normal",
+        "optimized -O"
+      ],
+      "source_sha256": "8d7c0d7bffe160825aab40cae2a708c0230f64ca5534dc4de67983b0c48aed4b"
+    },
+    {
+      "mode": "LOWER-KERNEL",
+      "run": 48503302733,
+      "job": 149002762651,
+      "unittest_cases": 17,
+      "python_modes": [
+        "normal",
+        "optimized -O"
+      ],
+      "source_sha256": "702204f1acc510beb344c29d5c72f09709c713ff2d984b3d9f9037f57bd22b00"
+    }
+  ],
+  "total_unittest_cases": 51,
+  "auditor_subprocess_runs": 102,
+  "meaning": "Positive checks use actual successful kernel logs. Negative controls are intentional mutations. Math source hashes are unchanged from the first repaired successful jobs."
+}

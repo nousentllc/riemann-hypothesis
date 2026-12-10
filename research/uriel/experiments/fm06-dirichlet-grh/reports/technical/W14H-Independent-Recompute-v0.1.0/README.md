@@ -1,5 +1,13 @@
 # W14H — Independent Recompute, Proof Replay and Binary Custody
 
+<!-- WAVE_A_ROUTING -->
+## Current Wave A custody and acceptance
+
+The [current ledger](../../../RESEARCH-LEDGER.md) and [Wave A evidence](../Wave-A-2026-12-10/README.md) supersede temporal claims in the historical sections below. The accepted 1M odd kernel theorem remains distinct from its independent replay run 48485977874. The four earlier endpoint exports contain 18 named roots, including the quadratic finalCover. Their original receipts remain authoritative for their precise scopes.
+
+Wave A adds attempt-aware archive selection, unchanged source-ZIP preservation, digest and size readbacks, and recovery using trusted draft manifests after Actions retention. [Custody and restoration procedure](../../../ci/w14d10-streamed-assembly/CUSTODY.md). Successful retrieval confers no additional proof status.
+<!-- END_WAVE_A_ROUTING -->
+
 ## Pre-registered scope
 Four fresh formal reproductions at immutable accepted source pins: 20k, 100k, first seven mixed bands, all eight quadratic bands. Replay the named accepted endpoint theorems and their full transitive proof cones, not every unrelated definition/control root from the historical inventory. Recompile every group from source, check regenerated assembly source hash against its prior accepted receipt, then export actual theorem roots. Preserve exact byte stream (lossless zstd), inventory, exact executables, source and resource logs. Stock leanchecker and con-ron --verified --jobs=2 must both accept the same stream, with pre/post hash agreement and compressed round-trip. No new R before terminal audit. At large scope export/checker resource failure is an admissible negative result.
 

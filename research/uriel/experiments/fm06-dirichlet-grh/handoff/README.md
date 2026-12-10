@@ -1,5 +1,15 @@
 # FM-06 — single continuation handoff
 
+<!-- WAVE_A_ROUTING -->
+## Actionable continuation after Wave A
+
+Read the [current ledger](../RESEARCH-LEDGER.md) and [Wave A receipts](../reports/technical/Wave-A-2026-12-10/README.md) before using an older next-step instruction.
+
+The all-order numerical frontier is 100B. The W06 and later character gates have scoped K/R evidence. Quadratic finite coverage through 10M and seven mixed bands are accepted at their specified K/R scopes. Complete odd K reaches 1M. Full 10M production, aggregate composition and independent replay remain separate gates.
+
+Continue current acceptance/custody reconciliation, full finite composition and the analytic implication. Do not repeat completed E.6/E.7 work or the original 88 numerical shards. The 27-cell proposal remains outside the frozen certificate. Every “current” statement in the older sections below describes its dated checkpoint.
+<!-- END_WAVE_A_ROUTING -->
+
 **Current status:** [FM-06 authoritative research ledger](../RESEARCH-LEDGER.md) supersedes all dated status summaries below. Historical counts and claims are retained for provenance. Consult the ledger for accepted results, open obligations, and next execution gates.
 
 **W14E.5:** [technical checkpoint](../reports/technical/W14E5-Global-Representation-v0.1.0/README.md) · [synthesis register](../reports/SYNTHESIS-REGISTER.md). Symbol/shape and cost gates accepted, 404/175 K/R; global final cast repair separately judged. All-order composition candidate staged; no large finite kernel theorem.
@@ -11,7 +21,7 @@
 **New 9 December v0.2.0 synthesis:** [current four-paper catalog](../reports/research-synthesis-v0.2.0/README.md). The research ledger and Stage B2 reconciliation there supersede older status prose. New manuscript binaries and source archive remain pending Git transfer.
 
 
-**Current continuation (supersedes the numerical and Lean status in the historical sections below).** All-order computational certification now reaches **100 billion / 24 strict records / maximum 167**. All 88 remaining shards and the aggregation gate passed. W06 has five and W07 six kernel-checked roots with only the three standard Lean axioms; full wild-prime arithmetic, the global certificate bridge and independent export replay remain open. W08 gives the exact finite quadratic-null expectation 3,886.7774 versus 190 observed failures at cutoff 97; W09 reduces the sharp-constant middle certificate to seven inherited intervals. [Current continuation checkpoint](../continuation-2026-12-09/README.md) · [W07–W09 report](../continuation-2026-12-09/REPORT.md). The portable continuation ZIP (64-entry manifest) has SHA-256 `60b656ae5169d0f07ea9d7ba5ea639b00913d4dd1fe0042fc93b2fcfab136e29`; hosted artifact IDs and hashes are in the continuation README. The ZIP itself is not imported here. 
+**Historical continuation checkpoint.** All-order computational certification now reaches **100 billion / 24 strict records / maximum 167**. All 88 remaining shards and the aggregation gate passed. W06 has five and W07 six kernel-checked roots with only the three standard Lean axioms; full wild-prime arithmetic, the global certificate bridge and independent export replay remain open. W08 gives the exact finite quadratic-null expectation 3,886.7774 versus 190 observed failures at cutoff 97; W09 reduces the sharp-constant middle certificate to seven inherited intervals. [Current continuation checkpoint](../continuation-2026-12-09/README.md) · [W07–W09 report](../continuation-2026-12-09/REPORT.md). The portable continuation ZIP (64-entry manifest) has SHA-256 `60b656ae5169d0f07ea9d7ba5ea639b00913d4dd1fe0042fc93b2fcfab136e29`; hosted artifact IDs and hashes are in the continuation README. The ZIP itself is not imported here. 
 
 ## Historical handoff (preserved)
 
@@ -50,7 +60,7 @@ The exact original Reviewer 2 archive hash is `618257e0972a6a34f022fde51a45005f6
 
 For a source audit, pass this recovery directory as `--revision-dir`, materialize the other inputs as described in the existing reproduction guide, and supply an authorized local copy of the two source PDFs. The historical deployment's missing-archive statements described its input custody at commit 5a690897; they are retained rather than retroactively overwritten. The exact TeX sources are now on Git; the PDFs and larger receipts not listed in the recovery manifest remain in the portable bundle.
 
-## Current research gates
+## Historical research gates at the handoff checkpoint
 
 - All-order computational record frontier: **12,200,000,000**, 21 strict records, maximum 139. The quadratic-only cap 100 billion is not an all-order result.
 - At cutoff 139, nine primitive quadratic characters yield 11 pointwise candidates. Three prospective record locations are 37,764,610,555 (149), 48,194,014,340 (157), 83,441,524,724 (167); global strict-record status remains open.
@@ -61,4 +71,4 @@ For a source audit, pass this recovery directory as `--revision-dir`, materializ
 For immediate work, materialize W04/W06 using the existing live archive's verifier, execute the missing shards, and require full coverage validation before upgrading the record claim. Run the pinned Lean build and inspect all named theorem/axiom reports separately. No external submission or public claim upgrade is authorized merely by the handoff.
 
 
-**Current completion checkpoint:** [roadmap](../reports/FM06-COMPLETION-ROADMAP-2026-12-09.md) · [terminal receipt](../reports/technical/W14E5-Global-Representation-v0.1.0/FINAL-KERNEL-RECEIPT.json). 418 audited / 175 independently replayed; W14E.6 scalable quadratic and W14D.4 odd-order execution remain open.
+**Historical completion checkpoint:** [roadmap](../reports/FM06-COMPLETION-ROADMAP-2026-12-09.md) · [terminal receipt](../reports/technical/W14E5-Global-Representation-v0.1.0/FINAL-KERNEL-RECEIPT.json). 418 audited / 175 independently replayed; W14E.6 scalable quadratic and W14D.4 odd-order execution remain open.

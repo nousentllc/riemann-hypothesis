@@ -1,5 +1,22 @@
 # FM-06 synthesis register — W14E continuation
 
+<!-- WAVE_A_ROUTING -->
+## Current Wave A routing
+
+[Research ledger](../RESEARCH-LEDGER.md) · [Wave A receipts](technical/Wave-A-2026-12-10/README.md) · [Corrected W09 v0.2.1](research-synthesis-v0.2.1-w09/README.md).
+
+The older claim rows retain their dates. Later acceptance closes several local gaps. Use the current ledger to schedule work.
+
+| Subsequent track | Result | Remaining boundary |
+| --- | --- | --- |
+| D.6/D.8 | Complete 20k, 100k and 1M odd K, 20k/100k R. | 1M replay and 10M full aggregate |
+| E.7/G | Eight quadratic bands and seven mixed bands independently replayed. | Complete all-order eighth band |
+| D.9/D.10 | Packed pilots K, fixed-10M prefix joins through 2000001. | Full100 import and resource test |
+| G.3 | Packed finiteSharpFromOdd K with explicit OddPremise. | Actual premise discharge |
+| W09 | Repaired 37-root tail and 27-root global audits, phase correction and hardened replay. | Explicit analytic and finite premises |
+| H | Attempt-aware recovery and append-only draft archive. | Ongoing acceptance and verified restoration |
+<!-- END_WAVE_A_ROUTING -->
+
 This register indexes new small technical checkpoints, not revised manuscript editions. Read the report and exact verdict before drafting or promoting a claim. The machine-readable claims retain separate C/N/K/R/O evidence levels and explicit limitations. Use the latest accepted gate in the [research ledger](../RESEARCH-LEDGER.md) for current status, not an old candidate or workflow submission.
 
 | Stable claim IDs | Report and evidence | Reuse target | Unclosed boundary |
