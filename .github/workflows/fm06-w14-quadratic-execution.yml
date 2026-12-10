@@ -1,0 +1,100 @@
+name: FM-06 W14E.7 concrete quadratic kernel execution
+on:
+  push:
+    branches: [experiments/fm06-dirichlet-grh-public, experiments/fm06-w07-formal-closure]
+    paths:
+      - '.github/workflows/fm06-w14-quadratic-execution.yml'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/ci/w14-quadratic-execution/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fm06-w14-quadratic-execution.yml-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PYTHONOPTIMIZE: '0'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  kernel:
+    strategy:
+      fail-fast: false
+      matrix:
+        layer: [pilot]
+    if: github.repository == 'nousentllc/riemann-hypothesis' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      LEAN_ABORT_ON_PANIC: '1'
+      MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: wheel
+          sparse-checkout: |
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wheel-lean/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-quadratic-correspondence/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-global-quadratic/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-quadratic-representation/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-budget-refinement/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-quadratic-execution/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/repair_prime_order.py
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 107a1194d4f48458a66340935fb889d03b13ab09
+          path: checkpoint
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen
+          persist-credentials: false
+      - name: Pinned input and Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C checkpoint rev-parse HEAD)" = "107a1194d4f48458a66340935fb889d03b13ab09"
+          python3 checkpoint/research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen/verify.py --materialize w04-w06 --output "$RUNNER_TEMP/w04"
+          (cd "$RUNNER_TEMP/w04" && sha256sum -c SHA256SUMS)
+          cd "$RUNNER_TEMP"
+          curl --retry 4 -fsSL https://github.com/leanprover/elan/releases/download/v4.2.2/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo '40ec208731c4696ac80982ca29e7ad4c2c7c4fe410964d0131c581dd3240de79  elan.tar.gz' | sha256sum -c
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile and audit concrete quadratic shards
+        shell: bash
+        env:
+          LAYER: ${{ matrix.layer }}
+        run: |
+          set -euo pipefail
+          test "$(git -C wheel rev-parse HEAD)" = "$GITHUB_SHA"
+          out="$RUNNER_TEMP/w14-quadratic-execution"
+          mkdir -p "$out"
+          src="wheel/research/uriel/experiments/fm06-dirichlet-grh/ci"
+          cp "$src/w14-quadratic-execution/"{generate.py,audit.py,PROTOCOL.md} "$out/"
+          cp "$src/w14-wheel-lean/WheelArithmetic.lean" "$src/w14-quadratic-correspondence/SignedEnumerator.lean" "$src/w14-global-quadratic/QuadraticSemantics.lean" "$src/w14-budget-refinement/QuadraticFast.lean" "$out/"
+          echo "059f05b37d59a80d03b3cbf8b60579b51816e0bedd5386e55257982b34ae4126  $out/WheelArithmetic.lean" | sha256sum -c -
+          echo "a09acd57ce530ddf1e27e544d97da248164c7ec9b89c4e86ecf90e1df8463fca  $out/SignedEnumerator.lean" | sha256sum -c -
+          echo "79aac4580a258db000817e986dc946540d8423cb9491d8d9a65d29d743fd9cc5  $out/QuadraticSemantics.lean" | sha256sum -c -
+          echo "3eb7b862415301fb18eb35dee7ae44b31a33d9826417890eae3b9c8c66e27961  $out/QuadraticFast.lean" | sha256sum -c -
+          python3 "$out/generate.py" "$LAYER" "$out"
+          cd "$RUNNER_TEMP/w04/lean"
+          lean --version | tee "$out/lean-version.log"
+          lake update 2>&1 | tee "$out/lake-update.log"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+          cp lake-manifest.json "$out/lake-manifest.json"
+          lake exe cache get 2>&1 | tee "$out/cache.log"
+          export LEAN_PATH="$PWD:${LEAN_PATH:-}"
+          for dep in WheelArithmetic SignedEnumerator QuadraticSemantics QuadraticFast; do cp "$out/$dep.lean" .; lake env lean -o "$dep.olean" "$dep.lean" 2>&1 | tee "$out/$dep.log"; done
+          cp "$out/QuadraticConcrete.lean" .
+          /usr/bin/time -v -o "$out/resource.log" timeout 900 lake env lean -o QuadraticConcrete.olean QuadraticConcrete.lean 2>&1 | tee "$out/kernel.log"
+          cp QuadraticConcrete.olean "$out/"
+          python3 "$out/audit.py" "$out" | tee "$out/verdict.json"
+          (cd "$out" && sha256sum *.lean *.py *.json QuadraticConcrete.olean kernel.log resource.log PROTOCOL.md > SHA256SUMS)
+          cat "$out/resource.log"
+          cat "$out/verdict.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-w14-quadratic-execution-${{ matrix.layer }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w14-budget-refinement
+          if-no-files-found: warn
+          retention-days: 90
