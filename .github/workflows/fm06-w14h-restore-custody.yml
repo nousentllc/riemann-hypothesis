@@ -9,6 +9,10 @@ permissions:
 jobs:
   restore:
     if: github.repository == 'nousentllc/riemann-hypothesis' && github.ref == 'refs/heads/experiments/fm06-w07-formal-closure'
+    # The unpublished draft returned HTTP 403 to a contents-read job.
+    # This job only retrieves assets and writes its own temporary files.
+    permissions:
+      contents: write
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
