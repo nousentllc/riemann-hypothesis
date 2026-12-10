@@ -1,0 +1,3 @@
+# W14G — first seven mixed finite bands
+
+We can close the first seven actual W09 finite bands independently of the high-cap odd scale campaign. The final proof consumes the accepted quadratic empty lists and concrete odd primitive-conductor cost exclusion. Each band is scoped to its exact A,B,y rather than borrowing a looser 167 cutoff from the 20k engineering pilot. This is a candidate execution submission, not accepted until all actual group and aggregate gates pass. See [protocol](../../../ci/w14-odd-bands/PROTOCOL.md).
