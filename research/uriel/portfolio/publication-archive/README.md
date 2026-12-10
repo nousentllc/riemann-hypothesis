@@ -4,6 +4,10 @@ This archive publishes the completed Riemann studies and related editions recove
 
 The historical papers and existing ZIPs are retained in their released form. Where a corrected ZIP added a PDF and TeX, both versions are labeled. The interim reader snapshot records a separate stage of that experiment. The archive preserves the reported mathematical and verification scope of each edition.
 
+## Overarching research synthesis
+
+[From Proof Architecture to Certified Knowledge — v0.1.0 custody checkpoint](proof-architecture-synthesis/v0.1.0/CUSTODY.md). Author-review draft and publication-planning materials; original full package verified locally, remaining local-source/binary transfer explicitly pending. Does not supersede the individual studies.
+
 ## Manuscripts and release packages
 
 | Study or edition | Files |
