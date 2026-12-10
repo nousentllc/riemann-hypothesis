@@ -30,6 +30,8 @@ This register indexes new small technical checkpoints, not revised manuscript ed
 | W14H-R-recovery | [Terminal replay/custody](technical/W14H-Independent-Recompute-v0.1.0/TERMINAL-CUSTODY-REPLAY-RECEIPT.json) | Reproducibility | Historical roots recovered, 65 ZIPs preserved; fresh endpoint replays open |
 | W09-N-bridge | [Analytic bridge](technical/W09-Analytic-Bridge-v0.1.0/README.md) | W09 | Elementary K pending; explicit formula and LLS global theorem open |
 
+| W14H-R20K; W09-K-elementary | [20k dual replay](technical/W14H-Independent-Recompute-v0.1.0/20K-DUAL-REPLAY-RECEIPT.json) · [W09 kernel receipt](technical/W09-Analytic-Bridge-v0.1.0/KERNEL-RECEIPT.json) | W14/W09 | 20k R, 41 elementary K roots; global theorem open |
+
 ## State recovery
 
 W14E.5 arithmetic: 1248 primitive nonprincipal signatures, 8736 cost equalities, 14322 direct/induced incidence comparisons. [Exact verdict](technical/W14E5-Global-Representation-v0.1.0/verdict.json). Formal gates separately judged.

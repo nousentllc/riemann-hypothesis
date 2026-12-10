@@ -21,3 +21,7 @@ Original archival attempt 48476546256 failed after downloading/checking original
 ## Terminal historical recovery and original custody
 
 [Terminal custody/replay receipt](TERMINAL-CUSTODY-REPLAY-RECEIPT.json): 65 original ZIPs verified in Library and unpublished draft release. Both historical streams recovered by fresh dual replay and raw-byte readback. The fresh endpoint repair runs are not yet accepted. Automatic new-draft creation encountered HTTP 403; no publication.
+
+## Fresh 20k R gate
+
+[20K-DUAL-REPLAY-RECEIPT.json](20K-DUAL-REPLAY-RECEIPT.json) records accepted actual endpoint, export identity, both checkers, and ZIP custody. Other new R gates remain pending.

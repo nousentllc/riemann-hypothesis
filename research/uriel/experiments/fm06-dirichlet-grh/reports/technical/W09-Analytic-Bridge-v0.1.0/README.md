@@ -9,3 +9,7 @@ The two-term angular upper bounds are formally staged from a completed square. T
 ## Lean bridge repair
 
 Initial runs 48479971747 and 48480120259 failed, with latest log reporting four noncomputable real-valued definitions and a redundant tactic after norm_num. Source ecbbc9084 marks the definitions noncomputable and removes the discharged tactic. [Repair run 48480556064](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48480556064) submitted; terminal axiom-audited acceptance still required.
+
+## Accepted elementary gate
+
+[KERNEL-RECEIPT.json](KERNEL-RECEIPT.json): repaired run 48480556064 succeeded for all 41 named declarations. This is K for elementary bridges only. Explicit-formula formalization, special-function enclosures, LLS/GRH transport and global composition remain open.
