@@ -60,6 +60,10 @@ All twenty B=100000,y=167 group jobs passed run 48470138979, covering 99998 slot
 
 Complete 1M numerical preflight now executed over all 100 groups, with 999,998 contiguous slots, 259,798 admissible pairs, 138,354 distinct admissible conductors, 261,693 selected full-rank basis blocks, 336,453 selected labels, 15,700 leaves, minimum lower budget 1,001,817 and zero failures. The shape count and rank histogram reproduce the prior inventory exactly. 257,914 pairs require one basis, 1,873 two, and 11 three. Pair counts 2,459–3,077 per group; basis counts 2,459–4,972. This is exact arithmetic N, not a kernel theorem. Six Lean pilot jobs in run 48472881051 were in progress at the last inspection; no K claims for those jobs yet. [Full preflight](reports/technical/W14D7-High-Conductor-Scaling-v0.1.0/1M-FULL-PREFLIGHT.json) · [code](reports/technical/W14D7-High-Conductor-Scaling-v0.1.0/full1m-preflight.js). Source commit edaf51455e67d25fcccde798df55493e40fa76fd.
 
+## W14H independent recompute and durable custody (N; K/R/custody pending)
+
+[Checkpoint](reports/technical/W14H-Independent-Recompute-v0.1.0/README.md). Fresh C++ execution matches all eight bands (final odd 2,408,932 pairs, 2,426,527 bases, 3,201,474 labels; minimum 10,000,579; zero odd failures and quadratic survivors; positive control at 89 reproduced). Four pinned fresh Lean rebuild/dual replay candidates and original-artifact custody candidate staged; no new R until exact proof bytes and both checker verdicts, no custody claim before release readback. W14D.7 pilot terminal 5/6 successful; high 10M group timed out at exit 124, no complete 1M/10M proof. No new publication.
+
 ## Current accepted frontier
 | Wave | Status | Evidence / limitation |
 |---|---|---|

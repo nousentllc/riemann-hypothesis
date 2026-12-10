@@ -23,6 +23,8 @@ This register indexes new small technical checkpoints, not revised manuscript ed
 
 | W14D7-N1/N2/O1 | [Matched-width high-conductor pilot](technical/W14D7-High-Conductor-Scaling-v0.1.0/README.md) | W14/W09 | Six exact numerical intervals and full 1M numerical rank-budget preflight pass; Lean pilot in progress, no complete 1M/10M K |
 
+| W14H-N1/O1 | [Independent recompute and binary custody](technical/W14H-Independent-Recompute-v0.1.0/README.md) | W14/W09 | Local full numerical recompute passed; fresh K/R and durable custody submitted, not accepted |
+
 ## State recovery
 
 W14E.5 arithmetic: 1248 primitive nonprincipal signatures, 8736 cost equalities, 14322 direct/induced incidence comparisons. [Exact verdict](technical/W14E5-Global-Representation-v0.1.0/verdict.json). Formal gates separately judged.

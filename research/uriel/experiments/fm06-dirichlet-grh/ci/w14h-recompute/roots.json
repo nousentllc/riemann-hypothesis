@@ -1,0 +1,64 @@
+[
+  {
+    "key": "20k",
+    "old": "fm06-w14-odd-scale",
+    "pin": "786b5d7f960311b9d7aacf2b33bd8f40ebda568f",
+    "module": "OddScaleAll",
+    "verdict": "assembly-verdict.json",
+    "source": "52887407915e754fd77972ce2803eaa0e556a5ef3223f5d712cd430aee1d2283",
+    "roots": [
+      "FM06.OddScale.B20000Y167.completeOdd"
+    ],
+    "count": 10
+  },
+  {
+    "key": "100k",
+    "old": "fm06-w14-odd-scale100k",
+    "pin": "ae5cb5a4420e9d5987e3eb5fcb61f12bc37312ea",
+    "module": "OddScaleAll",
+    "verdict": "assembly-verdict.json",
+    "source": "7dd1e59d15669829d31198332daa5bd4cc8444474d9e5cca368a26cea904f4a4",
+    "roots": [
+      "FM06.OddScale.B100000Y167.completeOdd"
+    ],
+    "count": 21
+  },
+  {
+    "key": "mixed7",
+    "old": "fm06-w14-odd-bands",
+    "pin": "43d56d64a4dabf989810f1b8e71196e83b68e13e",
+    "module": "SmallBands",
+    "verdict": "mixed-verdict.json",
+    "source": "56bbdc831f952b4f9aa6e420f3ed9bd9101d013805c375ce1bb14e1dca315e7c",
+    "roots": [
+      "FM06.SmallBandIntegration.band1",
+      "FM06.SmallBandIntegration.band2",
+      "FM06.SmallBandIntegration.band3",
+      "FM06.SmallBandIntegration.band4",
+      "FM06.SmallBandIntegration.band5",
+      "FM06.SmallBandIntegration.band6",
+      "FM06.SmallBandIntegration.band7"
+    ],
+    "count": 15
+  },
+  {
+    "key": "quadratic8",
+    "old": "fm06-w14-quadratic-execution",
+    "pin": "fc6e3267c561c00c07e76f8c675f73ebe066e141",
+    "module": "QuadAll",
+    "verdict": "verdict.json",
+    "source": "f550a9bce56a538a28eff39b1017cdb091d38a6fd605d0abfe5735df709d4542",
+    "roots": [
+      "FM06.QuadraticExecution.b1_0_8empty",
+      "FM06.QuadraticExecution.b2_0_24empty",
+      "FM06.QuadraticExecution.b3_0_120empty",
+      "FM06.QuadraticExecution.b4_0_840empty",
+      "FM06.QuadraticExecution.b5_0_840empty",
+      "FM06.QuadraticExecution.b6_0_840empty",
+      "FM06.QuadraticExecution.b7_0_9240empty",
+      "FM06.QuadraticExecution.finalEmpty",
+      "FM06.QuadraticExecution.finalCover"
+    ],
+    "count": 18
+  }
+]

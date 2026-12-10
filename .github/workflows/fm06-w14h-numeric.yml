@@ -1,0 +1,37 @@
+name: FM-06 W14H independent numerical recompute
+on:
+  push:
+    branches: [experiments/fm06-w07-formal-closure]
+    paths: ['.github/workflows/fm06-w14h-numeric.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recompute:
+    if: github.repository == 'nousentllc/riemann-hypothesis'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 44e1715cfd93f2f89e55948b91e3d0ef86ddc3ee
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/reports/technical/W14E6-D4-Conductor-Budget-v0.1.0/
+          persist-credentials: false
+      - name: Compile and compare full independent arithmetic
+        run: |
+          set -euo pipefail
+          src="research/uriel/experiments/fm06-dirichlet-grh/reports/technical/W14E6-D4-Conductor-Budget-v0.1.0"
+          test "$(git hash-object "$src/independent.cpp")" = 7576b2b0f849405c7b25ee69706d57af29f80f04
+          out="$RUNNER_TEMP/numeric"; mkdir -p "$out"
+          cp "$src/independent.cpp" "$src/independent.log" "$out/"
+          g++ --version > "$out/compiler.txt"
+          g++ -std=c++17 -O3 -Wall -Wextra "$out/independent.cpp" -o "$out/independent"
+          /usr/bin/time -v -o "$out/recompute.time" "$out/independent" | tee "$out/recompute.log"
+          diff -u "$out/independent.log" "$out/recompute.log"
+          (cd "$out" && sha256sum independent.cpp independent independent.log recompute.log compiler.txt recompute.time > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-w14h-numeric-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/numeric
+          retention-days: 90

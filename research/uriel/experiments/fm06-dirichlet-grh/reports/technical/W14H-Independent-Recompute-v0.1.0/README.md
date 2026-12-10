@@ -1,0 +1,13 @@
+# W14H — Independent Recompute, Proof Replay and Binary Custody
+
+## Pre-registered scope
+Four fresh formal reproductions at immutable accepted source pins: 20k, 100k, first seven mixed bands, all eight quadratic bands. Replay the named accepted endpoint theorems and their full transitive proof cones, not every unrelated definition/control root from the historical inventory. Recompile every group from source, check regenerated assembly source hash against its prior accepted receipt, then export actual theorem roots. Preserve exact byte stream (lossless zstd), inventory, exact executables, source and resource logs. Stock leanchecker and con-ron --verified --jobs=2 must both accept the same stream, with pre/post hash agreement and compressed round-trip. No new R before terminal audit. At large scope export/checker resource failure is an admissible negative result.
+
+## Independent numerical reproduction
+Local fresh g++ 14.2.0 run of exact C++ source Git blob 7576b2b0f849405c7b25ee69706d57af29f80f04 reproduced all eight finite bands, 2,408,932 final odd pairs, 2,426,527 bases, 3,201,474 labels, minimum lower 10,000,579, zero odd failures and zero quadratic survivors; positive control (-5053620,5053620) at cutoff 89. A separate CI recompute is submitted. This is N, not a 10M odd kernel theorem.
+
+## Custody
+Existing original runs: 20k (10 ZIPs), 100k (21), first seven bands (15), quadratic (18), historical 166-root replay (1). 65 total; original replay artifact contains logs/receipt, not the serialized stream. New unpublished draft GitHub release archives original ZIPs byte-for-byte; SHA-256 compared to GitHub digest and each release asset fetched back and rehashed. Retain failed artifacts separately, never overwrite. New replay exports are initially Actions artifacts, require a separate durable custody transfer after completion; no claim of durable custody until read-back passes. Direct Drive connector transfer blocked by file reference schema mismatch; local 100k aggregate ZIP verified against the original SHA-256 11513fed837b6c053162e8ede343db8d3c315a87e32b00f5d9854d2a0fa9fba8. No new public manuscript or release publication.
+
+## Open high-scale gate
+W14D.7 run 48472881051: five of six pilots passed, 10M highest conductor group timed out (exit 124) after independent numeric plan agreement. No 1M/10M complete kernel theorem; final mixed band and W09 analytic global closure remain open. This campaign reproduces accepted finite results, not a replacement for the final odd proof. Source/axiom/root and replay scope fixed in [roots.json](../../../ci/w14h-recompute/roots.json).

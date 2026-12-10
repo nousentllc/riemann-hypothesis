@@ -1,0 +1,36 @@
+name: FM-06 W14H original binary custody
+on:
+  push:
+    branches: [experiments/fm06-w07-formal-closure]
+    paths: ['.github/workflows/fm06-w14h-custody.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  custody:
+    if: github.repository == 'nousentllc/riemann-hypothesis' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w14h-recompute/
+          persist-credentials: false
+      - name: Preserve and read back 65 original artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 "research/uriel/experiments/fm06-dirichlet-grh/ci/w14h-recompute/archive_run.py" "research/uriel/experiments/fm06-dirichlet-grh/ci/w14h-recompute/original-runs.json" "$RUNNER_TEMP/custody"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-w14h-custody-receipt-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/custody/CUSTODY-MANIFEST.json
+            ${{ runner.temp }}/custody/CUSTODY-VERDICT.json
+          retention-days: 90
