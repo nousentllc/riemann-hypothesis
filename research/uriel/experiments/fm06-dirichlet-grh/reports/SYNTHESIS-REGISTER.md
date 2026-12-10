@@ -22,6 +22,8 @@ W14E.5 arithmetic: 1248 primitive nonprincipal signatures, 8736 cost equalities,
 
 4. W14E.4 source commit `0a646429cd6c4dec841e90d95bc33729653cf5ef`, accepted three-layer run `48432045221`: [receipt](technical/W14E4-CRT-Semantics-v0.1.0/KERNEL-RECEIPT.json). 34 new audited declarations (13 CRT + 9 reference semantics + 12 prime-star transport), cumulative 387/175 K/R. The exact arithmetic experiment is preserved at bd7d378a3a627abb095c2df7f39b4e53c023885f. Next global representation proof must consume these interfaces, not redo the local results.
 
+5. W14E.5 numerical source `614b34e1413872293336bdc40b4eedac493b0619`; symbol/shape source `aba90622ef3f1dae5d8a0c55b418d003fefb87dc`, run 48435644356 symbols PASS (13 new K; 400/175 cumulative). Global/cost repair source `79c20c30da44184c89145fceb9593177d4352f81`, run 48436184877; inspect actual gate verdicts. [Formalization](technical/W14E5-Global-Representation-v0.1.0/FORMALIZATION.md). The composition candidate is separate and unexecuted.
+
 ## Required future checkpoint format
 
 Use a versioned directory with a compact technical report, fixed-scope protocol, exact code or source pin, raw/directed verdict, claim IDs with evidence levels, limitations, and the next proof obligation. Preserve failures and the original source pins. Update this register and the main evidence ledger when a result is accepted; do not overwrite the historical mathematical record or the canonical monograph. Link new report sources in the next manuscript revision rather than re-deriving or rounding away scope.
