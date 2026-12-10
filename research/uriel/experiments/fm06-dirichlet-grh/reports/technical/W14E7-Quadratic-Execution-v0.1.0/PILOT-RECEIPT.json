@@ -1,0 +1,1695 @@
+{
+  "schema": "fm06-lean-gate-receipt-v1",
+  "level": "K",
+  "source_commit": "f54b15d0d66e0394f673c87f4fb3b7fed76d6dea",
+  "workflow_run": 48465163365,
+  "job_id": 148875192526,
+  "artifact_id": null,
+  "artifact_limitation": "Workflow upload path pointed to old refinement directory; no artifact was uploaded. Actual terminal source/axiom log PASS. Re-execute pilot with corrected artifact path for durable source and olean.",
+  "toolchain": "Lean 4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "independent_replay": false,
+  "resource": {
+    "user_s": 59.58,
+    "sys_s": 10.8,
+    "wall_s": 50.71,
+    "max_rss_kib": 9277156
+  },
+  "status": "PASS",
+  "job": "pilot",
+  "source_sha256": "2d5d196ca7f78fcc216e2f8cb06d2f11f7a58fb37dbf2e150b9673870bca0a0f",
+  "roots": {
+    "FM06.QuadraticExecution.b1_0_8ps": [],
+    "FM06.QuadraticExecution.b1_0_8ts": [],
+    "FM06.QuadraticExecution.b1_0_8pcheck": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b1_0_8tcheck": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b1_0_8period": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b1_0_8primeList": [],
+    "FM06.QuadraticExecution.b1_0_8primeComplete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b1_0_8nodup": [],
+    "FM06.QuadraticExecution.b1_0_8_s0": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b1_0_8cover": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b1_0_8empty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b2_0_24ps": [],
+    "FM06.QuadraticExecution.b2_0_24ts": [],
+    "FM06.QuadraticExecution.b2_0_24pcheck": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b2_0_24tcheck": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b2_0_24period": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b2_0_24primeList": [],
+    "FM06.QuadraticExecution.b2_0_24primeComplete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b2_0_24nodup": [],
+    "FM06.QuadraticExecution.b2_0_24_s0": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b2_0_24cover": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b2_0_24empty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b3_0_120ps": [],
+    "FM06.QuadraticExecution.b3_0_120ts": [],
+    "FM06.QuadraticExecution.b3_0_120pcheck": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b3_0_120tcheck": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b3_0_120period": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b3_0_120primeList": [],
+    "FM06.QuadraticExecution.b3_0_120primeComplete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b3_0_120nodup": [],
+    "FM06.QuadraticExecution.b3_0_120_s0": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b3_0_120_s32": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b3_0_120_s64": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b3_0_120_s96": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b3_0_120cover": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b3_0_120empty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840ps": [],
+    "FM06.QuadraticExecution.b4_0_840ts": [],
+    "FM06.QuadraticExecution.b4_0_840pcheck": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840tcheck": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840period": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840primeList": [],
+    "FM06.QuadraticExecution.b4_0_840primeComplete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840nodup": [],
+    "FM06.QuadraticExecution.b4_0_840_s0": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840_s32": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840_s64": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840_s96": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840_s128": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840_s160": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840_s192": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840_s224": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840_s256": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840_s288": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840_s320": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840_s352": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840_s384": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840_s416": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840_s448": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840_s480": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840_s512": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840_s544": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840_s576": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840_s608": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840_s640": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840_s672": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840_s704": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840_s736": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840_s768": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840_s800": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840_s832": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840cover": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b4_0_840empty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840ps": [],
+    "FM06.QuadraticExecution.b5_0_840ts": [],
+    "FM06.QuadraticExecution.b5_0_840pcheck": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840tcheck": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840period": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840primeList": [],
+    "FM06.QuadraticExecution.b5_0_840primeComplete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840nodup": [],
+    "FM06.QuadraticExecution.b5_0_840_s0": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840_s32": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840_s64": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840_s96": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840_s128": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840_s160": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840_s192": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840_s224": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840_s256": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840_s288": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840_s320": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840_s352": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840_s384": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840_s416": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840_s448": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840_s480": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840_s512": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840_s544": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840_s576": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840_s608": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840_s640": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840_s672": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840_s704": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840_s736": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840_s768": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840_s800": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840_s832": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840cover": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b5_0_840empty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840ps": [],
+    "FM06.QuadraticExecution.b6_0_840ts": [],
+    "FM06.QuadraticExecution.b6_0_840pcheck": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840tcheck": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840period": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840primeList": [],
+    "FM06.QuadraticExecution.b6_0_840primeComplete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840nodup": [],
+    "FM06.QuadraticExecution.b6_0_840_s0": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840_s32": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840_s64": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840_s96": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840_s128": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840_s160": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840_s192": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840_s224": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840_s256": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840_s288": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840_s320": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840_s352": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840_s384": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840_s416": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840_s448": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840_s480": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840_s512": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840_s544": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840_s576": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840_s608": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840_s640": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840_s672": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840_s704": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840_s736": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840_s768": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840_s800": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840_s832": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840cover": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b6_0_840empty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240ps": [],
+    "FM06.QuadraticExecution.b7_0_9240ts": [],
+    "FM06.QuadraticExecution.b7_0_9240pcheck": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240tcheck": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240period": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240primeList": [],
+    "FM06.QuadraticExecution.b7_0_9240primeComplete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240nodup": [],
+    "FM06.QuadraticExecution.b7_0_9240_s0": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s32": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s64": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s96": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s128": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s160": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s192": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s224": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s256": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s288": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s320": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s352": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s384": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s416": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s448": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s480": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s512": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s544": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s576": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s608": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s640": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s672": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s704": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s736": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s768": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s800": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s832": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s864": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s896": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s928": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s960": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s992": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1024": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1056": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1088": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1120": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1152": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1184": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1216": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1248": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1280": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1312": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1344": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1376": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1408": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1440": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1472": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1504": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1536": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1568": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1600": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1632": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1664": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1696": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1728": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1760": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1792": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1824": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1856": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1888": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1920": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1952": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s1984": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2016": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2048": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2080": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2112": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2144": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2176": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2208": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2240": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2272": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2304": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2336": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2368": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2400": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2432": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2464": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2496": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2528": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2560": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2592": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2624": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2656": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2688": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2720": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2752": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2784": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2816": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2848": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2880": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2912": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2944": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s2976": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3008": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3040": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3072": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3104": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3136": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3168": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3200": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3232": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3264": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3296": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3328": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3360": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3392": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3424": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3456": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3488": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3520": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3552": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3584": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3616": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3648": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3680": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3712": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3744": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3776": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3808": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3840": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3872": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3904": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3936": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s3968": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4000": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4032": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4064": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4096": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4128": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4160": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4192": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4224": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4256": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4288": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4320": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4352": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4384": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4416": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4448": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4480": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4512": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4544": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4576": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4608": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4640": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4672": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4704": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4736": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4768": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4800": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4832": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4864": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4896": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4928": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4960": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s4992": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5024": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5056": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5088": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5120": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5152": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5184": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5216": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5248": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5280": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5312": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5344": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5376": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5408": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5440": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5472": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5504": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5536": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5568": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5600": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5632": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5664": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5696": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5728": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5760": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5792": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5824": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5856": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5888": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5920": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5952": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s5984": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6016": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6048": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6080": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6112": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6144": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6176": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6208": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6240": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6272": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6304": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6336": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6368": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6400": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6432": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6464": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6496": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6528": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6560": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6592": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6624": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6656": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6688": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6720": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6752": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6784": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6816": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6848": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6880": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6912": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6944": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s6976": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7008": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7040": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7072": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7104": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7136": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7168": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7200": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7232": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7264": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7296": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7328": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7360": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7392": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7424": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7456": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7488": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7520": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7552": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7584": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7616": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7648": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7680": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7712": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7744": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7776": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7808": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7840": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7872": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7904": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7936": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s7968": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8000": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8032": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8064": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8096": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8128": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8160": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8192": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8224": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8256": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8288": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8320": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8352": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8384": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8416": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8448": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8480": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8512": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8544": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8576": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8608": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8640": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8672": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8704": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8736": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8768": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8800": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8832": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8864": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8896": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8928": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8960": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s8992": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s9024": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s9056": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s9088": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s9120": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s9152": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s9184": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240_s9216": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240cover": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b7_0_9240empty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b8_0_32ps": [],
+    "FM06.QuadraticExecution.b8_0_32ts": [],
+    "FM06.QuadraticExecution.b8_0_32pcheck": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b8_0_32tcheck": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b8_0_32period": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b8_0_32primeList": [],
+    "FM06.QuadraticExecution.b8_0_32primeComplete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b8_0_32nodup": [],
+    "FM06.QuadraticExecution.b8_0_32_s0": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b8_0_32cover": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b8_60000_60032ps": [],
+    "FM06.QuadraticExecution.b8_60000_60032ts": [],
+    "FM06.QuadraticExecution.b8_60000_60032pcheck": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b8_60000_60032tcheck": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b8_60000_60032period": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b8_60000_60032primeList": [],
+    "FM06.QuadraticExecution.b8_60000_60032primeComplete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b8_60000_60032nodup": [],
+    "FM06.QuadraticExecution.b8_60000_60032_s60000": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b8_60000_60032cover": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b8_120088_120120ps": [],
+    "FM06.QuadraticExecution.b8_120088_120120ts": [],
+    "FM06.QuadraticExecution.b8_120088_120120pcheck": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b8_120088_120120tcheck": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b8_120088_120120period": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b8_120088_120120primeList": [],
+    "FM06.QuadraticExecution.b8_120088_120120primeComplete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b8_120088_120120nodup": [],
+    "FM06.QuadraticExecution.b8_120088_120120_s120088": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.b8_120088_120120cover": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.controlps": [],
+    "FM06.QuadraticExecution.controlts": [],
+    "FM06.QuadraticExecution.controlShape": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.controlBudget": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.controlReject": [
+      "propext"
+    ],
+    "FM06.QuadraticExecution.corruptMask": [
+      "propext"
+    ]
+  },
+  "root_count": 482,
+  "targets": [
+    {
+      "band": 1,
+      "A": 3,
+      "B": 3,
+      "y": 2,
+      "W": 8,
+      "lo": 0,
+      "hi": 8,
+      "prefix": [
+        2
+      ],
+      "tail": [],
+      "tag": "b1_0_8",
+      "shard_count": 1
+    },
+    {
+      "band": 2,
+      "A": 4,
+      "B": 5,
+      "y": 3,
+      "W": 24,
+      "lo": 0,
+      "hi": 24,
+      "prefix": [
+        2,
+        3
+      ],
+      "tail": [],
+      "tag": "b2_0_24",
+      "shard_count": 1
+    },
+    {
+      "band": 3,
+      "A": 6,
+      "B": 11,
+      "y": 5,
+      "W": 120,
+      "lo": 0,
+      "hi": 120,
+      "prefix": [
+        2,
+        3,
+        5
+      ],
+      "tail": [],
+      "tag": "b3_0_120",
+      "shard_count": 4
+    },
+    {
+      "band": 4,
+      "A": 12,
+      "B": 19,
+      "y": 7,
+      "W": 840,
+      "lo": 0,
+      "hi": 840,
+      "prefix": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "tail": [],
+      "tag": "b4_0_840",
+      "shard_count": 27
+    },
+    {
+      "band": 5,
+      "A": 20,
+      "B": 69,
+      "y": 13,
+      "W": 840,
+      "lo": 0,
+      "hi": 840,
+      "prefix": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "tail": [
+        11,
+        13
+      ],
+      "tag": "b5_0_840",
+      "shard_count": 27
+    },
+    {
+      "band": 6,
+      "A": 70,
+      "B": 713,
+      "y": 29,
+      "W": 840,
+      "lo": 0,
+      "hi": 840,
+      "prefix": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "tail": [
+        11,
+        13,
+        17,
+        19,
+        23,
+        29
+      ],
+      "tag": "b6_0_840",
+      "shard_count": 27
+    },
+    {
+      "band": 7,
+      "A": 714,
+      "B": 22901,
+      "y": 71,
+      "W": 9240,
+      "lo": 0,
+      "hi": 9240,
+      "prefix": [
+        2,
+        3,
+        5,
+        7,
+        11
+      ],
+      "tail": [
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71
+      ],
+      "tag": "b7_0_9240",
+      "shard_count": 289
+    },
+    {
+      "band": 8,
+      "A": 22902,
+      "B": 10000000,
+      "y": 97,
+      "W": 120120,
+      "lo": 0,
+      "hi": 32,
+      "prefix": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13
+      ],
+      "tail": [
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97
+      ],
+      "tag": "b8_0_32",
+      "shard_count": 1
+    },
+    {
+      "band": 8,
+      "A": 22902,
+      "B": 10000000,
+      "y": 97,
+      "W": 120120,
+      "lo": 60000,
+      "hi": 60032,
+      "prefix": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13
+      ],
+      "tail": [
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97
+      ],
+      "tag": "b8_60000_60032",
+      "shard_count": 1
+    },
+    {
+      "band": 8,
+      "A": 22902,
+      "B": 10000000,
+      "y": 97,
+      "W": 120120,
+      "lo": 120088,
+      "hi": 120120,
+      "prefix": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13
+      ],
+      "tail": [
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41,
+        43,
+        47,
+        53,
+        59,
+        61,
+        67,
+        71,
+        73,
+        79,
+        83,
+        89,
+        97
+      ],
+      "tag": "b8_120088_120120",
+      "shard_count": 1
+    }
+  ],
+  "scope": "Concrete verified residue shards. Complete acceptedCandidates empty only for targets covering whole wheel; final-band partial jobs do not alone prove complete band."
+}

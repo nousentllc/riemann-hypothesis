@@ -80,7 +80,8 @@ def make(job,out):
         theorem("corruptMask",": tableCheck ⟨2,0,0⟩=false","decide +kernel",True)
     for root in roots: L.append("#print axioms "+root["name"])
     L.append("end FM06.QuadraticExecution")
-    (out/"QuadraticConcrete.lean").write_text("\n\n".join(L)+"\n")
-    (out/"plan.json").write_text(json.dumps({"job":job,"targets":plan,"roots":roots},indent=2)+"\n")
+    module="QuadPilot" if job=="pilot" else f"QuadGroup{int(job):02d}"
+    (out/(module+".lean")).write_text("\n\n".join(L)+"\n")
+    (out/"plan.json").write_text(json.dumps({"job":job,"module":module,"targets":plan,"roots":roots},indent=2)+"\n")
 if __name__=="__main__":
     make(sys.argv[1],Path(sys.argv[2]))

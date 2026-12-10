@@ -36,6 +36,10 @@ Formalization accepted at scoped K level: [protocol](ci/w14-quadratic-correspond
 
 Formal candidates staged in [refinement protocol](ci/w14-budget-refinement/PROTOCOL.md): cost-first signed wheel with verified minSqFac and sign tables/complete residue shards (18 named declarations), selected-label rank soundness and disjoint suppression-cost budget (7). Odd job 148834953505 accepted all seven selected-label/budget roots in run 48453369324; [receipt](reports/technical/W14E6-D4-Conductor-Budget-v0.1.0/ODD-KERNEL-RECEIPT.json). Quadratic repair source bebf3c9ddabba6df4bbac546bf9647141f3e3d67 passed all 20 named declarations in run 48454061207, job 148837345404 ([receipt](reports/technical/W14E6-D4-Conductor-Budget-v0.1.0/QUADRATIC-KERNEL-RECEIPT.json)). Structural square-divisor trial, validated sign masks, early budget rejection and exact residue coverage implication accepted; executable definitions have no Classical.choice. Current 445 audited / 175 independent replay. Full conductor routing, concrete complete finite execution and new independent replay remain open.
 
+## W14E.7 concrete quadratic pilot (K; final execution open)
+
+[Receipt](reports/technical/W14E7-Quadratic-Execution-v0.1.0/PILOT-RECEIPT.json): terminal run 48465163365, 482 generated audited declarations (distinct from the 445 research-interface inventory), including exact reference empty-list proofs for bands 1–7, three 32-residue tests for band 8 and positive-control rejection at 89. Source/axiom log PASS; artifact upload path error meant no artifact was uploaded. Corrected full matrix will repeat pilot and cover all 120120 final residues in 16 groups, followed by actual aggregate theorem. No full last-band or all-order claim, no independent replay increment.
+
 ## Current accepted frontier
 | Wave | Status | Evidence / limitation |
 |---|---|---|

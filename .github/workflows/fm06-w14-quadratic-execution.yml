@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        layer: [pilot]
+        layer: [pilot, '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15']
     if: github.repository == 'nousentllc/riemann-hypothesis' && github.event.repository.private == false
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -84,17 +84,96 @@ jobs:
           lake exe cache get 2>&1 | tee "$out/cache.log"
           export LEAN_PATH="$PWD:${LEAN_PATH:-}"
           for dep in WheelArithmetic SignedEnumerator QuadraticSemantics QuadraticFast; do cp "$out/$dep.lean" .; lake env lean -o "$dep.olean" "$dep.lean" 2>&1 | tee "$out/$dep.log"; done
-          cp "$out/QuadraticConcrete.lean" .
-          /usr/bin/time -v -o "$out/resource.log" timeout 900 lake env lean -o QuadraticConcrete.olean QuadraticConcrete.lean 2>&1 | tee "$out/kernel.log"
-          cp QuadraticConcrete.olean "$out/"
+          name=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["module"])' "$out/plan.json")
+          cp "$out/$name.lean" .
+          /usr/bin/time -v -o "$out/resource.log" timeout 900 lake env lean -o $name.olean $name.lean 2>&1 | tee "$out/kernel.log"
+          cp $name.olean "$out/"
           python3 "$out/audit.py" "$out" | tee "$out/verdict.json"
-          (cd "$out" && sha256sum *.lean *.py *.json QuadraticConcrete.olean kernel.log resource.log PROTOCOL.md > SHA256SUMS)
+          (cd "$out" && sha256sum *.lean *.py *.json $name.olean kernel.log resource.log PROTOCOL.md > SHA256SUMS)
           cat "$out/resource.log"
           cat "$out/verdict.json" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: fm06-w14-quadratic-execution-${{ matrix.layer }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/w14-budget-refinement
+          path: ${{ runner.temp }}/w14-quadratic-execution
+          if-no-files-found: warn
+          retention-days: 90
+
+  assemble:
+    needs: kernel
+    if: github.repository == 'nousentllc/riemann-hypothesis' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      LEAN_ABORT_ON_PANIC: '1'
+      MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: wheel
+          sparse-checkout: |
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wheel-lean/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-quadratic-correspondence/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-global-quadratic/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-quadratic-representation/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-budget-refinement/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-quadratic-execution/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/repair_prime_order.py
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 107a1194d4f48458a66340935fb889d03b13ab09
+          path: checkpoint
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen
+          persist-credentials: false
+      - name: Pinned input and Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C checkpoint rev-parse HEAD)" = "107a1194d4f48458a66340935fb889d03b13ab09"
+          python3 checkpoint/research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen/verify.py --materialize w04-w06 --output "$RUNNER_TEMP/w04"
+          (cd "$RUNNER_TEMP/w04" && sha256sum -c SHA256SUMS)
+          cd "$RUNNER_TEMP"
+          curl --retry 4 -fsSL https://github.com/leanprover/elan/releases/download/v4.2.2/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo '40ec208731c4696ac80982ca29e7ad4c2c7c4fe410964d0131c581dd3240de79  elan.tar.gz' | sha256sum -c
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: fm06-w14-quadratic-execution-*-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/quad-parts
+      - name: Assemble exact group coverage
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/quad-assembly"
+          mkdir -p "$out"
+          src="wheel/research/uriel/experiments/fm06-dirichlet-grh/ci"
+          cp "$src/w14-quadratic-execution/"{generate.py,assemble.py,assembly_audit.py,PROTOCOL.md} "$out/"
+          cp "$src/w14-wheel-lean/WheelArithmetic.lean" "$src/w14-quadratic-correspondence/SignedEnumerator.lean" "$src/w14-global-quadratic/QuadraticSemantics.lean" "$src/w14-budget-refinement/QuadraticFast.lean" "$out/"
+          cd "$RUNNER_TEMP/w04/lean"
+          lean --version | tee "$out/lean-version.log"
+          lake update 2>&1 | tee "$out/lake-update.log"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+          cp lake-manifest.json "$out/lake-manifest.json"
+          lake exe cache get 2>&1 | tee "$out/cache.log"
+          export LEAN_PATH="$PWD:${LEAN_PATH:-}"
+          for dep in WheelArithmetic SignedEnumerator QuadraticSemantics QuadraticFast; do cp "$out/$dep.lean" .; lake env lean -o "$dep.olean" "$dep.lean" 2>&1 | tee "$out/$dep.log"; done
+          python3 "$out/assemble.py" "$RUNNER_TEMP/quad-parts" "$out" "$PWD"
+          cp "$out/QuadAll.lean" .
+          /usr/bin/time -v -o "$out/resource.log" lake env lean -o QuadAll.olean QuadAll.lean 2>&1 | tee "$out/assembly.log"
+          cp QuadAll.olean "$out/"
+          python3 "$out/assembly_audit.py" "$out" | tee "$out/verdict.json"
+          (cd "$out" && sha256sum *.lean *.py *.json QuadAll.olean assembly.log resource.log PROTOCOL.md > SHA256SUMS)
+          cat "$out/resource.log"
+          cat "$out/verdict.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-w14-quadratic-assembly-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/quad-assembly
           if-no-files-found: warn
           retention-days: 90

@@ -13,6 +13,8 @@ This register indexes new small technical checkpoints, not revised manuscript ed
 
 | W14D4-C1/N1/K1; W14E6-N1/K1; W14D4-E6-N2 | [Conductor budgets and cost-first wheel](technical/W14E6-D4-Conductor-Budget-v0.1.0/README.md) | W14 scaling, W09 finite coverage | Exact N with separate C++ corroboration; 7 budget + 20 quadratic K roots; full finite kernel coverage open |
 
+| W14E7-K1 | [Concrete quadratic pilot](technical/W14E7-Quadratic-Execution-v0.1.0/README.md) · [receipt](technical/W14E7-Quadratic-Execution-v0.1.0/PILOT-RECEIPT.json) | W14/W09 | First seven complete quadratic bands K; last band and aggregate open; pilot artifact upload error |
+
 ## State recovery
 
 W14E.5 arithmetic: 1248 primitive nonprincipal signatures, 8736 cost equalities, 14322 direct/induced incidence comparisons. [Exact verdict](technical/W14E5-Global-Representation-v0.1.0/verdict.json). Formal gates separately judged.

@@ -32,6 +32,8 @@ The 94-page series is prepared locally; the PDF/TeX/ZIP transfer is pending. Exi
 
 ## Technical reports
 
+[W14E.7 — Concrete quadratic execution](technical/W14E7-Quadratic-Execution-v0.1.0/README.md). First seven bands accepted in Lean; full final band and aggregation in progress, not yet accepted.
+
 [W14D.4 / W14E.6 — Conductor budgets and cost-first signed wheel](technical/W14E6-D4-Conductor-Budget-v0.1.0/README.md). All eight bounded numerical bands pass on the new route; new compact sufficient odd conductor budget; seven selected-rank budget and twenty quadratic refinement K roots accepted; complete finite evaluation and independent replay open.
 
 [FM-06 completion assessment and roadmap](FM06-COMPLETION-ROADMAP-2026-12-09.md).
