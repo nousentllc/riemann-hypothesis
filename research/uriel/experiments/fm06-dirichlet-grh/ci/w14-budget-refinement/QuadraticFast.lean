@@ -3,16 +3,72 @@ import QuadraticSemantics
 namespace FM06.QuadraticFast
 open FM06.Wheel FM06.SignedEnumerator FM06.QuadraticSemantics
 
+/-- Stop at the square root. No library factorization or classical decision
+    is part of the executable path. -/
+def squareTrial (a : ℕ) : ℕ → ℕ → Bool
+  | 0,_ => true
+  | fuel+1,d =>
+    if a<d*d then true
+    else if d*d ∣ a then false
+    else squareTrial a fuel (d+1)
+
+theorem squareTrialSpec (a fuel d : ℕ) :
+    squareTrial a fuel d=true ↔
+      ∀ k, d≤k → k<d+fuel → k*k≤a → ¬ k*k ∣ a := by
+  induction fuel generalizing d with
+  | zero =>
+    constructor
+    · intro _ k hk1 hk2
+      omega
+    · intro _
+      rfl
+  | succ fuel ih =>
+    rw [squareTrial]
+    by_cases hstop : a<d*d
+    · rw [if_pos hstop]
+      constructor
+      · intro _ k hk _ hsq
+        have hh := Nat.mul_le_mul hk hk
+        omega
+      · intro _
+        rfl
+    · rw [if_neg hstop]
+      by_cases hd : d*d ∣ a
+      · rw [if_pos hd]
+        constructor
+        · simp
+        · intro h
+          exact False.elim (h d (by omega) (by omega) (by omega) hd)
+      · rw [if_neg hd,ih]
+        constructor
+        · intro h k hk1 hk2 hsq
+          by_cases he : k=d
+          · simpa [he] using hd
+          · exact h k (by omega) (by omega) hsq
+        · intro h k hk1 hk2 hsq
+          exact h k (by omega) (by omega) hsq
+
 def fastSquarefree (a : ℕ) : Bool :=
-  if a = 0 then true else decide (a.minSqFac = none)
+  if a=0 then true else squareTrial a a 2
 
 theorem fastSquarefreeEq (a : ℕ) : fastSquarefree a = squarefreeBit a := by
   by_cases ha : a=0
   · subst a; decide
   · have hp : 0<a := Nat.pos_of_ne_zero ha
     have ht : fastSquarefree a=true ↔ squarefreeBit a=true := by
-      rw [squarefreeBitSpec hp, Nat.squarefree_iff_minSqFac]
-      simp [fastSquarefree,ha]
+      rw [fastSquarefree,if_neg ha,squareTrialSpec,squarefreeBitSpec hp]
+      constructor
+      · intro h
+        apply Nat.squarefree_iff_prime_squarefree.mpr
+        intro q hq hd
+        have hqd : q ∣ a := dvd_trans (dvd_mul_right q q) hd
+        have hle := Nat.le_of_dvd hp hqd
+        have hsq := Nat.le_of_dvd hp hd
+        exact h q hq.two_le (by omega) hsq hd
+      · intro h k hk _ _ hd
+        have hu := h k hd
+        have he : k=1 := Nat.isUnit_iff.mp hu
+        omega
     cases h₁ : fastSquarefree a <;> cases h₂ : squarefreeBit a <;> simp_all
 
 def fastFundamental (s : Bool) (a : ℕ) : Bool :=
@@ -43,14 +99,19 @@ def tableCheck (t : SignTable) : Bool :=
     (fun a => tableBit t s a == negativeBit s a t.p))
 
 theorem tablePositive {t : SignTable} (h : tableCheck t = true) : 0 < t.p :=
-  of_decide_eq_true ((Bool.and_eq_true.mp h).1)
+  by
+    have h' := h
+    simp only [tableCheck,Bool.and_eq_true,decide_eq_true_eq] at h'
+    exact h'.1
 
 theorem tableBitEq {t : SignTable} (h : tableCheck t = true) (s : Bool) (a : ℕ) :
     tableBit t s a = negativeBit s a t.p := by
   have hp := tablePositive h
   have hper : 0 < signPeriod t.p := by unfold signPeriod; split <;> omega
   have hs : s ∈ [false,true] := by cases s <;> simp
-  have ht := List.all_eq_true.mp (Bool.and_eq_true.mp h).2 s hs
+  have h' := h
+  simp only [tableCheck,Bool.and_eq_true] at h'
+  have ht := List.all_eq_true.mp h'.2 s hs
   have hr := List.all_eq_true.mp ht (a % signPeriod t.p)
     (List.mem_range.mpr (Nat.mod_lt _ hper))
   have he := beq_iff_eq.mp hr
@@ -162,6 +223,8 @@ theorem coveredShardsEmpty {W A B : ℕ} (ps ts : List SignTable)
     have hfund : fastFundamental s a=true := by rw [fastFundamentalEq]; exact hf
     simp [hwithin,hfund] at hreject
 
+#print axioms squareTrial
+#print axioms squareTrialSpec
 #print axioms fastSquarefree
 #print axioms fastSquarefreeEq
 #print axioms fastFundamental

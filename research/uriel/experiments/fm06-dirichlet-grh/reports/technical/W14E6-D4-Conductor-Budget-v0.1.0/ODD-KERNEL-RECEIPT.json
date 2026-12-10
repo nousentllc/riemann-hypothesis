@@ -1,0 +1,53 @@
+{
+  "schema": "fm06-lean-gate-receipt-v1",
+  "status": "PASS",
+  "level": "K",
+  "source_commit": "617a001fc73f449af243546a28a30f0ebb544197",
+  "workflow_run": 48453369324,
+  "job_id": 148834953505,
+  "artifact_id": 16358590994,
+  "artifact_zip_sha256": "bffad4e1b468895453cb7693716dc358fc37b4089267b9cb04de2922994948b4",
+  "toolchain": "Lean 4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "independent_replay": false,
+  "layer": "odd",
+  "roots": {
+    "FM06.OddBudget.selectedRankSound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.OddBudget.selectedLabels": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.OddBudget.selectedSuppressed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.OddBudget.disjointHitBudget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.OddBudget.conductorBudgetSound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.OddBudget.conductorBudgetExcluded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.OddBudget.boundedGenerationFromConductorBudgets": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "source_sha256": "74c3a3d73a07ea1ada9351bb17e3f00338f045fb89eedaba97668f9368b1bdc6",
+  "scope": "Selected-label rank soundness, actual suppressed membership, disjoint budget inequality and general conductor-budget all-order interface. Concrete data checking and complete finite coverage remain open."
+}

@@ -1,3 +1,7 @@
 # Formalization checkpoint
 
 [QuadraticFast.lean](../../../ci/w14-budget-refinement/QuadraticFast.lean) · [OddBudget.lean](../../../ci/w14-budget-refinement/OddBudget.lean) · [protocol](../../../ci/w14-budget-refinement/PROTOCOL.md). These are newly submitted candidates, not accepted K roots. The selected-label theorem is adapted from the exact accepted Interpretation.lean proof (the coordinate construction and inverse rows are unchanged; final set of units is restricted to the actual selected labels). Preserve terminal gate receipts separately. All-band computational acceptance and full conductor order routing are explicit outstanding gates.
+
+## First formal gate
+
+[Run 48453369324](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48453369324), source `617a001fc73f449af243546a28a30f0ebb544197`. Odd job 148834953505 passed all seven roots ([exact receipt](ODD-KERNEL-RECEIPT.json)); new audited total 425, R 175. Quadratic job 148834953015 failed on two Boolean elimination elaborations and disclosed the transitive choice dependency of minSqFac on the executable path. Replace it with a structural square-divisor loop and equivalence proof; do not relax the no-choice gate. Earlier failed logs are preserved. Concrete finite execution still open.
