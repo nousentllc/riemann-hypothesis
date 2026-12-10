@@ -46,7 +46,9 @@ theorem oddLocalRepresentation (p : ℕ) (hp : p.Prime) (hp2 : p ≠ 2)
     (primitiveNonprincipal χ hprim hp.ne_one)
   intro q hq
   rw [he,primeSymbolStar p q hp hp2 hq]
-  rfl
+  change (↑(quadraticChar (ZMod p) (q : ZMod p)) : ℂ) =
+    ↑(quadraticChar (ZMod p) ((q : ℤ) : ZMod p))
+  rw [Int.cast_natCast]
 
 /-- Strong induction on the odd squarefree conductor. The base is the
 principal character at level one, not an excluded nontrivial character. -/

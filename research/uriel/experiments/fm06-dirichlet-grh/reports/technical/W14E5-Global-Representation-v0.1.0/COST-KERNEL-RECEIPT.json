@@ -1,0 +1,37 @@
+{
+  "schema": "fm06-lean-gate-receipt-v1",
+  "date": "2026-12-09",
+  "sourceCommit": "79c20c30da44184c89145fceb9593177d4352f81",
+  "run": 48436184877,
+  "job": 148775493944,
+  "level": "K",
+  "toolchain": "Lean 4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "artifact": 16350435954,
+  "artifact_zip_sha256": "5b82e54e8a45290fd89e600e20268845454c8b0c2ed5be314eced5b77b96a960",
+  "independentReplay": false,
+  "status": "PASS",
+  "layer": "cost",
+  "roots": {
+    "FM06.QuadraticCost.quadraticSuppressedValue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticCost.suppressionListProduct": [
+      "propext"
+    ],
+    "FM06.QuadraticCost.costEquality": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticCost.representedCostExcluded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "source_sha256": "8aaa2a6b0a59f5cc0b29503312d2f17192d42215988e1380c7183fb6f0f6103a",
+  "scope": "Exact W06 obstructionCost binding and exclusion for a represented quadratic character under complete nodup prime list, periodicity, interval and empty-candidate assumptions."
+}

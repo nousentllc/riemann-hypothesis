@@ -2,7 +2,7 @@
 
 **Current status:** [FM-06 authoritative research ledger](../RESEARCH-LEDGER.md) supersedes all dated status summaries below. Historical counts and claims are retained for provenance. Consult the ledger for accepted results, open obligations, and next execution gates.
 
-**W14E.5:** [technical checkpoint](../reports/technical/W14E5-Global-Representation-v0.1.0/README.md) · [synthesis register](../reports/SYNTHESIS-REGISTER.md). Symbol/shape gate accepted, 400/175 K/R; global/cost repair run 48436184877 separately judged. All-order composition candidate staged; no large finite kernel theorem.
+**W14E.5:** [technical checkpoint](../reports/technical/W14E5-Global-Representation-v0.1.0/README.md) · [synthesis register](../reports/SYNTHESIS-REGISTER.md). Symbol/shape and cost gates accepted, 404/175 K/R; global final cast repair separately judged. All-order composition candidate staged; no large finite kernel theorem.
 
 **W14E.4 accepted:** [technical checkpoint](../reports/technical/W14E4-CRT-Semantics-v0.1.0/README.md) · [synthesis register](../reports/SYNTHESIS-REGISTER.md). 34 additional scoped K roots, 387/175 K/R total. Read the exact receipts before any new claim; recursive global representation and full kernel coverage remain open.
 

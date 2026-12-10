@@ -5,3 +5,5 @@
 [Executed numerical verdict](verdict.json) · [reproducible source](experiment.js). Through 2048; all seven cutoffs, no mismatches.
 
 [Symbol and conductor-shape kernel receipt](SYMBOLS-KERNEL-RECEIPT.json): 13 new K declarations, cumulative 400/175 K/R. Global and cost jobs require binder and tactic repair; no full representation yet.
+
+[Actual W06 cost kernel receipt](COST-KERNEL-RECEIPT.json): 4 newly accepted declarations; cumulative 404/175 K/R. Final global cast repair and integration gate submitted.

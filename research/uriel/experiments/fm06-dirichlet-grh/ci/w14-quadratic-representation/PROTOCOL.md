@@ -5,3 +5,5 @@ Base 012ebf94648e1c7ffec807a5e1e118c3eb168c48. Three distinct jobs: 13 symbol/sh
 First run 48435248442: shared RepresentationSymbols failed at signedIntegerMagnitude negSucc branch, line 75; replace overaggressive simplification by definitional reduction. Other printed roots diagnostic only. No statement weakened. Dependent gates cannot count roots from a failed dependency.
 
 Run 48435644356: symbols terminal PASS (13 K roots); global and cost jobs failed elaboration. Explicit natural-prime binder annotation resolves the coercion inference ambiguity in both. The principal-conductor theorem uses implicit χ; the cost trichotomy needs norm_num for complex ±1. No intended statement or finite domain changed. Rerun all; count symbols once.
+
+Run 48436184877 accepted cost (4 new K roots) and repeated symbols (13 already counted); global failed only at oddLocalRepresentation natural/integer cast transport, line 49. Repair by exposing quadraticChar and rewriting Int.cast_natCast. All other global readbacks diagnostic. No statement changes; no new R.

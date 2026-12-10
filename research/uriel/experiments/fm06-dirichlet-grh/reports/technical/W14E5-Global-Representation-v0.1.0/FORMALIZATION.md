@@ -17,3 +17,7 @@ Candidate source: [symbols and shape](../../../ci/w14-quadratic-representation/R
 ## Third run — repaired global and cost source
 
 Source `79c20c30da44184c89145fceb9593177d4352f81`, [run 48436184877](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48436184877). Natural denominator types made explicit; principal-character conductor lemma uses implicit character argument; complex unequal numerals normalized. Do not increment roots until actual terminal receipts; symbol roots already counted once.
+
+## Third run outcome — cost accepted; one global cast repair
+
+[Run 48436184877](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48436184877) cost job 148775493944 passed 4 roots ([receipt](COST-KERNEL-RECEIPT.json)); symbol roots re-passed and are not recounted. Cumulative 404 K / 175 R. Global job 148775494208 had a single source error at line 49, the nondefinitional equality of the natural and integer cast in oddLocalRepresentation. Explicitly expose quadraticChar and rewrite Int.cast_natCast. The induction's partial axiom readbacks depend on the failed local lemma; no K increment for global yet. Integration CI staged in parallel, with successful compilation of global and cost modules required before its four declarations are judged.
