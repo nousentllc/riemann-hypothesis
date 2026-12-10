@@ -65,3 +65,6 @@ These are source-level comparisons of pinned projects, not an exhaustive histori
 | [Shorter Dirichlet proof](SHORT-GRH-ASSESSMENT.md) | Completed joint replay using Luke Sernau's development |
 
 This work builds on Levent Alpöge's Dirichlet nonvanishing development and its community port, the LLS, Ankeny and Miller reductions, and Andrew Sutherland's independent verification work. Cinna Davis shared the repository lead that initiated this study. The manuscript documents the human–AI collaboration and research contributions.
+
+
+**W14E.5 final accepted status:** 418 audited declarations / 175 independently replayed. [Final receipt](reports/technical/W14E5-Global-Representation-v0.1.0/FINAL-KERNEL-RECEIPT.json) · [Completion roadmap](reports/FM06-COMPLETION-ROADMAP-2026-12-09.md). Supersedes the pending final-gate prose above; no full finite kernel theorem.

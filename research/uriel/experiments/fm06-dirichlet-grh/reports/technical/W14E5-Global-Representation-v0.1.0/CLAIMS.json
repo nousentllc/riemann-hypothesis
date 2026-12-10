@@ -1,6 +1,6 @@
 {
   "schema": "fm06-technical-claims-v1",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "date": "2026-12-09",
   "baseCommit": "012ebf94648e1c7ffec807a5e1e118c3eb168c48",
   "claims": [
@@ -9,19 +9,19 @@
       "level": "C",
       "claim": "Forward global signed discriminant representation via odd squarefree conductor induction, CRT, two-primary cases and signed shape.",
       "source": "REPORT.md",
-      "limits": "Classical proof; formal candidate pending."
+      "limits": "Classical proof; accepted formal scope now W14E5-K3/K4."
     },
     {
       "id": "W14E5-C2",
       "level": "C",
       "claim": "Exact W06 suppression-cost equality and exclusion from a complete prime list and empty accepted candidates.",
       "source": "REPORT.md",
-      "limits": "No large finite evaluation or new kernel acceptance."
+      "limits": "Accepted formal cost and integration under explicit premises; no large finite evaluation."
     },
     {
       "id": "W14E5-O1",
       "level": "O",
-      "claim": "Final global cast repair, final conductor-necessity import and mixed-cutoff integration, optimized finite evaluation and independent replay.",
+      "claim": "Scalable complete finite evaluation, independent checker replay and analytic theorem closure.",
       "source": "FORMALIZATION.md"
     },
     {
@@ -61,6 +61,24 @@
       "rootCount": 4,
       "run": 48436184877,
       "limits": "Representation and finite acceptance are explicit hypotheses. No independent replay or large-domain evaluation."
+    },
+    {
+      "id": "W14E5-K3",
+      "level": "K",
+      "claim": "Recursive global quadratic representation under conductor restrictions, including all prime values and two-primary cases.",
+      "source": "FINAL-KERNEL-RECEIPT.json",
+      "rootCount": 10,
+      "run": 48436877646,
+      "limits": "No finite acceptance or new independent replay."
+    },
+    {
+      "id": "W14E5-K4",
+      "level": "K",
+      "claim": "General primitive quadratic representation using actual conductor theorem, cutoff transfer, exact wheel exclusion and mixed-cutoff all-order certificate interface.",
+      "source": "FINAL-KERNEL-RECEIPT.json",
+      "rootCount": 4,
+      "run": 48436877854,
+      "limits": "Actual finite acceptance premises remain explicit; no full 10M kernel certificate or new independent replay."
     }
   ],
   "targets": [

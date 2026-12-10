@@ -59,3 +59,6 @@ For a source audit, pass this recovery directory as `--revision-dir`, materializ
 - W06: five proof candidates, pinned Lean 4.35.0/Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. Build exited 127 before elaboration; zero new checked targets. [Formalization status](../bach-huelsbergen/versions/w04-w06/receipts/formalization-status.json).
 
 For immediate work, materialize W04/W06 using the existing live archive's verifier, execute the missing shards, and require full coverage validation before upgrading the record claim. Run the pinned Lean build and inspect all named theorem/axiom reports separately. No external submission or public claim upgrade is authorized merely by the handoff.
+
+
+**Current completion checkpoint:** [roadmap](../reports/FM06-COMPLETION-ROADMAP-2026-12-09.md) · [terminal receipt](../reports/technical/W14E5-Global-Representation-v0.1.0/FINAL-KERNEL-RECEIPT.json). 418 audited / 175 independently replayed; W14E.6 scalable quadratic and W14D.4 odd-order execution remain open.

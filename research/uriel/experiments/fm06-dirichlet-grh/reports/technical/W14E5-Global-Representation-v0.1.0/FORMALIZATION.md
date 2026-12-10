@@ -25,3 +25,12 @@ Source `79c20c30da44184c89145fceb9593177d4352f81`, [run 48436184877](https://git
 ## Fourth run — final global repair and integration gate
 
 Source `b01a14e9956648e3407cc80c9a977dc313be6e18`: [representation run 48436877646](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48436877646) · [mixed-cutoff integration run 48436877854](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48436877854). Both submitted; no additional roots accepted until terminal audit. Integration recompiles the pinned W06/W07/W11/W12/W14 reference chain and the W14E.5 modules; exact symbol/cost source SHA-256 pinned, no alteration of earlier proof sources. Finite premises remain explicit.
+
+## Final terminal receipts — accepted
+
+Both final runs passed all jobs on source `b01a14e9956648e3407cc80c9a977dc313be6e18`. [Exact combined receipt](FINAL-KERNEL-RECEIPT.json) preserves all 31 distinct wave declarations, source and artifact hashes; the 13 symbol and 4 cost roots were already counted, hence only 14 new roots added to 404 = 418. Independent replay remains 175. Global and mixed-cutoff integration are accepted; all finite acceptance premises and independent replay remain open. CI artifact ZIP hashes are workflow-reported, not independently downloaded.
+
+- symbols: 13 roots, job 148777911167, source SHA-256 `bd3004a21e45de6d1fc1fd41a817f3854ff84a53131e71d6956d7dcbe77bf178`, [artifact 16347724697](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48436877646/artifacts/16347724697).
+- cost: 4 roots, job 148777910516, source SHA-256 `8aaa2a6b0a59f5cc0b29503312d2f17192d42215988e1380c7183fb6f0f6103a`, [artifact 16349008481](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48436877646/artifacts/16349008481).
+- global: 10 roots, job 148777911050, source SHA-256 `7e25be6a45c9f7b9cfece017fb3d9ec2ec54a89f805eec8c41e54fd0f10c4603`, [artifact 16350082627](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48436877646/artifacts/16350082627).
+- integration: 4 roots, job 148777911080, source SHA-256 `2f506800ed0d71fa7a4bd861342ffc07f3f69ee7f265e2eeba187efcb9053981`, [artifact 16350716271](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48436877854/artifacts/16350716271).

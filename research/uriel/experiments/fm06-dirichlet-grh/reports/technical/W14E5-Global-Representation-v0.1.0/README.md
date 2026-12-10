@@ -9,3 +9,5 @@
 [Actual W06 cost kernel receipt](COST-KERNEL-RECEIPT.json): 4 newly accepted declarations; cumulative 404/175 K/R. Final global cast repair and integration gate submitted.
 
 [Final global repair run](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48436877646) · [Mixed-cutoff integration run](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48436877854). Treat submission as pending; only the accepted symbol and cost receipts add 17 roots so far.
+
+**Final status superseding earlier candidate notes:** [31-root terminal wave receipt](FINAL-KERNEL-RECEIPT.json). Both final gates passed; 418 cumulative audited / 175 independently replayed. Full finite evaluation remains open.
