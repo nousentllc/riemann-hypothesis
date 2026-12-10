@@ -14,3 +14,7 @@ All required rational log bounds are independently recomputed using 12-term rang
 ## Formal gate submission
 
 Candidate 37 roots, repaired explicit product rewrite at 8465294af464987377fc5d0015a548902fdd1bf3, [run 48486914125](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48486914125). No terminal acceptance yet. Independent Fraction and BigInt comparisons both pass. Neither LLS nor GRH is asserted as proved.
+
+## Repair checkpoint
+
+48486914125 failed on elaboration/tactic errors; all numerical and classical results remain unchanged. Source repair a91baab4dda829fe6d1ef0afb8b91728c8d73bea normalizes the finite-sum conclusion as well as hypotheses, fixes ambiguous coercion, tactic syntax, product cast and zero-conductor contradictions; [48489787658](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48489787658) submitted. No terminal K verdict yet.

@@ -36,6 +36,10 @@ This register indexes new small technical checkpoints, not revised manuscript ed
 | W14H-R-endpoints | [Endpoint dual replay receipt](technical/W14H-Independent-Recompute-v0.1.0/ENDPOINT-REPLAY-RECEIPT.json) | Reproducibility | Four exact proof streams and checker binaries, durable Library readback |
 | W09-CN-uniform-tail | [Uniform tail derivation](technical/W09-Uniform-LLS-Tail-v0.1.0/README.md) | W09 | C/N pass conditional on LLS; 37-root K submitted |
 
+| W14D10-assembly-resource; W14G3-packed | [Streamed import](technical/W14D10-Streamed-Aggregate-v0.1.0/README.md) · [Packed finite integration](technical/W14G3-Packed-Finite-Integration-v0.1.0/README.md) | W14 | Prefix and finite conditional gates submitted; no full10M K |
+| W14H-custody-append | [Terminal archive receipt](technical/W14H-Independent-Recompute-v0.1.0/APPEND-CUSTODY-RECEIPT.json) | Reproducibility | 114 additional ZIPs read back; 179 archives total |
+| W09-N-independent-middle; W09-envelope | [Directed interval receipt](technical/W09-Directed-Integer-Middle-v0.1.0/DIRECTED-VERDICT.json) · [Global envelope](technical/W09-Global-Envelope-v0.1.0/README.md) | W09 | All 12 paired margins independently positive; envelope K submitted |
+
 ## State recovery
 
 W14E.5 arithmetic: 1248 primitive nonprincipal signatures, 8736 cost equalities, 14322 direct/induced incidence comparisons. [Exact verdict](technical/W14E5-Global-Representation-v0.1.0/verdict.json). Formal gates separately judged.

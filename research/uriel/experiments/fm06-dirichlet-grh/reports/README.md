@@ -32,6 +32,9 @@ The 94-page series is prepared locally; the PDF/TeX/ZIP transfer is pending. Exi
 
 ## Technical reports
 
+**Continuation:** [Accepted expanded binary custody](technical/W14H-Independent-Recompute-v0.1.0/APPEND-CUSTODY-RECEIPT.json), [streamed aggregate resource experiment](technical/W14D10-Streamed-Aggregate-v0.1.0/README.md), [packed finite integration](technical/W14G3-Packed-Finite-Integration-v0.1.0/README.md), [independent integer middle margins](technical/W09-Directed-Integer-Middle-v0.1.0/DIRECTED-VERDICT.json), [global envelope and sharpness witness](technical/W09-Global-Envelope-v0.1.0/README.md). Consult latest ledger for gate status.
+
+
 **Latest accepted execution:** [Million-domain terminal K receipt](technical/W14D8-Million-Domain-v0.1.0/FINAL-RECEIPT.json) · [Packed-prime K pilots and 10M production](technical/W14D9-Packed-Primality-v0.1.0/PRODUCTION.md) · [Actual endpoint R and Library custody](technical/W14H-Independent-Recompute-v0.1.0/ENDPOINT-REPLAY-RECEIPT.json) · [Uniform LLS tail C/N](technical/W09-Uniform-LLS-Tail-v0.1.0/README.md). See current ledger for pending global assembly.
 
 
