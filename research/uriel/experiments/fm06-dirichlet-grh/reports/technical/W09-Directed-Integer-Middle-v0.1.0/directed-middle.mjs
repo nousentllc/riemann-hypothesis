@@ -1,7 +1,13 @@
 // Run: node directed-middle.mjs cells.json
 import fs from 'node:fs';
-function compute(rows) {
+import {createHash} from 'node:crypto';
+
+// Fixed-input replay. Freeze the actual bytes, including decimal spellings,
+// duplicate keys and number tokens that JSON.parse alone cannot distinguish.
+const frozenSHA256='cd187bf0cc6ae9d63ccc1fe9d7935f74ec41d39329c85fee7d5bc9e021d71927';
+function compute(rawInput, phaseChecks) {
   "use strict";
+  const rows=JSON.parse(rawInput.toString('utf8'));
   const U=10n**32n, scale12=10n**12n;
   function need(x,m){if(!x)throw Error(m);}
   const fdiv=(a,b)=>{if(b<0n){a=-a;b=-b;}need(b>0n,"denominator");let q=a/b;return a%b<0n?q-1n:q};
@@ -10,7 +16,12 @@ function compute(rows) {
   class I{
     constructor(l,h){need(l<=h,"reversed interval");this.l=l;this.h=h;}
     static q(a,b=1n){return new I(fdiv(BigInt(a)*U,BigInt(b)),cdiv(BigInt(a)*U,BigInt(b)))}
-    static d(s){let v=String(s),sgn=v[0]==="-"?-1n:1n;if(sgn<0n)v=v.slice(1);let [a,b=""]=v.split(".");return I.q(sgn*BigInt(a+b),10n**BigInt(b.length));}
+    static d(s){
+      need(typeof s==="string" && s.length<=64 &&
+           /^(?:0|[1-9][0-9]*)(?:\.[0-9]+)?$/.test(s),"decimal syntax");
+      const [a,b=""]=s.split(".");
+      return I.q(BigInt(a+b),10n**BigInt(b.length));
+    }
     add(b){return new I(this.l+b.l,this.h+b.h);}
     neg(){return new I(-this.h,-this.l);}
     sub(b){return this.add(b.neg());}
@@ -57,14 +68,36 @@ function compute(rows) {
   }
   function psi(z){if(z.h<0n)return psi(z.add(one)).sub(inv(z));need(z.l>0n,"digamma domain");let t=z.add(q(G)),s=zero;for(let n=0;n<G;n++)s=s.add(inv(z.add(q(n))));let l=log(t);return new I(l.sub(inv(t)).l,l.h).sub(s);}
   function trigamma(z){if(z.h<0n)return trigamma(z.add(one)).add(inv(z.sq()));need(z.l>0n,"trigamma domain");let t=z.add(q(G)),s=zero;for(let n=0;n<G;n++)s=s.add(inv(z.add(q(n)).sq()));let tail=inv(t);return s.add(new I(tail.l,tail.add(tail.sq()).h));}
-  need(rows.length===12&&rows.every((r,j)=>j===0||r.L_lo===rows[j-1].L_hi),"cell adjacency");
-  need(I.d(rows[0].L_lo).h<ln(10000001).l&&I.d(rows.at(-1).L_hi).l>58n*U,"coverage");
-  let result=[];
-  for(let i=0;i<rows.length;i++){
-    let row=rows[i],low=I.d(row.L_lo),high=I.d(row.L_hi),a=I.d(row.a),s=one.add(a);
-    need(a.l>0n&&a.h<U,"smoothing");
-    let x=c.mul(low.sq()),nx=Number(fdiv(x.l,U));need(x.l>BigInt(nx)*U&&x.h<BigInt(nx+1)*U,"integer floor");need(nx>=2&&nx<sieve.length,"prime sieve coverage");
-    let k=0,lpSum=zero;for(let p of primes){let z=lpSum.add(ln(p));if(z.l>high.h)break;need(z.h<=high.l,"primorial ambiguity");lpSum=z;k++;}need(k===row.k,"prime-count mismatch "+i);
+  need(Array.isArray(rows)&&rows.length===12,"cell count");
+  const inputs=rows.map((row,i)=>{
+    need(row!==null && typeof row==="object" && !Array.isArray(row) &&
+         Object.keys(row).sort().join(",")==="L_hi,L_lo,a,k","cell schema");
+    const low=I.d(row.L_lo),high=I.d(row.L_hi),a=I.d(row.a);
+    need(low.l>0n && low.h<high.l,"endpoint order");
+    need(a.l>0n && a.h<U,"smoothing");
+    need(Number.isSafeInteger(row.k)&&row.k>0,"primorial type");
+    if(i>0)need(row.L_lo===rows[i-1].L_hi,"cell adjacency");
+    const x=c.mul(low.sq());
+    need(x.l>U,"x domain");
+    need(x.h<BigInt(sieve.length)*U,"prime sieve coverage");
+    const nx=Number(fdiv(x.l,U));
+    need(nx>=2 && x.l>BigInt(nx)*U && x.h<BigInt(nx+1)*U,"integer floor");
+    let k=0,lpSum=zero;
+    for(const p of primes){
+      const z=lpSum.add(ln(p));
+      if(z.l>high.h)break;
+      need(z.h<=high.l,"primorial ambiguity");
+      lpSum=z;k++;
+    }
+    need(k<primes.length,"primorial sieve coverage");
+    need(k===row.k,"prime-count mismatch "+i);
+    return {row,low,high,a,x,nx,k};
+  });
+  need(inputs[0].low.h<ln(10000001).l && inputs.at(-1).high.l>58n*U,"coverage");
+  need(createHash("sha256").update(rawInput).digest("hex")===frozenSHA256,"frozen input digest");
+  const result=[];
+  for(let i=0;i<inputs.length;i++){
+    const {row,high,a,x,nx,k}=inputs[i],s=one.add(a);
     let ell=log(x),K=two.mul(sqrt(x)).div(two.mul(a).add(one)),E=exp(a.neg().mul(ell)),cond=K.div(two).add(E.mul(ell));
     let F1=zero,F2=zero,co=[],pa=[],od=[];
     for(let p of primes){if(p>nx)break;let lp=ln(p),z=exp(s.neg().mul(lp)),v=inv(z),S1=inv(v.sub(one)),S2=v.mul(S1.sq());F1=F1.add(lp.mul(S1));F2=F2.add(lp.sq().mul(S2));
@@ -76,8 +109,31 @@ function compute(rows) {
       for(let power=p,j=1;power<=nx;power*=p,j++){let h=q(j).mul(lp).sub(ell),t=lp.mul(exp(a.mul(h)).mul(h.neg()));F=F.add(t);if(j%2)OF=OF.add(t);}
       let tax=cond.mul(lp),[w1,w2]=w;need(w2.l>0n,"positive angular weight");
       let fm=w1.l>=four.mul(w2).h?two.mul(w1):w1.add(two.mul(w2)).add(w1.sq().div(q(8).mul(w2)));
+      // paired bounds Q_all = sup over every angle. An odd character of
+      // prime order has order 2, so its actual phase lies in {0,pi}.
+      // Only that restricted cost Q_2 equals 2*OF. Both bounds constrain
+      // the odd branch. Never apply 2*OF to the unrestricted supremum.
       let paired=fm.add(two.mul(F.sub(w1).sub(w2))).min(two.mul(F));
       let odd=paired.min(two.mul(OF));
+      if((i===0 && p===11) || (i===10 && p===23)){
+        // H(d) sums the positive coefficients with d dividing the exponent.
+        // Include both the infinite geometric sum and finite smoothing terms.
+        function H(d){
+          const dl=q(d).mul(lp),r=exp(s.neg().mul(dl)),u=one.sub(r);
+          let acc=lp.mul(K.add(E.mul(ell)).mul(r.div(u)).add(E.mul(dl).mul(r.div(u.sq()))));
+          for(let j=d;p**j<=nx;j+=d){
+            const h=q(j).mul(lp).sub(ell);
+            acc=acc.add(lp.mul(exp(a.mul(h)).mul(h.neg())));
+          }
+          return acc;
+        }
+        const all=H(1),evens=H(2),dpi=two.mul(all.sub(evens));
+        const test=p===11 ? all.add(evens).sub(two.mul(H(4))) : I.q(3,2).mul(all.sub(H(3)));
+        need(dpi.l<=two.mul(OF).h && two.mul(OF).l<=dpi.h,"quadratic cost identity");
+        need(test.l>dpi.h && test.h<=paired.h,"phase regression");
+        phaseChecks.push({cell:i+1,p,theta:p===11?"pi/2":"2pi/3",
+          Dpi_1e12:dpi.bounds12(),Dtheta_1e12:test.bounds12(),excess_1e12:test.sub(dpi).bounds12()});
+      }
       co.push(F.max(two.mul(F).sub(tax)).h);pa.push(F.max(paired.sub(tax)).h);od.push(F.max(odd.sub(tax)).h);
     }
     function top(xs){let h=xs.sort((a,b)=>a>b?-1:a<b?1:0).slice(0,k).reduce((s,v)=>s+v,0n);return new I(h,h);}
@@ -104,4 +160,7 @@ function compute(rows) {
   }
   return {status:"PASS",level:"N",interval_scale:U.toString(),series_terms:{log:32,exp:36,atan:32,zeta_direct_terms:N-1,digamma_recurrence_terms:G,trigamma_direct_terms:G},margin_scale:scale12.toString(),pi_bounds_1e12:pi.bounds12(),log3_bounds_1e12:ln3.bounds12(),cells:result,scope:"Independent directed BigInt interval arithmetic; no Arb, floating point transcendental calls, or unproved numerical oracle. Analytic explicit formula, reflection and inequalities remain classical premises, not Lean formalized."};
 }
-console.log(JSON.stringify(compute(JSON.parse(fs.readFileSync(process.argv[2],"utf8"))),null,2));
+const phaseChecks=[];
+const verdict=compute(fs.readFileSync(process.argv[2]),phaseChecks);
+if(phaseChecks.length!==2)throw Error("missing phase counterexample");
+console.log(JSON.stringify(process.argv[3]==="--phases"?phaseChecks:verdict,null,2));
