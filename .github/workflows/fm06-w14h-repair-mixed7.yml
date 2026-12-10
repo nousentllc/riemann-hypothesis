@@ -1,0 +1,197 @@
+name: FM-06 W14H repaired aggregate and dual replay mixed7
+on:
+  push:
+    branches: [experiments/fm06-w07-formal-closure]
+    paths: ['.github/workflows/fm06-w14h-repair-mixed7.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assemble:
+    if: github.repository == 'nousentllc/riemann-hypothesis' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: replay-control
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w14h-recompute/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 43d56d64a4dabf989810f1b8e71196e83b68e13e
+          path: wheel
+          sparse-checkout: |
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wheel-lean/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-quadratic-correspondence/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-global-quadratic/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-quadratic-representation/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-budget-refinement/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-scaling/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-odd-execution/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-odd-scale/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-odd-bands/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-quadratic-integration/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-quadratic-execution/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/repair_prime_order.py
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9424678bb699c8aca2f156e9bec4880cdc001a38
+          path: control
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w14/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 448121ad0e29a5a77983471d1b3dc7456d7f6ae0
+          path: proof
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w07/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 5ee7a74ba404b304e390f6738fa066e236e9f7d2
+          path: bridge
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w11/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: e2760f6e3e5e3c4e859bb6d5fc6d928387957215
+          path: coordinates
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w12/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 04e67c653c83d59a78dbc09b42099e1905f9da66
+          path: qref
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w14-quadratic/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 107a1194d4f48458a66340935fb889d03b13ab09
+          path: checkpoint
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen
+          persist-credentials: false
+      - name: Pinned input and Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C checkpoint rev-parse HEAD)" = "107a1194d4f48458a66340935fb889d03b13ab09"
+          python3 checkpoint/research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen/verify.py --materialize w04-w06 --output "$RUNNER_TEMP/w04"
+          (cd "$RUNNER_TEMP/w04" && sha256sum -c SHA256SUMS)
+          cd "$RUNNER_TEMP"
+          curl --retry 4 -fsSL https://github.com/leanprover/elan/releases/download/v4.2.2/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo '40ec208731c4696ac80982ca29e7ad4c2c7c4fe410964d0131c581dd3240de79  elan.tar.gz' | sha256sum -c
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify and recover successful fresh group binaries
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 "replay-control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14h-recompute/download_repair_groups.py" "mixed7" "$RUNNER_TEMP/odd-parts"
+      - name: Assemble exact conductor coverage
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C wheel rev-parse HEAD)" = "43d56d64a4dabf989810f1b8e71196e83b68e13e"
+          out="$RUNNER_TEMP/w14-odd-scale"
+          mkdir -p "$out"
+          cp "$RUNNER_TEMP/odd-parts/download-receipt.json" "$out/group-download-receipt.json"
+          src="wheel/research/uriel/experiments/fm06-dirichlet-grh/ci"
+          cp "$src/w14-odd-execution/"{OddExecution.lean,OddPilot.lean} "$out/"
+          cp "$src/w14-odd-scale/"{OddScaleCommon.lean,generate.js,audit.py,assemble.py,assembly_audit.py,PROTOCOL.md} "$out/"
+          cp "$src/w14-budget-refinement/OddBudget.lean" "$src/w14-scaling/"{ScalableArithmetic.lean,FastArithmetic.lean,FastRouting.lean} "$out/"
+          cp "proof/research/uriel/experiments/fm06-dirichlet-grh/ci/w07/ConductorReduction.lean" "$out/"
+          cp "bridge/research/uriel/experiments/fm06-dirichlet-grh/ci/w11/CertificateBridge.lean" "$out/"
+          cp "coordinates/research/uriel/experiments/fm06-dirichlet-grh/ci/w12/CoordinateRank.lean" "$out/"
+          cp "control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14/"{Interpretation.lean,RawArithmetic.lean,RawBridge.lean} "$out/"
+          (cd "$out" && sha256sum *.lean > source.sha256)
+          echo "da9a2e0a4bb89d21785bd59ccbfae69180bfd31b154dc458f8c316cab9ebb04c  $out/ConductorReduction.lean" | sha256sum -c -
+          echo "d03b42170d99e26b0cdb4db5329b8e0665790c3e7b056acee777d20e5bdea95f  $out/CertificateBridge.lean" | sha256sum -c -
+          echo "7b3c7ef913da2a26d8edf04fb7be52985b7a522fa132e16e9c0b3d524e705875  $out/CoordinateRank.lean" | sha256sum -c -
+          echo "b2ce61831b79c50c8aa319c375dc5eca0af0b329c23897fd4d90a9af8d48d5b2  $out/Interpretation.lean" | sha256sum -c -
+          echo "dcaf8d5d8d6c9ae02bed79e42276cf4af6c78d3952cc7c42142bdf666962d02f  $out/RawArithmetic.lean" | sha256sum -c -
+          echo "f43118fb0ef013373cfbe795d75bb8d1cb2ccab59fb91e7368fcf87187f80faf  $out/RawBridge.lean" | sha256sum -c -
+          echo "74c3a3d73a07ea1ada9351bb17e3f00338f045fb89eedaba97668f9368b1bdc6  $out/OddBudget.lean" | sha256sum -c -
+          test "$(git hash-object "$out/ScalableArithmetic.lean")" = 19095bd1dbb59d37fef64dc7c7cb81725215d772
+          test "$(git hash-object "$out/FastArithmetic.lean")" = cf50f60a1a2da7c4cda73df13e8827bd7954d041
+          test "$(git hash-object "$out/FastRouting.lean")" = 1d2ef66e35d41ea33d015673b1a2b1b4ab970a8a
+          echo "f4f0d494315e9e2a302ad66d9f1c1fc062eb2e175f4a46fe1523514e38bc7d32  $out/OddExecution.lean" | sha256sum -c -
+          python3 "$src/repair_prime_order.py" "$RUNNER_TEMP/w04" "$out"
+          cd "$RUNNER_TEMP/w04/lean"
+          lean --version | tee "$out/lean-version.log"
+          lake update 2>&1 | tee "$out/lake-update.log"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+          cp lake-manifest.json "$out/lake-manifest.json"
+          lake exe cache get 2>&1 | tee "$out/cache.log"
+          lake build FM06 2>&1 | tee "$out/w06-build.log"
+          export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"
+          for dep in ConductorReduction CertificateBridge CoordinateRank Interpretation RawArithmetic RawBridge ScalableArithmetic FastArithmetic FastRouting OddBudget; do cp "$out/$dep.lean" .; lake env lean -o "$dep.olean" "$dep.lean" 2>&1 | tee "$out/$dep.log"; done
+          cp "$out/OddExecution.lean" "$out/OddScaleCommon.lean" .
+          lake env lean -o OddExecution.olean OddExecution.lean 2>&1 | tee "$out/interface.log"
+          lake env lean -o OddScaleCommon.olean OddScaleCommon.lean 2>&1 | tee "$out/common.log"
+
+          # Assemble each odd band into a unique imported module; then compose the actual quadratic theorems.
+          for cfg in "1 3 2 1" "2 5 3 1" "3 11 5 1" "4 19 7 1" "5 69 13 1" "6 713 29 1" "7 22901 71 8"; do
+            read -r i B y G <<< "$cfg"
+            d="$out/band-$i"
+            mkdir -p "$d"
+            cp "$out/"*.lean "$out/"*.js "$out/"*.py "$d/"
+            python3 "$out/assemble.py" "$RUNNER_TEMP/odd-parts" "$d" "$PWD" "$B" "$y" "$G" 64 fm06-w14-odd-bands
+            name="OddSmallB${B}Y${y}"
+            cp "$d/OddScaleAll.lean" "$name.lean"
+            /usr/bin/time -v -o "$d/assembly-resource.log" lake env lean -o "$name.olean" "$name.lean" 2>&1 | tee "$d/assembly.log"
+            cp "$name.olean" "$d/"
+            python3 "$out/assembly_audit.py" "$d" | tee "$d/assembly-verdict.json"
+          done
+          # Reuse exact previously accepted quadratic integration sources and reproduce QuadPilot.
+          qsrc="$GITHUB_WORKSPACE/wheel/research/uriel/experiments/fm06-dirichlet-grh/ci"
+          cp "$qsrc/w14-wheel-lean/WheelArithmetic.lean" "$qsrc/w14-quadratic-correspondence/"{LocalQuadratic.lean,SignedEnumerator.lean} "$qsrc/w14-global-quadratic/"{QuadraticCRT.lean,QuadraticSemantics.lean,QuadraticPrimeStar.lean} "$out/"
+          cp "$qsrc/w14-quadratic-representation/"{RepresentationSymbols.lean,QuadraticGlobal.lean,QuadraticCost.lean} "$qsrc/w14-budget-refinement/QuadraticFast.lean" "$qsrc/w14-quadratic-integration/QuadraticIntegration.lean" "$out/"
+          cp "$GITHUB_WORKSPACE/qref/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-quadratic/"{QuadraticArithmetic.lean,QuadraticBridge.lean} "$out/"
+          echo "da2399f91bbb7e546bc35893015c4e0c99630cf7155ed3b9555659fc198402d8  $out/QuadraticArithmetic.lean" | sha256sum -c -
+          echo "afd7ca42ccee73578f25c4356c29f961c2b2d23ed302103cc18118cb7d09c7bb  $out/QuadraticBridge.lean" | sha256sum -c -
+          test "$(git hash-object "$out/WheelArithmetic.lean")" = 1286addad20a20f54f4a2a46a30292ea048a086c
+          test "$(git hash-object "$out/LocalQuadratic.lean")" = b02968f9a711def674ad09da97083ed015be4fc9
+          test "$(git hash-object "$out/SignedEnumerator.lean")" = ac80c71692628b74e5fd428b66326ac3962296ae
+          test "$(git hash-object "$out/QuadraticCRT.lean")" = 12c550a3913cc292bdebb94385caba870fdc4bbd
+          test "$(git hash-object "$out/QuadraticSemantics.lean")" = 7f2b532373907eee63e790d4d6fb6ca04f35d31c
+          test "$(git hash-object "$out/QuadraticPrimeStar.lean")" = e38647305ca6fc71c838f0098e9e519754d2ac59
+          test "$(git hash-object "$out/RepresentationSymbols.lean")" = 91a3b242f656442b4cedfd14f49cd7fb738fb379
+          test "$(git hash-object "$out/QuadraticGlobal.lean")" = b022c968a33e6dee72d68d0ef9e94de6589eb896
+          test "$(git hash-object "$out/QuadraticCost.lean")" = 4c9818e9f88bc6ae5f05afb66a3635e0fd57f6c5
+          test "$(git hash-object "$out/QuadraticIntegration.lean")" = 96ae44a69d0119f1f99f39b11f2a0180b15c0bf7
+          test "$(git hash-object "$out/QuadraticFast.lean")" = b3e0b9281f65d9fe9f8b786a4ba1832520eb9096
+          for dep in QuadraticArithmetic QuadraticBridge WheelArithmetic SignedEnumerator LocalQuadratic QuadraticCRT QuadraticSemantics QuadraticPrimeStar RepresentationSymbols QuadraticGlobal QuadraticCost QuadraticFast QuadraticIntegration; do cp "$out/$dep.lean" .; lake env lean -o "$dep.olean" "$dep.lean" 2>&1 | tee "$out/$dep.log"; done
+          mkdir -p "$out/quad"
+          cp "$qsrc/w14-quadratic-execution/generate.py" "$out/quad/generate.py"
+          test "$(git hash-object "$out/quad/generate.py")" = 8e4c1aeea3183b7e72b79b7c61f3a55037f901c7
+          python3 "$out/quad/generate.py" pilot "$out/quad"
+          echo "2d5d196ca7f78fcc216e2f8cb06d2f11f7a58fb37dbf2e150b9673870bca0a0f  $out/quad/QuadPilot.lean" | sha256sum -c -
+          cp "$out/quad/QuadPilot.lean" .
+          lake env lean -o QuadPilot.olean QuadPilot.lean 2>&1 | tee "$out/quad/pilot.log"
+          cp QuadPilot.olean "$out/quad/"
+          cp "$qsrc/w14-odd-bands/"{SmallBands.lean,mixed_audit.py,PROTOCOL.md} "$out/"
+          cp "$out/SmallBands.lean" .
+          /usr/bin/time -v -o "$out/mixed-resource.log" lake env lean -o SmallBands.olean SmallBands.lean 2>&1 | tee "$out/mixed.log"
+          cp SmallBands.olean "$out/"
+          python3 "$out/mixed_audit.py" "$out" | tee "$out/mixed-verdict.json"
+          (cd "$out" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          cat "$out/mixed-resource.log"
+      - name: Export and replay identical proof bytes with both kernels
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/w04/lean"
+          export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"
+          bash "$GITHUB_WORKSPACE/replay-control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14h-recompute/replay.sh" "$RUNNER_TEMP/w14-odd-scale" "mixed7" "$GITHUB_WORKSPACE/replay-control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14h-recompute"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-w14h-repair-mixed7-assembly-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w14-odd-scale
+          if-no-files-found: warn
+          retention-days: 90

@@ -1,0 +1,102 @@
+name: FM-06 W14H repaired aggregate and dual replay quadratic8
+on:
+  push:
+    branches: [experiments/fm06-w07-formal-closure]
+    paths: ['.github/workflows/fm06-w14h-repair-quadratic8.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assemble:
+    if: github.repository == 'nousentllc/riemann-hypothesis' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      LEAN_ABORT_ON_PANIC: '1'
+      MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: replay-control
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w14h-recompute/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: fc6e3267c561c00c07e76f8c675f73ebe066e141
+          path: wheel
+          sparse-checkout: |
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wheel-lean/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-quadratic-correspondence/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-global-quadratic/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-quadratic-representation/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-budget-refinement/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-quadratic-execution/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/repair_prime_order.py
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 107a1194d4f48458a66340935fb889d03b13ab09
+          path: checkpoint
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen
+          persist-credentials: false
+      - name: Pinned input and Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C checkpoint rev-parse HEAD)" = "107a1194d4f48458a66340935fb889d03b13ab09"
+          python3 checkpoint/research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen/verify.py --materialize w04-w06 --output "$RUNNER_TEMP/w04"
+          (cd "$RUNNER_TEMP/w04" && sha256sum -c SHA256SUMS)
+          cd "$RUNNER_TEMP"
+          curl --retry 4 -fsSL https://github.com/leanprover/elan/releases/download/v4.2.2/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo '40ec208731c4696ac80982ca29e7ad4c2c7c4fe410964d0131c581dd3240de79  elan.tar.gz' | sha256sum -c
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify and recover successful fresh group binaries
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 "replay-control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14h-recompute/download_repair_groups.py" "quadratic8" "$RUNNER_TEMP/quad-parts"
+      - name: Assemble exact group coverage
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/quad-assembly"
+          mkdir -p "$out"
+          cp "$RUNNER_TEMP/quad-parts/download-receipt.json" "$out/group-download-receipt.json"
+          src="wheel/research/uriel/experiments/fm06-dirichlet-grh/ci"
+          cp "$src/w14-quadratic-execution/"{generate.py,assemble.py,assembly_audit.py,PROTOCOL.md} "$out/"
+          cp "$src/w14-wheel-lean/WheelArithmetic.lean" "$src/w14-quadratic-correspondence/SignedEnumerator.lean" "$src/w14-global-quadratic/QuadraticSemantics.lean" "$src/w14-budget-refinement/QuadraticFast.lean" "$out/"
+          cd "$RUNNER_TEMP/w04/lean"
+          lean --version | tee "$out/lean-version.log"
+          lake update 2>&1 | tee "$out/lake-update.log"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+          cp lake-manifest.json "$out/lake-manifest.json"
+          lake exe cache get 2>&1 | tee "$out/cache.log"
+          export LEAN_PATH="$PWD:${LEAN_PATH:-}"
+          for dep in WheelArithmetic SignedEnumerator QuadraticSemantics QuadraticFast; do cp "$out/$dep.lean" .; lake env lean -o "$dep.olean" "$dep.lean" 2>&1 | tee "$out/$dep.log"; done
+          python3 "$out/assemble.py" "$RUNNER_TEMP/quad-parts" "$out" "$PWD"
+          cp "$out/QuadAll.lean" .
+          /usr/bin/time -v -o "$out/resource.log" lake env lean -o QuadAll.olean QuadAll.lean 2>&1 | tee "$out/assembly.log"
+          cp QuadAll.olean "$out/"
+          python3 "$out/assembly_audit.py" "$out" | tee "$out/verdict.json"
+          (cd "$out" && sha256sum *.lean *.py *.json QuadAll.olean assembly.log resource.log PROTOCOL.md > SHA256SUMS)
+          cat "$out/resource.log"
+          cat "$out/verdict.json" >> "$GITHUB_STEP_SUMMARY"
+      - name: Export and replay identical proof bytes with both kernels
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/w04/lean"
+          export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"
+          bash "$GITHUB_WORKSPACE/replay-control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14h-recompute/replay.sh" "$RUNNER_TEMP/quad-assembly" "quadratic8" "$GITHUB_WORKSPACE/replay-control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14h-recompute"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-w14h-repair-quadratic8-assembly-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/quad-assembly
+          if-no-files-found: warn
+          retention-days: 90
