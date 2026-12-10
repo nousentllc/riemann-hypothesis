@@ -1,0 +1,48 @@
+name: FM-06 Wave A final archive restoration
+on:
+  push:
+    branches: [experiments/fm06-w07-formal-closure]
+    paths:
+      - '.github/workflows/fm06-w14h-final-restore.yml'
+permissions:
+  contents: read
+jobs:
+  restore:
+    if: github.repository == 'nousentllc/riemann-hypothesis' && github.ref == 'refs/heads/experiments/fm06-w07-formal-closure'
+    # The unpublished draft returned HTTP 403 to a contents-read job.
+    # This job only retrieves assets and writes its own temporary files.
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      CONTROL: research/uriel/experiments/fm06-dirichlet-grh/ci/w14d10-streamed-assembly
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14d10-streamed-assembly
+            research/uriel/experiments/fm06-dirichlet-grh/reports/technical/Wave-A-2026-12-10
+          persist-credentials: false
+      - name: Verify restoration rejection controls
+        run: python3 -B "$CONTROL/test_restore_custody.py"
+      - name: Restore every trusted production archive and recheck proof metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/wave-a-final-restored"
+          /usr/bin/time -v -o "$RUNNER_TEMP/restore-resource.log" \
+            python3 -B "$CONTROL/restore_custody.py" \
+            research/uriel/experiments/fm06-dirichlet-grh/reports/technical/Wave-A-2026-12-10/PRODUCTION-FINAL-CUSTODY-RECEIPTS.json \
+            "$out" --verify-only | tee "$RUNNER_TEMP/restore.log"
+          cp "$RUNNER_TEMP/restore-resource.log" "$RUNNER_TEMP/restore.log" "$out/"
+          (cd "$out" && sha256sum *.json *.log > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-wave-a-final-restore-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/wave-a-final-restored
+          if-no-files-found: error
+          retention-days: 90
