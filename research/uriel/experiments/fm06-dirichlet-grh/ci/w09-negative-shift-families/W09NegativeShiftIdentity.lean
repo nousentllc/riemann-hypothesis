@@ -76,12 +76,14 @@ theorem shifted_identity_negative (hGRH : DirichletLNonvanishingRightOfHalf) {χ
   have hnegHalf : -τ < 1 / 2 := by linarith
   have hZF := zeroFamily hGRH hprim hχ x hx (-τ) hneg0 hnegHalf
   have hGF := gammaFamily x hx (-τ) hneg0 hnegHalf (parity χ) hκ
-  dsimp only [zeroPairFamily, zeroResidueFamily] at hZF
-  dsimp only [gammaPairFamily, gammaResidueFamily] at hGF
   /- the zero family -/
   let F : {ρ : ℂ // Λf ρ = 0} → ℝ → ℂ := fun ρ t => m ρ * lpair x (w ρ) t
+  have hF_eq : F = zeroPairFamily χ x (-τ) := by
+    funext ρ t
+    simp only [F, m, w, zeroPairFamily, hΛf, ofReal_neg, sub_eq_add_neg]
   have hF_int : ∀ ρ, Integrable (F ρ) := by
-    simpa only [F, m, w, zeroPairFamily, ofReal_neg, sub_eq_add_neg] using hZF.1
+    rw [hF_eq]
+    exact hZF.1
   have hF_sum : Summable fun ρ => ∫ t, ‖F ρ t‖ := by
     simpa only [F, m, w, zeroPairFamily, ofReal_neg, sub_eq_add_neg] using hZF.2.1
   have hF_hasSum : ∀ t : ℝ, HasSum (fun ρ => F ρ t)
@@ -120,9 +122,13 @@ theorem shifted_identity_negative (hGRH : DirichletLNonvanishingRightOfHalf) {χ
     rfl
   /- the gamma family -/
   let Gk : ℕ → ℝ → ℂ := fun k t => lpair x (wk k) t
+  have hGk_eq : Gk = gammaPairFamily x (-τ) (parity χ) := by
+    funext k t
+    simp only [Gk, wk, mk, gammaPairFamily, ofReal_neg, sub_eq_add_neg,
+      neg_add_rev, add_comm]
   have hGk_int : ∀ k, Integrable (Gk k) := by
-    simpa only [Gk, wk, mk, gammaPairFamily, ofReal_neg, sub_eq_add_neg,
-      neg_add_rev, add_comm] using hGF.1
+    rw [hGk_eq]
+    exact hGF.1
   have hGk_sum : Summable fun k => ∫ t, ‖Gk k t‖ := by
     simpa only [Gk, wk, mk, gammaPairFamily, ofReal_neg, sub_eq_add_neg,
       neg_add_rev, add_comm] using hGF.2.1
@@ -234,11 +240,19 @@ theorem shifted_identity_negative (hGRH : DirichletLNonvanishingRightOfHalf) {χ
     rw [hHsplit]
     simp only
     rw [i1, i2, integral_neg, integral_const_mul]
+  have hS_eq : (fun ρ => m ρ * Rw x (w ρ)) = zeroResidueFamily χ x (-τ) := by
+    funext ρ
+    simp only [m, w, zeroResidueFamily, hΛf, ofReal_neg, sub_eq_add_neg]
   have hSsum : Summable (fun ρ => m ρ * Rw x (w ρ)) := by
-    simpa only [m, w, zeroResidueFamily, ofReal_neg, sub_eq_add_neg] using hZF.2.2.1
+    rw [hS_eq]
+    exact hZF.2.2.1
+  have hGs_eq : (fun k => Rw x (wk k)) = gammaResidueFamily x (-τ) (parity χ) := by
+    funext k
+    simp only [wk, mk, gammaResidueFamily, ofReal_neg, sub_eq_add_neg,
+      neg_add_rev, add_comm]
   have hGsumm : Summable (fun k => Rw x (wk k)) := by
-    simpa only [wk, mk, gammaResidueFamily, ofReal_neg, sub_eq_add_neg,
-      neg_add_rev, add_comm] using hGF.2.2.1
+    rw [hGs_eq]
+    exact hGF.2.2.1
   refine ⟨hSsum, hGsumm, ?_⟩
   have hlhs : ∑ n ∈ Finset.range (Nat.floor x + 1),
         (Λ n : ℂ) * χ n * (n : ℂ) ^ (-(τ : ℂ)) * (Real.log ((x : ℝ) / n) : ℂ)
@@ -269,8 +283,17 @@ theorem pairedNegativeShiftIdentity (hGRH : DirichletLNonvanishingRightOfHalf)
             / DirichletCharacter.LFunction χ (2 - (a : ℂ)) * (Real.log x : ℂ) := by
   have h := shifted_identity_negative hGRH hprim hχ x hx (-a)
     (by linarith) (by linarith)
-  dsimp only [zeroResidueFamily, gammaResidueFamily]
-  simpa only [zeroResidueFamily, gammaResidueFamily, ofReal_neg, neg_neg,
-    sub_eq_add_neg, neg_add_rev, add_comm] using h
+  have hZexpand : zeroResidueFamily χ x a =
+      fun ρ : {ρ : ℂ // DirichletCharacter.completedLFunction χ ρ = 0} =>
+        (analyticOrderNatAt (DirichletCharacter.completedLFunction χ) ρ : ℂ)
+          * Rw x ((ρ : ℂ) + (a : ℂ)) := by
+    funext ρ
+    rfl
+  have hGexpand : gammaResidueFamily x a (parity χ) =
+      fun k : ℕ => Rw x ((a : ℂ) - ((2 * k + parity χ : ℕ) : ℂ)) := by
+    funext k
+    rfl
+  rw [hZexpand, hGexpand]
+  simpa only [ofReal_neg, neg_neg, sub_eq_add_neg, neg_add_rev, add_comm] using h
 
 end FM06.W09.NegativeShift
