@@ -34,6 +34,8 @@ Formalization accepted at scoped K level: [protocol](ci/w14-quadratic-correspond
 
 [Technical report](reports/technical/W14E6-D4-Conductor-Budget-v0.1.0/REPORT.md) · [exact verdict](reports/technical/W14E6-D4-Conductor-Budget-v0.1.0/verdict.json). New disjoint full-rank prime-set budget derivation and full bounded arithmetic execution. All eight finite bands pass; at final 10M band, 2408932 primitive conductor/order pairs excluded with 2426527 disjoint-basis checks (case-count reduction versus prior 19,766,349 modulus/order checks, not timing). Cost-first quadratic enumeration performs 3161 final signed shape checks, zero survivors at 97, one control at 89. Selected-label rank soundness, formal conductor routing, optimized shard checker and full finite kernel evaluation open. Totals remain 418 K / 175 R.
 
+Formal candidates staged in [refinement protocol](ci/w14-budget-refinement/PROTOCOL.md): cost-first signed wheel with verified minSqFac and sign tables/complete residue shards (18 named declarations), selected-label rank soundness and disjoint suppression-cost budget (7). No K/R increment without terminal receipt.
+
 ## Current accepted frontier
 | Wave | Status | Evidence / limitation |
 |---|---|---|

@@ -1,0 +1,3 @@
+# Formalization checkpoint
+
+[QuadraticFast.lean](../../../ci/w14-budget-refinement/QuadraticFast.lean) · [OddBudget.lean](../../../ci/w14-budget-refinement/OddBudget.lean) · [protocol](../../../ci/w14-budget-refinement/PROTOCOL.md). These are newly submitted candidates, not accepted K roots. The selected-label theorem is adapted from the exact accepted Interpretation.lean proof (the coordinate construction and inverse rows are unchanged; final set of units is restricted to the actual selected labels). Preserve terminal gate receipts separately. All-band computational acceptance and full conductor order routing are explicit outstanding gates.
