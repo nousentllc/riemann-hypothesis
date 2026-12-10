@@ -1,0 +1,41 @@
+{
+  "utc_start": "2026-12-10T10:55:54.132455+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "uname": [
+    "Linux",
+    "520febceaf5a",
+    "6.18.64",
+    "#1 SMP Fri Nov 20 00:21:14 UTC 2026",
+    "x86_64",
+    ""
+  ],
+  "cpu_count": 9,
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "disk_free_before_extraction": 4317184000,
+  "meminfo_before": "MemTotal:       10206448 kB\nMemFree:         2764340 kB\nMemAvailable:    6921432 kB\nBuffers:            8720 kB\nCached:          4694300 kB\nSwapCached:            0 kB\nActive:          1522940 kB\nInactive:        4695516 kB\nActive(anon):     837740 kB\nInactive(anon):  1547488 kB\nActive(file):     685200 kB\nInactive(file):  3148028 kB\nUnevictable:       29944 kB\nMlocked:               0 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nDirty:            326868 kB\nWriteback:             0 kB\nAnonPages:       1545660 kB\nMapped:           332624 kB\nShmem:            840028 kB\nKReclaimable:     637564 kB\nSlab:             760580 kB\nSReclaimable:     637564 kB\nSUnreclaim:       123016 kB\nKernelStack:       12616 kB\nPageTables:        52108 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     5103224 kB\nCommitted_AS:    9898928 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:       13956 kB\nVmallocChunk:          0 kB\nPercpu:             6960 kB\nAnonHugePages:     65536 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:     14336 kB\nFilePmdMapped:         0 kB\nBalloon:               0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      530432 kB\nDirectMap2M:     9086976 kB\nDirectMap1G:    18874368 kB\n",
+  "self_cgroup": "0::/\n",
+  "cgroup_memory_max": null,
+  "cgroup_memory_events_before": null,
+  "cgroup_cpu_max": null,
+  "wall_timeout_seconds": 300,
+  "termination_grace_seconds": 15,
+  "rlimit_as_bytes": 6442450944,
+  "memory_limit_semantics": "hard per-process virtual address-space limit inherited by child processes; not aggregate RSS/cgroup memory",
+  "rlimit_core_bytes": 0,
+  "process_snapshot_interval_seconds": 5,
+  "checker_source_commit": "27711c4d1d27fbde2db91f499705f6bb8f504dde",
+  "checker_bytes": 3883424,
+  "checker_sha256": "dfaa167dd8f13b81cdde903d6d736752817a58202bc1d0eb4f2c2c99dc9c5f74",
+  "artifact_source": 16390965062,
+  "resource_measurement_provider": "Python resource.getrusage(RUSAGE_CHILDREN), before/after one timeout/checker child; GNU time unavailable"
+}

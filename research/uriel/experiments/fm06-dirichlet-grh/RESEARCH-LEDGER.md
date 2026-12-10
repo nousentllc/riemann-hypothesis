@@ -1,93 +1,82 @@
 # FM-06 authoritative research ledger
 
-Updated after Wave B finite acceptance and the terminal 27-cell replication on 10 December 2026. The latest mathematical compilation completed at 05:08:47 EST; the workflow terminal status settled at 05:09:11 EST. This file is the current execution and claim register for experiments/fm06-w07-formal-closure. Historical source, numerical results and receipts retain their original scope. The full preceding ledger is preserved in [the verbatim baseline archive](reports/technical/Wave-A-2026-12-10/BASELINE-RESEARCH-LEDGER.txt). Its relative links resolve in the [original source location](https://github.com/nousentllc/riemann-hypothesis/blob/a96e7937bb8ec22c4e63a8d7f2824393c7b9436b/research/uriel/experiments/fm06-dirichlet-grh/RESEARCH-LEDGER.md).
+Updated 10 December 2026, 06:29:05 EST. This register supersedes earlier pending status prose. The [previous ledger](reports/technical/W09-Continuation-2026-12-10/PRE-CONTINUATION-LEDGER.md), [Wave B recovery checkpoint](reports/technical/Wave-B-2026-12-10/RECOVERY-CHECKPOINT.md), and all dated receipts retain their historical scope. The continuation's [TeX/PDF report](reports/technical/W09-Continuation-2026-12-10/README.md) and [checkpoint](reports/technical/W09-Continuation-2026-12-10/CHECKPOINT.md) identify exact current source and evidence.
 
-## Accepted continuation after the recovered chat
+## Accepted continuation
 
-[Wave B full100 result](reports/technical/Wave-B-2026-12-10/full100/RESULTS.md) and [acceptance receipt](reports/technical/Wave-B-2026-12-10/full100/FULL100-ACCEPTANCE.json) supersede the earlier pending full-assembly status. All 100 exact batch imports, the aggregate `FM06.OddScale.B10000000Y167.completeOdd`, and the actual `FM06.WaveB.finitePremise` passed. `globalSharpFromFinite` has only the three remaining analytic premise arguments, `MiddlePremises`, `LLSOutside` and `TailArithmetic`, besides the modulus and its lower bound. The named roots have only `propext`, `Classical.choice` and `Quot.sound`. This is K acceptance; new endpoint export and independent R acceptance remain open.
+**W09 continuation · 10 December 2026.** Lean accepted the actual full100 finite proof joined to the uniform-tail proof, with equality at modulus three, strictness above three, and the sharp-coefficient equivalence. The exact GRH-to-`LLSOutside` bridge and three conductor-saving lemmas also passed. The actual GRH-specialized global join is running in 48535167521. It has not yet received a terminal acceptance verdict. The twelve middle-cell exclusions remain open. Stock Lean and source-built verified con-ron independently accepted one unchanged export containing the two unconditional roots `tailArithmetic` and `noStrictAtThree`; that replay does not cover the new global roots. The million-domain stream is preserved, but its bounded diagnostic replay remains incomplete.
 
-Run 48514539474 is retained as **completed/failure** because ordinary filesystem unmount returned exit 32 after the scientific steps succeeded. Artifact upload succeeded. The result ZIP's digest and inner manifest were independently checked on retrieval. The cleanup failure is not relabeled as a green workflow and does not negate the terminal Lean verdicts.
+The new statements concern existence of a generating natural cutoff. Equality is for the supplied witness and occurs exactly at modulus three. No least-cutoff function was introduced in this continuation. The coefficient is `sharpConstant = 2 / (Real.log 3)^2`.
 
-The [27-cell hosted receipt](reports/technical/W09-27-Cell-Replication-v0.1.0/hosted-accepted-48516702825/HOSTED-ACCEPTANCE.json) records numerical reproduction and all 30 elementary endpoint/coverage roots in successful run 48516702825. The fixed-input study remains retrospective; analytic exclusions and a new 27-cell global interface remain open. Failed predecessor 48515633126 is retained.
+## Evidence classes
 
-## Current correction and verification
+C denotes mathematical derivation; N bounded exact or directed numerical computation; K terminal stock Lean compilation with named-root type and transitive-axiom audits; R acceptance of identical serialized proof bytes by stock Lean and independent verified con-ron; O an open obligation. Custody authenticates retained bytes and does not itself establish K or R. All newly accepted roots have only `propext`, `Classical.choice`, and `Quot.sound` in their axiom readbacks. Explicit hypotheses remain hypotheses even when no extra axiom is listed.
 
-[Wave A source and exact receipts](reports/technical/Wave-A-2026-12-10/README.md) · [Corrected W09 v0.2.1](reports/research-synthesis-v0.2.1-w09/README.md).
-
-The W09 paper now separates the unrestricted supremum from the quadratic phase maximum and propagates the distinction through the conductor saving, top-k lemma and Proposition 8.1. Its original twelve-cell partition and numerical outputs remain unchanged. The original 9 December scientific cutoff is retained with a dated 10 December correction. Two original-cell counterexamples are verified at 256 and 384 bits, and by the separate directed-integer evaluator.
-
-Uniform-tail job 149002762409 in run 48503302721 accepted all 37 named roots. Global-envelope job 149002763266 in run 48503302733 accepted all 27 named roots. The separate lower-witness status is K accepted independently in job 149002762651, run 48503302733, with three named declarations. The numerical job 148993834486 in run 48500651109 reproduced the exact verdict and rejected all 25 invalid or altered inputs for the expected reasons.
-
-The first Wave A global attempt 48500453037 compiled the mathematical modules but failed its new audit on an over-escaped declaration-name expression. Source 2cf1613e73cce84f9e5c1d3f065ee46922b16f7d corrects that audit. This failure is preserved separately from the repaired terminal evidence.
-
-## Evidence classes and counts
-
-C denotes classical derivation. N denotes bounded exact or directed numerical computation. K denotes a terminal stock Lean build and named-root axiom audit. R denotes acceptance of identical serialized proof bytes by stock Lean and independent verified con-ron. O denotes an open obligation. External expert assessment and third-party scientific replication are separately required where claimed.
-
-The historical 175 distinct replay roots and 458 interface declarations are fixed historical inventories. The four later endpoint exports include 18 explicit endpoint roots, comprising one 20k odd endpoint, one 100k odd endpoint, seven mixed bands and nine quadratic endpoints including finalCover. Do not describe current replay as limited to the old 175 roots. Keep named endpoints, generated data/proof declarations and transitive exported declarations in separate columns. The three lower-witness declarations are already included among the 27 global names. No sum of those two counts is a new distinct-root count.
+Historical root inventories are not added to new input readbacks or transitive declarations to create a new total. The two independently replayed roots are a subset of the eight tail/sharpness roots, not eight independently replayed theorems.
 
 ## Current accepted frontier
 
 | Track | Accepted scope | Remaining boundary |
 | --- | --- | --- |
-| W03/W06 | Scoped inverse-cost and conductor mathematics, historical K/R. | Preserve source attribution and exact dependency identity. |
-| W04 | N through 100 billion, 24 strict records, maximum cutoff 167. | Complete formal record upper/lower coverage. |
-| W05/W08/W10 | Exact bounded censuses and holdout comparisons. | Independent reproduction and separately registered predictive assessment. |
-| W07/W11/W12 | Scoped character, conductor, rank and composition roots K/R. | No all-domain numerical acceptance is inferred from an interface. |
-| W13 | 2604 certificates, 7812 route checks, zero disagreements, eight corruption rejections N. | Formal proof at the intended global scope. |
-| W09 elementary | 41 named K roots in run 48480556064. | Explicit formula and special-function implication. |
-| W09 uniform tail | 37 named K roots in run 48503302721, actual prime-factor binding and log q ≥ 58 applicability. | TailArithmetic adapter and the external LLS implication under GRH. |
-| W09 global envelope | Original 27 named K roots in run 48503302733; Wave B now supplies actual FinitePremise through globalSharpFromFinite. | MiddlePremises, LLSOutside and TailArithmetic remain explicit in the accepted finite composition. |
-| W09 lower witness | K accepted independently in job 149002762651, run 48503302733, with three named declarations | Matching universal upper bound and final optimality assembly. |
-| W09 directed replay | N at unchanged output hash, 25 rejected controls and two phase regressions, run 48500651109. | Analytic correctness and formal evaluator soundness. |
-| W14D.2/D.3 | Accepted small reference and integrated coverage. Stage A completed. | Stage B and B2 remain incomplete benchmarks. |
-| W14E.3 | Hierarchical signed-wheel design and bounded arithmetic checks C/N. | Recursive formal coverage and matched-workload benchmark remain deferred. The accepted E.6/E.7 route is independent of their completion. |
-| W14E.2/E.4/E.5 | Local/CRT/symbol/shape/global representation and W06 cost linkage K. | Earlier local correspondence gaps were resolved by the later global development. |
-| W14E.6/E.7 | All eight quadratic finite bands K. Nine endpoint roots R in run 48479381255. Wave B supplies the actual odd premise and full finite composition. | Independent replay of the new combined endpoint remains open. |
-| W14D.5/D.6/D.8 | Complete odd K at 512, 20k, 100k and 1M. Actual 20k and 100k endpoints R. Wave B adds the complete 10M aggregate K. | Million-domain replay ended cancelled without acceptance; new 10M endpoint replay remains open. |
-| W14D.7/D.9 pilots | Five old matched pilots passed, highest 10M pilot timed out. Four replacement packed pilots K, run 48480120258. | The old timeout remains a baseline observation. |
-| W14D.9 production | All 100 production batch jobs and both complete custody snapshots remain accepted. Wave B recovered all original imports and accepted the complete aggregate in run 48514539474. | Independent replay of the complete aggregate remains open. |
-| W14D.10 / Wave B | Historical 5/10/20 prefixes retained. Full100 import and aggregate accepted at fixed B=10M and cutoff167. Peak aggregate RSS 11,991,888 KiB. | Cleanup robustness and independent endpoint replay; full100 import is no longer pending. |
-| W14G/G.2/G.3 / Wave B | Actual completeOdd supplies OddPremise and FinitePremise in the global import environment. Five Wave B roots passed the permitted-axiom audit. | Three analytic premise arguments and independent combined proof replay remain. |
-| W14F | Six strict records through 63 K plus an abstract record interface. | Actual large-domain upper/lower witness coverage. |
-| W14H | Four new endpoint exports accepted R, historical streams recovered, original 179 ZIPs readback-verified. Custody runs 48503146821 and 48509378923 preserved 100 exact source ZIPs totaling 21,046,042,081 bytes. Fresh restorations 48505669403 and 48509901554 verified all ZIPs and twenty trusted manifests in two disjoint snapshots of 86 and 14 batches. Their union is exactly batches 0 through 99, with 100 unique original jobs, artifacts and release assets. Ten additional accepted-job ZIPs also passed preservation and readback in run 48504170831. | New replay and preservation at precisely stated scopes. |
-| Wave C preparation | Successful numerical reproduction at 256/384 bits and by directed integers; all 30 elementary endpoints/coverage declarations K in run 48516702825. | Analytic exclusion chain, separate smaller-frontier finite wrapper and global interface remain open. |
+| Original full100 finite assembly | K: all 100 batch imports, `completeOdd`, actual `OddPremise`/`FinitePremise`; run 48514539474. | Independent replay of the 10M aggregate and new combined endpoints. |
+| Tail interface and sharpness assembly | K: eight roots, run 48526813646. `tailArithmetic` and `noStrictAtThree` are unconditional. | Four abstract global conclusions retain their documented premises. |
+| Actual finite + tail | K: four new global roots and two actual-input readbacks, run 48528784090. `FinitePremise` and `TailArithmetic` are supplied by their actual proofs. | `MiddlePremises` and `LLSOutside` remain in these types. |
+| GRH-to-LLS bridge | K: exact upstream LLS Theorem 1.1 and two representation/composition adapters, run 48534115645. | `Erdos985.DirichletLNonvanishingRightOfHalf` remains explicit; no GRH provider imported. |
+| Conductor saving | K: three roots, independently compiled and also included in the six-root analytic audit, run 48534115645. | Explicit formula, exceptional-prime bounds, and all twelve cell exclusions. |
+| Actual finite + tail + precise GRH | **Pending**, run 48535167521. | Terminal joint compilation and exact audit; no acceptance inferred from the separately accepted bridge. |
+| Small actual proof replay | R: `tailArithmetic` and `noStrictAtThree`, run 48528340023; 161,975,723 unchanged export bytes. | No global, million-domain, ten-million-domain, or LLS replay follows from this result. |
+| Million-domain replay | Original cancelled stream fully recovered and authenticated; bounded source-built con-ron probe incomplete at 300 seconds. | No terminal R verdict. The old stock-checker cancellation cause remains unconfirmed. |
+| Cleanup | Corrected 10-unit/3-live controls pass, run 48528339887; real finite+tail production cleanup passes. | Earlier busy-unmount and ineffective holder diagnostic attempts remain recorded. |
+| Wave C preparation | N at 256/384 bits and directed integers; 30 elementary endpoint/coverage roots K in run 48516702825. | Analytic exclusions and any separate 27-cell global route; original twelve-cell route remains control. |
+| Earlier character/finite studies | Previously accepted W03/W06/W07/W11/W12 and W14 proofs/replays retain their exact scopes. | The prior ledger remains the detailed historical inventory. |
 
-## Live execution snapshot
+## Exact remaining mathematical task
 
-Terminal evidence through 10 December 2026, 05:09:11 EST. The [recovery checkpoint](reports/technical/Wave-B-2026-12-10/RECOVERY-CHECKPOINT.md) records the exact source, run, artifact and remaining gates. The preceding 04:03:28 EST snapshot is retained in Git history at b915a5bdef1d00e1379867323b5aa511c550226c.
+The [middle roadmap](reports/technical/W09-Continuation-2026-12-10/MIDDLE-ROADMAP.md) identifies twelve fields in `MiddlePremises`. The existing inverse-obstruction development already connects generation failure to a primitive prime-order character whose obstruction cost divides the modulus. The new conductor lemmas prove the logarithmic saving from distinct exceptional primes.
 
-Full100 run 48514539474 completed its scientific steps successfully at 05:08:47 EST and ended with a cleanup-only workflow failure. The complete 100-batch aggregate and actual finite composition passed. Original production archive custody remains the complete two-snapshot 100-ZIP record, totaling 21,046,042,081 bytes. The new 744,955-byte result archive contains output modules and evidence, not the entire import closure.
+The next substantive lemma is the smoothed explicit formula for a real cutoff and the W09 weight `(n/x)^a * log(x/n)`, with `x > 1` and `0 < a < 1`. The existing upstream shifted identity assumes a natural cutoff and a shift greater than one; the W09 Mellin kernel needs shift `-a` in `(-1,0)`. A direct specialization is unavailable. The continuation must account for the double pole, zero multiplicities, parity-dependent trivial zeros, reflected derivatives, and exact exceptional-prime estimates before using the directed numerical inequalities to derive the twelve contradictions.
 
-Million-domain independent replay 48485977874 ended cancelled after exporting the actual 1,332,467,933-byte proof stream. Its SHA-256 is 8cee3b90768ba2d3e32904e2b2177c442416e427620f8fd68d265a8d6b791f1d. The stock leanchecker was still running at cancellation; no successful stock or con-ron replay verdict is established. The configured 180-minute limit is consistent with the elapsed time, but the log does not state the cancellation trigger. Its archived output remains available as artifact 16390965062. This is not R acceptance and is separate from the new 10M finite result.
+The precise external GRH proposition is:
 
-Run 48516702825 completed both 27-cell jobs successfully at 04:40:52 EST. The exact successful numerical and endpoint archives, their original manifests, selected logs and verified readback receipts are preserved with the study.
+```lean
+∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
+  1 / 2 < s.re → (χ ≠ 1 ∨ s ≠ 1) →
+    DirichletCharacter.LFunction χ s ≠ 0
+```
 
-## Formal obligations
+It remains an argument to `llsOutsideOfGRH`. This continuation neither proves it nor imports a provider that supplies it. The final conditional sharp theorem is not an unconditional proof of the sharp global bound.
 
-1. **Finite premise discharged at K level.** The original 10M all-batch completeOdd theorem and nonzero/order/primitivity adapters now supply actual OddPremise and FinitePremise in one compatible import environment. Export and independently replay the actual combined endpoint before assigning R acceptance.
-2. Derive each middle-cell exclusion from failure of generation, a primitive prime-order annihilator, the explicit formula, conductor saving and the actual directed inequality. The current structure has twelve cell fields.
-3. Supply LLSOutside under precisely stated GRH hypotheses or retain the LLS conclusion as an explicit assumption. The accepted Lean arithmetic does not formalize LLS or prove GRH.
-4. Join tailQGe3000 and uniformLLSTail into TailArithmetic after checking equality of the two LLS expressions.
-5. Assemble the weak universal bound with coefficientLower, equality at three, and strictness for larger moduli. Audit the final type and dependency cone.
+## Terminal evidence and resources
 
-## Ordered execution queue
+| Study | Run | Accepted measurements |
+| --- | --- | --- |
+| Tail and sharpness | [48526813646](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48526813646) | Eight audited roots; individual tail/sharpness compiles about 4.2 seconds each. |
+| Actual finite + tail | [48528784090](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48528784090) | New global compile 8:16.64; peak 11,034,968 KiB RSS; cleanup PASS. |
+| Exact analytic bridge + conductor | [48534115645](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48534115645) | 149 accepted modules: 147 authenticated reused modules, two freshly compiled. Six-root build 6.02 seconds; 7,437,560 KiB RSS. Independent conductor compile 4.04 seconds; 7,381,360 KiB RSS. |
+| Small dual replay | [48528340023](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48528340023) | Stock 26.86 seconds/359,280 KiB; source-built con-ron 4.70 seconds/246,780 KiB; 27,100 declarations. |
+| Million bounded diagnostic | Local recorded probe | 300.028 seconds, exit 124, 62,752 of 136,041 parsed declarations checked at the last progress observation; peak 1,186,324 KiB RSS. Incomplete. |
 
-1. Wave A closure is recorded in the linked receipts. Its corrected manuscript remains a working revision. Preserve future successful sources, archives, results and readback manifests as the finite campaign advances.
-2. Wave B full100 import, resource measurement and actual finite composition are accepted. Plan the independent export/replay from the measured complete environment. Repair the busy-filesystem cleanup before a later production execution; changing the active full100 workflow would automatically rerun it, so use an isolated repair branch and bounded cleanup test.
-3. Wave C preparation is frozen and its numerical/elementary replication is accepted. The analytic exclusion implications, smaller-frontier finite wrapper and 27-cell global interface remain separate work. Keep the original twelve-cell result as control.
-4. Prioritize the analytic implication and specialist review. The smaller finite frontier cannot eliminate the explicit-formula obligations.
-5. Preserve the W14F and 100B scopes separately. Expand formal record coverage as a distinct objective.
-6. Maintain W08/W10 reproduction, prior-art review, portable handoff reconciliation and descriptive-model limits.
-7. Keep the Post-Sernau premise, exporter fidelity and claim-adequacy studies independent of W09/W14 completion.
+The source-built con-ron revision is `27711c4d1d27fbde2db91f499705f6bb8f504dde`; its retained executable SHA-256 is `dfaa167dd8f13b81cdde903d6d736752817a58202bc1d0eb4f2c2c99dc9c5f74`. The million probe used this binary, two jobs, a 300-second time budget, and a 6 GiB address-space limit. Progress was active with no observed allocation failure. That diagnoses the new bounded probe only, not the older stock-checker cancellation; progress percentage is not a reliable linear completion forecast.
+
+## Retained failures and audit repairs
+
+1. Original full100 run 48514539474 accepted the science and uploaded evidence, then failed ordinary unmount. Its workflow remains failed; the new production cleanup succeeded independently.
+2. Cleanup control run 48527344449 exposed an ineffective `fuser -vm --` diagnostic. The corrected command and live holder-PID assertion passed in 48528339887. No holder process is killed and no force/lazy unmount is used.
+3. Analytic run 48530310104 compiled the LLS theorem and adapters but failed two Nat-to-Real product coercions in the conductor proof. Explicit casts repaired the proof without changing its statement.
+4. Analytic run 48533010352 compiled all 149 modules but failed the audit parser on implicit binders. The corrected exact-root type recognizer passed 17 auditor controls and final run 48534115645. No Lean theorem changed in that repair.
+5. The local million probe's first timing wrapper stopped before checker startup because GNU time was absent. The actual single checker execution used Python child-resource accounting, explicitly labeled in its retained receipt.
+
+## Ordered next work
+
+1. Formalize the negative-shift, real-cutoff smoothed explicit formula and reflected-derivative bound. Reuse the accepted inverse-obstruction and conductor results.
+2. Connect exceptional-prime phase estimates, exact top-k saving, and directed enclosures to each of the twelve `MiddlePremises` fields. The 27-cell extension remains a separately scoped alternative.
+3. Export and independently replay each new analytic/global result at its actual theorem scope. Plan resource budgets from measured export/checker behavior; do not label a partial stream inspection or timed-out checker as acceptance.
+4. Preserve the independent W14F record-coverage, W08/W10 reproduction, prior-art, specialist-review, and provider-adequacy obligations in the historical ledger.
 
 ## Publication and custody
 
-Canonical v8 remains 187 pages and the deposited v7 identity is unchanged. The original v0.2.0 four-paper series remains a 94-page historical checkpoint. Only the 18-page W09 working correction advances to v0.2.1. Its full PDF, sources and reproducibility packet are hosted in a separate version directory.
+The original W09 v0.2.1 TeX/PDF packet is in Git and remains 18 pages. The v8 monograph remains 187 pages, deposited v7 unchanged. This continuation is a separate technical report with editable TeX, PDF, receipts, scripts, and a restart checkpoint. No publication deposit or canonical manuscript promotion is implied.
 
-The full historical v0.2.0 ZIP and independent portable Git handoff retain their recorded hashes and pending broader transfer status. The corrected W09 packet is now fully transferred. No external publication deposit or canonical promotion was performed.
+Exact tail, small replay, source-recovery, cleanup, and million-export archives are in [reports/technical/W09-Continuation-2026-12-10/evidence](reports/technical/W09-Continuation-2026-12-10/evidence/). The million ZIP is split into four bounded Git parts; `restore_archive.py` reconstructs and verifies the exact archive. The [connection archive set](reports/technical/W09-Continuation-2026-12-10/evidence-connections/) preserves accepted global/analytic outputs and both failed analytic attempts. The bounded million diagnostic is preserved separately under [million-replay-probe](reports/technical/W09-Continuation-2026-12-10/million-replay-probe/).
 
-## Routing
-
-[Reports](reports/README.md) · [Current synthesis register](reports/SYNTHESIS-REGISTER.md) · [Dated roadmap](reports/FM06-COMPLETION-ROADMAP-2026-12-09.md) · [Continuation handoff](handoff/README.md) · [Wave A evidence](reports/technical/Wave-A-2026-12-10/README.md) · [Full prior ledger](reports/technical/Wave-A-2026-12-10/BASELINE-RESEARCH-LEDGER.txt).
-
+[Reports](reports/README.md) · [Continuation checkpoint](reports/technical/W09-Continuation-2026-12-10/CHECKPOINT.md) · [Middle roadmap](reports/technical/W09-Continuation-2026-12-10/MIDDLE-ROADMAP.md) · [Prior ledger](reports/technical/W09-Continuation-2026-12-10/PRE-CONTINUATION-LEDGER.md).

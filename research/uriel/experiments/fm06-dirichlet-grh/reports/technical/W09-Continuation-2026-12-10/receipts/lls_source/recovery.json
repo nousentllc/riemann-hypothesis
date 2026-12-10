@@ -1,0 +1,906 @@
+{
+  "status": "PASS",
+  "v8_git_blob": "62cc9f1d49126acccd47fe457d99ccc7a14487fb",
+  "v8_sha256": "e721f48a1a4d30acbee2646225650c95066f9497c5151201c79b7896c6ffc351",
+  "nested_member": "manuscript/evidence/shorter-provider-replay/FM06-Short-GRH-Replay-v2.zip",
+  "nested_sha256": "71de530f000c8a7e117f2b5944b9865504b545c8305664b32d3a0c4ddf98b26d",
+  "nested_bytes": 350036,
+  "nested_inventory": [
+    {
+      "path": "ArithmeticChallenge.lean",
+      "bytes": 847
+    },
+    {
+      "path": "ConditionalControl-first.log",
+      "bytes": 334
+    },
+    {
+      "path": "ConditionalControl.lean",
+      "bytes": 639
+    },
+    {
+      "path": "ConditionalControl.log",
+      "bytes": 830
+    },
+    {
+      "path": "ConsumerTargets.lean",
+      "bytes": 176
+    },
+    {
+      "path": "Interface.export.log",
+      "bytes": 106
+    },
+    {
+      "path": "Interface.lean",
+      "bytes": 382
+    },
+    {
+      "path": "Interface.log",
+      "bytes": 391
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11357
+    },
+    {
+      "path": "NonvanishingCompat.lean",
+      "bytes": 2086
+    },
+    {
+      "path": "PROTOCOL.md",
+      "bytes": 1711
+    },
+    {
+      "path": "README.md",
+      "bytes": 17447
+    },
+    {
+      "path": "ShortApplications.lean",
+      "bytes": 804
+    },
+    {
+      "path": "ShortChallenge.lean",
+      "bytes": 355
+    },
+    {
+      "path": "audit_roots.py",
+      "bytes": 1310
+    },
+    {
+      "path": "await_native.py",
+      "bytes": 1979
+    },
+    {
+      "path": "build_provider.py",
+      "bytes": 4939
+    },
+    {
+      "path": "challenge-435/ShortChallenge.sha256",
+      "bytes": 88
+    },
+    {
+      "path": "check_compare.py",
+      "bytes": 1368
+    },
+    {
+      "path": "checks/interface-conron.json",
+      "bytes": 663
+    },
+    {
+      "path": "checks/interface-conron.stderr",
+      "bytes": 0
+    },
+    {
+      "path": "checks/interface-conron.stdout",
+      "bytes": 50
+    },
+    {
+      "path": "checks/interface-inventory.json",
+      "bytes": 385
+    },
+    {
+      "path": "checks/interface-stock.json",
+      "bytes": 665
+    },
+    {
+      "path": "checks/interface-stock.stderr",
+      "bytes": 0
+    },
+    {
+      "path": "checks/interface-stock.stdout",
+      "bytes": 41
+    },
+    {
+      "path": "checks/time-command-probe.json",
+      "bytes": 182
+    },
+    {
+      "path": "checks/xigrowth-conron.json",
+      "bytes": 671
+    },
+    {
+      "path": "checks/xigrowth-conron.stderr",
+      "bytes": 0
+    },
+    {
+      "path": "checks/xigrowth-conron.stdout",
+      "bytes": 50
+    },
+    {
+      "path": "checks/xigrowth-inventory.json",
+      "bytes": 327
+    },
+    {
+      "path": "checks/xigrowth-stock.json",
+      "bytes": 677
+    },
+    {
+      "path": "checks/xigrowth-stock.stderr",
+      "bytes": 0
+    },
+    {
+      "path": "checks/xigrowth-stock.stdout",
+      "bytes": 41
+    },
+    {
+      "path": "consumer-435-backport/build.jsonl",
+      "bytes": 39088
+    },
+    {
+      "path": "consumer-435-backport/graph.json",
+      "bytes": 66394
+    },
+    {
+      "path": "consumer-435-backport/logs/Erdos985.Analytic.ExplicitFormula.Identity.Zeros.log",
+      "bytes": 1114
+    },
+    {
+      "path": "consumer-435-backport/logs/Erdos985.Analytic.Principal.Bounds.Gamma.log",
+      "bytes": 113
+    },
+    {
+      "path": "consumer-435-backport/seed.json",
+      "bytes": 20168
+    },
+    {
+      "path": "consumer-435-live/build.jsonl",
+      "bytes": 9242
+    },
+    {
+      "path": "consumer-435-live/graph.json",
+      "bytes": 66394
+    },
+    {
+      "path": "consumer-435-live/seed.json",
+      "bytes": 23391
+    },
+    {
+      "path": "consumer-435-pruned.log",
+      "bytes": 24091
+    },
+    {
+      "path": "consumer-435-pruned/build.jsonl",
+      "bytes": 338245
+    },
+    {
+      "path": "consumer-435-pruned/graph.json",
+      "bytes": 64635
+    },
+    {
+      "path": "consumer-435-pruned/logs/Chunk0Closure.log",
+      "bytes": 326
+    },
+    {
+      "path": "consumer-435-pruned/logs/ConsumerTargets.log",
+      "bytes": 267
+    },
+    {
+      "path": "consumer-435-pruned/logs/OrderWitness.fd0ca01d8683.log",
+      "bytes": 438
+    },
+    {
+      "path": "consumer-435-pruned/logs/OrderWitness.log",
+      "bytes": 219
+    },
+    {
+      "path": "consumer-435-pruned/logs/RemainingConsumers.log",
+      "bytes": 798
+    },
+    {
+      "path": "consumer-435-pruned/seed.json",
+      "bytes": 25896
+    },
+    {
+      "path": "consumer-435-pruned/summary.json",
+      "bytes": 23205
+    },
+    {
+      "path": "consumer-435-r2/build.jsonl",
+      "bytes": 22782
+    },
+    {
+      "path": "consumer-435-r2/graph.json",
+      "bytes": 66394
+    },
+    {
+      "path": "consumer-435-r2/logs/Erdos985.Analytic.Principal.Identity.Zeros.48c75165b86e.log",
+      "bytes": 170
+    },
+    {
+      "path": "consumer-435-r2/logs/Erdos985.Analytic.Principal.Identity.Zeros.log",
+      "bytes": 0
+    },
+    {
+      "path": "consumer-435-r2/seed.json",
+      "bytes": 29291
+    },
+    {
+      "path": "consumer-435/build.jsonl",
+      "bytes": 17461
+    },
+    {
+      "path": "consumer-435/graph.json",
+      "bytes": 66054
+    },
+    {
+      "path": "consumer-435/logs/Erdos985.Analytic.XiGrowth.log",
+      "bytes": 277
+    },
+    {
+      "path": "consumer-pruned-graph.json",
+      "bytes": 64635
+    },
+    {
+      "path": "consumer-source-pins.json",
+      "bytes": 210111
+    },
+    {
+      "path": "grh/lake-manifest.json",
+      "bytes": 3220
+    },
+    {
+      "path": "grh/lakefile.toml",
+      "bytes": 570
+    },
+    {
+      "path": "grh/lean-toolchain",
+      "bytes": 25
+    },
+    {
+      "path": "native-435-compat.patch",
+      "bytes": 3161
+    },
+    {
+      "path": "native-435-imports.patch",
+      "bytes": 554
+    },
+    {
+      "path": "native-435-patch-output.json",
+      "bytes": 1867
+    },
+    {
+      "path": "native-arithmetic-control/checks/after.log",
+      "bytes": 49
+    },
+    {
+      "path": "native-arithmetic-control/checks/application-compare.json",
+      "bytes": 507
+    },
+    {
+      "path": "native-arithmetic-control/checks/application-compare.log",
+      "bytes": 1108
+    },
+    {
+      "path": "native-arithmetic-control/checks/arithmetic-stock.json",
+      "bytes": 673
+    },
+    {
+      "path": "native-arithmetic-control/checks/arithmetic-stock.stderr",
+      "bytes": 0
+    },
+    {
+      "path": "native-arithmetic-control/checks/arithmetic-stock.stdout",
+      "bytes": 41
+    },
+    {
+      "path": "native-arithmetic-control/checks/before.sha256",
+      "bytes": 173
+    },
+    {
+      "path": "native-arithmetic-control/checks/challenge.log",
+      "bytes": 56
+    },
+    {
+      "path": "native-arithmetic-control/checks/inventory.json",
+      "bytes": 315
+    },
+    {
+      "path": "native-arithmetic-control/checks/solution-export.log",
+      "bytes": 0
+    },
+    {
+      "path": "native-arithmetic-control/mutation/ArithmeticMutation.lean",
+      "bytes": 847
+    },
+    {
+      "path": "native-arithmetic-control/mutation/checks/after.log",
+      "bytes": 60
+    },
+    {
+      "path": "native-arithmetic-control/mutation/checks/application-compare.json",
+      "bytes": 561
+    },
+    {
+      "path": "native-arithmetic-control/mutation/checks/application-compare.log",
+      "bytes": 1095
+    },
+    {
+      "path": "native-arithmetic-control/mutation/checks/build.log",
+      "bytes": 64
+    },
+    {
+      "path": "native-arithmetic-control/mutation/checks/export.log",
+      "bytes": 0
+    },
+    {
+      "path": "native-arithmetic-control/mutation/checks/input.sha256",
+      "bytes": 184
+    },
+    {
+      "path": "native-arithmetic-control/mutation/checks/unexpected-root.log",
+      "bytes": 271
+    },
+    {
+      "path": "native-cache.log",
+      "bytes": 16900
+    },
+    {
+      "path": "native-integration/checks/application-build.json",
+      "bytes": 315
+    },
+    {
+      "path": "native-integration/checks/application-build.log",
+      "bytes": 671
+    },
+    {
+      "path": "native-integration/checks/application-compare.json",
+      "bytes": 629
+    },
+    {
+      "path": "native-integration/checks/application-compare.log",
+      "bytes": 1779
+    },
+    {
+      "path": "native-integration/checks/application-export.json",
+      "bytes": 381
+    },
+    {
+      "path": "native-integration/checks/application-export.log",
+      "bytes": 0
+    },
+    {
+      "path": "native-integration/checks/application-stock-samples.csv",
+      "bytes": 5817
+    },
+    {
+      "path": "native-integration/checks/application-stock.json",
+      "bytes": 681
+    },
+    {
+      "path": "native-integration/checks/application-stock.stderr",
+      "bytes": 0
+    },
+    {
+      "path": "native-integration/checks/application-stock.stdout",
+      "bytes": 41
+    },
+    {
+      "path": "native-integration/checks/challenge-build.log",
+      "bytes": 178
+    },
+    {
+      "path": "native-integration/checks/integrated-after.log",
+      "bytes": 55
+    },
+    {
+      "path": "native-integration/checks/integrated-before.sha256",
+      "bytes": 179
+    },
+    {
+      "path": "native-integration/checks/integrated-exits.log",
+      "bytes": 18
+    },
+    {
+      "path": "native-integration/checks/integrated-roots.json",
+      "bytes": 700
+    },
+    {
+      "path": "native-integration/checks/short-applications-archive.json",
+      "bytes": 364
+    },
+    {
+      "path": "native-integration/checks/verified-joint.json",
+      "bytes": 2320
+    },
+    {
+      "path": "native-interface-control/interface.log",
+      "bytes": 285
+    },
+    {
+      "path": "native-pins.log",
+      "bytes": 452
+    },
+    {
+      "path": "native-pruned-integration.log",
+      "bytes": 120
+    },
+    {
+      "path": "native-v2-observation.json",
+      "bytes": 495
+    },
+    {
+      "path": "nonvanishing-compat-first.log",
+      "bytes": 450
+    },
+    {
+      "path": "nonvanishing-compat.log",
+      "bytes": 603
+    },
+    {
+      "path": "package_replay.py",
+      "bytes": 6796
+    },
+    {
+      "path": "parallel-transition.log",
+      "bytes": 125
+    },
+    {
+      "path": "readable-435.log",
+      "bytes": 46778
+    },
+    {
+      "path": "readable-435/build.jsonl",
+      "bytes": 392218
+    },
+    {
+      "path": "readable-435/graph.json",
+      "bytes": 115000
+    },
+    {
+      "path": "readable-435/logs/Main.log",
+      "bytes": 0
+    },
+    {
+      "path": "readable-435/summary.json",
+      "bytes": 36719
+    },
+    {
+      "path": "readable-436/build.jsonl",
+      "bytes": 17763
+    },
+    {
+      "path": "readable-436/graph.json",
+      "bytes": 115000
+    },
+    {
+      "path": "readable-436/logs/Lib.Adelic.Adeles.Basic.log",
+      "bytes": 1753
+    },
+    {
+      "path": "readable-436/logs/Lib.Adelic.QuotientMeasure.Basic.log",
+      "bytes": 2566
+    },
+    {
+      "path": "readable-436/logs/Lib.Analytic.PolyaVinogradov.log",
+      "bytes": 579
+    },
+    {
+      "path": "readable-436/logs/Lib.ClassField.GaloisCohomology.ShapiroCorestriction.log",
+      "bytes": 507
+    },
+    {
+      "path": "readable-436/logs/Lib.GLn.SchurModule.Basic.log",
+      "bytes": 1342
+    },
+    {
+      "path": "readable-436/logs/Lib.General.Algebra.AbsIntegrallyClosed.log",
+      "bytes": 328
+    },
+    {
+      "path": "readable-436/logs/Lib.General.Algebra.SeriesCongruences.log",
+      "bytes": 1053
+    },
+    {
+      "path": "readable-436/logs/Lib.General.Combinatorics.log",
+      "bytes": 1376
+    },
+    {
+      "path": "readable-436/logs/Lib.General.Geometry.LineBundles.log",
+      "bytes": 26224
+    },
+    {
+      "path": "readable-436/logs/Lib.General.Groups.CongruenceSubgroups.log",
+      "bytes": 2283
+    },
+    {
+      "path": "readable-436/logs/Lib.General.Measure.HaarNormalisation.log",
+      "bytes": 1664
+    },
+    {
+      "path": "readable-436/logs/New.UpperBound.ElementaryDivisors.PieriCone.log",
+      "bytes": 18041
+    },
+    {
+      "path": "readable-436/summary.json",
+      "bytes": 37817
+    },
+    {
+      "path": "replay_integrated.sh",
+      "bytes": 2875
+    },
+    {
+      "path": "replay_interface.sh",
+      "bytes": 565
+    },
+    {
+      "path": "resume_build.py",
+      "bytes": 2661
+    },
+    {
+      "path": "runtime-changes.log",
+      "bytes": 289
+    },
+    {
+      "path": "seed_pruned_consumer.py",
+      "bytes": 2161
+    },
+    {
+      "path": "setup_native.py",
+      "bytes": 1308
+    },
+    {
+      "path": "stage_pinned_consumer.py",
+      "bytes": 1747
+    },
+    {
+      "path": "time_command.py",
+      "bytes": 747
+    },
+    {
+      "path": "verify_joint_receipts.py",
+      "bytes": 3702
+    },
+    {
+      "path": "SHA256SUMS",
+      "bytes": 14487
+    }
+  ],
+  "copied_sources": [
+    {
+      "path": "source/ArithmeticChallenge.lean",
+      "sha256": "984fe4c08c7603563f30d9be8903489c52d5b2a03782a59ebdef9fd825dcc5d4",
+      "bytes": 847
+    },
+    {
+      "path": "source/ConditionalControl.lean",
+      "sha256": "3682bb9a7033593f6714fd7977459c752eba9f4715177c796b45ae4c84a8a990",
+      "bytes": 639
+    },
+    {
+      "path": "source/ConsumerTargets.lean",
+      "sha256": "d90992db0969622567d04dfb2714bd4fa78382f19a8776a22bda0d1d1a50dbae",
+      "bytes": 176
+    },
+    {
+      "path": "source/Interface.lean",
+      "sha256": "9f9b3e2fb130d6e45ae5c5b4ebed3b427e4ee9a55c630361784a57a3cac5fd03",
+      "bytes": 382
+    },
+    {
+      "path": "source/NonvanishingCompat.lean",
+      "sha256": "f0e194fc639609c72080dcd73755342ad8d111f064729fc3b56b851e38ca0640",
+      "bytes": 2086
+    },
+    {
+      "path": "source/PROTOCOL.md",
+      "sha256": "feaadaa66a944e8a8e848686eb2ad608d313ec382a5bd8cb21755be159939c5b",
+      "bytes": 1711
+    },
+    {
+      "path": "source/README.md",
+      "sha256": "74409bf1876b8eaf0c84b256dcbeadc239fe4aff092e1b55d909512e50371c15",
+      "bytes": 17447
+    },
+    {
+      "path": "source/ShortApplications.lean",
+      "sha256": "3ee5546d2d8a9de72d75eaf0f093426565cc6be613004db7e4b61eb291e970cd",
+      "bytes": 804
+    },
+    {
+      "path": "source/ShortChallenge.lean",
+      "sha256": "0135ce05ccdf9ac25a7aee5e9583a24be0e8b8a27beb2fc5d2808fc850cc4ba4",
+      "bytes": 355
+    },
+    {
+      "path": "source/audit_roots.py",
+      "sha256": "d038d11be06e597d97ef9c71287b9e92ffcd9aa2ca38d18c61879a468de3ffb5",
+      "bytes": 1310
+    },
+    {
+      "path": "source/await_native.py",
+      "sha256": "a4dd6839b4241271e4b7aa42ef1c233f0740f44dd46301bfc9da43eb8e983f85",
+      "bytes": 1979
+    },
+    {
+      "path": "source/build_provider.py",
+      "sha256": "7bcfe4f6c656949f3317548002fdce07bf347c554b47069e7d23bffede29a3af",
+      "bytes": 4939
+    },
+    {
+      "path": "source/check_compare.py",
+      "sha256": "c8bf8fd83bb44c707a8c5f7e77140708360bd1fa13b54748353b86b44f9aeb4d",
+      "bytes": 1368
+    },
+    {
+      "path": "source/checks/interface-conron.json",
+      "sha256": "24ef876bb6b1b89831cad4427e6de6e22713bd0f344546d6adc1ef4ce754fa8a",
+      "bytes": 663
+    },
+    {
+      "path": "source/checks/interface-inventory.json",
+      "sha256": "9d4ed2ee73746cf96cfe6943886d02dd2d0b744792d021c24efcb84f4d6ed2fa",
+      "bytes": 385
+    },
+    {
+      "path": "source/checks/interface-stock.json",
+      "sha256": "38e73094fc17e27a82cc27f6e550f47784e7826bbcd8bd87d92d64c03750fb4f",
+      "bytes": 665
+    },
+    {
+      "path": "source/checks/time-command-probe.json",
+      "sha256": "1580ae2cbcf2091d9f77b06b58ddc26dfc85425a9bd1fddf2af4045b8bcf3d0c",
+      "bytes": 182
+    },
+    {
+      "path": "source/checks/xigrowth-conron.json",
+      "sha256": "5f1eff66841bbd433a4232283651e44d399b7943b2bd9a2865cf442ae36059fc",
+      "bytes": 671
+    },
+    {
+      "path": "source/checks/xigrowth-inventory.json",
+      "sha256": "b38d6b91c7b41492ddd8c3b76e5b96c84b6671c89d4be2a778bb9b7fd3772945",
+      "bytes": 327
+    },
+    {
+      "path": "source/checks/xigrowth-stock.json",
+      "sha256": "6fb2712f3130eecf695debc8f7f5239e543060df6df403dd9b0fe089caf33271",
+      "bytes": 677
+    },
+    {
+      "path": "source/consumer-435-backport/graph.json",
+      "sha256": "1b8f375a86e7a4f88a4d5f9d3a620aa1f26f9a8e811d97662344c94f2d806532",
+      "bytes": 66394
+    },
+    {
+      "path": "source/consumer-435-backport/seed.json",
+      "sha256": "8bdb96e83508b33f08d255e008777dd3958c722ec44d9bfa341645606169678d",
+      "bytes": 20168
+    },
+    {
+      "path": "source/consumer-435-live/graph.json",
+      "sha256": "1b8f375a86e7a4f88a4d5f9d3a620aa1f26f9a8e811d97662344c94f2d806532",
+      "bytes": 66394
+    },
+    {
+      "path": "source/consumer-435-live/seed.json",
+      "sha256": "60b452c6c8538a00b797383c8ccb1206e9dcd091c211d5b5d9608a449b0767c9",
+      "bytes": 23391
+    },
+    {
+      "path": "source/consumer-435-pruned/graph.json",
+      "sha256": "16d7a41fcef9e86111df5979ce1da9f96eb6a5ad3f31be3d1902ce351ff52423",
+      "bytes": 64635
+    },
+    {
+      "path": "source/consumer-435-pruned/seed.json",
+      "sha256": "3f0819ea0055210852970ea7853951006d838d395941250a14ba4f1e472ba6c2",
+      "bytes": 25896
+    },
+    {
+      "path": "source/consumer-435-pruned/summary.json",
+      "sha256": "c829325353e388b0fbc141095851ddf00c04b953040d4cd14973dbf4ed7b5acf",
+      "bytes": 23205
+    },
+    {
+      "path": "source/consumer-435-r2/graph.json",
+      "sha256": "1b8f375a86e7a4f88a4d5f9d3a620aa1f26f9a8e811d97662344c94f2d806532",
+      "bytes": 66394
+    },
+    {
+      "path": "source/consumer-435-r2/seed.json",
+      "sha256": "8724e460084abca0fb3f9421054e40d968508be6c507ab57fbb366a77cb3d2e1",
+      "bytes": 29291
+    },
+    {
+      "path": "source/consumer-435/graph.json",
+      "sha256": "28e4882b6f3b42cdf025d5ac8d3d23cfd5e984fda08045acd2f0d3322facbf21",
+      "bytes": 66054
+    },
+    {
+      "path": "source/consumer-pruned-graph.json",
+      "sha256": "16d7a41fcef9e86111df5979ce1da9f96eb6a5ad3f31be3d1902ce351ff52423",
+      "bytes": 64635
+    },
+    {
+      "path": "source/consumer-source-pins.json",
+      "sha256": "13fb7f1b86745b6d5e527af49882af70589ba52228f63e221136a9537b82c8d5",
+      "bytes": 210111
+    },
+    {
+      "path": "source/grh/lake-manifest.json",
+      "sha256": "1390a02c1729c30db51ee0b19ea7199a129ed899ac571a48956da719573590ae",
+      "bytes": 3220
+    },
+    {
+      "path": "source/grh/lakefile.toml",
+      "sha256": "f36c58efd8ff5e936868990c4ce23598d84dd3c2acf0cd1c64423fcd888c6010",
+      "bytes": 570
+    },
+    {
+      "path": "source/grh/lean-toolchain",
+      "sha256": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+      "bytes": 25
+    },
+    {
+      "path": "source/native-435-compat.patch",
+      "sha256": "bf672401f862aaae4c0c7c6d06a1bafbfc48cacfb26a3cd106bbf0df6a4eaa09",
+      "bytes": 3161
+    },
+    {
+      "path": "source/native-435-imports.patch",
+      "sha256": "ea569815d0792cfc47ebbbbd851fb29ddb6660458ed54105adb9ece8747fe392",
+      "bytes": 554
+    },
+    {
+      "path": "source/native-435-patch-output.json",
+      "sha256": "9505e82464264409465f353af043748a6db9f9866a1b580fc77da328b17d55f4",
+      "bytes": 1867
+    },
+    {
+      "path": "source/native-arithmetic-control/checks/application-compare.json",
+      "sha256": "8195d40a58211c30dd5ffe695e6d6dfba7ac09f4637bf9014b80d7dc20c34b97",
+      "bytes": 507
+    },
+    {
+      "path": "source/native-arithmetic-control/checks/arithmetic-stock.json",
+      "sha256": "74bde75f5f0882712454e7f8ddbc943ea0e1188dae781072394463727a2cd5a0",
+      "bytes": 673
+    },
+    {
+      "path": "source/native-arithmetic-control/checks/inventory.json",
+      "sha256": "91b0fc45558f0e6ac21d78b9b333ee4c8e6bbb72daa0aafb4857197edae7bf40",
+      "bytes": 315
+    },
+    {
+      "path": "source/native-arithmetic-control/mutation/ArithmeticMutation.lean",
+      "sha256": "3d57f686d6a0357c0b8193289e2830682d38c3e58040e50a74786fc8e5476d66",
+      "bytes": 847
+    },
+    {
+      "path": "source/native-arithmetic-control/mutation/checks/application-compare.json",
+      "sha256": "254a4bcff9d2d41357cd253fa86eb5bf339fc6ebc696ae9ff2115990d7dfc079",
+      "bytes": 561
+    },
+    {
+      "path": "source/native-integration/checks/application-build.json",
+      "sha256": "8b6467ae592e3e0cf3629c0197a572540a953bd2742174b4ea7c08d22fedebba",
+      "bytes": 315
+    },
+    {
+      "path": "source/native-integration/checks/application-compare.json",
+      "sha256": "db297a0a5c93c26344b1286f1ea8ad859d354eb67d327fd78ef0aac85bd6d36a",
+      "bytes": 629
+    },
+    {
+      "path": "source/native-integration/checks/application-export.json",
+      "sha256": "3c313817a65a63746757600712ccbb2b2559035fcd1b193f39bc64d3e877cedf",
+      "bytes": 381
+    },
+    {
+      "path": "source/native-integration/checks/application-stock.json",
+      "sha256": "a92d534c1e4a204ef53a1011b60be0ef1ed7574d34e78f6bccd53d22d5a3e079",
+      "bytes": 681
+    },
+    {
+      "path": "source/native-integration/checks/integrated-roots.json",
+      "sha256": "756681bb42e289edb072fd689bc05b1b70111587ff69dd6db2eef9a4de0b9ef5",
+      "bytes": 700
+    },
+    {
+      "path": "source/native-integration/checks/short-applications-archive.json",
+      "sha256": "c7f5039c99157a3f9a180becdeba96bef3cf62e84cb4a6cce025ead81c422a76",
+      "bytes": 364
+    },
+    {
+      "path": "source/native-integration/checks/verified-joint.json",
+      "sha256": "293d9e50d5ac351a7db01e7bdd21b1d2b26610d4488936663ebc89f893cfab70",
+      "bytes": 2320
+    },
+    {
+      "path": "source/native-v2-observation.json",
+      "sha256": "3dec2516e65f5addd704f32f44806a901f7031b4d05a1667a494f3172a5a369b",
+      "bytes": 495
+    },
+    {
+      "path": "source/package_replay.py",
+      "sha256": "398628411bcfc60d0dba5919fdf3e83ce25a1977b4a024a5b14e65d8620c976b",
+      "bytes": 6796
+    },
+    {
+      "path": "source/readable-435/graph.json",
+      "sha256": "80cacb00551c9f36752982144066427888abcb978bf85a323efd92068263b856",
+      "bytes": 115000
+    },
+    {
+      "path": "source/readable-435/summary.json",
+      "sha256": "054a350081fb216516bb4b2e0b0c7f2812049539a59f415d4c6a752f4e6fa5c4",
+      "bytes": 36719
+    },
+    {
+      "path": "source/readable-436/graph.json",
+      "sha256": "80cacb00551c9f36752982144066427888abcb978bf85a323efd92068263b856",
+      "bytes": 115000
+    },
+    {
+      "path": "source/readable-436/summary.json",
+      "sha256": "e29fb9a5bb20c952f95948cc183230455ab3eeb1d1f10d2632c0f397b9c448da",
+      "bytes": 37817
+    },
+    {
+      "path": "source/replay_integrated.sh",
+      "sha256": "7a5ddf6f67ebc27fbb9aa817c0f98af93974bd489c46c7d6788b6f8550f74a62",
+      "bytes": 2875
+    },
+    {
+      "path": "source/replay_interface.sh",
+      "sha256": "285de5ec7e83bc831462898617e5bcfe1a1f1b16601f77bdff048adb21c5cc73",
+      "bytes": 565
+    },
+    {
+      "path": "source/resume_build.py",
+      "sha256": "1a58082cce33fbb3f23f23399020fe9d79bca7eefd60a5fec20796107134b885",
+      "bytes": 2661
+    },
+    {
+      "path": "source/seed_pruned_consumer.py",
+      "sha256": "e2385f625f2b51ad4402ee681c28cbc0bc2022123711ba9642bc0e32665f221a",
+      "bytes": 2161
+    },
+    {
+      "path": "source/setup_native.py",
+      "sha256": "00e70489d29ae80882d368094a7eee0c1f10a3c7f4c51da5252403087fb9161d",
+      "bytes": 1308
+    },
+    {
+      "path": "source/stage_pinned_consumer.py",
+      "sha256": "9c758093a2a155380fe0a8e73dab7af7b0405dc574f90eb26265db31ccda067f",
+      "bytes": 1747
+    },
+    {
+      "path": "source/time_command.py",
+      "sha256": "2308d00f051f5540a99e3e74c579070bd4d2525373a241f3e795073246ab8988",
+      "bytes": 747
+    },
+    {
+      "path": "source/verify_joint_receipts.py",
+      "sha256": "90e5bf604020836a51fd095637842c6758d2119fa0125c6f91c93a2bd2f065b0",
+      "bytes": 3702
+    },
+    {
+      "path": "source/SHA256SUMS",
+      "sha256": "d99ad358630b6e69160022ec15e6126fee0194bb281888b060208f8c6c0d5f02",
+      "bytes": 14487
+    }
+  ],
+  "scope": "Source recovery only; no theorem or compatibility acceptance."
+}

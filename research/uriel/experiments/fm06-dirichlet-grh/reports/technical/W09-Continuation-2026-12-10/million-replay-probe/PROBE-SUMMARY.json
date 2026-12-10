@@ -1,0 +1,37 @@
+{
+  "status": "INCOMPLETE",
+  "checker_exit": 124,
+  "last_progress": {
+    "declarations": 62752,
+    "percentage": 46,
+    "elapsed_seconds": 291.124
+  },
+  "total_declarations": 136041,
+  "parse_seconds": 17.747,
+  "cpu_percent_one_core": 193.31949647466044,
+  "max_observed_virtual_bytes": 5579014144,
+  "min_sampled_available_memory_kib": 5622144,
+  "resource_receipt": {
+    "provider": "Python resource.getrusage(RUSAGE_CHILDREN)",
+    "scope": "single timeout/checker child including its reaped descendants",
+    "gnu_time_available": false,
+    "elapsed_wall_seconds": 300.028118,
+    "user_seconds": 570.3713620000001,
+    "system_seconds": 9.641485,
+    "max_rss_kib": 1186324,
+    "major_page_faults": 0,
+    "minor_page_faults": 1315453,
+    "block_input_operations": 4096,
+    "block_output_operations": 32,
+    "voluntary_context_switches": 71,
+    "involuntary_context_switches": 18532,
+    "child_exit_code": 124
+  },
+  "provenance": {
+    "checker_sha256": "dfaa167dd8f13b81cdde903d6d736752817a58202bc1d0eb4f2c2c99dc9c5f74",
+    "checker_source_commit": "27711c4d1d27fbde2db91f499705f6bb8f504dde",
+    "stream_sha256_before": "8cee3b90768ba2d3e32904e2b2177c442416e427620f8fd68d265a8d6b791f1d",
+    "stream_sha256_after": "8cee3b90768ba2d3e32904e2b2177c442416e427620f8fd68d265a8d6b791f1d"
+  },
+  "interpretation": "Active computation observed for this source-built checker; no resident-memory exhaustion or allocation failure observed; timeout was the explicit stopping condition. Historical stock-checker resource cause remains unknown."
+}

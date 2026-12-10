@@ -1,0 +1,26 @@
+{
+  "status": "SOURCE-REPAIR-NOT-YET-COMPILED",
+  "failed_run": 48530310104,
+  "failed_job": 149095708441,
+  "failed_source_commit": "2451cb8332fa5877488ab29cd307f8dbdad1cc41",
+  "artifact": {
+    "id": 16397554096,
+    "size": 56446,
+    "sha256": "e1a979b59bd1f390f25b763ab432d8bca47dd68c48218bbe03e0ffb901cb0e1b"
+  },
+  "diagnostics": [
+    "W09ConductorSaving.lean:28:43: error: mod_cast has type Nat product positivity, expected real product positivity",
+    "W09ConductorSaving.lean:30:4: error: mod_cast has type Nat product inequality, expected real product inequality"
+  ],
+  "repair": [
+    "Prove real product positivity directly by Finset.prod_pos and cast each prime positivity.",
+    "Use Nat.cast_le.mpr on the whole natural product, then explicitly rewrite Nat.cast_mul and Nat.cast_prod."
+  ],
+  "statements_changed": false,
+  "audit_weakened": false,
+  "scope": "Only two coercion steps; no assumption changes, new axioms, admitted proofs, or theorem conclusion changes. Failed elaboration produced sorryAx in diagnostic readback and is not accepted.",
+  "updated_source_sha256": "0a558d798a1ec1b7a14055e628c10ca21d479f7930f1ce9e2c66f38ee2763905",
+  "updated_source_git_blob": "f5c5bef9b759cc61c816ae4b1fc3d86d3c26d90b",
+  "mathlib_reference": "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Data/Nat/Cast/Order/Basic.lean",
+  "mathlib_reference_blob": "5c232d7e9a550023ab9204bee2f2e0dc3b019088"
+}

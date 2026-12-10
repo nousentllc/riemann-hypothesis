@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "scope": "report consistency guards only",
+  "controls": [
+    {
+      "name": "reject_unreceipted_composition_PASS",
+      "status": "PASS",
+      "rejected": "PASS requires a terminal receipt: full_composition"
+    },
+    {
+      "name": "reject_missing_expected_root",
+      "status": "PASS",
+      "rejected": "missing accepted roots: tail"
+    },
+    {
+      "name": "reject_promoting_incomplete_probe",
+      "status": "PASS",
+      "rejected": "million probe scope/status"
+    }
+  ]
+}

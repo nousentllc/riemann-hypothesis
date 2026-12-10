@@ -1,0 +1,339 @@
+{
+  "report_title": "FM-06 W09 Continuation: Finite Assembly, Tail Closure, and Independent Replay",
+  "snapshot_utc": "2026-12-10T11:32:55Z",
+  "repository": "nousentllc/riemann-hypothesis",
+  "branch": "experiments/fm06-w07-formal-closure",
+  "composition_source_commit": "58f2afbdaf05d0d03498ac38f64559a072f4ac03",
+  "studies": {
+    "finite": {
+      "label": "Full100 finite assembly",
+      "status": "PASS",
+      "kind": "K",
+      "run_id": 48514539474,
+      "source_commit": "0fe9efe233b55ebd4b80b565fd34074abd56cda9",
+      "artifact_id": 16392478080,
+      "artifact_bytes": 744955,
+      "artifact_sha256": "4f41f9d9f578a0ac9b637038d94e5e6365d89c13bad27ae3a06c0893cb7bf9ad",
+      "receipt_path": "receipts/finite/finite-adapter-verdict.json",
+      "expected_roots": [
+        "FM06.WaveB.finitePremise"
+      ],
+      "note": "Scientific compilation accepted; original workflow failed later at unmount cleanup."
+    },
+    "tail": {
+      "label": "Tail and sharpness assembly",
+      "status": "PASS",
+      "kind": "K",
+      "run_id": 48526813646,
+      "source_commit": "ad7e7a980071f8b43977684e4ad2278b9a289cbf",
+      "artifact_id": 16397505967,
+      "artifact_bytes": 3407047,
+      "artifact_sha256": "af564ae72fc883f49b3e7198c19a81069a30198d19c22e12af66e703954f70e7",
+      "receipt_path": "receipts/tail/verdict.json",
+      "expected_roots": [
+        "FM06.W09.TailAdapter.tailArithmetic",
+        "FM06.W09.TailAdapter.tailSharp",
+        "FM06.W09.TailAdapter.globalSharp",
+        "FM06.W09.SharpAssembly.sharpWitnessEquality",
+        "FM06.W09.SharpAssembly.globalSharpEquality",
+        "FM06.W09.SharpAssembly.globalStrict",
+        "FM06.W09.SharpAssembly.weakUniversalIffCoefficient",
+        "FM06.W09.SharpAssembly.noStrictAtThree"
+      ],
+      "note": "Eight roots accepted with the standard three axioms; arithmetic tail premise discharged."
+    },
+    "full_composition": {
+      "label": "Actual finite plus tail composition",
+      "status": "PASS",
+      "kind": "K",
+      "run_id": 48528784090,
+      "source_commit": "58f2afbdaf05d0d03498ac38f64559a072f4ac03",
+      "artifact_id": 16400026605,
+      "artifact_bytes": 8309662,
+      "artifact_sha256": "7695c5992c9b0d18501b53511e147ec658e74e6bac04ecf07341da0a6f6798b5",
+      "receipt_path": "receipts/full_composition/verdict.json",
+      "expected_roots": [
+        "FM06.WaveB.FullComposition.globalSharp",
+        "FM06.WaveB.FullComposition.globalSharpEquality",
+        "FM06.WaveB.FullComposition.globalStrict",
+        "FM06.WaveB.FullComposition.weakUniversalIffCoefficient"
+      ],
+      "note": "Four actual global roots accepted; MiddlePremises and LLSOutside remain explicit. Production Btrfs and swap cleanup passed.",
+      "remaining_premises": [
+        "FM06.W09.Global.MiddlePremises",
+        "FM06.W09.Global.LLSOutside"
+      ]
+    },
+    "small_replay": {
+      "label": "Two-root independent replay",
+      "status": "PASS",
+      "kind": "R",
+      "run_id": 48528340023,
+      "source_commit": "e84d764d6a9e6862605325618db32477393b986b",
+      "artifact_id": 16398486779,
+      "artifact_bytes": 33001616,
+      "artifact_sha256": "9a291c9e72ac62b28b623b64b84e0ac5b9fb7658a41723f547273bc8f2a4b18a",
+      "receipt_path": "receipts/small_replay/REPLAY-VERDICT.txt",
+      "expected_roots": [
+        "FM06.W09.TailAdapter.tailArithmetic",
+        "FM06.W09.SharpAssembly.noStrictAtThree"
+      ],
+      "note": "Stock checker and source-built con-ron accepted the same exact two-root proof stream; 10M replay not attempted."
+    },
+    "lls_source": {
+      "label": "LLS source recovery",
+      "status": "PASS",
+      "kind": "I",
+      "run_id": 48528340139,
+      "source_commit": "e84d764d6a9e6862605325618db32477393b986b",
+      "artifact_id": 16398402114,
+      "artifact_bytes": 222376,
+      "artifact_sha256": "fed7498514e5ee582449dd06a8cd7177a31699e7e7f767ad1299b00e79814939",
+      "receipt_path": "receipts/lls_source/recovery.json",
+      "expected_roots": [],
+      "note": "Exact source bytes recovered; this is not theorem or compatibility acceptance."
+    },
+    "lls_bridge": {
+      "label": "Precise GRH-to-LLS bridge",
+      "status": "PASS",
+      "kind": "K",
+      "run_id": 48534115645,
+      "source_commit": "eda88c2b86b05a9ea6a79a5aa2e5e928b45b6bfd",
+      "artifact_id": 16400267409,
+      "artifact_bytes": 48609260,
+      "artifact_sha256": "f2144d0cb56e2f17ac1011303751d6aba5823911b4598360c0da39014bda9cf0",
+      "receipt_path": "receipts/lls_bridge/verdict.json",
+      "expected_roots": [
+        "FM06.W09.MiddleArithmetic.conductorLogBudget",
+        "FM06.W09.MiddleArithmetic.conductorSaving",
+        "FM06.W09.MiddleArithmetic.obstructionCostLogBudget",
+        "FM06.W09.LLSAdapter.llsOutsideOfTheorem11",
+        "LLS.Thm11.leastPrimeOutsideSubgroup_of_GRH",
+        "FM06.W09.LLSAdapter.llsOutsideOfGRH"
+      ],
+      "note": "The exact upstream LLS theorem and both adapters passed in the six-root analytic audit; DirichletLNonvanishingRightOfHalf remains explicit."
+    },
+    "conductor_budget": {
+      "label": "Conductor logarithm budget",
+      "status": "PASS",
+      "kind": "K",
+      "run_id": 48534115645,
+      "source_commit": "eda88c2b86b05a9ea6a79a5aa2e5e928b45b6bfd",
+      "artifact_id": 16401190701,
+      "artifact_bytes": 103546,
+      "artifact_sha256": "9cc3c7ef12d4c296678718c8c9e8c12e2413ec70d847fe1c478b22364b805ec1",
+      "receipt_path": "receipts/conductor_budget/verdict.json",
+      "expected_roots": [
+        "FM06.W09.MiddleArithmetic.conductorLogBudget",
+        "FM06.W09.MiddleArithmetic.conductorSaving",
+        "FM06.W09.MiddleArithmetic.obstructionCostLogBudget"
+      ],
+      "note": "Three elementary conductor/log-budget roots accepted independently and in the six-root analytic job; middle exclusions remain open."
+    },
+    "grh_composition": {
+      "label": "Actual global GRH specialization",
+      "status": "PENDING",
+      "kind": "K",
+      "run_id": 48535167521,
+      "source_commit": "66e596421b8014ecbec10ab7ef3fe4249d018b1f",
+      "artifact_id": null,
+      "artifact_bytes": null,
+      "artifact_sha256": null,
+      "receipt_path": null,
+      "expected_roots": [
+        "FM06.WaveB.GRHComposition.globalSharp",
+        "FM06.WaveB.GRHComposition.globalSharpEquality",
+        "FM06.WaveB.GRHComposition.globalStrict",
+        "FM06.WaveB.GRHComposition.weakUniversalIffCoefficient"
+      ],
+      "remaining_premises": [
+        "FM06.W09.Global.MiddlePremises",
+        "Erdos985.DirichletLNonvanishingRightOfHalf"
+      ],
+      "note": "Hosted join running; final actual global roots with the exact Dirichlet nonvanishing argument await a terminal receipt."
+    },
+    "cleanup": {
+      "label": "Bounded cleanup controls",
+      "status": "PASS",
+      "kind": "E",
+      "run_id": 48528339887,
+      "source_commit": "e84d764d6a9e6862605325618db32477393b986b",
+      "artifact_id": 16397681774,
+      "artifact_bytes": 9223,
+      "artifact_sha256": "9ceb009bbd969d96026f10090f454cd7077676263e603893c489ed8910119be5",
+      "receipt_path": null,
+      "expected_roots": [],
+      "evidence_verified_by_parent": true,
+      "note": "Ten unit controls and three live Linux controls accepted after correcting holder diagnostics."
+    }
+  },
+  "proof_streams": {
+    "small": {
+      "bytes": 161975723,
+      "records": 3013590,
+      "sha256": "1bd1a10b68274c0130a29bfe066752d177d5281f3c664c2911042f96e3cc1e83",
+      "declarations": 27100,
+      "export_seconds": 11.99,
+      "export_rss_kib": 7294388,
+      "stock_seconds": 26.86,
+      "stock_rss_kib": 359280,
+      "conron_seconds": 4.7,
+      "conron_rss_kib": 246780
+    },
+    "million": {
+      "run_id": 48485977874,
+      "source_commit": "42d0131c68cae1c06878340caf1fd48a2dc91d84",
+      "artifact_id": 16390965062,
+      "bytes": 1332467933,
+      "records": 24619215,
+      "sha256": "8cee3b90768ba2d3e32904e2b2177c442416e427620f8fd68d265a8d6b791f1d",
+      "status": "NO_REPLAY_VERDICT",
+      "note": "Export integrity independently recovered; stock log/time empty and no con-ron terminal receipt."
+    }
+  },
+  "reference_pins": {
+    "lls_repository": "senamakel/lls-grh",
+    "lls_commit": "649ccd812871bba1c41e7a9783ac267d4bdce574",
+    "lean_version": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "custody": {
+    "status": "PASS",
+    "source_commit": "a47c2c86844e18aff822145b16042bfa937a4721",
+    "run_id": 48530310034,
+    "archives": 6,
+    "zip_bytes": 262365183,
+    "git_archive_objects": 9,
+    "path": "research/uriel/experiments/fm06-dirichlet-grh/reports/technical/W09-Continuation-2026-12-10/evidence",
+    "restore_script": "restore_archive.py",
+    "manifest_name": "ARCHIVE.json"
+  },
+  "million_probe": {
+    "status": "INCOMPLETE",
+    "receipt_path": "receipts/million_probe/PROBE-VERDICT.json",
+    "resource_path": "receipts/million_probe/con-ron-resource.json",
+    "checker_source_commit": "27711c4d1d27fbde2db91f499705f6bb8f504dde",
+    "checker_sha256": "dfaa167dd8f13b81cdde903d6d736752817a58202bc1d0eb4f2c2c99dc9c5f74",
+    "timeout_seconds": 300,
+    "elapsed_seconds": 300.028,
+    "exit_code": 124,
+    "parsed_declarations": 136041,
+    "last_reported_checked": 62752,
+    "last_reported_percent": 46,
+    "last_reported_seconds": 291.124,
+    "peak_rss_kib": 1186324,
+    "note": "Single source-built independent-checker probe ended at its explicit 300-second limit; no stock rerun or independent acceptance."
+  },
+  "retained_attempts": [
+    {
+      "study": "conductor_budget",
+      "run_id": 48530310104,
+      "job_id": 149095708441,
+      "source_commit": "2451cb8332fa5877488ab29cd307f8dbdad1cc41",
+      "status": "FAIL",
+      "cause": "Two natural-product/real-product coercions; theorem statements unchanged in proposed explicit cast repair."
+    },
+    {
+      "study": "analytic_audit",
+      "run_id": 48533010352,
+      "source_commit": "2851e7660de9590a56d4ff70ce5ee11be7ca0307",
+      "status": "FAIL",
+      "cause": "All 149 modules compiled; both terminal jobs failed the receipt parser because a root starts with implicit binders. Parser correction changed no Lean source, proposition, proof, or allowed axiom.",
+      "receipt_path": "receipts/lls_bridge/REPAIR-02.json"
+    }
+  ],
+  "status_updates": [
+    {
+      "study": "full_composition",
+      "at_utc": "2026-12-10T11:26:13Z",
+      "previous": {
+        "label": "Actual finite plus tail composition",
+        "status": "PENDING",
+        "kind": "K",
+        "run_id": 48528784090,
+        "source_commit": "58f2afbdaf05d0d03498ac38f64559a072f4ac03",
+        "artifact_id": null,
+        "artifact_bytes": null,
+        "artifact_sha256": null,
+        "receipt_path": null,
+        "expected_roots": [
+          "FM06.WaveB.FullComposition.globalSharp",
+          "FM06.WaveB.FullComposition.globalSharpEquality",
+          "FM06.WaveB.FullComposition.globalStrict",
+          "FM06.WaveB.FullComposition.weakUniversalIffCoefficient"
+        ],
+        "note": "Hosted run in progress at this snapshot; no composition verdict recorded."
+      },
+      "new_status": "PASS"
+    },
+    {
+      "study": "lls_bridge",
+      "at_utc": "2026-12-10T11:26:13Z",
+      "previous": {
+        "label": "Precise GRH-to-LLS bridge",
+        "status": "PENDING",
+        "kind": "K",
+        "run_id": 48530310104,
+        "source_commit": "2451cb8332fa5877488ab29cd307f8dbdad1cc41",
+        "artifact_id": null,
+        "artifact_bytes": null,
+        "artifact_sha256": null,
+        "receipt_path": null,
+        "expected_roots": [
+          "FM06.W09.LLSAdapter.llsOutsideOfTheorem11",
+          "FM06.W09.LLSAdapter.llsOutsideOfGRH"
+        ],
+        "note": "Hosted upstream/bridge compilation in progress; explicit Dirichlet nonvanishing premise remains external."
+      },
+      "new_status": "PASS"
+    },
+    {
+      "study": "conductor_budget",
+      "at_utc": "2026-12-10T11:26:13Z",
+      "previous": {
+        "label": "Conductor logarithm budget",
+        "status": "FAIL",
+        "kind": "K",
+        "run_id": 48530310104,
+        "source_commit": "2451cb8332fa5877488ab29cd307f8dbdad1cc41",
+        "artifact_id": null,
+        "artifact_bytes": null,
+        "artifact_sha256": null,
+        "receipt_path": null,
+        "expected_roots": [
+          "FM06.W09.MiddleArithmetic.conductorLogBudget",
+          "FM06.W09.MiddleArithmetic.conductorSaving",
+          "FM06.W09.MiddleArithmetic.obstructionCostLogBudget"
+        ],
+        "note": "Initial hosted compilation failed on two natural-product/real-product coercions; explicit cast repair prepared, no roots accepted."
+      },
+      "new_status": "PASS"
+    }
+  ],
+  "analytic_acceptance": {
+    "receipt_path": "receipts/analytic_acceptance/ACCEPTANCE.json",
+    "archive_verification_path": "receipts/analytic_acceptance/LOCAL-ARCHIVE-VERIFICATION.json",
+    "analytic_manifest_entries": 582,
+    "conductor_manifest_entries": 39,
+    "reused_modules": 147,
+    "module_count": 149,
+    "fresh_wall_time": "0:06.02",
+    "fresh_peak_rss_kib": 7437560,
+    "conductor_wall_time": "0:04.04",
+    "conductor_peak_rss_kib": 7381360,
+    "auditor_controls": 17,
+    "seed_controls": 9
+  },
+  "connections_custody": {
+    "status": "PASS",
+    "source_commit": "5c83fbe450ab9089ba37c90df41024619c49c000",
+    "run_id": 48535420980,
+    "archives": 7,
+    "zip_bytes": 154288499,
+    "total_archives": 13,
+    "total_zip_bytes": 416653682,
+    "path": "research/uriel/experiments/fm06-dirichlet-grh/reports/technical/W09-Continuation-2026-12-10/evidence-connections",
+    "receipt_path": "receipts/custody/CONNECTIONS-CUSTODY-READBACK.json"
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "resource_root": "/home/runner/work/_temp",
+  "outcomes": {
+    "image": "removed_after_detachment",
+    "mount": "unmounted_or_absent",
+    "swap": "removed_after_inactive_confirmation"
+  },
+  "errors": [],
+  "commands": [
+    {
+      "argv": [
+        "findmnt",
+        "--json",
+        "--mountpoint",
+        "/home/runner/work/_temp/w14d10-imports",
+        "--output",
+        "TARGET,SOURCE,FSTYPE"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.002,
+      "stdout": "{\n   \"filesystems\": [\n      {\n         \"target\": \"/home/runner/work/_temp/w14d10-imports\",\n         \"source\": \"/dev/loop0\",\n         \"fstype\": \"btrfs\"\n      }\n   ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "losetup",
+        "--json",
+        "--associated",
+        "/home/runner/work/_temp/w14d10-imports.btrfs",
+        "--output",
+        "NAME,BACK-FILE"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.002,
+      "stdout": "{\n   \"loopdevices\": [\n      {\n         \"name\": \"/dev/loop0\",\n         \"back-file\": \"/home/runner/work/_temp/w14d10-imports.btrfs\"\n      }\n   ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "sync",
+        "-f",
+        "/home/runner/work/_temp/w14d10-imports"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.002,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "umount",
+        "--",
+        "/home/runner/work/_temp/w14d10-imports"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.074,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "findmnt",
+        "--json",
+        "--mountpoint",
+        "/home/runner/work/_temp/w14d10-imports",
+        "--output",
+        "TARGET,SOURCE,FSTYPE"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 0.002,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "losetup",
+        "--json",
+        "--associated",
+        "/home/runner/work/_temp/w14d10-imports.btrfs",
+        "--output",
+        "NAME,BACK-FILE"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.001,
+      "stdout": "{\n   \"loopdevices\": [\n\n   ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "findmnt",
+        "--json",
+        "--mountpoint",
+        "/home/runner/work/_temp/w14d10-imports",
+        "--output",
+        "TARGET,SOURCE,FSTYPE"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 0.002,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "swapon",
+        "--show=NAME",
+        "--raw",
+        "--noheadings"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.002,
+      "stdout": "/swapfile\n/home/runner/work/_temp/wave-b.swap\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "swapoff",
+        "--",
+        "/home/runner/work/_temp/wave-b.swap"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 2.165,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "swapon",
+        "--show=NAME",
+        "--raw",
+        "--noheadings"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.002,
+      "stdout": "/swapfile\n",
+      "stderr": ""
+    }
+  ],
+  "holder_processes_signalled": false,
+  "force_or_lazy_unmount_used": false,
+  "command_timeouts_terminate_only_own_subprocess": true
+}

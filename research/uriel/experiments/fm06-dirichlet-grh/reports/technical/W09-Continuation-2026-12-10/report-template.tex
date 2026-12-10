@@ -1,0 +1,467 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,tabularx,enumitem,xcolor}
+\usepackage[margin=0.72in,top=0.66in,bottom=0.7in]{geometry}
+\usepackage{microtype,fancyhdr,lastpage,xurl}
+\usepackage[unicode,colorlinks=true,linkcolor=navy,urlcolor=navy]{hyperref}
+\definecolor{navy}{HTML}{18334F}
+\definecolor{muted}{HTML}{526272}
+\definecolor{pass}{HTML}{176143}
+\definecolor{pending}{HTML}{8B590A}
+\definecolor{fail}{HTML}{9B3030}
+\setlength{\parindent}{0pt}
+\setlength{\headheight}{13pt}
+\setlength{\parskip}{6pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlist[itemize]{leftmargin=16pt,itemsep=3pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=18pt,itemsep=4pt,topsep=4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}FM-06 / W09 continuation}
+\fancyhead[R]{\small\sffamily\color{muted}10 December 2026}
+\fancyfoot[L]{\scriptsize\color{muted}Status and scope follow the recorded receipts.}
+\fancyfoot[R]{\small\thepage\ / \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\code}[1]{{\small\path{#1}}}
+\newcommand{\status}[2]{{\leavevmode\color{#1}\textbf{#2}}}
+\newcommand{\refe}[1]{\hyperlink{e#1}{[E#1]}}
+\newcommand{\heading}[1]{\section*{\color{navy}\sffamily #1}}
+\newcommand{\minor}[1]{\subsection*{\sffamily #1}}
+\newcommand{\hash}[1]{{\scriptsize\ttfamily #1}}
+\begin{document}
+\thispagestyle{fancy}
+{\LARGE\sffamily\bfseries\color{navy}FM-06 W09 Continuation}\par
+{\large\sffamily Finite assembly, tail closure, and independent replay}\par
+{\small\color{muted}Snapshot: @@SNAPSHOT@@. Research branch: \code{experiments/fm06-w07-formal-closure}.}
+\vspace{3pt}\hrule\vspace{6pt}
+
+\heading{1. Accepted progress and current boundary}
+The complete finite theorem and the uniform arithmetic tail now have accepted
+kernel evidence. Eight new tail and sharpness roots passed, and two
+unconditional roots also passed independent replay from actual exported proof
+values. These results materially reduce the outstanding interfaces, while the
+middle analytic exclusions remain open. \refe{1}\refe{2}\refe{3}
+
+@@COMPOSITION_EXEC@@
+
+\begin{tabularx}{\linewidth}{@{}p{0.31\linewidth}p{0.12\linewidth}Y@{}}
+\toprule
+Study & Status & Exact acceptance scope\\
+\midrule
+@@STATUS_ROWS@@
+\bottomrule
+\end{tabularx}
+
+\minor{What the labels mean}
+\textbf{K} records successful Lean compilation and the stated axiom audit,
+with already accepted imported objects restored as documented.
+\textbf{R} records replay of a specified exported proof stream by the stock
+checker and an independently implemented checker. \textbf{I} records byte
+integrity or recovery. \textbf{E} records an engineering control. These labels
+describe different evidence; one does not silently promote another.
+
+The accepted two-root R result covers \code{tailArithmetic} and
+\code{noStrictAtThree}. It does not cover all eight new roots, the finite
+10,000,000 endpoint, or the actual full global composition. The older
+million-domain export has been recovered and inventoried. A new 300-second
+probe ended without acceptance; the original run has no replay verdict. \refe{3}\refe{9}
+
+\minor{Immediate mathematical priorities}
+\begin{enumerate}
+@@IMMEDIATE_PRIORITIES@@
+\end{enumerate}
+
+\clearpage
+\heading{2. Formal conclusion, equality, and sharpness}
+Write
+\[
+c_* = \frac{2}{(\log 3)^2},\qquad B(n)=c_*(\log n)^2,\qquad
+G(n,y)\iff\neg\mathsf{generationFails}(n,y).
+\]
+Here $y\in\mathbb N$ is a cutoff for generation by prime units. The existing
+interface is
+\[
+\mathsf{SharpWitness}(n)\iff
+\exists y\in\mathbb N:\ G(n,y)\land y\le B(n)
+\land\bigl(3<n\Rightarrow y<B(n)\bigr).
+\]
+The formalizations use real casts of the natural cutoffs and natural moduli;
+the notation above suppresses only those casts. \refe{2}\refe{10}
+
+\minor{Eight newly accepted roots}
+\begin{tabularx}{\linewidth}{@{}p{0.44\linewidth}Y@{}}
+\toprule
+Root, within the indicated namespace & Content\\
+\midrule
+\code{TailAdapter.tailArithmetic} & The actual arithmetic tail premise, with no proposition hypothesis.\\
+\code{TailAdapter.tailSharp} & Tail generation from the explicit LLS input.\\
+\code{TailAdapter.globalSharp} & Global witness from finite, middle, and LLS premises.\\
+\code{SharpAssembly.sharpWitnessEquality} & Equality at an admissible sharp witness iff $n=3$.\\
+\code{SharpAssembly.globalSharpEquality} & The corresponding conditional global equality statement.\\
+\code{SharpAssembly.globalStrict} & A strictly bounded generating witness for $n>3$.\\
+\code{SharpAssembly.weakUniversalIffCoefficient} & Exact characterization of universal weak coefficients.\\
+\code{SharpAssembly.noStrictAtThree} & Unconditional impossibility of strictness at $n=3$.\\
+\bottomrule
+\end{tabularx}
+\smallskip
+All names above have prefix \code{FM06.W09.}. All eight roots have printed
+types and axiom inventories containing only \code{propext},
+\code{Classical.choice}, and \code{Quot.sound}. Fourteen auditor controls
+passed in ordinary and optimized Python. \refe{2}
+
+\minor{Equality is exact, but the theorem remains conditional}
+@@FORMAL_INTRO@@
+\[
+\begin{split}
+&@@GLOBAL_PREMISE_LINE@@\ \Longrightarrow\\[-2pt]
+&\qquad \forall n\ge3\ \exists y\in\mathbb N:\
+G(n,y)\land y\le B(n)\land\bigl(y=B(n)\iff n=3\bigr).
+\end{split}
+\]
+At three, \code{sharpAtThree} gives $B(3)=2$, while
+\code{belowTwoFails} excludes every generating cutoff below two. Above
+three, the strictness field of \code{SharpWitness} excludes equality.
+This statement describes the constructed witness; it does not introduce a
+least-cutoff function. \refe{2}\refe{10}
+
+Define $\mathsf{WeakUniversal}(c)$ by replacing $B(n)$ with
+$c(\log n)^2$ in the weak existential bound. Under the same @@PREMISE_COUNT@@ premises,
+\[
+\mathsf{WeakUniversal}(c)\iff c_*\le c.
+\]
+Its lower direction is the previously accepted, unconditional modulus-three
+obstruction. Its upper direction uses the conditional global witness and
+monotonicity in $c$. No claim of unconditional global generation is made.
+
+\clearpage
+\heading{3. Actual finite composition and resources}
+The accepted full100 result supplies
+\code{FM06.OddScale.B10000000Y167.completeOdd}, then
+\code{FM06.WaveB.oddPremise} and \code{FM06.WaveB.finitePremise}. Its finite
+domain is every natural modulus $3\le n\le10{,}000{,}000$, with strictness
+for $n>3$. The aggregate and five finite-adapter roots use only the standard
+three axioms. \refe{1}
+
+@@COMPOSITION_DETAIL@@
+
+\minor{The final explicit-hypothesis join}
+@@GRH_JOIN_DETAIL@@
+
+\minor{The resource optimization preserves the proof inputs}
+The new protocol restores the exact aggregate, finite adapter, uniform-tail,
+and sharpness objects. Shared \code{W09GlobalEnvelope.olean} and
+\code{W09CoefficientLower.olean} bytes match between the accepted finite and
+tail studies; \code{W09Elementary.olean} matches the accepted G3 archive.
+The workflow checks these identities again, together with the compiler
+version, lake manifest, G3 objects, and production batch identities. \refe{4}
+
+Only the new global module needs the heavy combined import. The protocol
+skips repeated compilation of the producers, common packed dependencies,
+100-batch import probe, aggregate, finite adapter, and eight tail roots.
+The complete transitive import closure still has to be recovered and loaded;
+the small top-level archive is not a self-contained replacement for it.
+
+\begin{tabularx}{\linewidth}{@{}YrrY@{}}
+\toprule
+Prior full100 operation & Wall time & Peak RSS, KiB & Treatment now\\
+\midrule
+Production archive recovery & 14:12.10 & 83,676 & Recover once.\\
+100-batch import probe & 9:11.92 & 11,862,600 & Skip repetition.\\
+Aggregate compilation & 7:28.77 & 11,991,888 & Restore exact object.\\
+Finite composition & 7:35.07 & 11,840,184 & Restore exact object.\\
+\bottomrule
+\end{tabularx}
+
+The accepted production recovery comprised 2,100 objects,
+89,461,723,864 logical import bytes, and 21,046,042,081 zipped bytes. The
+compressed btrfs filesystem used 18.90 GiB. The prior roughly 11.4 GiB RSS
+maximum is an observation, not a bound on every later import. \refe{1}
+
+@@COMPOSITION_RESOURCES@@
+
+\minor{Provisioning and failure interpretation}
+The composition protocol uses a 128 GiB sparse btrfs image with zstd
+compression, 24 GiB additional swap, at least 48 GiB observed host free disk
+before allocation, a 3,600-second compiler limit, and a 120-minute job limit.
+A resource failure would leave the earlier theorem acceptances intact but
+would not establish the new composition gate. A compiler or interface failure
+would likewise require a correction and a new terminal receipt. \refe{4}
+
+\clearpage
+\heading{4. The analytic boundary remains explicit}
+The global source still contains the twelve fields below in
+\code{MiddlePremises}. Each field requires absence of generation failure at
+the stated cutoff throughout its closed logarithmic interval. These are
+analytic exclusion obligations, not merely endpoint arithmetic. \refe{10}
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Cell & Lower $\log n$ endpoint & Upper $\log n$ endpoint & Cutoff $y$\\
+\midrule
+1 & 16.11809565095832 & 17.095055336743457 & 430\\
+2 & 17.095055336743457 & 18.3639593609273 & 484\\
+3 & 18.3639593609273 & 19.70783787010705 & 558\\
+4 & 19.70783787010705 & 21.47053685576734 & 643\\
+5 & 21.47053685576734 & 23.473546180345075 & 763\\
+6 & 23.473546180345075 & 26.021830899046545 & 913\\
+7 & 26.021830899046545 & 29.160643441257857 & 1122\\
+8 & 29.160643441257857 & 32.98611183922858 & 1409\\
+9 & 32.98611183922858 & 37.50999337381991 & 1803\\
+10 & 37.50999337381991 & 43.15858408894152 & 2331\\
+11 & 43.15858408894152 & 50.05375811833818 & 3086\\
+12 & 50.05375811833818 & 58.04575811833818 & 4151\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The separately accepted 27-cell numerical reproduction and thirty elementary
+endpoint/coverage declarations remain preparatory evidence. They do not
+populate these twelve analytic fields and are not silently substituted for
+the current interface. \refe{11}
+
+\minor{Precise external Dirichlet nonvanishing input}
+The bridge uses the pinned LLS theorem with the proposition
+\code{Erdos985.DirichletLNonvanishingRightOfHalf}:
+\[
+\forall N\ne0\ \forall\chi\in\mathsf{DirichletCharacter}(\mathbb C,N)\
+\forall s\in\mathbb C,
+\quad \Re(s)>\tfrac12\ \Longrightarrow\
+(\chi\ne1\lor s\ne1)\ \Longrightarrow\ L(s,\chi)\ne0.
+\]
+The exception condition excludes the trivial-character pole at $s=1$.
+\code{LLSOutside} itself asks, for $q\ge3000$ and every proper subgroup of
+$(\mathbb Z/q\mathbb Z)^\times$, for a prime unit outside that subgroup with
+the specified LLS bound. \refe{10}\refe{12}
+
+@@LLS_STATUS@@
+
+\minor{Conductor-saving arithmetic is one link in the chain}
+For positive $f,n$, a finite set of distinct primes $S$, $f\mid n$, and
+$p\mid n$, $p\nmid f$ for each $p\in S$, the arithmetic link is
+\[
+\log f+\sum_{p\in S}\log p\le\log n.
+\]
+@@BUDGET_STATUS@@
+The accepted logarithmic budget does not by itself prove the required
+explicit formula, the phase estimate, or any of the twelve exclusions.
+
+@@ANALYTIC_ACCEPTANCE@@
+
+\clearpage
+\heading{5. Independent replay: accepted scope and retained limits}
+@@REPLAY_STATUS@@
+
+The selected roots are exactly:
+\begin{itemize}
+\item \code{FM06.W09.TailAdapter.tailArithmetic}.
+\item \code{FM06.W09.SharpAssembly.noStrictAtThree}.
+\end{itemize}
+Both roots are theorem records with actual proof values in the exported
+stream. The export has 3,013,590 records and 161,975,723 bytes. The stock
+checker and source-built \code{con-ron} read the same unchanged bytes; the
+independent checker accepted 27,100 declarations in verified mode. \refe{3}
+
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+Two-root operation & Wall seconds & Peak RSS, KiB\\
+\midrule
+Export & 11.99 & 7,294,388\\
+Stock checker replay & 26.86 & 359,280\\
+Source-built independent replay & 4.70 & 246,780\\
+\bottomrule
+\end{tabularx}
+
+The independent checker is source-built from
+\code{leanprover/con-ron@27711c4d1d27fbde2db91f499705f6bb8f504dde}, with its
+lockfile checked and the exact executable retained. This acceptance is
+bounded by the selected roots and export. It does not transfer automatically
+to the eight-root package or the finite aggregate. \refe{3}\refe{13}
+
+\minor{Proof-stream identity and scope}
+\textbf{Accepted two-root stream, SHA-256}\par
+\hash{1bd1a10b68274c0130a29bfe066752d177d5281f3c664c2911042f96e3cc1e83}
+
+The retained artifact contains both actual theorem proof values, the source
+and binary identities of both checkers, and the terminal replay receipts.
+Its finite-domain replay flag explicitly says \code{not_attempted}. The
+export and checker bytes are now preserved in the Git custody tree. \refe{14}
+
+The million-domain stream and the ten-million-domain finite closure remain
+separate evidence targets. Neither is covered by the two-root R verdict.
+The next page records the measured million-domain probe without promoting
+partial checker progress to theorem acceptance.
+
+\clearpage
+\heading{6. Million-domain probe and durable proof custody}
+The earlier run \code{48485977874} produced a 1,332,467,933-byte export with
+24,619,215 records. Read-only recovery verified the ZIP CRCs, sixty-one
+manifest references, complete NDJSON parsing, root proof/value references,
+and the exact stream digest. Its \code{stock.log} and \code{stock.time} are
+empty, and no original independent-checker terminal receipt is present.
+The cancelled run establishes no R verdict or particular cancellation cause.
+\refe{9}
+
+\minor{A bounded new probe gives a measured, incomplete result}
+@@MILLION_PROBE@@
+
+\minor{Exact stream and executable identities}
+\textbf{Recovered million-domain stream, SHA-256}\par
+\hash{8cee3b90768ba2d3e32904e2b2177c442416e427620f8fd68d265a8d6b791f1d}
+
+\textbf{Source-built independent-checker executable, SHA-256}\par
+\hash{dfaa167dd8f13b81cdde903d6d736752817a58202bc1d0eb4f2c2c99dc9c5f74}
+
+\minor{The evidence bytes are now in Git}
+The six exact evidence ZIPs are preserved at the custody pin, a total of
+262,365,183 bytes. The small-replay ZIP contains its raw proof stream and
+checkers. The larger million-domain ZIP is retained in four parts of at most
+64 MiB; all nine archive objects passed byte-size and Git-object readback.
+The preserved scopes are tail, initial cleanup, corrected cleanup, small
+replay, LLS source recovery, and million export. \refe{14}
+
+@@CONNECTIONS_CUSTODY@@
+
+From the checked-out \code{evidence/} directory, restore to a new output path:
+\begin{quote}\small\ttfamily
+python3 restore\_archive.py million-export/ARCHIVE.json /tmp/million.zip
+\end{quote}
+The helper verifies each part and the complete reconstructed ZIP without
+extracting it. The same procedure applies to one-part archives by selecting
+their \code{ARCHIVE.json}. \code{CUSTODY.json} and
+\code{CUSTODY-SHA256SUMS} record the accepted archive set. The separate
+custody workflow passed; preservation is an I result and does not change any
+mathematical or replay verdict. \refe{14}
+
+\clearpage
+\heading{7. Engineering corrections and preserved attempts}
+The accepted full100 scientific step ended at 05:08:47 Eastern on
+10 December 2026. Its subsequent unmount command failed with
+\texttt{target is busy}, exit 32. Resource recording and archive upload
+succeeded. The scientific acceptance and cleanup failure are both retained;
+the workflow's overall failure is not rewritten as a clean run. \refe{1}
+
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}Y@{}}
+\toprule
+Attempt & Observed outcome & Consequence\\
+\midrule
+Full100 run 48514539474 & K accepted; cleanup failed & Reuse verified theorem bytes; retain the implementation failure.\\
+Cleanup run 48527344449 & Ten unit and three live controls passed; holder diagnostic defective & Corrected diagnostic invocation and strengthened the live holder assertion.\\
+Cleanup run 48528339887 & Corrected controls accepted & Production cleanup also passed in full composition run 48528784090.\\
+Million replay 48485977874 & Cancelled; export retained & No R verdict; reuse the verified export for a separate measured replay.\\
+Two-root replay 48528340023 & Both checkers accepted & R applies to the two specified unconditional roots only.\\
+Million local probe, 300 s & INCOMPLETE; exit 124 & Measured timeout; no stock rerun and no R acceptance.\\
+Analytic run 48530310104 & 147 of 149 modules compiled; conductor casts failed & Explicit cast repair retained theorem statements.\\
+Analytic run 48533010352 & All 149 compiled; audit parser failed & Initial implicit binders were unrecognized; no Lean proof changed.\\
+Analytic run 48534115645 & Six-root audit and conductor job accepted & Corrected parser, 17 auditor controls, and 9 seed controls passed.\\
+\bottomrule
+\end{tabularx}
+
+The cleanup helper inspects the actual mount and loop backing, uses ordinary
+bounded unmount attempts, checks swap deactivation, and preserves backing
+files when safe release is unconfirmed. The strengthened busy-holder control
+requires successful holder diagnostics and the holder PID. It does not kill
+holder processes or treat force/lazy unmount as an ordinary success. \refe{5}
+
+\minor{Earlier implementation history stays in scope}
+The recovered checkpoint also records an over-escaped audit expression, an
+artifact-download media-type mismatch, a shared concurrency group that
+superseded a pending archive job, restricted access to an unpublished draft,
+and an endpoint audit that initially treated an unused-parameter warning as
+failure. Those failed or superseded attempts remain historical evidence;
+subsequent terminal verification supports the corrected paths. Their fixes
+are engineering outcomes, not new analytic theorems. \refe{11}
+
+\minor{No acceptance by status shorthand}
+\begin{itemize}
+\item A recovered ZIP proves byte identity and admissible provenance, not a
+new theorem or a new replay.
+\item A K verdict may reuse exact previously accepted imported objects; it
+must state that boundary.
+\item An R verdict names its precise roots and proof stream. The two-root
+success does not close the million or ten-million replay work.
+\item An accepted conductor arithmetic lemma closes that lemma only.
+Middle-cell exclusions require the complete analytic implication.
+\end{itemize}
+
+\clearpage
+\heading{8. Evidence ledger and exact source pins}
+The source links below are pinned to commits where available. Run links name
+the observed execution, not a promise about later executions. Complete
+artifact digests are part of the reproducibility record.
+
+@@EVIDENCE_LEDGER@@
+
+\minor{Direct source references}
+\begin{itemize}[itemsep=3pt]
+\item \hypertarget{e10}{}\textbf{E10.} \href{https://github.com/nousentllc/riemann-hypothesis/blob/8f5dd5fa3c2b69c8ffb8a5b6f67db03128cde1f3/research/uriel/experiments/fm06-dirichlet-grh/ci/w09-global-envelope/W09GlobalEnvelope.lean}{Global interface and exact twelve-cell obligations};
+\href{https://github.com/nousentllc/riemann-hypothesis/blob/8f5dd5fa3c2b69c8ffb8a5b6f67db03128cde1f3/research/uriel/experiments/fm06-dirichlet-grh/ci/w09-global-envelope/W09CoefficientLower.lean}{unconditional coefficient lower bound}.
+\item \hypertarget{e11}{}\textbf{E11.} \href{https://github.com/nousentllc/riemann-hypothesis/actions/runs/48516702825}{Accepted 27-cell numerical and elementary endpoint study}.
+\item \hypertarget{e12}{}\textbf{E12.} \href{https://github.com/senamakel/erdos-985/blob/9538edb73dc72c8fdc04b4e0df076c8930ee2fba/Erdos985/Statement.lean}{Precise Dirichlet nonvanishing proposition};
+\href{https://github.com/senamakel/lls-grh/blob/649ccd812871bba1c41e7a9783ac267d4bdce574/LLS/Thm11/Main.lean}{pinned LLS theorem source}.
+\item \hypertarget{e13}{}\textbf{E13.} \href{https://github.com/leanprover/con-ron/tree/27711c4d1d27fbde2db91f499705f6bb8f504dde}{Independent checker source commit}.
+\item \hypertarget{e14}{}\textbf{E14.} \href{https://github.com/nousentllc/riemann-hypothesis/tree/a47c2c86844e18aff822145b16042bfa937a4721/research/uriel/experiments/fm06-dirichlet-grh/reports/technical/W09-Continuation-2026-12-10/evidence}{Durable evidence tree and archive restore helper},
+\href{https://github.com/nousentllc/riemann-hypothesis/actions/runs/48530310034}{accepted custody execution}; commit
+\code{a47c2c86844e18aff822145b16042bfa937a4721}.
+The \href{https://github.com/nousentllc/riemann-hypothesis/tree/5c83fbe450ab9089ba37c90df41024619c49c000/research/uriel/experiments/fm06-dirichlet-grh/reports/technical/W09-Continuation-2026-12-10/evidence-connections}{seven-archive connections evidence tree} was preserved by
+\href{https://github.com/nousentllc/riemann-hypothesis/actions/runs/48535420980}{accepted custody run 48535420980}.
+\end{itemize}
+
+\clearpage
+\heading{9. Continuation gates and reproducible updates}
+\minor{Remaining work, ordered by dependency}
+\begin{tabularx}{\linewidth}{@{}p{0.24\linewidth}Y@{}}
+\toprule
+Gate & Required evidence\\
+\midrule
+Actual global composition & @@GATE_COMPOSITION@@\\
+Precise LLS input & @@GATE_LLS@@\\
+Actual GRH specialization & @@GATE_GRH_JOIN@@\\
+Middle analytic exclusions & Complete generation-failure implication, annihilator construction, explicit formula, conductor saving, and numerical contradiction for all twelve fields.\\
+Independent finite replay & Exact export and terminal checkers for the intended aggregate/global proof closure; the present two-root R result does not satisfy it.\\
+Final proof package & Consistent TeX/PDF, source and object manifests, actual proof bytes, checker identities, restore instructions, and retained failed attempts.\\
+\bottomrule
+\end{tabularx}
+
+\minor{Diagnostic hypotheses for a new gate}
+\textbf{H1: exact inputs compose within the resource budget.} Required evidence
+is a terminal accepted receipt for the intended roots, allowed axioms,
+nonempty proof objects, and unchanged input digests.
+
+\textbf{H2: resources prevent a verdict.} The new 300-second probe is a measured
+example. The older cancellation has no diagnostic cause. Preserve observations
+and revise only the justified budget; incomplete progress is not acceptance.
+
+\textbf{H3: an interface or proof obligation remains mismatched.} Concrete type
+errors, different statements, unexpected axioms, or missing roots require a
+specific repair and new acceptance. These are diagnostic alternatives, not
+calibrated probability estimates.
+
+\minor{The next analytic interface is substantive}
+The available upstream \href{https://github.com/senamakel/lls-grh/blob/649ccd812871bba1c41e7a9783ac267d4bdce574/LLS/L1/ShiftAux/Identity.lean}{shifted identity}
+uses natural $x$ and a weight $n^{-\sigma}$ with $\sigma>1$. W09 requires
+real $x=c_*L_0^2$ and weight $(n/x)^a$, $0<a<1$. Substitution would demand
+$\sigma=-a$, outside the existing theorem's domain. The negative-shift
+explicit formula and real-cutoff extension therefore need actual proofs;
+they cannot be closed by an adapter alone.
+
+\minor{Update procedure}
+\code{resultsinputs.json} controls all three deliverables. Use
+\code{update_result.py} with the actual run/source/artifact identities and
+terminal receipt. The validator requires PASS, expected roots, and allowed
+axioms; the two-root replay additionally requires both successful checker exits.
+Run \texttt{python3 build\_report.py --compile --stamp-now}, then inspect the
+rendered pages and update the evidence manifest before committing.
+
+\minor{Current interpretation}
+@@FINAL_INTERPRETATION@@
+
+\vfill
+{\small\color{muted}This report records a continuation checkpoint. It does not
+claim a proof of GRH or of the Riemann hypothesis, and it does not remove the
+remaining middle analytic premises.}
+\end{document}

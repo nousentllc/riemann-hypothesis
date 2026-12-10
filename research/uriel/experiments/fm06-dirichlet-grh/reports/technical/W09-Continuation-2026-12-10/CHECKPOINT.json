@@ -1,0 +1,45 @@
+{
+  "updated_eastern": "10 December 2026, 06:29:05 EST",
+  "repository": "nousentllc/riemann-hypothesis",
+  "branch": "experiments/fm06-w07-formal-closure",
+  "full_finite_and_tail": {
+    "status": "K_PASS",
+    "run": 48528784090,
+    "source": "58f2afbdaf05d0d03498ac38f64559a072f4ac03",
+    "artifact": 16400026605,
+    "sha256": "7695c5992c9b0d18501b53511e147ec658e74e6bac04ecf07341da0a6f6798b5"
+  },
+  "analytic_connections": {
+    "status": "K_PASS",
+    "run": 48534115645,
+    "source": "eda88c2b86b05a9ea6a79a5aa2e5e928b45b6bfd",
+    "artifact": 16400267409,
+    "sha256": "f2144d0cb56e2f17ac1011303751d6aba5823911b4598360c0da39014bda9cf0"
+  },
+  "actual_grh_global": {
+    "status": "PENDING",
+    "run": 48535167521,
+    "source": "66e596421b8014ecbec10ab7ef3fe4249d018b1f"
+  },
+  "small_replay": {
+    "status": "R_PASS",
+    "run": 48528340023,
+    "roots": [
+      "FM06.W09.TailAdapter.tailArithmetic",
+      "FM06.W09.SharpAssembly.noStrictAtThree"
+    ],
+    "stream_sha256": "1bd1a10b68274c0130a29bfe066752d177d5281f3c664c2911042f96e3cc1e83"
+  },
+  "million_replay": {
+    "status": "INCOMPLETE",
+    "original_run": 48485977874,
+    "bounded_probe_seconds": 300,
+    "exit_code": 124,
+    "stream_sha256": "8cee3b90768ba2d3e32904e2b2177c442416e427620f8fd68d265a8d6b791f1d"
+  },
+  "remaining_analytic_propositions": [
+    "FM06.W09.Global.MiddlePremises",
+    "Erdos985.DirichletLNonvanishingRightOfHalf"
+  ],
+  "next_substantive_gate": "Real-cutoff, negative-shift smoothed explicit formula; then twelve middle-cell exclusions"
+}

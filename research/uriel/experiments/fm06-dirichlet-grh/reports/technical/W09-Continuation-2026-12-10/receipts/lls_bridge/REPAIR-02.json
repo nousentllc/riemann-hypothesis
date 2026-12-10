@@ -1,0 +1,40 @@
+{
+  "status": "AUDITOR-SYNTAX-REPAIR-PROOFS-UNCHANGED",
+  "run": 48533010352,
+  "source_commit": "2851e7660de9590a56d4ff70ce5ee11be7ca0307",
+  "jobs": [
+    149105006351,
+    149105006769
+  ],
+  "diagnostic": "ValueError: missing or duplicate type record: FM06.W09.MiddleArithmetic.obstructionCostLogBudget",
+  "cause": "The root has an initial implicit binder {f n y : Nat}; the header recognizer accepted only a colon or an explicit parenthesized binder.",
+  "repair": "Recognize only colon, explicit parenthesis, implicit brace, or instance bracket after the exact root name and required whitespace. Unique type and axiom counts and all rejection gates are retained.",
+  "lean_sources_changed": false,
+  "all_source_modules_compiled": 149,
+  "failed_source_modules": [],
+  "pending_source_modules": [],
+  "new_regression_controls": [
+    "implicit binder accepted",
+    "instance binder accepted",
+    "explicit binder accepted",
+    "missing type rejected",
+    "duplicate type rejected",
+    "root-name prefix rejected",
+    "invalid delimiter rejected"
+  ],
+  "artifacts": [
+    {
+      "id": 16399821877,
+      "name": "fm06-w09-conductor-arithmetic-48533010352-1",
+      "bytes": 99292,
+      "sha256": "84083d4992afe98badaf893bdbfe394f132cb528ff089c9404eba62075bdf6d5"
+    },
+    {
+      "id": 16398557795,
+      "name": "fm06-w09-analytic-connections-48533010352-1",
+      "bytes": 48585252,
+      "sha256": "d3ea746a63c2a412f385ba0cfb36e8f845150a67a1f36ab689d440915de4ffd2"
+    }
+  ],
+  "scope": "Prior run remains workflow-failed. All Lean source modules compiled, but the final receipt failed its overly narrow header parser. The next run must freshly compile the conductor and final six-root audit, then pass the corrected gate."
+}

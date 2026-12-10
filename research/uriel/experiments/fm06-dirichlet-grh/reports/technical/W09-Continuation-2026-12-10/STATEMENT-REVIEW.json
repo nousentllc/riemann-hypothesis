@@ -1,0 +1,23 @@
+{
+  "status": "SOURCE_REVIEW_PASS",
+  "scope": "Statement fidelity only; hosted compilation and replay are separate gates",
+  "source_file": "ci/w14-wave-b-grh-global/W14WaveBGRHGlobal.lean",
+  "source_sha256": "82b1f50b74b0a27b43dbe68834081182a3949c08a108d422f32d775f98dae54e",
+  "remaining_propositions": [
+    "FM06.W09.Global.MiddlePremises",
+    "Erdos985.DirichletLNonvanishingRightOfHalf"
+  ],
+  "interpretation": {
+    "globalSharp": "Existence of a generating natural cutoff, n >= 3, sharp bound and strictness above three",
+    "globalSharpEquality": "There exists a generating cutoff y with y=sharpBound n iff n=3; no least-cutoff function or every-witness equality asserted",
+    "globalStrict": "Generating cutoff strictly below bound for n > 3",
+    "weakUniversalIffCoefficient": "Under the two explicit assumptions, weak universal coefficients exactly c >= 2/(log 3)^2"
+  },
+  "domain_boundaries": [
+    "finite includes 10,000,000",
+    "middle starts before log(10,000,001) and covers through58",
+    "tail applies at log n>=58 and proves its own q>=3000 guard"
+  ],
+  "provider_imported": false,
+  "introduced_axiom_or_admitted_proof": false
+}

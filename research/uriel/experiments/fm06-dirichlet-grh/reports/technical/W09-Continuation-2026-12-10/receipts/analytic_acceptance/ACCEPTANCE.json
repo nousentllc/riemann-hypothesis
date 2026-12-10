@@ -1,0 +1,119 @@
+{
+  "status": "ACCEPTED",
+  "run": 48534115645,
+  "source_commit": "eda88c2b86b05a9ea6a79a5aa2e5e928b45b6bfd",
+  "jobs": {
+    "lls_bridge": 149108823123,
+    "conductor_arithmetic": 149108823610
+  },
+  "artifacts": [
+    {
+      "id": 16400267409,
+      "bytes": 48609260,
+      "sha256": "f2144d0cb56e2f17ac1011303751d6aba5823911b4598360c0da39014bda9cf0",
+      "sha256_manifest_members": 582
+    },
+    {
+      "id": 16401190701,
+      "bytes": 103546,
+      "sha256": "9cc3c7ef12d4c296678718c8c9e8c12e2413ec70d847fe1c478b22364b805ec1",
+      "sha256_manifest_members": 39
+    }
+  ],
+  "local_checks": {
+    "both_archive_size_sha256_crc": true,
+    "all_manifests_complete_and_verified": true,
+    "both_auditor_verdicts_reproduced_exactly": true,
+    "protocol_input_entries_verified": 24
+  },
+  "roots": {
+    "FM06.W09.MiddleArithmetic.conductorLogBudget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.W09.MiddleArithmetic.conductorSaving": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.W09.MiddleArithmetic.obstructionCostLogBudget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.W09.LLSAdapter.llsOutsideOfTheorem11": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LLS.Thm11.leastPrimeOutsideSubgroup_of_GRH": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.W09.LLSAdapter.llsOutsideOfGRH": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "accepted_modules": 149,
+  "reused_modules": 147,
+  "fresh_modules": [
+    "W09ConductorSaving",
+    "W09AnalyticAudit"
+  ],
+  "object_file_count": 221,
+  "resources": {
+    "analytic_fresh_build": {
+      "elapsed": "0:06.02",
+      "max_rss_kib": 7437560,
+      "exit_status": 0
+    },
+    "conductor_fresh_build": {
+      "elapsed": "0:04.04",
+      "max_rss_kib": 7381360,
+      "exit_status": 0
+    }
+  },
+  "shared_olean_identity": [
+    {
+      "module": "W09Elementary",
+      "sha256": "aa5157e97aac6ce7ab72092e6ac430edb6ca55e2473da4b0b657e4016a6c51e6",
+      "full_composition_tail_identical": true
+    },
+    {
+      "module": "W09CoefficientLower",
+      "sha256": "6c93c0d91c87cc9ddf73969e46a77f8b921e010df937011fbb43602c31841a1e",
+      "full_composition_tail_identical": true
+    },
+    {
+      "module": "W09GlobalEnvelope",
+      "sha256": "9a23500e297ce26e5c440a2e83a3dcf2b3cc7eb34ce5275de15c9f1dffb2e466",
+      "full_composition_tail_identical": true
+    }
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "grh_proposition": "Erdos985.DirichletLNonvanishingRightOfHalf",
+  "grh_definition": "\u2200 (N : \u2115) [NeZero N] (\u03c7 : DirichletCharacter \u2102 N) (s : \u2102), 1 / 2 < s.re \u2192 (\u03c7 \u2260 1 \u2228 s \u2260 1) \u2192 DirichletCharacter.LFunction \u03c7 s \u2260 0",
+  "semantic_scope": "Exact GRH-to-LLSOutside implication and three elementary conductor/log-budget lemmas. GRH stays an explicit hypothesis; MiddlePremises exclusions remain unproved; no independent replay is claimed.",
+  "retained_attempts": [
+    {
+      "run": 48530310104,
+      "source_commit": "2451cb8332fa5877488ab29cd307f8dbdad1cc41",
+      "status": "failed",
+      "reason": "Two Nat/Real finite-product casts in conductor source; 147 of149 modules compiled, including all three LLS roots."
+    },
+    {
+      "run": 48533010352,
+      "source_commit": "2851e7660de9590a56d4ff70ce5ee11be7ca0307",
+      "status": "failed",
+      "reason": "All149 modules compiled; audit parser did not recognize initial implicit binders. No proof or theorem statement changed in the final repair."
+    }
+  ]
+}
