@@ -1,0 +1,34 @@
+{
+  "schema": "fm06-technical-claims-v1",
+  "version": "0.1.0",
+  "claims": [
+    {
+      "id": "W14D6-C1",
+      "level": "C",
+      "claim": "Local suppliers suffice for pointwise checked conductor bounds, permitting exact interval composition without one global data table.",
+      "source": "REPORT.md"
+    },
+    {
+      "id": "W14D6-N1",
+      "level": "N",
+      "claim": "Complete 20k producer preflight verifies all selected rank budgets and factors.",
+      "source": "PREFLIGHT.json",
+      "values": {
+        "conductors": 19998,
+        "pairs": 5969,
+        "distinctAdmissible": 3423,
+        "bases": 6008,
+        "labels": 7290,
+        "tableEntries": 3843,
+        "minLower": 20207,
+        "shards": 320
+      },
+      "limits": "Untrusted computation; no complete Lean theorem yet."
+    },
+    {
+      "id": "W14D6-O1",
+      "level": "O",
+      "claim": "Complete 20k kernel execution and aggregate, scaling and all-band composition."
+    }
+  ]
+}

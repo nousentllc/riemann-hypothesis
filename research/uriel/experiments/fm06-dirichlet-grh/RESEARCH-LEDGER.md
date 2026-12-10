@@ -44,6 +44,10 @@ Formal candidates staged in [refinement protocol](ci/w14-budget-refinement/PROTO
 
 [Exact receipt](reports/technical/W14D5-Odd-Execution-v0.1.0/KERNEL-RECEIPT.json) and [report](reports/technical/W14D5-Odd-Execution-v0.1.0/REPORT.md). Reuse W11 minimal-cost candidate at cutoff zero: obstructionCost(f,0,χ)=f, then accepted FastRouting orderKeys at zero; raw rank and disjoint-budget checker retains genuine primitive conductors and validates actual rows, inverse, labels and strict lower bound at the target cutoff. First run 48465459525 failed on renamed Finset lemma and binder syntax; repaired source d4b2ea5573cb71339d730e3ed0a76ee7da55cec1 passed run 48466015553 job 148878119005. 13 additional mathematical/interface declarations, cumulative 458/175 K/R. Separately 32 generated pilot declarations: complete odd-order exclusion through 512 at cutoff 167 (168 pairs, 168 bases, 188 labels, 16 contiguous shards), 6 negative controls plus valid control. Next complete-domain scaling; larger odd coverage and full eight mixed-band assembly not accepted.
 
+## W14D.6 localized data scale campaign (C/N; K candidate)
+
+[Checkpoint](reports/technical/W14D6-Odd-Scaling-v0.1.0/README.md). Local 64-conductor data leaves, separate data/proof compilation, eight exact groups for B=20000,y=167; producer preflight passed 5969 pairs and 6008 rank-budget blocks. Matched-scope 512 rerun and actual aggregate theorem staged. No new K/R or larger-domain claim until terminal audit.
+
 ## Current accepted frontier
 | Wave | Status | Evidence / limitation |
 |---|---|---|

@@ -32,6 +32,8 @@ The 94-page series is prepared locally; the PDF/TeX/ZIP transfer is pending. Exi
 
 ## Technical reports
 
+[W14D.6 localized data and complete-domain scaling](technical/W14D6-Odd-Scaling-v0.1.0/README.md). Exact producer preflight through 20k; formal group and aggregate gates pending.
+
 [W14D.5 raw odd budget and complete 512-domain pilot](technical/W14D5-Odd-Execution-v0.1.0/README.md). Thirteen new interface declarations and 32 generated pilot declarations accepted; 168 conductor/order pairs, no omitted ranks.
 
 [W14E.7 — Concrete quadratic execution](technical/W14E7-Quadratic-Execution-v0.1.0/README.md). All eight quadratic bands accepted in Lean; final-band group and assembly receipts preserved. Full odd domain and all-order integration remain open.
