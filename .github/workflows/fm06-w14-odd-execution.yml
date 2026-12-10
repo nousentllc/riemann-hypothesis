@@ -1,0 +1,141 @@
+name: FM-06 W14D.5 raw conductor budget binding
+on:
+  push:
+    branches: [experiments/fm06-dirichlet-grh-public, experiments/fm06-w07-formal-closure]
+    paths:
+      - '.github/workflows/fm06-w14-odd-execution.yml'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/ci/w14-odd-execution/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fm06-w14-odd-execution.yml-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PYTHONOPTIMIZE: '0'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  kernel:
+    strategy:
+      fail-fast: false
+      matrix:
+        layer: [odd]
+    if: github.repository == 'nousentllc/riemann-hypothesis' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      LEAN_ABORT_ON_PANIC: '1'
+      MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: wheel
+          sparse-checkout: |
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wheel-lean/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-quadratic-correspondence/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-global-quadratic/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-quadratic-representation/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-budget-refinement/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-scaling/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-odd-execution/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/repair_prime_order.py
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9424678bb699c8aca2f156e9bec4880cdc001a38
+          path: control
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w14/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 448121ad0e29a5a77983471d1b3dc7456d7f6ae0
+          path: proof
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w07/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 5ee7a74ba404b304e390f6738fa066e236e9f7d2
+          path: bridge
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w11/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: e2760f6e3e5e3c4e859bb6d5fc6d928387957215
+          path: coordinates
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w12/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 04e67c653c83d59a78dbc09b42099e1905f9da66
+          path: qref
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w14-quadratic/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 107a1194d4f48458a66340935fb889d03b13ab09
+          path: checkpoint
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen
+          persist-credentials: false
+      - name: Pinned input and Lean toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C checkpoint rev-parse HEAD)" = "107a1194d4f48458a66340935fb889d03b13ab09"
+          python3 checkpoint/research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen/verify.py --materialize w04-w06 --output "$RUNNER_TEMP/w04"
+          (cd "$RUNNER_TEMP/w04" && sha256sum -c SHA256SUMS)
+          cd "$RUNNER_TEMP"
+          curl --retry 4 -fsSL https://github.com/leanprover/elan/releases/download/v4.2.2/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo '40ec208731c4696ac80982ca29e7ad4c2c7c4fe410964d0131c581dd3240de79  elan.tar.gz' | sha256sum -c
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile and audit raw conductor checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C wheel rev-parse HEAD)" = "$GITHUB_SHA"
+          out="$RUNNER_TEMP/w14-odd-execution"
+          mkdir -p "$out"
+          src="wheel/research/uriel/experiments/fm06-dirichlet-grh/ci"
+          cp "$src/w14-odd-execution/"{OddExecution.lean,audit.py,PROTOCOL.md} "$out/"
+          cp "$src/w14-budget-refinement/OddBudget.lean" "$src/w14-scaling/"{ScalableArithmetic.lean,FastArithmetic.lean,FastRouting.lean} "$out/"
+          cp "proof/research/uriel/experiments/fm06-dirichlet-grh/ci/w07/ConductorReduction.lean" "$out/"
+          cp "bridge/research/uriel/experiments/fm06-dirichlet-grh/ci/w11/CertificateBridge.lean" "$out/"
+          cp "coordinates/research/uriel/experiments/fm06-dirichlet-grh/ci/w12/CoordinateRank.lean" "$out/"
+          cp "control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14/"{Interpretation.lean,RawArithmetic.lean,RawBridge.lean} "$out/"
+          (cd "$out" && sha256sum *.lean > source.sha256)
+          echo "da9a2e0a4bb89d21785bd59ccbfae69180bfd31b154dc458f8c316cab9ebb04c  $out/ConductorReduction.lean" | sha256sum -c -
+          echo "d03b42170d99e26b0cdb4db5329b8e0665790c3e7b056acee777d20e5bdea95f  $out/CertificateBridge.lean" | sha256sum -c -
+          echo "7b3c7ef913da2a26d8edf04fb7be52985b7a522fa132e16e9c0b3d524e705875  $out/CoordinateRank.lean" | sha256sum -c -
+          echo "b2ce61831b79c50c8aa319c375dc5eca0af0b329c23897fd4d90a9af8d48d5b2  $out/Interpretation.lean" | sha256sum -c -
+          echo "dcaf8d5d8d6c9ae02bed79e42276cf4af6c78d3952cc7c42142bdf666962d02f  $out/RawArithmetic.lean" | sha256sum -c -
+          echo "f43118fb0ef013373cfbe795d75bb8d1cb2ccab59fb91e7368fcf87187f80faf  $out/RawBridge.lean" | sha256sum -c -
+          echo "74c3a3d73a07ea1ada9351bb17e3f00338f045fb89eedaba97668f9368b1bdc6  $out/OddBudget.lean" | sha256sum -c -
+          test "$(git hash-object "$out/ScalableArithmetic.lean")" = 19095bd1dbb59d37fef64dc7c7cb81725215d772
+          test "$(git hash-object "$out/FastArithmetic.lean")" = cf50f60a1a2da7c4cda73df13e8827bd7954d041
+          test "$(git hash-object "$out/FastRouting.lean")" = 1d2ef66e35d41ea33d015673b1a2b1b4ab970a8a
+          python3 "$src/repair_prime_order.py" "$RUNNER_TEMP/w04" "$out"
+          cd "$RUNNER_TEMP/w04/lean"
+          lean --version | tee "$out/lean-version.log"
+          lake update 2>&1 | tee "$out/lake-update.log"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+          cp lake-manifest.json "$out/lake-manifest.json"
+          lake exe cache get 2>&1 | tee "$out/cache.log"
+          lake build FM06 2>&1 | tee "$out/w06-build.log"
+          export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"
+          for dep in ConductorReduction CertificateBridge CoordinateRank Interpretation RawArithmetic RawBridge ScalableArithmetic FastArithmetic FastRouting OddBudget; do cp "$out/$dep.lean" .; lake env lean -o "$dep.olean" "$dep.lean" 2>&1 | tee "$out/$dep.log"; done
+          cp "$out/OddExecution.lean" .
+          /usr/bin/time -v -o "$out/resource.log" lake env lean -o OddExecution.olean OddExecution.lean 2>&1 | tee "$out/kernel.log"
+          cp OddExecution.olean "$out/"
+          python3 "$out/audit.py" "$out" | tee "$out/verdict.json"
+          (cd "$out" && sha256sum *.lean *.py *.json OddExecution.olean kernel.log resource.log PROTOCOL.md > SHA256SUMS)
+          cat "$out/resource.log"
+          cat "$out/verdict.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-w14-odd-execution-${{ matrix.layer }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w14-odd-execution
+          if-no-files-found: warn
+          retention-days: 90
