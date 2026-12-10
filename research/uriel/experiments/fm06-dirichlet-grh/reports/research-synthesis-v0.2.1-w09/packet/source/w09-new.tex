@@ -1,0 +1,136 @@
+\section{Analytic audit of the middle-range argument}
+\label{sec:analyticaudit}
+The middle-range inequality is the most mathematically sensitive part of this research. Its reliability does not follow from positive computed margins alone. In this section we give a dependency-explicit derivation of the analytic steps, separate the two different roles of the conductor, and identify why the trivial-zero contribution cannot be discarded before bounding the kernel pole. We use the classical analytic facts about primitive Dirichlet $L$-functions in Davenport \cite{dav}; the argument is conditional on ERH in the stated sense. It does not purport to reprove those background theorems.
+
+\subsection{The inverse Mellin transform and endpoint convention}
+For $b>1$ and $u>0$, set
+\[
+ I_a(u)=\frac{1}{2\pi i}\int_{b-i\infty}^{b+i\infty}\frac{u^s}{(s+a)^2}\,ds.
+\]
+Closing to the left for $u>1$ leaves only the double pole at $-a$ and gives $u^{-a}\log u$. Closing to the right for $0<u<1$ gives zero. At $u=1$ the residue is zero, and the vertical integrals decay as the line is moved to the right. Thus $I_a(u)=u^{-a}\log u$ for $u>1$ and zero otherwise. For example, on a line with real part $b$, the absolute value of the denominator inverse is $((b+a)^2+t^2)^{-1}$, whose integral is finite. The Euler series for $-D_\chi(b+it)$ is bounded by the absolute sum $\sum_n\Lambda(n)n^{-b}$. Consequently Fubini's interchange is valid for fixed $x$; it is not a formal interchange of two conditionally convergent expansions. The exact $p<x$ convention is consistent with this smoothing kernel. At $p^j=x$ the term is zero. The frozen cells additionally verify that $x$ is not an integer, eliminating an ambiguous prime-list truncation in the numerical implementation.
+
+\subsection{Contours and nontrivial zeros}
+Fix $R>1$, and use a rectangular contour with left edge $-R$ and top and bottom edges at good ordinates tending to infinity. The classical zero-count and log-derivative bounds furnish sequences of ordinates away from zeros for which the log derivative in each fixed strip is $O(\log^2(f(|t|+2)))$, with constants allowed to depend on the fixed strip. The horizontal integrals are then $O_{R,x,f}(\log^2 T/T^2)$. We take the horizontal limit first, before changing the strip. On left lines $-R=-j-1/2$, the functional equation expresses the log derivative through the convergent log derivative at $1+R-it$ and digamma factors. The reflection formula bounds the cotangent term uniformly away from its poles; the remaining terms grow at most logarithmically in $R+|t|+2$. Integration against $x^{-R}/((R-a)^2+t^2)$ gives $O(x^{-R}\log(f(R+2))/R)$ as $R\to\infty$. This tends to zero. The same reasoning applies to $\zeta$, including its explicit pole term. These estimates establish the contour limit at fixed $f,x,a$, not a uniform asymptotic with all parameters varying. No unproved estimate for zeros of the $L$-functions to the right of the critical line is hidden in the numerical certificate: the zero-location premise is ERH.
+
+For each zero with $\rho=1/2+i\gamma$, the contribution in \eqref{eq:explicit} has magnitude $\sqrt{x}/((a+1/2)^2+\gamma^2)$. Partial summation of the zero count at height $T$ yields
+\[
+ \sum_{|\gamma|>T}\frac{1}{(a+1/2)^2+\gamma^2}
+ \ll \frac{\log(f(T+2))}{T}.
+\]
+One can see this without pairing zeros: split into dyadic intervals $[2^j T,2^{j+1}T]$, bound the number there by the zero-count estimate at the upper endpoint, then sum $2^{-j}(\log(f(T+2))+O(j))/T$. This convergent estimate also applies when a complex character does not have a conjugation-invariant zero set. The constant in the big-O is not needed in the eventual explicit bound; it establishes convergence so that the Hadamard identity may legitimately evaluate the full sum. Nontrivial multiplicities are retained by the logarithmic derivative. For the primitive nonprincipal character, its completed function is entire of order one; the zero at $s=0$ for even parity is the gamma-compensating trivial zero, using nonvanishing at $s=1$. The pole of the gamma factor at a nonpositive integer is not a zero of the completed function.
+
+\subsection{Hadamard normalization in the complex case}
+For the primitive completed function the genus-one log derivative may be written $b_\chi+\sum_\rho((s-\rho)^{-1}+\rho^{-1})$. The sum of the real parts of $\rho^{-1}$ converges under ERH by the zero count. At a point $s_0=1/2+it_0$ which is not a zero, conjugate-reflected functional symmetry implies $\Re(\Lambda'/\Lambda)(s_0)=0$. Each term $1/(s_0-\rho)$ is purely imaginary. Therefore the real part of the exponential constant and the real $1/\rho$ sum cancel. This proves \eqref{eq:hadamard} without imposing a conjugate-pair symmetry on the zero set of $\chi$ itself. For zeta, the same argument applies to $\xi(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)/2$. Its two polynomial factors supply $1/\sigma+1/(\sigma-1)$ in the real log derivative. Rewriting the first of these using the digamma recurrence gives exactly the gamma term of the zeta comparison, with no additional zero-pairing multiplier.
+
+The comparison factor $K=2\sqrt{x}/(2a+1)$ follows from the identity
+\[
+ \Re\frac1{1+a-\rho}=\frac{a+1/2}{(a+1/2)^2+\gamma^2}.
+\]
+In particular the two zero sums enter with their individual positive reciprocal sums. A factor of two due to pairing at this stage would double-count zeros and change the central inequality.
+
+\subsection{Kernel pole, reflection, and cancellation}
+At $-a\in(-1,0)$, nonvanishing follows from the reflected functional equations and absolute Euler products at $1+a$; neither gamma factor in the primitive formula has an uncancelled pole there. The kernel residue is obtained by taking the derivative of $-x^sD_\chi(s)$, not by taking the residue of the log derivative alone. After subtracting the primitive formula from zeta and solving for $x/(1+a)^2$, the sign of $T_\zeta-T_\chi$ is positive for the zeta term and negative for the character term. The even-character trivial zero at zero contributes $-1/a^2$ to the latter. The reflection formula contributes $E\psi'(-a/2)/4$ to the even branch. Since $\psi'(u)=u^{-2}+\psi'(u+1)$, its leading piece is $E/a^2$. With the trivial-zero term included, the leading cancellation is $(E-1)/a^2$, not $E/a^2$. For small smoothing parameters the distinction can be material. A valid weaker upper bound could discard a negative term, but it would lose this cancellation and must be recomputed; it is not the bound certified in this manuscript.
+
+For the primitive reflected derivative, differentiating before substituting $s=-a$ is crucial: the derivative of $-D_{\bar\chi}(1-s)$ is $+D'_{\bar\chi}(1-s)$. The logarithmic derivative of the conjugate character at a real $\sigma>1$ is the complex conjugate of that for $\chi$ by the absolutely convergent Dirichlet series. This identifies the real quantities used in the Euler-series assembly. No differentiation of a numerically interpolated real-part identity is required.
+
+\subsection{Exceptional-prime costs as a constrained maximization}
+In the prime-power assembly, the coefficient of $t=\Re\chi(p^j)$ is negative: the terms proportional to $-K$, $-E(j\log p+L_x)$, and the smoothed sum all have that direction. For primes $p\ge x$ we use $t=-1$ as an upper relaxation at every exponent. If $p<x$ and $p^j\ge x$, only the smoothing term vanishes. The geometric terms remain in $C_{p,j}$. For $p<x$ that divides the primitive conductor the actual $t$ is zero at every power, so its increment is $F_p$. For a prime $p<x$ which divides the ambient modulus but not the conductor, the actual phase is fixed across all powers; bounding each power independently by $-1$ is valid but weak. The paired-angle relaxation preserves the relation between the first two powers. Indeed the quadratic in $z=\cos\theta$ is concave, and its unconstrained maximum is attained at $-C_{p,1}/(4C_{p,2})$; if this is below $-1$ the endpoint controls. Since $C_{p,2}>0$ for $p<x$, there is no division by zero in the vertex expression. If an interval evaluation cannot determine the sign of $C_{p,1}-4C_{p,2}$, the unconstrained maximum is an admissible upper bound in either case. This is the branch used by the independent implementation below. For the odd-parity refinement, $Q_p^{(2)}$ bounds the actual term $D_p(\theta_p)$ by Lemma~2.1. Equation~\eqref{eq:finalineq} then uses the parity-specific saving in Section~\ref{sec:phase}.
+
+\begin{proposition}[An additional log-budget relaxation, not used for the accepted cells]
+Fix $\kappa$ and take $b_{p,\kappa}=\max\{F_p,V_{p,\kappa}-c_f\log p\}$ as in \eqref{eq:finalineq}. For $\lambda,\nu\ge0$ and $L=\log m$ with $\omega(m)\le k$, the sum over $F\cup Q$ in \eqref{eq:finalineq} is at most
+\[
+ \lambda L+\nu k+\sum_{p<x}\max(0,b_{p,\kappa}-\lambda\log p-\nu).
+\]
+\end{proposition}
+\begin{proof}
+Let $J=F\cup Q$. Its product of distinct primes divides $m$, so $\sum_{p\in J}\log p\le L$ and $|J|\le k$. Subtract $\lambda\log p+\nu$ from each included cost, bound the two resource terms by their budgets, then maximize the remaining sum by including every positive residual term. The expression is valid for every nonnegative choice of multipliers.\end{proof}
+This dual bound recognizes correlation between the prime weights and the ambient modulus budget that is lost in a top-$k$ sum alone. With $\lambda=0$ and an appropriate $\nu$, it reduces to the top-$k$ bound. A future optimization may choose rational $\lambda,\nu$ using approximate values and then verify them with directed arithmetic; the proof needs no assertion that the chosen multipliers are optimal. It may also use separate conductor and suppression costs rather than their maximum. Neither optimization is counted as a new numerical result here. This is a route for future tightening, especially if shrinking the finite frontier makes the lowest cells marginal.
+
+\section{Independent interval reconstruction of all twelve cells}
+\label{sec:independent}
+The historical numerical check in \cite{w09} used Arb balls at 256 bits; its first-stage predecessor used 160-bit Arb. For journal review we need a distinct numerical method and the exact parameters, rather than a second invocation of the same special-function routines. We therefore recovered the exact decimal inputs from the structured log of run \run{48387299940}, job 148601156976, including the original $a$ values whose decimal representations are not the rounded three-place displays. Table~\ref{tab:exactcells} records those inputs. The new implementation uses mpmath 1.3.0's experimental interval arithmetic for elementary functions, explicit truncation estimates for zeta, and integral remainder bounds for digamma and trigamma. It avoids direct numerical evaluation of zeta at negative arguments and avoids built-in zeta and polygamma calls entirely. This is a second interval formulation and library, not a verified proof of mpmath's implementation. The mathematical inequalities used to enclose the functions are derived below. The complete code, input CSV and output numerators accompany this revision.
+\input{middle-exact-table}
+
+\subsection{Zeta via an accelerated alternating series}
+For real $s>0$ define
+\[
+ b_k(s)=\sum_{j=0}^k(-1)^j\binom{k}{j}(j+1)^{-s}.
+\]
+The Gamma integral for $(j+1)^{-s}$ gives
+\[
+ b_k(s)=\frac1{\Gamma(s)}\int_0^\infty t^{s-1}e^{-t}(1-e^{-t})^k\,dt.
+\]
+Thus $0\le b_k(s)\le1$ uniformly for real $s>0$. Summing the finite-difference Euler transform under the integral, using nonnegativity and the geometric sum, yields
+\[
+ \eta(s)=\sum_{k=0}^{\infty}2^{-k-1}b_k(s),\qquad
+ 0\le\eta(s)-\sum_{k=0}^{N-1}2^{-k-1}b_k(s)\le2^{-N}.
+\]
+For $s>1$, $\zeta(s)=\eta(s)/(1-2^{1-s})$. We compute the forward differences directly in interval arithmetic. Their individual alternating binomial expressions can have severe cancellation; hence the precision must be high relative to the order $N$. We use 80 decimal digits and $N=104$. The interval implementation carries the cancellation error in its outward endpoints and adds the explicit positive tail. This is a different numerical route from the zeta Taylor-series routine used by Arb. The small denominator near 1 is handled by interval division after verifying it is positive; the evaluation arguments in the frozen cells are separated from 1 by more than 0.21.
+
+\subsection{Enclosing first and second derivatives}
+We use central differences with explicit analytic remainders rather than differentiating a numerically truncated alternating series. For $s>1$ and $k\ge1$, absolute convergence gives
+\[
+ |\zeta^{(k)}(s)|\le\sum_{n\ge2}(\log n)^k n^{-s}.
+\]
+For $t\in[n-1,n]$, $n\le 2t$, $n^{-s}\le t^{-s}$, and $\log n\le\log t+1$. Integration and expansion yield the explicit majorant
+\[
+ M_k(s)=\int_1^\infty (\log t+1)^kt^{-s}\,dt
+ =\sum_{j=0}^k\binom{k}{j}\frac{j!}{(s-1)^{j+1}}.
+\]
+The bound is decreasing in $s$. Taylor's theorem, applied symmetrically to $s+h$ and $s-h$, therefore gives
+\begin{align*}
+ \left|\zeta'(s)-\frac{\zeta(s+h)-\zeta(s-h)}{2h}\right|&\le\frac{h^2}{6}M_3(s-h),\\
+ \left|\zeta''(s)-\frac{\zeta(s+h)-2\zeta(s)+\zeta(s-h)}{h^2}\right|&\le\frac{h^2}{12}M_4(s-h).
+\end{align*}
+With $h=2^{-20}$ the derivative errors are added symmetrically to the interval computations. Decreasing $h$ reduces the Taylor bound but amplifies value errors as $h^{-1}$ or $h^{-2}$. Our fixed $N$ and precision make the accelerated-series tail small relative to the Taylor remainder; no extrapolated floating-point derivatives enter the enclosure. The interval for $D_\zeta(s)$ is then $\zeta'(s)/\zeta(s)$ and that for $D_\zeta'(s)$ is $\zeta''(s)/\zeta(s)-D_\zeta(s)^2$. Positivity of zeta at these real arguments follows from the positive Dirichlet series and is confirmed by the computed enclosures. This technique would be unsuitable if $s-h$ approached the pole without a corresponding change in the error budget; the domain check is part of its specification.
+
+\subsection{Digamma and trigamma without special-function calls}
+For $X>0$, use the limit representation $\psi(X)=\lim_{n\to\infty}(\log n-\sum_{j=0}^{n-1}(X+j)^{-1})$. Comparing the decreasing summand with its integral shows
+\[
+ \log X-X^{-1}\le\psi(X)\le\log X.
+\]
+The trigamma series gives $X^{-1}\le\psi'(X)\le X^{-1}+X^{-2}$ by the same integral comparison. For a positive argument $u$ choose $X=u+J$, $J=2048$, and apply the exact recurrence relations
+\[
+ \psi(u)=\psi(X)-\sum_{j=0}^{J-1}\frac1{u+j},\qquad
+ \psi'(u)=\psi'(X)+\sum_{j=0}^{J-1}\frac1{(u+j)^2}.
+\]
+For the only negative arguments, $-a/2\in(-1/2,0)$, shift first to $u+1>0$, using $\psi(u)=\psi(u+1)-1/u$ and $\psi'(u)=\psi'(u+1)+1/u^2$. The resulting enclosure widths for the positive shifted tail are at most $1/X$ and $1/X^2$. They are deliberately much wider than the high-precision Arb intervals; the aim is to demonstrate positivity with a different elementary enclosure and transparent remainders, not to reproduce the last reported decimal of the original lower bounds. In particular, the interval approach avoids subtracting two large approximate poles without tracking their uncertainty.
+
+\subsection{A separate reflected zeta calculation}
+To calculate $D_\zeta(-a)$ and its derivative we use the standard functional equation
+\[
+ \zeta(s)=2^s\pi^{s-1}\sin(\pi s/2)\Gamma(1-s)\zeta(1-s).
+\]
+Away from zeros and poles, taking its logarithmic derivative (equivalently dividing the product derivative by the product, avoiding choices of complex logarithm branches) gives
+\begin{align*}
+ D_\zeta(s)&=\log(2\pi)+\frac\pi2\cot(\pi s/2)-\psi(1-s)-D_\zeta(1-s),\\
+ D_\zeta'(s)&=-\frac{\pi^2}4\csc^2(\pi s/2)+\psi'(1-s)+D_\zeta'(1-s).
+\end{align*}
+The reflection point is strictly between $-1$ and 0, so the sine is nonzero. Its interval does not contain zero for any frozen parameter. Both right-side zeta quantities are at $\sigma=1+a$. This alternative evaluation of the kernel-pole terms is algebraically equivalent to the original one but numerically distinct. It is a useful cross-check of the derivative sign and the gamma normalization.
+
+\subsection{Directed cost sums and cell membership}
+For each $p<x$ the infinite exponential sums are evaluated in closed geometric form. In particular with $z=p^{-\sigma}$,
+\[
+ \sum_{j\text{ odd}}z^j=\frac{z}{1-z^2},\qquad
+ \sum_{j\text{ odd}}jz^j=\frac{z(1+z^2)}{(1-z^2)^2}.
+\]
+These identities follow by differentiating the absolutely convergent geometric series. The smoothing terms are added only for integer prime powers $p^j\le\lfloor x\rfloor$. Before generating the list, the implementation verifies a unique floor of $x$ and strict separation from both neighboring integers. A direct prime enumeration yields the full list; the primorial test checks $\log P_k\le L_1<\log P_{k+1}$ against interval endpoints. For each prime, the paired computation encloses $\min(2F_p,U_p)$ from above for both parities. The refined odd computation also takes the minimum with an upper bound on $Q_p^{(2)}$. The saving $c_f\log p$ is bounded below before the maximum with the upper enclosure of $F_p$ is taken. Each resulting bound on $b_{p,\kappa}$ is rounded upward to an integer multiple of $10^{-12}$. Sorting these integers is safe even when the ordering of the actual real costs is uncertain. For each cell the base expression, including the zeta trivial upper bound and the first character trivial term, is evaluated as an interval; subtracting the sum of the largest integer upper costs gives a lower bound. The final lower endpoint is converted from its binary representation to an exact rational and floored at the same scale. This conversion avoids rounding the printed decimals into the proof. All these operations use the frozen intervals, not optimized replacements chosen after seeing the results.
+\input{middle-independent-table}
+
+\subsection{Outcome, precision sensitivity, and limits}
+Every cell passes both the paired bound and its prime-order odd-parity refinement in this second implementation. The smallest even paired lower margin is $17.114226387959$, the smallest odd paired margin is $4.077466734281$, and the smallest odd refined margin is $4.480732991307$, compared with the historical values $17.119683352655$, $4.082923055379$ and $4.486189312405$. Even the coarse odd bound remains strictly positive (minimum $0.005476055130$). The coarser enclosures explain why these lower bounds are slightly weaker, not why the underlying analytic expressions would differ. Both numerical routes use the same mathematical formula and the same input data; their agreement specifically reduces concern about the original special-function implementation and interval evaluation. It does not test an incorrect common formula or an incorrectly transcribed original target. The new code checks all exact decimal adjacencies, the overlap with $\log(10^7+1)$, and the overlap with the tail from 58. The raw accepted log identifies the original input archive hash and the exact extracted JSON hash. This package contains a transcription of the relevant twelve rows, not the entire original ZIP or a byte-identical regenerated Arb input archive. External reproduction should recover that ZIP and compare the exact strings. The mpmath interval context is experimental; this numerical pass should be regarded as complementary evidence to, not a replacement for, the established Arb receipt and independent specialist review.
+
+\section{Finite arithmetic, global scope, and reproducibility interface}
+\label{sec:finiteaudit}
+The proof of a universal sharp bound needs only upper-generation certificates for the sufficient bands. A second direct C++ arithmetic audit in this revision generates subgroups on each of the first seven bands and confirms all 22,899 moduli from 3 through 22,901. The same independent implementation compares odd-prime-order ranks to the index of the directly generated subgroup on all 41,010 relevant pairs at each of cutoffs 13 and 139 through modulus 20,000. For the first seven bands this is a fresh direct numerical verification, independent of the archived code; the last band remains supported by the prior all-order $10^7$ preflight. None of this replaces the unclosed Lean certificate for that last band. The mathematical reason a direct group index is a valid differential reference is that the quotient by the generated subgroup has a nontrivial character of order $\ell$ if and only if its order is divisible by $\ell$. Thus the test does not have to enumerate every power subgroup separately. The direct reference and matrix route agree on all 82,020 tuples in the new stress test. Full details appear in the W14 companion and the attached reproducibility code.
+
+\paragraph{Quantifiers of the remaining certificate.}
+For a finite band $[A,B]$ and cutoff $y$, the required conclusion is $\forall n\in[A,B],\ H_y(n)=\U_n$. The inverse-cost reduction requires an exhaustive search of primitive prime-order character costs $C\le B$, not merely a list of characters actually encountered by a solver. Each surviving cost can be tested against the interval by the exact integer condition $\lceil A/C\rceil\le\lfloor B/C\rfloor$. In particular, an obstruction cost smaller than $A$ can divide a modulus inside the band. Restricting enumeration to costs inside $[A,B]$ would be unsound. The last band may be certified using the stronger statement of no costs at all through $10^7$ at cutoff 167. An accepted finite proof should therefore combine odd-order routing, quadratic signed enumeration and the divisor/multiple bridge; it need not reconstruct strict-record lower witnesses through $10^{11}$. A finite computational article may treat a reproducible exact program as a numerical proof with the usual trusted software assumptions, but a Lean claim requires the checked interpretation and coverage theorem as well.
+
+\paragraph{Comparison with nearby problem formulations.}
+Burthe's least-witness and generating-set work \cite{burthe} makes clear that generation by small units, least primitive roots and least individual nonresidues are related but nonidentical. A result on least nonresidues for quadratic characters alone controls only the quadratic quotient. A bound on a least prime in every individual residue class may imply generation but usually at a very different scale. A theorem for almost every modulus cannot establish the all-moduli sharp coefficient. In particular, LLS's corrected Theorem 1.1(1) is a uniform coprime subgroup witness result for $q\ge3000$; the hypotheses are those of the corrected arXiv v3 statement. The argument here uses this explicit part, not the corrected asymptotic constants for index-dependent bounds. The proposed sharp coefficient is not claimed to be a priority result until a systematic comparison of contemporary papers and formal developments, including the pinned neighboring projects cited in the monograph, has been completed.
+
+\section{Verification checklist for specialist review}
+An analytic referee should be able to read the proof independently of our implementation history. We distinguish the following obligations. First, check the classical analytic facts required for the primitive completed function and its zeros, with the treatment of the zeta pole separately. Second, verify the Mellin kernel, the residue signs, the cancellation in the Hadamard normalization for complex characters, and the reflected derivative formulas. Third, derive the cost expression from the Euler-series coefficients. Check the conductor saving, the distinctness and coprimality conditions, the preservation of prime order and the separate phase domains in Section~\ref{sec:phase}. Fourth, verify the numerical inputs from the immutable receipt, the explicit remainder estimates, the prime-list cutoff and the interval overlaps. Fifth, check the all-order finite computation and its complete routing, and the elementary tail reduction against the published LLS theorem. The sharpness statement then follows from the single exact value at 3, without a separate numerical search for the extremum.
+
+These tasks distinguish proof validity from software reliability. We now have two independent numerical formulations of the twelve-cell inequality (the latter using an experimental interval backend with explicit error bounds), two direct checks of the small finite bands, and exact rational elementary tail comparisons. We still do not have independent external specialist acceptance, a full replay of the last finite band by a new all-order implementation in this revision, a checked analytic bridge for the proposed coefficient, or complete end-to-end Lean verification of the sharp bound. The numerical reconstruction is a significant closure of a former evidence gap; it does not convert a candidate into an unconditional theorem or authorize promotion of the canonical monograph.

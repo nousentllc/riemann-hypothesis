@@ -1,0 +1,25 @@
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,tabularx,longtable,array,geometry,microtype,graphicx,xcolor,fancyhdr,xurl,hyperref,caption}
+\geometry{letterpaper,margin=1.03in,headheight=15pt}
+\definecolor{ink}{HTML}{183345}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={Justin Candler}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\textsc{Nous Enterprises LLC | FM-06}}\rhead{\small\textsc{Research manuscript}}\cfoot{\thepage}
+\setlength{\parindent}{1em}\setlength{\parskip}{0.15em}\setlength{\emergencystretch}{2em}
+\captionsetup{font=small,labelfont=bf}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\U}{\mathrm U}\newcommand{\ord}{\operatorname{ord}}\newcommand{\rank}{\operatorname{rank}}\newcommand{\cond}{\operatorname{cond}}\newcommand{\one}{\mathbf{1}}\newcommand{\cstar}{c_{\star}}
+\newcommand{\run}[1]{\href{https://github.com/nousentllc/riemann-hypothesis/actions/runs/#1}{\texttt{#1}}}
+\newcommand{\src}[2]{\href{https://github.com/nousentllc/riemann-hypothesis/blob/6e47bb2532619acfaf7814e3e7153d6a4c905f36/research/uriel/experiments/fm06-dirichlet-grh/#1}{#2}}
+\newcommand{\status}{\par\begin{center}\small\textsc{Working manuscript v0.2.1 \enspace$\vert$\enspace Author review pending}\\[2pt]Evidence through 9 December 2026. Phase correction dated 10 December 2026.\end{center}}
+\newcommand{\authors}{Justin Candler\\Nous Enterprises LLC\\\small Independent research}
+\newcommand{\evidencekey}{\par\noindent\textbf{Evidence notation.} C denotes a classical derivation. N denotes a bounded numerical or exact integer computation. K records a stock Lean kernel and axiom audit. R records acceptance of identical proof bytes by Lean and a second checker. O marks an open obligation. Checker agreement and external scientific replication are distinct.}
+\hypersetup{pdftitle={A Candidate Sharp Conditional Bound for Prime Generation of Multiplicative Groups},pdfsubject={FM-06 W09 working manuscript v0.2.1}}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
