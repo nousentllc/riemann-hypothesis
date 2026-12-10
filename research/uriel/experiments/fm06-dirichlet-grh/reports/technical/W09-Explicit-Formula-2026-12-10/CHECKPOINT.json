@@ -1,0 +1,422 @@
+{
+  "schema": 1,
+  "updated_date": "2026-12-10",
+  "timezone": "America/Detroit",
+  "project": "FM-06 W09",
+  "status": "K_ACCEPTED_CONDITIONAL_GLOBAL_AND_EXPLICIT_FORMULA",
+  "repository": "nousentllc/riemann-hypothesis",
+  "branch": "experiments/fm06-w07-formal-closure",
+  "prior_checkpoint": "0854b7ccf9a9111b6943f57d755621e715acddcb",
+  "report_path": "reports/technical/W09-Explicit-Formula-2026-12-10",
+  "report_files": [
+    "FM06_W09_Explicit_Formula_2026-12-10.tex",
+    "FM06_W09_Explicit_Formula_2026-12-10.pdf"
+  ],
+  "accepted": {
+    "core": {
+      "status": "K_ACCEPTED",
+      "run": 48649456569,
+      "run_url": "https://github.com/nousentllc/riemann-hypothesis/actions/runs/48649456569",
+      "source_commit": "2b513144fd62eaa8014e0e525b971b55922c0caa",
+      "source_url": "https://github.com/nousentllc/riemann-hypothesis/tree/2b513144fd62eaa8014e0e525b971b55922c0caa/research/uriel/experiments/fm06-dirichlet-grh/ci/w09-negative-shift-families",
+      "named_root_count": 11,
+      "named_roots": [
+        "FM06.W09.NegativeShift.zeroGeometry",
+        "FM06.W09.NegativeShift.gammaGeometry",
+        "FM06.W09.NegativeShift.pairDomination",
+        "FM06.W09.RealPerron.term_mul_lkern_real",
+        "FM06.W09.RealPerron.perron_log_weighted_real_of_bracket",
+        "FM06.W09.RealPerron.perron_log_weighted_real",
+        "FM06.W09.NegativeShift.zeroFamily",
+        "FM06.W09.NegativeShift.gammaFamily",
+        "FM06.W09.NegativeShift.shifted_identity_negative",
+        "FM06.W09.NegativeShift.pairedNegativeShiftIdentity",
+        "FM06.W09.NegativeShift.normalizedPairedNegativeShiftIdentity"
+      ],
+      "module_count": 5,
+      "artifact_id": 16457242760,
+      "archive_bytes": 788207,
+      "archive_sha256": "dfeff326ec4d08f834ff580a30a8b8846afaa081e999d90880c8f09fa0548df6"
+    },
+    "global": {
+      "status": "K_ACCEPTED",
+      "run": 48646161154,
+      "run_url": "https://github.com/nousentllc/riemann-hypothesis/actions/runs/48646161154",
+      "source_commit": "56fb030e970f21fd4ba0858411f5734726104d45",
+      "source_url": "https://github.com/nousentllc/riemann-hypothesis/tree/56fb030e970f21fd4ba0858411f5734726104d45/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-grh-global",
+      "named_root_count": 7,
+      "named_roots": [
+        "FM06.WaveB.finitePremise",
+        "FM06.W09.TailAdapter.tailArithmetic",
+        "FM06.W09.LLSAdapter.llsOutsideOfGRH",
+        "FM06.WaveB.GRHComposition.globalSharp",
+        "FM06.WaveB.GRHComposition.globalSharpEquality",
+        "FM06.WaveB.GRHComposition.globalStrict",
+        "FM06.WaveB.GRHComposition.weakUniversalIffCoefficient"
+      ],
+      "artifact_id": 16457717195,
+      "archive_bytes": 53545524,
+      "archive_sha256": "b8fb0bb2221b7c44f618266d72df085d151228edb2c81e49e5bb004b1d56da38",
+      "new_global_root_count": 4,
+      "actual_input_readback_count": 3,
+      "remaining_premises": [
+        "FM06.W09.Global.MiddlePremises",
+        "Erdos985.DirichletLNonvanishingRightOfHalf"
+      ],
+      "compilation_wall_time": "9:04.96",
+      "peak_rss_kib": 12009040,
+      "cleanup_status": "PASS",
+      "production_global_module": "W14WaveBGRHGlobal"
+    },
+    "expanded_analytic": {
+      "status": "K_ACCEPTED",
+      "run": 48651132405,
+      "run_url": "https://github.com/nousentllc/riemann-hypothesis/actions/runs/48651132405",
+      "source_commit": "a3ace2f50ba430066ed5b2bd4b496c9091eb10ea",
+      "source_url": "https://github.com/nousentllc/riemann-hypothesis/tree/a3ace2f50ba430066ed5b2bd4b496c9091eb10ea/research/uriel/experiments/fm06-dirichlet-grh/ci/w09-negative-shift-families",
+      "named_root_count": 32,
+      "named_roots": [
+        "FM06.W09.NegativeShift.zeroGeometry",
+        "FM06.W09.NegativeShift.gammaGeometry",
+        "FM06.W09.NegativeShift.pairDomination",
+        "FM06.W09.RealPerron.term_mul_lkern_real",
+        "FM06.W09.RealPerron.perron_log_weighted_real_of_bracket",
+        "FM06.W09.RealPerron.perron_log_weighted_real",
+        "FM06.W09.NegativeShift.zeroFamily",
+        "FM06.W09.NegativeShift.gammaFamily",
+        "FM06.W09.NegativeShift.shifted_identity_negative",
+        "FM06.W09.NegativeShift.pairedNegativeShiftIdentity",
+        "FM06.W09.NegativeShift.normalizedPairedNegativeShiftIdentity",
+        "FM06.W09.NegativeShift.gammaArgument_nonpole_of_strip",
+        "FM06.W09.NegativeShift.gammaLogDeriv_add_two",
+        "FM06.W09.NegativeShift.hasDerivAt_gammaLogDeriv_negative",
+        "FM06.W09.NegativeShift.hasSum_gammaLogDeriv_negativeStrip",
+        "FM06.W09.NegativeShift.hasSum_gammaLogDeriv_negative",
+        "FM06.W09.NegativeShift.hasDerivAt_Gamma_of_nonpole",
+        "FM06.W09.NegativeShift.hasDerivAt_GammaReal_of_nonpole",
+        "FM06.W09.NegativeShift.gammaReal_ne_zero_of_nonpole",
+        "FM06.W09.NegativeShift.half_nonpole_negativeStrip",
+        "FM06.W09.NegativeShift.hasDerivAt_gammaFactor_negativeStrip",
+        "FM06.W09.NegativeShift.gammaFactor_ne_zero_negativeStrip",
+        "FM06.W09.NegativeShift.completedLFunction_ne_zero_negativeStrip",
+        "FM06.W09.NegativeShift.LFunction_ne_zero_negativeStrip",
+        "FM06.W09.NegativeShift.logDeriv_LFunction_eq_negativeStrip",
+        "FM06.W09.NegativeShift.logDeriv_LFunction_eq_negative",
+        "FM06.W09.NegativeShift.hasDerivAt_D_negativeStrip",
+        "FM06.W09.NegativeShift.hasDerivAt_D_negative",
+        "FM06.W09.NegativeShift.hasDerivAt_logDeriv_LFunction_negative",
+        "FM06.W09.NegativeShift.deriv_logDeriv_LFunction_negative",
+        "FM06.W09.NegativeShift.unpaired_identity_negative",
+        "FM06.W09.NegativeShift.normalizedUnpairedNegativeShiftIdentity"
+      ],
+      "module_count": 12,
+      "artifact_id": 16459151346,
+      "archive_bytes": 2055279,
+      "archive_sha256": "62daecb8105226baa086aecb99e4210492f68537104622266b605f09dd1a2c9c"
+    }
+  },
+  "root_count_rule": "The expanded 32-root inventory includes the earlier 11-root core. The global 7-root audit consists of 3 actual inputs and 4 global conclusions. Counts are not additive across snapshots.",
+  "axiom_allowlist": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "environment": {
+    "lean": "4.35.0",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "LLS_original_commit": "649ccd812871bba1c41e7a9783ac267d4bdce574",
+    "Erdos985_original_commit": "9538edb73dc72c8fdc04b4e0df076c8930ee2fba",
+    "prepared_source_authority": "Exact accepted compatibility-patched analytic archive from run 48534115645, artifact 16400267409; its retained source bytes control the continuation."
+  },
+  "global_contract": {
+    "remaining_premises": [
+      "FM06.W09.Global.MiddlePremises",
+      "Erdos985.DirichletLNonvanishingRightOfHalf"
+    ],
+    "finite_premise": "Supplied by actual accepted full100 theorem.",
+    "tail_arithmetic": "Supplied by actual accepted uniform-tail theorem.",
+    "lls_outside": "Supplied by the accepted adapter from precise external GRH.",
+    "sharp_constant": "2 / (Real.log 3)^2",
+    "sharp_bound": "sharpConstant * (Real.log (n : ℝ))^2",
+    "equality_scope": "For n≥3, there exists a generating natural cutoff y with y≤sharpBound n and (y=sharpBound n iff n=3). This is equality for the supplied witness; no least-cutoff function is defined.",
+    "strictness_scope": "For n>3, there exists a generating natural cutoff y<sharpBound n.",
+    "coefficient_scope": "Global.WeakUniversal c iff sharpConstant≤c, under the same two explicit premises.",
+    "GRH_proved": false
+  },
+  "analytic_contract": {
+    "modulus": "N : ℕ with [NeZero N]",
+    "character": "Primitive and nonprincipal Dirichlet character χ modulo N.",
+    "cutoff": "x : ℝ with 1 ≤ x",
+    "smoothing": "a : ℝ with 0 < a < 1/2",
+    "weight": "Real.rpow ((n : ℝ)/x) a * Real.log (x/n), cast to ℂ",
+    "finite_range": "Finset.range (Nat.floor x+1)",
+    "explicit_hypothesis": "Erdos985.DirichletLNonvanishingRightOfHalf",
+    "own_character_zeros": true,
+    "analytic_multiplicities_retained": true,
+    "gamma_k_zero_head_retained": true,
+    "normalized_unpaired_summability_conclusions": 2,
+    "new_unproved_convergence_premises": 0,
+    "formula": "Sχ(x,a) = -Σρ mρ*x^ρ/(ρ+a)^2 -Σk x^(-mk)/(a-mk)^2 -x^(-a)*(Hχ(-a)*log(x)+Hχ′(-a)), mk=2k+parityχ, Hχ=Lχ′/Lχ.",
+    "derivative_convention": "Complex derivative in s, evaluated at -a; not differentiation with respect to a.",
+    "scope_exclusions": [
+      "No principal/zeta comparison",
+      "No reflected quantitative conductor bound",
+      "No completed middle-cell exclusion",
+      "No extension to the full 0 < a < 1 range",
+      "No independent proof-byte replay"
+    ]
+  },
+  "middle": {
+    "structure": "FM06.W09.Global.MiddlePremises",
+    "field_contract": "∀ n : ℕ, Li≤Real.log(n:ℝ) → Real.log(n:ℝ)≤Ui → ¬FM06.Obstruction.generationFails n yi",
+    "open_count": 12,
+    "fields": [
+      {
+        "field": "cell1",
+        "lower_log_exact_decimal": "16.11809565095832",
+        "upper_log_exact_decimal": "17.095055336743457",
+        "natural_cutoff": 430,
+        "smoothing_exact_decimal": "0.46",
+        "status": "OPEN"
+      },
+      {
+        "field": "cell2",
+        "lower_log_exact_decimal": "17.095055336743457",
+        "upper_log_exact_decimal": "18.3639593609273",
+        "natural_cutoff": 484,
+        "smoothing_exact_decimal": "0.448",
+        "status": "OPEN"
+      },
+      {
+        "field": "cell3",
+        "lower_log_exact_decimal": "18.3639593609273",
+        "upper_log_exact_decimal": "19.70783787010705",
+        "natural_cutoff": 558,
+        "smoothing_exact_decimal": "0.432",
+        "status": "OPEN"
+      },
+      {
+        "field": "cell4",
+        "lower_log_exact_decimal": "19.70783787010705",
+        "upper_log_exact_decimal": "21.47053685576734",
+        "natural_cutoff": 643,
+        "smoothing_exact_decimal": "0.42000000000000004",
+        "status": "OPEN"
+      },
+      {
+        "field": "cell5",
+        "lower_log_exact_decimal": "21.47053685576734",
+        "upper_log_exact_decimal": "23.473546180345075",
+        "natural_cutoff": 763,
+        "smoothing_exact_decimal": "0.398",
+        "status": "OPEN"
+      },
+      {
+        "field": "cell6",
+        "lower_log_exact_decimal": "23.473546180345075",
+        "upper_log_exact_decimal": "26.021830899046545",
+        "natural_cutoff": 913,
+        "smoothing_exact_decimal": "0.34",
+        "status": "OPEN"
+      },
+      {
+        "field": "cell7",
+        "lower_log_exact_decimal": "26.021830899046545",
+        "upper_log_exact_decimal": "29.160643441257857",
+        "natural_cutoff": 1122,
+        "smoothing_exact_decimal": "0.36600000000000005",
+        "status": "OPEN"
+      },
+      {
+        "field": "cell8",
+        "lower_log_exact_decimal": "29.160643441257857",
+        "upper_log_exact_decimal": "32.98611183922858",
+        "natural_cutoff": 1409,
+        "smoothing_exact_decimal": "0.34400000000000003",
+        "status": "OPEN"
+      },
+      {
+        "field": "cell9",
+        "lower_log_exact_decimal": "32.98611183922858",
+        "upper_log_exact_decimal": "37.50999337381991",
+        "natural_cutoff": 1803,
+        "smoothing_exact_decimal": "0.326",
+        "status": "OPEN"
+      },
+      {
+        "field": "cell10",
+        "lower_log_exact_decimal": "37.50999337381991",
+        "upper_log_exact_decimal": "43.15858408894152",
+        "natural_cutoff": 2331,
+        "smoothing_exact_decimal": "0.31",
+        "status": "OPEN"
+      },
+      {
+        "field": "cell11",
+        "lower_log_exact_decimal": "43.15858408894152",
+        "upper_log_exact_decimal": "50.05375811833818",
+        "natural_cutoff": 3086,
+        "smoothing_exact_decimal": "0.29200000000000004",
+        "status": "OPEN"
+      },
+      {
+        "field": "cell12",
+        "lower_log_exact_decimal": "50.05375811833818",
+        "upper_log_exact_decimal": "58.04575811833818",
+        "natural_cutoff": 4151,
+        "smoothing_exact_decimal": "0.22",
+        "status": "OPEN"
+      }
+    ],
+    "decimal_policy": "Decimal strings are exact formal inputs; retain all digits. The real cell cutoff xi is a separate interface and must not be silently replaced by yi or yi+1.",
+    "twenty_seven_cell_preparation": "Separate N/K endpoint preparation; does not instantiate these twelve fields."
+  },
+  "independent_replay": {
+    "new_analytic": "NOT_RUN",
+    "new_global": "NOT_RUN",
+    "retained_previous_run": 48528340023,
+    "retained_previous_roots": [
+      "FM06.W09.TailAdapter.tailArithmetic",
+      "FM06.W09.SharpAssembly.noStrictAtThree"
+    ],
+    "retained_export_bytes": 161975723,
+    "million_domain": "INCOMPLETE",
+    "million_last_bounded_probe": {
+      "timeout_seconds": 300,
+      "elapsed_seconds": 300.028,
+      "exit_code": 124,
+      "checked_at_last_observation": 62752,
+      "parsed_declarations": 136041
+    },
+    "older_stock_checker_cancellation_cause": "UNDETERMINED"
+  },
+  "custody": {
+    "status": "PASS",
+    "custody_commit": "9ea37b9fc8cceb2be4db4ddf97a05df304a0a6fa",
+    "archives": 6,
+    "archive_bytes": 110243721,
+    "git_files_verified": 114,
+    "method": "Exact archive SHA256 and byte count locally; Git blob SHA1 and byte size readback for every archive, manifest and selected receipt; explicit missing-receipt records checked.",
+    "scope": "Artifact custody only; mathematical acceptance is separately audited.",
+    "custody_manifest_entries_verified": 113,
+    "workflow_run": 48652658126,
+    "workflow_url": "https://github.com/nousentllc/riemann-hypothesis/actions/runs/48652658126",
+    "commit_url": "https://github.com/nousentllc/riemann-hypothesis/commit/9ea37b9fc8cceb2be4db4ddf97a05df304a0a6fa",
+    "relative_manifest": "evidence/CUSTODY.json",
+    "relative_checksums": "evidence/CUSTODY-SHA256SUMS",
+    "archives_inventory": [
+      {
+        "label": "grh-instrumented-attempt1",
+        "source_run": 48644212377,
+        "source_head": "22ba74e38a93b66b360badf50c82c42b07d55faa",
+        "artifact_id": 16454296966,
+        "zip_bytes": 53082757,
+        "zip_sha256": "22268614f42ba1616126d4a658f608de0312e632c9243182be76d9b46bca2de8"
+      },
+      {
+        "label": "grh-instrumented-accepted",
+        "source_run": 48646161154,
+        "source_head": "56fb030e970f21fd4ba0858411f5734726104d45",
+        "artifact_id": 16457717195,
+        "zip_bytes": 53545524,
+        "zip_sha256": "b8fb0bb2221b7c44f618266d72df085d151228edb2c81e49e5bb004b1d56da38"
+      },
+      {
+        "label": "negative-family-attempt1",
+        "source_run": 48644212694,
+        "source_head": "22ba74e38a93b66b360badf50c82c42b07d55faa",
+        "artifact_id": 16455996667,
+        "zip_bytes": 385320,
+        "zip_sha256": "a931c56afb3e7066640d21e7d3868701f7757624bd7cefcd810ccd6a4ebe06b5"
+      },
+      {
+        "label": "negative-family-attempt2",
+        "source_run": 48646161151,
+        "source_head": "56fb030e970f21fd4ba0858411f5734726104d45",
+        "artifact_id": 16456377300,
+        "zip_bytes": 386634,
+        "zip_sha256": "bec3502872ef14a57b1e4338b2a28d4fff4f884ff74598cedc18269bc015d030"
+      },
+      {
+        "label": "negative-family-core-accepted",
+        "source_run": 48649456569,
+        "source_head": "2b513144fd62eaa8014e0e525b971b55922c0caa",
+        "artifact_id": 16457242760,
+        "zip_bytes": 788207,
+        "zip_sha256": "dfeff326ec4d08f834ff580a30a8b8846afaa081e999d90880c8f09fa0548df6"
+      },
+      {
+        "label": "negative-formula-expanded-accepted",
+        "source_run": 48651132405,
+        "source_head": "a3ace2f50ba430066ed5b2bd4b496c9091eb10ea",
+        "artifact_id": 16459151346,
+        "zip_bytes": 2055279,
+        "zip_sha256": "62daecb8105226baa086aecb99e4210492f68537104622266b605f09dd1a2c9c"
+      }
+    ]
+  },
+  "retained_failures": [
+    {
+      "run": 48535167521,
+      "status": "NO_ACCEPTANCE",
+      "scope": "Prior runner lost communication; no final compiler/verdict artifact. Underlying cause remains undetermined."
+    },
+    {
+      "run": 48644212377,
+      "status": "REJECTED_CONTROL",
+      "scope": "Hard-OOM fixture was throttled below its hard cap and reached its timeout. Fixture repaired; production thresholds unchanged."
+    },
+    {
+      "run": 48644212694,
+      "status": "NO_ACCEPTANCE",
+      "scope": "Five partial-application unfolding mismatches in identity; earlier modules compiled."
+    },
+    {
+      "run": 48646161151,
+      "status": "NO_ACCEPTANCE",
+      "scope": "The same mismatches remained after dsimp; later explicit function equalities and local alias rewrites repaired proof bodies."
+    }
+  ],
+  "next_mathematical_gates": [
+    {
+      "id": "M1",
+      "goal": "Instantiate the accepted primitive obstruction witness from generation failure, discharge conductor/character side conditions, and connect the exact real cutoff convention."
+    },
+    {
+      "id": "M2",
+      "goal": "Prove the principal/zeta comparison and explicit reflected negative-derivative, powered-zero, and powered-gamma bounds with the same smoothing; retain both parity heads."
+    },
+    {
+      "id": "M3",
+      "goal": "Prove the eligible-prime prime-power defect and phase/order bounds; combine the accepted conductor log budget with its justified nonnegative analytic coefficient and exact prime optimization."
+    },
+    {
+      "id": "M4",
+      "goal": "Prove each uniform closed-interval contradiction at its exact inputs and construct all twelve MiddlePremises fields from the precise GRH proposition."
+    },
+    {
+      "id": "M5",
+      "goal": "Recompose the four global roots with that actual MiddlePremises proof, leaving only the exact external GRH premise, then audit their exact types and bytes."
+    }
+  ],
+  "next_replay_gates": [
+    {
+      "id": "R1",
+      "goal": "Export actual accepted analytic proof values; run stock Lean and source-built verified con-ron on identical serialized bytes; retain terminal verdicts and exact root inventory."
+    },
+    {
+      "id": "R2",
+      "goal": "Export/replay the actual global proof closure separately with a measured resource budget; do not infer coverage from input or analytic replays."
+    },
+    {
+      "id": "R3",
+      "goal": "Complete the separate million-domain replay under an explicit measured budget, retaining earlier incomplete evidence without relabeling it."
+    }
+  ],
+  "continuity": {
+    "previous_ledger": "PRE-EXPLICIT-FORMULA-LEDGER.md",
+    "previous_report": "../W09-Continuation-2026-12-10/README.md",
+    "original_W09_v021": "TeX/PDF already retained; no manuscript/deposit promotion in this study.",
+    "other_obligations": "Earlier W14F record coverage, W08/W10 reproduction, prior-art, specialist-review, and provider-adequacy obligations retain their historical scopes."
+  }
+}

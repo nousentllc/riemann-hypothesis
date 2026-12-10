@@ -2,6 +2,8 @@
 
 **Current status:** [FM-06 authoritative research ledger](RESEARCH-LEDGER.md) supersedes all dated status summaries below. Historical counts and claims are retained for provenance. Consult the ledger for accepted results, open obligations, and next execution gates.
 
+**Latest formal continuation:** the actual finite/tail/precise-GRH global composition and the 32-root real-cutoff negative-shift explicit-formula chain are K accepted. The twelve middle exclusions and new independent replay remain open. [Technical report, editable TeX, and exact receipts](reports/technical/W09-Explicit-Formula-2026-12-10/README.md) · [Restart checkpoint](reports/technical/W09-Explicit-Formula-2026-12-10/CHECKPOINT.md).
+
 
 *FM-06 | Nous Enterprises research*
 

@@ -1,0 +1,1220 @@
+{
+  "schema": "w09_statement_review_v1",
+  "review_date": "2026-12-10",
+  "reviewer": "/root/negative_family",
+  "status": "NO_MATHEMATICAL_CONTRACT_MISMATCH_FOUND",
+  "scope": {
+    "core_modules": 5,
+    "core_named_roots": 11,
+    "follow_on_modules": 7,
+    "follow_on_named_roots": 21,
+    "total_modules": 12,
+    "total_named_roots": 32,
+    "total_definitions": 6
+  },
+  "authorization_boundary": "Read-only review of sibling sources. No Lean compile or remote mutation performed for this review.",
+  "core_acceptance": {
+    "status": "PASS",
+    "run_id": 48649456569,
+    "source_commit": "2b513144fd62eaa8014e0e525b971b55922c0caa",
+    "artifact_directory": "evidence/analytic/accepted-48649456569/artifact",
+    "evidence_hashes": {
+      "W09ContinuationAudit.log": "136a9aa6afe934a0a839aa8cea42f0fcd74c4c7fcd8bba54d01624a6ae4a4218",
+      "verdict.json": "bd08a1e8b2a683bdf8325eea182056677c634179b6b25a65e7f4d6a62310aab6",
+      "protocol.json": "867e6d9a1c92af1e93629018f26b47d032b9ea3a7a7194528f1feb3343c948bc",
+      "SHA256SUMS": "f9dabbc42cd154127d24960db994a0fb0633a25b99ac42bdbb69649e75943d9e"
+    },
+    "axiom_allowlist": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "independent_replay": "NOT_RUN"
+  },
+  "combined_acceptance": {
+    "status": "PASS",
+    "run_id": 48651132405,
+    "source_commit": "a3ace2f50ba430066ed5b2bd4b496c9091eb10ea",
+    "artifact_directory": "evidence/analytic/accepted-48651132405/artifact",
+    "manifest_entries_rechecked": 80,
+    "evidence_hashes": {
+      "W09ContinuationAudit.log": "06ed835c9a9382bad2bfd849cf2e4d692b3d9bdcd1d217b1f803a040f6c2aeb2",
+      "verdict.json": "c8fdc57cfd6b50d83fc6b98cfd9e3c481dc0f966e29ef94779d4ad71521e45e5",
+      "protocol.json": "61cba8f6eb1952d1ca7744a030331fc34f2fa7c0a1eff0588846e58bc3fb2e92",
+      "SHA256SUMS": "9f7163372aed3e4233264d9aad79e086ce6652c484a5131f27d89831097d2090",
+      "environment-identity.json": "4e95e6a016e79d5ee9e9b4d8a88d9848db00f0f8be03a89859dee98d2d526261",
+      "lean-version.log": "eb22144228dd41cd51a0c84af4f976cd0cef473102dcf99b60be756b11f2b95a"
+    },
+    "axiom_allowlist": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "independent_replay": "NOT_RUN"
+  },
+  "follow_on_named_root_acceptance": "PASS",
+  "environment_pins": {
+    "lean_version": "4.35.0",
+    "compiler_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "exact_final_hypotheses": [
+    "N : Nat",
+    "[NeZero N]",
+    "hGRH : Erdos985.DirichletLNonvanishingRightOfHalf",
+    "chi : DirichletCharacter Complex N",
+    "chi.IsPrimitive",
+    "chi != 1",
+    "x : Real",
+    "1 <= x",
+    "a : Real",
+    "0 < a",
+    "a < 1/2"
+  ],
+  "exact_external_grh_definition": "forall (N : Nat) [NeZero N] (chi : DirichletCharacter Complex N) (s : Complex), 1/2 < s.re -> (chi != 1 or s != 1) -> DirichletCharacter.LFunction chi s != 0",
+  "formulas": {
+    "notation": {
+      "zero_index": "rho : {rho : Complex // completedLFunction chi rho = 0}",
+      "multiplicity": "analyticOrderNatAt (completedLFunction chi) rho",
+      "parity": "kappa = parity chi in {0,1}",
+      "gamma_location": "m_k = 2*k + kappa",
+      "logarithmic_derivative": "H_chi(s) = deriv(LFunction chi)(s) / LFunction chi(s)",
+      "logarithmic_derivative_prime": "complex derivative with respect to s of H_chi, evaluated at -a",
+      "weighted_sum": "S_chi(x,a) = sum_{n in range(floor(x)+1)} Lambda(n)*chi(n)*(n/x)^a*log(x/n)",
+      "paired_residue": "R_x(w) = x^w/w^2 - log(x)/w - 1/w^2 - log(x)/(2-w)"
+    },
+    "normalized_paired": "S_chi(x,a) = x^(-a) * (-sum_rho m_rho*R_x(rho+a) - sum_{k>=0} R_x(a-m_k) - H_chi(2-a)*log(x))",
+    "normalized_unpaired": "S_chi(x,a) = -sum_rho m_rho*x^rho/(rho+a)^2 - sum_{k>=0} x^(-m_k)/(a-m_k)^2 - x^(-a)*(H_chi(-a)*log(x)+H_chi_prime(-a))",
+    "full_gamma_difference_series": "HasSum (k |-> 1/(2+m_k)-1/(-a+m_k)) (gammaLogDeriv chi (-a)-gammaLogDeriv chi 2)",
+    "full_negative_derivative": "H_chi_prime(-a) = -sum_rho m_rho/(-a-rho)^2 - sum_{k>=0} 1/(-a+m_k)^2"
+  },
+  "checks": [
+    {
+      "id": "explicit_grh",
+      "finding": "PASS",
+      "detail": "Every character zero-family, paired identity, own-character D derivative, derivative assembly and unpaired identity retains the exact external Erdos985.DirichletLNonvanishingRightOfHalf hypothesis. Gamma-only and negative-strip factorization theorems require no GRH. No assertion supplies a proof of GRH.",
+      "roots": [
+        "FM06.W09.NegativeShift.zeroFamily",
+        "FM06.W09.NegativeShift.normalizedPairedNegativeShiftIdentity",
+        "FM06.W09.NegativeShift.normalizedUnpairedNegativeShiftIdentity"
+      ]
+    },
+    {
+      "id": "no_extra_final_convergence_premise",
+      "finding": "PASS",
+      "detail": "Generic real Perron requires weighted absolute coefficient summability. shifted_identity_negative discharges it using LSeriesSummable_twist_vonMangoldt at real part 2-a>1. The final paired and unpaired character statements have no extra Summable, Integrable, nonvanishing, countability or critical-line hypothesis."
+    },
+    {
+      "id": "same_character_and_multiplicity",
+      "finding": "PASS",
+      "detail": "All zero families use the subtype of zeros of completedLFunction chi and analyticOrderNatAt of that same function. No inverse-character reindexing, simple-zero assumption or finite zero truncation appears. The direct negative-strip D derivative preserves this exact zero index."
+    },
+    {
+      "id": "gamma_head_and_nonpoles",
+      "finding": "PASS",
+      "detail": "All gamma families are indexed by every k in Nat, including k=0. Shifted-tail summability and HasSum proofs explicitly restore the finite head. The powered gamma head is 1/a^2 for even parity and x^(-1)/(1-a)^2 for odd parity. Negative-strip gamma nonpole and L-function nonvanishing are proved from the strip and primitive nonprincipal assumptions."
+    },
+    {
+      "id": "normalization_and_signs",
+      "finding": "PASS",
+      "detail": "The real finite weight is (n/x)^a*log(x/n). Normalization absorbs x^(-a) into the two powered residue families. The remaining term is -x^(-a)*(H_chi(-a)*log(x)+H_chi_prime(-a)), with H_chi_prime the complex derivative in s. Both zero and gamma powered sums carry negative signs."
+    },
+    {
+      "id": "real_cutoff",
+      "finding": "PASS_WITH_DOCUMENTED_EQUIVALENCE",
+      "detail": "The Lean finite sum uses range(floor(x)+1) for real x>=1. Its n=0 term vanishes, and when x is an integer the n=x term has log(1)=0. This represents the same logarithmic sum as 1<=n<x without rounding x or adding a half-weight term. An explicit downstream adapter to a differently encoded strict-cutoff sum is not among the 32 roots."
+    },
+    {
+      "id": "paired_summability_packaging",
+      "finding": "PACKAGING_CAVEAT_ONLY",
+      "detail": "normalizedPairedNegativeShiftIdentity returns the equality alone. pairedNegativeShiftIdentity separately returns summability of both exact residue families under the same hypotheses. The final normalized unpaired statement includes both powered-family summabilities in its conclusion."
+    },
+    {
+      "id": "domain",
+      "finding": "PASS_FOR_CONTROLLING_INPUTS",
+      "detail": "Final character formulas require 0<a<1/2, not the whole paper-level 0<a<1 range. All twelve controlling input strings lie strictly inside this interval. x>=1 includes the intended x>1 range and the harmless endpoint x=1. No claim about principal or imprimitive characters is included."
+    },
+    {
+      "id": "middle_interface",
+      "finding": "OPEN_AS_INTENDED",
+      "detail": "No root constructs MiddlePremises or any of its twelve cells. Reflection, principal/zeta comparison, explicit numerical error bounds, prime-power obstruction defect, conductor-saving substitution and uniform closed-cell contradictions remain outside this packet."
+    }
+  ],
+  "limitations": [
+    "This is a source-statement and mathematical-contract review, not an independent kernel replay.",
+    "All twelve modules and 32 named roots match the terminal accepted hosted artifact for run 48651132405. Source review and named-root acceptance remain distinct from independent replay, which is NOT_RUN.",
+    "The reviewer authored W09NegativeShiftFamilies and the two gamma follow-on modules. Review of those files is self-review; the remaining sibling-written modules received peer review. This report must not be described as fully independent authorship review.",
+    "The source-contract hash is a lexical fingerprint of imports, ambient commands, declaration headers and definition bodies after comment removal and whitespace normalization. It is not an elaborated Lean type hash. Actual elaborated readbacks for all 32 roots are stored separately.",
+    "Proof-only edits after this snapshot require refreshing the source hash and compilation/audit evidence. Unchanged contract hashes alone do not accept new proof bytes.",
+    "The exact explicit GRH premise is retained and undischarged.",
+    "The range 0<a<1/2 covers the twelve controlling smoothing inputs but does not formalize the full 0<a<1 range.",
+    "Existential domination constants and Summable conclusions are not computable cell-specific error constants.",
+    "The normalized unpaired identity is unreflected. Bounds at 1+a and the conductor logarithm have not been derived in this packet.",
+    "Principal/zeta smoothing, obstruction prime-power defect, exact conductor-saving substitution, all twelve MiddlePremises fields, and final global equality/strictness are not established here.",
+    "No claim is made for the separate 27-cell study, million-domain independent replay, finite assembly, LLSOutside provider or TailArithmetic interface by these analytic sources."
+  ],
+  "reference_files": [
+    {
+      "path": "accepted/analytic/sources/Erdos985/Statement.lean",
+      "sha256": "7c3fcb8d9e1f042f153313fc16ceb6a9fdfb312ef43a38bc930b7e06aba1b311"
+    },
+    {
+      "path": "accepted/analytic/sources/Erdos985/Analytic/ExplicitFormula/Basic.lean",
+      "sha256": "39b9fa8d4b29dd11923f1b45e8c402019af9f0045e224908c23a149a4e93a02b"
+    },
+    {
+      "path": "accepted/analytic/sources/Erdos985/Analytic/ExplicitFormula/StepA.lean",
+      "sha256": "cd63e8597302a3d5296e4928e43c28ed625e726e2be845e492937ec6cddf6c86"
+    },
+    {
+      "path": "accepted/analytic/sources/LLS/L1/ShiftAux/Identity.lean",
+      "sha256": "e4c5bbba63e6a47977c1b04c529bdc86b820c4bdfd11b494ad79ffba117489df"
+    },
+    {
+      "path": "accepted/analytic/sources/LLS/L1/ShiftAux/Deriv.lean",
+      "sha256": "12bd2e79dff70139afddbb0a66929829c8a405917f079749926c0505c41a424f"
+    },
+    {
+      "path": "accepted/analytic/sources/W09GlobalEnvelope.lean",
+      "sha256": "8d7c0d7bffe160825aab40cae2a708c0230f64ca5534dc4de67983b0c48aed4b"
+    },
+    {
+      "path": "analytic-family/MIDDLE-INTERFACE-REVIEW.md",
+      "sha256": "dccf6442c8d71a2f3e5658f88047b16e264b8331fe453f205057aa62e9bcec40"
+    }
+  ],
+  "module_sources": [
+    {
+      "group": "core",
+      "module": "W09NegativeShiftEstimates",
+      "path": "analytic-gate/W09NegativeShiftEstimates.lean",
+      "bytes": 4029,
+      "source_sha256": "f1585ea067bacf3842fc1c0d2d3e257ddb838463592cc9d754b2b72e3f779d29",
+      "imports": [
+        "LLS.Analytic.Log.Identity"
+      ],
+      "ambient_commands": [
+        "namespace FM06.W09.NegativeShift",
+        "open Complex MeasureTheory"
+      ],
+      "declarations": [
+        {
+          "name": "FM06.W09.NegativeShift.zeroGeometry",
+          "kind": "theorem",
+          "source_header": "theorem zeroGeometry {a : ℝ} (ha0 : 0 < a) (haHalf : a < 1 / 2)\n    {ρ : ℂ} (hρ : ρ.re = 1 / 2) :\n    1 < 2 - a ∧\n    (ρ + (a : ℂ)).re < 1 ∧\n    ρ + (a : ℂ) ≠ 0 ∧\n    ‖ρ‖ ≤ ‖ρ + (a : ℂ)‖"
+        },
+        {
+          "name": "FM06.W09.NegativeShift.gammaGeometry",
+          "kind": "theorem",
+          "source_header": "theorem gammaGeometry {a : ℝ} (ha0 : 0 < a) (haHalf : a < 1 / 2)\n    (κ : ℕ) (hκ : κ = 0 ∨ κ = 1) (k : ℕ) :\n    ((a : ℂ) - ((2 * k + κ : ℕ) : ℂ)).re < 1 ∧\n    (a : ℂ) - ((2 * k + κ : ℕ) : ℂ) ≠ 0 ∧\n    (1 ≤ k → (k : ℝ) ≤ ‖(a : ℂ) - ((2 * k + κ : ℕ) : ℂ)‖)"
+        },
+        {
+          "name": "FM06.W09.NegativeShift.pairDomination",
+          "kind": "theorem",
+          "source_header": "theorem pairDomination :\n    ∃ C : ℝ, 0 ≤ C ∧\n      (∀ x : ℝ, 0 < x → ∀ a : ℝ, 0 < a → a < 1 / 2 →\n        ∀ ρ : ℂ, ρ.re = 1 / 2 →\n          (∫ t : ℝ, ‖LLS.LogAux.lpair x (ρ + (a : ℂ)) t‖) ≤\n            C * x ^ (2 : ℝ) / ‖ρ + (a : ℂ)‖ ^ (1 + 1 / 2 : ℝ)) ∧\n      (∀ x : ℝ, 0 < x → ∀ a : ℝ, 0 < a → a < 1 / 2 →\n        ∀ κ : ℕ, (κ = 0 ∨ κ = 1) → ∀ k : ℕ,\n          (∫ t : ℝ, ‖LLS.LogAux.lpair x\n            ((a : ℂ) - ((2 * k + κ : ℕ) : ℂ)) t‖) ≤\n            C * x ^ (2 : ℝ) /\n              ‖(a : ℂ) - ((2 * k + κ : ℕ) : ℂ)‖ ^ (1 + 1 / 2 : ℝ))"
+        }
+      ],
+      "contract_sha256": "dcf9341a41ebb618b3c7fcf4768f1ec488f96b07acbb82888b34cce7d6100104",
+      "roots": [
+        "FM06.W09.NegativeShift.zeroGeometry",
+        "FM06.W09.NegativeShift.gammaGeometry",
+        "FM06.W09.NegativeShift.pairDomination"
+      ],
+      "elaborated_readbacks": {
+        "FM06.W09.NegativeShift.zeroGeometry": "FM06.W09.NegativeShift.zeroGeometry {a : ℝ} (ha0 : 0 < a) (haHalf : a < 1 / 2) {ρ : ℂ} (hρ : ρ.re = 1 / 2) :\n  1 < 2 - a ∧ (ρ + ↑a).re < 1 ∧ ρ + ↑a ≠ 0 ∧ ‖ρ‖ ≤ ‖ρ + ↑a‖",
+        "FM06.W09.NegativeShift.gammaGeometry": "FM06.W09.NegativeShift.gammaGeometry {a : ℝ} (ha0 : 0 < a) (haHalf : a < 1 / 2) (κ : ℕ) (hκ : κ = 0 ∨ κ = 1) (k : ℕ) :\n  (↑a - ↑(2 * k + κ)).re < 1 ∧ ↑a - ↑(2 * k + κ) ≠ 0 ∧ (1 ≤ k → ↑k ≤ ‖↑a - ↑(2 * k + κ)‖)",
+        "FM06.W09.NegativeShift.pairDomination": "FM06.W09.NegativeShift.pairDomination :\n  ∃ C,\n    0 ≤ C ∧\n      (∀ (x : ℝ),\n          0 < x →\n            ∀ (a : ℝ),\n              0 < a →\n                a < 1 / 2 →\n                  ∀ (ρ : ℂ),\n                    ρ.re = 1 / 2 → ∫ (t : ℝ), ‖LLS.LogAux.lpair x (ρ + ↑a) t‖ ≤ C * x ^ 2 / ‖ρ + ↑a‖ ^ (1 + 1 / 2)) ∧\n        ∀ (x : ℝ),\n          0 < x →\n            ∀ (a : ℝ),\n              0 < a →\n                a < 1 / 2 →\n                  ∀ (κ : ℕ),\n                    κ = 0 ∨ κ = 1 →\n                      ∀ (k : ℕ),\n                        ∫ (t : ℝ), ‖LLS.LogAux.lpair x (↑a - ↑(2 * k + κ)) t‖ ≤\n                          C * x ^ 2 / ‖↑a - ↑(2 * k + κ)‖ ^ (1 + 1 / 2)"
+      },
+      "earlier_core_hosted_evidence": {
+        "run_id": 48649456569,
+        "status": "PASS",
+        "root_axioms": {
+          "FM06.W09.NegativeShift.zeroGeometry": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FM06.W09.NegativeShift.gammaGeometry": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FM06.W09.NegativeShift.pairDomination": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "hosted_evidence": {
+        "run_id": 48651132405,
+        "status": "PASS",
+        "root_axioms": {
+          "FM06.W09.NegativeShift.zeroGeometry": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FM06.W09.NegativeShift.gammaGeometry": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FM06.W09.NegativeShift.pairDomination": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "olean_sha256": "5816cf5ff9860370b8555eb166ac49e6649b98665ab6336ef434f74e0d96899a",
+        "olean_bytes": 304720
+      },
+      "source_guard_scan": "PASS",
+      "matching_local_success_receipts": [
+        {
+          "path": "local-attempts/20261210T210558-W09NegativeShiftEstimates-2/receipt.json",
+          "sha256": "d615bd87ba19e5f1e48b20a80b333df99da4de776de324ef6d62583d92430d16",
+          "exit_code": 0,
+          "object_sha256": "5816cf5ff9860370b8555eb166ac49e6649b98665ab6336ef434f74e0d96899a",
+          "object_bytes": 304720,
+          "scope": "local development compilation; named-root audit required separately"
+        }
+      ],
+      "hosted_named_root_status": "PASS"
+    },
+    {
+      "group": "core",
+      "module": "W09RealPerron",
+      "path": "analytic-gate/W09RealPerron.lean",
+      "bytes": 5240,
+      "source_sha256": "ac3df49546e12abf9932c6399a0700c017dcf0b9aa2e93ee1ba5f76ac3e4fc62",
+      "imports": [
+        "LLS.Analytic.Log.Perron",
+        "Mathlib.Algebra.Order.Floor.Semiring"
+      ],
+      "ambient_commands": [
+        "namespace FM06.W09.RealPerron",
+        "open Complex MeasureTheory Set Filter Topology LLS.LogAux",
+        "open scoped Classical"
+      ],
+      "declarations": [
+        {
+          "name": "FM06.W09.RealPerron.term_mul_lkern_real",
+          "kind": "lemma",
+          "source_header": "lemma term_mul_lkern_real (a : ℕ → ℂ) (t x : ℝ) (hx : 0 ≤ x) (n : ℕ) :\n    LSeries.term a ((2 : ℂ) + t * I) n * lkern x t\n      = if n = 0 then 0 else a n * lkern (x / n) t"
+        },
+        {
+          "name": "FM06.W09.RealPerron.perron_log_weighted_real_of_bracket",
+          "kind": "theorem",
+          "source_header": "theorem perron_log_weighted_real_of_bracket (a : ℕ → ℂ) (ha : Summable fun n : ℕ => ‖a n‖ / (n : ℝ) ^ (2 : ℝ))\n    (x : ℝ) (hx : 0 < x) (N : ℕ) (hNx : (N : ℝ) ≤ x) (hxN : x < (N : ℝ) + 1) :\n    ∑ n ∈ Finset.range (N + 1), a n * (Real.log (x / n) : ℂ)\n      = (1 / (2 * Real.pi)) * ∫ t : ℝ, LSeries a ((2 : ℂ) + t * I) * lkern x t"
+        },
+        {
+          "name": "FM06.W09.RealPerron.perron_log_weighted_real",
+          "kind": "theorem",
+          "source_header": "theorem perron_log_weighted_real (a : ℕ → ℂ)\n    (ha : Summable fun n : ℕ => ‖a n‖ / (n : ℝ) ^ (2 : ℝ))\n    (x : ℝ) (hx : 0 < x) :\n    ∑ n ∈ Finset.range (Nat.floor x + 1), a n * (Real.log (x / n) : ℂ)\n      = (1 / (2 * Real.pi)) * ∫ t : ℝ,\n          LSeries a ((2 : ℂ) + t * I) * lkern x t"
+        }
+      ],
+      "contract_sha256": "848cc53dc04e956424bb69a57946df0bb56ddaf3f0f8e0f9bece40584036483d",
+      "roots": [
+        "FM06.W09.RealPerron.term_mul_lkern_real",
+        "FM06.W09.RealPerron.perron_log_weighted_real_of_bracket",
+        "FM06.W09.RealPerron.perron_log_weighted_real"
+      ],
+      "elaborated_readbacks": {
+        "FM06.W09.RealPerron.term_mul_lkern_real": "FM06.W09.RealPerron.term_mul_lkern_real (a : ℕ → ℂ) (t x : ℝ) (hx : 0 ≤ x) (n : ℕ) :\n  LSeries.term a (2 + ↑t * Complex.I) n * LLS.LogAux.lkern x t = if n = 0 then 0 else a n * LLS.LogAux.lkern (x / ↑n) t",
+        "FM06.W09.RealPerron.perron_log_weighted_real_of_bracket": "FM06.W09.RealPerron.perron_log_weighted_real_of_bracket (a : ℕ → ℂ) (ha : Summable fun n => ‖a n‖ / ↑n ^ 2) (x : ℝ)\n  (hx : 0 < x) (N : ℕ) (hNx : ↑N ≤ x) (hxN : x < ↑N + 1) :\n  ∑ n ∈ Finset.range (N + 1), a n * ↑(Real.log (x / ↑n)) =\n    1 / (2 * ↑Real.pi) * ∫ (t : ℝ), LSeries a (2 + ↑t * Complex.I) * LLS.LogAux.lkern x t",
+        "FM06.W09.RealPerron.perron_log_weighted_real": "FM06.W09.RealPerron.perron_log_weighted_real (a : ℕ → ℂ) (ha : Summable fun n => ‖a n‖ / ↑n ^ 2) (x : ℝ) (hx : 0 < x) :\n  ∑ n ∈ Finset.range (⌊x⌋₊ + 1), a n * ↑(Real.log (x / ↑n)) =\n    1 / (2 * ↑Real.pi) * ∫ (t : ℝ), LSeries a (2 + ↑t * Complex.I) * LLS.LogAux.lkern x t"
+      },
+      "earlier_core_hosted_evidence": {
+        "run_id": 48649456569,
+        "status": "PASS",
+        "root_axioms": {
+          "FM06.W09.RealPerron.term_mul_lkern_real": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FM06.W09.RealPerron.perron_log_weighted_real_of_bracket": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FM06.W09.RealPerron.perron_log_weighted_real": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "hosted_evidence": {
+        "run_id": 48651132405,
+        "status": "PASS",
+        "root_axioms": {
+          "FM06.W09.RealPerron.term_mul_lkern_real": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FM06.W09.RealPerron.perron_log_weighted_real_of_bracket": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FM06.W09.RealPerron.perron_log_weighted_real": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "olean_sha256": "3ec16cebdf3f23f3979769411d844381ac3d6006dc4fcd2d383764ebd124ec2f",
+        "olean_bytes": 328928
+      },
+      "source_guard_scan": "PASS",
+      "matching_local_success_receipts": [
+        {
+          "path": "local-attempts/20261210T210704-W09RealPerron-2/receipt.json",
+          "sha256": "ebcdcdb7cbea2a324e6193717b3a1172d63cc0d4d1cfe75a0da17ccda00e646c",
+          "exit_code": 0,
+          "object_sha256": "3ec16cebdf3f23f3979769411d844381ac3d6006dc4fcd2d383764ebd124ec2f",
+          "object_bytes": 328928,
+          "scope": "local development compilation; named-root audit required separately"
+        }
+      ],
+      "hosted_named_root_status": "PASS"
+    },
+    {
+      "group": "core",
+      "module": "W09NegativeShiftFamilies",
+      "path": "analytic-gate/W09NegativeShiftFamilies.lean",
+      "bytes": 8558,
+      "source_sha256": "de40655380ffc8121d48115434d0c086d1e4ccb999c0a4d4ebb6b3fca01baee4",
+      "imports": [
+        "W09NegativeShiftEstimates",
+        "LLS.L1.ShiftAux.Identity"
+      ],
+      "ambient_commands": [
+        "namespace FM06.W09.NegativeShift",
+        "open Complex ArithmeticFunction MeasureTheory Erdos985 Erdos985.Analytic\n  Erdos985.Analytic.PerronAux Erdos985.Analytic.IdentityAux Erdos985.Analytic.BoundsAux\n  LLS.LogAux LLS.ShiftLogAux",
+        "open scoped Classical",
+        "variable {N : ℕ} [NeZero N]"
+      ],
+      "declarations": [
+        {
+          "name": "FM06.W09.NegativeShift.zeroPairFamily",
+          "kind": "def",
+          "source_header": "noncomputable def zeroPairFamily (χ : DirichletCharacter ℂ N) (x a : ℝ)\n    (ρ : {ρ : ℂ // DirichletCharacter.completedLFunction χ ρ = 0}) (t : ℝ) : ℂ",
+          "definition_body": "(analyticOrderNatAt (DirichletCharacter.completedLFunction χ) ρ : ℂ) *\n    lpair x ((ρ : ℂ) + (a : ℂ)) t"
+        },
+        {
+          "name": "FM06.W09.NegativeShift.zeroResidueFamily",
+          "kind": "def",
+          "source_header": "noncomputable def zeroResidueFamily (χ : DirichletCharacter ℂ N) (x a : ℝ)\n    (ρ : {ρ : ℂ // DirichletCharacter.completedLFunction χ ρ = 0}) : ℂ",
+          "definition_body": "(analyticOrderNatAt (DirichletCharacter.completedLFunction χ) ρ : ℂ) *\n    Rw x ((ρ : ℂ) + (a : ℂ))"
+        },
+        {
+          "name": "FM06.W09.NegativeShift.gammaPairFamily",
+          "kind": "def",
+          "source_header": "noncomputable def gammaPairFamily (x a : ℝ) (κ k : ℕ) (t : ℝ) : ℂ",
+          "definition_body": "lpair x ((a : ℂ) - ((2 * k + κ : ℕ) : ℂ)) t"
+        },
+        {
+          "name": "FM06.W09.NegativeShift.gammaResidueFamily",
+          "kind": "def",
+          "source_header": "noncomputable def gammaResidueFamily (x a : ℝ) (κ k : ℕ) : ℂ",
+          "definition_body": "Rw x ((a : ℂ) - ((2 * k + κ : ℕ) : ℂ))"
+        },
+        {
+          "name": "FM06.W09.NegativeShift.zeroFamily",
+          "kind": "theorem",
+          "source_header": "theorem zeroFamily (hGRH : DirichletLNonvanishingRightOfHalf)\n    {χ : DirichletCharacter ℂ N} (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)\n    (x : ℝ) (hx : 1 ≤ x) (a : ℝ) (ha0 : 0 < a) (haHalf : a < 1 / 2) :\n    (∀ ρ, Integrable (zeroPairFamily χ x a ρ)) ∧\n    Summable (fun ρ => ∫ t : ℝ, ‖zeroPairFamily χ x a ρ t‖) ∧\n    Summable (zeroResidueFamily χ x a) ∧\n    (1 / (2 * Real.pi) : ℂ) * (∫ t : ℝ, ∑' ρ, zeroPairFamily χ x a ρ t) =\n      ∑' ρ, zeroResidueFamily χ x a ρ"
+        },
+        {
+          "name": "FM06.W09.NegativeShift.gammaFamily",
+          "kind": "theorem",
+          "source_header": "theorem gammaFamily (x : ℝ) (hx : 1 ≤ x) (a : ℝ) (ha0 : 0 < a)\n    (haHalf : a < 1 / 2) (κ : ℕ) (hκ : κ = 0 ∨ κ = 1) :\n    (∀ k, Integrable (gammaPairFamily x a κ k)) ∧\n    Summable (fun k => ∫ t : ℝ, ‖gammaPairFamily x a κ k t‖) ∧\n    Summable (gammaResidueFamily x a κ) ∧\n    (1 / (2 * Real.pi) : ℂ) * (∫ t : ℝ, ∑' k, gammaPairFamily x a κ k t) =\n      ∑' k, gammaResidueFamily x a κ k"
+        }
+      ],
+      "contract_sha256": "d8490cc339aeb54e546c8a18478f95a7d30f430a8c2c4c232a70024751f563ec",
+      "roots": [
+        "FM06.W09.NegativeShift.zeroFamily",
+        "FM06.W09.NegativeShift.gammaFamily"
+      ],
+      "elaborated_readbacks": {
+        "FM06.W09.NegativeShift.zeroFamily": "FM06.W09.NegativeShift.zeroFamily {N : ℕ} [NeZero N] (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf)\n  {χ : DirichletCharacter ℂ N} (hprim : χ.IsPrimitive) (hχ : χ ≠ 1) (x : ℝ) (hx : 1 ≤ x) (a : ℝ) (ha0 : 0 < a)\n  (haHalf : a < 1 / 2) :\n  (∀ (ρ : { ρ // DirichletCharacter.completedLFunction χ ρ = 0 }),\n      MeasureTheory.Integrable (FM06.W09.NegativeShift.zeroPairFamily χ x a ρ) MeasureTheory.volume) ∧\n    (Summable fun ρ => ∫ (t : ℝ), ‖FM06.W09.NegativeShift.zeroPairFamily χ x a ρ t‖) ∧\n      Summable (FM06.W09.NegativeShift.zeroResidueFamily χ x a) ∧\n        1 / (2 * ↑Real.pi) *\n            ∫ (t : ℝ),\n              ∑' (ρ : { ρ // DirichletCharacter.completedLFunction χ ρ = 0 }),\n                FM06.W09.NegativeShift.zeroPairFamily χ x a ρ t =\n          ∑' (ρ : { ρ // DirichletCharacter.completedLFunction χ ρ = 0 }),\n            FM06.W09.NegativeShift.zeroResidueFamily χ x a ρ",
+        "FM06.W09.NegativeShift.gammaFamily": "FM06.W09.NegativeShift.gammaFamily (x : ℝ) (hx : 1 ≤ x) (a : ℝ) (ha0 : 0 < a) (haHalf : a < 1 / 2) (κ : ℕ)\n  (hκ : κ = 0 ∨ κ = 1) :\n  (∀ (k : ℕ), MeasureTheory.Integrable (FM06.W09.NegativeShift.gammaPairFamily x a κ k) MeasureTheory.volume) ∧\n    (Summable fun k => ∫ (t : ℝ), ‖FM06.W09.NegativeShift.gammaPairFamily x a κ k t‖) ∧\n      Summable (FM06.W09.NegativeShift.gammaResidueFamily x a κ) ∧\n        1 / (2 * ↑Real.pi) * ∫ (t : ℝ), ∑' (k : ℕ), FM06.W09.NegativeShift.gammaPairFamily x a κ k t =\n          ∑' (k : ℕ), FM06.W09.NegativeShift.gammaResidueFamily x a κ k"
+      },
+      "earlier_core_hosted_evidence": {
+        "run_id": 48649456569,
+        "status": "PASS",
+        "root_axioms": {
+          "FM06.W09.NegativeShift.zeroFamily": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FM06.W09.NegativeShift.gammaFamily": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "hosted_evidence": {
+        "run_id": 48651132405,
+        "status": "PASS",
+        "root_axioms": {
+          "FM06.W09.NegativeShift.zeroFamily": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FM06.W09.NegativeShift.gammaFamily": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "olean_sha256": "9bf51da9952ed7c55622d67e913b6c16c1bc525f6b6328fdcc9b73b62d3c0afb",
+        "olean_bytes": 299864
+      },
+      "source_guard_scan": "PASS",
+      "matching_local_success_receipts": [
+        {
+          "path": "local-attempts/20261210T210749-W09NegativeShiftFamilies-2/receipt.json",
+          "sha256": "8bf49c417a3387dc09d1c672dd0eee159dc715dce9f768277a34004404f03b28",
+          "exit_code": 0,
+          "object_sha256": "9bf51da9952ed7c55622d67e913b6c16c1bc525f6b6328fdcc9b73b62d3c0afb",
+          "object_bytes": 299864,
+          "scope": "local development compilation; named-root audit required separately"
+        }
+      ],
+      "hosted_named_root_status": "PASS"
+    },
+    {
+      "group": "core",
+      "module": "W09NegativeShiftIdentity",
+      "path": "analytic-gate/W09NegativeShiftIdentity.lean",
+      "bytes": 15785,
+      "source_sha256": "c013fff56dd59ff99e08dc634eba34816ed466b70ce1b79146b4d4c2b8485584",
+      "imports": [
+        "W09RealPerron",
+        "W09NegativeShiftFamilies"
+      ],
+      "ambient_commands": [
+        "namespace FM06.W09.NegativeShift",
+        "open Complex ArithmeticFunction MeasureTheory Erdos985 Erdos985.Analytic\n  Erdos985.Analytic.PerronAux Erdos985.Analytic.IdentityAux Erdos985.Analytic.BoundsAux\n  LLS.LogAux LLS.ShiftLogAux",
+        "open scoped Classical",
+        "variable {N : ℕ} [NeZero N]"
+      ],
+      "declarations": [
+        {
+          "name": "FM06.W09.NegativeShift.shifted_identity_negative",
+          "kind": "theorem",
+          "source_header": "theorem shifted_identity_negative (hGRH : DirichletLNonvanishingRightOfHalf) {χ : DirichletCharacter ℂ N}\n    (hprim : χ.IsPrimitive) (hχ : χ ≠ 1) (x : ℝ) (hx : 1 ≤ x) (τ : ℝ) (hτ : -(1 / 2) < τ) (hτneg : τ < 0) :\n    Summable (fun ρ : {ρ : ℂ // DirichletCharacter.completedLFunction χ ρ = 0} =>\n        (analyticOrderNatAt (DirichletCharacter.completedLFunction χ) ρ : ℂ)\n          * Rw x ((ρ : ℂ) - τ)) ∧\n    Summable (fun k : ℕ => Rw x (-((τ : ℂ) + ((2 * k + parity χ : ℕ) : ℂ)))) ∧\n    ∑ n ∈ Finset.range (Nat.floor x + 1),\n        (Λ n : ℂ) * χ n * (n : ℂ) ^ (-(τ : ℂ)) * (Real.log ((x : ℝ) / n) : ℂ)\n      = -(∑' ρ : {ρ : ℂ // DirichletCharacter.completedLFunction χ ρ = 0},\n            (analyticOrderNatAt (DirichletCharacter.completedLFunction χ) ρ : ℂ)\n              * Rw x ((ρ : ℂ) - τ))\n        - (∑' k : ℕ, Rw x (-((τ : ℂ) + ((2 * k + parity χ : ℕ) : ℂ))))\n        - deriv (DirichletCharacter.LFunction χ) (2 + τ)\n            / DirichletCharacter.LFunction χ (2 + τ) * (Real.log x : ℂ)"
+        },
+        {
+          "name": "FM06.W09.NegativeShift.pairedNegativeShiftIdentity",
+          "kind": "theorem",
+          "source_header": "theorem pairedNegativeShiftIdentity (hGRH : DirichletLNonvanishingRightOfHalf)\n    {χ : DirichletCharacter ℂ N} (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)\n    (x : ℝ) (hx : 1 ≤ x) (a : ℝ) (ha0 : 0 < a) (haHalf : a < 1 / 2) :\n    Summable (zeroResidueFamily χ x a) ∧\n    Summable (gammaResidueFamily x a (parity χ)) ∧\n    ∑ n ∈ Finset.range (Nat.floor x + 1),\n        (Λ n : ℂ) * χ n * (n : ℂ) ^ (a : ℂ) * (Real.log (x / n) : ℂ)\n      = -(∑' ρ, zeroResidueFamily χ x a ρ)\n        - (∑' k, gammaResidueFamily x a (parity χ) k)\n        - deriv (DirichletCharacter.LFunction χ) (2 - (a : ℂ))\n            / DirichletCharacter.LFunction χ (2 - (a : ℂ)) * (Real.log x : ℂ)"
+        }
+      ],
+      "contract_sha256": "f6e119a23fd9f47378158ba748c28780816d88f08a278a53d9ffc873f997021b",
+      "roots": [
+        "FM06.W09.NegativeShift.shifted_identity_negative",
+        "FM06.W09.NegativeShift.pairedNegativeShiftIdentity"
+      ],
+      "elaborated_readbacks": {
+        "FM06.W09.NegativeShift.shifted_identity_negative": "FM06.W09.NegativeShift.shifted_identity_negative {N : ℕ} [NeZero N] (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf)\n  {χ : DirichletCharacter ℂ N} (hprim : χ.IsPrimitive) (hχ : χ ≠ 1) (x : ℝ) (hx : 1 ≤ x) (τ : ℝ) (hτ : -(1 / 2) < τ)\n  (hτneg : τ < 0) :\n  (Summable fun ρ =>\n      ↑(analyticOrderNatAt (DirichletCharacter.completedLFunction χ) ↑ρ) * LLS.ShiftLogAux.Rw x (↑ρ - ↑τ)) ∧\n    (Summable fun k => LLS.ShiftLogAux.Rw x (-(↑τ + ↑(2 * k + Erdos985.Analytic.parity χ)))) ∧\n      ∑ n ∈ Finset.range (⌊x⌋₊ + 1), ↑(ArithmeticFunction.vonMangoldt n) * χ ↑n * ↑n ^ (-↑τ) * ↑(Real.log (x / ↑n)) =\n        -∑' (ρ : { ρ // DirichletCharacter.completedLFunction χ ρ = 0 }),\n                ↑(analyticOrderNatAt (DirichletCharacter.completedLFunction χ) ↑ρ) * LLS.ShiftLogAux.Rw x (↑ρ - ↑τ) -\n            ∑' (k : ℕ), LLS.ShiftLogAux.Rw x (-(↑τ + ↑(2 * k + Erdos985.Analytic.parity χ))) -\n          deriv (DirichletCharacter.LFunction χ) (2 + ↑τ) / DirichletCharacter.LFunction χ (2 + ↑τ) * ↑(Real.log x)",
+        "FM06.W09.NegativeShift.pairedNegativeShiftIdentity": "FM06.W09.NegativeShift.pairedNegativeShiftIdentity {N : ℕ} [NeZero N]\n  (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf) {χ : DirichletCharacter ℂ N} (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)\n  (x : ℝ) (hx : 1 ≤ x) (a : ℝ) (ha0 : 0 < a) (haHalf : a < 1 / 2) :\n  Summable (FM06.W09.NegativeShift.zeroResidueFamily χ x a) ∧\n    Summable (FM06.W09.NegativeShift.gammaResidueFamily x a (Erdos985.Analytic.parity χ)) ∧\n      ∑ n ∈ Finset.range (⌊x⌋₊ + 1), ↑(ArithmeticFunction.vonMangoldt n) * χ ↑n * ↑n ^ ↑a * ↑(Real.log (x / ↑n)) =\n        -∑' (ρ : { ρ // DirichletCharacter.completedLFunction χ ρ = 0 }),\n                FM06.W09.NegativeShift.zeroResidueFamily χ x a ρ -\n            ∑' (k : ℕ), FM06.W09.NegativeShift.gammaResidueFamily x a (Erdos985.Analytic.parity χ) k -\n          deriv (DirichletCharacter.LFunction χ) (2 - ↑a) / DirichletCharacter.LFunction χ (2 - ↑a) * ↑(Real.log x)"
+      },
+      "earlier_core_hosted_evidence": {
+        "run_id": 48649456569,
+        "status": "PASS",
+        "root_axioms": {
+          "FM06.W09.NegativeShift.shifted_identity_negative": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FM06.W09.NegativeShift.pairedNegativeShiftIdentity": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "hosted_evidence": {
+        "run_id": 48651132405,
+        "status": "PASS",
+        "root_axioms": {
+          "FM06.W09.NegativeShift.shifted_identity_negative": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FM06.W09.NegativeShift.pairedNegativeShiftIdentity": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "olean_sha256": "2f0dcd8aa8dedbd815e6d73a52fc489a4361b680dab60f0e4743c2e5eae381ea",
+        "olean_bytes": 996752
+      },
+      "source_guard_scan": "PASS",
+      "matching_local_success_receipts": [
+        {
+          "path": "local-attempts/20261210T211130-W09NegativeShiftIdentity-2/receipt.json",
+          "sha256": "1091be3c984ee80a6722bab78003527b185206ca595b49d912dfe5ad23f0943d",
+          "exit_code": 0,
+          "object_sha256": "2f0dcd8aa8dedbd815e6d73a52fc489a4361b680dab60f0e4743c2e5eae381ea",
+          "object_bytes": 996752,
+          "scope": "local development compilation; named-root audit required separately"
+        }
+      ],
+      "hosted_named_root_status": "PASS"
+    },
+    {
+      "group": "core",
+      "module": "W09NormalizedNegativeShift",
+      "path": "analytic-gate/W09NormalizedNegativeShift.lean",
+      "bytes": 2162,
+      "source_sha256": "4c714598b196dad22d4cb1258c59c93f5d61b9f86a8c3bda4a361250ec113b67",
+      "imports": [
+        "W09NegativeShiftIdentity"
+      ],
+      "ambient_commands": [
+        "namespace FM06.W09.NegativeShift",
+        "open Complex ArithmeticFunction MeasureTheory Erdos985 Erdos985.Analytic",
+        "open scoped Classical",
+        "variable {N : ℕ} [NeZero N]"
+      ],
+      "declarations": [
+        {
+          "name": "FM06.W09.NegativeShift.normalizedPairedNegativeShiftIdentity",
+          "kind": "theorem",
+          "source_header": "theorem normalizedPairedNegativeShiftIdentity\n    (hGRH : DirichletLNonvanishingRightOfHalf)\n    {χ : DirichletCharacter ℂ N} (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)\n    (x : ℝ) (hx : 1 ≤ x) (a : ℝ) (ha0 : 0 < a) (haHalf : a < 1 / 2) :\n    ∑ n ∈ Finset.range (Nat.floor x + 1),\n        (Λ n : ℂ) * χ n * ((((n : ℝ) / x) ^ a : ℝ) : ℂ) *\n          (Real.log (x / n) : ℂ)\n      = (x : ℂ) ^ (-(a : ℂ)) *\n        (-(∑' ρ, zeroResidueFamily χ x a ρ)\n          - (∑' k, gammaResidueFamily x a (parity χ) k)\n          - deriv (DirichletCharacter.LFunction χ) (2 - (a : ℂ))\n              / DirichletCharacter.LFunction χ (2 - (a : ℂ)) *\n                (Real.log x : ℂ))"
+        }
+      ],
+      "contract_sha256": "2e024d49cf39fb00f04aeacdc1e5f85c36a1f39f7ff93678f1cdb4c63600122e",
+      "roots": [
+        "FM06.W09.NegativeShift.normalizedPairedNegativeShiftIdentity"
+      ],
+      "elaborated_readbacks": {
+        "FM06.W09.NegativeShift.normalizedPairedNegativeShiftIdentity": "FM06.W09.NegativeShift.normalizedPairedNegativeShiftIdentity {N : ℕ} [NeZero N]\n  (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf) {χ : DirichletCharacter ℂ N} (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)\n  (x : ℝ) (hx : 1 ≤ x) (a : ℝ) (ha0 : 0 < a) (haHalf : a < 1 / 2) :\n  ∑ n ∈ Finset.range (⌊x⌋₊ + 1), ↑(ArithmeticFunction.vonMangoldt n) * χ ↑n * ↑((↑n / x) ^ a) * ↑(Real.log (x / ↑n)) =\n    ↑x ^ (-↑a) *\n      (-∑' (ρ : { ρ // DirichletCharacter.completedLFunction χ ρ = 0 }),\n              FM06.W09.NegativeShift.zeroResidueFamily χ x a ρ -\n          ∑' (k : ℕ), FM06.W09.NegativeShift.gammaResidueFamily x a (Erdos985.Analytic.parity χ) k -\n        deriv (DirichletCharacter.LFunction χ) (2 - ↑a) / DirichletCharacter.LFunction χ (2 - ↑a) * ↑(Real.log x))"
+      },
+      "earlier_core_hosted_evidence": {
+        "run_id": 48649456569,
+        "status": "PASS",
+        "root_axioms": {
+          "FM06.W09.NegativeShift.normalizedPairedNegativeShiftIdentity": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        }
+      },
+      "hosted_evidence": {
+        "run_id": 48651132405,
+        "status": "PASS",
+        "root_axioms": {
+          "FM06.W09.NegativeShift.normalizedPairedNegativeShiftIdentity": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "olean_sha256": "aa5cbb582f5a03e1191d99d44e70cc7f62cddfcd02d706afc218ed832bc7dee7",
+        "olean_bytes": 156280
+      },
+      "source_guard_scan": "PASS",
+      "matching_local_success_receipts": [
+        {
+          "path": "local-attempts/20261210T211350-W09NormalizedNegativeShift-2/receipt.json",
+          "sha256": "6b412388bc827b040297c6c70f1bd83ffd98efd7e3a2b3c8b76dda87d689954d",
+          "exit_code": 0,
+          "object_sha256": "aa5cbb582f5a03e1191d99d44e70cc7f62cddfcd02d706afc218ed832bc7dee7",
+          "object_bytes": 156280,
+          "scope": "local development compilation; named-root audit required separately"
+        }
+      ],
+      "hosted_named_root_status": "PASS"
+    },
+    {
+      "group": "follow_on",
+      "module": "W09NegativeLogDerivative",
+      "path": "real-perron/factorization/W09NegativeLogDerivative.lean",
+      "bytes": 6648,
+      "source_sha256": "eccb8b05b7d4302dcbc6da12aca3f5d6812f44a3009c3f9fe4f6bdb3c89786c0",
+      "imports": [
+        "Erdos985.Analytic.ExplicitFormula.StepA"
+      ],
+      "ambient_commands": [
+        "namespace FM06.W09.NegativeShift",
+        "open Complex Erdos985 Erdos985.Analytic",
+        "open scoped Classical",
+        "variable {N : ℕ} [NeZero N]"
+      ],
+      "declarations": [
+        {
+          "name": "FM06.W09.NegativeShift.hasDerivAt_Gamma_of_nonpole",
+          "kind": "theorem",
+          "source_header": "theorem hasDerivAt_Gamma_of_nonpole {w : ℂ}\n    (hw : ∀ m : ℕ, w ≠ -(m : ℂ)) :\n    HasDerivAt Gamma (Gamma w * digamma w) w"
+        },
+        {
+          "name": "FM06.W09.NegativeShift.hasDerivAt_GammaReal_of_nonpole",
+          "kind": "theorem",
+          "source_header": "theorem hasDerivAt_GammaReal_of_nonpole {w : ℂ}\n    (hw : ∀ m : ℕ, w / 2 ≠ -(m : ℂ)) :\n    HasDerivAt Gammaℝ (Gammaℝ w * (-(1 / 2) * (Real.log Real.pi : ℂ)\n      + (1 / 2) * digamma (w / 2))) w"
+        },
+        {
+          "name": "FM06.W09.NegativeShift.gammaReal_ne_zero_of_nonpole",
+          "kind": "theorem",
+          "source_header": "theorem gammaReal_ne_zero_of_nonpole {w : ℂ}\n    (hw : ∀ m : ℕ, w / 2 ≠ -(m : ℂ)) : Gammaℝ w ≠ 0"
+        },
+        {
+          "name": "FM06.W09.NegativeShift.half_nonpole_negativeStrip",
+          "kind": "theorem",
+          "source_header": "theorem half_nonpole_negativeStrip {s : ℂ} (hs1 : -1 < s.re) (hs0 : s.re < 0) :\n    ∀ m : ℕ, s / 2 ≠ -(m : ℂ)"
+        },
+        {
+          "name": "FM06.W09.NegativeShift.hasDerivAt_gammaFactor_negativeStrip",
+          "kind": "theorem",
+          "source_header": "theorem hasDerivAt_gammaFactor_negativeStrip (χ : DirichletCharacter ℂ N)\n    {s : ℂ} (hs1 : -1 < s.re) (hs0 : s.re < 0) :\n    HasDerivAt (DirichletCharacter.gammaFactor χ)\n      (DirichletCharacter.gammaFactor χ s * gammaLogDeriv χ s) s"
+        },
+        {
+          "name": "FM06.W09.NegativeShift.gammaFactor_ne_zero_negativeStrip",
+          "kind": "theorem",
+          "source_header": "theorem gammaFactor_ne_zero_negativeStrip (χ : DirichletCharacter ℂ N)\n    {s : ℂ} (hs1 : -1 < s.re) (hs0 : s.re < 0) :\n    DirichletCharacter.gammaFactor χ s ≠ 0"
+        },
+        {
+          "name": "FM06.W09.NegativeShift.completedLFunction_ne_zero_negativeStrip",
+          "kind": "theorem",
+          "source_header": "theorem completedLFunction_ne_zero_negativeStrip\n    {χ : DirichletCharacter ℂ N} (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)\n    {s : ℂ} (hs0 : s.re < 0) : DirichletCharacter.completedLFunction χ s ≠ 0"
+        },
+        {
+          "name": "FM06.W09.NegativeShift.LFunction_ne_zero_negativeStrip",
+          "kind": "theorem",
+          "source_header": "theorem LFunction_ne_zero_negativeStrip\n    {χ : DirichletCharacter ℂ N} (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)\n    {s : ℂ} (hs1 : -1 < s.re) (hs0 : s.re < 0) :\n    DirichletCharacter.LFunction χ s ≠ 0"
+        },
+        {
+          "name": "FM06.W09.NegativeShift.logDeriv_LFunction_eq_negativeStrip",
+          "kind": "theorem",
+          "source_header": "theorem logDeriv_LFunction_eq_negativeStrip\n    {χ : DirichletCharacter ℂ N} (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)\n    {s : ℂ} (hs1 : -1 < s.re) (hs0 : s.re < 0) :\n    deriv (DirichletCharacter.LFunction χ) s / DirichletCharacter.LFunction χ s\n      = deriv (DirichletCharacter.completedLFunction χ) s\n          / DirichletCharacter.completedLFunction χ s - gammaLogDeriv χ s"
+        },
+        {
+          "name": "FM06.W09.NegativeShift.logDeriv_LFunction_eq_negative",
+          "kind": "theorem",
+          "source_header": "theorem logDeriv_LFunction_eq_negative\n    {χ : DirichletCharacter ℂ N} (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)\n    {a : ℝ} (ha0 : 0 < a) (haHalf : a < 1 / 2) :\n    deriv (DirichletCharacter.LFunction χ) (-(a : ℂ))\n        / DirichletCharacter.LFunction χ (-(a : ℂ))\n      = deriv (DirichletCharacter.completedLFunction χ) (-(a : ℂ))\n          / DirichletCharacter.completedLFunction χ (-(a : ℂ))\n        - gammaLogDeriv χ (-(a : ℂ))"
+        }
+      ],
+      "contract_sha256": "7ca948793434fde30729b90b1eb1eae2f3012558a3ce1f4da534fe053642911d",
+      "roots": [
+        "FM06.W09.NegativeShift.hasDerivAt_Gamma_of_nonpole",
+        "FM06.W09.NegativeShift.hasDerivAt_GammaReal_of_nonpole",
+        "FM06.W09.NegativeShift.gammaReal_ne_zero_of_nonpole",
+        "FM06.W09.NegativeShift.half_nonpole_negativeStrip",
+        "FM06.W09.NegativeShift.hasDerivAt_gammaFactor_negativeStrip",
+        "FM06.W09.NegativeShift.gammaFactor_ne_zero_negativeStrip",
+        "FM06.W09.NegativeShift.completedLFunction_ne_zero_negativeStrip",
+        "FM06.W09.NegativeShift.LFunction_ne_zero_negativeStrip",
+        "FM06.W09.NegativeShift.logDeriv_LFunction_eq_negativeStrip",
+        "FM06.W09.NegativeShift.logDeriv_LFunction_eq_negative"
+      ],
+      "hosted_evidence": {
+        "run_id": 48651132405,
+        "status": "PASS",
+        "root_axioms": {
+          "FM06.W09.NegativeShift.hasDerivAt_Gamma_of_nonpole": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FM06.W09.NegativeShift.hasDerivAt_GammaReal_of_nonpole": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FM06.W09.NegativeShift.gammaReal_ne_zero_of_nonpole": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FM06.W09.NegativeShift.half_nonpole_negativeStrip": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FM06.W09.NegativeShift.hasDerivAt_gammaFactor_negativeStrip": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FM06.W09.NegativeShift.gammaFactor_ne_zero_negativeStrip": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FM06.W09.NegativeShift.completedLFunction_ne_zero_negativeStrip": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FM06.W09.NegativeShift.LFunction_ne_zero_negativeStrip": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FM06.W09.NegativeShift.logDeriv_LFunction_eq_negativeStrip": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FM06.W09.NegativeShift.logDeriv_LFunction_eq_negative": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "olean_sha256": "2594592255539ecf58375aad3cf87326c739e1429bfa060b33f5f59b6dbb6b23",
+        "olean_bytes": 506640
+      },
+      "elaborated_readbacks": {
+        "FM06.W09.NegativeShift.hasDerivAt_Gamma_of_nonpole": "FM06.W09.NegativeShift.hasDerivAt_Gamma_of_nonpole {w : ℂ} (hw : ∀ (m : ℕ), w ≠ -↑m) :\n  HasDerivAt Complex.Gamma (Complex.Gamma w * w.digamma) w",
+        "FM06.W09.NegativeShift.hasDerivAt_GammaReal_of_nonpole": "FM06.W09.NegativeShift.hasDerivAt_GammaReal_of_nonpole {w : ℂ} (hw : ∀ (m : ℕ), w / 2 ≠ -↑m) :\n  HasDerivAt Complex.Gammaℝ (w.Gammaℝ * (-(1 / 2) * ↑(Real.log Real.pi) + 1 / 2 * (w / 2).digamma)) w",
+        "FM06.W09.NegativeShift.gammaReal_ne_zero_of_nonpole": "FM06.W09.NegativeShift.gammaReal_ne_zero_of_nonpole {w : ℂ} (hw : ∀ (m : ℕ), w / 2 ≠ -↑m) : w.Gammaℝ ≠ 0",
+        "FM06.W09.NegativeShift.half_nonpole_negativeStrip": "FM06.W09.NegativeShift.half_nonpole_negativeStrip {s : ℂ} (hs1 : -1 < s.re) (hs0 : s.re < 0) (m : ℕ) : s / 2 ≠ -↑m",
+        "FM06.W09.NegativeShift.hasDerivAt_gammaFactor_negativeStrip": "FM06.W09.NegativeShift.hasDerivAt_gammaFactor_negativeStrip {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) {s : ℂ}\n  (hs1 : -1 < s.re) (hs0 : s.re < 0) :\n  HasDerivAt χ.gammaFactor (χ.gammaFactor s * Erdos985.Analytic.gammaLogDeriv χ s) s",
+        "FM06.W09.NegativeShift.gammaFactor_ne_zero_negativeStrip": "FM06.W09.NegativeShift.gammaFactor_ne_zero_negativeStrip {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) {s : ℂ}\n  (hs1 : -1 < s.re) (hs0 : s.re < 0) : χ.gammaFactor s ≠ 0",
+        "FM06.W09.NegativeShift.completedLFunction_ne_zero_negativeStrip": "FM06.W09.NegativeShift.completedLFunction_ne_zero_negativeStrip {N : ℕ} [NeZero N] {χ : DirichletCharacter ℂ N}\n  (hprim : χ.IsPrimitive) (hχ : χ ≠ 1) {s : ℂ} (hs0 : s.re < 0) : DirichletCharacter.completedLFunction χ s ≠ 0",
+        "FM06.W09.NegativeShift.LFunction_ne_zero_negativeStrip": "FM06.W09.NegativeShift.LFunction_ne_zero_negativeStrip {N : ℕ} [NeZero N] {χ : DirichletCharacter ℂ N}\n  (hprim : χ.IsPrimitive) (hχ : χ ≠ 1) {s : ℂ} (hs1 : -1 < s.re) (hs0 : s.re < 0) : DirichletCharacter.LFunction χ s ≠ 0",
+        "FM06.W09.NegativeShift.logDeriv_LFunction_eq_negativeStrip": "FM06.W09.NegativeShift.logDeriv_LFunction_eq_negativeStrip {N : ℕ} [NeZero N] {χ : DirichletCharacter ℂ N}\n  (hprim : χ.IsPrimitive) (hχ : χ ≠ 1) {s : ℂ} (hs1 : -1 < s.re) (hs0 : s.re < 0) :\n  deriv (DirichletCharacter.LFunction χ) s / DirichletCharacter.LFunction χ s =\n    deriv (DirichletCharacter.completedLFunction χ) s / DirichletCharacter.completedLFunction χ s -\n      Erdos985.Analytic.gammaLogDeriv χ s",
+        "FM06.W09.NegativeShift.logDeriv_LFunction_eq_negative": "FM06.W09.NegativeShift.logDeriv_LFunction_eq_negative {N : ℕ} [NeZero N] {χ : DirichletCharacter ℂ N}\n  (hprim : χ.IsPrimitive) (hχ : χ ≠ 1) {a : ℝ} (ha0 : 0 < a) (haHalf : a < 1 / 2) :\n  deriv (DirichletCharacter.LFunction χ) (-↑a) / DirichletCharacter.LFunction χ (-↑a) =\n    deriv (DirichletCharacter.completedLFunction χ) (-↑a) / DirichletCharacter.completedLFunction χ (-↑a) -\n      Erdos985.Analytic.gammaLogDeriv χ (-↑a)"
+      },
+      "source_guard_scan": "PASS",
+      "matching_local_success_receipts": [
+        {
+          "path": "local-attempts/20261210T211619-W09NegativeLogDerivative-2/receipt.json",
+          "sha256": "f7f108a8a4c48b44fa0686455ca1f330daa88793e33611496b415c1c8f969b46",
+          "exit_code": 0,
+          "object_sha256": "2594592255539ecf58375aad3cf87326c739e1429bfa060b33f5f59b6dbb6b23",
+          "object_bytes": 506640,
+          "scope": "local development compilation; named-root audit required separately"
+        }
+      ],
+      "hosted_named_root_status": "PASS"
+    },
+    {
+      "group": "follow_on",
+      "module": "W09NegativeZeroDerivative",
+      "path": "real-perron/factorization/W09NegativeZeroDerivative.lean",
+      "bytes": 7230,
+      "source_sha256": "d3557f48de8117dbf3e51cab5b4a8797c74ba012ede5fe9aa2804616b7859d64",
+      "imports": [
+        "W09NegativeShiftEstimates",
+        "W09NegativeLogDerivative",
+        "LLS.L1.ShiftAux.Deriv"
+      ],
+      "ambient_commands": [
+        "namespace FM06.W09.NegativeShift",
+        "open Complex ArithmeticFunction Erdos985 Erdos985.Analytic Erdos985.Analytic.BoundsAux\n  LLS LLS.ShiftLogAux",
+        "open scoped Classical",
+        "variable {N : ℕ} [NeZero N]"
+      ],
+      "declarations": [
+        {
+          "name": "FM06.W09.NegativeShift.hasDerivAt_D_negativeStrip",
+          "kind": "theorem",
+          "source_header": "theorem hasDerivAt_D_negativeStrip (hGRH : DirichletLNonvanishingRightOfHalf) {χ : DirichletCharacter ℂ N}\n    (hprim : χ.IsPrimitive) (hχ : χ ≠ 1) {σ : ℝ} (hσlo : -(1 / 2) < σ) (hσ0 : σ < 0) :\n    Summable (fun ρ : {ρ : ℂ // DirichletCharacter.completedLFunction χ ρ = 0} =>\n        (analyticOrderNatAt (DirichletCharacter.completedLFunction χ) ρ : ℂ)\n          * (1 / ((σ : ℂ) - ρ) ^ 2)) ∧\n    HasDerivAt (D χ) (-∑' ρ : {ρ : ℂ // DirichletCharacter.completedLFunction χ ρ = 0},\n        (analyticOrderNatAt (DirichletCharacter.completedLFunction χ) ρ : ℂ)\n          * (1 / ((σ : ℂ) - ρ) ^ 2)) σ"
+        },
+        {
+          "name": "FM06.W09.NegativeShift.hasDerivAt_D_negative",
+          "kind": "theorem",
+          "source_header": "theorem hasDerivAt_D_negative (hGRH : DirichletLNonvanishingRightOfHalf)\n    {χ : DirichletCharacter ℂ N} (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)\n    {a : ℝ} (ha0 : 0 < a) (haHalf : a < 1 / 2) :\n    Summable (fun ρ : {ρ : ℂ // DirichletCharacter.completedLFunction χ ρ = 0} =>\n      (analyticOrderNatAt (DirichletCharacter.completedLFunction χ) ρ : ℂ)\n        * (1 / (-(a : ℂ) - ρ) ^ 2)) ∧\n    HasDerivAt (D χ)\n      (-∑' ρ : {ρ : ℂ // DirichletCharacter.completedLFunction χ ρ = 0},\n        (analyticOrderNatAt (DirichletCharacter.completedLFunction χ) ρ : ℂ)\n          * (1 / (-(a : ℂ) - ρ) ^ 2)) (-(a : ℂ))"
+        }
+      ],
+      "contract_sha256": "7831dc8b983bc961c506304ac09c2f2b9389c0585614930b59f435271f6f0412",
+      "roots": [
+        "FM06.W09.NegativeShift.hasDerivAt_D_negativeStrip",
+        "FM06.W09.NegativeShift.hasDerivAt_D_negative"
+      ],
+      "hosted_evidence": {
+        "run_id": 48651132405,
+        "status": "PASS",
+        "root_axioms": {
+          "FM06.W09.NegativeShift.hasDerivAt_D_negativeStrip": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FM06.W09.NegativeShift.hasDerivAt_D_negative": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "olean_sha256": "14ca6cc851ac11f55403d75dd0bcdf46d849d4542827e553633f9663553d263b",
+        "olean_bytes": 676464
+      },
+      "elaborated_readbacks": {
+        "FM06.W09.NegativeShift.hasDerivAt_D_negativeStrip": "FM06.W09.NegativeShift.hasDerivAt_D_negativeStrip {N : ℕ} [NeZero N] (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf)\n  {χ : DirichletCharacter ℂ N} (hprim : χ.IsPrimitive) (hχ : χ ≠ 1) {σ : ℝ} (hσlo : -(1 / 2) < σ) (hσ0 : σ < 0) :\n  (Summable fun ρ => ↑(analyticOrderNatAt (DirichletCharacter.completedLFunction χ) ↑ρ) * (1 / (↑σ - ↑ρ) ^ 2)) ∧\n    HasDerivAt (LLS.D χ)\n      (-∑' (ρ : { ρ // DirichletCharacter.completedLFunction χ ρ = 0 }),\n          ↑(analyticOrderNatAt (DirichletCharacter.completedLFunction χ) ↑ρ) * (1 / (↑σ - ↑ρ) ^ 2))\n      ↑σ",
+        "FM06.W09.NegativeShift.hasDerivAt_D_negative": "FM06.W09.NegativeShift.hasDerivAt_D_negative {N : ℕ} [NeZero N] (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf)\n  {χ : DirichletCharacter ℂ N} (hprim : χ.IsPrimitive) (hχ : χ ≠ 1) {a : ℝ} (ha0 : 0 < a) (haHalf : a < 1 / 2) :\n  (Summable fun ρ => ↑(analyticOrderNatAt (DirichletCharacter.completedLFunction χ) ↑ρ) * (1 / (-↑a - ↑ρ) ^ 2)) ∧\n    HasDerivAt (LLS.D χ)\n      (-∑' (ρ : { ρ // DirichletCharacter.completedLFunction χ ρ = 0 }),\n          ↑(analyticOrderNatAt (DirichletCharacter.completedLFunction χ) ↑ρ) * (1 / (-↑a - ↑ρ) ^ 2))\n      (-↑a)"
+      },
+      "source_guard_scan": "PASS",
+      "matching_local_success_receipts": [
+        {
+          "path": "local-attempts/20261210T211750-W09NegativeZeroDerivative-2/receipt.json",
+          "sha256": "4192c0b259b4b450f6d71f79f71f7086317cc862b2be383cf5000cfb07a7dc35",
+          "exit_code": 0,
+          "object_sha256": "14ca6cc851ac11f55403d75dd0bcdf46d849d4542827e553633f9663553d263b",
+          "object_bytes": 676464,
+          "scope": "local development compilation; named-root audit required separately"
+        }
+      ],
+      "hosted_named_root_status": "PASS"
+    },
+    {
+      "group": "follow_on",
+      "module": "W09NegativeGammaDerivative",
+      "path": "analytic-family/reflection/W09NegativeGammaDerivative.lean",
+      "bytes": 4653,
+      "source_sha256": "cfb14a8f0abad9ae697dee09ad853a5a5ea6385d81e426f8303b06030425c2e2",
+      "imports": [
+        "LLS.L1.ShiftAux.Deriv"
+      ],
+      "ambient_commands": [
+        "namespace FM06.W09.NegativeShift",
+        "open Complex Erdos985.Analytic Erdos985.Analytic.BoundsAux",
+        "open scoped Classical",
+        "variable {N : ℕ}"
+      ],
+      "declarations": [
+        {
+          "name": "FM06.W09.NegativeShift.gammaArgument_nonpole_of_strip",
+          "kind": "lemma",
+          "source_header": "lemma gammaArgument_nonpole_of_strip (χ : DirichletCharacter ℂ N) {s : ℂ}\n    (hslo : -1 < s.re) (hshi : s.re < 0) :\n    ∀ m : ℕ, (s + (parity χ : ℂ)) / 2 ≠ -(m : ℂ)"
+        },
+        {
+          "name": "FM06.W09.NegativeShift.gammaLogDeriv_add_two",
+          "kind": "theorem",
+          "source_header": "theorem gammaLogDeriv_add_two (χ : DirichletCharacter ℂ N) {s : ℂ}\n    (hs : ∀ m : ℕ, (s + (parity χ : ℂ)) / 2 ≠ -(m : ℂ)) :\n    gammaLogDeriv χ (s + 2) = gammaLogDeriv χ s + 1 / (s + (parity χ : ℂ))"
+        },
+        {
+          "name": "FM06.W09.NegativeShift.hasDerivAt_gammaLogDeriv_negative",
+          "kind": "theorem",
+          "source_header": "theorem hasDerivAt_gammaLogDeriv_negative (χ : DirichletCharacter ℂ N)\n    (a : ℝ) (ha0 : 0 < a) (haHalf : a < 1 / 2) :\n    Summable (fun k : ℕ =>\n      1 / (-(a : ℂ) + ((2 * k + parity χ : ℕ) : ℂ)) ^ 2) ∧\n    HasDerivAt (gammaLogDeriv χ)\n      (∑' k : ℕ, 1 / (-(a : ℂ) + ((2 * k + parity χ : ℕ) : ℂ)) ^ 2)\n      (-(a : ℂ))"
+        }
+      ],
+      "contract_sha256": "ed540068fb3b5c16dc70dcca49dd52c7f9687bdaf6ba594c1d423e66ccc02aab",
+      "roots": [
+        "FM06.W09.NegativeShift.gammaArgument_nonpole_of_strip",
+        "FM06.W09.NegativeShift.gammaLogDeriv_add_two",
+        "FM06.W09.NegativeShift.hasDerivAt_gammaLogDeriv_negative"
+      ],
+      "hosted_evidence": {
+        "run_id": 48651132405,
+        "status": "PASS",
+        "root_axioms": {
+          "FM06.W09.NegativeShift.gammaArgument_nonpole_of_strip": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FM06.W09.NegativeShift.gammaLogDeriv_add_two": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FM06.W09.NegativeShift.hasDerivAt_gammaLogDeriv_negative": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "olean_sha256": "6cd20ddbf860defd4362869ae12bc6a1662b271d5e2e57bbce65f0a3878bca0f",
+        "olean_bytes": 491256
+      },
+      "elaborated_readbacks": {
+        "FM06.W09.NegativeShift.gammaArgument_nonpole_of_strip": "FM06.W09.NegativeShift.gammaArgument_nonpole_of_strip {N : ℕ} (χ : DirichletCharacter ℂ N) {s : ℂ} (hslo : -1 < s.re)\n  (hshi : s.re < 0) (m : ℕ) : (s + ↑(Erdos985.Analytic.parity χ)) / 2 ≠ -↑m",
+        "FM06.W09.NegativeShift.gammaLogDeriv_add_two": "FM06.W09.NegativeShift.gammaLogDeriv_add_two {N : ℕ} (χ : DirichletCharacter ℂ N) {s : ℂ}\n  (hs : ∀ (m : ℕ), (s + ↑(Erdos985.Analytic.parity χ)) / 2 ≠ -↑m) :\n  Erdos985.Analytic.gammaLogDeriv χ (s + 2) =\n    Erdos985.Analytic.gammaLogDeriv χ s + 1 / (s + ↑(Erdos985.Analytic.parity χ))",
+        "FM06.W09.NegativeShift.hasDerivAt_gammaLogDeriv_negative": "FM06.W09.NegativeShift.hasDerivAt_gammaLogDeriv_negative {N : ℕ} (χ : DirichletCharacter ℂ N) (a : ℝ) (ha0 : 0 < a)\n  (haHalf : a < 1 / 2) :\n  (Summable fun k => 1 / (-↑a + ↑(2 * k + Erdos985.Analytic.parity χ)) ^ 2) ∧\n    HasDerivAt (Erdos985.Analytic.gammaLogDeriv χ) (∑' (k : ℕ), 1 / (-↑a + ↑(2 * k + Erdos985.Analytic.parity χ)) ^ 2)\n      (-↑a)"
+      },
+      "source_guard_scan": "PASS",
+      "matching_local_success_receipts": [
+        {
+          "path": "local-attempts/20261210T211024-W09NegativeGammaDerivative-2/receipt.json",
+          "sha256": "f21b93d4fb19a3f9830e08169a43ed15ee0ead703eb9b8909c23f69cc9775e00",
+          "exit_code": 0,
+          "object_sha256": "6cd20ddbf860defd4362869ae12bc6a1662b271d5e2e57bbce65f0a3878bca0f",
+          "object_bytes": 491256,
+          "scope": "local development compilation; named-root audit required separately"
+        }
+      ],
+      "hosted_named_root_status": "PASS"
+    },
+    {
+      "group": "follow_on",
+      "module": "W09NegativeDerivativeAssembly",
+      "path": "real-perron/factorization/W09NegativeDerivativeAssembly.lean",
+      "bytes": 2807,
+      "source_sha256": "f4f14383a2229c437a32b9d1e0940cbf930a47fb4f3d00aeaf916fdc40ed9dca",
+      "imports": [
+        "W09NegativeZeroDerivative",
+        "W09NegativeGammaDerivative"
+      ],
+      "ambient_commands": [
+        "namespace FM06.W09.NegativeShift",
+        "open Complex Erdos985 Erdos985.Analytic LLS",
+        "open scoped Classical",
+        "variable {N : ℕ} [NeZero N]"
+      ],
+      "declarations": [
+        {
+          "name": "FM06.W09.NegativeShift.hasDerivAt_logDeriv_LFunction_negative",
+          "kind": "theorem",
+          "source_header": "theorem hasDerivAt_logDeriv_LFunction_negative\n    (hGRH : DirichletLNonvanishingRightOfHalf)\n    {χ : DirichletCharacter ℂ N} (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)\n    {a : ℝ} (ha0 : 0 < a) (haHalf : a < 1 / 2) :\n    HasDerivAt\n      (fun s => deriv (DirichletCharacter.LFunction χ) s\n        / DirichletCharacter.LFunction χ s)\n      (-(∑' ρ : {ρ : ℂ // DirichletCharacter.completedLFunction χ ρ = 0},\n          (analyticOrderNatAt (DirichletCharacter.completedLFunction χ) ρ : ℂ)\n            * (1 / (-(a : ℂ) - ρ) ^ 2))\n        - ∑' k : ℕ, 1 / (-(a : ℂ) + ((2 * k + parity χ : ℕ) : ℂ)) ^ 2)\n      (-(a : ℂ))"
+        },
+        {
+          "name": "FM06.W09.NegativeShift.deriv_logDeriv_LFunction_negative",
+          "kind": "theorem",
+          "source_header": "theorem deriv_logDeriv_LFunction_negative\n    (hGRH : DirichletLNonvanishingRightOfHalf)\n    {χ : DirichletCharacter ℂ N} (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)\n    {a : ℝ} (ha0 : 0 < a) (haHalf : a < 1 / 2) :\n    deriv (fun s => deriv (DirichletCharacter.LFunction χ) s\n        / DirichletCharacter.LFunction χ s) (-(a : ℂ))\n      = -(∑' ρ : {ρ : ℂ // DirichletCharacter.completedLFunction χ ρ = 0},\n          (analyticOrderNatAt (DirichletCharacter.completedLFunction χ) ρ : ℂ)\n            * (1 / (-(a : ℂ) - ρ) ^ 2))\n        - ∑' k : ℕ, 1 / (-(a : ℂ) + ((2 * k + parity χ : ℕ) : ℂ)) ^ 2"
+        }
+      ],
+      "contract_sha256": "05227cabbdd8686d77087ad93c399b7c2b2e8bb3d711291657d8416ed0065f60",
+      "roots": [
+        "FM06.W09.NegativeShift.hasDerivAt_logDeriv_LFunction_negative",
+        "FM06.W09.NegativeShift.deriv_logDeriv_LFunction_negative"
+      ],
+      "hosted_evidence": {
+        "run_id": 48651132405,
+        "status": "PASS",
+        "root_axioms": {
+          "FM06.W09.NegativeShift.hasDerivAt_logDeriv_LFunction_negative": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FM06.W09.NegativeShift.deriv_logDeriv_LFunction_negative": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "olean_sha256": "f6195c9cbc4d7ef5a2ecc5b79842e89acf89a85ec9a24f30518959af160460de",
+        "olean_bytes": 116608
+      },
+      "elaborated_readbacks": {
+        "FM06.W09.NegativeShift.hasDerivAt_logDeriv_LFunction_negative": "FM06.W09.NegativeShift.hasDerivAt_logDeriv_LFunction_negative {N : ℕ} [NeZero N]\n  (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf) {χ : DirichletCharacter ℂ N} (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)\n  {a : ℝ} (ha0 : 0 < a) (haHalf : a < 1 / 2) :\n  HasDerivAt (fun s => deriv (DirichletCharacter.LFunction χ) s / DirichletCharacter.LFunction χ s)\n    (-∑' (ρ : { ρ // DirichletCharacter.completedLFunction χ ρ = 0 }),\n          ↑(analyticOrderNatAt (DirichletCharacter.completedLFunction χ) ↑ρ) * (1 / (-↑a - ↑ρ) ^ 2) -\n      ∑' (k : ℕ), 1 / (-↑a + ↑(2 * k + Erdos985.Analytic.parity χ)) ^ 2)\n    (-↑a)",
+        "FM06.W09.NegativeShift.deriv_logDeriv_LFunction_negative": "FM06.W09.NegativeShift.deriv_logDeriv_LFunction_negative {N : ℕ} [NeZero N]\n  (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf) {χ : DirichletCharacter ℂ N} (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)\n  {a : ℝ} (ha0 : 0 < a) (haHalf : a < 1 / 2) :\n  deriv (fun s => deriv (DirichletCharacter.LFunction χ) s / DirichletCharacter.LFunction χ s) (-↑a) =\n    -∑' (ρ : { ρ // DirichletCharacter.completedLFunction χ ρ = 0 }),\n          ↑(analyticOrderNatAt (DirichletCharacter.completedLFunction χ) ↑ρ) * (1 / (-↑a - ↑ρ) ^ 2) -\n      ∑' (k : ℕ), 1 / (-↑a + ↑(2 * k + Erdos985.Analytic.parity χ)) ^ 2"
+      },
+      "source_guard_scan": "PASS",
+      "matching_local_success_receipts": [
+        {
+          "path": "local-attempts/20261210T211941-W09NegativeDerivativeAssembly-2/receipt.json",
+          "sha256": "57842c24ee1de04e5f672140e05e74f8ddc8de37a9f7340d8a26f327c1e084be",
+          "exit_code": 0,
+          "object_sha256": "f6195c9cbc4d7ef5a2ecc5b79842e89acf89a85ec9a24f30518959af160460de",
+          "object_bytes": 116608,
+          "scope": "local development compilation; named-root audit required separately"
+        }
+      ],
+      "hosted_named_root_status": "PASS"
+    },
+    {
+      "group": "follow_on",
+      "module": "W09NegativeGammaSeries",
+      "path": "analytic-family/reflection/W09NegativeGammaSeries.lean",
+      "bytes": 3355,
+      "source_sha256": "1eff94610acc4ec399591fc26e56c739a43e7788e39e4f0ef1d41d00b7fc8900",
+      "imports": [
+        "W09NegativeGammaDerivative"
+      ],
+      "ambient_commands": [
+        "namespace FM06.W09.NegativeShift",
+        "open Complex Erdos985.Analytic Erdos985.Analytic.BoundsAux",
+        "open scoped Classical",
+        "variable {N : ℕ}"
+      ],
+      "declarations": [
+        {
+          "name": "FM06.W09.NegativeShift.hasSum_gammaLogDeriv_negativeStrip",
+          "kind": "theorem",
+          "source_header": "theorem hasSum_gammaLogDeriv_negativeStrip (χ : DirichletCharacter ℂ N) {s : ℂ}\n    (hslo : -1 < s.re) (hshi : s.re < 0) :\n    HasSum (fun k : ℕ =>\n      1 / (2 + ((2 * k + parity χ : ℕ) : ℂ)) -\n        1 / (s + ((2 * k + parity χ : ℕ) : ℂ)))\n      (gammaLogDeriv χ s - gammaLogDeriv χ 2)"
+        },
+        {
+          "name": "FM06.W09.NegativeShift.hasSum_gammaLogDeriv_negative",
+          "kind": "theorem",
+          "source_header": "theorem hasSum_gammaLogDeriv_negative (χ : DirichletCharacter ℂ N)\n    (a : ℝ) (ha0 : 0 < a) (haHalf : a < 1 / 2) :\n    HasSum (fun k : ℕ =>\n      1 / (2 + ((2 * k + parity χ : ℕ) : ℂ)) -\n        1 / (-(a : ℂ) + ((2 * k + parity χ : ℕ) : ℂ)))\n      (gammaLogDeriv χ (-(a : ℂ)) - gammaLogDeriv χ 2)"
+        }
+      ],
+      "contract_sha256": "1d4066002a7ca3768765d8c6da36e736742076284e05e4997fbcc55ad48b23a0",
+      "roots": [
+        "FM06.W09.NegativeShift.hasSum_gammaLogDeriv_negativeStrip",
+        "FM06.W09.NegativeShift.hasSum_gammaLogDeriv_negative"
+      ],
+      "hosted_evidence": {
+        "run_id": 48651132405,
+        "status": "PASS",
+        "root_axioms": {
+          "FM06.W09.NegativeShift.hasSum_gammaLogDeriv_negativeStrip": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "FM06.W09.NegativeShift.hasSum_gammaLogDeriv_negative": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "olean_sha256": "96827e4257cd41957ca5bc5c6b3f9bc39d703cc851a07ecb079584f28d76dc1b",
+        "olean_bytes": 241400
+      },
+      "elaborated_readbacks": {
+        "FM06.W09.NegativeShift.hasSum_gammaLogDeriv_negativeStrip": "FM06.W09.NegativeShift.hasSum_gammaLogDeriv_negativeStrip {N : ℕ} (χ : DirichletCharacter ℂ N) {s : ℂ}\n  (hslo : -1 < s.re) (hshi : s.re < 0) :\n  HasSum (fun k => 1 / (2 + ↑(2 * k + Erdos985.Analytic.parity χ)) - 1 / (s + ↑(2 * k + Erdos985.Analytic.parity χ)))\n    (Erdos985.Analytic.gammaLogDeriv χ s - Erdos985.Analytic.gammaLogDeriv χ 2)",
+        "FM06.W09.NegativeShift.hasSum_gammaLogDeriv_negative": "FM06.W09.NegativeShift.hasSum_gammaLogDeriv_negative {N : ℕ} (χ : DirichletCharacter ℂ N) (a : ℝ) (ha0 : 0 < a)\n  (haHalf : a < 1 / 2) :\n  HasSum (fun k => 1 / (2 + ↑(2 * k + Erdos985.Analytic.parity χ)) - 1 / (-↑a + ↑(2 * k + Erdos985.Analytic.parity χ)))\n    (Erdos985.Analytic.gammaLogDeriv χ (-↑a) - Erdos985.Analytic.gammaLogDeriv χ 2)"
+      },
+      "source_guard_scan": "PASS",
+      "matching_local_success_receipts": [
+        {
+          "path": "local-attempts/20261210T211456-W09NegativeGammaSeries-2/receipt.json",
+          "sha256": "568448050416a4634ac41c709fa34ff547fc8e0047f7cfad6d6f9e809d641f13",
+          "exit_code": 0,
+          "object_sha256": "96827e4257cd41957ca5bc5c6b3f9bc39d703cc851a07ecb079584f28d76dc1b",
+          "object_bytes": 241400,
+          "scope": "local development compilation; named-root audit required separately"
+        }
+      ],
+      "hosted_named_root_status": "PASS"
+    },
+    {
+      "group": "follow_on",
+      "module": "W09NegativeUnpairedIdentity",
+      "path": "real-perron/unpairing/W09NegativeUnpairedIdentity.lean",
+      "bytes": 9584,
+      "source_sha256": "a9ab70087f4dfc96812ba7ff71990af402f28ebf86c0234e13e3fcd0dbc70109",
+      "imports": [
+        "W09NegativeShiftIdentity",
+        "W09NegativeDerivativeAssembly",
+        "W09NegativeGammaSeries"
+      ],
+      "ambient_commands": [
+        "namespace FM06.W09.NegativeShift",
+        "open Complex ArithmeticFunction Erdos985 Erdos985.Analytic Erdos985.Analytic.BoundsAux\n  LLS LLS.ShiftLogAux",
+        "open scoped Classical",
+        "variable {N : ℕ} [NeZero N]"
+      ],
+      "declarations": [
+        {
+          "name": "FM06.W09.NegativeShift.unpaired_identity_negative",
+          "kind": "theorem",
+          "source_header": "theorem unpaired_identity_negative (hGRH : DirichletLNonvanishingRightOfHalf)\n    {χ : DirichletCharacter ℂ N} (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)\n    (x : ℝ) (hx : 1 ≤ x) (σ : ℝ) (hσlo : -(1 / 2) < σ) (hσ0 : σ < 0) :\n    Summable (fun ρ : {ρ : ℂ // DirichletCharacter.completedLFunction χ ρ = 0} =>\n      (analyticOrderNatAt (DirichletCharacter.completedLFunction χ) ρ : ℂ)\n        * ((x : ℂ) ^ ((ρ : ℂ) - σ) / ((ρ : ℂ) - σ) ^ 2)) ∧\n    Summable (fun k : ℕ =>\n      (x : ℂ) ^ (-((σ : ℂ) + ((2 * k + parity χ : ℕ) : ℂ)))\n        / (-((σ : ℂ) + ((2 * k + parity χ : ℕ) : ℂ))) ^ 2) ∧\n    (∑ n ∈ Finset.range (Nat.floor x + 1),\n      (Λ n : ℂ) * χ n * (n : ℂ) ^ (-(σ : ℂ)) * (Real.log (x / n) : ℂ))\n      + deriv (DirichletCharacter.LFunction χ) σ / DirichletCharacter.LFunction χ σ\n        * (Real.log x : ℂ)\n      + deriv (fun s => deriv (DirichletCharacter.LFunction χ) s\n        / DirichletCharacter.LFunction χ s) σ\n      = -(∑' ρ : {ρ : ℂ // DirichletCharacter.completedLFunction χ ρ = 0},\n          (analyticOrderNatAt (DirichletCharacter.completedLFunction χ) ρ : ℂ)\n            * ((x : ℂ) ^ ((ρ : ℂ) - σ) / ((ρ : ℂ) - σ) ^ 2))\n        - ∑' k : ℕ, (x : ℂ) ^ (-((σ : ℂ) + ((2 * k + parity χ : ℕ) : ℂ)))\n          / (-((σ : ℂ) + ((2 * k + parity χ : ℕ) : ℂ))) ^ 2"
+        }
+      ],
+      "contract_sha256": "b139d7057a43f5f2a0c884f95636880ba7a5c0cde79fcf0466e33bcc4e2f0a5d",
+      "roots": [
+        "FM06.W09.NegativeShift.unpaired_identity_negative"
+      ],
+      "hosted_evidence": {
+        "run_id": 48651132405,
+        "status": "PASS",
+        "root_axioms": {
+          "FM06.W09.NegativeShift.unpaired_identity_negative": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "olean_sha256": "13904b1b8f5e75f7325e19ddba242176bc805821ccc61d9a1a5aa289fbf321ea",
+        "olean_bytes": 1206408
+      },
+      "elaborated_readbacks": {
+        "FM06.W09.NegativeShift.unpaired_identity_negative": "FM06.W09.NegativeShift.unpaired_identity_negative {N : ℕ} [NeZero N] (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf)\n  {χ : DirichletCharacter ℂ N} (hprim : χ.IsPrimitive) (hχ : χ ≠ 1) (x : ℝ) (hx : 1 ≤ x) (σ : ℝ) (hσlo : -(1 / 2) < σ)\n  (hσ0 : σ < 0) :\n  (Summable fun ρ =>\n      ↑(analyticOrderNatAt (DirichletCharacter.completedLFunction χ) ↑ρ) * (↑x ^ (↑ρ - ↑σ) / (↑ρ - ↑σ) ^ 2)) ∧\n    (Summable fun k =>\n        ↑x ^ (-(↑σ + ↑(2 * k + Erdos985.Analytic.parity χ))) / (-(↑σ + ↑(2 * k + Erdos985.Analytic.parity χ))) ^ 2) ∧\n      ∑ n ∈ Finset.range (⌊x⌋₊ + 1), ↑(ArithmeticFunction.vonMangoldt n) * χ ↑n * ↑n ^ (-↑σ) * ↑(Real.log (x / ↑n)) +\n            deriv (DirichletCharacter.LFunction χ) ↑σ / DirichletCharacter.LFunction χ ↑σ * ↑(Real.log x) +\n          deriv (fun s => deriv (DirichletCharacter.LFunction χ) s / DirichletCharacter.LFunction χ s) ↑σ =\n        -∑' (ρ : { ρ // DirichletCharacter.completedLFunction χ ρ = 0 }),\n              ↑(analyticOrderNatAt (DirichletCharacter.completedLFunction χ) ↑ρ) * (↑x ^ (↑ρ - ↑σ) / (↑ρ - ↑σ) ^ 2) -\n          ∑' (k : ℕ),\n            ↑x ^ (-(↑σ + ↑(2 * k + Erdos985.Analytic.parity χ))) / (-(↑σ + ↑(2 * k + Erdos985.Analytic.parity χ))) ^ 2"
+      },
+      "source_guard_scan": "PASS",
+      "matching_local_success_receipts": [
+        {
+          "path": "local-attempts/20261210T212333-W09NegativeUnpairedIdentity-2/receipt.json",
+          "sha256": "361267fd04820e470d05f5689bf845831fd87e488ebd431599f2ae79eaac1924",
+          "exit_code": 0,
+          "object_sha256": "13904b1b8f5e75f7325e19ddba242176bc805821ccc61d9a1a5aa289fbf321ea",
+          "object_bytes": 1206408,
+          "scope": "local development compilation; named-root audit required separately"
+        }
+      ],
+      "hosted_named_root_status": "PASS"
+    },
+    {
+      "group": "follow_on",
+      "module": "W09NormalizedUnpairedIdentity",
+      "path": "real-perron/unpairing/W09NormalizedUnpairedIdentity.lean",
+      "bytes": 5874,
+      "source_sha256": "55703f283d3afd3c276f42d720f9a14be3ee83cd184c57538d181a8008245ecd",
+      "imports": [
+        "W09NegativeUnpairedIdentity"
+      ],
+      "ambient_commands": [
+        "namespace FM06.W09.NegativeShift",
+        "open Complex ArithmeticFunction Erdos985 Erdos985.Analytic",
+        "open scoped Classical",
+        "variable {N : ℕ} [NeZero N]"
+      ],
+      "declarations": [
+        {
+          "name": "FM06.W09.NegativeShift.zeroPowerFamily",
+          "kind": "def",
+          "source_header": "noncomputable def zeroPowerFamily (χ : DirichletCharacter ℂ N) (x a : ℝ)\n    (ρ : {ρ : ℂ // DirichletCharacter.completedLFunction χ ρ = 0}) : ℂ",
+          "definition_body": "(analyticOrderNatAt (DirichletCharacter.completedLFunction χ) ρ : ℂ)\n    * ((x : ℂ) ^ (ρ : ℂ) / ((ρ : ℂ) + (a : ℂ)) ^ 2)"
+        },
+        {
+          "name": "FM06.W09.NegativeShift.gammaPowerFamily",
+          "kind": "def",
+          "source_header": "noncomputable def gammaPowerFamily (x a : ℝ) (κ k : ℕ) : ℂ",
+          "definition_body": "(x : ℂ) ^ (-((2 * k + κ : ℕ) : ℂ))\n    / ((a : ℂ) - ((2 * k + κ : ℕ) : ℂ)) ^ 2"
+        },
+        {
+          "name": "FM06.W09.NegativeShift.normalizedUnpairedNegativeShiftIdentity",
+          "kind": "theorem",
+          "source_header": "theorem normalizedUnpairedNegativeShiftIdentity\n    (hGRH : DirichletLNonvanishingRightOfHalf)\n    {χ : DirichletCharacter ℂ N} (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)\n    (x : ℝ) (hx : 1 ≤ x) (a : ℝ) (ha0 : 0 < a) (haHalf : a < 1 / 2) :\n    Summable (zeroPowerFamily χ x a) ∧\n    Summable (gammaPowerFamily x a (parity χ)) ∧\n    (∑ n ∈ Finset.range (Nat.floor x + 1),\n      (Λ n : ℂ) * χ n * ((((n : ℝ) / x) ^ a : ℝ) : ℂ)\n        * (Real.log (x / n) : ℂ))\n      = -(∑' ρ, zeroPowerFamily χ x a ρ)\n        - (∑' k, gammaPowerFamily x a (parity χ) k)\n        - (x : ℂ) ^ (-(a : ℂ)) *\n          (deriv (DirichletCharacter.LFunction χ) (-(a : ℂ))\n              / DirichletCharacter.LFunction χ (-(a : ℂ)) * (Real.log x : ℂ)\n            + deriv (fun s => deriv (DirichletCharacter.LFunction χ) s\n                / DirichletCharacter.LFunction χ s) (-(a : ℂ)))"
+        }
+      ],
+      "contract_sha256": "6bab114ca147c23a1f67626cd65109526e7ed2a2e8761f0be972e775d088e243",
+      "roots": [
+        "FM06.W09.NegativeShift.normalizedUnpairedNegativeShiftIdentity"
+      ],
+      "hosted_evidence": {
+        "run_id": 48651132405,
+        "status": "PASS",
+        "root_axioms": {
+          "FM06.W09.NegativeShift.normalizedUnpairedNegativeShiftIdentity": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "olean_sha256": "17f63f82575e589a229d72ad8eec33c3957ff003f8dfad652a270f95cc182bc4",
+        "olean_bytes": 378632
+      },
+      "elaborated_readbacks": {
+        "FM06.W09.NegativeShift.normalizedUnpairedNegativeShiftIdentity": "FM06.W09.NegativeShift.normalizedUnpairedNegativeShiftIdentity {N : ℕ} [NeZero N]\n  (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf) {χ : DirichletCharacter ℂ N} (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)\n  (x : ℝ) (hx : 1 ≤ x) (a : ℝ) (ha0 : 0 < a) (haHalf : a < 1 / 2) :\n  Summable (FM06.W09.NegativeShift.zeroPowerFamily χ x a) ∧\n    Summable (FM06.W09.NegativeShift.gammaPowerFamily x a (Erdos985.Analytic.parity χ)) ∧\n      ∑ n ∈ Finset.range (⌊x⌋₊ + 1),\n          ↑(ArithmeticFunction.vonMangoldt n) * χ ↑n * ↑((↑n / x) ^ a) * ↑(Real.log (x / ↑n)) =\n        -∑' (ρ : { ρ // DirichletCharacter.completedLFunction χ ρ = 0 }),\n                FM06.W09.NegativeShift.zeroPowerFamily χ x a ρ -\n            ∑' (k : ℕ), FM06.W09.NegativeShift.gammaPowerFamily x a (Erdos985.Analytic.parity χ) k -\n          ↑x ^ (-↑a) *\n            (deriv (DirichletCharacter.LFunction χ) (-↑a) / DirichletCharacter.LFunction χ (-↑a) * ↑(Real.log x) +\n              deriv (fun s => deriv (DirichletCharacter.LFunction χ) s / DirichletCharacter.LFunction χ s) (-↑a))"
+      },
+      "source_guard_scan": "PASS",
+      "matching_local_success_receipts": [
+        {
+          "path": "local-attempts/20261210T212647-W09NormalizedUnpairedIdentity-2/receipt.json",
+          "sha256": "4e343c8f98c8361814ce25ca78f1e363beb19d33a7af66fa004a1df8da637512",
+          "exit_code": 0,
+          "object_sha256": "17f63f82575e589a229d72ad8eec33c3957ff003f8dfad652a270f95cc182bc4",
+          "object_bytes": 378632,
+          "scope": "local development compilation; named-root audit required separately"
+        }
+      ],
+      "hosted_named_root_status": "PASS"
+    }
+  ],
+  "fingerprint_method": {
+    "comment_stripper": "analytic-gate/audit.py:strip_comments",
+    "comment_stripper_source_sha256": "34b10b478cba500c4a39960425eb97acc777febc2e9c7dd92347084ffb1cd78a",
+    "normalization": "JSON with sorted keys and Unicode retained; imports plus ambient namespace/open/variable/omit/include blocks plus declaration name/kind/header and definition body; whitespace collapsed inside string values; theorem proof bodies excluded.",
+    "ambient_commands_caveat": "Lexical context only. Lean omits unused ambient variables; the source command list is not a claim that each listed variable is an elaborated parameter of every declaration."
+  }
+}

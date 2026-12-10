@@ -1,0 +1,1029 @@
+{
+  "schema": 1,
+  "report_title": "FM06 W09: Real-cutoff explicit formula and global composition",
+  "report_status": "VERIFIED_RESULTS_PENDING_REPORT_PUBLICATION",
+  "prior_checkpoint": "0854b7ccf9a9111b6943f57d755621e715acddcb",
+  "core": {
+    "status": "K_ACCEPTED",
+    "run": 48649456569,
+    "source_commit": "2b513144fd62eaa8014e0e525b971b55922c0caa",
+    "artifact": {
+      "id": 16457242760,
+      "name": "fm06-w09-negative-shift-families-48649456569-1",
+      "size_in_bytes": 788207,
+      "url": "https://api.github.com/repos/nousentllc/riemann-hypothesis/actions/artifacts/16457242760",
+      "archive_download_url": "https://api.github.com/repos/nousentllc/riemann-hypothesis/actions/artifacts/16457242760/zip",
+      "expired": false,
+      "created_at": "2026-12-10T21:18:23Z",
+      "expires_at": "2027-03-10T21:16:22Z",
+      "updated_at": "2026-12-10T21:18:23Z",
+      "digest": "sha256:dfeff326ec4d08f834ff580a30a8b8846afaa081e999d90880c8f09fa0548df6",
+      "workflow_run": {
+        "id": 48649456569,
+        "repository_id": 1467839138,
+        "head_repository_id": 1467839138,
+        "head_branch": "experiments/fm06-w07-formal-closure",
+        "head_sha": "2b513144fd62eaa8014e0e525b971b55922c0caa"
+      }
+    },
+    "verdict": {
+      "status": "PASS",
+      "roots": {
+        "FM06.W09.NegativeShift.zeroGeometry": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.gammaGeometry": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.pairDomination": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.RealPerron.term_mul_lkern_real": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.RealPerron.perron_log_weighted_real_of_bracket": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.RealPerron.perron_log_weighted_real": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.zeroFamily": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.gammaFamily": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.shifted_identity_negative": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.pairedNegativeShiftIdentity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.normalizedPairedNegativeShiftIdentity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "objects": {
+        "W09NegativeShiftEstimates": {
+          "source_sha256": "f1585ea067bacf3842fc1c0d2d3e257ddb838463592cc9d754b2b72e3f779d29",
+          "olean_sha256": "5816cf5ff9860370b8555eb166ac49e6649b98665ab6336ef434f74e0d96899a",
+          "olean_bytes": 304720,
+          "resource": {
+            "name": "W09NegativeShiftEstimates",
+            "exit_code": 0,
+            "elapsed_seconds": 4.475334986000007,
+            "source_sha256": "f1585ea067bacf3842fc1c0d2d3e257ddb838463592cc9d754b2b72e3f779d29",
+            "command": [
+              "/usr/bin/time",
+              "-v",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeShiftEstimates-resource.log",
+              "timeout",
+              "--kill-after=15",
+              "600",
+              "lake",
+              "env",
+              "lean",
+              "-j2",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeShiftEstimates.olean",
+              "W09NegativeShiftEstimates.lean"
+            ]
+          }
+        },
+        "W09RealPerron": {
+          "source_sha256": "ac3df49546e12abf9932c6399a0700c017dcf0b9aa2e93ee1ba5f76ac3e4fc62",
+          "olean_sha256": "3ec16cebdf3f23f3979769411d844381ac3d6006dc4fcd2d383764ebd124ec2f",
+          "olean_bytes": 328928,
+          "resource": {
+            "name": "W09RealPerron",
+            "exit_code": 0,
+            "elapsed_seconds": 4.0573778410000045,
+            "source_sha256": "ac3df49546e12abf9932c6399a0700c017dcf0b9aa2e93ee1ba5f76ac3e4fc62",
+            "command": [
+              "/usr/bin/time",
+              "-v",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09RealPerron-resource.log",
+              "timeout",
+              "--kill-after=15",
+              "600",
+              "lake",
+              "env",
+              "lean",
+              "-j2",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09RealPerron.olean",
+              "W09RealPerron.lean"
+            ]
+          }
+        },
+        "W09NegativeShiftFamilies": {
+          "source_sha256": "de40655380ffc8121d48115434d0c086d1e4ccb999c0a4d4ebb6b3fca01baee4",
+          "olean_sha256": "9bf51da9952ed7c55622d67e913b6c16c1bc525f6b6328fdcc9b73b62d3c0afb",
+          "olean_bytes": 299864,
+          "resource": {
+            "name": "W09NegativeShiftFamilies",
+            "exit_code": 0,
+            "elapsed_seconds": 4.068794738000008,
+            "source_sha256": "de40655380ffc8121d48115434d0c086d1e4ccb999c0a4d4ebb6b3fca01baee4",
+            "command": [
+              "/usr/bin/time",
+              "-v",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeShiftFamilies-resource.log",
+              "timeout",
+              "--kill-after=15",
+              "600",
+              "lake",
+              "env",
+              "lean",
+              "-j2",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeShiftFamilies.olean",
+              "W09NegativeShiftFamilies.lean"
+            ]
+          }
+        },
+        "W09NegativeShiftIdentity": {
+          "source_sha256": "c013fff56dd59ff99e08dc634eba34816ed466b70ce1b79146b4d4c2b8485584",
+          "olean_sha256": "2f0dcd8aa8dedbd815e6d73a52fc489a4361b680dab60f0e4743c2e5eae381ea",
+          "olean_bytes": 996752,
+          "resource": {
+            "name": "W09NegativeShiftIdentity",
+            "exit_code": 0,
+            "elapsed_seconds": 7.351092980000033,
+            "source_sha256": "c013fff56dd59ff99e08dc634eba34816ed466b70ce1b79146b4d4c2b8485584",
+            "command": [
+              "/usr/bin/time",
+              "-v",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeShiftIdentity-resource.log",
+              "timeout",
+              "--kill-after=15",
+              "600",
+              "lake",
+              "env",
+              "lean",
+              "-j2",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeShiftIdentity.olean",
+              "W09NegativeShiftIdentity.lean"
+            ]
+          }
+        },
+        "W09NormalizedNegativeShift": {
+          "source_sha256": "4c714598b196dad22d4cb1258c59c93f5d61b9f86a8c3bda4a361250ec113b67",
+          "olean_sha256": "aa5cbb582f5a03e1191d99d44e70cc7f62cddfcd02d706afc218ed832bc7dee7",
+          "olean_bytes": 156280,
+          "resource": {
+            "name": "W09NormalizedNegativeShift",
+            "exit_code": 0,
+            "elapsed_seconds": 3.5894791559999817,
+            "source_sha256": "4c714598b196dad22d4cb1258c59c93f5d61b9f86a8c3bda4a361250ec113b67",
+            "command": [
+              "/usr/bin/time",
+              "-v",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NormalizedNegativeShift-resource.log",
+              "timeout",
+              "--kill-after=15",
+              "600",
+              "lake",
+              "env",
+              "lean",
+              "-j2",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NormalizedNegativeShift.olean",
+              "W09NormalizedNegativeShift.lean"
+            ]
+          }
+        }
+      },
+      "audit_object_sha256": "75258ba472c43786188b9fa3d7b41fb06dc9d43bacaf1e2803cec4daf1a25a32",
+      "dependency_run": 48534115645,
+      "dependency_artifact": 16400267409,
+      "scope": "Three recompiled pointwise input readbacks and eight new candidate roots: real log-Perron support, actual zero/gamma-family convergence and interchange, paired negative-shift identity, and exact ratio-weight normalization at a real cutoff. Exact external GRH remains where present. Reflected-derivative/principal comparison bounds, all middle cells, and independent replay remain open. Only a terminal audited PASS establishes K acceptance.",
+      "explicit_hypotheses_remain": true,
+      "independent_replay": "NOT_RUN"
+    },
+    "resource_rows": [
+      {
+        "module": "W09NegativeShiftEstimates",
+        "compiler_exit": 0,
+        "elapsed_seconds": 4.475334986000007,
+        "max_rss_kib": 7409748,
+        "major_faults": 1
+      },
+      {
+        "module": "W09RealPerron",
+        "compiler_exit": 0,
+        "elapsed_seconds": 4.0573778410000045,
+        "max_rss_kib": 7405340,
+        "major_faults": 0
+      },
+      {
+        "module": "W09NegativeShiftFamilies",
+        "compiler_exit": 0,
+        "elapsed_seconds": 4.068794738000008,
+        "max_rss_kib": 7412616,
+        "major_faults": 0
+      },
+      {
+        "module": "W09NegativeShiftIdentity",
+        "compiler_exit": 0,
+        "elapsed_seconds": 7.351092980000033,
+        "max_rss_kib": 7479948,
+        "major_faults": 0
+      },
+      {
+        "module": "W09NormalizedNegativeShift",
+        "compiler_exit": 0,
+        "elapsed_seconds": 3.5894791559999817,
+        "max_rss_kib": 7401584,
+        "major_faults": 0
+      },
+      {
+        "module": "W09ContinuationAudit",
+        "compiler_exit": 0,
+        "elapsed_seconds": 3.5348577980000186,
+        "max_rss_kib": 7383152,
+        "major_faults": 0
+      }
+    ]
+  },
+  "global": {
+    "status": "K_ACCEPTED",
+    "run": 48646161154,
+    "source_commit": "56fb030e970f21fd4ba0858411f5734726104d45",
+    "artifact_id": 16457717195,
+    "artifact_bytes": 53545524,
+    "artifact_sha256": "b8fb0bb2221b7c44f618266d72df085d151228edb2c81e49e5bb004b1d56da38",
+    "verdict": {
+      "status": "PASS",
+      "roots": {
+        "FM06.WaveB.finitePremise": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.TailAdapter.tailArithmetic": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.LLSAdapter.llsOutsideOfGRH": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.WaveB.GRHComposition.globalSharp": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.WaveB.GRHComposition.globalSharpEquality": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.WaveB.GRHComposition.globalStrict": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.WaveB.GRHComposition.weakUniversalIffCoefficient": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "new_global_roots": [
+        "FM06.WaveB.GRHComposition.globalSharp",
+        "FM06.WaveB.GRHComposition.globalSharpEquality",
+        "FM06.WaveB.GRHComposition.globalStrict",
+        "FM06.WaveB.GRHComposition.weakUniversalIffCoefficient"
+      ],
+      "remaining_premises": [
+        "FM06.W09.Global.MiddlePremises",
+        "Erdos985.DirichletLNonvanishingRightOfHalf"
+      ],
+      "source_sha256": "82b1f50b74b0a27b43dbe68834081182a3949c08a108d422f32d775f98dae54e",
+      "olean_sha256": "8cbef0697e2d63513c42d2de9e950aed459e7472739f315315ed7192f9667b2f",
+      "olean_bytes": 14968,
+      "wall_time": "9:04.96",
+      "peak_rss_kib": 12009040,
+      "major_page_faults": 2492673,
+      "fresh_bridge_receipt_sha256": "1b3b6ec61ee7b03b1ea005b698c120ec9eadee2dbc2920e644e107076ff9ad18",
+      "scope": "Actual accepted full100 finite and tail proof objects joined with the freshly compiled precise GRH-to-LLS bridge in one Lean environment. The middle exclusions and external GRH proposition remain explicit. Kernel compilation/axiom audit only; no independent global replay claimed."
+    },
+    "process_verdict": {
+      "status": "PASS",
+      "scope": "bounded compiler process only; theorem audit is separate",
+      "unit": "fm06-grh-48646161154-1.service",
+      "guard_reason": null,
+      "properties": {
+        "TimeoutStopUSec": "15s",
+        "RuntimeMaxUSec": "20min 35s",
+        "MainPID": "0",
+        "Result": "success",
+        "OOMPolicy": "kill",
+        "ExecMainCode": "1",
+        "ExecMainStatus": "0",
+        "ControlGroup": "",
+        "MemoryCurrent": "[not set]",
+        "MemoryPeak": "12886953984",
+        "MemorySwapCurrent": "[not set]",
+        "MemorySwapPeak": "4294967296",
+        "CPUQuotaPerSecUSec": "2s",
+        "MemoryHigh": "12884901888",
+        "MemoryMax": "13958643712",
+        "MemorySwapMax": "4294967296",
+        "TasksMax": "128",
+        "User": "1001",
+        "Group": "1001",
+        "KillMode": "control-group",
+        "Id": "fm06-grh-48646161154-1.service",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited"
+      },
+      "worker": {
+        "status": "COMMAND_EXITED",
+        "pid": 4946,
+        "started_epoch": 1796937106.7444692,
+        "unit": "fm06-grh-48646161154-1.service",
+        "command": [
+          "/usr/bin/time",
+          "-v",
+          "-o",
+          "/home/runner/work/_temp/w14-wave-b-grh-global/W14WaveBGRHGlobal-resource.log",
+          "/usr/bin/timeout",
+          "-k",
+          "15",
+          "1200",
+          "/home/runner/.elan/bin/lake",
+          "env",
+          "lean",
+          "-j",
+          "2",
+          "-o",
+          "W14WaveBGRHGlobal.olean",
+          "W14WaveBGRHGlobal.lean"
+        ],
+        "compiler_started_epoch": 1796937106.7446418,
+        "exit_code": 0,
+        "completed_epoch": 1796937651.718154
+      },
+      "limits_sha256": "b7caab638795fe8a1d2cd1c1e783ae90fef58762610ad12750916656107312a0"
+    },
+    "cleanup_status": "PASS"
+  },
+  "expanded_analytic": {
+    "status": "K_ACCEPTED",
+    "run": 48651132405,
+    "source_commit": "a3ace2f50ba430066ed5b2bd4b496c9091eb10ea",
+    "artifact": {
+      "id": 16459151346,
+      "name": "fm06-w09-negative-shift-families-48651132405-1",
+      "size_in_bytes": 2055279,
+      "url": "https://api.github.com/repos/nousentllc/riemann-hypothesis/actions/artifacts/16459151346",
+      "archive_download_url": "https://api.github.com/repos/nousentllc/riemann-hypothesis/actions/artifacts/16459151346/zip",
+      "expired": false,
+      "created_at": "2026-12-10T21:28:15Z",
+      "expires_at": "2027-03-10T21:25:18Z",
+      "updated_at": "2026-12-10T21:28:15Z",
+      "digest": "sha256:62daecb8105226baa086aecb99e4210492f68537104622266b605f09dd1a2c9c",
+      "workflow_run": {
+        "id": 48651132405,
+        "repository_id": 1467839138,
+        "head_repository_id": 1467839138,
+        "head_branch": "experiments/fm06-w07-formal-closure",
+        "head_sha": "a3ace2f50ba430066ed5b2bd4b496c9091eb10ea"
+      }
+    },
+    "verdict": {
+      "status": "PASS",
+      "roots": {
+        "FM06.W09.NegativeShift.zeroGeometry": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.gammaGeometry": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.pairDomination": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.RealPerron.term_mul_lkern_real": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.RealPerron.perron_log_weighted_real_of_bracket": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.RealPerron.perron_log_weighted_real": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.zeroFamily": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.gammaFamily": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.shifted_identity_negative": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.pairedNegativeShiftIdentity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.normalizedPairedNegativeShiftIdentity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.gammaArgument_nonpole_of_strip": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.gammaLogDeriv_add_two": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.hasDerivAt_gammaLogDeriv_negative": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.hasSum_gammaLogDeriv_negativeStrip": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.hasSum_gammaLogDeriv_negative": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.hasDerivAt_Gamma_of_nonpole": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.hasDerivAt_GammaReal_of_nonpole": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.gammaReal_ne_zero_of_nonpole": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.half_nonpole_negativeStrip": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.hasDerivAt_gammaFactor_negativeStrip": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.gammaFactor_ne_zero_negativeStrip": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.completedLFunction_ne_zero_negativeStrip": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.LFunction_ne_zero_negativeStrip": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.logDeriv_LFunction_eq_negativeStrip": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.logDeriv_LFunction_eq_negative": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.hasDerivAt_D_negativeStrip": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.hasDerivAt_D_negative": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.hasDerivAt_logDeriv_LFunction_negative": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.deriv_logDeriv_LFunction_negative": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.unpaired_identity_negative": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "FM06.W09.NegativeShift.normalizedUnpairedNegativeShiftIdentity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "objects": {
+        "W09NegativeShiftEstimates": {
+          "source_sha256": "f1585ea067bacf3842fc1c0d2d3e257ddb838463592cc9d754b2b72e3f779d29",
+          "olean_sha256": "5816cf5ff9860370b8555eb166ac49e6649b98665ab6336ef434f74e0d96899a",
+          "olean_bytes": 304720,
+          "resource": {
+            "name": "W09NegativeShiftEstimates",
+            "exit_code": 0,
+            "elapsed_seconds": 4.475728672999992,
+            "source_sha256": "f1585ea067bacf3842fc1c0d2d3e257ddb838463592cc9d754b2b72e3f779d29",
+            "command": [
+              "/usr/bin/time",
+              "-v",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeShiftEstimates-resource.log",
+              "timeout",
+              "--kill-after=15",
+              "600",
+              "lake",
+              "env",
+              "lean",
+              "-j2",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeShiftEstimates.olean",
+              "W09NegativeShiftEstimates.lean"
+            ]
+          }
+        },
+        "W09RealPerron": {
+          "source_sha256": "ac3df49546e12abf9932c6399a0700c017dcf0b9aa2e93ee1ba5f76ac3e4fc62",
+          "olean_sha256": "3ec16cebdf3f23f3979769411d844381ac3d6006dc4fcd2d383764ebd124ec2f",
+          "olean_bytes": 328928,
+          "resource": {
+            "name": "W09RealPerron",
+            "exit_code": 0,
+            "elapsed_seconds": 4.184332961999985,
+            "source_sha256": "ac3df49546e12abf9932c6399a0700c017dcf0b9aa2e93ee1ba5f76ac3e4fc62",
+            "command": [
+              "/usr/bin/time",
+              "-v",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09RealPerron-resource.log",
+              "timeout",
+              "--kill-after=15",
+              "600",
+              "lake",
+              "env",
+              "lean",
+              "-j2",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09RealPerron.olean",
+              "W09RealPerron.lean"
+            ]
+          }
+        },
+        "W09NegativeShiftFamilies": {
+          "source_sha256": "de40655380ffc8121d48115434d0c086d1e4ccb999c0a4d4ebb6b3fca01baee4",
+          "olean_sha256": "9bf51da9952ed7c55622d67e913b6c16c1bc525f6b6328fdcc9b73b62d3c0afb",
+          "olean_bytes": 299864,
+          "resource": {
+            "name": "W09NegativeShiftFamilies",
+            "exit_code": 0,
+            "elapsed_seconds": 4.100168590999999,
+            "source_sha256": "de40655380ffc8121d48115434d0c086d1e4ccb999c0a4d4ebb6b3fca01baee4",
+            "command": [
+              "/usr/bin/time",
+              "-v",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeShiftFamilies-resource.log",
+              "timeout",
+              "--kill-after=15",
+              "600",
+              "lake",
+              "env",
+              "lean",
+              "-j2",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeShiftFamilies.olean",
+              "W09NegativeShiftFamilies.lean"
+            ]
+          }
+        },
+        "W09NegativeShiftIdentity": {
+          "source_sha256": "c013fff56dd59ff99e08dc634eba34816ed466b70ce1b79146b4d4c2b8485584",
+          "olean_sha256": "2f0dcd8aa8dedbd815e6d73a52fc489a4361b680dab60f0e4743c2e5eae381ea",
+          "olean_bytes": 996752,
+          "resource": {
+            "name": "W09NegativeShiftIdentity",
+            "exit_code": 0,
+            "elapsed_seconds": 7.399043696999996,
+            "source_sha256": "c013fff56dd59ff99e08dc634eba34816ed466b70ce1b79146b4d4c2b8485584",
+            "command": [
+              "/usr/bin/time",
+              "-v",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeShiftIdentity-resource.log",
+              "timeout",
+              "--kill-after=15",
+              "600",
+              "lake",
+              "env",
+              "lean",
+              "-j2",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeShiftIdentity.olean",
+              "W09NegativeShiftIdentity.lean"
+            ]
+          }
+        },
+        "W09NormalizedNegativeShift": {
+          "source_sha256": "4c714598b196dad22d4cb1258c59c93f5d61b9f86a8c3bda4a361250ec113b67",
+          "olean_sha256": "aa5cbb582f5a03e1191d99d44e70cc7f62cddfcd02d706afc218ed832bc7dee7",
+          "olean_bytes": 156280,
+          "resource": {
+            "name": "W09NormalizedNegativeShift",
+            "exit_code": 0,
+            "elapsed_seconds": 3.6527888149999796,
+            "source_sha256": "4c714598b196dad22d4cb1258c59c93f5d61b9f86a8c3bda4a361250ec113b67",
+            "command": [
+              "/usr/bin/time",
+              "-v",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NormalizedNegativeShift-resource.log",
+              "timeout",
+              "--kill-after=15",
+              "600",
+              "lake",
+              "env",
+              "lean",
+              "-j2",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NormalizedNegativeShift.olean",
+              "W09NormalizedNegativeShift.lean"
+            ]
+          }
+        },
+        "W09NegativeGammaDerivative": {
+          "source_sha256": "cfb14a8f0abad9ae697dee09ad853a5a5ea6385d81e426f8303b06030425c2e2",
+          "olean_sha256": "6cd20ddbf860defd4362869ae12bc6a1662b271d5e2e57bbce65f0a3878bca0f",
+          "olean_bytes": 491256,
+          "resource": {
+            "name": "W09NegativeGammaDerivative",
+            "exit_code": 0,
+            "elapsed_seconds": 4.417784506000032,
+            "source_sha256": "cfb14a8f0abad9ae697dee09ad853a5a5ea6385d81e426f8303b06030425c2e2",
+            "command": [
+              "/usr/bin/time",
+              "-v",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeGammaDerivative-resource.log",
+              "timeout",
+              "--kill-after=15",
+              "600",
+              "lake",
+              "env",
+              "lean",
+              "-j2",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeGammaDerivative.olean",
+              "W09NegativeGammaDerivative.lean"
+            ]
+          }
+        },
+        "W09NegativeGammaSeries": {
+          "source_sha256": "1eff94610acc4ec399591fc26e56c739a43e7788e39e4f0ef1d41d00b7fc8900",
+          "olean_sha256": "96827e4257cd41957ca5bc5c6b3f9bc39d703cc851a07ecb079584f28d76dc1b",
+          "olean_bytes": 241400,
+          "resource": {
+            "name": "W09NegativeGammaSeries",
+            "exit_code": 0,
+            "elapsed_seconds": 3.8545032419999643,
+            "source_sha256": "1eff94610acc4ec399591fc26e56c739a43e7788e39e4f0ef1d41d00b7fc8900",
+            "command": [
+              "/usr/bin/time",
+              "-v",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeGammaSeries-resource.log",
+              "timeout",
+              "--kill-after=15",
+              "600",
+              "lake",
+              "env",
+              "lean",
+              "-j2",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeGammaSeries.olean",
+              "W09NegativeGammaSeries.lean"
+            ]
+          }
+        },
+        "W09NegativeLogDerivative": {
+          "source_sha256": "eccb8b05b7d4302dcbc6da12aca3f5d6812f44a3009c3f9fe4f6bdb3c89786c0",
+          "olean_sha256": "2594592255539ecf58375aad3cf87326c739e1429bfa060b33f5f59b6dbb6b23",
+          "olean_bytes": 506640,
+          "resource": {
+            "name": "W09NegativeLogDerivative",
+            "exit_code": 0,
+            "elapsed_seconds": 4.334339000999989,
+            "source_sha256": "eccb8b05b7d4302dcbc6da12aca3f5d6812f44a3009c3f9fe4f6bdb3c89786c0",
+            "command": [
+              "/usr/bin/time",
+              "-v",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeLogDerivative-resource.log",
+              "timeout",
+              "--kill-after=15",
+              "600",
+              "lake",
+              "env",
+              "lean",
+              "-j2",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeLogDerivative.olean",
+              "W09NegativeLogDerivative.lean"
+            ]
+          }
+        },
+        "W09NegativeZeroDerivative": {
+          "source_sha256": "d3557f48de8117dbf3e51cab5b4a8797c74ba012ede5fe9aa2804616b7859d64",
+          "olean_sha256": "14ca6cc851ac11f55403d75dd0bcdf46d849d4542827e553633f9663553d263b",
+          "olean_bytes": 676464,
+          "resource": {
+            "name": "W09NegativeZeroDerivative",
+            "exit_code": 0,
+            "elapsed_seconds": 5.472328342000026,
+            "source_sha256": "d3557f48de8117dbf3e51cab5b4a8797c74ba012ede5fe9aa2804616b7859d64",
+            "command": [
+              "/usr/bin/time",
+              "-v",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeZeroDerivative-resource.log",
+              "timeout",
+              "--kill-after=15",
+              "600",
+              "lake",
+              "env",
+              "lean",
+              "-j2",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeZeroDerivative.olean",
+              "W09NegativeZeroDerivative.lean"
+            ]
+          }
+        },
+        "W09NegativeDerivativeAssembly": {
+          "source_sha256": "f4f14383a2229c437a32b9d1e0940cbf930a47fb4f3d00aeaf916fdc40ed9dca",
+          "olean_sha256": "f6195c9cbc4d7ef5a2ecc5b79842e89acf89a85ec9a24f30518959af160460de",
+          "olean_bytes": 116608,
+          "resource": {
+            "name": "W09NegativeDerivativeAssembly",
+            "exit_code": 0,
+            "elapsed_seconds": 3.7928673779999826,
+            "source_sha256": "f4f14383a2229c437a32b9d1e0940cbf930a47fb4f3d00aeaf916fdc40ed9dca",
+            "command": [
+              "/usr/bin/time",
+              "-v",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeDerivativeAssembly-resource.log",
+              "timeout",
+              "--kill-after=15",
+              "600",
+              "lake",
+              "env",
+              "lean",
+              "-j2",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeDerivativeAssembly.olean",
+              "W09NegativeDerivativeAssembly.lean"
+            ]
+          }
+        },
+        "W09NegativeUnpairedIdentity": {
+          "source_sha256": "a9ab70087f4dfc96812ba7ff71990af402f28ebf86c0234e13e3fcd0dbc70109",
+          "olean_sha256": "13904b1b8f5e75f7325e19ddba242176bc805821ccc61d9a1a5aa289fbf321ea",
+          "olean_bytes": 1206408,
+          "resource": {
+            "name": "W09NegativeUnpairedIdentity",
+            "exit_code": 0,
+            "elapsed_seconds": 5.760535103999985,
+            "source_sha256": "a9ab70087f4dfc96812ba7ff71990af402f28ebf86c0234e13e3fcd0dbc70109",
+            "command": [
+              "/usr/bin/time",
+              "-v",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeUnpairedIdentity-resource.log",
+              "timeout",
+              "--kill-after=15",
+              "600",
+              "lake",
+              "env",
+              "lean",
+              "-j2",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeUnpairedIdentity.olean",
+              "W09NegativeUnpairedIdentity.lean"
+            ]
+          }
+        },
+        "W09NormalizedUnpairedIdentity": {
+          "source_sha256": "55703f283d3afd3c276f42d720f9a14be3ee83cd184c57538d181a8008245ecd",
+          "olean_sha256": "17f63f82575e589a229d72ad8eec33c3957ff003f8dfad652a270f95cc182bc4",
+          "olean_bytes": 378632,
+          "resource": {
+            "name": "W09NormalizedUnpairedIdentity",
+            "exit_code": 0,
+            "elapsed_seconds": 4.021576936999963,
+            "source_sha256": "55703f283d3afd3c276f42d720f9a14be3ee83cd184c57538d181a8008245ecd",
+            "command": [
+              "/usr/bin/time",
+              "-v",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NormalizedUnpairedIdentity-resource.log",
+              "timeout",
+              "--kill-after=15",
+              "600",
+              "lake",
+              "env",
+              "lean",
+              "-j2",
+              "-o",
+              "/home/runner/work/_temp/w09-negative-shift-families/W09NormalizedUnpairedIdentity.olean",
+              "W09NormalizedUnpairedIdentity.lean"
+            ]
+          }
+        }
+      },
+      "audit_object_sha256": "5cc4710d33426fa66eb9d490e9383b1071ddc7d53dc46c883255040b10103115",
+      "dependency_run": 48534115645,
+      "dependency_artifact": 16400267409,
+      "scope": "Three recompiled pointwise input readbacks and twenty-nine candidate roots: real-cutoff logarithmic Perron support, zero/gamma family convergence and interchange, paired normalization, negative-point gamma and own-character derivative identities, unconditional negative-strip L-function factorization, and the exact normalized unpaired explicit formula with both powered families Summable. Exact external GRH remains where present. Principal comparison, reflected quantitative bounds, all twelve middle exclusions, and independent replay remain open. Only a terminal audited PASS establishes K acceptance.",
+      "explicit_hypotheses_remain": true,
+      "independent_replay": "NOT_RUN"
+    },
+    "resource_rows": [
+      {
+        "module": "W09NegativeShiftEstimates",
+        "elapsed_seconds": 4.475728672999992,
+        "max_rss_kib": 7409548,
+        "compiler_exit": 0
+      },
+      {
+        "module": "W09RealPerron",
+        "elapsed_seconds": 4.184332961999985,
+        "max_rss_kib": 7405020,
+        "compiler_exit": 0
+      },
+      {
+        "module": "W09NegativeShiftFamilies",
+        "elapsed_seconds": 4.100168590999999,
+        "max_rss_kib": 7412756,
+        "compiler_exit": 0
+      },
+      {
+        "module": "W09NegativeShiftIdentity",
+        "elapsed_seconds": 7.399043696999996,
+        "max_rss_kib": 7478100,
+        "compiler_exit": 0
+      },
+      {
+        "module": "W09NormalizedNegativeShift",
+        "elapsed_seconds": 3.6527888149999796,
+        "max_rss_kib": 7401532,
+        "compiler_exit": 0
+      },
+      {
+        "module": "W09NegativeGammaDerivative",
+        "elapsed_seconds": 4.417784506000032,
+        "max_rss_kib": 7416104,
+        "compiler_exit": 0
+      },
+      {
+        "module": "W09NegativeGammaSeries",
+        "elapsed_seconds": 3.8545032419999643,
+        "max_rss_kib": 7407636,
+        "compiler_exit": 0
+      },
+      {
+        "module": "W09NegativeLogDerivative",
+        "elapsed_seconds": 4.334339000999989,
+        "max_rss_kib": 7406884,
+        "compiler_exit": 0
+      },
+      {
+        "module": "W09NegativeZeroDerivative",
+        "elapsed_seconds": 5.472328342000026,
+        "max_rss_kib": 7438068,
+        "compiler_exit": 0
+      },
+      {
+        "module": "W09NegativeDerivativeAssembly",
+        "elapsed_seconds": 3.7928673779999826,
+        "max_rss_kib": 7403196,
+        "compiler_exit": 0
+      },
+      {
+        "module": "W09NegativeUnpairedIdentity",
+        "elapsed_seconds": 5.760535103999985,
+        "max_rss_kib": 7472792,
+        "compiler_exit": 0
+      },
+      {
+        "module": "W09NormalizedUnpairedIdentity",
+        "elapsed_seconds": 4.021576936999963,
+        "max_rss_kib": 7412212,
+        "compiler_exit": 0
+      },
+      {
+        "module": "W09ContinuationAudit",
+        "elapsed_seconds": 3.673771031000001,
+        "max_rss_kib": 7382984,
+        "compiler_exit": 0
+      }
+    ],
+    "verification": {
+      "status": "PASS",
+      "same_as_hosted_verdict": true,
+      "roots": 32,
+      "manifest_entries": 80,
+      "scope": "Existing receipt auditor rerun; not an independent proof checker"
+    }
+  },
+  "open_middle_cells": 12,
+  "new_independent_replay": "NOT_RUN",
+  "previous_R_roots": [
+    "FM06.W09.TailAdapter.tailArithmetic",
+    "FM06.W09.SharpAssembly.noStrictAtThree"
+  ],
+  "custody": {
+    "status": "PASS",
+    "custody_commit": "9ea37b9fc8cceb2be4db4ddf97a05df304a0a6fa",
+    "archives": 6,
+    "archive_bytes": 110243721,
+    "git_files_verified": 114,
+    "method": "Exact archive SHA256 and byte count locally; Git blob SHA1 and byte size readback for every archive, manifest and selected receipt; explicit missing-receipt records checked.",
+    "scope": "Artifact custody only; mathematical acceptance is separately audited.",
+    "custody_manifest_entries_verified": 113,
+    "workflow_run": 48652658126
+  }
+}

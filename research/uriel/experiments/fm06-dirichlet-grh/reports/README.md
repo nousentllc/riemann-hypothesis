@@ -1,10 +1,12 @@
 # Papers and companion studies
 
-## Current continuation study · 10 December 2026
+## Current explicit-formula study · 10 December 2026
 
-[W09 continuation report (PDF)](technical/W09-Continuation-2026-12-10/FM06_W09_Continuation_2026-12-10.pdf) · [Editable TeX](technical/W09-Continuation-2026-12-10/FM06_W09_Continuation_2026-12-10.tex) · [Results and reproducibility](technical/W09-Continuation-2026-12-10/README.md) · [Exact checkpoint](technical/W09-Continuation-2026-12-10/CHECKPOINT.md).
+[Explicit-formula report (PDF)](technical/W09-Explicit-Formula-2026-12-10/FM06_W09_Explicit_Formula_2026-12-10.pdf) · [Editable TeX](technical/W09-Explicit-Formula-2026-12-10/FM06_W09_Explicit_Formula_2026-12-10.tex) · [Results and reproducibility](technical/W09-Explicit-Formula-2026-12-10/README.md) · [Exact checkpoint](technical/W09-Explicit-Formula-2026-12-10/CHECKPOINT.md).
 
-**W09 continuation · 10 December 2026.** Lean accepted the actual full100 finite proof joined to the uniform-tail proof, with equality at modulus three, strictness above three, and the sharp-coefficient equivalence. The exact GRH-to-`LLSOutside` bridge, three conductor-saving lemmas, and three grouped negative-shift support lemmas also passed. The literal GRH-specialized global join in run 48535167521 ended without acceptance after the hosted runner lost communication. Its final compile produced no retained verdict or proof artifact; the separately accepted finite/tail result and GRH bridge remain distinct accepted results. The twelve middle-cell exclusions remain open. Stock Lean and source-built verified con-ron independently accepted one unchanged export containing the two unconditional roots `tailArithmetic` and `noStrictAtThree`; that replay does not cover the new global roots. The million-domain stream is preserved, but its bounded diagnostic replay remains incomplete.
+**W09 verification · 10 December 2026.** Lean accepted the literal composition of the actual full100 finite proof, the uniform tail, and the precise GRH-to-`LLSOutside` bridge. Its four global conclusions establish the sharp witness, equality at modulus three for that witness, strictness above three, and the sharp-coefficient equivalence. The remaining substantive arguments are `MiddlePremises` and the exact external Dirichlet GRH proposition. The global run completed in 9:04.96 with 11.45 GiB peak RSS; its seven named readbacks and cleanup passed.
+
+The analytic continuation also passed: twelve modules and 32 named roots cover real-cutoff Perron, zero/gamma convergence and interchange, the paired formula, negative-point derivatives and factorization, and the exact normalized unpaired formula with both powered residue families summable. All named roots use only the three permitted standard axioms. The twelve middle exclusions and new independent replay remain open. The earlier two-root W09 replay retains its original scope; the million-domain replay remains incomplete.
 
 The report preserves the distinction between kernel compilation, independent replay, exact artifact custody, and open analytic obligations. Earlier technical entries below are historical; the [current ledger](../RESEARCH-LEDGER.md) controls current status.
 
@@ -33,7 +35,7 @@ The manuscript develops the finite certification argument, the two Dirichlet-non
 
 **Bach–Huelsbergen continuation · 9 December 2026.** The 9 December candidate research checkpoint reports all-order computational coverage through **100 billion (24 strict records; maximum cutoff 167)** at N level, with **458 audited Lean interface declarations and 175 distinct independently replayed roots** (including definitions and controls). W09 has eight numerically supported finite bands through 10 million, twelve middle cells and a conditional LLS upper tail; the sharp global bound is still a candidate. The new v0.2.0 series adds a separate interval reconstruction, an 82,020-case odd-order arithmetic audit, and a quadratic-obstruction holdout through three billion. Stage B2 is incomplete overall (all six data compilations and 18 optimized trials passed; 10 of 18 reference trials passed). Full finite kernel coverage, scalable quadratic correspondence, independent specialist scrutiny and external replication remain open. [Current v0.2.0 manuscript catalog](research-synthesis-v0.2.0/README.md).
 
-## Current working manuscript series (v0.2.0)
+## Earlier working manuscript series (v0.2.0)
 
 [Browse the four-paper synthesis and companion catalog](research-synthesis-v0.2.0/README.md) · [Artifact inventory](research-synthesis-v0.2.0/ARTIFACTS.md) · [Claim boundaries](research-synthesis-v0.2.0/CLAIM-BOUNDARIES.md).
 
@@ -46,7 +48,7 @@ The manuscript develops the finite certification argument, the two Dirichlet-non
 
 The 94-page series is prepared locally; the PDF/TeX/ZIP transfer is pending. Existing canonical and legacy artifacts remain unchanged. The new series does not replace W07 or W11–W13.
 
-## Current continuation studies
+## Earlier finite and 27-cell studies
 
 [Wave B full100 acceptance](technical/Wave-B-2026-12-10/full100/RESULTS.md) records the complete 10M conductor aggregate and actual finite-premise composition, accepted by stock Lean on 10 December at 05:08:47 EST. The run has a separately recorded cleanup failure. [Wave C preparation](technical/W09-27-Cell-Replication-v0.1.0/RESULTS.md) records successful numerical reproduction and all 30 elementary endpoint/coverage declarations. Independent proof replay and the analytic implications remain open. [Recovery checkpoint](technical/Wave-B-2026-12-10/RECOVERY-CHECKPOINT.md).
 
@@ -58,7 +60,7 @@ The entries below retain their dated outcomes. Open-status statements from those
 **Continuation:** [Accepted expanded binary custody](technical/W14H-Independent-Recompute-v0.1.0/APPEND-CUSTODY-RECEIPT.json), [streamed aggregate resource experiment](technical/W14D10-Streamed-Aggregate-v0.1.0/README.md), [packed finite integration](technical/W14G3-Packed-Finite-Integration-v0.1.0/README.md), [independent integer middle margins](technical/W09-Directed-Integer-Middle-v0.1.0/DIRECTED-VERDICT.json), [global envelope and sharpness witness](technical/W09-Global-Envelope-v0.1.0/README.md). Consult latest ledger for gate status.
 
 
-**Latest accepted execution:** [Million-domain terminal K receipt](technical/W14D8-Million-Domain-v0.1.0/FINAL-RECEIPT.json) · [Packed-prime K pilots and 10M production](technical/W14D9-Packed-Primality-v0.1.0/PRODUCTION.md) · [Actual endpoint R and Library custody](technical/W14H-Independent-Recompute-v0.1.0/ENDPOINT-REPLAY-RECEIPT.json) · [Uniform LLS tail C/N](technical/W09-Uniform-LLS-Tail-v0.1.0/README.md). See current ledger for pending global assembly.
+**Earlier accepted execution:** [Million-domain terminal K receipt](technical/W14D8-Million-Domain-v0.1.0/FINAL-RECEIPT.json) · [Packed-prime K pilots and 10M production](technical/W14D9-Packed-Primality-v0.1.0/PRODUCTION.md) · [Actual endpoint R and Library custody](technical/W14H-Independent-Recompute-v0.1.0/ENDPOINT-REPLAY-RECEIPT.json) · [Uniform LLS tail C/N](technical/W09-Uniform-LLS-Tail-v0.1.0/README.md). See current ledger for pending global assembly.
 
 
 **10 December checkpoint:** [Million-domain assembly](technical/W14D8-Million-Domain-v0.1.0/README.md) · [10M partition and packed-prime candidate](technical/W14D9-Packed-Primality-v0.1.0/README.md) · [K-accepted conditional final band](technical/W14G2-Final-Band-v0.1.0/README.md) · [Historical dual replay and durable custody](technical/W14H-Independent-Recompute-v0.1.0/TERMINAL-CUSTODY-REPLAY-RECEIPT.json) · [W09 elementary analytic bridge](technical/W09-Analytic-Bridge-v0.1.0/README.md). Current status is controlled by the ledger; full 10M K and global closure remain open.

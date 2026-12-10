@@ -1,0 +1,55 @@
+{
+  "schema": "w09_final_document_review_v1",
+  "date": "2026-12-10",
+  "reviewer": "/root/negative_family",
+  "status": "PASS_NO_SUBSTANTIVE_CONTRADICTION_FOUND",
+  "scope": "Bounded read-only content review of final TeX, extracted PDF text and both checkpoint files; no proof work, compilation, remote writes or document edits. PDF hash checked to bind the reviewed snapshot.",
+  "files": [
+    {
+      "path": "report-delivery/FM06_W09_Explicit_Formula_2026-12-10.tex",
+      "bytes": 38147,
+      "sha256": "1dc4ff52130e9d8a47ef487d428c2b57dc88c4d7cffbe9b8e812539aae57aa9a"
+    },
+    {
+      "path": "report-delivery/extracted-text.txt",
+      "bytes": 38845,
+      "sha256": "8c09ff62c6d5c6c8530c6fc35dfca678b64abd55efdca5515c763c92b91a2e51"
+    },
+    {
+      "path": "documentation-drafts/CHECKPOINT.md",
+      "bytes": 10253,
+      "sha256": "b18b54cf9dd070dbf5133c2a6cba7dae741e57fec801556d4410ce328f9a7980"
+    },
+    {
+      "path": "documentation-drafts/CHECKPOINT.json",
+      "bytes": 18807,
+      "sha256": "5b08556708db485e5ff90000a3c8a97475581eece2befc426987ee46fe42ef71"
+    },
+    {
+      "path": "report-delivery/FM06_W09_Explicit_Formula_2026-12-10.pdf",
+      "bytes": 507108,
+      "sha256": "1da027a33f4388567a5ac4cc9d66b6e4d8eda4efdf1d29ab09547bcca9e194c9"
+    }
+  ],
+  "checks": {
+    "exact_normalized_paired_and_unpaired_formulas": "PASS",
+    "exact_external_GRH_and_character_domain_hypotheses": "PASS",
+    "same_character_multiplicity_and_full_gamma_head": "PASS",
+    "paired_summability_attribution": "PASS",
+    "negative_strip_factorization_unconditional_under_character_hypotheses": "PASS",
+    "four_global_conclusions_and_remaining_two_premises": "PASS",
+    "equality_scope_is_supplied_existential_witness": "PASS",
+    "exact_cell_rows_in_tex_extracted_text_and_checkpoint_json": 12,
+    "all_twelve_cell_statuses": "OPEN",
+    "new_analytic_and_global_replay": "NOT_RUN",
+    "expanded_32_root_inventory_matches_actual_accepted_verdict": "PASS",
+    "four_prior_wording_corrections": "APPLIED",
+    "checkpoint_endpoint_clarification": "PASS: n=0 and integral x endpoint are explicitly distinguished."
+  },
+  "findings": [],
+  "limitations": [
+    "This document review supplies no new K or R acceptance.",
+    "PDF text extraction is lossy for mathematical glyph placement; formula meaning was checked against the final TeX and accepted Lean statements. All twelve extracted numeric rows match exactly.",
+    "Layout/rendering review and archive custody are separately recorded by the responsible agents."
+  ]
+}

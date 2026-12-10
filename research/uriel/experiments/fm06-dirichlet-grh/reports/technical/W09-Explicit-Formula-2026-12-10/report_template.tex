@@ -1,0 +1,674 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,array,tabularx,enumitem,xcolor}
+\usepackage[margin=0.72in,top=0.67in,bottom=0.70in]{geometry}
+\usepackage{microtype,fancyhdr,lastpage,xurl}
+\definecolor{navy}{HTML}{18334F}
+\definecolor{muted}{HTML}{526272}
+\definecolor{pass}{HTML}{176143}
+\definecolor{pending}{HTML}{8B590A}
+\definecolor{fail}{HTML}{9B3030}
+\definecolor{pale}{HTML}{F0F4F7}
+\usepackage[unicode,colorlinks=true,linkcolor=navy,urlcolor=navy]{hyperref}
+\hypersetup{pdftitle={FM06 W09: Real-Cutoff Explicit Formula and Global Composition},pdfauthor={Justin Candler; Uriel research assistance},pdfsubject={Conditional Lean verification and exact artifact custody}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\headheight}{14pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlist[itemize]{leftmargin=15pt,itemsep=3pt,topsep=4pt}
+\setlist[enumerate]{leftmargin=18pt,itemsep=5pt,topsep=4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}FM06 W09 / Explicit formula and global composition}
+\fancyhead[R]{\small\sffamily\color{muted}10 December 2026}
+\fancyfoot[L]{\scriptsize\color{muted}Conditional statements; acceptance scope follows exact receipts.}
+\fancyfoot[R]{\small\thepage\ / \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\code}[1]{{\small\path{#1}}}
+\newcommand{\status}[2]{{\leavevmode\color{#1}\textbf{#2}}}
+\newcommand{\refe}[1]{\hyperlink{e#1}{[E#1]}}
+\newcommand{\heading}[1]{\section*{\sffamily\color{navy}#1}}
+\newcommand{\minor}[1]{\subsection*{\sffamily #1}}
+\newcommand{\hash}[1]{{\scriptsize\ttfamily #1}}
+\newcommand{\callout}[1]{\par\smallskip\noindent\fcolorbox{navy}{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}#1\end{minipage}}\par\smallskip}
+\newcommand{\GRH}{\mathsf{H}_{\mathrm{Dir}}}
+\newcommand{\Middle}{\mathsf{MiddlePremises}}
+\newcommand{\gen}{\mathsf{G}}
+\newcommand{\Zchi}{\mathcal Z_\chi}
+\newcommand{\Lchi}{\mathcal L_\chi}
+\begin{document}
+\thispagestyle{fancy}
+{\LARGE\sffamily\bfseries\color{navy}FM06 W09: Real-Cutoff Explicit Formula\\[3pt]and Global Composition}\par
+{\large\sffamily Technical continuation report}\par
+{\small\color{muted}Snapshot: @@SNAPSHOT@@. Justin Candler / Nous Enterprises.\\
+Research branch: \code{experiments/fm06-w07-formal-closure}. @@PUBLICATION_STATUS@@}
+\vspace{3pt}\hrule\vspace{5pt}
+
+\heading{1. Accepted results and the present boundary}
+The real-cutoff negative-shift analytic chain and the literal finite--tail--GRH
+global composition now have terminal Lean evidence. The analytic result supplies
+the exact W09 smoothing identity, including its two summable powered residue
+families. The global result supplies the actual sharp witness, equality,
+strictness, and coefficient-characterization conclusions from the imported
+finite and tail proofs. These are conditional mathematical results: the precise
+external Dirichlet nonvanishing proposition and the twelve middle exclusions
+remain explicit where required. \refe{1}\refe{2}\refe{3}
+
+\begin{tabularx}{\linewidth}{@{}p{0.29\linewidth}p{0.13\linewidth}Y@{}}
+\toprule
+Result or obligation & Status & Exact scope\\
+\midrule
+Core analytic gate & \status{pass}{K PASS} & Five modules; 11 named readbacks: real Perron, families, paired identity, normalization.\\
+Expanded analytic gate & @@EXPANDED_TABLE_STATUS@@ & @@EXPANDED_TABLE_SCOPE@@\\
+Literal global composition & \status{pass}{K PASS} & Seven readbacks: three actual inputs and four global conclusions.\\
+Twelve original middle cells & \status{pending}{OPEN} & No direct universal exclusion has been discharged by this continuation.\\
+New independent replay & \status{pending}{NOT RUN} & No new R verdict for the analytic or global proof closure.\\
+Exact archive custody & @@CUSTODY_TABLE_STATUS@@ & @@CUSTODY_TABLE_SCOPE@@\\
+\bottomrule
+\end{tabularx}
+
+The expanded 32-root audit includes the earlier 11 roots; these counts should
+not be added as 43 distinct declarations. All accepted named roots have only
+\code{propext}, \code{Classical.choice}, and \code{Quot.sound} in their recorded
+axiom inventories. The delivered proof objects and hashes support inspection
+and reproduction; an audit of receipts is not an independent proof checker.
+
+\callout{\textbf{The remaining global implication is substantive.}
+The accepted global interface has exactly two explicit mathematical inputs:
+\(\Middle\) and \(\GRH\). The finite premise and uniform tail are actual
+imported proofs; \code{LLSOutside} is supplied by the precise GRH adapter.
+The next mathematical gate is to construct all twelve fields of
+\(\Middle\) from \(\GRH\), using the analytic identity together with the
+principal comparison, explicit bounds, obstruction defect, and uniform
+numerical contradictions.}
+
+\minor{Scope of this report}
+This is a distinct continuation of checkpoint
+\code{0854b7ccf9a9111b6943f57d755621e715acddcb}. The original 18-page W09
+report and the 187-page version-8 synthesis remain separate historical
+deliverables. This report records new terminal evidence and the exact
+remaining interfaces; it does not claim a proof of GRH or of the Riemann
+hypothesis. \refe{7}
+
+\clearpage
+\heading{2. Exact hypotheses, notation, and conventions}
+\minor{The external proposition remains a hypothesis}
+Write \(\GRH\) for \code{Erdos985.DirichletLNonvanishingRightOfHalf}.
+Its exact quantifier pattern is
+\[
+\begin{aligned}
+&\forall N\in\mathbb N,\ N\ne0,\ \forall\chi\in\mathrm{DirChar}_{\mathbb C}(N),
+  \ \forall s\in\mathbb C,\\[-2pt]
+&\qquad \Re s>\tfrac12\ \land\ (\chi\ne1\ \lor\ s\ne1)
+  \quad\Longrightarrow\quad L(s,\chi)\ne0 .
+\end{aligned}
+\]
+The principal-character exception excludes the pole at \(s=1\).
+The proposition is not restricted to primitive characters. The analytic
+formula below separately assumes that its particular \(\chi\) is primitive
+and nonprincipal. No proof of \(\GRH\) is imported by this study. \refe{9}
+
+\begin{tabularx}{\linewidth}{@{}p{0.21\linewidth}Y@{}}
+\toprule
+Symbol & Definition or standing condition\\
+\midrule
+\(N,\chi\) & \(N\in\mathbb N\), \(N\ne0\); \(\chi\) a complex Dirichlet character modulo \(N\), primitive, \(\chi\ne1\).\\
+\(x,a\) & \(x\in\mathbb R\), \(x\ge1\); \(a\in\mathbb R\), \(0<a<1/2\).\\
+\(\kappa,m_k\) & \(\kappa=\operatorname{parity}(\chi)\in\{0,1\}\); \(m_k=2k+\kappa\), \(k\in\mathbb N\).\\
+\(\Lchi,\Zchi,m_\rho\) & \(\Lchi=\operatorname{completedLFunction}\chi\); \(\Zchi=\{\rho:\Lchi(\rho)=0\}\); \(m_\rho=\operatorname{analyticOrderNatAt}(\Lchi,\rho)\).\\
+\(D_\chi,\ell_\chi\) & \(D_\chi=\Lchi'/\Lchi\); \(\ell_\chi=L_\chi'/L_\chi\).\\
+\(G_\chi\) & The imported \code{gammaLogDeriv} expression \(-\tfrac12\log\pi+\tfrac12\psi((s+\kappa)/2)\), where \(\psi\) is the digamma function. It equals \(\gamma_\chi'/\gamma_\chi\) away from gamma poles.\\
+\bottomrule
+\end{tabularx}
+
+\minor{The finite sum is the formal sum actually compiled}
+Define the displayed smoothing sum by
+\[
+S_\chi(x,a)=\sum_{n=0}^{\lfloor x\rfloor}
+ \Lambda(n)\chi(n)\left(\frac n x\right)^a\log\!\left(\frac x n\right).
+\]
+This notation uses Lean's total real operations at \(n=0\), matching
+\code{Finset.range (Nat.floor x + 1)} literally; the term vanishes because
+\(\Lambda(0)=0\). For an integral endpoint, \(\log(x/x)=0\).
+Thus comparison with a paper convention \(1\le n<x\) requires these two
+elementary endpoint facts explicitly. The power \((n/x)^a\) is a real
+power, then cast to \(\mathbb C\); \(x^\rho\) on the residue side is a
+complex power with positive real base. \refe{1}\refe{2}
+
+\minor{Completed-L normalization matters}
+The imported gamma factor is
+\(\gamma_\chi(s)=\Gamma_{\mathbb R}(s+\kappa)\), where
+\(\Gamma_{\mathbb R}(s)=\pi^{-s/2}\Gamma(s/2)\).
+There is no silently appended conductor power in the identity
+\(\ell_\chi=D_\chi-G_\chi\). Any later functional-equation estimate must
+use the imported normalization and retain its actual conductor term.
+The formulas suppress casts only; they do not replace zero multiplicities,
+characters, cutoffs, or normalizations. \refe{10}\refe{12}
+
+\clearpage
+\heading{3. Real Perron, paired families, and justified interchange}
+The accepted real Perron theorem applies to every positive real cutoff \(x\)
+and a complex coefficient sequence \(b_n\) satisfying
+\(\sum_n\lVert b_n\rVert/n^2<\infty\), with the formal zero-index convention.
+It identifies the finite logarithmically weighted sum with the vertical
+Perron integral. The natural cutoff is replaced by the proved bracket
+\(\lfloor x\rfloor\le x<\lfloor x\rfloor+1\), not by a numerical
+rounding of \(x\). \refe{1}
+
+Set
+\[
+R_x(w)=\frac{x^w}{w^2}-\frac{\log x}{w}
+       -\frac1{w^2}-\frac{\log x}{2-w}.
+\]
+The negative shift is \(\tau=-a\); the remaining L-function argument lies
+at \(2-a>1\), inside the accepted absolute-convergence region.
+Under \(\GRH\), each completed-L zero satisfies \(\Re\rho=1/2\), hence
+\(\Re(\rho+a)=1/2+a<1\). The existing pair-domination theorem therefore
+applies without widening its domain. The controlling twelve cells even
+satisfy \(a\le23/50\), giving \(\Re(\rho+a)\le24/25\). \refe{8}\refe{12}
+
+\minor{The family theorems establish four separate requirements}
+For the zero family and the gamma family, the formal statements retain:
+termwise integrability; summability of the integral norms; summability of
+the residue family; and the equality between the integral of the sum and
+the sum of the residues. The zero series uses the actual analytic
+multiplicities. The gamma tail is compared after \(k\mapsto k+1\), and
+the finite \(k=0\) head is restored. Pointwise domination alone would
+not establish all four conclusions. \refe{1}\refe{2}
+
+The normalized paired identity is
+\[
+\begin{aligned}
+S_\chi(x,a)=x^{-a}\biggl[
+ &-\sum_{\rho\in\Zchi}m_\rho R_x(\rho+a)
+ -\sum_{k\ge0}R_x(a-m_k)\\[-2pt]
+ &-\ell_\chi(2-a)\log x\biggr].
+\end{aligned}
+\]
+The companion \code{pairedNegativeShiftIdentity} explicitly proves both
+paired residue families summable; the normalized theorem itself states the
+displayed equality. Multiplication by
+\(x^{-a}\) is linked algebraically to the exact ratio weight
+\((n/x)^a\); neither a graph nor a finite sample establishes normalization.
+\refe{1}\refe{12}
+
+\minor{Competing construction routes}
+\begin{tabularx}{\linewidth}{@{}p{0.21\linewidth}Y@{}}
+\toprule
+Route & Evidence and disposition\\
+\midrule
+H1: direct paired extension & Selected and accepted: real cutoff, \(0<a<1/2\), summable families, and interchange all have explicit declarations.\\
+H2: continuation in the shift & Not needed here. A different proof would require a complex-shift domain, locally uniform convergence, and correctly extended removable singularities.\\
+H3: integer interpolation & A possible route, but it carries a correction term and does not automatically replace integer residue powers by \(x^\rho\). It would require its own bounds.\\
+\bottomrule
+\end{tabularx}
+These are architectural alternatives, not calibrated probabilistic forecasts.
+The accepted route covers all twelve recorded smoothing parameters; no result
+for the wider interval \(1/2\le a<1\) is asserted.
+
+\clearpage
+\heading{4. Negative-point derivatives and the exact unpaired formula}
+@@EXPANDED_SECTION_STATUS@@
+
+\minor{Why the derivative uses the same character}
+The derivative of \(D_\chi\) is proved on a negative-side ball centered at
+real \(\sigma<0\), with radius \(-\sigma/2\). Under \(\GRH\), the
+Hadamard majorant controls the termwise derivative while retaining
+\(\Zchi\) and \(m_\rho\) throughout. Functional-equation transport alone
+would naturally produce the inverse-character expression
+\(D_{\chi^{-1}}'(1+a)\); identifying it with the desired own-character
+zero sum would require a separate reindexing theorem. \refe{2}\refe{12}
+
+On \(-1<\Re s<0\), the gamma factor is nonzero and differentiable.
+The accepted unconditional open-strip zero theorem gives completed-L
+nonvanishing there. Consequently \(\ell_\chi(s)=D_\chi(s)-G_\chi(s)\)
+on this open neighborhood requires primitivity and nonprincipality,
+but no GRH hypothesis. The own-zero derivative adds \(\GRH\).
+Gamma recurrence,
+\[
+G_\chi(s+2)=G_\chi(s)+\frac1{s+\kappa},
+\]
+transports the positive-point derivative and difference series while
+retaining their finite head. Equality on a neighborhood, rather than
+at a single point, justifies transferring derivatives. The assembled
+identity is
+\[
+\ell_\chi'(-a)=
+ -\sum_{\rho\in\Zchi}\frac{m_\rho}{(-a-\rho)^2}
+ -\sum_{k\ge0}\frac1{(-a+m_k)^2}.
+\]
+
+\minor{Normalized unpaired identity}
+Under precisely \(\GRH\), \(N\ne0\), primitive \(\chi\ne1\), real
+\(x\ge1\), and \(0<a<1/2\), the compiled theorem states
+\[
+\boxed{\begin{aligned}
+S_\chi(x,a)
+={}&-\sum_{\rho\in\Zchi}m_\rho\frac{x^\rho}{(\rho+a)^2}
+    -\sum_{k\ge0}\frac{x^{-m_k}}{(a-m_k)^2}\\
+ &-x^{-a}\bigl[\ell_\chi(-a)\log x+\ell_\chi'(-a)\bigr].
+\end{aligned}}
+\]
+It also proves \emph{summability of both powered families}. This is the
+statement of \code{normalizedUnpairedNegativeShiftIdentity}, with real
+weights and casts as defined on page 2. \refe{2}\refe{12}
+
+Unpairing writes each paired family as its powered family minus a
+reciprocal-square family and a logarithmic-derivative difference family.
+The latter families are already summable, so addition and pointwise
+algebra supply powered-family summability. No unproved summability
+assumption is appended to the final theorem.
+
+\textbf{Bounds remain separate.} The gamma head is \(1/a^2\) for even
+parity and \(x^{-1}/(1-a)^2\) for odd parity. These terms cannot be dropped
+using a positive-shift tail estimate. The exact identity supplies neither
+a principal/zeta lower comparison nor the conductor-dependent numerical
+upper bounds needed by a middle cell.
+
+\clearpage
+\heading{5. The four actual global statements}
+Write
+\[
+c_*=\frac2{(\log3)^2},\qquad B(n)=c_*(\log n)^2,\qquad
+\gen(n,y)\Longleftrightarrow\neg\mathsf{generationFails}(n,y).
+\]
+Here \(n,y\in\mathbb N\), and \(\gen(n,y)\) is the existing generation
+predicate for the prime cutoff \(y\). Define
+\[
+\mathsf{SharpWitness}(n)\Longleftrightarrow
+\exists y\in\mathbb N:\ \gen(n,y)\land y\le B(n)
+\land(3<n\Rightarrow y<B(n)).
+\]
+Real casts of natural quantities are suppressed in these displayed
+statements only. The accepted source imports the actual finite theorem,
+the tail/sharpness assembly, and the precise GRH-to-LLS bridge. It does
+not replace any of those inputs with a new assumed premise. \refe{3}\refe{8}
+
+\minor{Exact consequences under \(\Middle\) and \(\GRH\)}
+\begin{enumerate}[label=\textbf{\arabic*.},itemsep=8pt]
+\item \textbf{Sharp global witness} (\code{globalSharp}):
+\[
+\Middle\land\GRH\ \Longrightarrow\
+\forall n\ge3,\ \mathsf{SharpWitness}(n).
+\]
+\item \textbf{Equality characterization} (\code{globalSharpEquality}):
+\[
+\Middle\land\GRH\ \Longrightarrow\
+\forall n\ge3\ \exists y:\ 
+\gen(n,y)\land y\le B(n)\land(y=B(n)\Longleftrightarrow n=3).
+\]
+\item \textbf{Strictness above three} (\code{globalStrict}):
+\[
+\Middle\land\GRH\ \Longrightarrow\
+\forall n>3\ \exists y:\ \gen(n,y)\land y<B(n).
+\]
+\item \textbf{Optimal weak coefficient} (\code{weakUniversalIffCoefficient}):
+\[
+\Middle\land\GRH\ \Longrightarrow\
+\forall c\in\mathbb R,\quad \mathsf{WeakUniversal}(c)\Longleftrightarrow c_*\le c,
+\]
+where
+\[
+\mathsf{WeakUniversal}(c)\Longleftrightarrow
+\forall n\ge3\ \exists y:\ \gen(n,y)\land y\le c(\log n)^2.
+\]
+\end{enumerate}
+
+\minor{Equality refers to the existential witness}
+The equality theorem supplies a generating cutoff with equality exactly
+at \(n=3\); it does not define a least-cutoff function or characterize
+every possible generating cutoff. The modulus-three calculation
+\(B(3)=2\) and the impossibility of generation below two supply the
+unconditional coefficient obstruction. The upper direction of the
+coefficient theorem uses the conditional global witness. \refe{3}\refe{8}
+
+The seven readbacks consist of
+\code{FM06.WaveB.finitePremise},
+\code{FM06.W09.TailAdapter.tailArithmetic},
+\code{FM06.W09.LLSAdapter.llsOutsideOfGRH}, and the four declarations in
+\code{FM06.WaveB.GRHComposition}. The four global conclusions retain
+\(\Middle\) and \(\GRH\), with no separate \code{FinitePremise},
+\code{TailArithmetic}, or \code{LLSOutside} argument. \refe{3}
+
+\clearpage
+\heading{6. Measured resources and preserved proof objects}
+The literal composition recovered the accepted 100 batches and 2,100 producer
+objects, representing 89,461,723,864 logical import bytes. Preflight excluded
+archived local analytic foundation objects and freshly compiled both LLS
+adapters against the pinned foundation. The heavy process then imported the
+actual finite, tail, and fresh bridge closure once. \refe{3}
+
+\begin{tabularx}{\linewidth}{@{}p{0.36\linewidth}Y@{}}
+\toprule
+Literal global compilation & Terminal measurement\\
+\midrule
+Wall time / compiler exit & @@GLOBAL_WALL@@ / 0\\
+Maximum RSS & @@GLOBAL_RSS_KIB@@ KiB = @@GLOBAL_RSS_GIB@@ GiB\\
+Cgroup memory / swap peaks & @@CGROUP_MEMORY_GIB@@ GiB / @@CGROUP_SWAP_GIB@@ GiB\\
+Major page faults & @@GLOBAL_FAULTS@@\\
+CPU: user / system / wall share & 27.73 s / 197.36 s / 41\%\\
+Actual global proof object & @@GLOBAL_OLEAN_BYTES@@ bytes; SHA256 recorded on page 10\\
+Process gate / theorem audit / cleanup & PASS / PASS / PASS\\
+\bottomrule
+\end{tabularx}
+
+RSS, cgroup memory, and cgroup swap are different measurements. In particular,
+GNU time's \texttt{Swaps: 0} field does not negate the independently observed
+4 GiB cgroup swap peak. The process had no guard stop; sampled hard-cap and
+OOM counters were zero. Physical memory and swap bounds were enforced without
+a virtual-address-space limit on the mapped import closure. \refe{3}
+
+\minor{Expanded analytic compilation}
+Each module was compiled with two Lean worker threads after removal of stale
+output objects. The following are separate compiler-process measurements,
+not a sum of simultaneously resident memory. \refe{2}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+Module (common W09 prefix omitted) & Seconds & Peak RSS, GiB\\
+\midrule
+@@ANALYTIC_RESOURCE_ROWS@@
+\bottomrule
+\end{tabularx}}
+
+\minor{Independent operational bounds}
+Production limits were 12 GiB \code{memory.high}, 13 GiB \code{memory.max},
+4 GiB \code{memory.swap.max}, 200\% CPU quota, and 128 tasks. GNU timeout
+provided 1,200 seconds plus 15 seconds kill grace; systemd independently
+bounded the service at 1,235 seconds. Preflight, precompile, six telemetry
+checkpoints, and the final artifact preserved evidence across workflow
+steps. Service success alone was insufficient: the unchanged seven-root
+theorem audit remained mandatory. \refe{3}
+
+\clearpage
+\heading{7. Failed attempts, controls, and acceptance semantics}
+\begin{tabularx}{\linewidth}{@{}p{0.24\linewidth}p{0.17\linewidth}Y@{}}
+\toprule
+Attempt & Outcome & Retained interpretation\\
+\midrule
+Older GRH join\par\code{48535167521} & Not accepted & Hosted runner lost communication. No terminal compiler/resource/audit artifact was retained. The heavy step lasted 51m04s before the job ended, below its then 60-minute compiler bound. Underlying cause remains unknown.\\
+First instrumented GRH\par\code{48644212377} & Live gate rejected & The OOM fixture hit its 30-second runtime bound below the hard cap. Heavy recovery and compilation were skipped.\\
+Analytic attempt 1\par\code{48644212694} & Compilation failed & Families and Perron compiled; identity elaboration failed. Normalization then lacked its dependency, and the root audit was skipped.\\
+Analytic attempt 2\par\code{48646161151} & Compilation failed & Family aliases, subtype/cast forms, and bundled summability goals required explicit transport. No partial K promotion.\\
+\bottomrule
+\end{tabularx}
+
+In the first instrumented OOM fixture, the 48 MiB soft threshold throttled
+allocation before the 64 MiB hard cap: peak 60,018,688 bytes, with
+\code{high=597}, \code{max=0}, \code{oom=0}. The repair changed only
+that fixture to 64/64 MiB; its strict expected \code{oom-kill} result
+and all production limits were retained. The corrected live gate recorded
+an actual OOM kill, together with normal-exit and timeout controls. \refe{4}
+The successful literal composition establishes feasibility under its measured
+budget; it does not diagnose the older runner loss.
+
+\minor{What each acceptance label establishes}
+\begin{tabularx}{\linewidth}{@{}p{0.08\linewidth}p{0.26\linewidth}Y@{}}
+\toprule
+Label & Evidence & Boundary\\
+\midrule
+K & Terminal Lean compilation plus exact named-root type/axiom audit & May reuse documented accepted import objects. This is the new analytic and global result.\\
+R & Same exported proof bytes accepted by stock Lean and independent verified con-ron checker & Not run for this continuation. Prior W09 R covers two named unconditional roots.\\
+I & Archive, object, source, and manifest identities & Establishes custody and reproducibility inputs; does not prove a theorem.\\
+E & Synthetic and live operational controls & Tests harness rejection and resource behavior; does not establish K or R.\\
+\bottomrule
+\end{tabularx}
+
+The analytic auditor's 27 synthetic controls and the resource controller's
+eight local controls were exercised in normal and optimized Python; the
+fixture repair added two targeted controls. Existing join and recovery
+controls remained in place. Missing targets, admitted proofs, unexpected
+axioms, stale objects, and dependency failures remain rejection conditions.
+Receipt re-audits reproduce hosted decisions but do not constitute a
+second proof-checker implementation. \refe{1}\refe{2}\refe{3}
+
+The prior W09 R roots are \code{TailAdapter.tailArithmetic} and
+\code{SharpAssembly.noStrictAtThree}, both under \code{FM06.W09}.
+Their acceptance does not transfer to the new analytic or global closure.
+This scope statement does not negate independently scoped replay evidence
+in the older version-8 synthesis. The million-domain replay has no new
+terminal acceptance in this continuation. \refe{7}
+
+\clearpage
+\heading{8. The exact twelve-cell interface remains open}
+The global structure has twelve direct universal exclusions, with field \(i\)
+of the form
+\[
+\forall n\in\mathbb N,\quad
+L_i\le\log n\ \Longrightarrow\ \log n\le U_i\
+\Longrightarrow\ \neg\mathsf{generationFails}(n,y_i).
+\]
+It has no explicit-formula field or numerical-evidence field. All twelve
+exclusions remain unfilled after the accepted unpaired identity.
+The smoothing inputs \(a_i\) are certificate data for the intended proof
+of the fields; they are not additional structure fields. \refe{8}
+
+{\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rllll@{}}
+\toprule
+Cell & Exact \(L_i\) & Exact \(U_i\) & \(y_i\) & Exact \(a_i\) input\\
+\midrule
+@@CELL_ROWS@@
+\bottomrule
+\end{tabular*}}
+
+The \(L_i,U_i\) literals are exact rationals in the accepted Lean interface.
+The \(a_i\) certificate strings are preserved for their still-open cell
+instantiation; the corresponding comparison is not yet proved. In particular, values
+such as \code{0.42000000000000004} and \code{0.36600000000000005} must not
+be silently rounded. The order is also retained: cell 6 uses
+\code{0.34}, while cell 7 uses \code{0.36600000000000005}.
+Their exact range is \(11/50\le a_i\le23/50<1/2\). \refe{8}
+
+\minor{What the interface already supplies}
+The accepted endpoint and coverage declarations provide the transfer once
+the exclusions are proved:
+\code{cellNEndpoint}, \code{endpointStrictTransfer},
+\code{middleCellCover}, and \code{middleAssembly}.
+These should be reused with their exact interval and witness hypotheses.
+The twelve cells cover the controlling logarithmic interval from
+\(16.11809565095832\) to \(58.04575811833818\), with common closed endpoints.
+
+The intended smoothing cutoff is a real quantity determined by the
+certificate, conventionally \(x_i=c_*L_i^2\). The source describes \(y_i\)
+as the corresponding integer cutoff, but the analytic budget still needs
+the exact link used by each certificate. Substituting \(y_i\) or \(y_i+1\)
+for \(x_i\) changes the weight and cannot be done without a proved
+comparison or a recomputed certified budget.
+
+\callout{\textbf{The 27-cell extension is separate.}
+Its earlier numerical reproduction and elementary endpoint checks do not
+instantiate these twelve universal exclusions. The present report makes
+no automatic transfer from that preparation to \(\Middle\).}
+
+\clearpage
+\heading{9. The remaining implication chain}
+The next complete mathematical target is a theorem
+\[
+\GRH\longrightarrow\Middle
+\]
+whose output contains the twelve exact exclusions on page 8. Merely adding
+the explicit-formula identity as another hypothesis would leave the intended
+global closure unfinished. The following steps specify the missing
+connections and their usable accepted inputs. \refe{8}\refe{10}\refe{12}
+
+\begin{enumerate}[itemsep=7pt]
+\item \textbf{Instantiate the accepted obstruction witness.}
+From \(\mathsf{generationFails}(n,y_i)\), derive \(n>0\) using the cell's
+positive lower log endpoint and apply
+\code{FM06.Obstruction.fails_iff_primitiveCost}.
+The available witness supplies \(f\ne0\), a primitive character of prime
+order, and \(\mathsf{obstructionCost}(f,y_i,\chi)\mid n\).
+Install \code{NeZero f} and derive \(\chi\ne1\) before applying the
+analytic formula. Annihilator existence is already represented by this
+accepted algebraic input; its exact side conditions still need binding.
+
+\item \textbf{Prove the principal/zeta comparison with the same smoothing.}
+Supply the correct principal pole and main term at the same real \(x_i\)
+and exponent \(a_i\). The nonprincipal theorem explicitly assumes
+\(\chi\ne1\), so substituting the principal character is unavailable.
+
+\item \textbf{Prove explicit analytic bounds.}
+Reflect and bound \(\ell_\chi(-a)\) and \(\ell_\chi'(-a)\), and bound the
+powered zero and gamma sums by the certificate's exact constants.
+Convergence and equality alone give no such inequalities.
+Retain both parity branches and their finite gamma heads.
+
+\item \textbf{Derive the exact prime-power obstruction defect.}
+Convert annihilation at eligible primes into the difference between the
+principal weighted sum and the real part of the character weighted sum.
+Distinguish primes dividing the conductor from suppressed primes outside
+it. Prove the phase/order bound actually used in the numerical budget.
+
+\item \textbf{Apply conductor saving with its correct coefficient.}
+The accepted \code{conductorLogBudget}, \code{conductorSaving}, and
+\code{obstructionCostLogBudget} provide arithmetic log-budget inputs.
+Supply the specific nonnegative analytic coefficient and justify the
+finite prime budget or top-\(k\) optimization before substitution.
+
+\item \textbf{Bind the exact cell data.}
+Connect \(x_i\), \(y_i\), the original decimal \(a_i\), and both logarithmic
+endpoints. Any change of cutoff, smoothing parameter, or endpoint
+rounding requires a theorem or renewed exact certification of the changed
+budget.
+
+\item \textbf{Obtain a uniform contradiction and fill each field.}
+The final numerical inequality must hold throughout the entire closed
+interval, for every admissible primitive obstruction witness, both
+parities, and each remaining budget branch. Turn the contradiction into
+the exact \code{celli} field, then apply the accepted middle assembly.
+\end{enumerate}
+
+The strategic bottleneck has moved from the existence of a suitable
+real-cutoff explicit formula to its quantitative use in the obstruction
+argument. The formula, same-character derivatives, and literal global
+assembly are available inputs. Principal comparison, analytic estimates,
+the defect inequality, and the twelve uniform certified contradictions
+remain the principal mathematical bridges.
+
+\clearpage
+\heading{10. Exact custody and reproduction}
+@@CUSTODY_PARAGRAPH@@
+
+The archive set keeps failed attempts alongside accepted results. Artifact
+IDs, source commits, authenticated metadata digests, exact lengths, ZIP CRC,
+and internal manifests were verified. Custody uses the established
+64 MiB part scheme and exact restoration helper; current archive sizes fit
+within one part each. The public portable runtime and its split transport
+exports are excluded from Git custody. \refe{11}
+
+{\small
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\toprule
+Archive role & Artifact ID & Exact bytes\\
+\midrule
+Initial instrumented GRH failure & 16454296966 & 53,082,757\\
+Accepted literal GRH composition & 16457717195 & 53,545,524\\
+Analytic attempt 1 & 16455996667 & 385,320\\
+Analytic attempt 2 & 16456377300 & 386,634\\
+Accepted core analytic gate & @@CORE_ARTIFACT@@ & @@CORE_ARTIFACT_BYTES@@\\
+@@EXPANDED_ARCHIVE_ROW@@
+\bottomrule
+\end{tabularx}}
+
+\minor{Accepted exact archive and object digests}
+{\small
+\textbf{Core analytic ZIP:}\par
+\hash{@@CORE_SHA@@}\par
+\textbf{Expanded analytic ZIP:}\par
+\hash{@@EXPANDED_SHA@@}\par
+\textbf{Global composition ZIP:}\par
+\hash{@@GLOBAL_SHA@@}\par
+\textbf{Actual global \code{W14WaveBGRHGlobal.olean}:}\par
+\hash{@@GLOBAL_OLEAN_SHA@@}\par}
+
+\minor{Reproduce the documented acceptance boundary}
+\begin{enumerate}[itemsep=4pt]
+\item Check out the exact source commit named by the relevant receipt.
+Restore its archive through \code{restore_archive.py}; verify
+\code{ARCHIVE.json} and the inner \code{SHA256SUMS}.
+\item Restore the pinned imports and toolchain specified by that protocol.
+The accepted environment is Lean 4.35.0
+(\code{eb6cafb7290e8bd5f2937522d8d804f58f02bafc}) and Mathlib
+\code{56a005855ea17e0b0958f73ec801ae140b0a1679}.
+\item Run the actual module compiler and named-root auditor. Re-auditing
+a downloaded log reproduces a receipt decision; recompiling the source
+repeats K under the documented import boundary.
+\item To claim R, separately export the intended proof closure and obtain
+terminal acceptance of those same bytes from both specified checkers.
+Archive restoration or ordinary K compilation does not supply that result.
+\end{enumerate}
+
+Local development retained 15 compiler attempts (12 successful and three
+failed) in a 67,742-byte diagnostic archive. All twelve final local
+\code{.olean} files are byte-identical to the accepted hosted objects;
+\code{LOCAL-HOSTED-OBJECT-READBACK.json} records each hash and length.
+This is exact reproduction with the same Lean implementation, not R. \refe{2}
+
+The supplied TeX is editable and self-contained. \code{build_report.py}
+rebuilds it from the retained \code{report_data.json} and template,
+validates the accepted-root inventories, and compiles the PDF. The report
+build and rendered-page review are recorded in the delivery validation
+files; they are document checks, not additional mathematical acceptance.
+
+\clearpage
+\heading{11. Evidence index and research provenance}
+{\small
+\begin{description}[leftmargin=24pt,labelwidth=21pt,itemsep=6pt,topsep=2pt]
+\item[\hypertarget{e1}{E1}] \textbf{Core analytic gate.}
+\href{https://github.com/nousentllc/riemann-hypothesis/actions/runs/@@CORE_RUN@@}{Run @@CORE_RUN@@};
+source \code{@@CORE_SOURCE@@}. Five modules and 11 roots; exact artifact and
+digest on page 10.
+\item[\hypertarget{e2}{E2}] \textbf{Expanded analytic gate.}
+@@EXPANDED_REFERENCE@@
+\item[\hypertarget{e3}{E3}] \textbf{Literal finite--tail--precise-GRH composition.}
+\href{https://github.com/nousentllc/riemann-hypothesis/actions/runs/@@GLOBAL_RUN@@}{Run @@GLOBAL_RUN@@};
+source \code{@@GLOBAL_SOURCE@@}. Seven-root verdict, actual proof object,
+production identity, telemetry, and cleanup.
+\item[\hypertarget{e4}{E4}] \textbf{Retained live-control failure.}
+\href{https://github.com/nousentllc/riemann-hypothesis/actions/runs/48644212377}{Run 48644212377};
+artifact 16454296966. Corrected fixture and actual OOM receipt are retained
+in E3.
+\item[\hypertarget{e5}{E5}] \textbf{Retained analytic failure 1.}
+\href{https://github.com/nousentllc/riemann-hypothesis/actions/runs/48644212694}{Run 48644212694};
+source \code{22ba74e38a93b66b360badf50c82c42b07d55faa}.
+\item[\hypertarget{e6}{E6}] \textbf{Retained analytic failure 2.}
+\href{https://github.com/nousentllc/riemann-hypothesis/actions/runs/48646161151}{Run 48646161151};
+source \code{56fb030e970f21fd4ba0858411f5734726104d45}.
+\item[\hypertarget{e7}{E7}] \textbf{Prior checkpoint and W09 replay scope.}
+\href{https://github.com/nousentllc/riemann-hypothesis/commit/0854b7ccf9a9111b6943f57d755621e715acddcb}{Research checkpoint};
+\href{https://github.com/nousentllc/riemann-hypothesis/actions/runs/48528340023}{two-root W09 R run 48528340023};
+\href{https://github.com/nousentllc/riemann-hypothesis/actions/runs/48535167521}{older failed GRH join};
+\href{https://github.com/nousentllc/riemann-hypothesis/actions/runs/48485977874}{million-domain export}.
+\item[\hypertarget{e8}{E8}] \textbf{Exact middle interface and original inputs.}
+\href{https://github.com/nousentllc/riemann-hypothesis/blob/8f5dd5fa3c2b69c8ffb8a5b6f67db03128cde1f3/research/uriel/experiments/fm06-dirichlet-grh/ci/w09-global-envelope/W09GlobalEnvelope.lean}{Global interface source};
+\href{https://github.com/nousentllc/riemann-hypothesis/blob/b915a5bdef1d00e1379867323b5aa511c550226c/research/uriel/experiments/fm06-dirichlet-grh/reports/research-synthesis-v0.2.1-w09/packet/evidence/middle-exact-inputs.csv}{exact smoothing-input CSV}.
+The remaining-interface review is retained as \code{MIDDLE-INTERFACE-REVIEW.md};
+\code{STATEMENT-REVIEW.md} supersedes its earlier candidate-status descriptions.
+\item[\hypertarget{e9}{E9}] \textbf{External GRH proposition and LLS source.}
+\href{https://github.com/senamakel/erdos-985/blob/9538edb73dc72c8fdc04b4e0df076c8930ee2fba/Erdos985/Statement.lean}{Pinned Erdos985 statement};
+\href{https://github.com/senamakel/lls-grh/blob/649ccd812871bba1c41e7a9783ac267d4bdce574/LLS/Thm11/Main.lean}{pinned LLS theorem}.
+\item[\hypertarget{e10}{E10}] \textbf{Accepted upstream bridge and arithmetic sources.}
+\href{https://github.com/nousentllc/riemann-hypothesis/actions/runs/48534115645}{Run 48534115645},
+analytic artifact 16400267409 and conductor artifact 16401190701.
+\item[\hypertarget{e11}{E11}] \textbf{New custody.} @@CUSTODY_REFERENCE@@
+\item[\hypertarget{e12}{E12}] \textbf{Analytic source and method record.}
+\href{https://github.com/nousentllc/riemann-hypothesis/tree/@@EXPANDED_SOURCE@@/research/uriel/experiments/fm06-dirichlet-grh/ci/w09-negative-shift-families}{Pinned analytic protocol and modules}.
+The delivered method record states hypotheses, conventions, normalization,
+and remaining interfaces; terminal receipts determine acceptance rather
+than historical candidate comments.
+\end{description}}
+
+\minor{Human and AI contribution}
+Justin Candler directed the research continuation within the Nous Enterprises
+program. Uriel assisted with source recovery, proof drafting, compiler-guided
+repair, audit controls, resource instrumentation, and report preparation.
+The formal compiler and checker outcomes are machine-verification evidence
+with the boundaries stated here. This report makes no claim of independent
+human peer review. Source review, K acceptance, R acceptance, and byte custody
+remain distinct activities.
+\end{document}

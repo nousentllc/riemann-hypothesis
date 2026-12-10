@@ -1,0 +1,593 @@
+FM06 W09 / Explicit formula and global composition                                                               10 December 2026
+
+
+
+FM06 W09: Real-Cutoff Explicit Formula
+and Global Composition
+Technical continuation report
+Snapshot: 10 December 2026. Justin Candler / Nous Enterprises.
+Research branch: experiments/fm06-w07-formal-closure. Terminal scientific and custody evidence verified.
+
+
+
+1. Accepted results and the present boundary
+The real-cutoff negative-shift analytic chain and the literal finite–tail–GRH global composition now have terminal
+Lean evidence. The analytic result supplies the exact W09 smoothing identity, including its two summable powered
+residue families. The global result supplies the actual sharp witness, equality, strictness, and coefficient-characterization
+conclusions from the imported finite and tail proofs. These are conditional mathematical results: the precise external
+Dirichlet nonvanishing proposition and the twelve middle exclusions remain explicit where required. [E1][E2][E3]
+
+Result or obligation                         Status                Exact scope
+Core analytic gate                           K PASS                Five modules; 11 named readbacks: real Perron, families, paired
+                                                                   identity, normalization.
+Expanded analytic gate                       K PASS                Twelve modules; 32 readbacks, including the negative
+                                                                   derivatives and exact normalized unpaired formula.
+Literal global composition                   K PASS                Seven readbacks: three actual inputs and four global
+                                                                   conclusions.
+Twelve original middle cells                 OPEN                  No direct universal exclusion has been discharged by this
+                                                                   continuation.
+New independent replay                       NOT RUN               No new R verdict for the analytic or global proof closure.
+Exact archive custody                        I PASS                Six exact archives; 110,243,721 bytes; 114 Git blob identities
+                                                                   and 113 custody checksums verified.
+
+The expanded 32-root audit includes the earlier 11 roots; these counts should not be added as 43 distinct declarations.
+All accepted named roots have only propext, Classical.choice, and Quot.sound in their recorded axiom inventories.
+The delivered proof objects and hashes support inspection and reproduction; an audit of receipts is not an independent
+proof checker.
+
+The remaining global implication is substantive. The accepted global interface has exactly two explicit
+mathematical inputs: MiddlePremises and HDir . The finite premise and uniform tail are actual imported proofs;
+LLSOutside is supplied by the precise GRH adapter. The next mathematical gate is to construct all twelve fields
+of MiddlePremises from HDir , using the analytic identity together with the principal comparison, explicit bounds,
+obstruction defect, and uniform numerical contradictions.
+
+
+Scope of this report
+This is a distinct continuation of checkpoint 0854b7ccf9a9111b6943f57d755621e715acddcb. The original 18-page W09
+report and the 187-page version-8 synthesis remain separate historical deliverables. This report records new terminal
+evidence and the exact remaining interfaces; it does not claim a proof of GRH or of the Riemann hypothesis. [E7]
+
+
+
+
+Conditional statements; acceptance scope follows exact receipts.                                                            1 / 11
+FM06 W09 / Explicit formula and global composition                                                        10 December 2026
+
+
+
+2. Exact hypotheses, notation, and conventions
+
+The external proposition remains a hypothesis
+Write HDir for Erdos985.DirichletLNonvanishingRightOfHalf. Its exact quantifier pattern is
+
+                                       ∀N ∈ N, N ̸= 0, ∀χ ∈ DirCharC (N ), ∀s ∈ C,
+                                          ℜs > 21 ∧ (χ ̸= 1 ∨ s ̸= 1) =⇒ L(s, χ) ̸= 0.
+
+The principal-character exception excludes the pole at s = 1. The proposition is not restricted to primitive characters.
+The analytic formula below separately assumes that its particular χ is primitive and nonprincipal. No proof of HDir is
+imported by this study. [E9]
+
+Symbol                           Definition or standing condition
+N, χ                             N ∈ N, N ̸= 0; χ a complex Dirichlet character modulo N , primitive, χ ̸= 1.
+x, a                             x ∈ R, x ≥ 1; a ∈ R, 0 < a < 1/2.
+κ, mk                            κ = parity(χ) ∈ {0, 1}; mk = 2k + κ, k ∈ N.
+Lχ , Zχ , mρ                     Lχ = completedLFunction χ; Zχ = {ρ : Lχ (ρ) = 0}; mρ = analyticOrderNatAt(Lχ , ρ).
+Dχ , ℓχ                          Dχ = L′χ /Lχ ; ℓχ = L′χ /Lχ .
+Gχ                               The imported gammaLogDeriv expression − 21 log π + 12 ψ((s + κ)/2), where ψ is the digamma
+                                 function. It equals γχ′ /γχ away from gamma poles.
+
+
+The finite sum is the formal sum actually compiled
+Define the displayed smoothing sum by
+                                                              ⌊x⌋               n a         x
+                                                              X
+                                                Sχ (x, a) =         Λ(n)χ(n)            log         .
+                                                              n=0
+                                                                                x              n
+
+This notation uses Lean’s total real operations at n = 0, matching Finset.range(Nat.floorx+1) literally; the term
+vanishes because Λ(0) = 0. For an integral endpoint, log(x/x) = 0. Thus comparison with a paper convention
+1 ≤ n < x requires these two elementary endpoint facts explicitly. The power (n/x)a is a real power, then cast to C;
+xρ on the residue side is a complex power with positive real base. [E1][E2]
+
+
+Completed-L normalization matters
+The imported gamma factor is γχ (s) = ΓR (s + κ), where ΓR (s) = π −s/2 Γ(s/2). There is no silently appended conductor
+power in the identity ℓχ = Dχ − Gχ . Any later functional-equation estimate must use the imported normalization and
+retain its actual conductor term. The formulas suppress casts only; they do not replace zero multiplicities, characters,
+cutoffs, or normalizations. [E10][E12]
+
+
+
+
+Conditional statements; acceptance scope follows exact receipts.                                                     2 / 11
+FM06 W09 / Explicit formula and global composition                                                       10 December 2026
+
+
+
+3. Real Perron, paired families, and justified interchange
+The
+P accepted    real Perron theorem applies to every positive real cutoff x and a complex coefficient sequence bn satisfying
+           2
+    ∥b
+  n n  ∥/n   < ∞, with the formal zero-index convention. It identifies the finite logarithmically weighted sum with the
+vertical Perron integral. The natural cutoff is replaced by the proved bracket ⌊x⌋ ≤ x < ⌊x⌋ + 1, not by a numerical
+rounding of x. [E1]
+Set
+                                                 xw     log x     1    log x
+                                                     −
+                                                  Rx (w) =     − 2−          .
+                                                 w2       w      w     2−w
+The negative shift is τ = −a; the remaining L-function argument lies at 2 − a > 1, inside the accepted absolute-
+convergence region. Under HDir , each completed-L zero satisfies ℜρ = 1/2, hence ℜ(ρ + a) = 1/2 + a < 1. The existing
+pair-domination theorem therefore applies without widening its domain. The controlling twelve cells even satisfy
+a ≤ 23/50, giving ℜ(ρ + a) ≤ 24/25. [E8][E12]
+
+
+The family theorems establish four separate requirements
+For the zero family and the gamma family, the formal statements retain: termwise integrability; summability of the
+integral norms; summability of the residue family; and the equality between the integral of the sum and the sum of the
+residues. The zero series uses the actual analytic multiplicities. The gamma tail is compared after k 7→ k + 1, and the
+finite k = 0 head is restored. Pointwise domination alone would not establish all four conclusions. [E1][E2]
+The normalized paired identity is
+                                                       X                 X
+                                      Sχ (x, a) = x−a −   mρ Rx (ρ + a) −   Rx (a − mk )
+                                                             ρ∈Zχ                 k≥0
+                                                                             
+                                                           − ℓχ (2 − a) log x .
+
+The companion pairedNegativeShiftIdentity explicitly proves both paired residue families summable; the normalized
+theorem itself states the displayed equality. Multiplication by x−a is linked algebraically to the exact ratio weight
+(n/x)a ; neither a graph nor a finite sample establishes normalization. [E1][E12]
+
+
+Competing construction routes
+
+Route                            Evidence and disposition
+H1: direct paired exten-    Selected and accepted: real cutoff, 0 < a < 1/2, summable families, and interchange all
+sion                        have explicit declarations.
+H2: continuation in the     Not needed here. A different proof would require a complex-shift domain, locally uniform
+shift                       convergence, and correctly extended removable singularities.
+H3: integer interpolation   A possible route, but it carries a correction term and does not automatically replace integer
+                            residue powers by xρ . It would require its own bounds.
+These are architectural alternatives, not calibrated probabilistic forecasts. The accepted route covers all twelve recorded
+smoothing parameters; no result for the wider interval 1/2 ≤ a < 1 is asserted.
+
+
+
+
+Conditional statements; acceptance scope follows exact receipts.                                                     3 / 11
+FM06 W09 / Explicit formula and global composition                                                        10 December 2026
+
+
+
+4. Negative-point derivatives and the exact unpaired formula
+Accepted in the expanded 32-root gate. All twelve modules compiled; each named readback has exactly the
+three standard axioms. The final statement includes both powered-family summability conclusions. [E2]
+
+
+Why the derivative uses the same character
+The derivative of Dχ is proved on a negative-side ball centered at real σ < 0, with radius −σ/2. Under HDir , the
+Hadamard majorant controls the termwise derivative while retaining Zχ and mρ throughout. Functional-equation
+transport alone would naturally produce the inverse-character expression Dχ′ −1 (1 + a); identifying it with the desired
+own-character zero sum would require a separate reindexing theorem. [E2][E12]
+On −1 < ℜs < 0, the gamma factor is nonzero and differentiable. The accepted unconditional open-strip zero theorem
+gives completed-L nonvanishing there. Consequently ℓχ (s) = Dχ (s) − Gχ (s) on this open neighborhood requires
+primitivity and nonprincipality, but no GRH hypothesis. The own-zero derivative adds HDir . Gamma recurrence,
+                                                                                1
+                                                       Gχ (s + 2) = Gχ (s) +       ,
+                                                                               s+κ
+transports the positive-point derivative and difference series while retaining their finite head. Equality on a neighborhood,
+rather than at a single point, justifies transferring derivatives. The assembled identity is
+                                                           X          mρ       X      1
+                                           ℓ′χ (−a) = −                      −               .
+                                                                   (−a − ρ)2     (−a + mk )2
+                                                          ρ∈Zχ                k≥0
+
+
+
+Normalized unpaired identity
+Under precisely HDir , N ̸= 0, primitive χ ̸= 1, real x ≥ 1, and 0 < a < 1/2, the compiled theorem states
+
+                                                             X        xρ       X x−mk
+                                           Sχ (x, a) = −            mρ     2
+                                                                             −
+                                                                   (ρ + a)          (a − mk )2
+                                                           ρ∈Zχ                k≥0
+
+                                                         − x−a ℓχ (−a) log x + ℓ′χ (−a) .
+                                                                                      
+
+
+It also proves summability of both powered families. This is the statement of normalizedUnpairedNegativeShiftIdentity,
+with real weights and casts as defined on page 2. [E2][E12]
+Unpairing writes each paired family as its powered family minus a reciprocal-square family and a logarithmic-derivative
+difference family. The latter families are already summable, so addition and pointwise algebra supply powered-family
+summability. No unproved summability assumption is appended to the final theorem.
+Bounds remain separate. The gamma head is 1/a2 for even parity and x−1 /(1 − a)2 for odd parity. These terms
+cannot be dropped using a positive-shift tail estimate. The exact identity supplies neither a principal/zeta lower
+comparison nor the conductor-dependent numerical upper bounds needed by a middle cell.
+
+
+
+
+Conditional statements; acceptance scope follows exact receipts.                                                      4 / 11
+FM06 W09 / Explicit formula and global composition                                                          10 December 2026
+
+
+
+5. The four actual global statements
+Write
+                                   2
+                         c∗ =            ,      B(n) = c∗ (log n)2 ,   G(n, y) ⇐⇒ ¬generationFails(n, y).
+                                (log 3)2
+Here n, y ∈ N, and G(n, y) is the existing generation predicate for the prime cutoff y. Define
+
+                           SharpWitness(n) ⇐⇒ ∃y ∈ N : G(n, y) ∧ y ≤ B(n) ∧ (3 < n ⇒ y < B(n)).
+
+Real casts of natural quantities are suppressed in these displayed statements only. The accepted source imports the
+actual finite theorem, the tail/sharpness assembly, and the precise GRH-to-LLS bridge. It does not replace any of
+those inputs with a new assumed premise. [E3][E8]
+
+
+Exact consequences under MiddlePremises and HDir
+ 1. Sharp global witness (globalSharp):
+
+                                         MiddlePremises ∧ HDir =⇒ ∀n ≥ 3, SharpWitness(n).
+
+ 2. Equality characterization (globalSharpEquality):
+
+                      MiddlePremises ∧ HDir =⇒ ∀n ≥ 3 ∃y : G(n, y) ∧ y ≤ B(n) ∧ (y = B(n) ⇐⇒ n = 3).
+
+ 3. Strictness above three (globalStrict):
+
+                                     MiddlePremises ∧ HDir =⇒ ∀n > 3 ∃y : G(n, y) ∧ y < B(n).
+
+ 4. Optimal weak coefficient (weakUniversalIffCoefficient):
+
+                                 MiddlePremises ∧ HDir =⇒ ∀c ∈ R,        WeakUniversal(c) ⇐⇒ c∗ ≤ c,
+
+     where
+                                       WeakUniversal(c) ⇐⇒ ∀n ≥ 3 ∃y : G(n, y) ∧ y ≤ c(log n)2 .
+
+
+Equality refers to the existential witness
+The equality theorem supplies a generating cutoff with equality exactly at n = 3; it does not define a least-cutoff
+function or characterize every possible generating cutoff. The modulus-three calculation B(3) = 2 and the impossibility
+of generation below two supply the unconditional coefficient obstruction. The upper direction of the coefficient theorem
+uses the conditional global witness. [E3][E8]
+The seven readbacks consist of FM06.WaveB.finitePremise, FM06.W09.TailAdapter.tailArithmetic, FM06.W09.LLSAdap
+ter.llsOutsideOfGRH, and the four declarations in FM06.WaveB.GRHComposition. The four global conclusions retain
+MiddlePremises and HDir , with no separate FinitePremise, TailArithmetic, or LLSOutside argument. [E3]
+
+
+
+
+Conditional statements; acceptance scope follows exact receipts.                                                      5 / 11
+FM06 W09 / Explicit formula and global composition                                                      10 December 2026
+
+
+
+6. Measured resources and preserved proof objects
+The literal composition recovered the accepted 100 batches and 2,100 producer objects, representing 89,461,723,864
+logical import bytes. Preflight excluded archived local analytic foundation objects and freshly compiled both LLS
+adapters against the pinned foundation. The heavy process then imported the actual finite, tail, and fresh bridge
+closure once. [E3]
+
+Literal global compilation                             Terminal measurement
+Wall time / compiler exit                              9:04.96 / 0
+Maximum RSS                                            12,009,040 KiB = 11.45 GiB
+Cgroup memory / swap peaks                             12.002 GiB / 4.00 GiB
+Major page faults                                      2,492,673
+CPU: user / system / wall share                        27.73 s / 197.36 s / 41%
+Actual global proof object                             14,968 bytes; SHA256 recorded on page 10
+Process gate / theorem audit / cleanup                 PASS / PASS / PASS
+
+RSS, cgroup memory, and cgroup swap are different measurements. In particular, GNU time’s Swaps: 0 field does
+not negate the independently observed 4 GiB cgroup swap peak. The process had no guard stop; sampled hard-cap
+and OOM counters were zero. Physical memory and swap bounds were enforced without a virtual-address-space limit
+on the mapped import closure. [E3]
+
+
+Expanded analytic compilation
+Each module was compiled with two Lean worker threads after removal of stale output objects. The following are
+separate compiler-process measurements, not a sum of simultaneously resident memory. [E2]
+
+Module (common W09 prefix omitted)                                                                Seconds   Peak RSS, GiB
+NegativeShiftEstimates                                                                               4.48           7.066
+RealPerron                                                                                           4.18           7.062
+NegativeShiftFamilies                                                                                4.10           7.069
+NegativeShiftIdentity                                                                                7.40           7.132
+NormalizedNegativeShift                                                                              3.65           7.059
+NegativeGammaDerivative                                                                              4.42           7.073
+NegativeGammaSeries                                                                                  3.85           7.064
+NegativeLogDerivative                                                                                4.33           7.064
+NegativeZeroDerivative                                                                               5.47           7.093
+NegativeDerivativeAssembly                                                                           3.79           7.060
+NegativeUnpairedIdentity                                                                             5.76           7.127
+NormalizedUnpairedIdentity                                                                           4.02           7.069
+ContinuationAudit                                                                                    3.67           7.041
+
+
+Independent operational bounds
+Production limits were 12 GiB memory.high, 13 GiB memory.max, 4 GiB memory.swap.max, 200% CPU quota, and 128
+tasks. GNU timeout provided 1,200 seconds plus 15 seconds kill grace; systemd independently bounded the service
+at 1,235 seconds. Preflight, precompile, six telemetry checkpoints, and the final artifact preserved evidence across
+workflow steps. Service success alone was insufficient: the unchanged seven-root theorem audit remained mandatory.
+[E3]
+
+
+
+
+Conditional statements; acceptance scope follows exact receipts.                                                   6 / 11
+FM06 W09 / Explicit formula and global composition                                                               10 December 2026
+
+
+
+7. Failed attempts, controls, and acceptance semantics
+
+Attempt                              Outcome                       Retained interpretation
+Older GRH join                       Not accepted                  Hosted runner lost communication. No terminal
+48535167521                                                        compiler/resource/audit artifact was retained. The heavy step
+                                                                   lasted 51m04s before the job ended, below its then 60-minute
+                                                                   compiler bound. Underlying cause remains unknown.
+First instrumented GRH               Live gate rejected            The OOM fixture hit its 30-second runtime bound below the
+48644212377                                                        hard cap. Heavy recovery and compilation were skipped.
+Analytic attempt 1                   Compilation failed            Families and Perron compiled; identity elaboration failed.
+48644212694                                                        Normalization then lacked its dependency, and the root audit
+                                                                   was skipped.
+Analytic attempt 2                   Compilation failed            Family aliases, subtype/cast forms, and bundled summability
+48646161151                                                        goals required explicit transport. No partial K promotion.
+
+In the first instrumented OOM fixture, the 48 MiB soft threshold throttled allocation before the 64 MiB hard cap:
+peak 60,018,688 bytes, with high=597, max=0, oom=0. The repair changed only that fixture to 64/64 MiB; its strict
+expected oom-kill result and all production limits were retained. The corrected live gate recorded an actual OOM kill,
+together with normal-exit and timeout controls. [E4] The successful literal composition establishes feasibility under its
+measured budget; it does not diagnose the older runner loss.
+
+
+What each acceptance label establishes
+
+Label         Evidence                                 Boundary
+K             Terminal     Lean     compila-           May reuse documented accepted import objects. This is the new analytic
+              tion plus exact named-root               and global result.
+              type/axiom audit
+R             Same exported proof bytes ac-            Not run for this continuation. Prior W09 R covers two named
+              cepted by stock Lean and inde-           unconditional roots.
+              pendent verified con-ron check-
+              er
+I             Archive, object, source, and             Establishes custody and reproducibility inputs; does not prove a theorem.
+              manifest identities
+E             Synthetic and live operational           Tests harness rejection and resource behavior; does not establish K or R.
+              controls
+
+The analytic auditor’s 27 synthetic controls and the resource controller’s eight local controls were exercised in normal
+and optimized Python; the fixture repair added two targeted controls. Existing join and recovery controls remained in
+place. Missing targets, admitted proofs, unexpected axioms, stale objects, and dependency failures remain rejection
+conditions. Receipt re-audits reproduce hosted decisions but do not constitute a second proof-checker implementation.
+[E1][E2][E3]
+The prior W09 R roots are TailAdapter.tailArithmetic and SharpAssembly.noStrictAtThree, both under FM06.W09.
+Their acceptance does not transfer to the new analytic or global closure. This scope statement does not negate
+independently scoped replay evidence in the older version-8 synthesis. The million-domain replay has no new terminal
+acceptance in this continuation. [E7]
+
+
+
+
+Conditional statements; acceptance scope follows exact receipts.                                                            7 / 11
+FM06 W09 / Explicit formula and global composition                                                     10 December 2026
+
+
+
+8. The exact twelve-cell interface remains open
+The global structure has twelve direct universal exclusions, with field i of the form
+
+                               ∀n ∈ N,      Li ≤ log n =⇒ log n ≤ Ui =⇒ ¬generationFails(n, yi ).
+
+It has no explicit-formula field or numerical-evidence field. All twelve exclusions remain unfilled after the accepted
+unpaired identity. The smoothing inputs ai are certificate data for the intended proof of the fields; they are not
+additional structure fields. [E8]
+
+Cell                Exact Li                                Exact Ui                  yi            Exact ai input
+  1                 16.11809565095832                       17.095055336743457        430           0.46
+  2                 17.095055336743457                      18.3639593609273          484           0.448
+  3                 18.3639593609273                        19.70783787010705         558           0.432
+  4                 19.70783787010705                       21.47053685576734         643           0.42000000000000004
+  5                 21.47053685576734                       23.473546180345075        763           0.398
+  6                 23.473546180345075                      26.021830899046545        913           0.34
+  7                 26.021830899046545                      29.160643441257857        1122          0.36600000000000005
+  8                 29.160643441257857                      32.98611183922858         1409          0.34400000000000003
+  9                 32.98611183922858                       37.50999337381991         1803          0.326
+ 10                 37.50999337381991                       43.15858408894152         2331          0.31
+ 11                 43.15858408894152                       50.05375811833818         3086          0.29200000000000004
+ 12                 50.05375811833818                       58.04575811833818         4151          0.22
+
+The Li , Ui literals are exact rationals in the accepted Lean interface. The ai certificate strings are preserved for
+their still-open cell instantiation; the corresponding comparison is not yet proved. In particular, values such as
+0.42000000000000004 and 0.36600000000000005 must not be silently rounded. The order is also retained: cell 6 uses
+0.34, while cell 7 uses 0.36600000000000005. Their exact range is 11/50 ≤ ai ≤ 23/50 < 1/2. [E8]
+
+
+What the interface already supplies
+The accepted endpoint and coverage declarations provide the transfer once the exclusions are proved: cellNEndpoint,
+endpointStrictTransfer, middleCellCover, and middleAssembly. These should be reused with their exact interval
+and witness hypotheses. The twelve cells cover the controlling logarithmic interval from 16.11809565095832 to
+58.04575811833818, with common closed endpoints.
+The intended smoothing cutoff is a real quantity determined by the certificate, conventionally xi = c∗ L2i . The source
+describes yi as the corresponding integer cutoff, but the analytic budget still needs the exact link used by each
+certificate. Substituting yi or yi + 1 for xi changes the weight and cannot be done without a proved comparison or a
+recomputed certified budget.
+
+The 27-cell extension is separate. Its earlier numerical reproduction and elementary endpoint checks do not
+instantiate these twelve universal exclusions. The present report makes no automatic transfer from that preparation
+to MiddlePremises.
+
+
+
+
+Conditional statements; acceptance scope follows exact receipts.                                                     8 / 11
+FM06 W09 / Explicit formula and global composition                                                    10 December 2026
+
+
+
+9. The remaining implication chain
+The next complete mathematical target is a theorem
+
+                                                         HDir −→ MiddlePremises
+
+whose output contains the twelve exact exclusions on page 8. Merely adding the explicit-formula identity as another
+hypothesis would leave the intended global closure unfinished. The following steps specify the missing connections and
+their usable accepted inputs. [E8][E10][E12]
+
+ 1. Instantiate the accepted obstruction witness. From generationFails(n, yi ), derive n > 0 using the cell’s
+    positive lower log endpoint and apply FM06.Obstruction.fails_iff_primitiveCost. The available witness supplies
+    f ̸= 0, a primitive character of prime order, and obstructionCost(f, yi , χ) | n. Install NeZerof and derive χ ≠ 1
+    before applying the analytic formula. Annihilator existence is already represented by this accepted algebraic input;
+    its exact side conditions still need binding.
+
+ 2. Prove the principal/zeta comparison with the same smoothing. Supply the correct principal pole and
+    main term at the same real xi and exponent ai . The nonprincipal theorem explicitly assumes χ ̸= 1, so substituting
+    the principal character is unavailable.
+
+ 3. Prove explicit analytic bounds. Reflect and bound ℓχ (−a) and ℓ′χ (−a), and bound the powered zero and
+    gamma sums by the certificate’s exact constants. Convergence and equality alone give no such inequalities. Retain
+    both parity branches and their finite gamma heads.
+
+ 4. Derive the exact prime-power obstruction defect. Convert annihilation at eligible primes into the difference
+    between the principal weighted sum and the real part of the character weighted sum. Distinguish primes dividing
+    the conductor from suppressed primes outside it. Prove the phase/order bound actually used in the numerical
+    budget.
+
+ 5. Apply conductor saving with its correct coefficient. The accepted conductorLogBudget, conductorSaving,
+    and obstructionCostLogBudget provide arithmetic log-budget inputs. Supply the specific nonnegative analytic
+    coefficient and justify the finite prime budget or top-k optimization before substitution.
+
+ 6. Bind the exact cell data. Connect xi , yi , the original decimal ai , and both logarithmic endpoints. Any change
+    of cutoff, smoothing parameter, or endpoint rounding requires a theorem or renewed exact certification of the
+    changed budget.
+
+ 7. Obtain a uniform contradiction and fill each field. The final numerical inequality must hold throughout the
+    entire closed interval, for every admissible primitive obstruction witness, both parities, and each remaining budget
+    branch. Turn the contradiction into the exact celli field, then apply the accepted middle assembly.
+
+The strategic bottleneck has moved from the existence of a suitable real-cutoff explicit formula to its quantitative use
+in the obstruction argument. The formula, same-character derivatives, and literal global assembly are available inputs.
+Principal comparison, analytic estimates, the defect inequality, and the twelve uniform certified contradictions remain
+the principal mathematical bridges.
+
+
+
+
+Conditional statements; acceptance scope follows exact receipts.                                                  9 / 11
+FM06 W09 / Explicit formula and global composition                                                    10 December 2026
+
+
+
+10. Exact custody and reproduction
+Custody verified in Git. Workflow 48652658126 completed successfully. The six-archive record is pinned at commit
+9ea37b9fc8cceb2be4db4ddf97a05df304a0a6fa. Its 110,243,721 archive bytes match the downloaded producer ZIPs; all
+114 stored Git blob IDs and sizes and all 113 custody checksums were read back and verified. [E11]
+The archive set keeps failed attempts alongside accepted results. Artifact IDs, source commits, authenticated metadata
+digests, exact lengths, ZIP CRC, and internal manifests were verified. Custody uses the established 64 MiB part
+scheme and exact restoration helper; current archive sizes fit within one part each. The public portable runtime and
+its split transport exports are excluded from Git custody. [E11]
+
+Archive role                                                                                   Artifact ID   Exact bytes
+Initial instrumented GRH failure                                                              16454296966     53,082,757
+Accepted literal GRH composition                                                              16457717195     53,545,524
+Analytic attempt 1                                                                            16455996667        385,320
+Analytic attempt 2                                                                            16456377300        386,634
+Accepted core analytic gate                                                                   16457242760        788,207
+Accepted expanded analytic gate                                                               16459151346      2,055,279
+
+
+Accepted exact archive and object digests
+Core analytic ZIP:
+dfeff326ec4d08f834ff580a30a8b8846afaa081e999d90880c8f09fa0548df6
+
+Expanded analytic ZIP:
+62daecb8105226baa086aecb99e4210492f68537104622266b605f09dd1a2c9c
+
+Global composition ZIP:
+b8fb0bb2221b7c44f618266d72df085d151228edb2c81e49e5bb004b1d56da38
+
+Actual global W14WaveBGRHGlobal.olean:
+8cbef0697e2d63513c42d2de9e950aed459e7472739f315315ed7192f9667b2f
+
+
+
+Reproduce the documented acceptance boundary
+ 1. Check out the exact source commit named by the relevant receipt. Restore its archive through restore_archive.py;
+    verify ARCHIVE.json and the inner SHA256SUMS.
+ 2. Restore the pinned imports and toolchain specified by that protocol. The accepted environment is Lean 4.35.0
+    (eb6cafb7290e8bd5f2937522d8d804f58f02bafc) and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.
+ 3. Run the actual module compiler and named-root auditor. Re-auditing a downloaded log reproduces a receipt
+    decision; recompiling the source repeats K under the documented import boundary.
+ 4. To claim R, separately export the intended proof closure and obtain terminal acceptance of those same bytes from
+    both specified checkers. Archive restoration or ordinary K compilation does not supply that result.
+
+Local development retained 15 compiler attempts (12 successful and three failed) in a 67,742-byte diagnostic archive.
+All twelve final local .olean files are byte-identical to the accepted hosted objects; LOCAL-HOSTED-OBJECT-READBACK.json
+records each hash and length. This is exact reproduction with the same Lean implementation, not R. [E2]
+The supplied TeX is editable and self-contained. build_report.py rebuilds it from the retained report_data.json and
+template, validates the accepted-root inventories, and compiles the PDF. The report build and rendered-page review
+are recorded in the delivery validation files; they are document checks, not additional mathematical acceptance.
+
+
+
+
+Conditional statements; acceptance scope follows exact receipts.                                                 10 / 11
+FM06 W09 / Explicit formula and global composition                                                          10 December 2026
+
+
+
+11. Evidence index and research provenance
+E1     Core analytic gate. Run 48649456569; source 2b513144fd62eaa8014e0e525b971b55922c0caa. Five modules and 11
+      roots; exact artifact and digest on page 10.
+
+E2    Expanded analytic gate. Run 48651132405; source a3ace2f50ba430066ed5b2bd4b496c9091eb10ea. Twelve modules
+      and 32 roots; 80 manifest entries. The actual receipt auditor was rerun with an identical verdict. Local and hosted final
+      object hashes also agree for all twelve modules.
+
+E3    Literal finite–tail–precise-GRH composition. Run 48646161154; source 56fb030e970f21fd4ba0858411f573472610
+      4d45. Seven-root verdict, actual proof object, production identity, telemetry, and cleanup.
+
+E4     Retained live-control failure. Run 48644212377; artifact 16454296966. Corrected fixture and actual OOM receipt are
+      retained in E3.
+
+E5     Retained analytic failure 1. Run 48644212694; source 22ba74e38a93b66b360badf50c82c42b07d55faa.
+
+E6     Retained analytic failure 2. Run 48646161151; source 56fb030e970f21fd4ba0858411f5734726104d45.
+
+E7     Prior checkpoint and W09 replay scope. Research checkpoint; two-root W09 R run 48528340023; older failed GRH
+      join; million-domain export.
+
+E8     Exact middle interface and original inputs. Global interface source; exact smoothing-input CSV. The remaining-
+      interface review is retained as MIDDLE-INTERFACE-REVIEW.md; STATEMENT-REVIEW.md supersedes its earlier candidate-status
+      descriptions.
+
+E9     External GRH proposition and LLS source. Pinned Erdos985 statement; pinned LLS theorem.
+
+E10 Accepted upstream bridge and arithmetic sources. Run 48534115645, analytic artifact 16400267409 and conductor
+    artifact 16401190701.
+
+E11 New custody. Run 48652658126; exact archive and selected-receipt directory. Commit 9ea37b9fc8cceb2be4db4ddf97
+    a05df304a0a6fa; six archives, 110,243,721 bytes. Custody does not change K or R scope.
+
+E12 Analytic source and method record. Pinned analytic protocol and modules. The delivered method record states
+    hypotheses, conventions, normalization, and remaining interfaces; terminal receipts determine acceptance rather than
+    historical candidate comments.
+
+
+Human and AI contribution
+Justin Candler directed the research continuation within the Nous Enterprises program. Uriel assisted with source
+recovery, proof drafting, compiler-guided repair, audit controls, resource instrumentation, and report preparation. The
+formal compiler and checker outcomes are machine-verification evidence with the boundaries stated here. This report
+makes no claim of independent human peer review. Source review, K acceptance, R acceptance, and byte custody
+remain distinct activities.
+
+
+
+
+Conditional statements; acceptance scope follows exact receipts.                                                       11 / 11
+

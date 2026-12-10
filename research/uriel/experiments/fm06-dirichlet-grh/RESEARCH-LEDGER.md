@@ -1,86 +1,87 @@
 # FM-06 authoritative research ledger
 
-Updated 10 December 2026, 07:49:35 EST. This register supersedes earlier pending status prose. The [previous ledger](reports/technical/W09-Continuation-2026-12-10/PRE-CONTINUATION-LEDGER.md), [Wave B recovery checkpoint](reports/technical/Wave-B-2026-12-10/RECOVERY-CHECKPOINT.md), and all dated receipts retain their historical scope. The continuation's [TeX/PDF report](reports/technical/W09-Continuation-2026-12-10/README.md) and [checkpoint](reports/technical/W09-Continuation-2026-12-10/CHECKPOINT.md) identify exact current source and evidence.
+Updated 10 December 2026 (America/Detroit). This register supersedes the pending global-join and explicit-formula status in the [preserved previous ledger](reports/technical/W09-Explicit-Formula-2026-12-10/PRE-EXPLICIT-FORMULA-LEDGER.md). Earlier receipts retain their exact historical scopes. The current [TeX/PDF report](reports/technical/W09-Explicit-Formula-2026-12-10/README.md), [restart checkpoint](reports/technical/W09-Explicit-Formula-2026-12-10/CHECKPOINT.md), and [machine checkpoint](reports/technical/W09-Explicit-Formula-2026-12-10/CHECKPOINT.json) record the accepted sources and remaining obligations.
 
-## Accepted continuation
+## Current result
 
-**W09 continuation · 10 December 2026.** Lean accepted the actual full100 finite proof joined to the uniform-tail proof, with equality at modulus three, strictness above three, and the sharp-coefficient equivalence. The exact GRH-to-`LLSOutside` bridge, three conductor-saving lemmas, and three grouped negative-shift support lemmas also passed. The literal GRH-specialized global join in run 48535167521 ended without acceptance after the hosted runner lost communication. Its final compile produced no retained verdict or proof artifact; the separately accepted finite/tail result and GRH bridge remain distinct accepted results. The twelve middle-cell exclusions remain open. Stock Lean and source-built verified con-ron independently accepted one unchanged export containing the two unconditional roots `tailArithmetic` and `noStrictAtThree`; that replay does not cover the new global roots. The million-domain stream is preserved, but its bounded diagnostic replay remains incomplete.
+**The literal finite + tail + precise-GRH global composition and the actual real-cutoff negative-shift explicit formula are K accepted.** The global composition now supplies `FinitePremise` and `TailArithmetic` from their actual accepted proof objects and derives `LLSOutside` through the precise GRH bridge. Its only remaining explicit premises are:
 
-The new statements concern existence of a generating natural cutoff. Equality is for the supplied witness and occurs exactly at modulus three. No least-cutoff function was introduced in this continuation. The coefficient is `sharpConstant = 2 / (Real.log 3)^2`.
+1. `FM06.W09.Global.MiddlePremises`;
+2. `Erdos985.DirichletLNonvanishingRightOfHalf`.
 
-## Evidence classes
+All twelve middle-cell exclusions remain open. The new analytic packet proves the exact weighted identity and its required convergence, differentiation, and normalization interfaces; it does not yet prove the numerical exclusions. No GRH provider was introduced and GRH was not proved. No new independent replay result was added.
 
-C denotes mathematical derivation; N bounded exact or directed numerical computation; K terminal stock Lean compilation with named-root type and transitive-axiom audits; R acceptance of identical serialized proof bytes by stock Lean and independent verified con-ron; O an open obligation. Custody authenticates retained bytes and does not itself establish K or R. All newly accepted roots have only `propext`, `Classical.choice`, and `Quot.sound` in their axiom readbacks. Explicit hypotheses remain hypotheses even when no extra axiom is listed.
+Under the two global premises, there exists a generating natural cutoff `y ≤ C(log n)²` for every `n ≥ 3`, where `C = 2/(log 3)²`. The equality theorem supplies a witness with equality exactly when `n = 3`; strictness is supplied for `n > 3`. The coefficient equivalence is `Global.WeakUniversal c ↔ sharpConstant ≤ c`. These are existence and supplied-witness statements, with no least-cutoff function. The exact four conclusions and three actual-input readbacks are retained in [global run 48646161154](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48646161154), at [source 56fb030e970f21fd4ba0858411f5734726104d45](https://github.com/nousentllc/riemann-hypothesis/tree/56fb030e970f21fd4ba0858411f5734726104d45/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-grh-global).
 
-Historical root inventories are not added to new input readbacks or transitive declarations to create a new total. The two independently replayed roots are a subset of the eight tail/sharpness roots, not eight independently replayed theorems.
+## Evidence classes and counts
 
-## Current accepted frontier
+C denotes mathematical derivation; N bounded exact or directed numerical computation; K terminal stock Lean compilation with named-root type and transitive-axiom audits; R acceptance of identical serialized proof bytes by stock Lean and independent verified con-ron; O an open obligation. Custody authenticates retained bytes and supplies neither K nor R by itself. All new accepted root readbacks list only `propext`, `Classical.choice`, and `Quot.sound`. An explicit proposition argument remains a hypothesis even with that axiom list.
+
+The expanded 32-root analytic inventory includes the earlier 11-root core, including three recompiled support roots. The global seven-root audit comprises three actual inputs and four global conclusions. These counts are not added to one another or to transitive declarations. The retained two-root R result remains a subset of the older tail/sharpness packet.
+
+## Accepted frontier
 
 | Track | Accepted scope | Remaining boundary |
 | --- | --- | --- |
-| Original full100 finite assembly | K: all 100 batch imports, `completeOdd`, actual `OddPremise`/`FinitePremise`; run 48514539474. | Independent replay of the 10M aggregate and new combined endpoints. |
-| Tail interface and sharpness assembly | K: eight roots, run 48526813646. `tailArithmetic` and `noStrictAtThree` are unconditional. | Four abstract global conclusions retain their documented premises. |
-| Actual finite + tail | K: four new global roots and two actual-input readbacks, run 48528784090. `FinitePremise` and `TailArithmetic` are supplied by their actual proofs. | `MiddlePremises` and `LLSOutside` remain in these types. |
-| GRH-to-LLS bridge | K: exact upstream LLS Theorem 1.1 and two representation/composition adapters, run 48534115645. | `Erdos985.DirichletLNonvanishingRightOfHalf` remains explicit; no GRH provider imported. |
-| Conductor saving | K: three roots, independently compiled and also included in the six-root analytic audit, run 48534115645. | Explicit formula, exceptional-prime bounds, and all twelve cell exclusions. |
-| Negative-shift support | K: `zeroGeometry`, `gammaGeometry`, and `pairDomination`, run 48544998650; exact accepted archive and failed predecessor preserved. | Critical-line equality remains an explicit input. Family summability, interchange, the full identity, and middle exclusions remain open. |
-| Actual finite + tail + precise GRH | **Not accepted**, terminal run 48535167521 failed before its compiler timeout; no final artifact or verdict retained. | Joint compilation and exact audit remain open. The separate accepted bridge does not supply a terminal joint receipt. |
-| Small actual proof replay | R: `tailArithmetic` and `noStrictAtThree`, run 48528340023; 161,975,723 unchanged export bytes. | No global, million-domain, ten-million-domain, or LLS replay follows from this result. |
-| Million-domain replay | Original cancelled stream fully recovered and authenticated; bounded source-built con-ron probe incomplete at 300 seconds. | No terminal R verdict. The old stock-checker cancellation cause remains unconfirmed. |
-| Cleanup | Corrected 10-unit/3-live controls pass, run 48528339887; real finite+tail production cleanup passes. | Earlier busy-unmount and ineffective holder diagnostic attempts remain recorded. |
-| Wave C preparation | N at 256/384 bits and directed integers; 30 elementary endpoint/coverage roots K in run 48516702825. | Analytic exclusions and any separate 27-cell global route; original twelve-cell route remains control. |
-| Earlier character/finite studies | Previously accepted W03/W06/W07/W11/W12 and W14 proofs/replays retain their exact scopes. | The prior ledger remains the detailed historical inventory. |
+| Full100 finite assembly | K: all 100 imports, `completeOdd`, and actual `OddPremise`/`FinitePremise`; [48514539474](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48514539474). | Actual 10M aggregate independent replay. |
+| Tail and sharpness | K: eight roots; [48526813646](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48526813646). | Retain each root's exact conditional or unconditional type. |
+| Earlier finite + tail composition | K: four global roots with actual finite/tail inputs; [48528784090](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48528784090). | This historical snapshot retains `MiddlePremises` and `LLSOutside`. |
+| Precise GRH bridge and conductor saving | K: exact LLS result, representation/composition adapters, and three conductor/log-budget lemmas; [48534115645](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48534115645). | GRH remains external. Analytic coefficient and prime-budget substitutions still require proof. |
+| Negative-shift support | K: `zeroGeometry`, `gammaGeometry`, `pairDomination`; [48544998650](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48544998650). | Existential domination supports convergence; it does not supply cell-specific numerical constants. |
+| Core paired formula | K: 5 modules/11 roots; [48649456569](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48649456569), [source 2b513144fd62eaa8014e0e525b971b55922c0caa](https://github.com/nousentllc/riemann-hypothesis/commit/2b513144fd62eaa8014e0e525b971b55922c0caa). | Included within the expanded packet below. |
+| Expanded explicit formula | K: 12 modules/32 roots; [48651132405](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48651132405), [source a3ace2f50ba430066ed5b2bd4b496c9091eb10ea](https://github.com/nousentllc/riemann-hypothesis/commit/a3ace2f50ba430066ed5b2bd4b496c9091eb10ea). | Principal comparison, reflected numerical bounds, defect/conductor substitution, all twelve exclusions, and R remain open. |
+| Literal finite + tail + precise GRH | K: three actual-input readbacks and four global conclusions; [48646161154](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48646161154). | Exactly `MiddlePremises` and precise external GRH remain; no new global R. |
+| Retained small actual replay | R: `tailArithmetic` and `noStrictAtThree`; [48528340023](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48528340023), 161,975,723 unchanged export bytes. | No new global, analytic, million-domain, or 10M replay follows. |
+| Million-domain replay | Authenticated stream preserved; bounded con-ron probe incomplete. | No terminal R verdict. Earlier stock-checker cancellation cause remains unconfirmed. |
+| Separate 27-cell preparation | N at 256/384 bits and directed integers; 30 elementary endpoint/coverage roots K in [48516702825](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48516702825). | Its analytic exclusions and global alternative remain separate from the twelve controlling fields. |
+| Earlier studies and controls | Prior W03/W06/W07/W11/W12/W14 results and corrected cleanup controls retain their recorded scopes. | Detailed historical obligations remain in the preserved ledger and earlier reports. |
+
+## What the analytic gate proves
+
+For primitive nonprincipal character `χ` modulo nonzero `N`, real `x ≥ 1`, `0 < a < 1/2`, and the precise external GRH proposition, set `Hχ = Lχ′/Lχ` and `m_k = 2k + parity(χ)`. Let `m_ρ` denote the analytic multiplicity of a zero `ρ` of `completedLFunction χ`. The accepted identity is:
+
+```text
+Sχ(x,a) = ∑_{0 ≤ n ≤ floor(x)} Λ(n) · χ(n) · (n/x)^a · log(x/n)
+
+Sχ(x,a) = −∑_ρ m_ρ · x^ρ/(ρ+a)²
+          −∑_{k ≥ 0} x^(−m_k)/(a−m_k)²
+          −x^(−a) · [Hχ(−a) · log x + Hχ′(−a)].
+```
+
+Both powered families are explicitly summable. The formula preserves the original character's zero multiplicities, the real ratio power, the real cutoff, and the entire gamma family. Its `k = 0` term is `1/a²` for even parity and `x^(−1)/(1−a)²` for odd parity. `Hχ′` is the complex derivative in the argument, evaluated at `−a`. A separate positive-shift gamma-tail bound cannot omit this head.
+
+The proof includes real Perron support, zero/gamma family convergence and integral interchange, paired normalization, unconditional negative-strip gamma/L factorization, direct own-character square-sum differentiation, gamma recurrence and difference series, and exact algebraic unpairing. No unresolved convergence hypothesis was added to the final character identities. The [final statement review](reports/technical/W09-Explicit-Formula-2026-12-10/STATEMENT-REVIEW.md) checked all 32 elaborated readbacks and the twelve accepted source/object identities. The review was performed by collaborating agents: the family and two gamma modules received self-review, and the other nine were reviewed by a different agent. This is neither independent human peer review nor independent proof-byte replay.
+
+The n = 0 summand vanishes; when x is an integer, the n = x endpoint also vanishes. A differently represented strict-cutoff definition still needs an adapter. The parameter range covers the twelve original smoothing inputs, including their exact longer decimal strings; it does not establish the paper's full `0 < a < 1` range. The nonprincipal identity cannot establish a principal/zeta comparison by substituting the principal character.
 
 ## Exact remaining mathematical task
 
-The [middle roadmap](reports/technical/W09-Continuation-2026-12-10/MIDDLE-ROADMAP.md) and [next explicit-formula contract](reports/technical/W09-Continuation-2026-12-10/EXPLICIT-FORMULA-START.md) identify twelve fields in `MiddlePremises`. The existing inverse-obstruction development already connects generation failure to a primitive prime-order character whose obstruction cost divides the modulus. The new conductor lemmas prove the logarithmic saving from distinct exceptional primes.
+Each field of `FM06.W09.Global.MiddlePremises` is a universal exclusion over its complete closed logarithmic interval. The exact twelve triples and smoothing strings are retained in the [machine checkpoint](reports/technical/W09-Explicit-Formula-2026-12-10/CHECKPOINT.json); all twelve statuses are O. The next bridge should construct that structure from the same precise GRH hypothesis, without introducing another analytic premise.
 
-The next substantive lemma is the smoothed explicit formula for a real cutoff and the W09 weight `(n/x)^a * log(x/n)`. All twelve controlling input values satisfy `0 < a < 1/2` exactly (range `11/50` to `23/50`), so the existing domination theorem's strict real-part bound is sufficient for these cells. The new support lemmas establish the relevant zero/gamma geometry and pointwise pair bounds; they do not establish family summability or interchange. The existing upstream shifted identity assumes a natural cutoff and a shift greater than one; the W09 Mellin kernel needs shift `-a`. A direct specialization is unavailable. The continuation must account for the double pole, zero multiplicities, parity-dependent trivial zeros, reflected derivatives, and exact exceptional-prime estimates before using the directed numerical inequalities to derive the twelve contradictions. The original decimal strings, including their long decimal tails, are retained without rounding in the parameter readback.
+1. **Connect the obstruction witness.** Apply the accepted `fails_iff_primitiveCost` theorem to generation failure, obtain the primitive prime-order character and conductor dividing the obstruction cost, and discharge the modulus/character side conditions. Connect the exact real cell cutoff to its natural exclusion cutoff.
+2. **Close the analytic inequalities.** Prove the principal/zeta comparison with the same weight, reflect and bound the negative logarithmic derivatives, and obtain the explicit powered-zero and powered-gamma estimates required by the certificate. Equality and summability alone are insufficient.
+3. **Close the arithmetic-to-analytic defect.** Prove the eligible-prime prime-power and phase/order inequalities, distinguish conductor primes from suppressed primes, and apply the accepted conductor-saving budget with its justified nonnegative coefficient and exact optimization.
+4. **Fill every cell.** Retain all decimal digits and establish each uniform contradiction for the full closed interval, both parities, and every admissible obstruction witness. Reuse the accepted endpoint, coverage, and `middleAssembly` interfaces after the actual exclusions are supplied.
+5. **Recompose the conditional theorem.** Supply the resulting actual `MiddlePremises` proof to the four global roots and re-audit their exact types. The precise GRH proposition should then be the sole remaining external premise.
 
-The precise external GRH proposition is:
+The [middle-interface review](reports/technical/W09-Explicit-Formula-2026-12-10/MIDDLE-INTERFACE-REVIEW.md) gives the detailed missing chain. Its old candidate-status descriptions are superseded by the final statement review and terminal receipts; its downstream interface analysis remains applicable. The separate 27-cell route does not instantiate the twelve-field structure automatically.
 
-```lean
-∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ),
-  1 / 2 < s.re → (χ ≠ 1 ∨ s ≠ 1) →
-    DirichletCharacter.LFunction χ s ≠ 0
-```
+## Replay gates
 
-It remains an argument to `llsOutsideOfGRH`. This continuation neither proves it nor imports a provider that supplies it. The final conditional sharp theorem is not an unconditional proof of the sharp global bound.
+The new analytic and global verdicts record independent replay as `NOT_RUN`. Next, export actual analytic proof values and obtain stock-Lean and source-built verified con-ron terminal verdicts on identical serialized bytes, with an exact root inventory. Export and replay the actual global closure separately under a measured resource budget. Retain the million-domain replay as an independent task until its own terminal acceptance exists.
 
-## Terminal evidence and resources
+The retained million probe ran for 300.028 seconds and exited 124. At the last observation it had checked 62,752 of 136,041 parsed declarations, with peak RSS 1,186,324 KiB. This is incomplete evidence, not R or a linear completion forecast. The prior two-root R result and checker provenance remain in the [previous ledger](reports/technical/W09-Explicit-Formula-2026-12-10/PRE-EXPLICIT-FORMULA-LEDGER.md).
 
-| Study | Run | Accepted measurements |
-| --- | --- | --- |
-| Tail and sharpness | [48526813646](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48526813646) | Eight audited roots; individual tail/sharpness compiles about 4.2 seconds each. |
-| Actual finite + tail | [48528784090](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48528784090) | New global compile 8:16.64; peak 11,034,968 KiB RSS; cleanup PASS. |
-| Exact analytic bridge + conductor | [48534115645](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48534115645) | 149 accepted modules: 147 authenticated reused modules, two freshly compiled. Six-root build 6.02 seconds; 7,437,560 KiB RSS. Independent conductor compile 4.04 seconds; 7,381,360 KiB RSS. |
-| Negative-shift support | [48544998650](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48544998650) | Three grouped roots; estimates compile 4.55 seconds/7,414,612 KiB RSS; audit 3.58 seconds/7,380,632 KiB RSS. |
-| Small dual replay | [48528340023](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48528340023) | Stock 26.86 seconds/359,280 KiB; source-built con-ron 4.70 seconds/246,780 KiB; 27,100 declarations. |
-| Million bounded diagnostic | Local recorded probe | 300.028 seconds, exit 124, 62,752 of 136,041 parsed declarations checked at the last progress observation; peak 1,186,324 KiB RSS. Incomplete. |
+## Terminal resources, repairs, and custody
 
-The source-built con-ron revision is `27711c4d1d27fbde2db91f499705f6bb8f504dde`; its retained executable SHA-256 is `dfaa167dd8f13b81cdde903d6d736752817a58202bc1d0eb4f2c2c99dc9c5f74`. The million probe used this binary, two jobs, a 300-second time budget, and a 6 GiB address-space limit. Progress was active with no observed allocation failure. That diagnoses the new bounded probe only, not the older stock-checker cancellation; progress percentage is not a reliable linear completion forecast.
+The successful global compiler ran for **9:04.96**, with **12,009,040 KiB** peak RSS and 2,492,673 major faults. Its bounded process, seven-root audit, and cleanup verdicts passed. The expanded analytic gate compiled every module and the audit with exit zero; its slowest module compile was 7.399 seconds and highest module peak was 7,478,100 KiB. Full receipts are in [results.json](reports/technical/W09-Explicit-Formula-2026-12-10/results.json). These are observed resource measurements for the pinned environment.
 
-## Retained failures and audit repairs
+The former global run 48535167521 remains a lost-communication failure with no final proof artifact and an undetermined underlying cause. Instrumented run 48644212377 correctly rejected a hard-OOM fixture that was throttled below its hard cap and reached its time bound; the fixture's soft threshold was repaired while production limits remained unchanged. Analytic runs 48644212694 and 48646161151 retained the five higher-order family-unfolding failures. Explicit function equalities and a local completed-L alias rewrite repaired the proof bodies without changing the statements. Local gamma elaboration failures and their successful repairs also remain in the development record. Earlier failed cleanup, cast, parser, and timing-wrapper attempts retain their recorded history.
 
-1. Original full100 run 48514539474 accepted the science and uploaded evidence, then failed ordinary unmount. Its workflow remains failed; the new production cleanup succeeded independently.
-2. Cleanup control run 48527344449 exposed an ineffective `fuser -vm --` diagnostic. The corrected command and live holder-PID assertion passed in 48528339887. No holder process is killed and no force/lazy unmount is used.
-3. Analytic run 48530310104 compiled the LLS theorem and adapters but failed two Nat-to-Real product coercions in the conductor proof. Explicit casts repaired the proof without changing its statement.
-4. Analytic run 48533010352 compiled all 149 modules but failed the audit parser on implicit binders. The corrected exact-root type recognizer passed 17 auditor controls and final run 48534115645. No Lean theorem changed in that repair.
-5. The local million probe's first timing wrapper stopped before checker startup because GNU time was absent. The actual single checker execution used Python child-resource accounting, explicitly labeled in its retained receipt.
-6. Negative-shift run 48544268447 failed a Nat-to-complex real-part cast rewrite. Changing the rewrite order repaired the proof without changing any theorem statement or audit target; run 48544998650 passed. Both exact archives are retained.
-7. GRH global run 48535167521 failed at 12:28:38 UTC (07:28:38 EST), 51 minutes 4 seconds after the heavy step began, before its configured 60-minute compiler bound. GitHub's live annotation states that the hosted runner lost communication with the server; the underlying cause remains undetermined. The last step marker remained stale as `in_progress`, while the authoritative run/job state was terminal failure. Preservation, cleanup, and upload did not run. The terminal metadata and browser-read failure annotation are retained separately; there is no final compiler, resource, axiom, or cleanup verdict for this attempt. Neither out-of-memory failure nor a compiler timeout is established.
+Six exact archives totaling **110,243,721 bytes** are preserved at [custody commit 9ea37b9fc8cceb2be4db4ddf97a05df304a0a6fa](https://github.com/nousentllc/riemann-hypothesis/commit/9ea37b9fc8cceb2be4db4ddf97a05df304a0a6fa), following [workflow 48652658126](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48652658126). Root verified all 114 Git files and 113 manifest checksums, including accepted and failed artifacts. [CUSTODY.json](reports/technical/W09-Explicit-Formula-2026-12-10/evidence/CUSTODY.json) records each exact archive identity and any absent selected receipt. This custody set excludes the portable runtime and leaves the earlier archive sets unchanged.
 
-## Ordered next work
+## Publication continuity
 
-1. Establish the remaining family summability and interchange bounds, then the negative-shift, real-cutoff smoothed explicit formula and reflected-derivative bound. Reuse the accepted inverse-obstruction, conductor, and negative-shift support results. Design a resource-instrumented retry of the literal GRH global join from its actual terminal failure evidence.
-2. Connect exceptional-prime phase estimates, exact top-k saving, and directed enclosures to each of the twelve `MiddlePremises` fields. The 27-cell extension remains a separately scoped alternative.
-3. Export and independently replay each new analytic/global result at its actual theorem scope. Plan resource budgets from measured export/checker behavior; do not label a partial stream inspection or timed-out checker as acceptance.
-4. Preserve the independent W14F record-coverage, W08/W10 reproduction, prior-art, specialist-review, and provider-adequacy obligations in the historical ledger.
+The original W09 v0.2.1 report remains in Git with TeX and PDF. The prior W09 continuation, original monograph versions, deposited work, and historical receipts retain their scopes. This new packet adds an editable TeX report, PDF, checkpoint, exact evidence, and review records; it does not imply a publication deposit or canonical manuscript promotion. W14F record coverage, W08/W10 reproduction, prior-art, specialist-review, and provider-adequacy obligations retain the separate statuses and scopes recorded in the historical ledger; this packet claims no closure of those tracks.
 
-## Publication and custody
-
-The original W09 v0.2.1 TeX/PDF packet is in Git and remains 18 pages. The v8 monograph remains 187 pages, deposited v7 unchanged. This continuation is a separate technical report with editable TeX, PDF, receipts, scripts, and a restart checkpoint. No publication deposit or canonical manuscript promotion is implied.
-
-Exact tail, small replay, source-recovery, cleanup, and million-export archives are in [reports/technical/W09-Continuation-2026-12-10/evidence](reports/technical/W09-Continuation-2026-12-10/evidence/). The million ZIP is split into four bounded Git parts; `restore_archive.py` reconstructs and verifies the exact archive. The [connection archive set](reports/technical/W09-Continuation-2026-12-10/evidence-connections/) preserves accepted global/analytic outputs and both failed analytic attempts. The bounded million diagnostic is preserved separately under [million-replay-probe](reports/technical/W09-Continuation-2026-12-10/million-replay-probe/).
-
-[Reports](reports/README.md) · [Continuation checkpoint](reports/technical/W09-Continuation-2026-12-10/CHECKPOINT.md) · [Middle roadmap](reports/technical/W09-Continuation-2026-12-10/MIDDLE-ROADMAP.md) · [Prior ledger](reports/technical/W09-Continuation-2026-12-10/PRE-CONTINUATION-LEDGER.md).
+[Reports](reports/README.md) · [Current report](reports/technical/W09-Explicit-Formula-2026-12-10/README.md) · [Current checkpoint](reports/technical/W09-Explicit-Formula-2026-12-10/CHECKPOINT.md) · [Preserved prior ledger](reports/technical/W09-Explicit-Formula-2026-12-10/PRE-EXPLICIT-FORMULA-LEDGER.md)
