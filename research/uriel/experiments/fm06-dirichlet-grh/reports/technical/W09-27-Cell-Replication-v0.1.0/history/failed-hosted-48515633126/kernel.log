@@ -1,0 +1,98 @@
+W09TwentySevenEndpoints.lean:10:39: warning: Variable name `hL` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hL
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+floorEndpoint : ∀ (L : ℝ) (y : ℕ),
+  0 ≤ L →
+    ↑y * (1098612289 / 1000000000) ^ 2 < 2 * L ^ 2 →
+      2 * L ^ 2 < (↑y + 1) * (1098612288 / 1000000000) ^ 2 → ↑y < sharpConstant * L ^ 2 ∧ sharpConstant * L ^ 2 < ↑y + 1
+middleStarts27 : 10.03897 < Real.log 22902
+cell1Endpoint : 167 < sharpConstant * 10.03897 ^ 2 ∧ sharpConstant * 10.03897 ^ 2 < 167 + 1
+cell2Endpoint : 171 < sharpConstant * 10.17 ^ 2 ∧ sharpConstant * 10.17 ^ 2 < 171 + 1
+cell3Endpoint : 175 < sharpConstant * 10.30 ^ 2 ∧ sharpConstant * 10.30 ^ 2 < 175 + 1
+cell4Endpoint : 179 < sharpConstant * 10.40 ^ 2 ∧ sharpConstant * 10.40 ^ 2 < 179 + 1
+cell5Endpoint : 183 < sharpConstant * 10.52 ^ 2 ∧ sharpConstant * 10.52 ^ 2 < 183 + 1
+cell6Endpoint : 188 < sharpConstant * 10.67 ^ 2 ∧ sharpConstant * 10.67 ^ 2 < 188 + 1
+cell7Endpoint : 195 < sharpConstant * 10.86 ^ 2 ∧ sharpConstant * 10.86 ^ 2 < 195 + 1
+cell8Endpoint : 203 < sharpConstant * 11.08 ^ 2 ∧ sharpConstant * 11.08 ^ 2 < 203 + 1
+cell9Endpoint : 214 < sharpConstant * 11.38 ^ 2 ∧ sharpConstant * 11.38 ^ 2 < 214 + 1
+cell10Endpoint : 229 < sharpConstant * 11.78 ^ 2 ∧ sharpConstant * 11.78 ^ 2 < 229 + 1
+cell11Endpoint : 250 < sharpConstant * 12.30 ^ 2 ∧ sharpConstant * 12.30 ^ 2 < 250 + 1
+cell12Endpoint : 280 < sharpConstant * 13 ^ 2 ∧ sharpConstant * 13 ^ 2 < 280 + 1
+cell13Endpoint : 306 < sharpConstant * 13.6 ^ 2 ∧ sharpConstant * 13.6 ^ 2 < 306 + 1
+cell14Endpoint : 341 < sharpConstant * 14.35 ^ 2 ∧ sharpConstant * 14.35 ^ 2 < 341 + 1
+cell15Endpoint : 382 < sharpConstant * 15.2 ^ 2 ∧ sharpConstant * 15.2 ^ 2 < 382 + 1
+cell16Endpoint : 430 < sharpConstant * 16.11809565095832 ^ 2 ∧ sharpConstant * 16.11809565095832 ^ 2 < 430 + 1
+cell17Endpoint : 484 < sharpConstant * 17.095055336743457 ^ 2 ∧ sharpConstant * 17.095055336743457 ^ 2 < 484 + 1
+cell18Endpoint : 558 < sharpConstant * 18.3639593609273 ^ 2 ∧ sharpConstant * 18.3639593609273 ^ 2 < 558 + 1
+cell19Endpoint : 643 < sharpConstant * 19.70783787010705 ^ 2 ∧ sharpConstant * 19.70783787010705 ^ 2 < 643 + 1
+cell20Endpoint : 763 < sharpConstant * 21.47053685576734 ^ 2 ∧ sharpConstant * 21.47053685576734 ^ 2 < 763 + 1
+cell21Endpoint : 913 < sharpConstant * 23.473546180345075 ^ 2 ∧ sharpConstant * 23.473546180345075 ^ 2 < 913 + 1
+cell22Endpoint : 1122 < sharpConstant * 26.021830899046545 ^ 2 ∧ sharpConstant * 26.021830899046545 ^ 2 < 1122 + 1
+cell23Endpoint : 1409 < sharpConstant * 29.160643441257857 ^ 2 ∧ sharpConstant * 29.160643441257857 ^ 2 < 1409 + 1
+cell24Endpoint : 1803 < sharpConstant * 32.98611183922858 ^ 2 ∧ sharpConstant * 32.98611183922858 ^ 2 < 1803 + 1
+cell25Endpoint : 2331 < sharpConstant * 37.50999337381991 ^ 2 ∧ sharpConstant * 37.50999337381991 ^ 2 < 2331 + 1
+cell26Endpoint : 3086 < sharpConstant * 43.15858408894152 ^ 2 ∧ sharpConstant * 43.15858408894152 ^ 2 < 3086 + 1
+cell27Endpoint : 4151 < sharpConstant * 50.05375811833818 ^ 2 ∧ sharpConstant * 50.05375811833818 ^ 2 < 4151 + 1
+middleCellCover27 : ∀ (L : ℝ),
+  10.03897 ≤ L →
+    L ≤ 58 →
+      10.03897 ≤ L ∧ L ≤ 10.17 ∨
+        10.17 ≤ L ∧ L ≤ 10.30 ∨
+          10.30 ≤ L ∧ L ≤ 10.40 ∨
+            10.40 ≤ L ∧ L ≤ 10.52 ∨
+              10.52 ≤ L ∧ L ≤ 10.67 ∨
+                10.67 ≤ L ∧ L ≤ 10.86 ∨
+                  10.86 ≤ L ∧ L ≤ 11.08 ∨
+                    11.08 ≤ L ∧ L ≤ 11.38 ∨
+                      11.38 ≤ L ∧ L ≤ 11.78 ∨
+                        11.78 ≤ L ∧ L ≤ 12.30 ∨
+                          12.30 ≤ L ∧ L ≤ 13 ∨
+                            13 ≤ L ∧ L ≤ 13.6 ∨
+                              13.6 ≤ L ∧ L ≤ 14.35 ∨
+                                14.35 ≤ L ∧ L ≤ 15.2 ∨
+                                  15.2 ≤ L ∧ L ≤ 16.11809565095832 ∨
+                                    16.11809565095832 ≤ L ∧ L ≤ 17.095055336743457 ∨
+                                      17.095055336743457 ≤ L ∧ L ≤ 18.3639593609273 ∨
+                                        18.3639593609273 ≤ L ∧ L ≤ 19.70783787010705 ∨
+                                          19.70783787010705 ≤ L ∧ L ≤ 21.47053685576734 ∨
+                                            21.47053685576734 ≤ L ∧ L ≤ 23.473546180345075 ∨
+                                              23.473546180345075 ≤ L ∧ L ≤ 26.021830899046545 ∨
+                                                26.021830899046545 ≤ L ∧ L ≤ 29.160643441257857 ∨
+                                                  29.160643441257857 ≤ L ∧ L ≤ 32.98611183922858 ∨
+                                                    32.98611183922858 ≤ L ∧ L ≤ 37.50999337381991 ∨
+                                                      37.50999337381991 ≤ L ∧ L ≤ 43.15858408894152 ∨
+                                                        43.15858408894152 ≤ L ∧ L ≤ 50.05375811833818 ∨
+                                                          50.05375811833818 ≤ L ∧ L ≤ 58.04575811833818
+'FM06.W09.TwentySeven.floorEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.W09.TwentySeven.middleStarts27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.W09.TwentySeven.cell1Endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.W09.TwentySeven.cell2Endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.W09.TwentySeven.cell3Endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.W09.TwentySeven.cell4Endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.W09.TwentySeven.cell5Endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.W09.TwentySeven.cell6Endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.W09.TwentySeven.cell7Endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.W09.TwentySeven.cell8Endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.W09.TwentySeven.cell9Endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.W09.TwentySeven.cell10Endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.W09.TwentySeven.cell11Endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.W09.TwentySeven.cell12Endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.W09.TwentySeven.cell13Endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.W09.TwentySeven.cell14Endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.W09.TwentySeven.cell15Endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.W09.TwentySeven.cell16Endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.W09.TwentySeven.cell17Endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.W09.TwentySeven.cell18Endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.W09.TwentySeven.cell19Endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.W09.TwentySeven.cell20Endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.W09.TwentySeven.cell21Endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.W09.TwentySeven.cell22Endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.W09.TwentySeven.cell23Endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.W09.TwentySeven.cell24Endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.W09.TwentySeven.cell25Endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.W09.TwentySeven.cell26Endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.W09.TwentySeven.cell27Endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.W09.TwentySeven.middleCellCover27' depends on axioms: [propext, Classical.choice, Quot.sound]

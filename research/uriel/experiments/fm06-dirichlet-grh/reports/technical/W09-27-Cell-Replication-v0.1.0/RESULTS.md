@@ -23,7 +23,7 @@ The exact-rational checks confirm all 27 strict floors and primorial counts. At 
 
 Both unrestricted-phase counterexamples reproduced at extended-table rows 16 and 26. All 25 malformed or altered inputs were rejected for the expected reason. Direct subgroup enumeration again gave G(30,030) = 31, with 29 generating 2,880 of the 5,760 units and 31 completing the group.
 
-Eight endpoint-auditor regression tests passed under both ordinary and optimized Python. The new Lean source is prepared for hosted compilation. This local numerical result alone does not assign kernel acceptance to its 30 declarations.
+The first hosted numerical job passed. The endpoint Lean job compiled all 30 declarations and printed standard axioms, then its auditor rejected an unused-variable linter warning. This exposed an overbroad warning gate introduced by the study. The repair retains the unused hypothesis under the binder _hL and records informational linter warnings while continuing to reject errors, admitted proofs, missing or duplicated targets, and custom axioms. Thirteen auditor regression cases passed under both ordinary and optimized Python. The full numerical replay after the repair passed with byte-identical numerical outputs. A new terminal hosted kernel job remains required for acceptance. The failed attempt and its original artifact identities are preserved under history/failed-hosted-48515633126.
 
 ## Interpretation
 

@@ -7,7 +7,7 @@ open FM06.W09
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 
-theorem floorEndpoint (L : ℝ) (y : ℕ) (hL : 0 ≤ L)
+theorem floorEndpoint (L : ℝ) (y : ℕ) (_hL : 0 ≤ L)
     (hlo : (y : ℝ)*((1098612289 : ℝ)/1000000000)^2 < 2*L^2)
     (hhi : 2*L^2 < ((y : ℝ)+1)*((1098612288 : ℝ)/1000000000)^2) :
     (y : ℝ) < sharpConstant*L^2 ∧ sharpConstant*L^2 < (y : ℝ)+1 := by

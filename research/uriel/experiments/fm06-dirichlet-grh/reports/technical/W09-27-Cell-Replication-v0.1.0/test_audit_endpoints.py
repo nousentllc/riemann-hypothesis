@@ -20,7 +20,17 @@ class AuditTests(unittest.TestCase):
         with self.assertRaises(ValueError):verify('\n'.join(lines)+'\nfile.lean:10:2: error: recovery',roots)
     def test_coded_error(self):
         with self.assertRaises(ValueError):verify('\n'.join(lines)+'\nfile.lean:10:2: error[lean.unknownIdentifier]: recovery',roots)
-    def test_warning(self):
+    def test_admitted_warning(self):
         with self.assertRaises(ValueError):verify('\n'.join(lines)+'\nfile.lean:10:2: warning: declaration uses sorry',roots)
+    def test_coded_admitted_warning(self):
+        with self.assertRaises(ValueError):verify('\n'.join(lines)+"\nfile.lean:10:2: warning (lean.usesSorry): declaration uses 'sorry'",roots)
+    def test_benign_linter(self):
+        self.assertEqual(len(verify('\n'.join(lines)+"\nfile.lean:10:2: warning: Variable name `hL` is not explicitly referenced.",roots)),30)
+    def test_coded_benign_linter(self):
+        self.assertEqual(len(verify('\n'.join(lines)+"\nfile.lean:10:2: warning [linter.unusedVariables]: Variable name `hL` is not explicitly referenced.",roots)),30)
+    def test_parenthesized_error(self):
+        with self.assertRaises(ValueError):verify('\n'.join(lines)+'\nfile.lean:10:2: error (lean.unknownIdentifier): recovery',roots)
+    def test_spaced_bracketed_error(self):
+        with self.assertRaises(ValueError):verify('\n'.join(lines)+'\nfile.lean:10:2: error [lean.unknownIdentifier]: recovery',roots)
 
 if __name__=='__main__':unittest.main()

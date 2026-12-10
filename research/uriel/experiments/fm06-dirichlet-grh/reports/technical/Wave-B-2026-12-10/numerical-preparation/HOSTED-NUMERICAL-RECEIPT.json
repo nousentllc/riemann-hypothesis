@@ -1,0 +1,72 @@
+{
+  "status": "PASS",
+  "repository": "nousentllc/riemann-hypothesis",
+  "run_id": 48515633126,
+  "run_attempt": 1,
+  "job_id": 149044850086,
+  "job_conclusion": "success",
+  "source_commit": "545ca0c719fa1d37e6cfb3b39dfdd831d9b02f6f",
+  "artifact_id": 16388486318,
+  "artifact_name": "fm06-w09-27-numerical-48515633126-1",
+  "zip_bytes": 14131,
+  "zip_sha256": "fb2d701367f1b70afe907ce1079155b960aea5b71886413672b2cd00251505d9",
+  "crc": "PASS",
+  "inner_sha256": "PASS",
+  "all_members_accounted": true,
+  "local_result_agreement_excluding_runtime_versions": true,
+  "verified_members": [
+    {
+      "name": "RESULT.json",
+      "sha256": "89c5249b7c6afa90a49d1b8f32d08c69cf9bb20cba256acab6353d4bbb21e205",
+      "bytes": 3729
+    },
+    {
+      "name": "arb256.json",
+      "sha256": "89773e6ef50f78925d0db12556fa97528658c47952a7c484f929ed76bf331c41",
+      "bytes": 14995
+    },
+    {
+      "name": "arb384.json",
+      "sha256": "89773e6ef50f78925d0db12556fa97528658c47952a7c484f929ed76bf331c41",
+      "bytes": 14995
+    },
+    {
+      "name": "baseline12.json",
+      "sha256": "4e02fea9732b25738ea454b2fef026bfb7876d2cb35c28e93472fbeb98525f4e",
+      "bytes": 6560
+    },
+    {
+      "name": "directed27.json",
+      "sha256": "d2d837557aabd0d36aeb7a014cad625e9d73752329a9b57ffb6e2a350a1f77c6",
+      "bytes": 15317
+    },
+    {
+      "name": "negative-controls.json",
+      "sha256": "61477dc6884fc43f2623320898063b90ddbf18c11885af8736953a9591329220",
+      "bytes": 2748
+    },
+    {
+      "name": "phase-controls.json",
+      "sha256": "71312193b8fc3d835005569700d58a167f04555fa32a9045190293f399330a39",
+      "bytes": 554
+    },
+    {
+      "name": "rational-endpoints.json",
+      "sha256": "dddc09c8fc569a5c80d1cdebe813fe399e0b8a3d76b8a59560e268d6d7855ded",
+      "bytes": 6100
+    },
+    {
+      "name": "27cell-resource.log",
+      "sha256": "ef7c44e8f227bc355fe26c0b2d8fd81469c7e8e03dfd5c859355b9ded3fd47f1",
+      "bytes": 831
+    }
+  ],
+  "scope": "Hosted fixed-table numerical replication only",
+  "baseline_control": {
+    "comparison": "Complete parsed JSON equality against the frozen original verdict",
+    "hosted_representation": "Canonical JSON with sorted keys after successful comparison",
+    "original_frozen_verdict_sha256": "e486f15775de5f55a2f342b73c2092206ba1bf6523020a162d41d66d3f384cf7",
+    "hosted_canonical_baseline_sha256": "4e02fea9732b25738ea454b2fef026bfb7876d2cb35c28e93472fbeb98525f4e",
+    "all_values_and_fields_equal": true
+  }
+}

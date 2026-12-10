@@ -8,7 +8,7 @@ The independent finite interface preflight passed in [run 48514539182](https://g
 
 The adapter installs the nonzero instance from the existing domain hypothesis and preserves the finite statement used by the global envelope. Its second declaration supplies that conditional finite result to the global theorem while retaining the analytic arguments. This preflight leaves `OddPremise` explicit. The full production aggregate must supply it in the next job.
 
-The compiled adapter took 4.98 seconds, with 7,466,844 KiB peak resident memory and exit status zero. Its original output archive contains 222,394 bytes. The outer SHA-256 and CRC checks, and all twenty-seven inner manifest entries, passed after download. The [acceptance receipt](preflight/ADAPTER-PREFLIGHT-RECEIPT.json), [named-declaration verdict](preflight/adapter-verdict.json), [resource record](preflight/W14WaveBAdapter-resource.log) and [source metadata](preflight/SOURCE-METADATA.json) retain the exact evidence.
+The compiled adapter took 4.98 seconds, with 7,466,844 KiB peak resident memory and exit status zero. Its original output archive contains 222,394 bytes. The outer SHA-256 and CRC checks, and all twenty-seven inner manifest entries, passed after download. The [exact original archive](preflight/fm06-wave-b-adapter-48514539182-1.zip), [acceptance receipt](preflight/ADAPTER-PREFLIGHT-RECEIPT.json), [named-declaration verdict](preflight/adapter-verdict.json), [resource record](preflight/W14WaveBAdapter-resource.log) and [source metadata](preflight/SOURCE-METADATA.json) retain the exact evidence.
 
 ## Full aggregate study
 
