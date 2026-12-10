@@ -1,0 +1,3 @@
+# W14D.5 — raw conductor budget and 512-domain pilot
+
+The accepted W06 cost at cutoff zero equals f, because no prime lies at or below zero. Thus W11's verified minimal-cost candidate and W14D.3 orderKeys at cutoff zero retain every genuine primitive odd conductor; the full rank and budget validation uses the actual y. This avoids a second conductor classifier. The first gate failed on a renamed Finset lemma and a binder parse error. The repair is staged without altering mathematical targets. The producer generated 168 admissible pairs, 168 basis blocks and 188 selected labels, each checked by exact arithmetic. Concrete Lean complete domain pilot and mutation checks pending; no claim of full kernel coverage. [Protocol](../../../ci/w14-odd-execution/PROTOCOL.md).

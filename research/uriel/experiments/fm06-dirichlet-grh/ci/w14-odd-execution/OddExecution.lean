@@ -82,11 +82,14 @@ This permits reuse of the verified orderKeys route with no new classifier. -/
 theorem zeroCost {f : ℕ} (χ : DirichletCharacter ℂ f) :
     obstructionCost f 0 χ=f := by
   have hs : suppressed f 0 χ=∅ := by
-    apply Finset.eq_empty_iff_forall_not_mem.mpr
-    intro q hq
-    have hp := mem_suppressed_iff.mp hq
-    have h2 := hp.1.two_le
-    omega
+    ext q
+    constructor
+    · intro hq
+      have hp := mem_suppressed_iff.mp hq
+      have h2 := hp.1.two_le
+      omega
+    · intro hq
+      simp at hq
   simp [obstructionCost,hs]
 
 theorem conductorCandidate {f l : ℕ} [NeZero f]
@@ -135,7 +138,7 @@ theorem blockBudgetSound {lo hi B y f l : ℕ} [NeZero f]
 /-- No odd conductor/order pair can be skipped by the data producer. -/
 theorem coveredOddBudgets {B y f l : ℕ} [NeZero f]
     (fs table : ℕ → Factors) (supply : ℕ → ℕ → List BudgetBlock)
-    (hcover : ∀ m, 3≤m → m≤B → ∃ lo hi, lo≤m ∧ m≤hi ∧
+    (hcover : ∀ (m : ℕ), 3 ≤ m → m ≤ B → ∃ (lo hi : ℕ), lo ≤ m ∧ m ≤ hi ∧
       blockBudget lo hi B y fs table supply=true)
     (hf : f≤B) (χ : DirichletCharacter ℂ f) (hl : l.Prime) (hl3 : 3≤l)
     (ho : orderOf χ=l) (hp : χ.IsPrimitive) : B<obstructionCost f y χ := by

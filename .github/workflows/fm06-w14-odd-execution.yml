@@ -98,7 +98,7 @@ jobs:
           out="$RUNNER_TEMP/w14-odd-execution"
           mkdir -p "$out"
           src="wheel/research/uriel/experiments/fm06-dirichlet-grh/ci"
-          cp "$src/w14-odd-execution/"{OddExecution.lean,audit.py,PROTOCOL.md} "$out/"
+          cp "$src/w14-odd-execution/"{OddExecution.lean,OddPilot.lean,producer.js,pilot-plan.json,pilot_audit.py,audit.py,PROTOCOL.md} "$out/"
           cp "$src/w14-budget-refinement/OddBudget.lean" "$src/w14-scaling/"{ScalableArithmetic.lean,FastArithmetic.lean,FastRouting.lean} "$out/"
           cp "proof/research/uriel/experiments/fm06-dirichlet-grh/ci/w07/ConductorReduction.lean" "$out/"
           cp "bridge/research/uriel/experiments/fm06-dirichlet-grh/ci/w11/CertificateBridge.lean" "$out/"
@@ -132,6 +132,16 @@ jobs:
           (cd "$out" && sha256sum *.lean *.py *.json OddExecution.olean kernel.log resource.log PROTOCOL.md > SHA256SUMS)
           cat "$out/resource.log"
           cat "$out/verdict.json" >> "$GITHUB_STEP_SUMMARY"
+          node "$out/producer.js" 512 167 "$out/reproduced"
+          cmp "$out/reproduced/OddPilot.lean" "$out/OddPilot.lean"
+          cmp "$out/reproduced/pilot-plan.json" "$out/pilot-plan.json"
+          cp "$out/OddPilot.lean" .
+          /usr/bin/time -v -o "$out/pilot-resource.log" timeout 900 lake env lean -o OddPilot.olean OddPilot.lean 2>&1 | tee "$out/pilot.log"
+          cp OddPilot.olean "$out/"
+          python3 "$out/pilot_audit.py" "$out" | tee "$out/pilot-verdict.json"
+          (cd "$out" && sha256sum *.lean *.py *.js *.json *.olean *.log PROTOCOL.md > SHA256SUMS)
+          cat "$out/pilot-resource.log"
+          cat "$out/pilot-verdict.json" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
