@@ -7,9 +7,9 @@ open scoped BigOperators
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 
-def atanhSum (x : ℝ) (N : ℕ) : ℝ :=
+noncomputable def atanhSum (x : ℝ) (N : ℕ) : ℝ :=
   ∑ i ∈ Finset.range N, x ^ (2*i+1) / (2*i+1)
-def atanhTail (x : ℝ) (N : ℕ) : ℝ :=
+noncomputable def atanhTail (x : ℝ) (N : ℕ) : ℝ :=
   x ^ (2*N+1) / (1-x^2)
 
 theorem atanhEnclosure (x : ℝ) (h0 : 0 ≤ x) (h1 : x < 1) (N : ℕ) :
@@ -134,14 +134,12 @@ theorem log10000001Bounds : (16118095750:ℝ)/1000000000 ≤ Real.log (10000001:
   rcases log2Precise with ⟨h2l,h2u⟩
   constructor <;> linarith
 
-def sharpConstant : ℝ := 2 / (Real.log 3)^2
-def sharpBound (n : ℕ) : ℝ := sharpConstant * (Real.log (n:ℝ))^2
+noncomputable def sharpConstant : ℝ := 2 / (Real.log 3)^2
+noncomputable def sharpBound (n : ℕ) : ℝ := sharpConstant * (Real.log (n:ℝ))^2
 
 theorem sharpAtThree : sharpBound 3 = 2 := by
   unfold sharpBound sharpConstant
   norm_num
-  have h : Real.log (3:ℝ) ≠ 0 := ne_of_gt (Real.log_pos (by norm_num))
-  field_simp
 
 theorem endpointTransfer {A n y : ℕ} (hA : 1≤A) (hn : A≤n)
     (h : (y:ℝ)*(Real.log 3)^2 < 2*(Real.log (A:ℝ))^2) :
