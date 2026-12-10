@@ -1,0 +1,27 @@
+FM06.W09.NegativeShift.zeroGeometry {a : ℝ} (ha0 : 0 < a) (haHalf : a < 1 / 2) {ρ : ℂ} (hρ : ρ.re = 1 / 2) :
+  1 < 2 - a ∧ (ρ + ↑a).re < 1 ∧ ρ + ↑a ≠ 0 ∧ ‖ρ‖ ≤ ‖ρ + ↑a‖
+'FM06.W09.NegativeShift.zeroGeometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.W09.NegativeShift.gammaGeometry {a : ℝ} (ha0 : 0 < a) (haHalf : a < 1 / 2) (κ : ℕ) (hκ : κ = 0 ∨ κ = 1) (k : ℕ) :
+  (↑a - ↑(2 * k + κ)).re < 1 ∧ ↑a - ↑(2 * k + κ) ≠ 0 ∧ (1 ≤ k → ↑k ≤ ‖↑a - ↑(2 * k + κ)‖)
+'FM06.W09.NegativeShift.gammaGeometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.W09.NegativeShift.pairDomination :
+  ∃ C,
+    0 ≤ C ∧
+      (∀ (x : ℝ),
+          0 < x →
+            ∀ (a : ℝ),
+              0 < a →
+                a < 1 / 2 →
+                  ∀ (ρ : ℂ),
+                    ρ.re = 1 / 2 → ∫ (t : ℝ), ‖LLS.LogAux.lpair x (ρ + ↑a) t‖ ≤ C * x ^ 2 / ‖ρ + ↑a‖ ^ (1 + 1 / 2)) ∧
+        ∀ (x : ℝ),
+          0 < x →
+            ∀ (a : ℝ),
+              0 < a →
+                a < 1 / 2 →
+                  ∀ (κ : ℕ),
+                    κ = 0 ∨ κ = 1 →
+                      ∀ (k : ℕ),
+                        ∫ (t : ℝ), ‖LLS.LogAux.lpair x (↑a - ↑(2 * k + κ)) t‖ ≤
+                          C * x ^ 2 / ‖↑a - ↑(2 * k + κ)‖ ^ (1 + 1 / 2)
+'FM06.W09.NegativeShift.pairDomination' depends on axioms: [propext, Classical.choice, Quot.sound]
