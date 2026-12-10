@@ -1,0 +1,141 @@
+name: FM-06 W09 LLS GRH bridge and conductor arithmetic
+on:
+  push:
+    branches: [experiments/fm06-w07-formal-closure]
+    paths:
+      - '.github/workflows/fm06-w09-analytic-connections.yml'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/ci/w09-analytic-connections/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  conductor-arithmetic:
+    if: github.repository == 'nousentllc/riemann-hypothesis'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      LEAN_ABORT_ON_PANIC: '1'
+      MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w09-analytic-connections/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 107a1194d4f48458a66340935fb889d03b13ab09
+          path: checkpoint
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen
+          persist-credentials: false
+      - name: Restore the pinned arithmetic environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 checkpoint/research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen/verify.py --materialize w04-w06 --output "$RUNNER_TEMP/w04"
+          (cd "$RUNNER_TEMP/w04" && sha256sum -c SHA256SUMS)
+          cd "$RUNNER_TEMP"
+          curl --retry 4 -fsSL https://github.com/leanprover/elan/releases/download/v4.2.2/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo '40ec208731c4696ac80982ca29e7ad4c2c7c4fe410964d0131c581dd3240de79  elan.tar.gz' | sha256sum -c
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Compile and audit the three conductor roots independently
+        shell: bash
+        run: |
+          set -euo pipefail
+          study="$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w09-analytic-connections"
+          out="$RUNNER_TEMP/w09-conductor-arithmetic"
+          mkdir -p "$out"
+          cp -R "$study" "$out/protocol"
+          cp "$study/W09ConductorSaving.lean" "$study/targets.txt" "$study/audit.py" "$out/"
+          cd "$RUNNER_TEMP/w04/lean"
+          lean --version | tee "$out/lean-version.log"
+          grep -E 'version 4\.35\.0(,| |$)' "$out/lean-version.log"
+          lake update 2>&1 | tee "$out/lake-update.log"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 56a005855ea17e0b0958f73ec801ae140b0a1679
+          cp lake-manifest.json "$out/"
+          lake exe cache get 2>&1 | tee "$out/cache.log"
+          python3 "$study/repair_prime_order.py" "$RUNNER_TEMP/w04" "$out"
+          lake build FM06 2>&1 | tee "$out/fm06-build.log"
+          export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"
+          cp "$study/W09ConductorSaving.lean" .
+          /usr/bin/time -v -o "$out/resource.log" timeout 600 lake env lean -o W09ConductorSaving.olean W09ConductorSaving.lean 2>&1 | tee "$out/kernel.log"
+          cp W09ConductorSaving.olean "$out/"
+          python3 -m unittest discover -s "$study" -p test_audit.py -v 2>&1 | tee "$out/auditor-tests.log"
+          python3 "$out/audit.py" "$out" --conductor-only | tee "$out/verdict.json"
+          (cd "$out" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-w09-conductor-arithmetic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w09-conductor-arithmetic
+          retention-days: 90
+  lls-bridge:
+    if: github.repository == 'nousentllc/riemann-hypothesis'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      LEAN_ABORT_ON_PANIC: '1'
+      MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w09-analytic-connections/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 107a1194d4f48458a66340935fb889d03b13ab09
+          path: checkpoint
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen
+          persist-credentials: false
+      - name: Restore the pinned Lean4.35 mathematical environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 checkpoint/research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen/verify.py --materialize w04-w06 --output "$RUNNER_TEMP/w04"
+          (cd "$RUNNER_TEMP/w04" && sha256sum -c SHA256SUMS)
+          cd "$RUNNER_TEMP"
+          curl --retry 4 -fsSL https://github.com/leanprover/elan/releases/download/v4.2.2/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo '40ec208731c4696ac80982ca29e7ad4c2c7c4fe410964d0131c581dd3240de79  elan.tar.gz' | sha256sum -c
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Reconstruct exact sources and compile the six audit roots
+        shell: bash
+        run: |
+          set -euo pipefail
+          study="$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w09-analytic-connections"
+          out="$RUNNER_TEMP/w09-analytic-connections"
+          mkdir -p "$out"
+          cp -R "$study" "$out/protocol"
+          cp "$study"/W09*.lean "$study/targets.txt" "$study/audit.py" "$study/test_audit.py" "$out/"
+          cd "$RUNNER_TEMP/w04/lean"
+          lean --version | tee "$out/lean-version.log"
+          grep -E 'version 4\.35\.0(,| |$)' "$out/lean-version.log"
+          lake update 2>&1 | tee "$out/lake-update.log"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 56a005855ea17e0b0958f73ec801ae140b0a1679
+          cp lake-manifest.json "$out/"
+          lake exe cache get 2>&1 | tee "$out/cache.log"
+          lake env printenv LEAN_PATH > "$out/native-lean-path.txt"
+          lean_exe="$(elan which lean)"
+          python3 "$study/repair_prime_order.py" "$RUNNER_TEMP/w04" "$out"
+          python3 "$study/prepare.py" "$study" "$PWD" "$out/sources" "$out" 2>&1 | tee "$out/preparation.log"
+          python3 -m unittest discover -s "$study" -p test_audit.py -v 2>&1 | tee "$out/auditor-tests.log"
+          /usr/bin/time -v -o "$out/build-resource.log" timeout 4500 python3 "$study/compat/build_provider.py" --source "$out/sources" --work "$out/build" --lean "$lean_exe" --dependencies "$out/native-lean-path.txt" --root W09AnalyticAudit --jobs 2 2>&1 | tee "$out/build.log"
+          cp "$out/build/logs/W09AnalyticAudit.log" "$out/kernel.log"
+          for module in W09ConductorSaving W09LLSStatementAdapter W09LLSFromGRH W09AnalyticAudit
+          do
+            cp "$out/build/lib/$module.olean" "$out/"
+          done
+          python3 "$out/audit.py" "$out" | tee "$out/verdict.json"
+          (cd "$out" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-w09-analytic-connections-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w09-analytic-connections
+          retention-days: 90

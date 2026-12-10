@@ -1,0 +1,84 @@
+--- a/Erdos985/Analytic/ExplicitFormula/Identity/Zeros.lean
++++ b/Erdos985/Analytic/ExplicitFormula/Identity/Zeros.lean
+@@ -1,0 +2 @@
++import NonvanishingCompat
+@@ -20 +21 @@
+-    rw [← (hsum t).tsum_eq]; exact eNorm_tsum_le_tsum_eNorm
++    rw [← (hsum t).tsum_eq]; exact enorm_tsum_le_tsum_enorm
+@@ -23 +24 @@
+-    _ = ∑' i, ∫⁻ t, ‖F i t‖ₑ := lintegral_tsum fun i => (hF_int i).1.eNorm
++    _ = ∑' i, ∫⁻ t, ‖F i t‖ₑ := lintegral_tsum fun i => (hF_int i).1.enorm
+@@ -25 +26 @@
+-        congr 1; funext i; rw [ofReal_integral_norm_eq_lintegral_eNorm (hF_int i)]
++        congr 1; funext i; rw [ofReal_integral_norm_eq_lintegral_enorm (hF_int i)]
+--- a/Erdos985/Analytic/ExplicitFormula/Identity.lean
++++ b/Erdos985/Analytic/ExplicitFormula/Identity.lean
+@@ -1,0 +2 @@
++import NonvanishingCompat
+--- a/Erdos985/Analytic/ExplicitFormula/StepA.lean
++++ b/Erdos985/Analytic/ExplicitFormula/StepA.lean
+@@ -1,0 +2 @@
++import NonvanishingCompat
+--- a/Erdos985/Analytic/ExplicitFormula/ZeroSum/FuncEq.lean
++++ b/Erdos985/Analytic/ExplicitFormula/ZeroSum/FuncEq.lean
+@@ -1,0 +2 @@
++import NonvanishingCompat
+--- a/Erdos985/Analytic/ExplicitFormula/ZeroSum.lean
++++ b/Erdos985/Analytic/ExplicitFormula/ZeroSum.lean
+@@ -1,0 +2 @@
++import NonvanishingCompat
+--- a/Erdos985/Analytic/Principal/Bounds/Gamma.lean
++++ b/Erdos985/Analytic/Principal/Bounds/Gamma.lean
+@@ -88 +88,2 @@
+-  simp [parity, DirichletCharacter.Even]
++  unfold parity
++  exact if_pos (MulChar.one_apply (isUnit_one.neg))
+--- a/Erdos985/Analytic/Principal/Identity/Zeros.lean
++++ b/Erdos985/Analytic/Principal/Identity/Zeros.lean
+@@ -75 +75,2 @@
+-  simp [gammaLogDeriv, parity]
++  have h_even : (1 : DirichletCharacter ℂ 1).Even := MulChar.one_apply (isUnit_one.neg)
++  simp [gammaLogDeriv, parity, h_even]
+--- a/Erdos985/Analytic/XiGrowth.lean
++++ b/Erdos985/Analytic/XiGrowth.lean
+@@ -1,0 +2 @@
++import NonvanishingCompat
+--- a/LLS/Analytic/Log/Identity.lean
++++ b/LLS/Analytic/Log/Identity.lean
+@@ -1,0 +2 @@
++import NonvanishingCompat
+--- a/LLS/Analytic/LogFormula.lean
++++ b/LLS/Analytic/LogFormula.lean
+@@ -1,0 +2 @@
++import NonvanishingCompat
+--- a/LLS/Analytic/Shift/Identity.lean
++++ b/LLS/Analytic/Shift/Identity.lean
+@@ -1,0 +2 @@
++import NonvanishingCompat
+--- a/LLS/Analytic/Shift/ZeroPart.lean
++++ b/LLS/Analytic/Shift/ZeroPart.lean
+@@ -1,0 +2 @@
++import NonvanishingCompat
+--- a/LLS/Analytic/ShiftFormula.lean
++++ b/LLS/Analytic/ShiftFormula.lean
+@@ -1,0 +2 @@
++import NonvanishingCompat
+--- a/LLS/Analytic/ZeroSum.lean
++++ b/LLS/Analytic/ZeroSum.lean
+@@ -1,0 +2 @@
++import NonvanishingCompat
+--- a/OrderWitness.lean
++++ b/OrderWitness.lean
+@@ -16,2 +16,10 @@
+-  obtain ⟨p, hp, hpG, hpH⟩ :=
+-    Nat.exists_prime_and_dvd_and_dvd_div H.card_subgroup_dvd_card h
++  obtain ⟨k, hk⟩ := H.card_subgroup_dvd_card
++  have hk_ne : k ≠ 1 := by
++    intro hk_one
++    apply h
++    simpa [hk_one] using hk.symm
++  obtain ⟨p, hp, hp_k⟩ := Nat.exists_prime_and_dvd hk_ne
++  have hpG : p ∣ Nat.card G := hk ▸ hp_k.mul_left (Nat.card H)
++  have hpH : Nat.card H ∣ Nat.card G / p := by
++    rw [hk, Nat.mul_div_assoc _ hp_k]
++    exact Nat.dvd_mul_right _ _
