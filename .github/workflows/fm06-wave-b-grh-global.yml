@@ -1,0 +1,220 @@
+name: FM-06 actual finite tail and precise GRH global composition
+on:
+  push:
+    branches: [experiments/fm06-w07-formal-closure]
+    paths:
+      - '.github/workflows/fm06-wave-b-grh-global.yml'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-grh-global/**'
+  workflow_dispatch:
+concurrency:
+  group: fm06-wave-b-grh-global-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+  actions: read
+env:
+  PYTHONOPTIMIZE: '0'
+  PYTHONUNBUFFERED: '1'
+jobs:
+  compose:
+    if: github.repository == 'nousentllc/riemann-hypothesis' && github.ref_name == 'experiments/fm06-w07-formal-closure' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      LEAN_ABORT_ON_PANIC: '1'
+      MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-grh-global/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 0fe9efe233b55ebd4b80b565fd34074abd56cda9
+          path: accepted-control
+          sparse-checkout: |
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14d10-streamed-assembly/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-adapters/
+            research/uriel/experiments/fm06-dirichlet-grh/ci/w14d9-production/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 8f5dd5fa3c2b69c8ffb8a5b6f67db03128cde1f3
+          path: accepted-report
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/reports/technical/Wave-B-2026-12-10/full100/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: e84d764d6a9e6862605325618db32477393b986b
+          path: cleanup-control
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/wave-b-cleanup/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 107a1194d4f48458a66340935fb889d03b13ab09
+          path: checkpoint
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen
+          persist-credentials: false
+      - name: Restore exact accepted result bytes and check controls
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          study="$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-grh-global"
+          out="$RUNNER_TEMP/w14-wave-b-grh-global"
+          mkdir -p "$out"
+          cp "$study/"{W14WaveBGRHGlobal.lean,recover_accepted.py,recover_analytic.py,audit_join.py,test_recovery.py,test_join.py,graph-fixture.json,analytic-input.json,README.md} "$out/"
+          python3 "$study/test_recovery.py" 2>&1 | tee "$out/recovery-controls.log"
+          python3 -O "$study/test_recovery.py" 2>&1 | tee "$out/recovery-controls-optimized.log"
+          full="$GITHUB_WORKSPACE/accepted-report/research/uriel/experiments/fm06-dirichlet-grh/reports/technical/Wave-B-2026-12-10/full100/fm06-wave-b-full100-48514539474-1.zip"
+          python3 "$study/recover_accepted.py" restore --full-archive "$full" --out "$RUNNER_TEMP/wave-b-grh-global-inputs" 2>&1 | tee "$out/accepted-recovery.log"
+          cp "$full" "$out/"
+          python3 "$study/test_join.py" 2>&1 | tee "$out/join-controls.log"
+          python3 -O "$study/test_join.py" 2>&1 | tee "$out/join-controls-optimized.log"
+          python3 "$study/recover_analytic.py" restore --pin "$study/analytic-input.json" --accepted "$RUNNER_TEMP/wave-b-grh-global-inputs" 2>&1 | tee "$out/analytic-recovery.log"
+      - name: Prepare pinned foundation and restore G3 common objects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/w14-wave-b-grh-global"
+          python3 checkpoint/research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen/verify.py --materialize w04-w06 --output "$RUNNER_TEMP/w04" 2>&1 | tee "$out/materialize.log"
+          (cd "$RUNNER_TEMP/w04" && sha256sum -c SHA256SUMS) 2>&1 | tee "$out/checkpoint-hashes.log"
+          cd "$RUNNER_TEMP"
+          curl --retry 4 -fsSL https://github.com/leanprover/elan/releases/download/v4.2.2/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo '40ec208731c4696ac80982ca29e7ad4c2c7c4fe410964d0131c581dd3240de79  elan.tar.gz' | sha256sum -c
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd "$RUNNER_TEMP/w04/lean"
+          lean --version | tee "$out/lean-version.log"
+          lake update 2>&1 | tee "$out/lake-update.log"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 56a005855ea17e0b0958f73ec801ae140b0a1679
+          cp lake-manifest.json "$out/"
+          lake exe cache get 2>&1 | tee "$out/cache.log"
+          python3 "$RUNNER_TEMP/wave-b-grh-global-inputs/tail/repair_prime_order.py" "$RUNNER_TEMP/w04" "$out"
+          lake build FM06 2>&1 | tee "$out/foundation-build.log"
+          g3helper="$GITHUB_WORKSPACE/accepted-control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-adapters/recover_g3.py"
+          /usr/bin/time -v -o "$out/g3-recovery-resource.log" python3 "$g3helper" "$RUNNER_TEMP/wave-b-grh-global-g3" 2>&1 | tee "$out/g3-recovery.log"
+          study="$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-grh-global"
+          python3 "$study/recover_accepted.py" environment --accepted "$RUNNER_TEMP/wave-b-grh-global-inputs" --g3 "$RUNNER_TEMP/wave-b-grh-global-g3" --project "$PWD" --common "$RUNNER_TEMP/wave-b-grh-global-common" 2>&1 | tee "$out/environment.log"
+          python3 "$study/recover_analytic.py" foundation --accepted "$RUNNER_TEMP/wave-b-grh-global-inputs" --project "$PWD" 2>&1 | tee "$out/foundation-comparison.log"
+      - name: Freshly compile and audit both LLS adapters before large recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          study="$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-grh-global"
+          out="$RUNNER_TEMP/w14-wave-b-grh-global"
+          accepted="$RUNNER_TEMP/wave-b-grh-global-inputs"
+          bridge="$out/fresh-bridge"
+          mkdir -p "$bridge"
+          cd "$RUNNER_TEMP/w04/lean"
+          export LEAN_PATH="$bridge:$accepted/full100:$accepted/tail:$accepted/analytic-upstream:$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"
+          lake env printenv LEAN_PATH > "$out/bridge-lean-path.txt"
+          : > "$out/bridge-kernel.log"
+          for module in W09LLSStatementAdapter W09LLSFromGRH
+          do
+            cp "$accepted/analytic/$module.lean" "$bridge/"
+            cp "$bridge/$module.lean" .
+            /usr/bin/time -v -o "$out/$module-resource.log" timeout 600 lake env lean -o "$bridge/$module.olean" "$module.lean" 2>&1 | tee -a "$out/bridge-kernel.log"
+          done
+          python3 "$study/audit_join.py" bridge "$out" "$accepted" | tee "$out/bridge-verdict.json"
+      - name: Recover accepted producer closure once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/w14-wave-b-grh-global"
+          common="$RUNNER_TEMP/wave-b-grh-global-common"
+          control="$GITHUB_WORKSPACE/accepted-control/research/uriel/experiments/fm06-dirichlet-grh/ci"
+          cp "$control/w14d9-production/partition10m.cpp" "$out/"
+          echo "734fd38b98330c52fd84ef97dad7d25e986c0ab43cc035cfe579cb5c611314cb  $out/partition10m.cpp" | sha256sum -c
+          g++ -std=c++17 -O3 "$out/partition10m.cpp" -o "$out/partition10m"
+          "$out/partition10m" > "$common/partition.csv"
+          echo "6188b28ce6c8e3c8283bbcb8391495987b93c129e494e8d579f381fc4f40b4d8  $common/partition.csv" | sha256sum -c
+          imports="$RUNNER_TEMP/w14d10-imports"
+          image="$RUNNER_TEMP/w14d10-imports.btrfs"
+          swap="$RUNNER_TEMP/wave-b.swap"
+          test ! -e "$image"
+          test ! -e "$swap"
+          mkdir -p "$imports"
+          available=$(df --output=avail -B1 "$RUNNER_TEMP" | tail -n1)
+          test "$available" -ge 51539607552
+          if ! command -v mkfs.btrfs >/dev/null; then sudo apt-get update -qq; sudo apt-get install -y -qq btrfs-progs; fi
+          if ! grep -qw btrfs /proc/filesystems; then sudo modprobe btrfs; fi
+          truncate -s 128G "$image"
+          sudo mkfs.btrfs -f "$image"
+          sudo mount -o loop,compress-force=zstd:3 "$image" "$imports"
+          sudo chown "$(id -u):$(id -g)" "$imports"
+          sudo fallocate -l 24G "$swap"
+          sudo chmod 600 "$swap"
+          sudo mkswap "$swap"
+          sudo swapon "$swap"
+          df -h "$RUNNER_TEMP" "$imports" > "$out/disk-before.log"
+          free -b > "$out/memory-before.log"
+          swapon --show --bytes > "$out/swap-before.log"
+          mkdir -p "$out/producer-recovery"
+          /usr/bin/time -v -o "$out/producer-recovery-resource.log" python3 "$control/w14d10-streamed-assembly/recover.py" "$out/producer-recovery" "$imports" "$common" 100 2>&1 | tee "$out/producer-recovery.log"
+          study="$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-grh-global"
+          python3 "$study/recover_accepted.py" production --accepted "$RUNNER_TEMP/wave-b-grh-global-inputs" --receipt "$out/producer-recovery/recovery-receipt.json" --imports "$imports" 2>&1 | tee "$out/production-match.log"
+      - name: Compile actual finite tail and precise GRH composition in one environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          study="$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-grh-global"
+          out="$RUNNER_TEMP/w14-wave-b-grh-global"
+          accepted="$RUNNER_TEMP/wave-b-grh-global-inputs"
+          cd "$RUNNER_TEMP/w04/lean"
+          export LEAN_PATH="$out/fresh-bridge:$accepted/full100:$accepted/tail:$accepted/analytic-upstream:$RUNNER_TEMP/wave-b-grh-global-g3/imports:$RUNNER_TEMP/w14d10-imports:$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"
+          cp "$study/W14WaveBGRHGlobal.lean" .
+          /usr/bin/time -v -o "$out/W14WaveBGRHGlobal-resource.log" timeout 3600 lake env lean -o W14WaveBGRHGlobal.olean W14WaveBGRHGlobal.lean 2>&1 | tee "$out/kernel.log"
+          cp W14WaveBGRHGlobal.olean "$out/"
+          python3 "$study/audit_join.py" global "$out" "$accepted" | tee "$out/verdict.json"
+          echo 'Actual finite, tail, and fresh precise GRH-to-LLS proofs composed; MiddlePremises and DirichletLNonvanishingRightOfHalf remain explicit.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve resources and exact input receipts
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/w14-wave-b-grh-global"
+          mkdir -p "$out"
+          free -b > "$out/memory-final.log"
+          swapon --show --bytes > "$out/swap-final.log"
+          df -h "$RUNNER_TEMP" > "$out/disk-final.log"
+          if mountpoint -q "$RUNNER_TEMP/w14d10-imports"; then sudo btrfs filesystem usage "$RUNNER_TEMP/w14d10-imports" > "$out/btrfs-final.log"; fi
+          accepted="$RUNNER_TEMP/wave-b-grh-global-inputs"
+          if [ -d "$accepted" ]; then
+            mkdir -p "$out/accepted"
+            for item in full100 tail accepted-recovery.json environment-receipt.json production-match.json foundation-comparison.json analytic-recovery.json analytic.zip analytic.metadata.json
+            do
+              if [ -e "$accepted/$item" ]; then cp -a "$accepted/$item" "$out/accepted/"; fi
+            done
+          fi
+          if [ -f "$RUNNER_TEMP/wave-b-grh-global-g3/g3-recovery-receipt.json" ]; then cp "$RUNNER_TEMP/wave-b-grh-global-g3/"{g3-recovery-receipt.json,g3-source-metadata.json} "$out/"; fi
+      - name: Release only verified temporary resources
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE"
+          cleanup="$GITHUB_WORKSPACE/cleanup-control/research/uriel/experiments/fm06-dirichlet-grh/ci/wave-b-cleanup/cleanup_resources.py"
+          sudo python3 "$cleanup" --resource-root "$RUNNER_TEMP" --receipt "$RUNNER_TEMP/w14-wave-b-grh-global/cleanup-receipt.json"
+      - name: Hash final receipt
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/w14-wave-b-grh-global"
+          find . -type f ! -path ./SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-wave-b-grh-global-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w14-wave-b-grh-global
+          retention-days: 90
