@@ -111,5 +111,56 @@
       "CONTROLS.txt",
       "PHASE-CONTROLS.json"
     ]
+  },
+  {
+    "run": 48503302721,
+    "attempt": 1,
+    "head": "909b32271dc35eab708872578eb6e2b03a5e55af",
+    "workflow": ".github/workflows/fm06-w09-uniform-lls-tail.yml",
+    "artifact": 16382325944,
+    "name": "fm06-w09-uniform-lls-tail-48503302721-1",
+    "sha256": "c27ee3ac9015005a607116fd321b01374559c28a30a2b5d04df2c64c84b8ca91",
+    "bytes": 3162867,
+    "job": 149002762409,
+    "job_name": "kernel",
+    "must_include": [
+      "verdict.json",
+      "W09UniformTail.olean",
+      "test_audit.py"
+    ]
+  },
+  {
+    "run": 48503302733,
+    "attempt": 1,
+    "head": "909b32271dc35eab708872578eb6e2b03a5e55af",
+    "workflow": ".github/workflows/fm06-w09-global-envelope.yml",
+    "artifact": 16380923521,
+    "name": "fm06-w09-global-envelope-48503302733-1",
+    "sha256": "89a953bcbf4e6e7b689d55c3e0e7262d9e7d4d3a1ad7ed01ba14018cde4c92c4",
+    "bytes": 1349503,
+    "job": 149002763266,
+    "job_name": "kernel",
+    "must_include": [
+      "verdict.json",
+      "W09GlobalEnvelope.olean",
+      "test_audit.py"
+    ]
+  },
+  {
+    "run": 48503302733,
+    "attempt": 1,
+    "head": "909b32271dc35eab708872578eb6e2b03a5e55af",
+    "workflow": ".github/workflows/fm06-w09-global-envelope.yml",
+    "artifact": 16381715965,
+    "name": "fm06-w09-coefficient-lower-48503302733-1",
+    "sha256": "dd1a41586a1907faed3013866de9f0eeaaedddf15e04b03f636c7c43233561a3",
+    "bytes": 1197660,
+    "job": 149002762651,
+    "job_name": "lower-witness",
+    "must_include": [
+      "verdict.json",
+      "W09CoefficientLower.olean",
+      "test_audit.py"
+    ]
   }
 ]
