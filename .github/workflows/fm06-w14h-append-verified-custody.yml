@@ -1,0 +1,39 @@
+name: FM-06 W14H append verified binaries to existing draft
+on:
+  push:
+    branches: [experiments/fm06-w07-formal-closure]
+    paths: ['.github/workflows/fm06-w14h-append-verified-custody.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  custody:
+    if: github.repository == 'nousentllc/riemann-hypothesis' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      actions: read
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w14h-append-custody/
+          persist-credentials: false
+      - name: Verify source ZIP and append with exact readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 "research/uriel/experiments/fm06-dirichlet-grh/ci/w14h-append-custody/append.py" "${{ matrix.shard }}" "$RUNNER_TEMP/custody"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-w14h-append-receipt-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/custody/*.json
+          retention-days: 90
