@@ -1,0 +1,193 @@
+{
+  "status": "PASS",
+  "study": "Wave C preparation: frozen 27-cell retrospective replication",
+  "run_id": 48516702825,
+  "run_attempt": 1,
+  "run_url": "https://github.com/nousentllc/riemann-hypothesis/actions/runs/48516702825",
+  "source_head": "b915a5bdef1d00e1379867323b5aa511c550226c",
+  "workflow": ".github/workflows/fm06-w09-27cell-replication.yml",
+  "workflow_conclusion": "success",
+  "run_completed_observation_utc": "2026-12-10T09:40:52Z",
+  "jobs": {
+    "numerical": {
+      "job_id": 149048551543,
+      "conclusion": "success",
+      "started_at": "2026-12-10T09:39:01Z",
+      "completed_at": "2026-12-10T09:39:34Z",
+      "verdict": "numerical/RESULT.json",
+      "wall_time": "0:15.32",
+      "peak_rss_kib": 63640,
+      "exit_code": 0
+    },
+    "kernel": {
+      "job_id": 149048552012,
+      "conclusion": "success",
+      "started_at": "2026-12-10T09:39:01Z",
+      "completed_at": "2026-12-10T09:40:51Z",
+      "verdict": "endpoints/verdict.json",
+      "roots": 30,
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "wall_time": "0:08.57",
+      "peak_rss_kib": 7476336,
+      "exit_code": 0
+    }
+  },
+  "protocol_sha256": "3a3d51912fede889e1d1605ed5baf194f8edb0d96e6ce678c2dc0e407eefd4da",
+  "toolchain": {
+    "lean_version": "4.35.0",
+    "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "python": "3.12.3",
+    "python_flint": "0.9.0",
+    "node": "v22.23.5"
+  },
+  "numerical": {
+    "rows": 27,
+    "added_rows": 15,
+    "unchanged_control_rows": 12,
+    "arb_bits": [
+      256,
+      384
+    ],
+    "negative_controls": 25,
+    "fixed_point_denominator": 1000000000000,
+    "minima": {
+      "arb_even_parity_2F": 6724146868385,
+      "arb_odd_parity_Q2": 1205107643916,
+      "arb_paired_even_parity": 9606549635753,
+      "arb_paired_odd_parity": 415630167430,
+      "directed_even_parity_2F": 6710501370277,
+      "directed_odd_parity_Q2": 1190533511066,
+      "directed_paired_even_parity": 9592904137645,
+      "directed_paired_odd_parity": 401056034581
+    },
+    "coarse_odd_parity_nonpositive_directed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "coarse_odd_parity_nonpositive_arb": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "subgroup_regression": {
+      "exact_cutoff": 31,
+      "modulus": 30030,
+      "trace": [
+        [
+          17,
+          60
+        ],
+        [
+          19,
+          720
+        ],
+        [
+          23,
+          1440
+        ],
+        [
+          29,
+          2880
+        ],
+        [
+          31,
+          5760
+        ]
+      ],
+      "unit_count": 5760
+    }
+  },
+  "endpoint_scope": "Elementary logarithm overlap at modulus 22902, 27 strict cutoff floor identities, general strict floor transfer, and interval coverage.",
+  "analytic_scope": "No analytic exclusion implication is established by this receipt. The explicit formula hypotheses and normalization, prime-order annihilator/primitive descent, conductor-saving/top-k application, seven-band finite wrapper and new 27-cell global interface remain open.",
+  "study_design": "Retrospective fixed-input replication. Fifteen added cells and expected outputs were known before the protocol was frozen. Numerical implementations share the underlying analytic derivation.",
+  "failed_attempt_preserved": {
+    "run_id": 48515633126,
+    "job_id": 149044849553,
+    "source_head": "545ca0c719fa1d37e6cfb3b39dfdd831d9b02f6f",
+    "history_path": "../history/failed-hosted-48515633126",
+    "cause": "The initial audit treated an unused-parameter linter warning as failure after all30 endpoint declarations compiled.",
+    "repair": "Retained binder renamed _hL; auditor accepts informational warnings but rejects errors, admitted proofs, missing or duplicate targets, and custom axioms. Numerical inputs, formulas and theorem statements unchanged.",
+    "auditor_regression_tests": {
+      "ordinary_python": 13,
+      "optimized_python": 13,
+      "conclusion": "PASS"
+    }
+  },
+  "artifact_readback": {
+    "status": "PASS",
+    "record": "READBACK-VERIFICATION.json",
+    "record_sha256": "d9b663101ba869e2313c6ed26285d02c6a2bceb693d5254d72740c02e8bbd910",
+    "artifacts": [
+      {
+        "kind": "endpoints",
+        "artifact_id": 16390921353,
+        "file": "fm06-w09-27-endpoints-48516702825-1.zip",
+        "bytes": 1507510,
+        "github_digest_sha256": "3e3793dfd4e19b447729d8064a23727cd6e5f4fd540ee027130075f731aacf98",
+        "local_sha256": "3e3793dfd4e19b447729d8064a23727cd6e5f4fd540ee027130075f731aacf98",
+        "outer_digest_check": "PASS",
+        "zip_crc_check": "PASS",
+        "extracted_member_readback": "PASS",
+        "manifest_entries": 16,
+        "manifest_sha256": "f6a42613854cf46c75f4f97d6b0267a1c19f8773fa22dc52a321aff88d802230",
+        "manifest_check": "PASS"
+      },
+      {
+        "kind": "numerical",
+        "artifact_id": 16390585833,
+        "file": "fm06-w09-27-numerical-48516702825-1.zip",
+        "bytes": 14134,
+        "github_digest_sha256": "dc6fe55c93869c6e5127d9a3eb94a2147728735f37db9781489fb188fac5b525",
+        "local_sha256": "dc6fe55c93869c6e5127d9a3eb94a2147728735f37db9781489fb188fac5b525",
+        "outer_digest_check": "PASS",
+        "zip_crc_check": "PASS",
+        "extracted_member_readback": "PASS",
+        "manifest_entries": 9,
+        "manifest_sha256": "f13fae347a195fbf245d8c6a4cbd990f9db9d3f0d7851763e257c296b7fc9dc4",
+        "manifest_check": "PASS"
+      }
+    ]
+  },
+  "remaining": [
+    "Analytic formula hypotheses and normalization",
+    "Prime-order reduction and primitive descent",
+    "Conductor saving and top-k bound for every admissible character",
+    "Seven-band finite wrapper and new27 global interface",
+    "External mathematical review"
+  ],
+  "relation_to_wave_b": "This is separate from the original ten-million finite assembly and twelve-cell architecture. No acceptance of Wave B is inferred here."
+}

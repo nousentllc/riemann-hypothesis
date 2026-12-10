@@ -38,7 +38,14 @@ The manuscript develops the finite certification argument, the two Dirichlet-non
 
 The 94-page series is prepared locally; the PDF/TeX/ZIP transfer is pending. Existing canonical and legacy artifacts remain unchanged. The new series does not replace W07 or W11–W13.
 
-## Technical reports
+## Current continuation studies
+
+[Wave B full100 acceptance](technical/Wave-B-2026-12-10/full100/RESULTS.md) records the complete 10M conductor aggregate and actual finite-premise composition, accepted by stock Lean on 10 December at 05:08:47 EST. The run has a separately recorded cleanup failure. [Wave C preparation](technical/W09-27-Cell-Replication-v0.1.0/RESULTS.md) records successful numerical reproduction and all 30 elementary endpoint/coverage declarations. Independent proof replay and the analytic implications remain open. [Recovery checkpoint](technical/Wave-B-2026-12-10/RECOVERY-CHECKPOINT.md).
+
+## Historical technical checkpoints
+
+The entries below retain their dated outcomes. Open-status statements from those checkpoints are superseded by the current continuation studies and authoritative ledger.
+
 
 **Continuation:** [Accepted expanded binary custody](technical/W14H-Independent-Recompute-v0.1.0/APPEND-CUSTODY-RECEIPT.json), [streamed aggregate resource experiment](technical/W14D10-Streamed-Aggregate-v0.1.0/README.md), [packed finite integration](technical/W14G3-Packed-Finite-Integration-v0.1.0/README.md), [independent integer middle margins](technical/W09-Directed-Integer-Middle-v0.1.0/DIRECTED-VERDICT.json), [global envelope and sharpness witness](technical/W09-Global-Envelope-v0.1.0/README.md). Consult latest ledger for gate status.
 
@@ -93,3 +100,4 @@ The 94-page series is prepared locally; the PDF/TeX/ZIP transfer is pending. Exi
 [Legacy Reports](Legacy%20Reports/README.md) contains the superseded manuscript editions and earlier milestone reports, including their original sources and accompanying packages.
 
 [Research overview](../README.md) · [Reproduction guide](../reproduction/README.md)
+

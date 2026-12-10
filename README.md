@@ -8,9 +8,9 @@
 
 **Corrected W09 working paper · v0.2.1 · 18 pages.** The full paper and source/checks packet distinguish unrestricted and quadratic phase costs throughout the conductor-saving and top-k argument. The original v0.2.0 collection, v8 monograph and deposited v7 retain their identities. The new version remains an author-review working revision.
 
-**Verified archival scope.** The original 10M producer completed all 100 batch jobs successfully. All 100 original production ZIPs were preserved and freshly retrieved across two disjoint snapshots, totaling 21,046,042,081 bytes. Their job, attempt, source artifact, release asset, digest and byte identities match the complete producer inventory. Ten additional accepted-job archives also passed readback. The 1M independent replay remained in progress at the 04:03:28 EST observation.
+**Verified archival scope.** The original 10M producer completed all 100 batch jobs successfully. All 100 original production ZIPs were preserved and freshly retrieved across two disjoint snapshots, totaling 21,046,042,081 bytes. Their job, attempt, source artifact, release asset, digest and byte identities match the complete producer inventory. Ten additional accepted-job archives also passed readback. That 04:03:28 EST observation is historical. The separate 1M replay subsequently ended without a replay verdict; the current ledger records the cancelled attempt.
 
-The four arguments of globalSharp remain explicit, comprising FinitePremise, MiddlePremises, LLSOutside and TailArithmetic. Full100 resource testing and finite-proof composition belong to the next wave. The original twelve-cell certificate remains the control for any separately frozen 27-cell investigation.
+**Wave B finite composition accepted · 10 December, 05:08:47 EST.** Stock Lean accepted the complete 100-batch `completeOdd` theorem and its actual composition into `FinitePremise` in run 48514539474. The resulting `globalSharpFromFinite` retains `MiddlePremises`, `LLSOutside` and `TailArithmetic`. The workflow ended with a busy-filesystem cleanup failure after successful proof audits and artifact upload. The exact result ZIP and all 70 inner manifest entries have been verified and preserved; independent replay of this new endpoint remains open. The separate 27-cell numerical and elementary endpoint study passed both hosted jobs in run 48516702825. It does not establish the analytic exclusion implications, and the original twelve-cell route remains the control.
 
 [Current ledger](research/uriel/experiments/fm06-dirichlet-grh/RESEARCH-LEDGER.md) · [Wave A evidence](research/uriel/experiments/fm06-dirichlet-grh/reports/technical/Wave-A-2026-12-10/README.md) · [Corrected W09 paper and packet](research/uriel/experiments/fm06-dirichlet-grh/reports/research-synthesis-v0.2.1-w09/README.md).
 
@@ -125,3 +125,5 @@ lend it. The scripts behind all this are in [`scripts/`](scripts/) and
 
 The submission belongs to its author and was published without a license. It is mirrored here
 so that it can be checked. Commit `40e56bab` is the unmodified copy.
+
+[Wave B accepted results](research/uriel/experiments/fm06-dirichlet-grh/reports/technical/Wave-B-2026-12-10/full100/RESULTS.md) · [Recovery checkpoint](research/uriel/experiments/fm06-dirichlet-grh/reports/technical/Wave-B-2026-12-10/RECOVERY-CHECKPOINT.md).

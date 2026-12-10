@@ -1,0 +1,13 @@
+W14WaveBFinite.lean:17:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+oddPremise : OddPremise
+finitePremise : FinitePremise
+'FM06.WaveB.oddPremise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.WaveB.finitePremise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FM06.WaveB.globalSharpFromFinite' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -4,6 +4,14 @@
 
 This study freezes and reproduces the 27-cell alternative discovered during the 10 December formal review. The fifteen additional cells were selected after exploratory calculation. The expected margins were already visible when this protocol was written. This is a retrospective replication with frozen inputs, with no claim of prospective preregistration or external replication.
 
+## Hosted acceptance
+
+The corrected [run 48516702825](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48516702825) passed both hosted jobs on 10 December 2026 at source `b915a5bdef1d00e1379867323b5aa511c550226c`. The numerical job reproduced all 27 cells and the original twelve-cell control. The kernel job accepted all 30 elementary endpoint and coverage declarations using only `propext`, `Classical.choice` and `Quot.sound`. Thirteen auditor regression cases passed under ordinary and optimized Python.
+
+The [acceptance receipt](hosted-accepted-48516702825/HOSTED-ACCEPTANCE.json), [artifact readback](hosted-accepted-48516702825/READBACK-VERIFICATION.json), original endpoint and numerical ZIPs, and selected verbatim verdicts and logs are preserved under `hosted-accepted-48516702825`. Both original ZIP digests and CRCs, all 16 endpoint manifest entries, and all 9 numerical manifest entries passed readback. The full manifests describe the complete files inside each original ZIP; the adjacent extracted folders intentionally contain only selected evidence files.
+
+The initial warning-gate failure remains in `history/failed-hosted-48515633126`. Acceptance covers numerical reproduction and elementary real-arithmetic endpoints. The analytic exclusion implications, the seven-band finite wrapper, the new 27-cell global interface and specialist review remain open.
+
 ## Questions and fixed decisions
 
 H1 is that the same 27 cells reproduce positive paired margins for both parities under directed integers and Arb. H2 is that the simpler parity-dependent costs also suffice, using 2F for even characters and Q2 for characters of odd parity, which are quadratic in the prime-order class. H3 is that a floor, coverage, cardinality, or precision problem invalidates the proposed extension. These are overlapping mathematical tests. No posterior probability is estimated from deterministic reruns.

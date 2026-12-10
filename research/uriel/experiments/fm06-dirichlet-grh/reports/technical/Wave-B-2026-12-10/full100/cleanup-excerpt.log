@@ -1,0 +1,33 @@
+2026-12-10T10:08:47.8042940Z ##[group]Run if mountpoint -q "$RUNNER_TEMP/w14d10-imports"; then sudo umount "$RUNNER_TEMP/w14d10-imports"; fi
+2026-12-10T10:08:47.8052732Z [36;1mif mountpoint -q "$RUNNER_TEMP/w14d10-imports"; then sudo umount "$RUNNER_TEMP/w14d10-imports"; fi[0m
+2026-12-10T10:08:47.8060870Z [36;1mif swapon --show=NAME --noheadings | grep -Fxq "$RUNNER_TEMP/wave-b.swap"; then sudo swapoff "$RUNNER_TEMP/wave-b.swap"; fi[0m
+2026-12-10T10:08:47.8062901Z [36;1mrm -f "$RUNNER_TEMP/w14d10-imports.btrfs"[0m
+2026-12-10T10:08:47.8067325Z [36;1msudo rm -f "$RUNNER_TEMP/wave-b.swap"[0m
+2026-12-10T10:08:47.8133673Z shell: /usr/bin/bash -e {0}
+2026-12-10T10:08:47.8136202Z env:
+2026-12-10T10:08:47.8143793Z   PYTHONOPTIMIZE: 0
+2026-12-10T10:08:47.8148652Z   PYTHONUNBUFFERED: 1
+2026-12-10T10:08:47.8154977Z   LEAN_ABORT_ON_PANIC: 1
+2026-12-10T10:08:47.8161025Z   MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+2026-12-10T10:08:47.8165813Z ##[endgroup]
+2026-12-10T10:08:47.8442062Z umount: /home/runner/work/_temp/w14d10-imports: target is busy.
+2026-12-10T10:08:47.8510523Z ##[error]Process completed with exit code 32.
+2026-12-10T10:08:47.9145554Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-10T10:08:47.9147246Z with:
+2026-12-10T10:08:47.9148768Z   name: fm06-wave-b-full100-48514539474-1
+2026-12-10T10:08:47.9149261Z   path: /home/runner/work/_temp/w14-odd-scale/result
+2026-12-10T10:08:47.9152810Z   if-no-files-found: warn
+2026-12-10T10:08:47.9155776Z   retention-days: 90
+2026-12-10T10:08:47.9157477Z   compression-level: 6
+2026-12-10T10:08:47.9160795Z   overwrite: false
+2026-12-10T10:08:47.9163709Z   include-hidden-files: false
+2026-12-10T10:08:47.9168983Z env:
+2026-12-10T10:08:47.9175538Z   PYTHONOPTIMIZE: 0
+2026-12-10T10:08:47.9180616Z   PYTHONUNBUFFERED: 1
+2026-12-10T10:08:47.9186497Z   LEAN_ABORT_ON_PANIC: 1
+2026-12-10T10:08:47.9191078Z   MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+2026-12-10T10:08:47.9195487Z ##[endgroup]
+2026-12-10T10:08:48.2730318Z (node:6779) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T10:08:48.2733625Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T10:08:48.3063026Z With the provided path, there will be 71 files uploaded
+2026-12-10T10:08:48.3066944Z Artifact name is valid!

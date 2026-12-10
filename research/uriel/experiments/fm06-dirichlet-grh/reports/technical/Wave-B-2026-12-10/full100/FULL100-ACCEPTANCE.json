@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-10T10:14:59.403734+00:00",
+  "provenance": {
+    "repository": "nousentllc/riemann-hypothesis",
+    "branch": "experiments/fm06-w07-formal-closure",
+    "run_id": 48514539474,
+    "run_attempt": 1,
+    "job_id": 149041060718,
+    "source_commit": "0fe9efe233b55ebd4b80b565fd34074abd56cda9",
+    "workflow_path": ".github/workflows/fm06-wave-b-full100.yml",
+    "run_url": "https://github.com/nousentllc/riemann-hypothesis/actions/runs/48514539474",
+    "artifact_id": 16392478080,
+    "artifact_name": "fm06-wave-b-full100-48514539474-1",
+    "artifact_bytes": 744955,
+    "artifact_sha256": "4f41f9d9f578a0ac9b637038d94e5e6365d89c13bad27ae3a06c0893cb7bf9ad",
+    "artifact_created_at": "2026-12-10T10:08:49Z",
+    "artifact_expires_at": "2027-03-10T09:26:25Z",
+    "mathematical_gate_at": "2026-12-10T10:08:47Z",
+    "terminal_workflow_updated_at": "2026-12-10T10:09:11Z"
+  },
+  "status": {
+    "aggregate_K": "accepted",
+    "finite_K": "accepted",
+    "independent_R": "not_established_for_this_10M_endpoint",
+    "workflow": "completed/failure",
+    "scientific_step": "success",
+    "resource_recording": "success",
+    "artifact_upload": "success",
+    "cleanup": "failure"
+  },
+  "cleanup": {
+    "operation": "umount temporary compressed import filesystem",
+    "message": "target is busy",
+    "exit_code": 32,
+    "holder_identity": "not logged",
+    "implication": "Does not negate successful prior compilation; retained as separate implementation failure."
+  },
+  "coverage": {
+    "bound": 10000000,
+    "cutoff": 167,
+    "first_batch_lo": 3,
+    "last_batch_hi": 10000000,
+    "batch_count": 100,
+    "batch_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99
+    ],
+    "interval_adjacency_checked": true,
+    "unique_batch_roots": 100,
+    "recovered_module_count": 2100,
+    "recovered_group_and_batch_root_count": 315107,
+    "recovered_logical_import_bytes": 89461723864,
+    "source_production_run": 48485480115,
+    "source_production_commit": "9df5699ca30b30774eaa2a22379af533887532ec"
+  },
+  "aggregate_root": "FM06.OddScale.B10000000Y167.completeOdd",
+  "aggregate_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "finite_roots": {
+    "FM06.WaveB.finitePremiseFromOdd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.WaveB.globalSharpFromOdd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.WaveB.oddPremise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.WaveB.finitePremise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.WaveB.globalSharpFromFinite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "finite_target": "For every natural n, 3 <= n <= 10000000 implies SharpWitness n, including strict inequality when n > 3.",
+  "remaining_global_premises": [
+    "MiddlePremises",
+    "LLSOutside",
+    "TailArithmetic"
+  ],
+  "resources": {
+    "OddScaleAll10M": {
+      "wall_time": "7:28.77",
+      "peak_rss_kib": 11991888,
+      "exit_code": 0,
+      "major_page_faults": 1230835
+    },
+    "OddScaleImports100": {
+      "wall_time": "9:11.92",
+      "peak_rss_kib": 11862600,
+      "exit_code": 0,
+      "major_page_faults": 1534533
+    },
+    "W09CoefficientLower": {
+      "wall_time": "0:16.65",
+      "peak_rss_kib": 6577916,
+      "exit_code": 0,
+      "major_page_faults": 34567
+    },
+    "W09GlobalEnvelope": {
+      "wall_time": "0:07.19",
+      "peak_rss_kib": 6700072,
+      "exit_code": 0,
+      "major_page_faults": 1984
+    },
+    "W14WaveBAdapter": {
+      "wall_time": "0:06.18",
+      "peak_rss_kib": 6745920,
+      "exit_code": 0,
+      "major_page_faults": 611
+    },
+    "W14WaveBFinite": {
+      "wall_time": "7:35.07",
+      "peak_rss_kib": 11840184,
+      "exit_code": 0,
+      "major_page_faults": 1133934
+    },
+    "control-tests": {
+      "wall_time": "0:00.93",
+      "peak_rss_kib": 38860,
+      "exit_code": 0,
+      "major_page_faults": 0
+    },
+    "g3-recovery": {
+      "wall_time": "0:08.58",
+      "peak_rss_kib": 43932,
+      "exit_code": 0,
+      "major_page_faults": 525
+    },
+    "recovery": {
+      "wall_time": "14:12.10",
+      "peak_rss_kib": 83676,
+      "exit_code": 0,
+      "major_page_faults": 404
+    }
+  },
+  "max_process_peak_rss_kib": 11991888,
+  "resource_limits": {
+    "job_timeout_minutes": 180,
+    "import_timeout_seconds": 1800,
+    "aggregate_timeout_seconds": 1800,
+    "per_finite_module_timeout_seconds": 3600,
+    "configured_additional_swap_GiB": 24
+  },
+  "proof_scope": "The complete 100-batch theorem supplies OddPremise and FinitePremise. MiddlePremises, LLSOutside and TailArithmetic remain explicit.",
+  "limitations": [
+    "Local readback verifies receipt and artifact integrity; no local Lean recompilation was performed.",
+    "Previously accepted producer modules were restored and reused in the hosted compilation.",
+    "The result archive is not the complete 100-batch import closure.",
+    "No independent replay verdict for this 10M aggregate or finite composition is present.",
+    "Older million-domain replay is a separate cancelled execution."
+  ],
+  "hypothesis_outcome": {
+    "H1": "supported for this measured execution",
+    "H2": "not observed for this measured execution",
+    "H3": "not observed for this measured execution",
+    "probabilities": "not assigned; protocol specifies diagnostic alternatives"
+  },
+  "protocol_snapshot": {
+    "source_commit": "b915a5bdef1d00e1379867323b5aa511c550226c",
+    "repository_path": "research/uriel/experiments/fm06-dirichlet-grh/reports/technical/Wave-B-2026-12-10/PROTOCOL.md",
+    "git_blob": "ca4b1c4575936d890f47d8274368287cd4e4c763",
+    "sha256": "0e0f575d0e7f06b581b323cbe21773a322f394ff82e6dc2b2b62f8be3a0c8ecb"
+  }
+}

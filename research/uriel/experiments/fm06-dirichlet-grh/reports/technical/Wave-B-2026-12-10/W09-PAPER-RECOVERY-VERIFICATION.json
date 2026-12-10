@@ -1,0 +1,295 @@
+{
+  "schema": "fm06-w09-packet-readback-v1",
+  "verified_at_utc": "2026-12-10T10:13:35.262513+00:00",
+  "repository": "nousentllc/riemann-hypothesis",
+  "source_commit": "b915a5bdef1d00e1379867323b5aa511c550226c",
+  "packet_path": "research/uriel/experiments/fm06-dirichlet-grh/reports/research-synthesis-v0.2.1-w09/packet",
+  "packet_tree": "e9b42f0f1c681808b334a5b730b97201d2693a1d",
+  "status": "PASS",
+  "git_tree_files_verified": 29,
+  "manifest_hashed_entries": 28,
+  "scope": "All 29 current Git tree blobs and sizes match the preserved packet receipt. The 28 manifest entries match that receipt. Freshly retrieved bytes of PDF, main TeX, build script, manifest, and README were independently hashed; remaining files verified by unchanged Git blob identity, not redownloaded.",
+  "build_entrypoint": "source/w09.tex",
+  "build_command": "sh build.sh",
+  "build_passes": 3,
+  "build_uses_no_shell_escape": true,
+  "fresh_byte_checks": [
+    {
+      "path": "pdf/FM06_W09_Sharp_Bound_v0.2.1.pdf",
+      "size": 451081,
+      "sha256": "9e479fb6432b5f3183de961bd2e9b08a54e08c559157c57f06be6a201621d97c",
+      "git_blob": "8f64d916089aae822ff384e6b4a46b0323b74014",
+      "sha256_and_git_blob_match": true
+    },
+    {
+      "path": "source/w09.tex",
+      "size": 24185,
+      "sha256": "8874ef66305e3a64f4294cd5bb6ecdfc0f3679329232571922bf7cbe49e7d972",
+      "git_blob": "dff1649f7048c4c9ba8bf30abbfe72fa9b838e34",
+      "sha256_and_git_blob_match": true
+    },
+    {
+      "path": "build.sh",
+      "size": 524,
+      "sha256": "27380ea6bd4445c708510e1debcf5b0b6c670a6e20f80f7b59684a78442d78d1",
+      "git_blob": "137678421a2af6ccd45d309840209ad436ccc60c",
+      "sha256_and_git_blob_match": true
+    },
+    {
+      "path": "SHA256SUMS",
+      "size": 2513,
+      "sha256": "0947c3ca3642086b627a5ee73df3c0c0de7daa71be83f42aaa6380e7687b4562",
+      "git_blob": "75a2ad1a68421f352d9b6063f202c90dea2a9639",
+      "sha256_and_git_blob_match": true
+    },
+    {
+      "path": "README.md",
+      "size": 3671,
+      "sha256": "5d6c66b9adf7ee79a680d7246bb20db886cd715d1246f8c046c6ef1e49683d65",
+      "git_blob": "8d936da6e25c9316dc97a6b6f37054301775efa0",
+      "sha256_and_git_blob_match": true
+    }
+  ],
+  "tree_comparisons": [
+    {
+      "path": "CLAIM-LEDGER.md",
+      "git_blob": "6202641f88bae6b635978777cae3431e2e1b2ad4",
+      "size": 2966,
+      "expected_git_blob": "6202641f88bae6b635978777cae3431e2e1b2ad4",
+      "expected_size": 2966,
+      "match": true
+    },
+    {
+      "path": "ERRATUM.tex",
+      "git_blob": "9a59bad69ed90cd81ddda0f2100dc61b7a0993a8",
+      "size": 4126,
+      "expected_git_blob": "9a59bad69ed90cd81ddda0f2100dc61b7a0993a8",
+      "expected_size": 4126,
+      "match": true
+    },
+    {
+      "path": "README.md",
+      "git_blob": "8d936da6e25c9316dc97a6b6f37054301775efa0",
+      "size": 3671,
+      "expected_git_blob": "8d936da6e25c9316dc97a6b6f37054301775efa0",
+      "expected_size": 3671,
+      "match": true
+    },
+    {
+      "path": "SHA256SUMS",
+      "git_blob": "75a2ad1a68421f352d9b6063f202c90dea2a9639",
+      "size": 2513,
+      "expected_git_blob": "75a2ad1a68421f352d9b6063f202c90dea2a9639",
+      "expected_size": 2513,
+      "match": true
+    },
+    {
+      "path": "build.sh",
+      "git_blob": "137678421a2af6ccd45d309840209ad436ccc60c",
+      "size": 524,
+      "expected_git_blob": "137678421a2af6ccd45d309840209ad436ccc60c",
+      "expected_size": 524,
+      "match": true
+    },
+    {
+      "path": "checks/check_endpoints.py",
+      "git_blob": "27f622dd5124443952f5d2f0b68dff43d1078f5f",
+      "size": 2616,
+      "expected_git_blob": "27f622dd5124443952f5d2f0b68dff43d1078f5f",
+      "expected_size": 2616,
+      "match": true
+    },
+    {
+      "path": "checks/check_phase_domains.py",
+      "git_blob": "e17dae2af8907f67be6cfd99287f1868069986db",
+      "size": 2563,
+      "expected_git_blob": "e17dae2af8907f67be6cfd99287f1868069986db",
+      "expected_size": 2563,
+      "match": true
+    },
+    {
+      "path": "checks/independent_middle.py",
+      "git_blob": "b6750e35b165bad4f6778a3e82e4e17e22c6ba01",
+      "size": 6755,
+      "expected_git_blob": "b6750e35b165bad4f6778a3e82e4e17e22c6ba01",
+      "expected_size": 6755,
+      "match": true
+    },
+    {
+      "path": "checks/odd_rank_stress.cpp",
+      "git_blob": "7d626a72a3d62cea362ce4bb244c70d2700b6415",
+      "size": 6178,
+      "expected_git_blob": "7d626a72a3d62cea362ce4bb244c70d2700b6415",
+      "expected_size": 6178,
+      "match": true
+    },
+    {
+      "path": "evidence/cells.json",
+      "git_blob": "5d7477ff00ea2c30d95a4f9ea9563580bfc239ea",
+      "size": 1317,
+      "expected_git_blob": "5d7477ff00ea2c30d95a4f9ea9563580bfc239ea",
+      "expected_size": 1317,
+      "match": true
+    },
+    {
+      "path": "evidence/endpoints.json",
+      "git_blob": "08271a0073b5ce925b046875fd344d0ea7bdb911",
+      "size": 296,
+      "expected_git_blob": "08271a0073b5ce925b046875fd344d0ea7bdb911",
+      "expected_size": 296,
+      "match": true
+    },
+    {
+      "path": "evidence/independent-middle.json",
+      "git_blob": "fd5160538d2b9fd9f31495001668d426fb433d53",
+      "size": 5767,
+      "expected_git_blob": "fd5160538d2b9fd9f31495001668d426fb433d53",
+      "expected_size": 5767,
+      "match": true
+    },
+    {
+      "path": "evidence/middle-exact-inputs.csv",
+      "git_blob": "37799751815fc7694c27ffdaeeb7b4e0b1c674ba",
+      "size": 1288,
+      "expected_git_blob": "37799751815fc7694c27ffdaeeb7b4e0b1c674ba",
+      "expected_size": 1288,
+      "match": true
+    },
+    {
+      "path": "evidence/odd-rank-stress.json",
+      "git_blob": "d50d00162de66dc3adf8b6be35bfc67dd7f19f32",
+      "size": 506,
+      "expected_git_blob": "d50d00162de66dc3adf8b6be35bfc67dd7f19f32",
+      "expected_size": 506,
+      "match": true
+    },
+    {
+      "path": "evidence/phase-check.log",
+      "git_blob": "9026589f972da885e05189113795b0a901a6bedb",
+      "size": 324,
+      "expected_git_blob": "9026589f972da885e05189113795b0a901a6bedb",
+      "expected_size": 324,
+      "match": true
+    },
+    {
+      "path": "evidence/phase-counterexamples.json",
+      "git_blob": "18b2485b7c9f2ee4510df665a59c81aa56247ffb",
+      "size": 1077,
+      "expected_git_blob": "18b2485b7c9f2ee4510df665a59c81aa56247ffb",
+      "expected_size": 1077,
+      "match": true
+    },
+    {
+      "path": "evidence/records-through-1e11.csv",
+      "git_blob": "db61679a2e3fd20dfb9bee01598b2e220db59f83",
+      "size": 237,
+      "expected_git_blob": "db61679a2e3fd20dfb9bee01598b2e220db59f83",
+      "expected_size": 237,
+      "match": true
+    },
+    {
+      "path": "pdf/FM06_W09_Sharp_Bound_v0.2.1.pdf",
+      "git_blob": "8f64d916089aae822ff384e6b4a46b0323b74014",
+      "size": 451081,
+      "expected_git_blob": "8f64d916089aae822ff384e6b4a46b0323b74014",
+      "expected_size": 451081,
+      "match": true
+    },
+    {
+      "path": "requirements.txt",
+      "git_blob": "1ad4bcb0dd7f161539ed860bbd06e2235da479d5",
+      "size": 34,
+      "expected_git_blob": "1ad4bcb0dd7f161539ed860bbd06e2235da479d5",
+      "expected_size": 34,
+      "match": true
+    },
+    {
+      "path": "source/bands-table.tex",
+      "git_blob": "dede45e4d5ff003f6678058610ea50552d15b713",
+      "size": 718,
+      "expected_git_blob": "dede45e4d5ff003f6678058610ea50552d15b713",
+      "expected_size": 718,
+      "match": true
+    },
+    {
+      "path": "source/disclosure.tex",
+      "git_blob": "30b8fd042ce23dda8d2195f530c9cba1c622024e",
+      "size": 1594,
+      "expected_git_blob": "30b8fd042ce23dda8d2195f530c9cba1c622024e",
+      "expected_size": 1594,
+      "match": true
+    },
+    {
+      "path": "source/middle-cells.tex",
+      "git_blob": "a4f1d69ba0e0f0405447115a96233c4e21abe753",
+      "size": 971,
+      "expected_git_blob": "a4f1d69ba0e0f0405447115a96233c4e21abe753",
+      "expected_size": 971,
+      "match": true
+    },
+    {
+      "path": "source/middle-exact-table.tex",
+      "git_blob": "343baabf07db184aeb7305f49f19a690bb03c99c",
+      "size": 1166,
+      "expected_git_blob": "343baabf07db184aeb7305f49f19a690bb03c99c",
+      "expected_size": 1166,
+      "match": true
+    },
+    {
+      "path": "source/middle-independent-table.tex",
+      "git_blob": "ffafc8f447852cb2bb4cc7d1db0b78873ada1434",
+      "size": 1321,
+      "expected_git_blob": "ffafc8f447852cb2bb4cc7d1db0b78873ada1434",
+      "expected_size": 1321,
+      "match": true
+    },
+    {
+      "path": "source/preamble.tex",
+      "git_blob": "5c787b394c29fb2997f0a968b1382e14698aad4c",
+      "size": 2408,
+      "expected_git_blob": "5c787b394c29fb2997f0a968b1382e14698aad4c",
+      "expected_size": 2408,
+      "match": true
+    },
+    {
+      "path": "source/w09-bib.tex",
+      "git_blob": "bc16caadd3cdb3e5e01215fdee2024f54f28fda1",
+      "size": 4035,
+      "expected_git_blob": "bc16caadd3cdb3e5e01215fdee2024f54f28fda1",
+      "expected_size": 4035,
+      "match": true
+    },
+    {
+      "path": "source/w09-new.tex",
+      "git_blob": "9c88f295597d1e37c32a5c51c58a08093120d567",
+      "size": 24799,
+      "expected_git_blob": "9c88f295597d1e37c32a5c51c58a08093120d567",
+      "expected_size": 24799,
+      "match": true
+    },
+    {
+      "path": "source/w09.tex",
+      "git_blob": "dff1649f7048c4c9ba8bf30abbfe72fa9b838e34",
+      "size": 24185,
+      "expected_git_blob": "dff1649f7048c4c9ba8bf30abbfe72fa9b838e34",
+      "expected_size": 24185,
+      "match": true
+    },
+    {
+      "path": "verify.sh",
+      "git_blob": "68fa458e8cf8d0edf3b09f74e9b723559832cfac",
+      "size": 735,
+      "expected_git_blob": "68fa458e8cf8d0edf3b09f74e9b723559832cfac",
+      "expected_size": 735,
+      "match": true
+    }
+  ],
+  "not_run": [
+    "PDF rebuild",
+    "numerical reproduction",
+    "Lean proof replay"
+  ],
+  "limits": "This verifies report custody and source identity; it does not alter or independently establish mathematical claims.",
+  "pdf_page_count": 18,
+  "pdf_first_page_title_excerpt": "A Candidate Sharp Conditional Bound for Prime\nGeneration of Multiplicative Groups\nReduced finite certification and a parity-sensitive explicit formula\nFM-06 | Analytic number theory companion (W09)\nJustin Candler\nNous Enterprises LLC\nIndependent research\n10 December 2026\nWorking manuscript v0.2.1\n| Author review pending\nEvidence through 9 December "
+}

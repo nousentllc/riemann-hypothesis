@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "mode": "full",
+  "roots": {
+    "FM06.WaveB.finitePremiseFromOdd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.WaveB.globalSharpFromOdd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.WaveB.oddPremise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.WaveB.finitePremise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.WaveB.globalSharpFromFinite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "source_sha256s": {
+    "W09Elementary.lean": "bccaa8c49191b577865e0287c1ca7bdd2b227039c47d93093eca5ed04cd96a0e",
+    "W09CoefficientLower.lean": "702204f1acc510beb344c29d5c72f09709c713ff2d984b3d9f9037f57bd22b00",
+    "W09GlobalEnvelope.lean": "8d7c0d7bffe160825aab40cae2a708c0230f64ca5534dc4de67983b0c48aed4b",
+    "FiniteSharpFromOdd.lean": "25ccd0a0c98b888ed2184b8c4632462ea5226686fa75423c2c96ce3c00743285",
+    "W14WaveBAdapter.lean": "9f02b9e443b5ce5a89dfd922ac7e51dded12639cf67712900e8f8754099eec73",
+    "W14WaveBFinite.lean": "13cb090bd26ff1319b0fe2988184e388a3543ee6551a0ea71a97bde43d13f05a"
+  },
+  "source_commit": "0fe9efe233b55ebd4b80b565fd34074abd56cda9",
+  "compiled_modules": {
+    "W14WaveBAdapter": {
+      "sha256": "6b1537e91ffa6eb567700dfb77c2f5f5e1b7f1b8118c5acc99665b3d8a845f7f",
+      "bytes": 27752,
+      "exit_code": 0,
+      "peak_rss_kib": 6745920,
+      "wall_time": "0:06.18",
+      "resource_sha256": "f31c2deca24a5a2e74330a4d44e4d6ebe6328b4ddcd915dd7fb1e44e03cf394c"
+    },
+    "W14WaveBFinite": {
+      "sha256": "0fe57ca22b168415929ae145ee313c899860a7dde034686dc0b26a391d8933f7",
+      "bytes": 17552,
+      "exit_code": 0,
+      "peak_rss_kib": 11840184,
+      "wall_time": "7:35.07",
+      "resource_sha256": "ea9641235a619a5498d470018abdfb6d58e05d070854a657098d6d8b14b5756a"
+    }
+  },
+  "scope": "The complete 100-batch theorem supplies OddPremise and FinitePremise. MiddlePremises, LLSOutside and TailArithmetic remain explicit."
+}

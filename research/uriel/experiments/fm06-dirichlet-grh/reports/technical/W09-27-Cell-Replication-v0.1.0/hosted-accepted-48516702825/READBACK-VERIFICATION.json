@@ -1,0 +1,215 @@
+{
+  "verification": "PASS",
+  "verified_at_utc": "2026-12-10T10:14:08.643195+00:00",
+  "source_head": "b915a5bdef1d00e1379867323b5aa511c550226c",
+  "scope": "Readback of original GitHub artifact ZIPs, every original inner manifest entry, exact extracted bytes, source protocol identity, and endpoint target inventory. No new numerical execution or Lean replay.",
+  "artifacts": [
+    {
+      "kind": "endpoints",
+      "artifact_id": 16390921353,
+      "file": "fm06-w09-27-endpoints-48516702825-1.zip",
+      "bytes": 1507510,
+      "github_digest_sha256": "3e3793dfd4e19b447729d8064a23727cd6e5f4fd540ee027130075f731aacf98",
+      "local_sha256": "3e3793dfd4e19b447729d8064a23727cd6e5f4fd540ee027130075f731aacf98",
+      "outer_digest_check": "PASS",
+      "zip_crc_check": "PASS",
+      "extracted_member_readback": "PASS",
+      "manifest_entries": 16,
+      "manifest_sha256": "f6a42613854cf46c75f4f97d6b0267a1c19f8773fa22dc52a321aff88d802230",
+      "manifest_check": "PASS",
+      "entries": [
+        {
+          "path": "W09Elementary.lean",
+          "expected_sha256": "bccaa8c49191b577865e0287c1ca7bdd2b227039c47d93093eca5ed04cd96a0e",
+          "actual_sha256": "bccaa8c49191b577865e0287c1ca7bdd2b227039c47d93093eca5ed04cd96a0e",
+          "bytes": 19257,
+          "result": "PASS"
+        },
+        {
+          "path": "W09TwentySevenEndpoints.lean",
+          "expected_sha256": "a1ffc712c4a74c3d87544227945fb2cd7787e60817cad5d857db9314f8dd3c57",
+          "actual_sha256": "a1ffc712c4a74c3d87544227945fb2cd7787e60817cad5d857db9314f8dd3c57",
+          "bytes": 15801,
+          "result": "PASS"
+        },
+        {
+          "path": "W09Elementary.olean",
+          "expected_sha256": "aa5157e97aac6ce7ab72092e6ac430edb6ca55e2473da4b0b657e4016a6c51e6",
+          "actual_sha256": "aa5157e97aac6ce7ab72092e6ac430edb6ca55e2473da4b0b657e4016a6c51e6",
+          "bytes": 3397784,
+          "result": "PASS"
+        },
+        {
+          "path": "W09TwentySevenEndpoints.olean",
+          "expected_sha256": "8bcec34f447db5b5f2acc685757c496a434d03a89e4ff4801b8c59df64c79d07",
+          "actual_sha256": "8bcec34f447db5b5f2acc685757c496a434d03a89e4ff4801b8c59df64c79d07",
+          "bytes": 1005200,
+          "result": "PASS"
+        },
+        {
+          "path": "lake-manifest.json",
+          "expected_sha256": "3333afd11eb723b7f40a1de7db588b5a49c3f6a02b6b2cad6c4f3b1ea56ad710",
+          "actual_sha256": "3333afd11eb723b7f40a1de7db588b5a49c3f6a02b6b2cad6c4f3b1ea56ad710",
+          "bytes": 3167,
+          "result": "PASS"
+        },
+        {
+          "path": "verdict.json",
+          "expected_sha256": "ba704d60be5ddb1825d24a37d0b3eef8f97eb8fe470c0737f19ccfeef7608952",
+          "actual_sha256": "ba704d60be5ddb1825d24a37d0b3eef8f97eb8fe470c0737f19ccfeef7608952",
+          "bytes": 3721,
+          "result": "PASS"
+        },
+        {
+          "path": "audit_endpoints.py",
+          "expected_sha256": "85e74d94d41819b9c635cc0e2cfa0ad72853c89331472072ddfce432d5068eb0",
+          "actual_sha256": "85e74d94d41819b9c635cc0e2cfa0ad72853c89331472072ddfce432d5068eb0",
+          "bytes": 1867,
+          "result": "PASS"
+        },
+        {
+          "path": "test_audit_endpoints.py",
+          "expected_sha256": "3d1344367af9a3e417245c48a2fcd74864e0da2c8cdd94a4533832d8619c4ff5",
+          "actual_sha256": "3d1344367af9a3e417245c48a2fcd74864e0da2c8cdd94a4533832d8619c4ff5",
+          "bytes": 2296,
+          "result": "PASS"
+        },
+        {
+          "path": "auditor-tests.log",
+          "expected_sha256": "efe43472d9ed02c2aaa70b796a0335c41a15fcfd63b71cd9f71977a1245bdda3",
+          "actual_sha256": "efe43472d9ed02c2aaa70b796a0335c41a15fcfd63b71cd9f71977a1245bdda3",
+          "bytes": 224,
+          "result": "PASS"
+        },
+        {
+          "path": "cache.log",
+          "expected_sha256": "5d8ed8e576d6bbe678a48e0d0fa65fda9ffcb00ce9e332845ce6ed31da64dbc7",
+          "actual_sha256": "5d8ed8e576d6bbe678a48e0d0fa65fda9ffcb00ce9e332845ce6ed31da64dbc7",
+          "bytes": 138,
+          "result": "PASS"
+        },
+        {
+          "path": "elementary.log",
+          "expected_sha256": "17540ac8ff8044cdb2a6264cf2fa30cdb4141960f549de78700a6ddb368bc39e",
+          "actual_sha256": "17540ac8ff8044cdb2a6264cf2fa30cdb4141960f549de78700a6ddb368bc39e",
+          "bytes": 4036,
+          "result": "PASS"
+        },
+        {
+          "path": "kernel.log",
+          "expected_sha256": "86f046982a16940f77ca109d406c28c0be5c61206d44f6ab07d8605b20420b9b",
+          "actual_sha256": "86f046982a16940f77ca109d406c28c0be5c61206d44f6ab07d8605b20420b9b",
+          "bytes": 7981,
+          "result": "PASS"
+        },
+        {
+          "path": "lake-update.log",
+          "expected_sha256": "b44045794edb7a103103062d09b41f663f6ae4bbee64f0bc9522ab95bc5e2fe3",
+          "actual_sha256": "b44045794edb7a103103062d09b41f663f6ae4bbee64f0bc9522ab95bc5e2fe3",
+          "bytes": 7787,
+          "result": "PASS"
+        },
+        {
+          "path": "lean-version.log",
+          "expected_sha256": "eb22144228dd41cd51a0c84af4f976cd0cef473102dcf99b60be756b11f2b95a",
+          "actual_sha256": "eb22144228dd41cd51a0c84af4f976cd0cef473102dcf99b60be756b11f2b95a",
+          "bytes": 106,
+          "result": "PASS"
+        },
+        {
+          "path": "resource.log",
+          "expected_sha256": "2cdb749ee5611977a8ef7ac5a320ed1234a4fa636c9108f2f4a5db3a34b4d722",
+          "actual_sha256": "2cdb749ee5611977a8ef7ac5a320ed1234a4fa636c9108f2f4a5db3a34b4d722",
+          "bytes": 817,
+          "result": "PASS"
+        },
+        {
+          "path": "targets.txt",
+          "expected_sha256": "e0900919009570c1d4ab077df07a80e5edfe1d7408f4b1e9ceaf3ba488c94178",
+          "actual_sha256": "e0900919009570c1d4ab077df07a80e5edfe1d7408f4b1e9ceaf3ba488c94178",
+          "bytes": 1073,
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "kind": "numerical",
+      "artifact_id": 16390585833,
+      "file": "fm06-w09-27-numerical-48516702825-1.zip",
+      "bytes": 14134,
+      "github_digest_sha256": "dc6fe55c93869c6e5127d9a3eb94a2147728735f37db9781489fb188fac5b525",
+      "local_sha256": "dc6fe55c93869c6e5127d9a3eb94a2147728735f37db9781489fb188fac5b525",
+      "outer_digest_check": "PASS",
+      "zip_crc_check": "PASS",
+      "extracted_member_readback": "PASS",
+      "manifest_entries": 9,
+      "manifest_sha256": "f13fae347a195fbf245d8c6a4cbd990f9db9d3f0d7851763e257c296b7fc9dc4",
+      "manifest_check": "PASS",
+      "entries": [
+        {
+          "path": "RESULT.json",
+          "expected_sha256": "d62beb9dce3a3495babbdc87557a87b88284f8795ad4c536eaad44a606f3892a",
+          "actual_sha256": "d62beb9dce3a3495babbdc87557a87b88284f8795ad4c536eaad44a606f3892a",
+          "bytes": 3729,
+          "result": "PASS"
+        },
+        {
+          "path": "arb256.json",
+          "expected_sha256": "89773e6ef50f78925d0db12556fa97528658c47952a7c484f929ed76bf331c41",
+          "actual_sha256": "89773e6ef50f78925d0db12556fa97528658c47952a7c484f929ed76bf331c41",
+          "bytes": 14995,
+          "result": "PASS"
+        },
+        {
+          "path": "arb384.json",
+          "expected_sha256": "89773e6ef50f78925d0db12556fa97528658c47952a7c484f929ed76bf331c41",
+          "actual_sha256": "89773e6ef50f78925d0db12556fa97528658c47952a7c484f929ed76bf331c41",
+          "bytes": 14995,
+          "result": "PASS"
+        },
+        {
+          "path": "baseline12.json",
+          "expected_sha256": "4e02fea9732b25738ea454b2fef026bfb7876d2cb35c28e93472fbeb98525f4e",
+          "actual_sha256": "4e02fea9732b25738ea454b2fef026bfb7876d2cb35c28e93472fbeb98525f4e",
+          "bytes": 6560,
+          "result": "PASS"
+        },
+        {
+          "path": "directed27.json",
+          "expected_sha256": "d2d837557aabd0d36aeb7a014cad625e9d73752329a9b57ffb6e2a350a1f77c6",
+          "actual_sha256": "d2d837557aabd0d36aeb7a014cad625e9d73752329a9b57ffb6e2a350a1f77c6",
+          "bytes": 15317,
+          "result": "PASS"
+        },
+        {
+          "path": "negative-controls.json",
+          "expected_sha256": "61477dc6884fc43f2623320898063b90ddbf18c11885af8736953a9591329220",
+          "actual_sha256": "61477dc6884fc43f2623320898063b90ddbf18c11885af8736953a9591329220",
+          "bytes": 2748,
+          "result": "PASS"
+        },
+        {
+          "path": "phase-controls.json",
+          "expected_sha256": "71312193b8fc3d835005569700d58a167f04555fa32a9045190293f399330a39",
+          "actual_sha256": "71312193b8fc3d835005569700d58a167f04555fa32a9045190293f399330a39",
+          "bytes": 554,
+          "result": "PASS"
+        },
+        {
+          "path": "rational-endpoints.json",
+          "expected_sha256": "dddc09c8fc569a5c80d1cdebe813fe399e0b8a3d76b8a59560e268d6d7855ded",
+          "actual_sha256": "dddc09c8fc569a5c80d1cdebe813fe399e0b8a3d76b8a59560e268d6d7855ded",
+          "bytes": 6100,
+          "result": "PASS"
+        },
+        {
+          "path": "27cell-resource.log",
+          "expected_sha256": "e88c48239d7ca1ab8dd679e72c51c067863c374b751cf8d89f0eac82aa0fa35b",
+          "actual_sha256": "e88c48239d7ca1ab8dd679e72c51c067863c374b751cf8d89f0eac82aa0fa35b",
+          "bytes": 830,
+          "result": "PASS"
+        }
+      ]
+    }
+  ]
+}
