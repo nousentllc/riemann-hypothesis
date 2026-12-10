@@ -22,12 +22,13 @@ theorem conductorLogBudget (f n : ℕ) (s : Finset ℕ)
     Real.log (f : ℝ) + ∑ p ∈ s, Real.log (p : ℝ) ≤ Real.log (n : ℝ) := by
   have hd : f * (∏ p ∈ s, p) ∣ n :=
     (FM06.Obstruction.cost_product_dvd_iff f n s hp hnf).mpr ⟨hf, hpn⟩
-  have hprod0 : 0 < ∏ p ∈ s, p :=
-    Finset.prod_pos fun p hps => (hp p hps).pos
   have hfR : 0 < (f : ℝ) := by exact_mod_cast hf0
-  have hprodR : 0 < ∏ p ∈ s, (p : ℝ) := by exact_mod_cast hprod0
+  have hprodR : 0 < ∏ p ∈ s, (p : ℝ) :=
+    Finset.prod_pos fun p hps => by exact_mod_cast (hp p hps).pos
+  have hleCast : ((f * (∏ p ∈ s, p) : ℕ) : ℝ) ≤ (n : ℝ) :=
+    Nat.cast_le.mpr (Nat.le_of_dvd hn0 hd)
   have hle : (f : ℝ) * (∏ p ∈ s, (p : ℝ)) ≤ (n : ℝ) := by
-    exact_mod_cast Nat.le_of_dvd hn0 hd
+    simpa only [Nat.cast_mul, Nat.cast_prod] using hleCast
   have hlog := Real.log_le_log (mul_pos hfR hprodR) hle
   rw [Real.log_mul (ne_of_gt hfR) (ne_of_gt hprodR)] at hlog
   rw [Real.log_prod (fun p hps => by

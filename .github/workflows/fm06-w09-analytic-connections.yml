@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   conductor-arithmetic:
     if: github.repository == 'nousentllc/riemann-hypothesis'
@@ -106,6 +107,8 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Reconstruct exact sources and compile the six audit roots
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           study="$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w09-analytic-connections"
@@ -125,6 +128,11 @@ jobs:
           python3 "$study/repair_prime_order.py" "$RUNNER_TEMP/w04" "$out"
           python3 "$study/prepare.py" "$study" "$PWD" "$out/sources" "$out" 2>&1 | tee "$out/preparation.log"
           python3 -m unittest discover -s "$study" -p test_audit.py -v 2>&1 | tee "$out/auditor-tests.log"
+          python3 -m unittest discover -s "$study" -p test_seed_verified.py -v 2>&1 | tee "$out/seed-tests.log"
+          prior="$RUNNER_TEMP/w09-prior-analytic-build.zip"
+          python3 "$study/recover_seed.py" "$prior" 2>&1 | tee "$out/seed-recovery.log"
+          cp "${prior%.zip}.metadata.json" "$out/prior-build-metadata.json"
+          python3 "$study/seed_verified.py" "$prior" 07555ab9c5fe219c1d93b5353097217aa45ca27c58dfe90b02b997c2efd962fc "$out/sources" "$out/build" "$out" 2>&1 | tee "$out/seed-verification.log"
           /usr/bin/time -v -o "$out/build-resource.log" timeout 4500 python3 "$study/compat/build_provider.py" --source "$out/sources" --work "$out/build" --lean "$lean_exe" --dependencies "$out/native-lean-path.txt" --root W09AnalyticAudit --jobs 2 2>&1 | tee "$out/build.log"
           cp "$out/build/logs/W09AnalyticAudit.log" "$out/kernel.log"
           for module in W09ConductorSaving W09LLSStatementAdapter W09LLSFromGRH W09AnalyticAudit
