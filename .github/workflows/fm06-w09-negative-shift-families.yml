@@ -115,6 +115,7 @@ jobs:
           python3 "$out/compile_study.py" "$out"
           python3 "$out/audit.py" "$out" "$accepted" | tee "$out/verdict.json"
       - name: Preserve portable public runtime for local proof development
+        id: portable
         if: always()
         continue-on-error: true
         shell: bash
@@ -122,17 +123,153 @@ jobs:
           set -euo pipefail
           out="$RUNNER_TEMP/w09-negative-shift-families"
           test -f "$out/environment-ready"
-          python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1]))["export_portable_environment"] else 3)' "$out/protocol.json"
+          if ! python3 -c 'import json,sys; sys.exit(0 if json.load(open(sys.argv[1]))["export_portable_environment"] else 3)' "$out/protocol.json"; then exit 0; fi
           cd "$RUNNER_TEMP/w04/lean"
           python3 "$out/bundle_environment.py" "$PWD" "$RUNNER_TEMP/w09-portable-environment" 2>&1 | tee "$out/environment-bundle.log"
+          python3 "$out/split_environment.py" "$RUNNER_TEMP/w09-portable-environment" | tee "$out/environment-parts.log"
+          python3 - "$RUNNER_TEMP/w09-portable-environment/PARTS.json" "$GITHUB_OUTPUT" <<'PYOUTPUT'
+          import json,sys
+          with open(sys.argv[2],'a') as out:
+              out.write('ready=true\npart_count='+str(len(json.load(open(sys.argv[1]))['parts']))+'\n')
+          PYOUTPUT
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
+        if: always() && steps.portable.outputs.ready == 'true'
         with:
-          name: fm06-w09-portable-environment-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/w09-portable-environment
+          name: fm06-w09-environment-manifest-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/w09-portable-environment/ENVIRONMENT.json
+            ${{ runner.temp }}/w09-portable-environment/PARTS.json
+          retention-days: 30
+          compression-level: 6
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.portable.outputs.ready == 'true' && fromJSON(steps.portable.outputs.part_count || '0') > 0
+        with:
+          name: fm06-w09-environment-part-00-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w09-portable-environment/part-00.bin
           retention-days: 30
           compression-level: 0
-          if-no-files-found: warn
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.portable.outputs.ready == 'true' && fromJSON(steps.portable.outputs.part_count || '0') > 1
+        with:
+          name: fm06-w09-environment-part-01-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w09-portable-environment/part-01.bin
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.portable.outputs.ready == 'true' && fromJSON(steps.portable.outputs.part_count || '0') > 2
+        with:
+          name: fm06-w09-environment-part-02-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w09-portable-environment/part-02.bin
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.portable.outputs.ready == 'true' && fromJSON(steps.portable.outputs.part_count || '0') > 3
+        with:
+          name: fm06-w09-environment-part-03-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w09-portable-environment/part-03.bin
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.portable.outputs.ready == 'true' && fromJSON(steps.portable.outputs.part_count || '0') > 4
+        with:
+          name: fm06-w09-environment-part-04-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w09-portable-environment/part-04.bin
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.portable.outputs.ready == 'true' && fromJSON(steps.portable.outputs.part_count || '0') > 5
+        with:
+          name: fm06-w09-environment-part-05-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w09-portable-environment/part-05.bin
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.portable.outputs.ready == 'true' && fromJSON(steps.portable.outputs.part_count || '0') > 6
+        with:
+          name: fm06-w09-environment-part-06-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w09-portable-environment/part-06.bin
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.portable.outputs.ready == 'true' && fromJSON(steps.portable.outputs.part_count || '0') > 7
+        with:
+          name: fm06-w09-environment-part-07-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w09-portable-environment/part-07.bin
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.portable.outputs.ready == 'true' && fromJSON(steps.portable.outputs.part_count || '0') > 8
+        with:
+          name: fm06-w09-environment-part-08-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w09-portable-environment/part-08.bin
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.portable.outputs.ready == 'true' && fromJSON(steps.portable.outputs.part_count || '0') > 9
+        with:
+          name: fm06-w09-environment-part-09-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w09-portable-environment/part-09.bin
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.portable.outputs.ready == 'true' && fromJSON(steps.portable.outputs.part_count || '0') > 10
+        with:
+          name: fm06-w09-environment-part-10-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w09-portable-environment/part-10.bin
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.portable.outputs.ready == 'true' && fromJSON(steps.portable.outputs.part_count || '0') > 11
+        with:
+          name: fm06-w09-environment-part-11-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w09-portable-environment/part-11.bin
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.portable.outputs.ready == 'true' && fromJSON(steps.portable.outputs.part_count || '0') > 12
+        with:
+          name: fm06-w09-environment-part-12-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w09-portable-environment/part-12.bin
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.portable.outputs.ready == 'true' && fromJSON(steps.portable.outputs.part_count || '0') > 13
+        with:
+          name: fm06-w09-environment-part-13-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w09-portable-environment/part-13.bin
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.portable.outputs.ready == 'true' && fromJSON(steps.portable.outputs.part_count || '0') > 14
+        with:
+          name: fm06-w09-environment-part-14-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w09-portable-environment/part-14.bin
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.portable.outputs.ready == 'true' && fromJSON(steps.portable.outputs.part_count || '0') > 15
+        with:
+          name: fm06-w09-environment-part-15-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w09-portable-environment/part-15.bin
+          retention-days: 30
+          compression-level: 0
+          if-no-files-found: error
       - name: Hash retained evidence
         if: always()
         shell: bash

@@ -26,7 +26,7 @@ def main():
         unit=f'fm06-grh-{args.prefix}-{label}.service'
         launch=[sys.executable,str(helper),'start','--out',str(out),'--unit',unit,'--cwd',str(args.out.resolve()),
                 '--kernel-log',str(out/'kernel.log'),'--resource-log',str(out/'resource.log'),
-                '--memory-high',str(48*1024**2),'--memory-max',str(64*1024**2),'--swap-max','0',
+                '--memory-high',str((64 if label=='oom' else 48)*1024**2),'--memory-max',str(64*1024**2),'--swap-max','0',
                 '--cpu-percent','100','--tasks-max','16','--runtime-seconds','30','--',*cmd]
         try:
             subprocess.run(launch,check=True,timeout=35)

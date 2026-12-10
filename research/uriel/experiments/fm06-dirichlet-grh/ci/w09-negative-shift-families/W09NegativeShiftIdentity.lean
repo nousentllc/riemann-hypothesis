@@ -76,6 +76,8 @@ theorem shifted_identity_negative (hGRH : DirichletLNonvanishingRightOfHalf) {χ
   have hnegHalf : -τ < 1 / 2 := by linarith
   have hZF := zeroFamily hGRH hprim hχ x hx (-τ) hneg0 hnegHalf
   have hGF := gammaFamily x hx (-τ) hneg0 hnegHalf (parity χ) hκ
+  dsimp only [zeroPairFamily, zeroResidueFamily] at hZF
+  dsimp only [gammaPairFamily, gammaResidueFamily] at hGF
   /- the zero family -/
   let F : {ρ : ℂ // Λf ρ = 0} → ℝ → ℂ := fun ρ t => m ρ * lpair x (w ρ) t
   have hF_int : ∀ ρ, Integrable (F ρ) := by
@@ -267,6 +269,7 @@ theorem pairedNegativeShiftIdentity (hGRH : DirichletLNonvanishingRightOfHalf)
             / DirichletCharacter.LFunction χ (2 - (a : ℂ)) * (Real.log x : ℂ) := by
   have h := shifted_identity_negative hGRH hprim hχ x hx (-a)
     (by linarith) (by linarith)
+  dsimp only [zeroResidueFamily, gammaResidueFamily]
   simpa only [zeroResidueFamily, gammaResidueFamily, ofReal_neg, neg_neg,
     sub_eq_add_neg, neg_add_rev, add_comm] using h
 
