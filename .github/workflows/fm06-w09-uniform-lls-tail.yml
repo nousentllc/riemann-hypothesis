@@ -61,6 +61,7 @@ jobs:
           /usr/bin/time -v -o "$out/resource.log" timeout 1800 lake env lean -o W09UniformTail.olean W09UniformTail.lean 2>&1 | tee "$out/kernel.log"
           cp W09UniformTail.olean W09Elementary.olean "$out/"
           python3 "$out/audit.py" "$out" | tee "$out/verdict.json"
+          python3 "$out/test_audit.py" "$out" 2>&1 | tee "$out/auditor-tests.log"
           (cd "$out" && sha256sum *.lean *.olean *.json *.py *.log > SHA256SUMS)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
@@ -68,3 +69,4 @@ jobs:
           name: fm06-w09-uniform-lls-tail-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/w09-analytic
           retention-days: 90
+
