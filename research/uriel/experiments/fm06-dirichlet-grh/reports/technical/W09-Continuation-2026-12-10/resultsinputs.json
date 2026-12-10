@@ -1,6 +1,6 @@
 {
   "report_title": "FM-06 W09 Continuation: Finite Assembly, Tail Closure, and Independent Replay",
-  "snapshot_utc": "2026-12-10T11:32:55Z",
+  "snapshot_utc": "2026-12-10T12:46:23Z",
   "repository": "nousentllc/riemann-hypothesis",
   "branch": "experiments/fm06-w07-formal-closure",
   "composition_source_commit": "58f2afbdaf05d0d03498ac38f64559a072f4ac03",
@@ -130,16 +130,34 @@
       ],
       "note": "Three elementary conductor/log-budget roots accepted independently and in the six-root analytic job; middle exclusions remain open."
     },
+    "negative_shift_estimates": {
+      "label": "Negative-shift pointwise estimates",
+      "kind": "K",
+      "status": "PASS",
+      "run_id": 48544998650,
+      "job_id": 149146681081,
+      "source_commit": "c68f51eaa16cd322173f6f7a7cae382eb8e3da67",
+      "artifact_id": 16404013622,
+      "artifact_bytes": 137434,
+      "artifact_sha256": "28a55185de0090b7acb7dbc0cd49146094709b961e738e0bd49c6041047954d5",
+      "receipt_path": "receipts/negative_shift_estimates/verdict.json",
+      "expected_roots": [
+        "FM06.W09.NegativeShift.zeroGeometry",
+        "FM06.W09.NegativeShift.gammaGeometry",
+        "FM06.W09.NegativeShift.pairDomination"
+      ],
+      "note": "Three grouped pointwise support estimates accepted under 0<a<1/2 and explicit critical-line or parity hypotheses. No family summability, shifted explicit formula, middle cell, GRH provider, or independent replay is established."
+    },
     "grh_composition": {
       "label": "Actual global GRH specialization",
-      "status": "PENDING",
+      "status": "NOT_ACCEPTED",
       "kind": "K",
       "run_id": 48535167521,
       "source_commit": "66e596421b8014ecbec10ab7ef3fe4249d018b1f",
       "artifact_id": null,
       "artifact_bytes": null,
       "artifact_sha256": null,
-      "receipt_path": null,
+      "receipt_path": "receipts/grh_composition/TERMINAL-STATUS.json",
       "expected_roots": [
         "FM06.WaveB.GRHComposition.globalSharp",
         "FM06.WaveB.GRHComposition.globalSharpEquality",
@@ -150,7 +168,7 @@
         "FM06.W09.Global.MiddlePremises",
         "Erdos985.DirichletLNonvanishingRightOfHalf"
       ],
-      "note": "Hosted join running; final actual global roots with the exact Dirichlet nonvanishing argument await a terminal receipt."
+      "note": "Hosted runner lost communication; underlying cause undetermined. Run failed with no terminal global compiler/axiom/resource or cleanup receipt and no artifacts. No compiler timeout or OOM is established; no rerun was made."
     },
     "cleanup": {
       "label": "Bounded cleanup controls",
@@ -241,6 +259,18 @@
       "status": "FAIL",
       "cause": "All 149 modules compiled; both terminal jobs failed the receipt parser because a root starts with implicit binders. Parser correction changed no Lean source, proposition, proof, or allowed axiom.",
       "receipt_path": "receipts/lls_bridge/REPAIR-02.json"
+    },
+    {
+      "study": "negative_shift_estimates",
+      "run_id": 48544268447,
+      "job_id": 149144114790,
+      "source_commit": "14effaa76695af7a001b8efa7e713df8d5e3e70f",
+      "status": "FAIL",
+      "cause": "One unsolved complex real-part cast normalization in gammaGeometry; terminal three-root audit was not reached. Minimal repair retains theorem statements and audit targets.",
+      "artifact_id": 16404417992,
+      "artifact_bytes": 29257,
+      "artifact_sha256": "1f502887c9536f658b2160144f7b16ad01053b92e3095f545378ee2f120b8257",
+      "receipt_path": "receipts/negative_shift_attempt1/LOCAL-VERIFICATION.json"
     }
   ],
   "status_updates": [
@@ -309,6 +339,33 @@
         "note": "Initial hosted compilation failed on two natural-product/real-product coercions; explicit cast repair prepared, no roots accepted."
       },
       "new_status": "PASS"
+    },
+    {
+      "study": "grh_composition",
+      "at_utc": "2026-12-10T12:46:23Z",
+      "previous": {
+        "label": "Actual global GRH specialization",
+        "status": "PENDING",
+        "kind": "K",
+        "run_id": 48535167521,
+        "source_commit": "66e596421b8014ecbec10ab7ef3fe4249d018b1f",
+        "artifact_id": null,
+        "artifact_bytes": null,
+        "artifact_sha256": null,
+        "receipt_path": null,
+        "expected_roots": [
+          "FM06.WaveB.GRHComposition.globalSharp",
+          "FM06.WaveB.GRHComposition.globalSharpEquality",
+          "FM06.WaveB.GRHComposition.globalStrict",
+          "FM06.WaveB.GRHComposition.weakUniversalIffCoefficient"
+        ],
+        "remaining_premises": [
+          "FM06.W09.Global.MiddlePremises",
+          "Erdos985.DirichletLNonvanishingRightOfHalf"
+        ],
+        "note": "Hosted join running; final actual global roots with the exact Dirichlet nonvanishing argument await a terminal receipt."
+      },
+      "new_status": "NOT_ACCEPTED"
     }
   ],
   "analytic_acceptance": {
@@ -327,13 +384,20 @@
   },
   "connections_custody": {
     "status": "PASS",
-    "source_commit": "5c83fbe450ab9089ba37c90df41024619c49c000",
-    "run_id": 48535420980,
-    "archives": 7,
-    "zip_bytes": 154288499,
-    "total_archives": 13,
-    "total_zip_bytes": 416653682,
+    "source_commit": "f6afe0a1a415a3f3098a497635966fcecc74db08",
+    "run_id": 48546135676,
+    "archives": 9,
+    "zip_bytes": 154455190,
+    "total_archives": 15,
+    "total_zip_bytes": 416820373,
     "path": "research/uriel/experiments/fm06-dirichlet-grh/reports/technical/W09-Continuation-2026-12-10/evidence-connections",
     "receipt_path": "receipts/custody/CONNECTIONS-CUSTODY-READBACK.json"
+  },
+  "source_appendix": {
+    "path": "EXPLICIT-FORMULA-START.md",
+    "sha256": "ae3bdb3941e4d842ae08a252fbd43e47a4b29f9085d46e5a86859c000dc1a474",
+    "original_proposal_path": "receipts/source_review/EXPLICIT-FORMULA-START-proposal.md",
+    "original_proposal_sha256": "7db5166da63b427a3013a96e34d9a68c57f2492eff73c5db0af98f47cba2086b",
+    "scope": "source review with dated acceptance of three pointwise support roots; formula, interpolation, summability/interchange and middle fields remain open"
   }
 }

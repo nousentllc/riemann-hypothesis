@@ -1,5 +1,5 @@
 {
-  "updated_eastern": "10 December 2026, 06:29:05 EST",
+  "updated_eastern": "10 December 2026, 07:49:35 EST",
   "repository": "nousentllc/riemann-hypothesis",
   "branch": "experiments/fm06-w07-formal-closure",
   "full_finite_and_tail": {
@@ -16,10 +16,21 @@
     "artifact": 16400267409,
     "sha256": "f2144d0cb56e2f17ac1011303751d6aba5823911b4598360c0da39014bda9cf0"
   },
+  "negative_shift_support": {
+    "status": "K_PASS",
+    "run": 48544998650,
+    "source": "c68f51eaa16cd322173f6f7a7cae382eb8e3da67",
+    "artifact": 16404013622,
+    "sha256": "28a55185de0090b7acb7dbc0cd49146094709b961e738e0bd49c6041047954d5",
+    "scope": "Three grouped geometry/domination roots only; no full identity or middle exclusion"
+  },
   "actual_grh_global": {
-    "status": "PENDING",
+    "status": "NOT_ACCEPTED",
     "run": 48535167521,
-    "source": "66e596421b8014ecbec10ab7ef3fe4249d018b1f"
+    "source": "66e596421b8014ecbec10ab7ef3fe4249d018b1f",
+    "failure_class": "HOSTED_RUNNER_LOST_COMMUNICATION",
+    "underlying_failure_cause": "UNDETERMINED",
+    "evidence": "grh-composition-terminal/TERMINAL-STATUS.json"
   },
   "small_replay": {
     "status": "R_PASS",
@@ -37,7 +48,11 @@
     "exit_code": 124,
     "stream_sha256": "8cee3b90768ba2d3e32904e2b2177c442416e427620f8fd68d265a8d6b791f1d"
   },
-  "remaining_analytic_propositions": [
+  "accepted_global_premises": [
+    "FM06.W09.Global.MiddlePremises",
+    "FM06.W09.Global.LLSOutside"
+  ],
+  "candidate_grh_specialized_premises": [
     "FM06.W09.Global.MiddlePremises",
     "Erdos985.DirichletLNonvanishingRightOfHalf"
   ],

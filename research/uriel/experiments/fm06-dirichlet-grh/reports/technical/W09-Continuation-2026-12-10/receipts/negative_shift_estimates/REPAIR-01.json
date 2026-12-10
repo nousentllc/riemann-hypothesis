@@ -1,0 +1,17 @@
+{
+  "schema": "fm06-w09-negative-shift-repair-v1",
+  "failed_run": 48544268447,
+  "failed_job": 149144114790,
+  "failed_source": "14effaa76695af7a001b8efa7e713df8d5e3e70f",
+  "failed_artifact": 16404417992,
+  "failed_artifact_sha256": "1f502887c9536f658b2160144f7b16ad01053b92e3095f545378ee2f120b8257",
+  "original_source_sha256": "e702ba89d4335ba3552999ab50022638697040c3fdbb815fd36ffb4814a4219d",
+  "repaired_source_sha256": "f1585ea067bacf3842fc1c0d2d3e257ddb838463592cc9d754b2b72e3f779d29",
+  "changed_file": "W09NegativeShiftEstimates.lean",
+  "cause": "A single simplifier call expanded the natural cast into complex arithmetic before natCast_re could remove the real-part projection.",
+  "repair": "First rewrite sub_re, ofReal_re, natCast_re; then normalize the remaining natural casts in Real.",
+  "statements_and_assumptions_changed": false,
+  "proof_gate": "Not yet recompiled. One Lean error in first attempt; audit not reached.",
+  "retained_evidence": "next-lean/evidence/negative-shift/attempt-48544268447/",
+  "scope": "Elementary support estimates only; no explicit formula, summability, GRH provider, or middle-cell closure."
+}

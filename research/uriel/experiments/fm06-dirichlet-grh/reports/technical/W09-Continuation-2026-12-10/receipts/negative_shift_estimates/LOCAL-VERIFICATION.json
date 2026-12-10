@@ -1,0 +1,58 @@
+{
+  "schema": "fm06-negative-shift-local-verification-v1",
+  "run_id": 48544998650,
+  "job_id": 149146681081,
+  "source_commit": "c68f51eaa16cd322173f6f7a7cae382eb8e3da67",
+  "workflow_conclusion": "success",
+  "artifact_id": 16404013622,
+  "archive_bytes": 137434,
+  "archive_sha256": "28a55185de0090b7acb7dbc0cd49146094709b961e738e0bd49c6041047954d5",
+  "zip_crc": "PASS",
+  "manifest_entries": 24,
+  "manifest_complete": "PASS",
+  "local_auditor_verdict_exact_match": true,
+  "expected_source_hash_match": true,
+  "archive_path": "/workspace/scratch/33e7d1f046a5/next-lean/evidence/negative-shift/accepted-48544998650/fm06-w09-negative-shift-estimates-48544998650-1.zip",
+  "verdict": {
+    "status": "PASS",
+    "roots": {
+      "FM06.W09.NegativeShift.zeroGeometry": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FM06.W09.NegativeShift.gammaGeometry": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FM06.W09.NegativeShift.pairDomination": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "objects": {
+      "W09NegativeShiftEstimates": {
+        "source_sha256": "f1585ea067bacf3842fc1c0d2d3e257ddb838463592cc9d754b2b72e3f779d29",
+        "olean_sha256": "5816cf5ff9860370b8555eb166ac49e6649b98665ab6336ef434f74e0d96899a",
+        "olean_bytes": 304720,
+        "wall_time": "0:04.55",
+        "peak_rss_kib": 7414612,
+        "major_page_faults": 1
+      },
+      "W09NegativeShiftAudit": {
+        "source_sha256": "8d741d03fefe4b73347bfe1150c14c103f7ffa7759c2b9f0990a3fc73889b772",
+        "olean_sha256": "267a60de13d4e248fa20cf0914821e5e7d02aa903cc741f380c8de749f19034a",
+        "olean_bytes": 1160,
+        "wall_time": "0:03.58",
+        "peak_rss_kib": 7380632,
+        "major_page_faults": 0
+      }
+    },
+    "dependency_run": 48534115645,
+    "dependency_artifact": 16400267409,
+    "scope": "Three elementary support estimates for 0<a<1/2. Critical-line geometry remains an explicit hypothesis. No GRH provider, zero-family summability, negative-shift explicit-formula identity, MiddlePremises cell, or independent replay is established."
+  },
+  "scope": "Accepted elementary negative-shift support estimates and pointwise pair domination. The critical-line equation remains explicit; no GRH provider, zero-family summability, shifted explicit formula, middle-cell implication, or independent replay."
+}

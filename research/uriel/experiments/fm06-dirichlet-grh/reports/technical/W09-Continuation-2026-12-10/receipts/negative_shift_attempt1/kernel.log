@@ -1,0 +1,17 @@
+W09NegativeShiftEstimates.lean:48:37: error: unsolved goals
+a : ℝ
+ha0 : 0 < a
+haHalf : a < 1 / 2
+κ : ℕ
+hκ : κ = 0 ∨ κ = 1
+k : ℕ
+hk0 : 0 ≤ ↑k
+hκ0 : 0 ≤ ↑κ
+⊢ a - (2 * ↑k + ↑κ).re = a - (2 * ↑k + ↑κ)
+W09NegativeShiftEstimates.lean:49:34: warning: This simp argument is unused:
+  natCast_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sub_re, ofReal_re, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

@@ -12,9 +12,9 @@ import build_report
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("study", choices=("finite", "tail", "full_composition", "small_replay",
-                                          "lls_source", "lls_bridge", "conductor_budget", "grh_composition", "cleanup"))
+                                          "lls_source", "lls_bridge", "conductor_budget", "grh_composition", "negative_shift_estimates", "cleanup"))
     parser.add_argument("--status", required=True,
-                        choices=("PASS", "PENDING", "FAIL", "INCOMPLETE", "CANCELLED"))
+                        choices=("PASS", "PENDING", "FAIL", "INCOMPLETE", "CANCELLED", "NOT_ACCEPTED"))
     parser.add_argument("--receipt", type=Path)
     parser.add_argument("--run-id", type=int)
     parser.add_argument("--source-commit")

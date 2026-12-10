@@ -182,13 +182,11 @@ maximum is an observation, not a bound on every later import. \refe{1}
 
 @@COMPOSITION_RESOURCES@@
 
-\minor{Provisioning and failure interpretation}
+\minor{Recorded provisioning}
 The composition protocol uses a 128 GiB sparse btrfs image with zstd
 compression, 24 GiB additional swap, at least 48 GiB observed host free disk
 before allocation, a 3,600-second compiler limit, and a 120-minute job limit.
-A resource failure would leave the earlier theorem acceptances intact but
-would not establish the new composition gate. A compiler or interface failure
-would likewise require a correction and a new terminal receipt. \refe{4}
+Each new composition has its own terminal acceptance gate. \refe{4}
 
 \clearpage
 \heading{4. The analytic boundary remains explicit}
@@ -296,6 +294,16 @@ separate evidence targets. Neither is covered by the two-root R verdict.
 The next page records the measured million-domain probe without promoting
 partial checker progress to theorem acceptance.
 
+\minor{Recorded boundary of analytic object reuse}
+Verified reuse of the 147 analytic modules authenticates their producer
+archive, source hashes, recorded compiler release and flags, and manifest.
+The original producer record does not include compiler-executable hashes or
+external-cache object hashes. K acceptance stays within that recorded input
+boundary; no binary-identity or independent-replay claim is added for those
+unrecorded inputs. \refe{7}
+
+@@NEGATIVE_SHIFT_RESULT@@
+
 \clearpage
 \heading{6. Million-domain probe and durable proof custody}
 The earlier run \code{48485977874} produced a 1,332,467,933-byte export with
@@ -325,6 +333,8 @@ The preserved scopes are tail, initial cleanup, corrected cleanup, small
 replay, LLS source recovery, and million export. \refe{14}
 
 @@CONNECTIONS_CUSTODY@@
+
+@@GRH_CUSTODY@@
 
 From the checked-out \code{evidence/} directory, restore to a new output path:
 \begin{quote}\small\ttfamily
@@ -358,6 +368,7 @@ Million local probe, 300 s & INCOMPLETE; exit 124 & Measured timeout; no stock r
 Analytic run 48530310104 & 147 of 149 modules compiled; conductor casts failed & Explicit cast repair retained theorem statements.\\
 Analytic run 48533010352 & All 149 compiled; audit parser failed & Initial implicit binders were unrecognized; no Lean proof changed.\\
 Analytic run 48534115645 & Six-root audit and conductor job accepted & Corrected parser, 17 auditor controls, and 9 seed controls passed.\\
+Negative-shift run 48544268447 & One cast-projection normalization failed & Minimal proof repair retains the statements and audit targets.\\
 \bottomrule
 \end{tabularx}
 
@@ -407,8 +418,10 @@ artifact digests are part of the reproducibility record.
 \item \hypertarget{e14}{}\textbf{E14.} \href{https://github.com/nousentllc/riemann-hypothesis/tree/a47c2c86844e18aff822145b16042bfa937a4721/research/uriel/experiments/fm06-dirichlet-grh/reports/technical/W09-Continuation-2026-12-10/evidence}{Durable evidence tree and archive restore helper},
 \href{https://github.com/nousentllc/riemann-hypothesis/actions/runs/48530310034}{accepted custody execution}; commit
 \code{a47c2c86844e18aff822145b16042bfa937a4721}.
-The \href{https://github.com/nousentllc/riemann-hypothesis/tree/5c83fbe450ab9089ba37c90df41024619c49c000/research/uriel/experiments/fm06-dirichlet-grh/reports/technical/W09-Continuation-2026-12-10/evidence-connections}{seven-archive connections evidence tree} was preserved by
-\href{https://github.com/nousentllc/riemann-hypothesis/actions/runs/48535420980}{accepted custody run 48535420980}.
+@@CONNECTIONS_CUSTODY_REFERENCE@@
+@@GRH_CUSTODY_REFERENCE@@
+\item \hypertarget{e16}{}\textbf{E16.} Exact original-cell parameter readback, proof contracts, and execution note:
+\code{EXPLICIT-FORMULA-START.md}, the accompanying continuation appendix.
 \end{itemize}
 
 \clearpage
@@ -442,12 +455,13 @@ specific repair and new acceptance. These are diagnostic alternatives, not
 calibrated probability estimates.
 
 \minor{The next analytic interface is substantive}
-The available upstream \href{https://github.com/senamakel/lls-grh/blob/649ccd812871bba1c41e7a9783ac267d4bdce574/LLS/L1/ShiftAux/Identity.lean}{shifted identity}
-uses natural $x$ and a weight $n^{-\sigma}$ with $\sigma>1$. W09 requires
-real $x=c_*L_0^2$ and weight $(n/x)^a$, $0<a<1$. Substitution would demand
-$\sigma=-a$, outside the existing theorem's domain. The negative-shift
-explicit formula and real-cutoff extension therefore need actual proofs;
-they cannot be closed by an adapter alone.
+The upstream \href{https://github.com/senamakel/lls-grh/blob/649ccd812871bba1c41e7a9783ac267d4bdce574/LLS/L1/ShiftAux/Identity.lean}{shifted identity}
+has natural $x$ and weight $n^{-\tau}$ with $\tau>1$. W09 requires real
+$x=c_*L_0^2$ and weight $(n/x)^a$, necessitating $\tau=-a$. The negative-shift
+identity and real-cutoff extension still need proofs. For the fixed twelve
+cells, $a\le23/50$ gives $\Re(\rho+a)\le24/25<1$ under the explicit GRH
+hypothesis, so the existing pair-integral bound suffices. Family summability
+and downstream contradictions remain open. \refe{16}\refe{17}
 
 \minor{Update procedure}
 \code{resultsinputs.json} controls all three deliverables. Use

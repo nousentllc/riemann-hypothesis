@@ -1,3 +1,5 @@
+**Historical source.** This ledger is retained from [its immutable original location](https://github.com/nousentllc/riemann-hypothesis/blob/8f5dd5fa3c2b69c8ffb8a5b6f67db03128cde1f3/research/uriel/experiments/fm06-dirichlet-grh/RESEARCH-LEDGER.md). Relative links in the archived text resolve from that original location. Current status is in the parent research ledger.
+
 # FM-06 authoritative research ledger
 
 Updated after Wave B finite acceptance and the terminal 27-cell replication on 10 December 2026. The latest mathematical compilation completed at 05:08:47 EST; the workflow terminal status settled at 05:09:11 EST. This file is the current execution and claim register for experiments/fm06-w07-formal-closure. Historical source, numerical results and receipts retain their original scope. The full preceding ledger is preserved in [the verbatim baseline archive](reports/technical/Wave-A-2026-12-10/BASELINE-RESEARCH-LEDGER.txt). Its relative links resolve in the [original source location](https://github.com/nousentllc/riemann-hypothesis/blob/a96e7937bb8ec22c4e63a8d7f2824393c7b9436b/research/uriel/experiments/fm06-dirichlet-grh/RESEARCH-LEDGER.md).

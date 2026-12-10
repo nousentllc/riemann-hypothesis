@@ -7,6 +7,7 @@ The report is generated from the recorded evidence in `resultsinputs.json` and t
 - [FM06_W09_Continuation_2026-12-10.pdf](FM06_W09_Continuation_2026-12-10.pdf): complete formatted continuation report.
 - [FM06_W09_Continuation_2026-12-10.tex](FM06_W09_Continuation_2026-12-10.tex): the exact TeX compiled into that PDF.
 - [CONTINUATION.md](CONTINUATION.md): synchronized high-density summary.
+- [EXPLICIT-FORMULA-START.md](EXPLICIT-FORMULA-START.md): the source-only investigation, exact twelve-cell parameter readback, and competing routes for the explicit formula. A dated execution note records the subsequent acceptance of three elementary support roots; the original source-only proposal is retained under `receipts/source_review/`. The identity, interpolation, family summability/interchange, and middle exclusions remain open.
 - `resultsinputs.json`: machine-readable statuses, source commits, runs, artifacts, proof-stream identities, and exact expected roots.
 - `report-template.tex`, `build_report.py`, and `update_result.py`: reproducible source and status update mechanism.
 - `receipts/`: small actual receipt copies used by the report validator; raw proof and archive bytes remain in the Git evidence tree identified in the report.
@@ -31,7 +32,7 @@ python3 build_report.py --compile --stamp-now
 
 Replace each uppercase placeholder with the observed value. The update tool copies the receipt into this packet, verifies accepted status, expected root names, and allowed axiom dependencies, and only then updates the status input. It retains the previous status record. A missing or non-PASS receipt cannot promote a proof study to PASS. A failed update may leave an unreferenced copied receipt but does not change `resultsinputs.json`.
 
-The LLS and conductor jobs use study keys `lls_bridge` and `conductor_budget`; both now have accepted receipts. The actual GRH specialization uses `grh_composition`. A corrected attempt must carry its actual run/source pin. The retained-attempt table preserves both the initial conductor cast failure and the later implicit-binder receipt-parser failure; subsequent acceptance does not erase that history. Status paths are relative to this report directory so the packet can be regenerated after checkout. `report-negative-controls.json` records the earlier report-validator controls; it is preserved as historical evidence rather than relabeled as a fresh execution.
+The LLS and conductor jobs use study keys `lls_bridge` and `conductor_budget`; both now have accepted receipts. The actual GRH specialization uses `grh_composition`; the optional elementary-estimates study uses `negative_shift_estimates`. A corrected attempt must carry its actual run/source pin. The retained-attempt table preserves the conductor cast failure, implicit-binder receipt-parser failure, and elementary negative-shift cast/projection failure; subsequent acceptance does not erase that history. Status paths are relative to this report directory so the packet can be regenerated after checkout. `report-negative-controls.json` records the earlier report-validator controls; it is preserved as historical evidence rather than relabeled as a fresh execution.
 
 ## Compile and inspect
 

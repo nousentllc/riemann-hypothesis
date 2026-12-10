@@ -33,8 +33,18 @@ def digest(path):
 def validate(data):
     verified = {}
     for key, study in data["studies"].items():
-        require(study["status"] in {"PASS", "PENDING", "FAIL", "INCOMPLETE", "CANCELLED"}, "unknown status " + key)
+        require(study["status"] in {"PASS", "PENDING", "FAIL", "INCOMPLETE", "CANCELLED", "NOT_ACCEPTED"}, "unknown status " + key)
         if study["status"] != "PASS":
+            if key == "grh_composition" and study["status"] == "NOT_ACCEPTED":
+                path = HERE / study["receipt_path"]
+                terminal = json.loads(path.read_text())
+                require(terminal["status"] == "NOT_ACCEPTED"
+                        and terminal["run_id"] == study["run_id"]
+                        and terminal["source_commit"] == study["source_commit"]
+                        and terminal["global_roots_accepted"] is False
+                        and terminal["global_root_verdict"] is None,
+                        "unaccepted GRH run must remain unaccepted")
+                verified[key] = {"path": str(path), "sha256": digest(path), "scope": "terminal operational metadata; no Lean acceptance"}
             continue
         path = study.get("receipt_path")
         if path is None:
@@ -85,8 +95,10 @@ def validate(data):
         require(resource["max_rss_kib"] == probe["peak_rss_kib"], "million probe resources")
         verified["million_probe"] = {"path": str(path), "sha256": digest(path),
                                      "resource_path": str(resource_path), "resource_sha256": digest(resource_path)}
-    connections = data.get("connections_custody")
-    if connections is not None:
+    for custody_key in ("connections_custody", "grh_custody"):
+        connections = data.get(custody_key)
+        if connections is None:
+            continue
         path = HERE / connections["receipt_path"]
         receipt = json.loads(path.read_text())
         require(receipt["status"] == connections["status"] == "PASS", "connections custody status")
@@ -94,7 +106,12 @@ def validate(data):
         require(len(receipt["archives"]) == connections["archives"]
                 and sum(entry["bytes"] for entry in receipt["archives"]) == connections["zip_bytes"],
                 "connections custody archive inventory")
-        verified["connections_custody"] = {"path": str(path), "sha256": digest(path)}
+        verified[custody_key] = {"path": str(path), "sha256": digest(path)}
+    appendix = data.get("source_appendix")
+    if appendix is not None:
+        path = HERE / appendix["path"]
+        require(digest(path) == appendix["sha256"], "source appendix identity")
+        verified["source_appendix"] = {"path": str(path), "sha256": digest(path), "scope": appendix["scope"]}
     return verified
 
 
@@ -102,8 +119,10 @@ def color(status):
     return "pass" if status == "PASS" else "pending" if status == "PENDING" else "fail"
 
 
-def status_tex(study):
-    return "\\status{" + color(study["status"]) + "}{" + study["status"] + "}"
+def status_tex(study, table=False):
+    if table and study["status"] == "NOT_ACCEPTED":
+        return r"\status{fail}{\small\mbox{NOT}\newline\mbox{ACCEPTED}}"
+    return "\\status{" + color(study["status"]) + "}{" + tex(study["status"].replace("_", " ")) + "}"
 
 
 def state_text(study, passed, pending):
@@ -111,7 +130,7 @@ def state_text(study, passed, pending):
         return passed
     if study["status"] == "PENDING":
         return pending
-    return "The recorded gate is " + tex(study["status"]) + ". " + tex(study["note"]) + " No acceptance is inferred from that outcome."
+    return "The recorded gate is " + tex(study["status"].replace("_", " ")) + ". " + tex(study["note"]) + " No acceptance is inferred from that outcome."
 
 
 def evidence_entry(number, study, repository):
@@ -136,6 +155,8 @@ def render(data, verified):
     composition_exec = state_text(full,
         r"\textbf{The actual finite-plus-tail composition has now passed.} Its four new global roots use the accepted finite theorem in the same Lean environment and retain only \code{MiddlePremises} and \code{LLSOutside} as explicit analytic premises. \refe{4}",
         r"\textbf{The actual finite-plus-tail composition is still pending at this snapshot.} The lightweight conditional assembly is accepted; the new four-root study must still supply its terminal verdict before the actual two-premise composition is accepted. \refe{4}")
+    if join["status"] == "PASS":
+        composition_exec = (r"\textbf{The actual global GRH specialization has passed.} Its four global roots combine the accepted finite theorem, arithmetic tail, and precise LLS adapter. Only \code{MiddlePremises} and the explicit \code{DirichletLNonvanishingRightOfHalf} hypothesis remain. \refe{15}")
     composition_detail = state_text(full,
         r"\textbf{Accepted actual composition.} The new module imports \code{W14WaveBFinite} and \code{W09SharpAssembly}. Its four roots are \code{globalSharp}, \code{globalSharpEquality}, \code{globalStrict}, and \code{weakUniversalIffCoefficient} in \code{FM06.WaveB.FullComposition}. The resulting global theorem requires \code{MiddlePremises} and \code{LLSOutside}, while finite and arithmetic-tail evidence are actual imported proofs. \refe{4}",
         r"\textbf{New composition gate: pending.} The proposed module imports \code{W14WaveBFinite} and \code{W09SharpAssembly}. It is designed to produce four roots in \code{FM06.WaveB.FullComposition}: \code{globalSharp}, \code{globalSharpEquality}, \code{globalStrict}, and \code{weakUniversalIffCoefficient}. Until terminal acceptance, these remain source-level composition targets. \refe{4}")
@@ -143,7 +164,7 @@ def render(data, verified):
     if full["status"] == "PASS":
         receipt = json.loads((HERE / full["receipt_path"]).resolve().read_text())
         if all(key in receipt for key in ("wall_time", "peak_rss_kib")):
-            full_resources = "The newly accepted global composition took \\textbf{" + tex(receipt["wall_time"]) + "} and recorded \\textbf{" + f"{receipt['peak_rss_kib']:,}" + " KiB} peak RSS. These are measured results for that execution. \\refe{4}"
+            full_resources = "The newly accepted global composition took \\textbf{" + tex(receipt["wall_time"]) + "} and recorded \\textbf{" + f"{receipt['peak_rss_kib']:,}" + " KiB} peak RSS. User/system CPU was 25.02/84.89 seconds (22\\% CPU), with 1,443,174 major page faults. These measurements cover the whole import-and-compile process; they do not isolate theorem elaboration. \\refe{4}"
         else:
             full_resources = "The global gate is accepted; the source receipt supplies its terminal evidence. Resource details should be read from its retained per-process log. \\refe{4}"
     lls_text = state_text(lls,
@@ -158,6 +179,8 @@ def render(data, verified):
     if join["status"] == "PASS":
         receipt = json.loads((HERE / join["receipt_path"]).read_text())
         join_detail += " Fresh join: \\textbf{" + tex(receipt["wall_time"]) + "}, \\textbf{" + f"{receipt['peak_rss_kib']:,}" + " KiB} peak RSS."
+    elif join["status"] == "NOT_ACCEPTED":
+        join_detail = (r"\textbf{The actual GRH specialization is not accepted.} The hosted run ended in failure at 07:28:38 Eastern (12:28:38 UTC). Fresh bridge preflight and producer recovery completed, but no final compiler exit, resource, axiom, or cleanup verdict is available. The heavy step began 51m04s before the enclosing job ended; this is step elapsed time, not compiler timing, and is below the configured 3,600-second compiler bound. The artifact list is empty and log retrieval returned \code{BlobNotFound}. GitHub's annotation reports that the hosted runner lost communication with the server. The underlying cause remains undetermined; neither compiler timeout nor OOM is established. No rerun was made. \refe{15}")
     analytic_detail = (
         r"The final combined audit accepted six roots, and the separate conductor job accepted the same three arithmetic roots. The final pass reused 147 validated modules of a 149-module closure; the conductor and audit modules were freshly compiled. This final phase took 6.02 seconds at 7,437,560 KiB peak RSS. The separate conductor compile took 4.04 seconds at 7,381,360 KiB. These timings are for the fresh final work, not a rebuild of all 149 modules. Seventeen auditor controls and nine seed controls passed; archive readback verified all 582 analytic and 39 conductor manifest entries. \refe{7}\refe{8}")
     replay_text = state_text(replay,
@@ -173,7 +196,7 @@ def render(data, verified):
         r"was produced.\par "
         r"Measured peak RSS was 1,186,324 KiB (about 1.13 GiB), with 570.371 user "
         r"CPU seconds, 9.641 system CPU seconds, and zero major page faults. The "
-        r"address-space cap was not triggered. Measurements use Python "
+        r"logs show no allocation failure. Measurements use Python "
         r"\code{resource.getrusage} and sixty process snapshots because GNU time was "
         r"unavailable locally. These measurements identify the new probe's explicit "
         r"time limit; they do not diagnose the older cancelled hosted run.\par "
@@ -190,22 +213,33 @@ def render(data, verified):
         "lls_source": "I: exact source recovery, without theorem acceptance.",
         "lls_bridge": "K: precise external nonvanishing implication.",
         "conductor_budget": "K: three arithmetic links; middle exclusions remain open.",
-        "grh_composition": "K: four global roots with exact GRH argument; " + ("accepted." if join["status"] == "PASS" else "terminal verdict pending."),
+        "grh_composition": "K: four global roots with exact GRH argument; " + ("accepted." if join["status"] == "PASS" else "terminal verdict pending." if join["status"] == "PENDING" else "no accepted terminal verdict."),
+        "negative_shift_estimates": "K: three grouped pointwise estimates; family summability and the explicit formula remain open.",
         "cleanup": "E: corrected bounded cleanup controls."
     }
-    status_rows = "\n".join(tex(study["label"]) + " & " + status_tex(study) + " & " + tex(scopes[key]) + r"\\" for key, study in studies.items())
+    status_rows = "\n".join(tex(study["label"]) + " & " + status_tex(study, table=True) + " & " + tex(scopes[key]) + r"\\" for key, study in studies.items())
     order = [(1,"finite"),(2,"tail"),(3,"small_replay"),(4,"full_composition"),(5,"cleanup"),(6,"lls_source"),(7,"lls_bridge"),(8,"conductor_budget"),(15,"grh_composition")]
+    negative = studies.get("negative_shift_estimates")
+    negative_result = ""
+    if negative is not None:
+        order.append((17, "negative_shift_estimates"))
+        negative_result = r"\minor{Separate K evidence for pointwise estimates}" + state_text(negative,
+            r"Three grouped roots in \code{FM06.W09.NegativeShift} are accepted: \code{zeroGeometry}, \code{gammaGeometry}, and \code{pairDomination}. With $0<a<1/2$ and explicit critical-line or parity hypotheses, they prove shifted-point geometry and a uniform pointwise pair bound. The critical-line equation remains an input; this gate does not derive it from GRH. Family summability, the explicit-formula identity, and every middle-cell exclusion remain open. No R verdict is added. Fresh module: 4.55 s and 7,414,612 KiB peak RSS; audit: 3.58 s and 7,380,632 KiB. \refe{17}",
+            r"The separate elementary-estimates gate has no terminal accepted receipt in this snapshot.")
     ledger = r"\begingroup\small\setlength{\parskip}{3pt}" + "\n" + "\n\n".join(evidence_entry(number, studies[key], data["repository"]) for number,key in order)
     million = data["proof_streams"]["million"]
     ledger += r"\hypertarget{e9}{}\textbf{E9. Million-domain export.} \href{https://github.com/" + data["repository"] + "/actions/runs/" + str(million["run_id"]) + "}{Run " + str(million["run_id"]) + "}; no R verdict. Artifact " + str(million["artifact_id"]) + r".\par\endgroup"
     if join["status"] == "PASS":
         final = "Actual global proof objects now compose the finite evidence, uniform-tail arithmetic, and precise LLS adapter. Equality at three, strictness above three, and coefficient optimality remain conditional on exactly MiddlePremises and Erdos985.DirichletLNonvanishingRightOfHalf. The latter hypothesis is explicit and is not proved by this development."
     elif full["status"] == "PASS":
-        final = "Finite evidence and uniform-tail arithmetic are now composed in actual global proof objects. Equality at three, strictness above three, and coefficient optimality are formal consequences under the two remaining analytic propositions."
-        final += " The precise GRH-to-LLS adapter is accepted, while its actual global specialization remains " + join["status"].lower() + "."
+        final = "Actual global proof objects combine finite evidence and the arithmetic tail. Equality at three, strictness above three, and coefficient optimality retain MiddlePremises and LLSOutside."
+        if join["status"] == "NOT_ACCEPTED":
+            final += " The precise GRH-to-LLS adapter is separately accepted. The GRH specialization has no terminal acceptance after the runner lost communication; the underlying cause is undetermined."
+        else:
+            final += " The precise GRH-to-LLS adapter is accepted, while its actual global specialization remains " + join["status"].lower() + "."
     else:
         final = "Finite evidence, uniform-tail arithmetic, and the lightweight sharpness consequences are accepted separately. Actual finite-plus-tail composition remains " + full["status"].lower() + " in this snapshot."
-    final += " The two-root independent replay strengthens the evidence for its exact unconditional targets. The full middle analysis and the intended finite/global independent replay remain the substantive outstanding gates."
+    final += " Independent replay is accepted for its two named unconditional roots. The complete middle argument and intended finite/global replay remain open."
     if join["status"] == "PASS":
         premise_tex = r"\mathsf{MiddlePremises}\land\mathsf{DirichletLNonvanishingRightOfHalf}"
         formal_intro = r"The accepted actual GRH specialization establishes"
@@ -220,8 +254,22 @@ def render(data, verified):
         premise_md = "`FinitePremise`, `MiddlePremises`, and `LLSOutside`"
     priority = (r"\item Establish the complete twelve-cell middle argument, from generation failure and an annihilator to the explicit-formula contradiction."
                 r"\item Obtain the intended finite/global proof export and terminal independent replay without transferring the two-root R result to that larger scope.")
-    if join["status"] != "PASS":
+    if join["status"] == "NOT_ACCEPTED":
+        priority = r"\item Recover host diagnostics or choose a controlled execution environment before retrying the actual GRH composition." + priority
+    elif join["status"] != "PASS":
         priority = r"\item Obtain the terminal actual GRH specialization, keeping the exact nonvanishing hypothesis explicit." + priority
+    grh_custody_text = ""
+    grh_custody_reference = ""
+    grh_custody = data.get("grh_custody")
+    if grh_custody is not None:
+        grh_custody_url = "https://github.com/" + data["repository"] + "/tree/" + grh_custody["source_commit"] + "/" + grh_custody["path"]
+        grh_custody_text = (r"The actual GRH specialization archive is also preserved in Git: "
+                           + f"{grh_custody['zip_bytes']:,}" + r" bytes, with its exact digest and Git-object readback retained. \refe{14}")
+        grh_custody_reference = (r" The \href{" + grh_custody_url + r"}{actual GRH specialization archive} has a separate verified custody record.")
+    connections = data["connections_custody"]
+    connections_url = "https://github.com/" + data["repository"] + "/tree/" + connections["source_commit"] + "/" + connections["path"]
+    connections_text = ("The expanded connections set preserves " + str(connections["archives"]) + " exact ZIPs (" + f"{connections['zip_bytes']:,}" + " bytes) for the accepted composition and analytic studies and their retained failed attempts. All " + str(connections["archives"]) + " Git blobs passed independent byte-size and Git-object readback. Together the initial and expanded sets contain " + str(connections["total_archives"]) + " archives, " + f"{connections['total_zip_bytes']:,}" + r" bytes. \refe{14}")
+    connections_reference = (r"The \href{" + connections_url + r"}{expanded " + str(connections["archives"]) + r"-archive connections tree} was preserved by \href{https://github.com/" + data["repository"] + "/actions/runs/" + str(connections["run_id"]) + "}{accepted custody run " + str(connections["run_id"]) + "}.")
     replacements = {
         "SNAPSHOT": tex(snapshot), "COMPOSITION_EXEC": composition_exec, "STATUS_ROWS": status_rows,
         "COMPOSITION_DETAIL": composition_detail, "COMPOSITION_RESOURCES": full_resources,
@@ -231,11 +279,15 @@ def render(data, verified):
         "PREMISE_COUNT": "two" if full["status"] == "PASS" else "three",
         "IMMEDIATE_PRIORITIES": priority,
         "MILLION_PROBE": probe_text,
-        "CONNECTIONS_CUSTODY": (r"A second preserved set contains seven exact ZIPs for the accepted full composition, accepted analytic and conductor jobs, and both failed analytic/conductor attempts: 154,288,499 bytes. All seven Git blobs passed independent byte-size and Git-object readback. Together the two sets contain thirteen archives, 416,653,682 bytes. \refe{14}"),
+        "CONNECTIONS_CUSTODY": connections_text,
+        "CONNECTIONS_CUSTODY_REFERENCE": connections_reference,
+        "GRH_CUSTODY": grh_custody_text,
+        "GRH_CUSTODY_REFERENCE": grh_custody_reference,
+        "NEGATIVE_SHIFT_RESULT": negative_result,
         "EVIDENCE_LEDGER": ledger,
         "GATE_COMPOSITION": ("Accepted; preserve its actual source, objects, six printed targets, and terminal resource/axiom receipt." if full["status"] == "PASS" else "Obtain the terminal four-root verdict from the actual finite and tail proof objects in one environment."),
         "GATE_LLS": ("Accepted implication from the explicit Dirichlet nonvanishing premise; retain that premise and its exact source pin." if lls["status"] == "PASS" else "Compile the pinned LLS theorem and exact adapter; keep the Dirichlet nonvanishing premise explicit."),
-        "GATE_GRH_JOIN": ("Accepted actual join; retain MiddlePremises and the exact Dirichlet nonvanishing hypothesis as its remaining arguments." if join["status"] == "PASS" else "Obtain the terminal four-root global join of actual finite/tail evidence and the accepted GRH-to-LLS adapter."),
+        "GATE_GRH_JOIN": ("Accepted actual join; retain MiddlePremises and the exact Dirichlet nonvanishing hypothesis as its remaining arguments." if join["status"] == "PASS" else "Not accepted: the failed hosted run has no terminal compiler/axiom receipt. Recover diagnostics and specify a controlled new gate; no automatic rerun." if join["status"] == "NOT_ACCEPTED" else "Obtain the terminal four-root global join of actual finite/tail evidence and the accepted GRH-to-LLS adapter."),
         "FINAL_INTERPRETATION": tex(final),
     }
     source = (HERE / "report-template.tex").read_text()
@@ -243,23 +295,32 @@ def render(data, verified):
         source = source.replace("@@"+key+"@@",value)
     require(not re.search(r"@@[A-Z_]+@@", source), "unfilled report token")
     (HERE / (STEM + ".tex")).write_text(source)
-    rows = "\n".join("| " + s["label"] + " | " + s["status"] + " (" + s["kind"] + ") | " + s["note"] + " |" for s in studies.values())
+    rows = "\n".join("| " + s["label"] + " | " + s["status"].replace("_", " ") + " (" + s["kind"] + ") | " + s["note"] + " |" for s in studies.values())
     links = "\n".join("- **" + s["label"] + "**: " + ("[run " + str(s["run_id"]) + "](https://github.com/" + data["repository"] + "/actions/runs/" + str(s["run_id"]) + ")" if s.get("run_id") else "no terminal run recorded") + ("; source `" + s["source_commit"] + "`" if s.get("source_commit") else "") + "." for s in studies.values())
     markdown = f"""# FM-06 W09 continuation\n\nSnapshot: {snapshot}.\n\n## Outcome and exact scope\n\n{final}\n\n| Study | Status | Scope |\n| --- | --- | --- |\n{rows}\n\n## Formal conclusion\n\nLet $c_* = 2/(\\log 3)^2$, $B(n)=c_*(\\log n)^2$, and $G(n,y)$ mean that generation has not failed by natural cutoff $y$. The accepted lightweight assembly proves, from `FinitePremise`, `MiddlePremises`, and `LLSOutside`,\n\n$$\\forall n\\ge3,\\quad\\exists y\\in\\mathbb N:\\ G(n,y)\\land y\\le B(n)\\land\\bigl(y=B(n)\\iff n=3\\bigr).$$\n\nIt also proves strictness for $n>3$ and `WeakUniversal c ↔ sharpConstant ≤ c` under the same premises. Equality describes the witness in the existing interface; no least-cutoff function is introduced. `noStrictAtThree` is unconditional. The actual four-root composition status is **{full['status']}**.\n\n## Independent replay\n\nThe accepted replay covers exactly `FM06.W09.TailAdapter.tailArithmetic` and `FM06.W09.SharpAssembly.noStrictAtThree`. The same 161,975,723-byte, 3,013,590-record proof stream passed the stock checker and source-built con-ron; the latter accepted 27,100 declarations. Its SHA-256 is `1bd1a10b68274c0130a29bfe066752d177d5281f3c664c2911042f96e3cc1e83`. Stock replay took 26.86 s at 359,280 KiB peak RSS; con-ron took 4.70 s at 246,780 KiB.\n\nThis is not replay of all eight tail roots, the finite ten-million result, or the actual global composition. The older million-domain stream was recovered and fully inventoried (1,332,467,933 bytes; 24,619,215 records; SHA-256 `8cee3b90768ba2d3e32904e2b2177c442416e427620f8fd68d265a8d6b791f1d`). Its stock log/time are empty and its independent terminal receipt is absent. It has no R verdict.\n\n## Remaining analytic work\n\n`MiddlePremises` still has twelve analytic exclusion fields. The prior 27-cell numerical reproduction and thirty elementary endpoints do not discharge those fields. The precise LLS bridge status is **{lls['status']}**; it keeps `Erdos985.DirichletLNonvanishingRightOfHalf` explicit. This proposition says that every Dirichlet $L$-function is nonzero to the right of $\\Re s=1/2$, excluding the trivial-character pole at $s=1$. It is not proved by the bridge. The three conductor logarithm-budget roots are **{budget['status']}** and do not by themselves establish an explicit-formula contradiction.\n\n## Resources and preservation\n\nThe accepted finite closure has 2,100 producer objects and 89,461,723,864 logical import bytes. The actual composition protocol restores exact accepted objects and uses one new heavy compilation; it skips repeated producer, aggregate, finite, and tail recompilation. The earlier approximately 11.4 GiB RSS maximum is a measured precedent, not a future guarantee.\n\nThe original full100 scientific step passed before unmount failed with exit 32. The old million replay cancellation and the earlier defective cleanup diagnostic are retained. The corrected cleanup control run passed ten unit and three live Linux controls. Engineering success is distinguished from mathematical K acceptance and independent R acceptance.\n\n## Evidence links\n\n{links}\n\n- **Older million-domain run**: [48485977874](https://github.com/{data['repository']}/actions/runs/48485977874).\n- **Global interface source**: [exact twelve-cell obligations](https://github.com/{data['repository']}/blob/8f5dd5fa3c2b69c8ffb8a5b6f67db03128cde1f3/research/uriel/experiments/fm06-dirichlet-grh/ci/w09-global-envelope/W09GlobalEnvelope.lean).\n- **Pinned LLS source**: [senamakel/lls-grh](https://github.com/senamakel/lls-grh/tree/649ccd812871bba1c41e7a9783ac267d4bdce574).\n\n## Regeneration\n\nUpdate `resultsinputs.json` with terminal receipts and their run/source/artifact identities, then run `python3 build_report.py --compile --stamp-now`. The builder rejects PASS for proof studies without an accepted receipt and the expected roots. The PDF is compiled directly from the generated TeX. See the full PDF for all twelve interval obligations, resource tables, exact artifact digests, and continuation gates.\n"""
-    probe_md = """\n\n### Measured million-domain probe\n\nThe recovered million-domain bytes were submitted unchanged to a single source-built con-ron process with a 300-second wall limit and a 6 GiB address-space limit. It ended **INCOMPLETE**, exit 124, after 300.028 seconds. Parsing reported 136,041 declarations; the final progress report showed 62,752 declarations (46%) checked at 291.124 seconds. Peak RSS was 1,186,324 KiB (about 1.13 GiB); user/system CPU was 570.371/9.641 seconds; major page faults were zero. The explicit time limit ended this probe; the memory cap was not triggered.\n\nResources were measured with Python `resource.getrusage` and sixty process snapshots because GNU time was unavailable. No stock-checker rerun occurred and no terminal independent acceptance was produced. This result does not establish a million-domain R verdict or diagnose the cause of the older hosted cancellation. The probe's exact checker executable SHA-256 is `dfaa167dd8f13b81cdde903d6d736752817a58202bc1d0eb4f2c2c99dc9c5f74`.\n"""
+    probe_md = """\n\n### Measured million-domain probe\n\nThe recovered million-domain bytes were submitted unchanged to a single source-built con-ron process with a 300-second wall limit and a 6 GiB address-space limit. It ended **INCOMPLETE**, exit 124, after 300.028 seconds. Parsing reported 136,041 declarations; the final progress report showed 62,752 declarations (46%) checked at 291.124 seconds. Peak RSS was 1,186,324 KiB (about 1.13 GiB); user/system CPU was 570.371/9.641 seconds; major page faults were zero. The explicit time limit ended this probe; no allocation failure was observed.\n\nResources were measured with Python `resource.getrusage` and sixty process snapshots because GNU time was unavailable. No stock-checker rerun occurred and no terminal independent acceptance was produced. This result does not establish a million-domain R verdict or diagnose the cause of the older hosted cancellation. The probe's exact checker executable SHA-256 is `dfaa167dd8f13b81cdde903d6d736752817a58202bc1d0eb4f2c2c99dc9c5f74`.\n"""
     markdown = markdown.replace("\n## Remaining analytic work", probe_md + "\n## Remaining analytic work")
     markdown = markdown.replace(
         "The accepted lightweight assembly proves, from `FinitePremise`, `MiddlePremises`, and `LLSOutside`,",
         "The strongest actual composition accepted at this snapshot proves, from " + premise_md + ",")
     markdown = markdown.replace(
         "The actual four-root composition status is **" + full["status"] + "**.",
-        "The actual finite-plus-tail composition is **" + full["status"] + "**. The further actual GRH specialization is **" + join["status"] + "**; its exact remaining parameters are `MiddlePremises` and `Erdos985.DirichletLNonvanishingRightOfHalf`.")
+        "The actual finite-plus-tail composition is **" + full["status"] + "**. The further actual GRH specialization is **" + join["status"].replace("_", " ") + "**. " + ("Its accepted remaining parameters are " if join["status"] == "PASS" else "The unaccepted source targets retain ") + "`MiddlePremises` and `Erdos985.DirichletLNonvanishingRightOfHalf`.")
+    if join["status"] == "NOT_ACCEPTED":
+        failed_join_md = "\n\n### Actual GRH join: no terminal acceptance\n\nRun 48535167521 / job 149112483022 ended in failure at **7:28:38 a.m. Eastern (12:28:38 UTC)**. GitHub's live annotation reports that the hosted runner lost communication with the server. The underlying cause is undetermined. The interval from the heavy-step start to job completion was 51m04s, less than the configured 3,600-second compiler bound; this is metadata-derived step elapsed time, not a measured compiler duration or timeout verdict.\n\nFresh bridge preflight and producer recovery completed, but no final compiler exit, resource, global-root/axiom, or cleanup verdict is available. The artifact list is empty and log retrieval returned `BlobNotFound`. Stale `in_progress`/pending step markers persisted after the enclosing job ended. No OOM or compiler-timeout diagnosis is established, and no automatic rerun occurred. The exact terminal metadata, empty artifact response, and retrieval errors are retained in `receipts/grh_composition/`. The strongest accepted actual global type therefore remains `MiddlePremises` plus `LLSOutside`; the precise GRH-to-LLS implication is accepted separately.\n"
+        markdown = markdown.replace("\n## Independent replay", failed_join_md + "\n## Independent replay")
     if full["status"] == "PASS":
         full_receipt = json.loads((HERE / full["receipt_path"]).read_text())
-        resource_md = "The newly compiled actual finite-plus-tail module took **" + full_receipt["wall_time"] + "**, with **" + f"{full_receipt['peak_rss_kib']:,}" + " KiB** maximum RSS. The production Btrfs image was cleanly unmounted, its loop detached, and the study swap deactivated before backing-file removal. This successful cleanup is separately recorded from mathematical acceptance."
+        resource_md = "The newly compiled actual finite-plus-tail module took **" + full_receipt["wall_time"] + "**, with **" + f"{full_receipt['peak_rss_kib']:,}" + " KiB** maximum RSS. It recorded 25.02 user CPU seconds, 84.89 system CPU seconds, 22% CPU, and 1,443,174 major page faults. These are measurements of the whole import-and-compile process, not an isolated theorem-elaboration benchmark. The production Btrfs image was cleanly unmounted, its loop detached, and the study swap deactivated before backing-file removal. This successful cleanup is separately recorded from mathematical acceptance."
         markdown = markdown.replace("## Resources and preservation\n", "## Resources and preservation\n\n" + resource_md + "\n")
-    analytic_md = "The final six-root analytic audit passed using 147 verified prior modules and two freshly compiled modules within a 149-module closure. The final fresh work took 6.02 s at 7,437,560 KiB maximum RSS; the independent conductor compile took 4.04 s at 7,381,360 KiB. These are final-stage timings, not the cost of rebuilding the entire closure. Seventeen auditor and nine seed controls passed. All 582 analytic and 39 conductor artifact-manifest entries were verified."
+    analytic_md = "The final six-root analytic audit passed using 147 verified prior modules and two freshly compiled modules within a 149-module closure. The final fresh work took 6.02 s at 7,437,560 KiB maximum RSS; the independent conductor compile took 4.04 s at 7,381,360 KiB. These are final-stage timings, not the cost of rebuilding the entire closure. Seventeen auditor and nine seed controls passed. All 582 analytic and 39 conductor artifact-manifest entries were verified. The 147 reused analytic modules are authenticated by their producer archive, source hashes, recorded compiler release/flags, and manifest. The original producer record lacks compiler-executable hashes and external-cache object hashes; no stronger binary-identity or R claim is inferred."
     markdown = markdown.replace("## Resources and preservation\n", analytic_md + "\n\n## Resources and preservation\n")
+    appendix_md = "\n\n### Next explicit-formula proof contracts\n\nThe [source review and execution appendix](EXPLICIT-FORMULA-START.md) compares a direct paired-proof extension, analytic continuation in the shift, and exact natural-to-real cutoff transport. For the original twelve cells, exact input readback gives `11/50 ≤ a ≤ 23/50`. Under the explicit GRH hypothesis, `Re(rho+a) ≤ 24/25 < 1`, so the existing pair-integral domination applies. A wider-strip estimate is unnecessary for this fixed route. The negative-shift identity, gamma head/tail estimates, cutoff handling, reflected derivative, and downstream cell contradictions remain open. This source investigation creates no new K or R verdict.\n"
+    markdown = markdown.replace("\n## Resources and preservation", appendix_md + "\n## Resources and preservation")
+    if negative is not None and negative["status"] == "PASS":
+        negative_md = "The appendix retains the original source-only proposal and now includes a dated execution note for the three accepted support roots. The separate accepted K study adds `FM06.W09.NegativeShift.zeroGeometry`, `gammaGeometry`, and `pairDomination`: three grouped pointwise estimates under `0<a<1/2` and explicit critical-line or parity hypotheses. It does not derive the critical-line equation from GRH, prove family summability, establish the explicit-formula identity, or close a middle cell. It adds no independent replay verdict. The fresh module took 4.55 s at 7,414,612 KiB maximum RSS; its audit took 3.58 s at 7,380,632 KiB.\n\n"
+        markdown = markdown.replace("## Resources and preservation\n", negative_md + "## Resources and preservation\n")
+        markdown = markdown.replace("The negative-shift identity, gamma head/tail estimates, cutoff handling, reflected derivative, and downstream cell contradictions remain open.", "The accepted geometry supports the gamma head/tail treatment; family summability, the negative-shift identity, cutoff handling, reflected derivative, and downstream cell contradictions remain open.")
     retained_md = "\n\n## Retained analytic attempts\n\n"
     for attempt in data["retained_attempts"]:
         retained_md += "- [Run " + str(attempt["run_id"]) + "](https://github.com/" + data["repository"] + "/actions/runs/" + str(attempt["run_id"]) + "), source `" + attempt["source_commit"] + "`: **" + attempt["status"] + "**. " + attempt["cause"] + "\n"
@@ -269,7 +330,9 @@ def render(data, verified):
     custody_md = f"""\n\n### Exact evidence archives in Git\n\nThe [durable evidence tree]({custody_url}) at commit `{custody['source_commit']}` preserves six exact ZIP archives totaling 262,365,183 bytes. The small-replay ZIP contains the raw proof stream and checker binaries. The million-export ZIP uses four parts of at most 64 MiB; all nine archive objects passed byte-size and Git-object readback. `CUSTODY.json` and `CUSTODY-SHA256SUMS` identify the set. The [custody workflow](https://github.com/{data['repository']}/actions/runs/{custody['run_id']}) passed.\n\nFrom the checked-out `evidence/` directory, restore to an output path that does not yet exist:\n\n```bash\npython3 restore_archive.py million-export/ARCHIVE.json /tmp/million.zip\n```\n\nThe helper verifies every part and the reconstructed archive before reporting success; it does not extract the ZIP. Select another archive's `ARCHIVE.json` for a one-part archive. Preservation is evidence of byte custody and does not change a theorem or replay verdict.\n"""
     connections = data["connections_custody"]
     connections_url = "https://github.com/" + data["repository"] + "/tree/" + connections["source_commit"] + "/" + connections["path"]
-    custody_md += f"\nThe [connections evidence tree]({connections_url}) at commit `{connections['source_commit']}` preserves seven more exact ZIPs totaling 154,288,499 bytes: accepted full composition, accepted analytic and conductor receipts, and both retained failed analytic/conductor attempts. All seven Git blobs passed independent byte-size and Git-object readback after [custody run {connections['run_id']}](https://github.com/{data['repository']}/actions/runs/{connections['run_id']}). The two custody sets contain thirteen archives totaling 416,653,682 bytes.\n"
+    custody_md += f"\nThe [connections evidence tree]({connections_url}) at commit `{connections['source_commit']}` preserves {connections['archives']} exact ZIPs totaling {connections['zip_bytes']:,} bytes: accepted composition and analytic studies and their retained failed attempts. All {connections['archives']} Git blobs passed independent byte-size and Git-object readback after [custody run {connections['run_id']}](https://github.com/{data['repository']}/actions/runs/{connections['run_id']}). The initial and expanded custody sets contain {connections['total_archives']} archives totaling {connections['total_zip_bytes']:,} bytes.\n"
+    if grh_custody is not None:
+        custody_md += f"\nThe [actual GRH specialization archive]({grh_custody_url}) is also preserved at commit `{grh_custody['source_commit']}`: {grh_custody['zip_bytes']:,} exact bytes, with its artifact digest and Git-object readback retained.\n"
     markdown = markdown.replace("\n## Evidence links", custody_md + "\n## Evidence links")
     (HERE / "CONTINUATION.md").write_text(markdown)
     (HERE / "report-validation.json").write_text(json.dumps({"status":"PASS", "scope":"report input/receipt consistency only", "verified_receipts":verified, "snapshot_utc":data["snapshot_utc"]},indent=2)+"\n")
