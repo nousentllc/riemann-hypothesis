@@ -63,7 +63,7 @@ function compute(rows) {
   for(let i=0;i<rows.length;i++){
     let row=rows[i],low=I.d(row.L_lo),high=I.d(row.L_hi),a=I.d(row.a),s=one.add(a);
     need(a.l>0n&&a.h<U,"smoothing");
-    let x=c.mul(low.sq()),nx=Number(fdiv(x.l,U));need(x.l>BigInt(nx)*U&&x.h<BigInt(nx+1)*U,"integer floor");
+    let x=c.mul(low.sq()),nx=Number(fdiv(x.l,U));need(x.l>BigInt(nx)*U&&x.h<BigInt(nx+1)*U,"integer floor");need(nx>=2&&nx<sieve.length,"prime sieve coverage");
     let k=0,lpSum=zero;for(let p of primes){let z=lpSum.add(ln(p));if(z.l>high.h)break;need(z.h<=high.l,"primorial ambiguity");lpSum=z;k++;}need(k===row.k,"prime-count mismatch "+i);
     let ell=log(x),K=two.mul(sqrt(x)).div(two.mul(a).add(one)),E=exp(a.neg().mul(ell)),cond=K.div(two).add(E.mul(ell));
     let F1=zero,F2=zero,co=[],pa=[],od=[];

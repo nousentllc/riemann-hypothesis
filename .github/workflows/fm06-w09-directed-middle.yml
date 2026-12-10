@@ -1,0 +1,54 @@
+name: FM-06 W09 independent directed-integer middle replay
+on:
+  push:
+    branches: [experiments/fm06-w07-formal-closure]
+    paths:
+      - '.github/workflows/fm06-w09-directed-middle.yml'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/reports/technical/W09-Directed-Integer-Middle-v0.1.0/directed-middle.mjs'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/reports/technical/W09-Directed-Integer-Middle-v0.1.0/cells.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: github.repository == 'nousentllc/riemann-hypothesis' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/reports/technical/W09-Directed-Integer-Middle-v0.1.0/
+          persist-credentials: false
+      - name: Recompute exact directed integer receipt and reject malformed inputs
+        run: |
+          set -euo pipefail
+          cd "research/uriel/experiments/fm06-dirichlet-grh/reports/technical/W09-Directed-Integer-Middle-v0.1.0"
+          mkdir -p "$RUNNER_TEMP/directed-middle"
+          out="$RUNNER_TEMP/directed-middle"
+          node --version | tee "$out/node-version.txt"
+          /usr/bin/time -v -o "$out/resource.log" node directed-middle.mjs cells.json > "$out/DIRECTED-VERDICT.json"
+          cmp DIRECTED-VERDICT.json "$out/DIRECTED-VERDICT.json"
+          python3 - "$out" <<'PY'
+          import json,copy,sys,pathlib
+          out=pathlib.Path(sys.argv[1]);rows=json.load(open("cells.json"))
+          cases={}
+          x=copy.deepcopy(rows);x.pop(4);cases["missing-cell"]=x
+          x=copy.deepcopy(rows);x[3]["L_lo"]="19.8";cases["gap"]=x
+          x=copy.deepcopy(rows);x[0]["a"]="0";cases["zero-smoothing"]=x
+          x=copy.deepcopy(rows);x[0]["k"]-=1;cases["incorrect-prime-count"]=x
+          for name,v in cases.items():(out/(name+".json")).write_text(json.dumps(v))
+          PY
+          for n in missing-cell gap zero-smoothing incorrect-prime-count; do
+            if node directed-middle.mjs "$out/$n.json" > "$out/$n.log" 2>&1; then
+              echo "Negative control unexpectedly passed: $n" >&2; exit 1
+            fi
+            echo "$n: rejected" | tee -a "$out/CONTROLS.txt"
+          done
+          (cd "$out" && sha256sum *.json *.log *.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-w09-directed-middle-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/directed-middle
+          retention-days: 90
