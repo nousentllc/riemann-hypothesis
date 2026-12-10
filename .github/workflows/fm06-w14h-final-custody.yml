@@ -1,0 +1,74 @@
+name: FM-06 W14H final production custody
+# Preserve only the 14-batch complement after the original production run succeeds.
+on:
+  push:
+    branches: [experiments/fm06-w07-formal-closure]
+    paths: ['.github/workflows/fm06-w14h-final-custody.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: fm06-w14h-production-48485480115
+  cancel-in-progress: false
+env:
+  CONTROL: research/uriel/experiments/fm06-dirichlet-grh/ci/w14d10-streamed-assembly
+  PRIOR: research/uriel/experiments/fm06-dirichlet-grh/reports/technical/Wave-A-2026-12-10/PRODUCTION-CUSTODY-SOURCE.json
+  PYTHONOPTIMIZE: '0'
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  plan:
+    if: github.repository == 'nousentllc/riemann-hypothesis' && github.ref == 'refs/heads/experiments/fm06-w07-formal-closure' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      selected: ${{ steps.source.outputs.selected }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            ${{ env.CONTROL }}/
+            research/uriel/experiments/fm06-dirichlet-grh/reports/technical/Wave-A-2026-12-10/
+          persist-credentials: false
+      - name: Test mixed attempts and rejection controls
+        run: |
+          python3 "$CONTROL/test_production_sources.py"
+          python3 "$CONTROL/final_custody_plan.py" --test
+      - name: Freeze the exact complement of the verified 86-batch snapshot
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 "$CONTROL/final_custody_plan.py" "$PRIOR"
+  custody:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      actions: read
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            ${{ env.CONTROL }}/
+            research/uriel/experiments/fm06-dirichlet-grh/reports/technical/Wave-A-2026-12-10/
+          persist-credentials: false
+      - name: Check source, append to existing draft and verify readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SELECTED: ${{ needs.plan.outputs.selected }}
+        run: python3 "$CONTROL/preserve.py" "${{ matrix.shard }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-w14d9-final-custody-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w14d9-receipts/*.json
+          if-no-files-found: warn
+          retention-days: 90
