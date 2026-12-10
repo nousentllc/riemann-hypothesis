@@ -7,7 +7,7 @@ Read the [current ledger](../RESEARCH-LEDGER.md) and [Wave A receipts](../report
 
 The all-order numerical frontier is 100B. The W06 and later character gates have scoped K/R evidence. Quadratic finite coverage through 10M and seven mixed bands are accepted at their specified K/R scopes. Complete odd K reaches 1M. Full 10M production, aggregate composition and independent replay remain separate gates.
 
-Continue current acceptance/custody reconciliation, full finite composition and the analytic implication. Do not repeat completed E.6/E.7 work or the original 88 numerical shards. The 27-cell proposal remains outside the frozen certificate. Every “current” statement in the older sections below describes its dated checkpoint.
+Continue full finite composition, the million-domain independent replay and the analytic implication. Do not repeat completed E.6/E.7 work or the original 88 numerical shards. The 27-cell proposal remains outside the frozen certificate. Every “current” statement in the older sections below describes its dated checkpoint.
 <!-- END_WAVE_A_ROUTING -->
 
 **Current status:** [FM-06 authoritative research ledger](../RESEARCH-LEDGER.md) supersedes all dated status summaries below. Historical counts and claims are retained for provenance. Consult the ledger for accepted results, open obligations, and next execution gates.

@@ -77,3 +77,12 @@ RESTORE.json remain. The default invocation retains all ZIPs. The 12 offline
 restore tests cover both modes and reject digest corruption, duplicate identities,
 omitted batches, inconsistent snapshots, wrong shard and attempt, and changed
 source pins.
+
+
+## Completed production coverage
+
+The original producer completed all 100 batch jobs at source 9df5699ca30b30774eaa2a22379af533887532ec. The first preserved snapshot covers 86 batches. The second preserves its exact fourteen-batch complement after terminal production. Separate fresh restorations accepted both snapshots. Together they cover batches 0 through 99 exactly once, with 100 unique original jobs, artifact IDs and release asset IDs. Total original ZIP bytes are 21046042081.
+
+Use [the first receipt array](../../reports/technical/Wave-A-2026-12-10/PRODUCTION-CUSTODY-RECEIPTS.json) and [the second receipt array](../../reports/technical/Wave-A-2026-12-10/PRODUCTION-FINAL-CUSTODY-RECEIPTS.json) in separate restore invocations, each with a new output directory. Each array has ten shard receipts. The two arrays must remain distinct because the restoration helper requires one internally consistent snapshot.
+
+[The full coverage record](../../reports/technical/Wave-A-2026-12-10/CUSTODY-COVERAGE.json) binds both restored summaries to the terminal producer and all original source artifact identities. The adjacent verify_custody_coverage.py checks the stored union without downloading artifacts or importing Lean. The source selection, download, complement and restoration controls passed. Custody closure supplies no aggregate kernel theorem.

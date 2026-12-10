@@ -5,7 +5,7 @@
 
 The [current execution queue](../RESEARCH-LEDGER.md#ordered-execution-queue) supersedes the next-step instructions in this dated roadmap. E.6/E.7, accepted odd domains, packed integration, endpoint replay and uniform-tail arithmetic have advanced.
 
-Continue full production, full finite composition, independent replay and analytic verification. The [W09 correction](research-synthesis-v0.2.1-w09/README.md) preserves the original twelve-cell control. A reduced-frontier alternative needs a separate frozen protocol and proof review. [Wave A receipts](technical/Wave-A-2026-12-10/README.md).
+Continue full finite composition, independent replay and analytic verification after terminal batch production. The [W09 correction](research-synthesis-v0.2.1-w09/README.md) preserves the original twelve-cell control. A reduced-frontier alternative needs a separate frozen protocol and proof review. [Wave A receipts](technical/Wave-A-2026-12-10/README.md).
 <!-- END_WAVE_A_ROUTING -->
 
 Justin Candler / Nous Enterprises LLC · 9 December 2026 · planning checkpoint, not a publication or new theorem. Audited repository baseline d570426f349cc73736fad56fe3139f59c4c53513; final W14E.5 source b01a14e9956648e3407cc80c9a977dc313be6e18. Accepted 418 named declarations (definitions and controls included), 175 independently replayed roots. The last fourteen roots are reconciled from completed runs 48436877646 and 48436877854; see [terminal receipt](technical/W14E5-Global-Representation-v0.1.0/FINAL-KERNEL-RECEIPT.json). No new independent replay.

@@ -8,7 +8,7 @@
 
 **Corrected W09 working paper · v0.2.1 · 18 pages.** The full paper and source/checks packet distinguish unrestricted and quadratic phase costs throughout the conductor-saving and top-k argument. The original v0.2.0 collection, v8 monograph and deposited v7 retain their identities. The new version remains an author-review working revision.
 
-**Verified archival scope.** Ten accepted-job ZIPs and a frozen set of 86 production ZIPs were preserved with hash readbacks. Fresh restoration of all 86 production ZIPs verified 18,047,103,713 bytes and all ten trusted manifests. At 03:45:05 EST, production had 99 successful batches and one running. Thirteen accepted batches finished after the archival snapshot and require a later recorded preservation pass. The 1M independent replay remained in progress.
+**Verified archival scope.** The original 10M producer completed all 100 batch jobs successfully. All 100 original production ZIPs were preserved and freshly retrieved across two disjoint snapshots, totaling 21,046,042,081 bytes. Their job, attempt, source artifact, release asset, digest and byte identities match the complete producer inventory. Ten additional accepted-job archives also passed readback. The 1M independent replay remained in progress at the 04:03:28 EST observation.
 
 The four arguments of globalSharp remain explicit, comprising FinitePremise, MiddlePremises, LLSOutside and TailArithmetic. Full100 resource testing and finite-proof composition belong to the next wave. The original twelve-cell certificate remains the control for any separately frozen 27-cell investigation.
 

@@ -88,6 +88,30 @@
       ],
       "change": "Fresh restoration with job-scoped access to the unpublished draft.",
       "outcome": "PASS for all 86 ZIPs. Exact source job, attempt, artifact, digest, byte length and proof metadata agree with the preserved snapshot. No release modification or proof-status upgrade."
+    },
+    {
+      "source": "9df5699ca30b30774eaa2a22379af533887532ec",
+      "runs": [
+        48485480115
+      ],
+      "change": "Previously running original production became terminal during final Wave A verification.",
+      "outcome": "All 100 batch jobs completed successfully. This supplies local batch evidence. The full aggregate and finite adapter remain separate."
+    },
+    {
+      "source": "8ab55b2212e86a5da40ad837363432b451ce48d8",
+      "runs": [
+        48509378923
+      ],
+      "change": "Preserve the exact fourteen-batch complement after terminal production.",
+      "outcome": "All eleven custody jobs passed, including nine selection/download controls and six complement controls. Fourteen original ZIPs and ten manifests verified."
+    },
+    {
+      "source": "27aed5f5b499b3636de64f3972ebb54925fd3112",
+      "runs": [
+        48509901554
+      ],
+      "change": "Freshly retrieve the final fourteen ZIPs using the second trusted receipt array.",
+      "outcome": "PASS. Both fresh restore outputs and complete source metadata were joined and checked. All 100 original producer ZIPs are covered exactly once, totaling 21046042081 bytes. No aggregate kernel import was executed."
     }
   ]
 }

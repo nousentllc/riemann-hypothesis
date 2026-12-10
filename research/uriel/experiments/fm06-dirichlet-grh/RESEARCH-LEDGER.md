@@ -38,21 +38,21 @@ The historical 175 distinct replay roots and 458 interface declarations are fixe
 | W14E.6/E.7 | All eight quadratic finite bands K. Nine endpoint roots R in run 48479381255. | Complete all-order eighth band requires the odd-conductor premise. |
 | W14D.5/D.6/D.8 | Complete odd K at 512, 20k, 100k and 1M. Actual 20k and 100k endpoints R. | Larger replay and 10M aggregation. |
 | W14D.7/D.9 pilots | Five old matched pilots passed, highest 10M pilot timed out. Four replacement packed pilots K, run 48480120258. | The old timeout remains a baseline observation. |
-| W14D.9 production | 99 of 100 production batch jobs succeeded. The remaining job is running, with no failed or queued jobs. Thirteen later accepted batches are outside the frozen 86-batch archive and require a subsequent custody snapshot. | Full aggregate theorem remains open. |
+| W14D.9 production | All 100 production batch jobs and the original producer run completed successfully. Both archival snapshots together cover all 100 original artifacts, with no remaining producer archive backlog. The full aggregate theorem remains open. | Full aggregate theorem remains open. |
 | W14D.10 | K for 5/10/20 batches at fixed B=10M through inclusive 500001/1000001/2000001, run 48490641827. | Full100 resource gate and assembly. |
 | W14G/G.2/G.3 | Seven mixed bands K/R, packed finiteSharpFromOdd K with explicit OddPremise. | Derive OddPremise from completeOdd and instantiate FinitePremise. |
 | W14F | Six strict records through 63 K plus an abstract record interface. | Actual large-domain upper/lower witness coverage. |
-| W14H | Four new endpoint exports accepted R, historical streams recovered, original 179 ZIPs readback-verified. Custody run 48503146821 preserved 86 exact source ZIPs totaling 18,047,103,713 bytes. Fresh restoration run 48505669403 verified every ZIP and all ten trusted manifests. The restored source identities, digests and proof metadata agree. Ten additional accepted-job ZIPs also passed preservation and readback in run 48504170831. | New replay and preservation at precisely stated scopes. |
+| W14H | Four new endpoint exports accepted R, historical streams recovered, original 179 ZIPs readback-verified. Custody runs 48503146821 and 48509378923 preserved 100 exact source ZIPs totaling 21,046,042,081 bytes. Fresh restorations 48505669403 and 48509901554 verified all ZIPs and twenty trusted manifests in two disjoint snapshots of 86 and 14 batches. Their union is exactly batches 0 through 99, with 100 unique original jobs, artifacts and release assets. Ten additional accepted-job ZIPs also passed preservation and readback in run 48504170831. | New replay and preservation at precisely stated scopes. |
 
 ## Live execution snapshot
 
-10 December 2026, 03:45:05 EST. Production and replay are checked at a finite observation time.
+10 December 2026, 04:03:28 EST. Production and replay are checked at a finite observation time.
 
-99 of 100 production batch jobs succeeded. The remaining job is running, with no failed or queued jobs. Thirteen later accepted batches are outside the frozen 86-batch archive and require a subsequent custody snapshot.
+All 100 production batch jobs and the original producer run completed successfully. Both archival snapshots together cover all 100 original artifacts, with no remaining producer archive backlog. The full aggregate theorem remains open.
 
 Million-domain independent replay 48485977874 remains running. No R acceptance is inferred.
 
-Custody run 48503146821 preserved 86 exact source ZIPs totaling 18,047,103,713 bytes. Fresh restoration run 48505669403 verified every ZIP and all ten trusted manifests. The restored source identities, digests and proof metadata agree. Ten additional accepted-job ZIPs also passed preservation and readback in run 48504170831.
+Custody runs 48503146821 and 48509378923 preserved 100 exact source ZIPs totaling 21,046,042,081 bytes. Fresh restorations 48505669403 and 48509901554 verified all ZIPs and twenty trusted manifests in two disjoint snapshots of 86 and 14 batches. Their union is exactly batches 0 through 99, with 100 unique original jobs, artifacts and release assets. Ten additional accepted-job ZIPs also passed preservation and readback in run 48504170831.
 
 Archived bytes alone do not establish theorem acceptance. A successful batch proves its local interval. The full proof requires actual imports and premise discharge.
 
@@ -67,7 +67,7 @@ Archived bytes alone do not establish theorem acceptance. A successful batch pro
 ## Ordered execution queue
 
 1. Wave A closure is recorded in the linked receipts. Its corrected manuscript remains a working revision. Preserve future successful sources, archives, results and readback manifests as the finite campaign advances.
-2. Continue the already running 10M campaign and establish the full100 resource test. Then compose actual finite proofs. This is Wave B.
+2. Establish the full100 import and resource test using the completed 100-batch 10M campaign. Then compose the actual finite proofs. This is Wave B.
 3. Freeze the exploratory 27-cell alternative separately before changing the analytic frontier. The original twelve-cell result remains the control. This is Wave C.
 4. Prioritize the analytic implication and specialist review. The smaller finite frontier cannot eliminate the explicit-formula obligations.
 5. Preserve the W14F and 100B scopes separately. Expand formal record coverage as a distinct objective.

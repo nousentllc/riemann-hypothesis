@@ -14,7 +14,7 @@ The older claim rows retain their dates. Later acceptance closes several local g
 | D.9/D.10 | Packed pilots K, fixed-10M prefix joins through 2000001. | Full100 import and resource test |
 | G.3 | Packed finiteSharpFromOdd K with explicit OddPremise. | Actual premise discharge |
 | W09 | Repaired 37-root tail and 27-root global audits, phase correction and hardened replay. | Explicit analytic and finite premises |
-| H | Attempt-aware recovery and append-only draft archive. | Ongoing acceptance and verified restoration |
+| H | Attempt-aware recovery and append-only draft archive. | All 100 producer archives recovered across two disjoint snapshots. Independent replay remains separately gated. |
 <!-- END_WAVE_A_ROUTING -->
 
 This register indexes new small technical checkpoints, not revised manuscript editions. Read the report and exact verdict before drafting or promoting a claim. The machine-readable claims retain separate C/N/K/R/O evidence levels and explicit limitations. Use the latest accepted gate in the [research ledger](../RESEARCH-LEDGER.md) for current status, not an old candidate or workflow submission.
