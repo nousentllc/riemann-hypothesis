@@ -25,6 +25,11 @@ This register indexes new small technical checkpoints, not revised manuscript ed
 
 | W14H-N1/O1 | [Independent recompute and binary custody](technical/W14H-Independent-Recompute-v0.1.0/README.md) | W14/W09 | Local full numerical recompute passed; fresh K/R and durable custody submitted, not accepted |
 
+| W14D8-N1/O1; W14D9-N1/O1 | [Million domain](technical/W14D8-Million-Domain-v0.1.0/README.md) · [Packed prime](technical/W14D9-Packed-Primality-v0.1.0/README.md) | W14/W09 | 1M formal campaign submitted; complete 10M numerical partition, formal resource gate open |
+| W14G2-K1 | [Final band conditional interface](technical/W14G2-Final-Band-v0.1.0/README.md) · [receipt](technical/W14G2-Final-Band-v0.1.0/KERNEL-RECEIPT.json) | W09 | Accepted conditional on full 10M odd bound |
+| W14H-R-recovery | [Terminal replay/custody](technical/W14H-Independent-Recompute-v0.1.0/TERMINAL-CUSTODY-REPLAY-RECEIPT.json) | Reproducibility | Historical roots recovered, 65 ZIPs preserved; fresh endpoint replays open |
+| W09-N-bridge | [Analytic bridge](technical/W09-Analytic-Bridge-v0.1.0/README.md) | W09 | Elementary K pending; explicit formula and LLS global theorem open |
+
 ## State recovery
 
 W14E.5 arithmetic: 1248 primitive nonprincipal signatures, 8736 cost equalities, 14322 direct/induced incidence comparisons. [Exact verdict](technical/W14E5-Global-Representation-v0.1.0/verdict.json). Formal gates separately judged.

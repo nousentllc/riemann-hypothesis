@@ -5,3 +5,7 @@ The high 10M group reached the 900-second proof timeout while source compilation
 The primary experimental design is a matched-width comparison at 1M high and 10M low/mid/high groups, all exact same producer data and target caps as W14D.7. Record kernel proof wall/user CPU and peak RSS; the failed high baseline is right-censored at 900 seconds. Do not treat extrapolation as measured improvement. New gate is candidate until terminal results. The full 10M campaign is not submitted from these pilots alone; an accepted faster checker and an admissible partition are required. In particular, at 10M the previous 1M theorem cannot discharge lower conductors because its cost threshold differs.
 
 Reference: pinned Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, Nat.minFac_sq_le_self, Nat.Prime.coprime_iff_not_dvd, Nat.prime_dvd_prime_iff_eq and List.dvd_prod. The mathematical proof is elementary; no priority claim.
+
+## Exact partition and repair
+
+[Partition receipt](PARTITION-RECEIPT.json): independently enumerated 1,000 contiguous groups covering 3..10M at the actual 10M budget, all exact totals reconcile, no failures. Source and CSV archived in Library. Initial packed-prime run failed a membership equivalence proof; repaired [run 48480120258](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48480120258) submitted. No new K or runtime claim.

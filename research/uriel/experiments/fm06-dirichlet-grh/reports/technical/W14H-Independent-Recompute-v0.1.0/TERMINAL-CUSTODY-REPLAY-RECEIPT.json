@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-10",
+  "original_custody": {
+    "status": "PASS",
+    "zips": 65,
+    "bytes": 305973033,
+    "library_readback": "all SHA-256, sizes and ZIP CRC checked",
+    "draft_release_id": 476198405,
+    "run": 48477135005,
+    "job": 148915362568,
+    "receipt_artifact": 16369102924,
+    "public_release": false
+  },
+  "historical_replays": [
+    {
+      "roots": 166,
+      "run": 48476958787,
+      "job": 148914775050,
+      "export_bytes": 394899080,
+      "export_sha256": "3fb1c9314d669489b9fd54b6337ac295bf0abe8589af557bed63138db7411b87",
+      "transitive_declarations": 57759,
+      "zip_bytes": 68226773,
+      "zip_sha256": "4c6bccc1f43b5fa1ab9e880f1ce5ddbfab694b8033971a390a88af7279f676ca"
+    },
+    {
+      "roots": 43,
+      "run": 48476958887,
+      "job": 148914776011,
+      "export_bytes": 385219975,
+      "export_sha256": "2f7a1dcdd01dcc805dc2f8cdba5c8f1088a1412dad93b20c4c787ffa658ef172",
+      "transitive_declarations": 56578,
+      "zip_bytes": 66459853,
+      "zip_sha256": "fe8d7d80777f92889ea4d0f65d16362f28ab6ef50a93d86b7d2d2cfd3c5af46a"
+    }
+  ],
+  "both_stock_and_verified_con_ron": "PASS",
+  "con_ron_sha256": "60f4ca9fb9436c323789fa49aae33af6dcd1b9b54b43a66b461779ce79fd8eec",
+  "distinct_historical_roots": 175,
+  "library_readback": "both ZIPs verified by hash, CRC, decompression, raw export size and hash",
+  "fresh_repair_runs": [
+    48479381230,
+    48479381180,
+    48479381302,
+    48479381255
+  ],
+  "fresh_repair_status": "pending terminal",
+  "limitations": "Historical replay recovery is not a new mathematical root count or independent scientific replication. Automatic new-draft-release custody encountered HTTP 403; original 65 draft release and Library custody succeeded."
+}

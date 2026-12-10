@@ -32,6 +32,9 @@ The 94-page series is prepared locally; the PDF/TeX/ZIP transfer is pending. Exi
 
 ## Technical reports
 
+**10 December checkpoint:** [Million-domain assembly](technical/W14D8-Million-Domain-v0.1.0/README.md) · [10M partition and packed-prime candidate](technical/W14D9-Packed-Primality-v0.1.0/README.md) · [K-accepted conditional final band](technical/W14G2-Final-Band-v0.1.0/README.md) · [Historical dual replay and durable custody](technical/W14H-Independent-Recompute-v0.1.0/TERMINAL-CUSTODY-REPLAY-RECEIPT.json) · [W09 elementary analytic bridge](technical/W09-Analytic-Bridge-v0.1.0/README.md). Current status is controlled by the ledger; full 10M K and global closure remain open.
+
+
 [W14G first seven actual mixed bands](technical/W14G-Small-Bands-v0.1.0/README.md). All 15 jobs passed; seven actual mixed theorem declarations accepted.
 
 [W14D.6 localized data and complete-domain scaling](technical/W14D6-Odd-Scaling-v0.1.0/README.md). Complete 20k and 100k odd-domain K accepted at cutoff167; exact resource and terminal assembly receipts. [W14D.7 high-conductor pilot](technical/W14D7-High-Conductor-Scaling-v0.1.0/README.md): six numerical intervals and complete 1M numerical rank-budget preflight passed; kernel pilots in progress.
