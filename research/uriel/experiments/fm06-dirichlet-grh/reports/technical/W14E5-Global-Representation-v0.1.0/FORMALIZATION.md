@@ -21,3 +21,7 @@ Source `79c20c30da44184c89145fceb9593177d4352f81`, [run 48436184877](https://git
 ## Third run outcome — cost accepted; one global cast repair
 
 [Run 48436184877](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48436184877) cost job 148775493944 passed 4 roots ([receipt](COST-KERNEL-RECEIPT.json)); symbol roots re-passed and are not recounted. Cumulative 404 K / 175 R. Global job 148775494208 had a single source error at line 49, the nondefinitional equality of the natural and integer cast in oddLocalRepresentation. Explicitly expose quadraticChar and rewrite Int.cast_natCast. The induction's partial axiom readbacks depend on the failed local lemma; no K increment for global yet. Integration CI staged in parallel, with successful compilation of global and cost modules required before its four declarations are judged.
+
+## Fourth run — final global repair and integration gate
+
+Source `b01a14e9956648e3407cc80c9a977dc313be6e18`: [representation run 48436877646](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48436877646) · [mixed-cutoff integration run 48436877854](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48436877854). Both submitted; no additional roots accepted until terminal audit. Integration recompiles the pinned W06/W07/W11/W12/W14 reference chain and the W14E.5 modules; exact symbol/cost source SHA-256 pinned, no alteration of earlier proof sources. Finite premises remain explicit.

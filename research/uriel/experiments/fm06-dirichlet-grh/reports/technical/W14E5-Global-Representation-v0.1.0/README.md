@@ -7,3 +7,5 @@
 [Symbol and conductor-shape kernel receipt](SYMBOLS-KERNEL-RECEIPT.json): 13 new K declarations, cumulative 400/175 K/R. Global and cost jobs require binder and tactic repair; no full representation yet.
 
 [Actual W06 cost kernel receipt](COST-KERNEL-RECEIPT.json): 4 newly accepted declarations; cumulative 404/175 K/R. Final global cast repair and integration gate submitted.
+
+[Final global repair run](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48436877646) · [Mixed-cutoff integration run](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48436877854). Treat submission as pending; only the accepted symbol and cost receipts add 17 roots so far.
