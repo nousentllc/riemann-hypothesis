@@ -1,0 +1,62 @@
+name: FM-06 W14H completed-run durable binary custody
+on:
+  workflow_run:
+    workflows:
+      - FM-06 W14H independent numerical recompute
+      - FM-06 W14H fresh rebuild and dual replay 20k
+      - FM-06 W14H fresh rebuild and dual replay 100k
+      - FM-06 W14H fresh rebuild and dual replay mixed7
+      - FM-06 W14H fresh rebuild and dual replay quadratic8
+      - FM-06 W14H recover historical proof stream historical166
+      - FM-06 W14H recover historical proof stream historical43
+    branches: [experiments/fm06-w07-formal-closure]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ['.github/workflows/fm06-w14h-completed-custody.yml']
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Frozen W14H source workflow run ID
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  custody:
+    # The write-capable job runs only for a repository-owned, explicitly allowlisted source run.
+    if: github.repository == 'nousentllc/riemann-hypothesis' && (github.event_name != 'workflow_run' || github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        run: ${{ github.event_name == 'workflow_run' && fromJSON(format('["{0}"]', github.event.workflow_run.id)) || github.event_name == 'workflow_dispatch' && fromJSON(format('["{0}"]', inputs.run_id)) || fromJSON('["48476546264"]') }}
+    concurrency:
+      group: fm06-w14h-archive-source-${{ matrix.run }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: b30b954838f227fc51d5df5f6351b806c19d7cbf
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w14h-recompute/
+          persist-credentials: false
+      - name: Archive completed run, verify release-asset readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN: ${{ matrix.run }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "b30b954838f227fc51d5df5f6351b806c19d7cbf"
+          python3 "research/uriel/experiments/fm06-dirichlet-grh/ci/w14h-recompute/archive_v2.py" "research/uriel/experiments/fm06-dirichlet-grh/ci/w14h-recompute/fresh-runs.json" "$RUNNER_TEMP/custody" "$SOURCE_RUN"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-w14h-custody-${{ matrix.run }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/custody/CUSTODY-MANIFEST.json
+            ${{ runner.temp }}/custody/CUSTODY-VERDICT.json
+          retention-days: 90
