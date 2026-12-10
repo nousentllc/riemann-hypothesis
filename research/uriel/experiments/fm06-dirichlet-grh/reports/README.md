@@ -32,9 +32,9 @@ The 94-page series is prepared locally; the PDF/TeX/ZIP transfer is pending. Exi
 
 ## Technical reports
 
-[W14G first seven actual mixed bands](technical/W14G-Small-Bands-v0.1.0/README.md). All fourteen concrete odd group jobs passed; mixed theorem assembly separately judged.
+[W14G first seven actual mixed bands](technical/W14G-Small-Bands-v0.1.0/README.md). All 15 jobs passed; seven actual mixed theorem declarations accepted.
 
-[W14D.6 localized data and complete-domain scaling](technical/W14D6-Odd-Scaling-v0.1.0/README.md). Complete 20k odd-domain K accepted at cutoff167; exact resource and assembly receipts; 100k all 20 groups passed; aggregate separately judged.
+[W14D.6 localized data and complete-domain scaling](technical/W14D6-Odd-Scaling-v0.1.0/README.md). Complete 20k and 100k odd-domain K accepted at cutoff167; exact resource and terminal assembly receipts. [W14D.7 high-conductor pilot](technical/W14D7-High-Conductor-Scaling-v0.1.0/README.md): six numerical intervals passed; kernel pilots candidate.
 
 [W14D.5 raw odd budget and complete 512-domain pilot](technical/W14D5-Odd-Execution-v0.1.0/README.md). Thirteen new interface declarations and 32 generated pilot declarations accepted; 168 conductor/order pairs, no omitted ranks.
 

@@ -1,6 +1,6 @@
 {
   "schema": "fm06-technical-claims-v1",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "claims": [
     {
       "id": "W14D6-C1",
@@ -28,7 +28,7 @@
     {
       "id": "W14D6-O1",
       "level": "O",
-      "claim": "100k/1M/10M complete odd execution, actual finite bands and independent replay."
+      "claim": "1M/10M complete odd execution, final mixed finite band and independent replay."
     },
     {
       "id": "W14D6-K1",
@@ -43,6 +43,13 @@
       "claim": "Single matched-domain 512 resource trial and separate group compilation measurements.",
       "source": "GROUP-RECEIPTS.json",
       "limits": "No causal attribution to isolated optimization or general speedup."
+    },
+    {
+      "id": "W14D6-K2",
+      "level": "K",
+      "claim": "Complete concrete odd-conductor cost exclusion through 100000 at cutoff167.",
+      "source": "100K-FINAL-RECEIPT.json",
+      "limits": "No 1M/10M, independent replay or all-order theorem at cutoff167."
     }
   ]
 }
