@@ -1,0 +1,44 @@
+name: FM-06 recover exact LLS compatibility sources
+on:
+  push:
+    branches: [experiments/fm06-w07-formal-closure]
+    paths:
+      - '.github/workflows/fm06-w09-lls-source-recovery.yml'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/ci/w09-lls-source-recovery/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    if: github.repository == 'nousentllc/riemann-hypothesis'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w09-lls-source-recovery/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 8f5dd5fa3c2b69c8ffb8a5b6f67db03128cde1f3
+          path: accepted
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-evidence-linked/
+          persist-credentials: false
+      - name: Recover source bytes with pinned archive identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          study="$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w09-lls-source-recovery"
+          archive="$GITHUB_WORKSPACE/accepted/research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-evidence-linked/The-Finite-Proof-and-the-Open-Premise-v8.zip"
+          out="$RUNNER_TEMP/lls-source-recovery"
+          python3 "$study/recover.py" "$archive" "$out"
+          cp "$study/recover.py" "$out/"
+          (cd "$out" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-w09-lls-source-recovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/lls-source-recovery
+          retention-days: 90

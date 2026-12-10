@@ -127,7 +127,9 @@ class Cleanup:
                     self.system.wait(self.delay)
             if mounted:
                 # Diagnostic only: do not kill either known or unknown holders.
-                self.system.run(["fuser", "-vm", "--", str(self.mountpoint)])
+                # psmisc fuser treats `--` inconsistently here; the validated
+                # absolute mount path cannot be parsed as an option.
+                self.system.run(["fuser", "-vm", str(self.mountpoint)])
                 raise CleanupError("ordinary unmount failed; backing image preserved")
         if image_exists:
             loops = self.system.loops(self.image)

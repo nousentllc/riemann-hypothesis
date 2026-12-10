@@ -1,0 +1,32 @@
+--- a/.github/workflows/fm06-wave-b-full100.yml
++++ b/.github/workflows/fm06-wave-b-full100.yml
+@@ -29,6 +29,7 @@
+           sparse-checkout: |
+             research/uriel/experiments/fm06-dirichlet-grh/ci/w14d10-streamed-assembly/
+             research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-adapters/
++            research/uriel/experiments/fm06-dirichlet-grh/ci/runner-cleanup/
+             research/uriel/experiments/fm06-dirichlet-grh/ci/w09-global-envelope/
+             research/uriel/experiments/fm06-dirichlet-grh/ci/w09-analytic-bridge/
+           persist-credentials: false
+@@ -273,13 +274,15 @@
+             fi
+           done
+           (cd "$result" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+-      - name: Unmount temporary import filesystem
++      - name: Clean study mount and swap with backing-file guards
+         if: always()
+-        run: |
+-          if mountpoint -q "$RUNNER_TEMP/w14d10-imports"; then sudo umount "$RUNNER_TEMP/w14d10-imports"; fi
+-          if swapon --show=NAME --noheadings | grep -Fxq "$RUNNER_TEMP/wave-b.swap"; then sudo swapoff "$RUNNER_TEMP/wave-b.swap"; fi
+-          rm -f "$RUNNER_TEMP/w14d10-imports.btrfs"
+-          sudo rm -f "$RUNNER_TEMP/wave-b.swap"
++        timeout-minutes: 5
++        shell: bash
++        run: |
++          set -euo pipefail
++          sudo python3 "$GITHUB_WORKSPACE/assembly-control/research/uriel/experiments/fm06-dirichlet-grh/ci/runner-cleanup/cleanup_resources.py" \
++            --resource-root "$RUNNER_TEMP" \
++            --receipt "$RUNNER_TEMP/w14-odd-scale/result/cleanup.json"
+       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         if: always()
+         with:

@@ -1,0 +1,98 @@
+name: FM-06 W09 small-cone source-checker replay
+on:
+  push:
+    branches: [experiments/fm06-w07-formal-closure]
+    paths:
+      - '.github/workflows/fm06-w09-small-replay.yml'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/ci/w09-small-replay/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  replay:
+    if: github.repository == 'nousentllc/riemann-hypothesis'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      LEAN_ABORT_ON_PANIC: '1'
+      MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w09-small-replay/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 8f5dd5fa3c2b69c8ffb8a5b6f67db03128cde1f3
+          path: accepted
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/w09-global-envelope/
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 107a1194d4f48458a66340935fb889d03b13ab09
+          path: checkpoint
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: leanprover/con-ron
+          ref: 27711c4d1d27fbde2db91f499705f6bb8f504dde
+          path: con-ron-source
+          persist-credentials: false
+      - name: Build pinned independent checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          study="$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w09-small-replay"
+          bash "$study/build_con_ron.sh" "$GITHUB_WORKSPACE/con-ron-source" "$RUNNER_TEMP/checker-build"
+      - name: Prepare pinned proof environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/tail-replay-setup"
+          mkdir -p "$out"
+          python3 checkpoint/research/uriel/experiments/fm06-dirichlet-grh/bach-huelsbergen/verify.py --materialize w04-w06 --output "$RUNNER_TEMP/w04" 2>&1 | tee "$out/materialize.log"
+          (cd "$RUNNER_TEMP/w04" && sha256sum -c SHA256SUMS) 2>&1 | tee "$out/checkpoint-hashes.log"
+          cd "$RUNNER_TEMP"
+          curl --retry 4 -fsSL https://github.com/leanprover/elan/releases/download/v4.2.2/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
+          echo '40ec208731c4696ac80982ca29e7ad4c2c7c4fe410964d0131c581dd3240de79  elan.tar.gz' | sha256sum -c
+          tar -xzf elan.tar.gz elan-init
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore exact accepted tail proof objects
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/tail-replay-setup"
+          study="$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w09-small-replay"
+          cp "$study/"* "$out/"
+          cp "$GITHUB_WORKSPACE/accepted/research/uriel/experiments/fm06-dirichlet-grh/ci/w09-global-envelope/repair_prime_order.py" "$out/"
+          cd "$RUNNER_TEMP/w04/lean"
+          lean --version | tee "$out/lean-version.log"
+          lake update 2>&1 | tee "$out/lake-update.log"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 56a005855ea17e0b0958f73ec801ae140b0a1679
+          lake exe cache get 2>&1 | tee "$out/cache.log"
+          python3 "$out/repair_prime_order.py" "$RUNNER_TEMP/w04" "$out"
+          lake build FM06 2>&1 | tee "$out/fm06-build.log"
+          python3 "$out/restore_tail.py" "$PWD" "$out"
+      - name: Replay identical two-root proof bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          study="$GITHUB_WORKSPACE/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w09-small-replay"
+          cd "$RUNNER_TEMP/w04/lean"
+          bash "$study/replay_small_cone.sh" "$RUNNER_TEMP/tail-small-replay" "$RUNNER_TEMP/checker-build/bin/con-ron-source-built" "$study/inspect_export.py"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-w09-small-replay-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/checker-build
+            ${{ runner.temp }}/tail-replay-setup
+            ${{ runner.temp }}/tail-small-replay
+          retention-days: 90

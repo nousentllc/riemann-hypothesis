@@ -7,6 +7,7 @@ no signals to mount holders. Fixtures are at most 32 MiB filesystem + 16 MiB swa
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -49,7 +50,7 @@ class LinuxCleanupTests(unittest.TestCase):
             self.command(["umount", "--", str(self.mountpoint)])
         if str(self.swap) in system.swaps():
             self.command(["swapoff", "--", str(self.swap)])
-        if system.loops(self.image):
+        if self.image.exists() and system.loops(self.image):
             raise RuntimeError("test fixture loop remains attached; do not delete backing")
         self.tmp.cleanup()
 
@@ -87,6 +88,11 @@ class LinuxCleanupTests(unittest.TestCase):
         self.assertIsNone(holder.poll())
         self.assertIsNotNone(System(self.root, 5).mount(self.mountpoint))
         self.assertEqual((self.mountpoint / "receipt-test.txt").read_text(), "verified fixture content\n")
+        diagnostics = [entry for entry in result["commands"] if entry["argv"][0] == "fuser"]
+        self.assertEqual(len(diagnostics), 1)
+        self.assertEqual(diagnostics[0]["exit_code"], 0, diagnostics[0])
+        diagnostic_text = diagnostics[0]["stdout"] + diagnostics[0]["stderr"]
+        self.assertRegex(diagnostic_text, rf"(?<!\d){holder.pid}(?!\d)")
         holder.terminate()  # The harness owns this PID; the helper never signals it.
         holder.wait(timeout=5)
         p, result = self.helper()
