@@ -9,3 +9,7 @@ Candidate source: [symbols and shape](../../../ci/w14-quadratic-representation/R
 ## Next composition source (staged, not yet judged)
 
 [QuadraticIntegration.lean](../../../ci/w14-quadratic-integration/QuadraticIntegration.lean) imports the actual W14E necessary conductor theorem, uses the new signed representation and cost equality, and composes with the actual W14D.2 raw odd checker. It also proves cutoff transfer via the W06 cost equivalence, retaining the independent smaller quadratic cutoff. [Protocol](../../../ci/w14-quadratic-integration/PROTOCOL.md). This file has no execution receipt yet; do not infer acceptance.
+
+## Second run — symbols accepted; global/cost elaboration failures
+
+[Run 48435644356](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48435644356), repair source aba90622ef3f1dae5d8a0c55b418d003fefb87dc. Symbols job 148773614572 passed all 13 roots ([receipt](SYMBOLS-KERNEL-RECEIPT.json)); cumulative 400 K / 175 R. Global job 148773614214 failed because a binder q in a cast inferred ZMod rather than ℕ, and conductor equality lemma has implicit character. Cost job 148773614828 failed similarly, and complex unequal numerals required normalization. Repair annotations and tactics only. CRT all-residue evaluation printed standard axioms, but unaccepted global gate is not promoted. Cost dependency W06 built. No extra kernel claim from partial logs.

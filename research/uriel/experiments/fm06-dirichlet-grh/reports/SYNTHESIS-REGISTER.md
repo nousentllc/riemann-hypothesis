@@ -9,7 +9,7 @@ This register indexes new small technical checkpoints, not revised manuscript ed
 
 | W14E4-C1; W14E4-C2; W14E4-N1; W14E4-N2; W14E4-K1/K2/K3 | [CRT and sign semantics](technical/W14E4-CRT-Semantics-v0.1.0/README.md) · [claims](technical/W14E4-CRT-Semantics-v0.1.0/CLAIMS.json) | W09/W14 representation completeness | 34 scoped K declarations accepted; global recursive representation and finite certificate open |
 
-| W14E5-C1/C2; W14E5-N1 | [Global representation and cost](technical/W14E5-Global-Representation-v0.1.0/README.md) · [claims](technical/W14E5-Global-Representation-v0.1.0/CLAIMS.json) | W09 finite coverage, W14 | Formal gates pending; full finite evaluation and independent replay open |
+| W14E5-C1/C2; W14E5-N1; W14E5-K1 | [Global representation and cost](technical/W14E5-Global-Representation-v0.1.0/README.md) · [claims](technical/W14E5-Global-Representation-v0.1.0/CLAIMS.json) | W09 finite coverage, W14 | Symbol/shape 13 K accepted; global/cost repair pending; finite evaluation and independent replay open |
 
 ## State recovery
 

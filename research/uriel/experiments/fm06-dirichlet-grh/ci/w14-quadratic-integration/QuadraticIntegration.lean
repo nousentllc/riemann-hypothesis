@@ -10,7 +10,7 @@ open FM06.Obstruction FM06.Quadratic FM06.QuadraticRepresentation FM06.Quadratic
 theorem primitiveQuadraticRepresentation {f : ℕ} [NeZero f]
     (χ : DirichletCharacter ℂ f) (hp : χ.IsPrimitive) (ho : orderOf χ=2) :
     ∃ s : Bool, fundamentalBit s f=true ∧
-      ∀ q (hq : q.Prime), χ (q : ZMod f) =
+      ∀ (q : ℕ) (hq : q.Prime), χ (q : ZMod f) =
         (primeSymbol (signedInteger s f) q hq : ℂ) := by
   have ht : χ^2=1 := by rw [← ho]; exact pow_orderOf_eq_one χ
   obtain ⟨hf,he,h16,hodd⟩ := quadraticConductorNecessary χ ho hp

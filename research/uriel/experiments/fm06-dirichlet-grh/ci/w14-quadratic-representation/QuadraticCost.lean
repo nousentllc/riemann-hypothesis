@@ -9,7 +9,7 @@ theorem quadraticSuppressedValue {f : ℕ} (χ : DirichletCharacter ℂ f)
     (ht : χ^2=1) (p : ℕ) :
     (χ (p : ZMod f) ≠ 0 ∧ χ (p : ZMod f) ≠ 1) ↔ χ (p : ZMod f) = -1 := by
   have hq : χ.IsQuadratic := MulChar.isQuadratic_iff_sq_eq_one.mpr ht
-  rcases hq (p : ZMod f) with h | h | h <;> simp [h]
+  rcases hq (p : ZMod f) with h | h | h <;> norm_num [h]
 
 theorem suppressionListProduct (s : Bool) (f : ℕ) (ps : List ℕ) :
     suppression s f ps = (ps.map (fun p => if negativeBit s f p then p else 1)).prod := by
@@ -22,7 +22,7 @@ theorem suppressionListProduct (s : Bool) (f : ℕ) (ps : List ℕ) :
 theorem costEquality {f y : ℕ} (χ : DirichletCharacter ℂ f)
     (ht : χ^2=1) (s : Bool) (ps : List ℕ) (hn : ps.Nodup)
     (hps : ∀ p, p ∈ ps ↔ p.Prime ∧ p≤y)
-    (hr : ∀ q (hq : q.Prime), χ (q : ZMod f) =
+    (hr : ∀ (q : ℕ) (hq : q.Prime), χ (q : ZMod f) =
       (primeSymbol (signedInteger s f) q hq : ℂ)) :
     obstructionCost f y χ = f * suppression s f ps := by
   classical
@@ -49,7 +49,7 @@ theorem costEquality {f y : ℕ} (χ : DirichletCharacter ℂ f)
 theorem representedCostExcluded {f y W A B n : ℕ} (χ : DirichletCharacter ℂ f)
     (ht : χ^2=1) (hf : 0<f) (hn : 0<n) (hnA : A≤n) (hnB : n≤B)
     (s : Bool) (hfund : fundamentalBit s f=true)
-    (hr : ∀ q (hq : q.Prime), χ (q : ZMod f) =
+    (hr : ∀ (q : ℕ) (hq : q.Prime), χ (q : ZMod f) =
       (primeSymbol (signedInteger s f) q hq : ℂ))
     (ps ts : List ℕ) (hnd : (ps++ts).Nodup)
     (hps : ∀ p, p∈ps++ts ↔ p.Prime ∧ p≤y)

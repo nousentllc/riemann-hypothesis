@@ -35,11 +35,11 @@ theorem primitiveNonprincipal {n : ℕ} [NeZero n] (χ : DirichletCharacter ℂ 
     (hp : χ.IsPrimitive) (hn : n ≠ 1) : χ ≠ 1 := by
   intro he
   exact hn ((show χ.conductor=n from hp).symm.trans
-    ((DirichletCharacter.eq_one_iff_conductor_eq_one χ).mp he))
+    (DirichletCharacter.eq_one_iff_conductor_eq_one.mp he))
 
 theorem oddLocalRepresentation (p : ℕ) (hp : p.Prime) (hp2 : p ≠ 2)
     (χ : DirichletCharacter ℂ p) (hprim : χ.IsPrimitive) (ht : χ^2=1) :
-    ∀ q (hq : q.Prime), χ (q : ZMod p) = (primeSymbol (primeStar p) q hq : ℂ) := by
+    ∀ (q : ℕ) (hq : q.Prime), χ (q : ZMod p) = (primeSymbol (primeStar p) q hq : ℂ) := by
   haveI : NeZero p := ⟨hp.ne_zero⟩
   haveI : Fact p.Prime := ⟨hp⟩
   have he := oddPrimeQuadraticClassified p hp hp2 χ ht
@@ -53,7 +53,7 @@ principal character at level one, not an excluded nontrivial character. -/
 theorem oddRepresentation (k : ℕ) (hk : k%2=1) (hs : Squarefree k)
     (χ : DirichletCharacter ℂ k) (hp : χ.IsPrimitive) (ht : χ^2=1) :
     ∃ T : ℤ, T.natAbs=k ∧ (T : ZMod 4)=1 ∧
-      ∀ q (hq : q.Prime), χ (q : ZMod k) = (primeSymbol T q hq : ℂ) := by
+      ∀ (q : ℕ) (hq : q.Prime), χ (q : ZMod k) = (primeSymbol T q hq : ℂ) := by
   induction k using Nat.strong_induction_on with
   | h k ih =>
     by_cases h1 : k=1
@@ -92,13 +92,13 @@ theorem oddRepresentation (k : ℕ) (hk : k%2=1) (hs : Squarefree k)
           hrep q hq,primeSymbolMul,Int.cast_mul]
 
 theorem twoPartOne (χ : DirichletCharacter ℂ 1) :
-    ∀ q (hq : q.Prime), χ (q : ZMod 1) = (primeSymbol 1 q hq : ℂ) := by
+    ∀ (q : ℕ) (hq : q.Prime), χ (q : ZMod 1) = (primeSymbol 1 q hq : ℂ) := by
   intro q hq
   rw [show (q : ZMod 1)=1 from Subsingleton.elim _ _,map_one,primeSymbolOne q hq]
   norm_num
 
 theorem twoPartFour (χ : DirichletCharacter ℂ 4) (hp : χ.IsPrimitive) (ht : χ^2=1) :
-    ∀ q (hq : q.Prime), χ (q : ZMod 4) = (primeSymbol (-4) q hq : ℂ) := by
+    ∀ (q : ℕ) (hq : q.Prime), χ (q : ZMod 4) = (primeSymbol (-4) q hq : ℂ) := by
   intro q hq
   haveI : Fact q.Prime := ⟨hq⟩
   rw [modFourClassified χ ht (primitiveNonprincipal χ hp (by decide))]
@@ -113,7 +113,7 @@ theorem twoPartFour (χ : DirichletCharacter ℂ 4) (hp : χ.IsPrimitive) (ht : 
 
 theorem twoPartEight (χ : DirichletCharacter ℂ 8) (hp : χ.IsPrimitive) (ht : χ^2=1) :
     ∃ d : ℤ, (d=8 ∨ d= -8) ∧
-      ∀ q (hq : q.Prime), χ (q : ZMod 8) = (primeSymbol d q hq : ℂ) := by
+      ∀ (q : ℕ) (hq : q.Prime), χ (q : ZMod 8) = (primeSymbol d q hq : ℂ) := by
   rcases modEightClassified χ ht hp with he | he
   · refine ⟨8,Or.inl rfl,?_⟩
     intro q hq
@@ -144,7 +144,7 @@ theorem twoPartRepresentation (e : ℕ) (χ : DirichletCharacter ℂ e)
     (he : e=1 ∨ e=4 ∨ e=8) (hp : χ.IsPrimitive) (ht : χ^2=1) :
     ∃ d : ℤ, ((e=1 ∧ d=1) ∨ (e=4 ∧ d= -4) ∨
       (e=8 ∧ (d=8 ∨ d= -8))) ∧
-      ∀ q (hq : q.Prime), χ (q : ZMod e) = (primeSymbol d q hq : ℂ) := by
+      ∀ (q : ℕ) (hq : q.Prime), χ (q : ZMod e) = (primeSymbol d q hq : ℂ) := by
   rcases he with rfl | rfl | rfl
   · exact ⟨1,Or.inl ⟨rfl,rfl⟩,twoPartOne χ⟩
   · exact ⟨-4,Or.inr (Or.inl ⟨rfl,rfl⟩),twoPartFour χ hp ht⟩
@@ -156,7 +156,7 @@ theorem globalRepresentationFromShape {e k : ℕ}
     (hf : 3 ≤ e*k) (χ : DirichletCharacter ℂ (e*k))
     (hp : χ.IsPrimitive) (ht : χ^2=1) :
     ∃ s : Bool, fundamentalBit s (e*k)=true ∧
-      ∀ q (hq : q.Prime), χ (q : ZMod (e*k)) =
+      ∀ (q : ℕ) (hq : q.Prime), χ (q : ZMod (e*k)) =
         (primeSymbol (signedInteger s (e*k)) q hq : ℂ) := by
   have hc2 : Nat.Coprime 2 k := Nat.prime_two.coprime_iff_not_dvd.mpr (by omega)
   have hc : e.Coprime k := by
@@ -182,7 +182,7 @@ theorem globalRepresentation {f : ℕ} (χ : DirichletCharacter ℂ f)
     (heven : 2 ∣ f → 4 ∣ f) (h16 : ¬16 ∣ f)
     (hodd : ∀ p, p.Prime → p ≠ 2 → ¬p^2 ∣ f) :
     ∃ s : Bool, fundamentalBit s f=true ∧
-      ∀ q (hq : q.Prime), χ (q : ZMod f) =
+      ∀ (q : ℕ) (hq : q.Prime), χ (q : ZMod f) =
         (primeSymbol (signedInteger s f) q hq : ℂ) := by
   obtain ⟨e,k,he,hk,hs,rfl⟩ := conductorShape hf heven h16 hodd
   exact globalRepresentationFromShape he hk hs hf χ hp ht

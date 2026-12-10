@@ -3,3 +3,5 @@
 [Report](REPORT.md) · [claims](CLAIMS.json) · [formal gate status](FORMALIZATION.md) · [protocol](PROTOCOL.md). Candidate; no new K/R prior to acceptance.
 
 [Executed numerical verdict](verdict.json) · [reproducible source](experiment.js). Through 2048; all seven cutoffs, no mismatches.
+
+[Symbol and conductor-shape kernel receipt](SYMBOLS-KERNEL-RECEIPT.json): 13 new K declarations, cumulative 400/175 K/R. Global and cost jobs require binder and tactic repair; no full representation yet.
