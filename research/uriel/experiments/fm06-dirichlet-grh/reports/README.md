@@ -32,6 +32,8 @@ The 94-page series is prepared locally; the PDF/TeX/ZIP transfer is pending. Exi
 
 ## Technical reports
 
+[W14D.4 / W14E.6 — Conductor budgets and cost-first signed wheel](technical/W14E6-D4-Conductor-Budget-v0.1.0/README.md). All eight bounded numerical bands pass on the new route; new compact sufficient odd conductor budget; formal checker and complete kernel evaluation open.
+
 [FM-06 completion assessment and roadmap](FM06-COMPLETION-ROADMAP-2026-12-09.md).
 
 [W14E.5 — Global representation and obstruction-cost composition](technical/W14E5-Global-Representation-v0.1.0/README.md). Exact bounded representation/cost audit; symbol/shape 13 K and actual W06 cost 4 K roots accepted; global and mixed-cutoff integration also accepted; full finite evaluation remains open.

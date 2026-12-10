@@ -1,0 +1,326 @@
+{
+  "status": "PASS",
+  "scope": "Exact bounded arithmetic, full signed quadratic and primitive odd-conductor budget search. Not a Lean finite certificate.",
+  "quadraticBands": [
+    {
+      "A": 3,
+      "B": 3,
+      "y": 2,
+      "W": 8,
+      "directVisits": 2,
+      "wheelVisits": 0,
+      "directCostEligible": 0,
+      "wheelCostEligible": 0,
+      "shapeChecks": 0,
+      "survivors": []
+    },
+    {
+      "A": 4,
+      "B": 5,
+      "y": 3,
+      "W": 24,
+      "directVisits": 6,
+      "wheelVisits": 1,
+      "directCostEligible": 1,
+      "wheelCostEligible": 1,
+      "shapeChecks": 1,
+      "survivors": []
+    },
+    {
+      "A": 6,
+      "B": 11,
+      "y": 5,
+      "W": 120,
+      "directVisits": 18,
+      "wheelVisits": 7,
+      "directCostEligible": 7,
+      "wheelCostEligible": 7,
+      "shapeChecks": 7,
+      "survivors": []
+    },
+    {
+      "A": 12,
+      "B": 19,
+      "y": 7,
+      "W": 840,
+      "directVisits": 34,
+      "wheelVisits": 7,
+      "directCostEligible": 6,
+      "wheelCostEligible": 6,
+      "shapeChecks": 6,
+      "survivors": []
+    },
+    {
+      "A": 20,
+      "B": 69,
+      "y": 13,
+      "W": 120120,
+      "directVisits": 134,
+      "wheelVisits": 10,
+      "directCostEligible": 10,
+      "wheelCostEligible": 10,
+      "shapeChecks": 10,
+      "survivors": []
+    },
+    {
+      "A": 70,
+      "B": 713,
+      "y": 29,
+      "W": 120120,
+      "directVisits": 1422,
+      "wheelVisits": 130,
+      "directCostEligible": 28,
+      "wheelCostEligible": 28,
+      "shapeChecks": 28,
+      "survivors": []
+    },
+    {
+      "A": 714,
+      "B": 22901,
+      "y": 71,
+      "W": 120120,
+      "directVisits": 45798,
+      "wheelVisits": 4510,
+      "directCostEligible": 150,
+      "wheelCostEligible": 150,
+      "shapeChecks": 150,
+      "survivors": []
+    },
+    {
+      "A": 22902,
+      "B": 10000000,
+      "y": 97,
+      "W": 120120,
+      "directVisits": 19999996,
+      "wheelVisits": 1972035,
+      "directCostEligible": 3161,
+      "wheelCostEligible": 3161,
+      "shapeChecks": 3161,
+      "survivors": []
+    }
+  ],
+  "control89": {
+    "A": 22902,
+    "B": 10000000,
+    "y": 89,
+    "W": 120120,
+    "directVisits": 19999996,
+    "wheelVisits": 1972035,
+    "directCostEligible": 3163,
+    "wheelCostEligible": 3163,
+    "shapeChecks": 3163,
+    "survivors": [
+      [
+        -5053620,
+        5053620
+      ]
+    ]
+  },
+  "oddBands": [
+    {
+      "A": 3,
+      "B": 3,
+      "y": 2,
+      "conductorPairs": 0,
+      "distinctConductors": 0,
+      "passed": 0,
+      "failed": 0,
+      "rankHistogram": {},
+      "basesHistogram": {},
+      "rowEvaluations": 0,
+      "basisChecks": 0,
+      "labelChecks": 0,
+      "failures": [],
+      "minFinalRatio": null
+    },
+    {
+      "A": 4,
+      "B": 5,
+      "y": 3,
+      "conductorPairs": 0,
+      "distinctConductors": 0,
+      "passed": 0,
+      "failed": 0,
+      "rankHistogram": {},
+      "basesHistogram": {},
+      "rowEvaluations": 0,
+      "basisChecks": 0,
+      "labelChecks": 0,
+      "failures": [],
+      "minFinalRatio": null
+    },
+    {
+      "A": 6,
+      "B": 11,
+      "y": 5,
+      "conductorPairs": 3,
+      "distinctConductors": 3,
+      "passed": 3,
+      "failed": 0,
+      "rankHistogram": {
+        "1": 3
+      },
+      "basesHistogram": {
+        "1": 3
+      },
+      "rowEvaluations": 3,
+      "basisChecks": 3,
+      "labelChecks": 3,
+      "failures": [],
+      "minFinalRatio": 3.1818181818181817
+    },
+    {
+      "A": 12,
+      "B": 19,
+      "y": 7,
+      "conductorPairs": 5,
+      "distinctConductors": 5,
+      "passed": 5,
+      "failed": 0,
+      "rankHistogram": {
+        "1": 5
+      },
+      "basesHistogram": {
+        "1": 5
+      },
+      "rowEvaluations": 6,
+      "basisChecks": 5,
+      "labelChecks": 5,
+      "failures": [],
+      "minFinalRatio": 1.8421052631578947
+    },
+    {
+      "A": 20,
+      "B": 69,
+      "y": 13,
+      "conductorPairs": 23,
+      "distinctConductors": 19,
+      "passed": 23,
+      "failed": 0,
+      "rankHistogram": {
+        "1": 22,
+        "2": 1
+      },
+      "basesHistogram": {
+        "1": 23
+      },
+      "rowEvaluations": 27,
+      "basisChecks": 23,
+      "labelChecks": 24,
+      "failures": [],
+      "minFinalRatio": 1.1159420289855073
+    },
+    {
+      "A": 70,
+      "B": 713,
+      "y": 29,
+      "conductorPairs": 235,
+      "distinctConductors": 160,
+      "passed": 235,
+      "failed": 0,
+      "rankHistogram": {
+        "1": 205,
+        "2": 30
+      },
+      "basesHistogram": {
+        "1": 226,
+        "2": 9
+      },
+      "rowEvaluations": 326,
+      "basisChecks": 244,
+      "labelChecks": 274,
+      "failures": [],
+      "minFinalRatio": 1.0168302945301544
+    },
+    {
+      "A": 714,
+      "B": 22901,
+      "y": 71,
+      "conductorPairs": 6806,
+      "distinctConductors": 3888,
+      "passed": 6806,
+      "failed": 0,
+      "rankHistogram": {
+        "1": 5473,
+        "2": 1191,
+        "3": 141,
+        "4": 1
+      },
+      "basesHistogram": {
+        "1": 6698,
+        "2": 108
+      },
+      "rowEvaluations": 9993,
+      "basisChecks": 6914,
+      "labelChecks": 8403,
+      "failures": [],
+      "minFinalRatio": 1.0261997292694642
+    },
+    {
+      "A": 22902,
+      "B": 10000000,
+      "y": 167,
+      "conductorPairs": 2408932,
+      "distinctConductors": 1256787,
+      "passed": 2408932,
+      "failed": 0,
+      "rankHistogram": {
+        "1": 1791935,
+        "2": 477573,
+        "3": 125591,
+        "4": 13476,
+        "5": 357
+      },
+      "basesHistogram": {
+        "1": 2391463,
+        "2": 17343,
+        "3": 126
+      },
+      "rowEvaluations": 3761953,
+      "basisChecks": 2426527,
+      "labelChecks": 3201474,
+      "failures": [],
+      "minFinalRatio": 1.0000579
+    }
+  ],
+  "controls": {
+    "checked": 840,
+    "soundPositive": 728,
+    "inconclusive": 112,
+    "knownDeficit": true,
+    "mutations": [
+      {
+        "id": "reused prime",
+        "rejected": true
+      },
+      {
+        "id": "nonunit row label",
+        "rejected": true
+      },
+      {
+        "id": "omitted entire basis no longer meets budget",
+        "rejected": true
+      }
+    ]
+  },
+  "sample": {
+    "f": 91,
+    "l": 3,
+    "bases": [
+      [
+        167,
+        163
+      ],
+      [
+        157,
+        149
+      ],
+      [
+        151,
+        139
+      ]
+    ],
+    "lower": 307206263
+  },
+  "cachedTameRoots": 86530
+}

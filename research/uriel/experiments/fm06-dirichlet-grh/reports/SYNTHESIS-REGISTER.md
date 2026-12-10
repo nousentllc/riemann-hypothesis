@@ -11,6 +11,8 @@ This register indexes new small technical checkpoints, not revised manuscript ed
 
 | W14E5-C1/C2; W14E5-N1; W14E5-K1/K2/K3/K4 | [Global representation and cost](technical/W14E5-Global-Representation-v0.1.0/README.md) · [claims](technical/W14E5-Global-Representation-v0.1.0/CLAIMS.json) | W09 finite coverage, W14 | All 31 wave roots accepted; finite evaluation and independent replay open |
 
+| W14D4-C1/N1; W14E6-N1 | [Conductor budgets and cost-first wheel](technical/W14E6-D4-Conductor-Budget-v0.1.0/README.md) | W14 scaling, W09 finite coverage | Exact N, full kernel integration open |
+
 ## State recovery
 
 W14E.5 arithmetic: 1248 primitive nonprincipal signatures, 8736 cost equalities, 14322 direct/induced incidence comparisons. [Exact verdict](technical/W14E5-Global-Representation-v0.1.0/verdict.json). Formal gates separately judged.

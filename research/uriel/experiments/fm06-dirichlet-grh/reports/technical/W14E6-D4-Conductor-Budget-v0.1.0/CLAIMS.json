@@ -1,0 +1,117 @@
+{
+  "schema": "fm06-technical-claims-v1",
+  "version": "0.1.0",
+  "baseCommit": "547e6441149916eb0b6d8cc07d62d473a620590b",
+  "claims": [
+    {
+      "id": "W14D4-C1",
+      "level": "C",
+      "claim": "Disjoint full-rank eligible prime row sets force suppression-cost lower bound f times product of their minimum primes.",
+      "source": "REPORT.md#1-mathematical-reduction",
+      "limits": "Classical proof, selected-label formal checker integration open."
+    },
+    {
+      "id": "W14D4-N1",
+      "level": "N",
+      "claim": "Exhaustive admissible primitive conductor/order search passes sufficient budget exclusion for eight bands.",
+      "source": "verdict.json",
+      "values": {
+        "lastBand": {
+          "A": 22902,
+          "B": 10000000,
+          "y": 167,
+          "conductorPairs": 2408932,
+          "distinctConductors": 1256787,
+          "passed": 2408932,
+          "failed": 0,
+          "rankHistogram": {
+            "1": 1791935,
+            "2": 477573,
+            "3": 125591,
+            "4": 13476,
+            "5": 357
+          },
+          "basesHistogram": {
+            "1": 2391463,
+            "2": 17343,
+            "3": 126
+          },
+          "rowEvaluations": 3761953,
+          "basisChecks": 2426527,
+          "labelChecks": 3201474,
+          "failures": [],
+          "minFinalRatio": 1.0000579
+        },
+        "smallControls": {
+          "checked": 840,
+          "soundPositive": 728,
+          "inconclusive": 112,
+          "knownDeficit": true,
+          "mutations": [
+            {
+              "id": "reused prime",
+              "rejected": true
+            },
+            {
+              "id": "nonunit row label",
+              "rejected": true
+            },
+            {
+              "id": "omitted entire basis no longer meets budget",
+              "rejected": true
+            }
+          ]
+        }
+      },
+      "limits": "Exact bounded computation; no Lean full-domain acceptance."
+    },
+    {
+      "id": "W14E6-N1",
+      "level": "N",
+      "claim": "Cost-first direct and wheel quadratic census agree in eight bands; final 3161 shape checks, no survivors at 97; known survivor at 89.",
+      "source": "verdict.json",
+      "values": {
+        "lastBand": {
+          "A": 22902,
+          "B": 10000000,
+          "y": 97,
+          "W": 120120,
+          "directVisits": 19999996,
+          "wheelVisits": 1972035,
+          "directCostEligible": 3161,
+          "wheelCostEligible": 3161,
+          "shapeChecks": 3161,
+          "survivors": []
+        },
+        "control89": {
+          "A": 22902,
+          "B": 10000000,
+          "y": 89,
+          "W": 120120,
+          "directVisits": 19999996,
+          "wheelVisits": 1972035,
+          "directCostEligible": 3163,
+          "wheelCostEligible": 3163,
+          "shapeChecks": 3163,
+          "survivors": [
+            [
+              -5053620,
+              5053620
+            ]
+          ]
+        }
+      },
+      "limits": "No kernel evaluation; shared factorization."
+    },
+    {
+      "id": "W14D4-E6-O1",
+      "level": "O",
+      "claim": "Verified optimized and selected-label checkers, complete sharded kernel execution and replay.",
+      "source": "REPORT.md#5-completion-gates"
+    }
+  ],
+  "targets": [
+    "W14",
+    "W09"
+  ]
+}
