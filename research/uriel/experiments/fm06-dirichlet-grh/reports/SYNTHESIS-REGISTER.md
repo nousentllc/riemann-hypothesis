@@ -11,7 +11,7 @@ This register indexes new small technical checkpoints, not revised manuscript ed
 
 | W14E5-C1/C2; W14E5-N1; W14E5-K1/K2/K3/K4 | [Global representation and cost](technical/W14E5-Global-Representation-v0.1.0/README.md) · [claims](technical/W14E5-Global-Representation-v0.1.0/CLAIMS.json) | W09 finite coverage, W14 | All 31 wave roots accepted; finite evaluation and independent replay open |
 
-| W14D4-C1/N1/K1; W14E6-N1 | [Conductor budgets and cost-first wheel](technical/W14E6-D4-Conductor-Budget-v0.1.0/README.md) | W14 scaling, W09 finite coverage | Exact N; seven budget soundness K roots; full finite kernel coverage open |
+| W14D4-C1/N1/K1; W14E6-N1/K1; W14D4-E6-N2 | [Conductor budgets and cost-first wheel](technical/W14E6-D4-Conductor-Budget-v0.1.0/README.md) | W14 scaling, W09 finite coverage | Exact N with separate C++ corroboration; 7 budget + 20 quadratic K roots; full finite kernel coverage open |
 
 ## State recovery
 
@@ -25,6 +25,8 @@ W14E.5 arithmetic: 1248 primitive nonprincipal signatures, 8736 cost equalities,
 4. W14E.4 source commit `0a646429cd6c4dec841e90d95bc33729653cf5ef`, accepted three-layer run `48432045221`: [receipt](technical/W14E4-CRT-Semantics-v0.1.0/KERNEL-RECEIPT.json). 34 new audited declarations (13 CRT + 9 reference semantics + 12 prime-star transport), cumulative 387/175 K/R. The exact arithmetic experiment is preserved at bd7d378a3a627abb095c2df7f39b4e53c023885f. Next global representation proof must consume these interfaces, not redo the local results.
 
 5. W14E.5 numerical source `614b34e1413872293336bdc40b4eedac493b0619`; symbol/shape source `aba90622ef3f1dae5d8a0c55b418d003fefb87dc`, run 48435644356 symbols PASS (13 new K; 400/175 cumulative). Global/cost repair source `79c20c30da44184c89145fceb9593177d4352f81`, run 48436184877; inspect actual gate verdicts. [Formalization](technical/W14E5-Global-Representation-v0.1.0/FORMALIZATION.md). Cost gate in run 48436184877 passed four roots; cumulative 404/175. Final global repair and dedicated composition gate submitted at b01a14e9956648e3407cc80c9a977dc313be6e18 (runs 48436877646 and 48436877854). Final terminal PASS on both runs, 14 further distinct roots accepted, cumulative 418/175. [Final receipt](technical/W14E5-Global-Representation-v0.1.0/FINAL-KERNEL-RECEIPT.json).
+
+6. W14D.4/E.6 numerical source 967af6d38ef4c994963030633c2ff814406f86a2. Odd gate 48453369324 accepts seven roots; repaired quadratic gate 48454061207 accepts twenty. Current 445/175. [Report](technical/W14E6-D4-Conductor-Budget-v0.1.0/README.md). Full finite acceptance remains open.
 
 [Completion roadmap](FM06-COMPLETION-ROADMAP-2026-12-09.md): prioritized closure gates and manuscript finish criteria.
 

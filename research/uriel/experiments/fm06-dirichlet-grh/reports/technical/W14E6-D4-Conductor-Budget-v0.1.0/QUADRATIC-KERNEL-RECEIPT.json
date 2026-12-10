@@ -1,0 +1,89 @@
+{
+  "schema": "fm06-lean-gate-receipt-v1",
+  "level": "K",
+  "source_commit": "bebf3c9ddabba6df4bbac546bf9647141f3e3d67",
+  "workflow_run": 48454061207,
+  "job_id": 148837345404,
+  "artifact_id": 16357338484,
+  "artifact_zip_sha256": "1f19ebf22fe4dde9fddc6b66c5cd16fd52930266c824ad856d4b8521bedbd7b8",
+  "toolchain": "Lean 4.35.0",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "independent_replay": false,
+  "status": "PASS",
+  "layer": "quadratic",
+  "roots": {
+    "FM06.QuadraticFast.squareTrial": [
+      "propext"
+    ],
+    "FM06.QuadraticFast.squareTrialSpec": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticFast.fastSquarefree": [
+      "propext"
+    ],
+    "FM06.QuadraticFast.fastSquarefreeEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticFast.fastFundamental": [
+      "propext"
+    ],
+    "FM06.QuadraticFast.fastFundamentalEq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticFast.SignTable": [],
+    "FM06.QuadraticFast.tableBit": [
+      "propext"
+    ],
+    "FM06.QuadraticFast.tableCheck": [
+      "propext"
+    ],
+    "FM06.QuadraticFast.tablePositive": [
+      "propext"
+    ],
+    "FM06.QuadraticFast.tableBitEq": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticFast.tableSupp": [
+      "propext"
+    ],
+    "FM06.QuadraticFast.tableSuppEq": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticFast.mappedPositive": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticFast.withinBand": [
+      "propext"
+    ],
+    "FM06.QuadraticFast.withinBandSpec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticFast.residuePass": [
+      "propext"
+    ],
+    "FM06.QuadraticFast.shardPass": [
+      "propext"
+    ],
+    "FM06.QuadraticFast.shardSound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.QuadraticFast.coveredShardsEmpty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "source_sha256": "3eb7b862415301fb18eb35dee7ae44b31a33d9826417890eae3b9c8c66e27961",
+  "scope": "Scoped selected-label/budget soundness or optimized quadratic/shard arithmetic; no full finite evaluation or independent replay."
+}
