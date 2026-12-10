@@ -1,0 +1,1671 @@
+{
+  "schema": "fm06-lean-gate-receipt-v1",
+  "status": "PASS",
+  "level": "K",
+  "source_commit": "ae5cb5a4420e9d5987e3eb5fcb61f12bc37312ea",
+  "scope": "Actual kernel-checked odd-conductor exclusion in this exact group only; no full-domain theorem without assembly.",
+  "run": 48470138979,
+  "job_id": 148891993092,
+  "artifact_id": 16366050940,
+  "artifact_zip_sha256": "d32691d7429cd98bff6ffd80ece948a7ced4cd3ae1d530f68212e90b377ace07",
+  "plan": {
+    "B": 100000,
+    "y": 167,
+    "k": 15,
+    "groups": 20,
+    "width": 64,
+    "lo": 75001,
+    "hi": 80000,
+    "conductors": 5000,
+    "pairs": 1368,
+    "distinctAdmissible": 751,
+    "bases": 1368,
+    "labels": 1733,
+    "rankHistogram": {
+      "1": 1054,
+      "2": 264,
+      "3": 49,
+      "4": 1
+    },
+    "basisHistogram": {
+      "1": 1368
+    },
+    "minLower": 10024999,
+    "tableEntries": 857,
+    "tag": "B100000Y167G15",
+    "namespace": "FM06.OddScale.B100000Y167G15",
+    "dataModule": "OddScaleDataB100000Y167G15",
+    "proofModule": "OddScaleProofB100000Y167G15",
+    "shards": [
+      {
+        "lo": 75001,
+        "hi": 75064,
+        "data": "data75001",
+        "theorem": "check75001_75064"
+      },
+      {
+        "lo": 75065,
+        "hi": 75128,
+        "data": "data75065",
+        "theorem": "check75065_75128"
+      },
+      {
+        "lo": 75129,
+        "hi": 75192,
+        "data": "data75129",
+        "theorem": "check75129_75192"
+      },
+      {
+        "lo": 75193,
+        "hi": 75256,
+        "data": "data75193",
+        "theorem": "check75193_75256"
+      },
+      {
+        "lo": 75257,
+        "hi": 75320,
+        "data": "data75257",
+        "theorem": "check75257_75320"
+      },
+      {
+        "lo": 75321,
+        "hi": 75384,
+        "data": "data75321",
+        "theorem": "check75321_75384"
+      },
+      {
+        "lo": 75385,
+        "hi": 75448,
+        "data": "data75385",
+        "theorem": "check75385_75448"
+      },
+      {
+        "lo": 75449,
+        "hi": 75512,
+        "data": "data75449",
+        "theorem": "check75449_75512"
+      },
+      {
+        "lo": 75513,
+        "hi": 75576,
+        "data": "data75513",
+        "theorem": "check75513_75576"
+      },
+      {
+        "lo": 75577,
+        "hi": 75640,
+        "data": "data75577",
+        "theorem": "check75577_75640"
+      },
+      {
+        "lo": 75641,
+        "hi": 75704,
+        "data": "data75641",
+        "theorem": "check75641_75704"
+      },
+      {
+        "lo": 75705,
+        "hi": 75768,
+        "data": "data75705",
+        "theorem": "check75705_75768"
+      },
+      {
+        "lo": 75769,
+        "hi": 75832,
+        "data": "data75769",
+        "theorem": "check75769_75832"
+      },
+      {
+        "lo": 75833,
+        "hi": 75896,
+        "data": "data75833",
+        "theorem": "check75833_75896"
+      },
+      {
+        "lo": 75897,
+        "hi": 75960,
+        "data": "data75897",
+        "theorem": "check75897_75960"
+      },
+      {
+        "lo": 75961,
+        "hi": 76024,
+        "data": "data75961",
+        "theorem": "check75961_76024"
+      },
+      {
+        "lo": 76025,
+        "hi": 76088,
+        "data": "data76025",
+        "theorem": "check76025_76088"
+      },
+      {
+        "lo": 76089,
+        "hi": 76152,
+        "data": "data76089",
+        "theorem": "check76089_76152"
+      },
+      {
+        "lo": 76153,
+        "hi": 76216,
+        "data": "data76153",
+        "theorem": "check76153_76216"
+      },
+      {
+        "lo": 76217,
+        "hi": 76280,
+        "data": "data76217",
+        "theorem": "check76217_76280"
+      },
+      {
+        "lo": 76281,
+        "hi": 76344,
+        "data": "data76281",
+        "theorem": "check76281_76344"
+      },
+      {
+        "lo": 76345,
+        "hi": 76408,
+        "data": "data76345",
+        "theorem": "check76345_76408"
+      },
+      {
+        "lo": 76409,
+        "hi": 76472,
+        "data": "data76409",
+        "theorem": "check76409_76472"
+      },
+      {
+        "lo": 76473,
+        "hi": 76536,
+        "data": "data76473",
+        "theorem": "check76473_76536"
+      },
+      {
+        "lo": 76537,
+        "hi": 76600,
+        "data": "data76537",
+        "theorem": "check76537_76600"
+      },
+      {
+        "lo": 76601,
+        "hi": 76664,
+        "data": "data76601",
+        "theorem": "check76601_76664"
+      },
+      {
+        "lo": 76665,
+        "hi": 76728,
+        "data": "data76665",
+        "theorem": "check76665_76728"
+      },
+      {
+        "lo": 76729,
+        "hi": 76792,
+        "data": "data76729",
+        "theorem": "check76729_76792"
+      },
+      {
+        "lo": 76793,
+        "hi": 76856,
+        "data": "data76793",
+        "theorem": "check76793_76856"
+      },
+      {
+        "lo": 76857,
+        "hi": 76920,
+        "data": "data76857",
+        "theorem": "check76857_76920"
+      },
+      {
+        "lo": 76921,
+        "hi": 76984,
+        "data": "data76921",
+        "theorem": "check76921_76984"
+      },
+      {
+        "lo": 76985,
+        "hi": 77048,
+        "data": "data76985",
+        "theorem": "check76985_77048"
+      },
+      {
+        "lo": 77049,
+        "hi": 77112,
+        "data": "data77049",
+        "theorem": "check77049_77112"
+      },
+      {
+        "lo": 77113,
+        "hi": 77176,
+        "data": "data77113",
+        "theorem": "check77113_77176"
+      },
+      {
+        "lo": 77177,
+        "hi": 77240,
+        "data": "data77177",
+        "theorem": "check77177_77240"
+      },
+      {
+        "lo": 77241,
+        "hi": 77304,
+        "data": "data77241",
+        "theorem": "check77241_77304"
+      },
+      {
+        "lo": 77305,
+        "hi": 77368,
+        "data": "data77305",
+        "theorem": "check77305_77368"
+      },
+      {
+        "lo": 77369,
+        "hi": 77432,
+        "data": "data77369",
+        "theorem": "check77369_77432"
+      },
+      {
+        "lo": 77433,
+        "hi": 77496,
+        "data": "data77433",
+        "theorem": "check77433_77496"
+      },
+      {
+        "lo": 77497,
+        "hi": 77560,
+        "data": "data77497",
+        "theorem": "check77497_77560"
+      },
+      {
+        "lo": 77561,
+        "hi": 77624,
+        "data": "data77561",
+        "theorem": "check77561_77624"
+      },
+      {
+        "lo": 77625,
+        "hi": 77688,
+        "data": "data77625",
+        "theorem": "check77625_77688"
+      },
+      {
+        "lo": 77689,
+        "hi": 77752,
+        "data": "data77689",
+        "theorem": "check77689_77752"
+      },
+      {
+        "lo": 77753,
+        "hi": 77816,
+        "data": "data77753",
+        "theorem": "check77753_77816"
+      },
+      {
+        "lo": 77817,
+        "hi": 77880,
+        "data": "data77817",
+        "theorem": "check77817_77880"
+      },
+      {
+        "lo": 77881,
+        "hi": 77944,
+        "data": "data77881",
+        "theorem": "check77881_77944"
+      },
+      {
+        "lo": 77945,
+        "hi": 78008,
+        "data": "data77945",
+        "theorem": "check77945_78008"
+      },
+      {
+        "lo": 78009,
+        "hi": 78072,
+        "data": "data78009",
+        "theorem": "check78009_78072"
+      },
+      {
+        "lo": 78073,
+        "hi": 78136,
+        "data": "data78073",
+        "theorem": "check78073_78136"
+      },
+      {
+        "lo": 78137,
+        "hi": 78200,
+        "data": "data78137",
+        "theorem": "check78137_78200"
+      },
+      {
+        "lo": 78201,
+        "hi": 78264,
+        "data": "data78201",
+        "theorem": "check78201_78264"
+      },
+      {
+        "lo": 78265,
+        "hi": 78328,
+        "data": "data78265",
+        "theorem": "check78265_78328"
+      },
+      {
+        "lo": 78329,
+        "hi": 78392,
+        "data": "data78329",
+        "theorem": "check78329_78392"
+      },
+      {
+        "lo": 78393,
+        "hi": 78456,
+        "data": "data78393",
+        "theorem": "check78393_78456"
+      },
+      {
+        "lo": 78457,
+        "hi": 78520,
+        "data": "data78457",
+        "theorem": "check78457_78520"
+      },
+      {
+        "lo": 78521,
+        "hi": 78584,
+        "data": "data78521",
+        "theorem": "check78521_78584"
+      },
+      {
+        "lo": 78585,
+        "hi": 78648,
+        "data": "data78585",
+        "theorem": "check78585_78648"
+      },
+      {
+        "lo": 78649,
+        "hi": 78712,
+        "data": "data78649",
+        "theorem": "check78649_78712"
+      },
+      {
+        "lo": 78713,
+        "hi": 78776,
+        "data": "data78713",
+        "theorem": "check78713_78776"
+      },
+      {
+        "lo": 78777,
+        "hi": 78840,
+        "data": "data78777",
+        "theorem": "check78777_78840"
+      },
+      {
+        "lo": 78841,
+        "hi": 78904,
+        "data": "data78841",
+        "theorem": "check78841_78904"
+      },
+      {
+        "lo": 78905,
+        "hi": 78968,
+        "data": "data78905",
+        "theorem": "check78905_78968"
+      },
+      {
+        "lo": 78969,
+        "hi": 79032,
+        "data": "data78969",
+        "theorem": "check78969_79032"
+      },
+      {
+        "lo": 79033,
+        "hi": 79096,
+        "data": "data79033",
+        "theorem": "check79033_79096"
+      },
+      {
+        "lo": 79097,
+        "hi": 79160,
+        "data": "data79097",
+        "theorem": "check79097_79160"
+      },
+      {
+        "lo": 79161,
+        "hi": 79224,
+        "data": "data79161",
+        "theorem": "check79161_79224"
+      },
+      {
+        "lo": 79225,
+        "hi": 79288,
+        "data": "data79225",
+        "theorem": "check79225_79288"
+      },
+      {
+        "lo": 79289,
+        "hi": 79352,
+        "data": "data79289",
+        "theorem": "check79289_79352"
+      },
+      {
+        "lo": 79353,
+        "hi": 79416,
+        "data": "data79353",
+        "theorem": "check79353_79416"
+      },
+      {
+        "lo": 79417,
+        "hi": 79480,
+        "data": "data79417",
+        "theorem": "check79417_79480"
+      },
+      {
+        "lo": 79481,
+        "hi": 79544,
+        "data": "data79481",
+        "theorem": "check79481_79544"
+      },
+      {
+        "lo": 79545,
+        "hi": 79608,
+        "data": "data79545",
+        "theorem": "check79545_79608"
+      },
+      {
+        "lo": 79609,
+        "hi": 79672,
+        "data": "data79609",
+        "theorem": "check79609_79672"
+      },
+      {
+        "lo": 79673,
+        "hi": 79736,
+        "data": "data79673",
+        "theorem": "check79673_79736"
+      },
+      {
+        "lo": 79737,
+        "hi": 79800,
+        "data": "data79737",
+        "theorem": "check79737_79800"
+      },
+      {
+        "lo": 79801,
+        "hi": 79864,
+        "data": "data79801",
+        "theorem": "check79801_79864"
+      },
+      {
+        "lo": 79865,
+        "hi": 79928,
+        "data": "data79865",
+        "theorem": "check79865_79928"
+      },
+      {
+        "lo": 79929,
+        "hi": 79992,
+        "data": "data79929",
+        "theorem": "check79929_79992"
+      },
+      {
+        "lo": 79993,
+        "hi": 80000,
+        "data": "data79993",
+        "theorem": "check79993_80000"
+      }
+    ],
+    "roots": [
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data75001",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check75001_75064",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data75065",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check75065_75128",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data75129",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check75129_75192",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data75193",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check75193_75256",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data75257",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check75257_75320",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data75321",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check75321_75384",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data75385",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check75385_75448",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data75449",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check75449_75512",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data75513",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check75513_75576",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data75577",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check75577_75640",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data75641",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check75641_75704",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data75705",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check75705_75768",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data75769",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check75769_75832",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data75833",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check75833_75896",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data75897",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check75897_75960",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data75961",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check75961_76024",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data76025",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check76025_76088",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data76089",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check76089_76152",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data76153",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check76153_76216",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data76217",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check76217_76280",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data76281",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check76281_76344",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data76345",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check76345_76408",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data76409",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check76409_76472",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data76473",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check76473_76536",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data76537",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check76537_76600",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data76601",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check76601_76664",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data76665",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check76665_76728",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data76729",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check76729_76792",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data76793",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check76793_76856",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data76857",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check76857_76920",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data76921",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check76921_76984",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data76985",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check76985_77048",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data77049",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check77049_77112",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data77113",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check77113_77176",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data77177",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check77177_77240",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data77241",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check77241_77304",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data77305",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check77305_77368",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data77369",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check77369_77432",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data77433",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check77433_77496",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data77497",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check77497_77560",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data77561",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check77561_77624",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data77625",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check77625_77688",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data77689",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check77689_77752",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data77753",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check77753_77816",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data77817",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check77817_77880",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data77881",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check77881_77944",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data77945",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check77945_78008",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data78009",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check78009_78072",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data78073",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check78073_78136",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data78137",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check78137_78200",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data78201",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check78201_78264",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data78265",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check78265_78328",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data78329",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check78329_78392",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data78393",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check78393_78456",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data78457",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check78457_78520",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data78521",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check78521_78584",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data78585",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check78585_78648",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data78649",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check78649_78712",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data78713",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check78713_78776",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data78777",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check78777_78840",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data78841",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check78841_78904",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data78905",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check78905_78968",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data78969",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check78969_79032",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data79033",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check79033_79096",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data79097",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check79097_79160",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data79161",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check79161_79224",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data79225",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check79225_79288",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data79289",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check79289_79352",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data79353",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check79353_79416",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data79417",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check79417_79480",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data79481",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check79481_79544",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data79545",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check79545_79608",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data79609",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check79609_79672",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data79673",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check79673_79736",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data79737",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check79737_79800",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data79801",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check79801_79864",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data79865",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check79865_79928",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data79929",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check79929_79992",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.data79993",
+        "module": "data",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.check79993_80000",
+        "module": "proof",
+        "no_choice": true
+      },
+      {
+        "name": "FM06.OddScale.B100000Y167G15.excluded",
+        "module": "proof",
+        "no_choice": false
+      }
+    ],
+    "sourceChars": {
+      "data": 305646,
+      "proof": 27148
+    }
+  },
+  "common_roots": {
+    "FM06.OddScale.PackedBlock": [],
+    "FM06.OddScale.lookup": [],
+    "FM06.OddScale.decode": [],
+    "FM06.OddScale.ShardData": [],
+    "FM06.OddScale.ShardData.factors": [],
+    "FM06.OddScale.ShardData.table": [],
+    "FM06.OddScale.ShardData.supply": []
+  },
+  "roots": {
+    "FM06.OddScale.B100000Y167G15.data75001": [],
+    "FM06.OddScale.B100000Y167G15.data75065": [],
+    "FM06.OddScale.B100000Y167G15.data75129": [],
+    "FM06.OddScale.B100000Y167G15.data75193": [],
+    "FM06.OddScale.B100000Y167G15.data75257": [],
+    "FM06.OddScale.B100000Y167G15.data75321": [],
+    "FM06.OddScale.B100000Y167G15.data75385": [],
+    "FM06.OddScale.B100000Y167G15.data75449": [],
+    "FM06.OddScale.B100000Y167G15.data75513": [],
+    "FM06.OddScale.B100000Y167G15.data75577": [],
+    "FM06.OddScale.B100000Y167G15.data75641": [],
+    "FM06.OddScale.B100000Y167G15.data75705": [],
+    "FM06.OddScale.B100000Y167G15.data75769": [],
+    "FM06.OddScale.B100000Y167G15.data75833": [],
+    "FM06.OddScale.B100000Y167G15.data75897": [],
+    "FM06.OddScale.B100000Y167G15.data75961": [],
+    "FM06.OddScale.B100000Y167G15.data76025": [],
+    "FM06.OddScale.B100000Y167G15.data76089": [],
+    "FM06.OddScale.B100000Y167G15.data76153": [],
+    "FM06.OddScale.B100000Y167G15.data76217": [],
+    "FM06.OddScale.B100000Y167G15.data76281": [],
+    "FM06.OddScale.B100000Y167G15.data76345": [],
+    "FM06.OddScale.B100000Y167G15.data76409": [],
+    "FM06.OddScale.B100000Y167G15.data76473": [],
+    "FM06.OddScale.B100000Y167G15.data76537": [],
+    "FM06.OddScale.B100000Y167G15.data76601": [],
+    "FM06.OddScale.B100000Y167G15.data76665": [],
+    "FM06.OddScale.B100000Y167G15.data76729": [],
+    "FM06.OddScale.B100000Y167G15.data76793": [],
+    "FM06.OddScale.B100000Y167G15.data76857": [],
+    "FM06.OddScale.B100000Y167G15.data76921": [],
+    "FM06.OddScale.B100000Y167G15.data76985": [],
+    "FM06.OddScale.B100000Y167G15.data77049": [],
+    "FM06.OddScale.B100000Y167G15.data77113": [],
+    "FM06.OddScale.B100000Y167G15.data77177": [],
+    "FM06.OddScale.B100000Y167G15.data77241": [],
+    "FM06.OddScale.B100000Y167G15.data77305": [],
+    "FM06.OddScale.B100000Y167G15.data77369": [],
+    "FM06.OddScale.B100000Y167G15.data77433": [],
+    "FM06.OddScale.B100000Y167G15.data77497": [],
+    "FM06.OddScale.B100000Y167G15.data77561": [],
+    "FM06.OddScale.B100000Y167G15.data77625": [],
+    "FM06.OddScale.B100000Y167G15.data77689": [],
+    "FM06.OddScale.B100000Y167G15.data77753": [],
+    "FM06.OddScale.B100000Y167G15.data77817": [],
+    "FM06.OddScale.B100000Y167G15.data77881": [],
+    "FM06.OddScale.B100000Y167G15.data77945": [],
+    "FM06.OddScale.B100000Y167G15.data78009": [],
+    "FM06.OddScale.B100000Y167G15.data78073": [],
+    "FM06.OddScale.B100000Y167G15.data78137": [],
+    "FM06.OddScale.B100000Y167G15.data78201": [],
+    "FM06.OddScale.B100000Y167G15.data78265": [],
+    "FM06.OddScale.B100000Y167G15.data78329": [],
+    "FM06.OddScale.B100000Y167G15.data78393": [],
+    "FM06.OddScale.B100000Y167G15.data78457": [],
+    "FM06.OddScale.B100000Y167G15.data78521": [],
+    "FM06.OddScale.B100000Y167G15.data78585": [],
+    "FM06.OddScale.B100000Y167G15.data78649": [],
+    "FM06.OddScale.B100000Y167G15.data78713": [],
+    "FM06.OddScale.B100000Y167G15.data78777": [],
+    "FM06.OddScale.B100000Y167G15.data78841": [],
+    "FM06.OddScale.B100000Y167G15.data78905": [],
+    "FM06.OddScale.B100000Y167G15.data78969": [],
+    "FM06.OddScale.B100000Y167G15.data79033": [],
+    "FM06.OddScale.B100000Y167G15.data79097": [],
+    "FM06.OddScale.B100000Y167G15.data79161": [],
+    "FM06.OddScale.B100000Y167G15.data79225": [],
+    "FM06.OddScale.B100000Y167G15.data79289": [],
+    "FM06.OddScale.B100000Y167G15.data79353": [],
+    "FM06.OddScale.B100000Y167G15.data79417": [],
+    "FM06.OddScale.B100000Y167G15.data79481": [],
+    "FM06.OddScale.B100000Y167G15.data79545": [],
+    "FM06.OddScale.B100000Y167G15.data79609": [],
+    "FM06.OddScale.B100000Y167G15.data79673": [],
+    "FM06.OddScale.B100000Y167G15.data79737": [],
+    "FM06.OddScale.B100000Y167G15.data79801": [],
+    "FM06.OddScale.B100000Y167G15.data79865": [],
+    "FM06.OddScale.B100000Y167G15.data79929": [],
+    "FM06.OddScale.B100000Y167G15.data79993": [],
+    "FM06.OddScale.B100000Y167G15.check75001_75064": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check75065_75128": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check75129_75192": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check75193_75256": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check75257_75320": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check75321_75384": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check75385_75448": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check75449_75512": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check75513_75576": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check75577_75640": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check75641_75704": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check75705_75768": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check75769_75832": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check75833_75896": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check75897_75960": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check75961_76024": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check76025_76088": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check76089_76152": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check76153_76216": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check76217_76280": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check76281_76344": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check76345_76408": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check76409_76472": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check76473_76536": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check76537_76600": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check76601_76664": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check76665_76728": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check76729_76792": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check76793_76856": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check76857_76920": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check76921_76984": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check76985_77048": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check77049_77112": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check77113_77176": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check77177_77240": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check77241_77304": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check77305_77368": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check77369_77432": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check77433_77496": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check77497_77560": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check77561_77624": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check77625_77688": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check77689_77752": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check77753_77816": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check77817_77880": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check77881_77944": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check77945_78008": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check78009_78072": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check78073_78136": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check78137_78200": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check78201_78264": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check78265_78328": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check78329_78392": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check78393_78456": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check78457_78520": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check78521_78584": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check78585_78648": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check78649_78712": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check78713_78776": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check78777_78840": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check78841_78904": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check78905_78968": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check78969_79032": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check79033_79096": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check79097_79160": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check79161_79224": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check79225_79288": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check79289_79352": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check79353_79416": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check79417_79480": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check79481_79544": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check79545_79608": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check79609_79672": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check79673_79736": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check79737_79800": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check79801_79864": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check79865_79928": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check79929_79992": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.check79993_80000": [
+      "propext"
+    ],
+    "FM06.OddScale.B100000Y167G15.excluded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "source_sha256": {
+    "data": "82e7beb7735e1a834ab1603a22fa494431c9a16c2171e6c5c9af0436a76f838f",
+    "proof": "95f2ad582a5801e0e14f64707b262a938731df6d616a46382dfc73422ef79e1e"
+  },
+  "olean_sha256": {
+    "data": "3d5f023c595cc48ce69fd86629a04b61da6decf460f5a9f88219a9f482ba42d2",
+    "proof": "4d9bf5ff36e2e81a8d2edb947b0f49223aa0cbf15cff0018ace4385ccfa452c8"
+  },
+  "resources": {
+    "data": {
+      "user_s": 29.83,
+      "sys_s": 1.25,
+      "max_rss_kib": 8435084,
+      "wall": "0:23.01"
+    },
+    "proof": {
+      "user_s": 62.59,
+      "sys_s": 2.51,
+      "max_rss_kib": 7695836,
+      "wall": "1:03.44"
+    }
+  }
+}
