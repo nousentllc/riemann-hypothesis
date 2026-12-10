@@ -278,7 +278,7 @@ theorem primeCountBound (s : Finset ℕ) (L : ℝ) (hL : 58≤L)
   by_cases hk : s.card≤19
   · have hk' : (s.card:ℝ)≤19 := by exact_mod_cast hk
     linarith
-  · have hk' : (20:ℝ)≤(s.card:ℝ) := by exact_mod_cast (show 20≤s.card by omega)
+  · have hk' : (20:ℝ)≤(s.card:ℝ) := by exact_mod_cast (show 20 ≤ s.card by omega)
     have hd := sumDeviation s smallPrimes (fun p=>-Real.log (p:ℝ)) (-Real.log 71)
       (by
         intro p hp hnot
