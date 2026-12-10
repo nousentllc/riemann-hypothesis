@@ -8,7 +8,7 @@ source="W09CoefficientLower.lean" if lower else "W09GlobalEnvelope.lean"
 if lower:
     names=["belowTwoFails","WeakUniversal","coefficientLower"]
     assert all(n in json.loads((p/"roots.json").read_text()) for n in names)
-decls=re.findall(r"^#print axioms (\\w+)$",(p/source).read_text(),re.M)
+decls=re.findall(r"^#print axioms ([a-zA-Z0-9_]+)$",(p/source).read_text(),re.M)
 assert decls==names,(decls,names)
 for n in names:
     key="FM06.W09.Global."+n
