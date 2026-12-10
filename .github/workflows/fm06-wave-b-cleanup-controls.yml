@@ -1,0 +1,39 @@
+name: FM-06 Wave B cleanup controls
+on:
+  push:
+    branches: [experiments/fm06-w07-formal-closure]
+    paths:
+      - '.github/workflows/fm06-wave-b-cleanup-controls.yml'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/ci/wave-b-cleanup/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cleanup-controls:
+    if: github.repository == 'nousentllc/riemann-hypothesis'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: research/uriel/experiments/fm06-dirichlet-grh/ci/wave-b-cleanup/
+          persist-credentials: false
+      - name: Exercise bounded cleanup and failure preservation
+        shell: bash
+        run: |
+          set -euo pipefail
+          study="$GITHUB_WORKSPACE/research/uriel/experiments/fm06-dirichlet-grh/ci/wave-b-cleanup"
+          out="$RUNNER_TEMP/wave-b-cleanup-controls"
+          mkdir -p "$out"
+          cp "$study/"*.py "$out/"
+          python3 "$study/test_cleanup.py" 2>&1 | tee "$out/unit-tests.log"
+          python3 -O "$study/test_cleanup.py" 2>&1 | tee "$out/unit-tests-optimized.log"
+          sudo python3 "$study/test_cleanup_linux.py" 2>&1 | tee "$out/linux-tests.log"
+          (cd "$out" && sha256sum *.py *.log > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fm06-wave-b-cleanup-controls-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/wave-b-cleanup-controls
+          retention-days: 90
