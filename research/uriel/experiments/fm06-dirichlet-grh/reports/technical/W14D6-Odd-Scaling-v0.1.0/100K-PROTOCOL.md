@@ -1,0 +1,3 @@
+# W14D.6 100k scale gate
+
+Reuse exact generator, common data decoder, accepted checker and source/axiom audit of the 20k run (source 786b5d7f960311b9d7aacf2b33bd8f40ebda568f). All eight 20k group modules passed before this independent scale submission; 20k aggregate still separately judged. Cap B=100000, cutoff y=167, 20 complete contiguous groups, local leaves of width64. Independent shape-only count gives 28183 admissible conductor/order pairs and 15540 conductors, but only actual checked group and aggregate theorems establish finite coverage. Numerical counts are diagnostics, not completeness premises. Data timeout 600s, proof timeout 900s; measure each stage separately. No 1M/10M or mixed final-band claim.
