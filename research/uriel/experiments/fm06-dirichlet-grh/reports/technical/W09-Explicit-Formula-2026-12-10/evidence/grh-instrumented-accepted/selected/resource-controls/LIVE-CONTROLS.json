@@ -1,0 +1,143 @@
+{
+  "status": "PASS",
+  "scope": "three small live resource-control experiments only; no Lean theorem acceptance",
+  "cases": [
+    {
+      "case": "success",
+      "status": "PASS",
+      "expected": 0,
+      "properties": {
+        "TimeoutStopUSec": "15s",
+        "RuntimeMaxUSec": "30s",
+        "MainPID": "0",
+        "Result": "success",
+        "OOMPolicy": "kill",
+        "ExecMainCode": "1",
+        "ExecMainStatus": "0",
+        "ControlGroup": "",
+        "MemoryCurrent": "[not set]",
+        "MemoryPeak": "2883584",
+        "MemorySwapCurrent": "[not set]",
+        "MemorySwapPeak": "0",
+        "CPUQuotaPerSecUSec": "1s",
+        "MemoryHigh": "50331648",
+        "MemoryMax": "67108864",
+        "MemorySwapMax": "0",
+        "TasksMax": "16",
+        "User": "1001",
+        "Group": "1001",
+        "KillMode": "control-group",
+        "Id": "fm06-grh-48646161154-1-success.service",
+        "LoadState": "loaded",
+        "ActiveState": "active",
+        "SubState": "exited"
+      },
+      "worker": {
+        "status": "COMMAND_EXITED",
+        "pid": 2851,
+        "started_epoch": 1796936374.9305475,
+        "unit": "fm06-grh-48646161154-1-success.service",
+        "command": [
+          "/usr/bin/python3",
+          "-c",
+          "print(\"RESOURCE_CONTROL_SUCCESS\")"
+        ],
+        "compiler_started_epoch": 1796936374.930711,
+        "exit_code": 0,
+        "completed_epoch": 1796936374.9429736
+      }
+    },
+    {
+      "case": "timeout",
+      "status": "PASS",
+      "expected": 124,
+      "properties": {
+        "TimeoutStopUSec": "15s",
+        "RuntimeMaxUSec": "30s",
+        "MainPID": "0",
+        "Result": "exit-code",
+        "OOMPolicy": "kill",
+        "ExecMainCode": "1",
+        "ExecMainStatus": "124",
+        "ControlGroup": "",
+        "MemoryCurrent": "[not set]",
+        "MemoryPeak": "11231232",
+        "MemorySwapCurrent": "[not set]",
+        "MemorySwapPeak": "0",
+        "CPUQuotaPerSecUSec": "1s",
+        "MemoryHigh": "50331648",
+        "MemoryMax": "67108864",
+        "MemorySwapMax": "0",
+        "TasksMax": "16",
+        "User": "1001",
+        "Group": "1001",
+        "KillMode": "control-group",
+        "Id": "fm06-grh-48646161154-1-timeout.service",
+        "LoadState": "loaded",
+        "ActiveState": "failed",
+        "SubState": "failed"
+      },
+      "worker": {
+        "status": "COMMAND_EXITED",
+        "pid": 2867,
+        "started_epoch": 1796936375.0698793,
+        "unit": "fm06-grh-48646161154-1-timeout.service",
+        "command": [
+          "/usr/bin/timeout",
+          "-k",
+          "1",
+          "1",
+          "/usr/bin/python3",
+          "-c",
+          "import time; time.sleep(30)"
+        ],
+        "compiler_started_epoch": 1796936375.0700507,
+        "exit_code": 124,
+        "completed_epoch": 1796936376.0725353
+      }
+    },
+    {
+      "case": "oom",
+      "status": "PASS",
+      "expected": "oom-kill",
+      "properties": {
+        "TimeoutStopUSec": "15s",
+        "RuntimeMaxUSec": "30s",
+        "MainPID": "0",
+        "Result": "oom-kill",
+        "OOMPolicy": "kill",
+        "ExecMainCode": "2",
+        "ExecMainStatus": "9",
+        "ControlGroup": "",
+        "MemoryCurrent": "[not set]",
+        "MemoryPeak": "6029312",
+        "MemorySwapCurrent": "[not set]",
+        "MemorySwapPeak": "0",
+        "CPUQuotaPerSecUSec": "1s",
+        "MemoryHigh": "67108864",
+        "MemoryMax": "67108864",
+        "MemorySwapMax": "0",
+        "TasksMax": "16",
+        "User": "1001",
+        "Group": "1001",
+        "KillMode": "control-group",
+        "Id": "fm06-grh-48646161154-1-oom.service",
+        "LoadState": "loaded",
+        "ActiveState": "failed",
+        "SubState": "failed"
+      },
+      "worker": {
+        "status": "RUNNING",
+        "pid": 2889,
+        "started_epoch": 1796936376.1900847,
+        "unit": "fm06-grh-48646161154-1-oom.service",
+        "command": [
+          "/usr/bin/python3",
+          "-c",
+          "a=bytearray(256*1024*1024); a[::4096]=b\"x\"*(len(a)//4096); print(len(a))"
+        ],
+        "compiler_started_epoch": 1796936376.1902893
+      }
+    }
+  ]
+}

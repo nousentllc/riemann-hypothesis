@@ -1,0 +1,229 @@
+{
+  "status": "SOURCE_CANDIDATE",
+  "modules": [
+    {
+      "name": "W09NegativeShiftEstimates",
+      "source_sha256": "f1585ea067bacf3842fc1c0d2d3e257ddb838463592cc9d754b2b72e3f779d29",
+      "imports": [
+        "LLS.Analytic.Log.Identity"
+      ],
+      "declarations": [
+        "zeroGeometry",
+        "gammaGeometry",
+        "pairDomination"
+      ],
+      "roots": [
+        "FM06.W09.NegativeShift.zeroGeometry",
+        "FM06.W09.NegativeShift.gammaGeometry",
+        "FM06.W09.NegativeShift.pairDomination"
+      ],
+      "role": "accepted-input-recompiled"
+    },
+    {
+      "name": "W09RealPerron",
+      "source_sha256": "ac3df49546e12abf9932c6399a0700c017dcf0b9aa2e93ee1ba5f76ac3e4fc62",
+      "imports": [
+        "LLS.Analytic.Log.Perron",
+        "Mathlib.Algebra.Order.Floor.Semiring"
+      ],
+      "declarations": [
+        "term_mul_lkern_real",
+        "perron_log_weighted_real_of_bracket",
+        "perron_log_weighted_real"
+      ],
+      "roots": [
+        "FM06.W09.RealPerron.term_mul_lkern_real",
+        "FM06.W09.RealPerron.perron_log_weighted_real_of_bracket",
+        "FM06.W09.RealPerron.perron_log_weighted_real"
+      ],
+      "role": "new-candidate"
+    },
+    {
+      "name": "W09NegativeShiftFamilies",
+      "source_sha256": "de40655380ffc8121d48115434d0c086d1e4ccb999c0a4d4ebb6b3fca01baee4",
+      "imports": [
+        "W09NegativeShiftEstimates",
+        "LLS.L1.ShiftAux.Identity"
+      ],
+      "declarations": [
+        "zeroPairFamily",
+        "zeroResidueFamily",
+        "gammaPairFamily",
+        "gammaResidueFamily",
+        "zeroFamily",
+        "gammaFamily"
+      ],
+      "roots": [
+        "FM06.W09.NegativeShift.zeroFamily",
+        "FM06.W09.NegativeShift.gammaFamily"
+      ],
+      "role": "new-candidate"
+    },
+    {
+      "name": "W09NegativeShiftIdentity",
+      "source_sha256": "c013fff56dd59ff99e08dc634eba34816ed466b70ce1b79146b4d4c2b8485584",
+      "imports": [
+        "W09RealPerron",
+        "W09NegativeShiftFamilies"
+      ],
+      "declarations": [
+        "shifted_identity_negative",
+        "pairedNegativeShiftIdentity"
+      ],
+      "roots": [
+        "FM06.W09.NegativeShift.shifted_identity_negative",
+        "FM06.W09.NegativeShift.pairedNegativeShiftIdentity"
+      ],
+      "role": "new-candidate"
+    },
+    {
+      "name": "W09NormalizedNegativeShift",
+      "source_sha256": "4c714598b196dad22d4cb1258c59c93f5d61b9f86a8c3bda4a361250ec113b67",
+      "imports": [
+        "W09NegativeShiftIdentity"
+      ],
+      "declarations": [
+        "normalizedPairedNegativeShiftIdentity"
+      ],
+      "roots": [
+        "FM06.W09.NegativeShift.normalizedPairedNegativeShiftIdentity"
+      ],
+      "role": "new-candidate"
+    },
+    {
+      "name": "W09NegativeGammaDerivative",
+      "source_sha256": "cfb14a8f0abad9ae697dee09ad853a5a5ea6385d81e426f8303b06030425c2e2",
+      "imports": [
+        "LLS.L1.ShiftAux.Deriv"
+      ],
+      "declarations": [
+        "gammaArgument_nonpole_of_strip",
+        "gammaLogDeriv_add_two",
+        "hasDerivAt_gammaLogDeriv_negative"
+      ],
+      "roots": [
+        "FM06.W09.NegativeShift.gammaArgument_nonpole_of_strip",
+        "FM06.W09.NegativeShift.gammaLogDeriv_add_two",
+        "FM06.W09.NegativeShift.hasDerivAt_gammaLogDeriv_negative"
+      ],
+      "role": "new-candidate"
+    },
+    {
+      "name": "W09NegativeGammaSeries",
+      "source_sha256": "1eff94610acc4ec399591fc26e56c739a43e7788e39e4f0ef1d41d00b7fc8900",
+      "imports": [
+        "W09NegativeGammaDerivative"
+      ],
+      "declarations": [
+        "hasSum_gammaLogDeriv_negativeStrip",
+        "hasSum_gammaLogDeriv_negative"
+      ],
+      "roots": [
+        "FM06.W09.NegativeShift.hasSum_gammaLogDeriv_negativeStrip",
+        "FM06.W09.NegativeShift.hasSum_gammaLogDeriv_negative"
+      ],
+      "role": "new-candidate"
+    },
+    {
+      "name": "W09NegativeLogDerivative",
+      "source_sha256": "eccb8b05b7d4302dcbc6da12aca3f5d6812f44a3009c3f9fe4f6bdb3c89786c0",
+      "imports": [
+        "Erdos985.Analytic.ExplicitFormula.StepA"
+      ],
+      "declarations": [
+        "hasDerivAt_Gamma_of_nonpole",
+        "hasDerivAt_GammaReal_of_nonpole",
+        "gammaReal_ne_zero_of_nonpole",
+        "half_nonpole_negativeStrip",
+        "hasDerivAt_gammaFactor_negativeStrip",
+        "gammaFactor_ne_zero_negativeStrip",
+        "completedLFunction_ne_zero_negativeStrip",
+        "LFunction_ne_zero_negativeStrip",
+        "logDeriv_LFunction_eq_negativeStrip",
+        "logDeriv_LFunction_eq_negative"
+      ],
+      "roots": [
+        "FM06.W09.NegativeShift.hasDerivAt_Gamma_of_nonpole",
+        "FM06.W09.NegativeShift.hasDerivAt_GammaReal_of_nonpole",
+        "FM06.W09.NegativeShift.gammaReal_ne_zero_of_nonpole",
+        "FM06.W09.NegativeShift.half_nonpole_negativeStrip",
+        "FM06.W09.NegativeShift.hasDerivAt_gammaFactor_negativeStrip",
+        "FM06.W09.NegativeShift.gammaFactor_ne_zero_negativeStrip",
+        "FM06.W09.NegativeShift.completedLFunction_ne_zero_negativeStrip",
+        "FM06.W09.NegativeShift.LFunction_ne_zero_negativeStrip",
+        "FM06.W09.NegativeShift.logDeriv_LFunction_eq_negativeStrip",
+        "FM06.W09.NegativeShift.logDeriv_LFunction_eq_negative"
+      ],
+      "role": "new-candidate"
+    },
+    {
+      "name": "W09NegativeZeroDerivative",
+      "source_sha256": "d3557f48de8117dbf3e51cab5b4a8797c74ba012ede5fe9aa2804616b7859d64",
+      "imports": [
+        "W09NegativeShiftEstimates",
+        "W09NegativeLogDerivative",
+        "LLS.L1.ShiftAux.Deriv"
+      ],
+      "declarations": [
+        "hasDerivAt_D_negativeStrip",
+        "hasDerivAt_D_negative"
+      ],
+      "roots": [
+        "FM06.W09.NegativeShift.hasDerivAt_D_negativeStrip",
+        "FM06.W09.NegativeShift.hasDerivAt_D_negative"
+      ],
+      "role": "new-candidate"
+    },
+    {
+      "name": "W09NegativeDerivativeAssembly",
+      "source_sha256": "f4f14383a2229c437a32b9d1e0940cbf930a47fb4f3d00aeaf916fdc40ed9dca",
+      "imports": [
+        "W09NegativeZeroDerivative",
+        "W09NegativeGammaDerivative"
+      ],
+      "declarations": [
+        "hasDerivAt_logDeriv_LFunction_negative",
+        "deriv_logDeriv_LFunction_negative"
+      ],
+      "roots": [
+        "FM06.W09.NegativeShift.hasDerivAt_logDeriv_LFunction_negative",
+        "FM06.W09.NegativeShift.deriv_logDeriv_LFunction_negative"
+      ],
+      "role": "new-candidate"
+    },
+    {
+      "name": "W09NegativeUnpairedIdentity",
+      "source_sha256": "a9ab70087f4dfc96812ba7ff71990af402f28ebf86c0234e13e3fcd0dbc70109",
+      "imports": [
+        "W09NegativeShiftIdentity",
+        "W09NegativeDerivativeAssembly",
+        "W09NegativeGammaSeries"
+      ],
+      "declarations": [
+        "unpaired_identity_negative"
+      ],
+      "roots": [
+        "FM06.W09.NegativeShift.unpaired_identity_negative"
+      ],
+      "role": "new-candidate"
+    },
+    {
+      "name": "W09NormalizedUnpairedIdentity",
+      "source_sha256": "55703f283d3afd3c276f42d720f9a14be3ee83cd184c57538d181a8008245ecd",
+      "imports": [
+        "W09NegativeUnpairedIdentity"
+      ],
+      "declarations": [
+        "zeroPowerFamily",
+        "gammaPowerFamily",
+        "normalizedUnpairedNegativeShiftIdentity"
+      ],
+      "roots": [
+        "FM06.W09.NegativeShift.normalizedUnpairedNegativeShiftIdentity"
+      ],
+      "role": "new-candidate"
+    }
+  ],
+  "export_portable_environment": false,
+  "scope": "Three recompiled pointwise input readbacks and twenty-nine candidate roots: real-cutoff logarithmic Perron support, zero/gamma family convergence and interchange, paired normalization, negative-point gamma and own-character derivative identities, unconditional negative-strip L-function factorization, and the exact normalized unpaired explicit formula with both powered families Summable. Exact external GRH remains where present. Principal comparison, reflected quantitative bounds, all twelve middle exclusions, and independent replay remain open. Only a terminal audited PASS establishes K acceptance."
+}

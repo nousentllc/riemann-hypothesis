@@ -1,0 +1,137 @@
+{
+  "status": "PASS",
+  "modules": [
+    {
+      "name": "W09NegativeShiftEstimates",
+      "exit_code": 0,
+      "elapsed_seconds": 4.475334986000007,
+      "source_sha256": "f1585ea067bacf3842fc1c0d2d3e257ddb838463592cc9d754b2b72e3f779d29",
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeShiftEstimates-resource.log",
+        "timeout",
+        "--kill-after=15",
+        "600",
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-o",
+        "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeShiftEstimates.olean",
+        "W09NegativeShiftEstimates.lean"
+      ]
+    },
+    {
+      "name": "W09RealPerron",
+      "exit_code": 0,
+      "elapsed_seconds": 4.0573778410000045,
+      "source_sha256": "ac3df49546e12abf9932c6399a0700c017dcf0b9aa2e93ee1ba5f76ac3e4fc62",
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/home/runner/work/_temp/w09-negative-shift-families/W09RealPerron-resource.log",
+        "timeout",
+        "--kill-after=15",
+        "600",
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-o",
+        "/home/runner/work/_temp/w09-negative-shift-families/W09RealPerron.olean",
+        "W09RealPerron.lean"
+      ]
+    },
+    {
+      "name": "W09NegativeShiftFamilies",
+      "exit_code": 0,
+      "elapsed_seconds": 4.068794738000008,
+      "source_sha256": "de40655380ffc8121d48115434d0c086d1e4ccb999c0a4d4ebb6b3fca01baee4",
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeShiftFamilies-resource.log",
+        "timeout",
+        "--kill-after=15",
+        "600",
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-o",
+        "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeShiftFamilies.olean",
+        "W09NegativeShiftFamilies.lean"
+      ]
+    },
+    {
+      "name": "W09NegativeShiftIdentity",
+      "exit_code": 0,
+      "elapsed_seconds": 7.351092980000033,
+      "source_sha256": "c013fff56dd59ff99e08dc634eba34816ed466b70ce1b79146b4d4c2b8485584",
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeShiftIdentity-resource.log",
+        "timeout",
+        "--kill-after=15",
+        "600",
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-o",
+        "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeShiftIdentity.olean",
+        "W09NegativeShiftIdentity.lean"
+      ]
+    },
+    {
+      "name": "W09NormalizedNegativeShift",
+      "exit_code": 0,
+      "elapsed_seconds": 3.5894791559999817,
+      "source_sha256": "4c714598b196dad22d4cb1258c59c93f5d61b9f86a8c3bda4a361250ec113b67",
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/home/runner/work/_temp/w09-negative-shift-families/W09NormalizedNegativeShift-resource.log",
+        "timeout",
+        "--kill-after=15",
+        "600",
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-o",
+        "/home/runner/work/_temp/w09-negative-shift-families/W09NormalizedNegativeShift.olean",
+        "W09NormalizedNegativeShift.lean"
+      ]
+    },
+    {
+      "name": "W09ContinuationAudit",
+      "exit_code": 0,
+      "elapsed_seconds": 3.5348577980000186,
+      "source_sha256": "2a6a87ddf4b21dfd1bef6d44a652dd50413be1647882c615e2442c18b3eb198c",
+      "command": [
+        "/usr/bin/time",
+        "-v",
+        "-o",
+        "/home/runner/work/_temp/w09-negative-shift-families/W09ContinuationAudit-resource.log",
+        "timeout",
+        "--kill-after=15",
+        "600",
+        "lake",
+        "env",
+        "lean",
+        "-j2",
+        "-o",
+        "/home/runner/work/_temp/w09-negative-shift-families/W09ContinuationAudit.olean",
+        "W09ContinuationAudit.lean"
+      ]
+    }
+  ]
+}

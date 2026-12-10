@@ -1,0 +1,21 @@
+FM06.WaveB.finitePremise : FM06.W09.Global.FinitePremise
+'FM06.WaveB.finitePremise' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.W09.TailAdapter.tailArithmetic : FM06.W09.Global.TailArithmetic
+'FM06.W09.TailAdapter.tailArithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.W09.LLSAdapter.llsOutsideOfGRH : Erdos985.DirichletLNonvanishingRightOfHalf → FM06.W09.Global.LLSOutside
+'FM06.W09.LLSAdapter.llsOutsideOfGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.WaveB.GRHComposition.globalSharp (hm : FM06.W09.Global.MiddlePremises)
+  (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf) (n : ℕ) (hn : 3 ≤ n) : FM06.W09.Global.SharpWitness n
+'FM06.WaveB.GRHComposition.globalSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.WaveB.GRHComposition.globalSharpEquality (hm : FM06.W09.Global.MiddlePremises)
+  (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf) (n : ℕ) (hn : 3 ≤ n) :
+  ∃ y, ¬FM06.Obstruction.generationFails n y ∧ ↑y ≤ FM06.W09.sharpBound n ∧ (↑y = FM06.W09.sharpBound n ↔ n = 3)
+'FM06.WaveB.GRHComposition.globalSharpEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.WaveB.GRHComposition.globalStrict (hm : FM06.W09.Global.MiddlePremises)
+  (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf) (n : ℕ) (hn : 3 < n) :
+  ∃ y, ¬FM06.Obstruction.generationFails n y ∧ ↑y < FM06.W09.sharpBound n
+'FM06.WaveB.GRHComposition.globalStrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.WaveB.GRHComposition.weakUniversalIffCoefficient (hm : FM06.W09.Global.MiddlePremises)
+  (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf) (c : ℝ) :
+  FM06.W09.Global.WeakUniversal c ↔ FM06.W09.sharpConstant ≤ c
+'FM06.WaveB.GRHComposition.weakUniversalIffCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]

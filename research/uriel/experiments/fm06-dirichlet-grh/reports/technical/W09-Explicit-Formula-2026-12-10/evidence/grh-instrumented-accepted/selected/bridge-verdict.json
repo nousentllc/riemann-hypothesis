@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "roots": {
+    "FM06.W09.LLSAdapter.llsOutsideOfTheorem11": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "LLS.Thm11.leastPrimeOutsideSubgroup_of_GRH": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.W09.LLSAdapter.llsOutsideOfGRH": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "objects": {
+    "W09LLSStatementAdapter": {
+      "source_sha256": "a6fdcbe8862d11610c0366bf7d189c8a2508912d94aa9c43716bf78fbc836a96",
+      "olean_sha256": "c6de135439d505d17cabb86b4c88443aa4a0da777f9d35b9fc0f385eb1b1d378",
+      "olean_bytes": 46576,
+      "wall_time": "0:03.22",
+      "peak_rss_kib": 7367992,
+      "major_page_faults": 0
+    },
+    "W09LLSFromGRH": {
+      "source_sha256": "993f6171e3f06aa2d4a461aab43e11680c1fe02dbd2b3e2e4c36c1b419e4a3d8",
+      "olean_sha256": "0edaf820f1e1dfc3be1b01675042c79acace34aec64382b0f0584334c55e2bb0",
+      "olean_bytes": 5072,
+      "wall_time": "0:03.23",
+      "peak_rss_kib": 7417976,
+      "major_page_faults": 0
+    }
+  },
+  "scope": "Two unchanged LLS adapters freshly compiled against the pinned fresh FM06 foundation and exact accepted W09 interface. Archived FM06/W09 objects were excluded. GRH remains an explicit theorem argument; no finite proof loaded in this preflight."
+}

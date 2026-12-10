@@ -1,0 +1,203 @@
+{
+  "status": "PASS",
+  "roots": {
+    "FM06.W09.NegativeShift.zeroGeometry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.W09.NegativeShift.gammaGeometry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.W09.NegativeShift.pairDomination": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.W09.RealPerron.term_mul_lkern_real": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.W09.RealPerron.perron_log_weighted_real_of_bracket": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.W09.RealPerron.perron_log_weighted_real": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.W09.NegativeShift.zeroFamily": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.W09.NegativeShift.gammaFamily": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.W09.NegativeShift.shifted_identity_negative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.W09.NegativeShift.pairedNegativeShiftIdentity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.W09.NegativeShift.normalizedPairedNegativeShiftIdentity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "objects": {
+    "W09NegativeShiftEstimates": {
+      "source_sha256": "f1585ea067bacf3842fc1c0d2d3e257ddb838463592cc9d754b2b72e3f779d29",
+      "olean_sha256": "5816cf5ff9860370b8555eb166ac49e6649b98665ab6336ef434f74e0d96899a",
+      "olean_bytes": 304720,
+      "resource": {
+        "name": "W09NegativeShiftEstimates",
+        "exit_code": 0,
+        "elapsed_seconds": 4.475334986000007,
+        "source_sha256": "f1585ea067bacf3842fc1c0d2d3e257ddb838463592cc9d754b2b72e3f779d29",
+        "command": [
+          "/usr/bin/time",
+          "-v",
+          "-o",
+          "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeShiftEstimates-resource.log",
+          "timeout",
+          "--kill-after=15",
+          "600",
+          "lake",
+          "env",
+          "lean",
+          "-j2",
+          "-o",
+          "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeShiftEstimates.olean",
+          "W09NegativeShiftEstimates.lean"
+        ]
+      }
+    },
+    "W09RealPerron": {
+      "source_sha256": "ac3df49546e12abf9932c6399a0700c017dcf0b9aa2e93ee1ba5f76ac3e4fc62",
+      "olean_sha256": "3ec16cebdf3f23f3979769411d844381ac3d6006dc4fcd2d383764ebd124ec2f",
+      "olean_bytes": 328928,
+      "resource": {
+        "name": "W09RealPerron",
+        "exit_code": 0,
+        "elapsed_seconds": 4.0573778410000045,
+        "source_sha256": "ac3df49546e12abf9932c6399a0700c017dcf0b9aa2e93ee1ba5f76ac3e4fc62",
+        "command": [
+          "/usr/bin/time",
+          "-v",
+          "-o",
+          "/home/runner/work/_temp/w09-negative-shift-families/W09RealPerron-resource.log",
+          "timeout",
+          "--kill-after=15",
+          "600",
+          "lake",
+          "env",
+          "lean",
+          "-j2",
+          "-o",
+          "/home/runner/work/_temp/w09-negative-shift-families/W09RealPerron.olean",
+          "W09RealPerron.lean"
+        ]
+      }
+    },
+    "W09NegativeShiftFamilies": {
+      "source_sha256": "de40655380ffc8121d48115434d0c086d1e4ccb999c0a4d4ebb6b3fca01baee4",
+      "olean_sha256": "9bf51da9952ed7c55622d67e913b6c16c1bc525f6b6328fdcc9b73b62d3c0afb",
+      "olean_bytes": 299864,
+      "resource": {
+        "name": "W09NegativeShiftFamilies",
+        "exit_code": 0,
+        "elapsed_seconds": 4.068794738000008,
+        "source_sha256": "de40655380ffc8121d48115434d0c086d1e4ccb999c0a4d4ebb6b3fca01baee4",
+        "command": [
+          "/usr/bin/time",
+          "-v",
+          "-o",
+          "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeShiftFamilies-resource.log",
+          "timeout",
+          "--kill-after=15",
+          "600",
+          "lake",
+          "env",
+          "lean",
+          "-j2",
+          "-o",
+          "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeShiftFamilies.olean",
+          "W09NegativeShiftFamilies.lean"
+        ]
+      }
+    },
+    "W09NegativeShiftIdentity": {
+      "source_sha256": "c013fff56dd59ff99e08dc634eba34816ed466b70ce1b79146b4d4c2b8485584",
+      "olean_sha256": "2f0dcd8aa8dedbd815e6d73a52fc489a4361b680dab60f0e4743c2e5eae381ea",
+      "olean_bytes": 996752,
+      "resource": {
+        "name": "W09NegativeShiftIdentity",
+        "exit_code": 0,
+        "elapsed_seconds": 7.351092980000033,
+        "source_sha256": "c013fff56dd59ff99e08dc634eba34816ed466b70ce1b79146b4d4c2b8485584",
+        "command": [
+          "/usr/bin/time",
+          "-v",
+          "-o",
+          "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeShiftIdentity-resource.log",
+          "timeout",
+          "--kill-after=15",
+          "600",
+          "lake",
+          "env",
+          "lean",
+          "-j2",
+          "-o",
+          "/home/runner/work/_temp/w09-negative-shift-families/W09NegativeShiftIdentity.olean",
+          "W09NegativeShiftIdentity.lean"
+        ]
+      }
+    },
+    "W09NormalizedNegativeShift": {
+      "source_sha256": "4c714598b196dad22d4cb1258c59c93f5d61b9f86a8c3bda4a361250ec113b67",
+      "olean_sha256": "aa5cbb582f5a03e1191d99d44e70cc7f62cddfcd02d706afc218ed832bc7dee7",
+      "olean_bytes": 156280,
+      "resource": {
+        "name": "W09NormalizedNegativeShift",
+        "exit_code": 0,
+        "elapsed_seconds": 3.5894791559999817,
+        "source_sha256": "4c714598b196dad22d4cb1258c59c93f5d61b9f86a8c3bda4a361250ec113b67",
+        "command": [
+          "/usr/bin/time",
+          "-v",
+          "-o",
+          "/home/runner/work/_temp/w09-negative-shift-families/W09NormalizedNegativeShift-resource.log",
+          "timeout",
+          "--kill-after=15",
+          "600",
+          "lake",
+          "env",
+          "lean",
+          "-j2",
+          "-o",
+          "/home/runner/work/_temp/w09-negative-shift-families/W09NormalizedNegativeShift.olean",
+          "W09NormalizedNegativeShift.lean"
+        ]
+      }
+    }
+  },
+  "audit_object_sha256": "75258ba472c43786188b9fa3d7b41fb06dc9d43bacaf1e2803cec4daf1a25a32",
+  "dependency_run": 48534115645,
+  "dependency_artifact": 16400267409,
+  "scope": "Three recompiled pointwise input readbacks and eight new candidate roots: real log-Perron support, actual zero/gamma-family convergence and interchange, paired negative-shift identity, and exact ratio-weight normalization at a real cutoff. Exact external GRH remains where present. Reflected-derivative/principal comparison bounds, all middle cells, and independent replay remain open. Only a terminal audited PASS establishes K acceptance.",
+  "explicit_hypotheses_remain": true,
+  "independent_replay": "NOT_RUN"
+}

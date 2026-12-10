@@ -1,0 +1,14 @@
+{"status": "STARTED", "unit": "fm06-grh-48644212377-1-success.service", "resource_limits_verified": true}
+{"status": "STOPPED", "unit": "fm06-grh-48644212377-1-success.service"}
+{"status": "STARTED", "unit": "fm06-grh-48644212377-1-timeout.service", "resource_limits_verified": true}
+{"status": "STOPPED", "unit": "fm06-grh-48644212377-1-timeout.service"}
+{"status": "STARTED", "unit": "fm06-grh-48644212377-1-oom.service", "resource_limits_verified": true}
+{"status": "STOPPED", "unit": "fm06-grh-48644212377-1-oom.service"}
+Traceback (most recent call last):
+  File "/home/runner/work/riemann-hypothesis/riemann-hypothesis/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-grh-global/live_resource_controls.py", line 58, in <module>
+    main()
+  File "/home/runner/work/riemann-hypothesis/riemann-hypothesis/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-grh-global/live_resource_controls.py", line 44, in main
+    guard.require(props.get('Result')=='oom-kill','cgroup OOM did not remain isolated and observable')
+  File "/home/runner/work/riemann-hypothesis/riemann-hypothesis/control/research/uriel/experiments/fm06-dirichlet-grh/ci/w14-wave-b-grh-global/resource_guard.py", line 36, in require
+    raise ValueError(message)
+ValueError: cgroup OOM did not remain isolated and observable

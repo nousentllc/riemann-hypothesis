@@ -1,0 +1,96 @@
+{
+  "status": "SOURCE_CANDIDATE",
+  "modules": [
+    {
+      "name": "W09NegativeShiftEstimates",
+      "source_sha256": "f1585ea067bacf3842fc1c0d2d3e257ddb838463592cc9d754b2b72e3f779d29",
+      "imports": [
+        "LLS.Analytic.Log.Identity"
+      ],
+      "declarations": [
+        "zeroGeometry",
+        "gammaGeometry",
+        "pairDomination"
+      ],
+      "roots": [
+        "FM06.W09.NegativeShift.zeroGeometry",
+        "FM06.W09.NegativeShift.gammaGeometry",
+        "FM06.W09.NegativeShift.pairDomination"
+      ],
+      "role": "accepted-input-recompiled"
+    },
+    {
+      "name": "W09RealPerron",
+      "source_sha256": "ac3df49546e12abf9932c6399a0700c017dcf0b9aa2e93ee1ba5f76ac3e4fc62",
+      "imports": [
+        "LLS.Analytic.Log.Perron",
+        "Mathlib.Algebra.Order.Floor.Semiring"
+      ],
+      "declarations": [
+        "term_mul_lkern_real",
+        "perron_log_weighted_real_of_bracket",
+        "perron_log_weighted_real"
+      ],
+      "roots": [
+        "FM06.W09.RealPerron.term_mul_lkern_real",
+        "FM06.W09.RealPerron.perron_log_weighted_real_of_bracket",
+        "FM06.W09.RealPerron.perron_log_weighted_real"
+      ],
+      "role": "new-candidate"
+    },
+    {
+      "name": "W09NegativeShiftFamilies",
+      "source_sha256": "de40655380ffc8121d48115434d0c086d1e4ccb999c0a4d4ebb6b3fca01baee4",
+      "imports": [
+        "W09NegativeShiftEstimates",
+        "LLS.L1.ShiftAux.Identity"
+      ],
+      "declarations": [
+        "zeroPairFamily",
+        "zeroResidueFamily",
+        "gammaPairFamily",
+        "gammaResidueFamily",
+        "zeroFamily",
+        "gammaFamily"
+      ],
+      "roots": [
+        "FM06.W09.NegativeShift.zeroFamily",
+        "FM06.W09.NegativeShift.gammaFamily"
+      ],
+      "role": "new-candidate"
+    },
+    {
+      "name": "W09NegativeShiftIdentity",
+      "source_sha256": "c013fff56dd59ff99e08dc634eba34816ed466b70ce1b79146b4d4c2b8485584",
+      "imports": [
+        "W09RealPerron",
+        "W09NegativeShiftFamilies"
+      ],
+      "declarations": [
+        "shifted_identity_negative",
+        "pairedNegativeShiftIdentity"
+      ],
+      "roots": [
+        "FM06.W09.NegativeShift.shifted_identity_negative",
+        "FM06.W09.NegativeShift.pairedNegativeShiftIdentity"
+      ],
+      "role": "new-candidate"
+    },
+    {
+      "name": "W09NormalizedNegativeShift",
+      "source_sha256": "4c714598b196dad22d4cb1258c59c93f5d61b9f86a8c3bda4a361250ec113b67",
+      "imports": [
+        "W09NegativeShiftIdentity"
+      ],
+      "declarations": [
+        "normalizedPairedNegativeShiftIdentity"
+      ],
+      "roots": [
+        "FM06.W09.NegativeShift.normalizedPairedNegativeShiftIdentity"
+      ],
+      "role": "new-candidate"
+    }
+  ],
+  "export_portable_environment": false,
+  "scope": "Three recompiled pointwise input readbacks and eight new candidate roots: real log-Perron support, actual zero/gamma-family convergence and interchange, paired negative-shift identity, and exact ratio-weight normalization at a real cutoff. Exact external GRH remains where present. Reflected-derivative/principal comparison bounds, all middle cells, and independent replay remain open. Only a terminal audited PASS establishes K acceptance."
+}

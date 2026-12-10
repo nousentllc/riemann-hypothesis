@@ -1,0 +1,745 @@
+{
+  "repository": "nousentllc/riemann-hypothesis",
+  "archives": [
+    {
+      "label": "grh-instrumented-attempt1",
+      "source_run": 48644212377,
+      "source_head": "22ba74e38a93b66b360badf50c82c42b07d55faa",
+      "artifact_id": 16454296966,
+      "zip_bytes": 53082757,
+      "zip_sha256": "22268614f42ba1616126d4a658f608de0312e632c9243182be76d9b46bca2de8",
+      "zip_crc": "PASS",
+      "parts": [
+        {
+          "path": "artifact-16454296966.zip",
+          "bytes": 53082757,
+          "sha256": "22268614f42ba1616126d4a658f608de0312e632c9243182be76d9b46bca2de8"
+        }
+      ],
+      "selected_receipts": [
+        {
+          "archive_member": "resource-controls-live.log",
+          "status": "COPIED",
+          "sha256": "f89a98dad10110c9cc37d0939812cb8e8d715963b01077bed3bc3348647bbf8b",
+          "bytes": 1330
+        },
+        {
+          "archive_member": "resource-controls/LIVE-CONTROLS.json",
+          "status": "ABSENT"
+        },
+        {
+          "archive_member": "resource-controls/oom/last-snapshot.json",
+          "status": "COPIED",
+          "sha256": "2f1b3a6b9d660de7b5ffa0647932c1b67e165099a3571609331b25e68f288c4c",
+          "bytes": 6855
+        },
+        {
+          "archive_member": "resource-controls/oom/service-journal-before-cleanup.log",
+          "status": "COPIED",
+          "sha256": "2f84a3a08821cc9dc69cf488c11d13bb35cba418a4b3a6954e80654b4cbfb041",
+          "bytes": 945
+        },
+        {
+          "archive_member": "resource-controls/oom/service-cleanup.json",
+          "status": "COPIED",
+          "sha256": "2480dc3a8428cac3e6dda19b0e772d56d3dc513fb1d6b1b82988d0b5e9573213",
+          "bytes": 742
+        },
+        {
+          "archive_member": "cleanup-receipt.json",
+          "status": "COPIED",
+          "sha256": "f66b968b0877a2ff288132cbba1109771b0e870129396cd9ae3fbda3b83b171a",
+          "bytes": 1122
+        },
+        {
+          "archive_member": "verdict.json",
+          "status": "ABSENT"
+        }
+      ],
+      "scope": "Exact artifact custody only; scientific acceptance is stated in the study report."
+    },
+    {
+      "label": "grh-instrumented-accepted",
+      "source_run": 48646161154,
+      "source_head": "56fb030e970f21fd4ba0858411f5734726104d45",
+      "artifact_id": 16457717195,
+      "zip_bytes": 53545524,
+      "zip_sha256": "b8fb0bb2221b7c44f618266d72df085d151228edb2c81e49e5bb004b1d56da38",
+      "zip_crc": "PASS",
+      "parts": [
+        {
+          "path": "artifact-16457717195.zip",
+          "bytes": 53545524,
+          "sha256": "b8fb0bb2221b7c44f618266d72df085d151228edb2c81e49e5bb004b1d56da38"
+        }
+      ],
+      "selected_receipts": [
+        {
+          "archive_member": "resource-controls/LIVE-CONTROLS.json",
+          "status": "COPIED",
+          "sha256": "e37fd09a0bf1a6e034e04170bf131adb06bf1516e322dce0de053cff79334ee4",
+          "bytes": 4143
+        },
+        {
+          "archive_member": "bridge-verdict.json",
+          "status": "COPIED",
+          "sha256": "1b3b6ec61ee7b03b1ea005b698c120ec9eadee2dbc2920e644e107076ff9ad18",
+          "bytes": 1338
+        },
+        {
+          "archive_member": "accepted/production-match.json",
+          "status": "COPIED",
+          "sha256": "50cf505ddc43e2c50a86a4713b76d60ed35245069bce66a4617754fc3951c789",
+          "bytes": 355
+        },
+        {
+          "archive_member": "telemetry/process-verdict.json",
+          "status": "COPIED",
+          "sha256": "7486d7f18cbdcc1e50ffd80b106b6ce3e299b14f988bfb17aef406d34976828d",
+          "bytes": 1628
+        },
+        {
+          "archive_member": "telemetry/last-snapshot.json",
+          "status": "COPIED",
+          "sha256": "2102da2da9e7b975f6113b166eff35e27a386aada33b5cb86def79e4911c7453",
+          "bytes": 7238
+        },
+        {
+          "archive_member": "telemetry/service-journal.log",
+          "status": "COPIED",
+          "sha256": "0771978a4542c56688f800b61ba15f9273816234ec7fa26f429247face13f210",
+          "bytes": 661
+        },
+        {
+          "archive_member": "telemetry/service-cleanup.json",
+          "status": "COPIED",
+          "sha256": "ef9cae05626feeb8847540c02ac8671138dbc0357e7e1d2f37930ceeaac50f3b",
+          "bytes": 763
+        },
+        {
+          "archive_member": "kernel.log",
+          "status": "COPIED",
+          "sha256": "cd12b070fc3fd3004bb136882b38dd99bd187fb2e27c4af74f3826495f4876e6",
+          "bytes": 1882
+        },
+        {
+          "archive_member": "W14WaveBGRHGlobal-resource.log",
+          "status": "COPIED",
+          "sha256": "58a1a012bd83738b77607734733a07420406750c46ec9afc52d78f231447b6aa",
+          "bytes": 868
+        },
+        {
+          "archive_member": "verdict.json",
+          "status": "COPIED",
+          "sha256": "8644d0630fdb7761c83328d06b2859e936671aa52ab7e4ba845d3732ba6cc732",
+          "bytes": 1890
+        },
+        {
+          "archive_member": "cleanup-receipt.json",
+          "status": "COPIED",
+          "sha256": "cfdfa244f3bb195d24542804be21554a327dfa1c2dfd87b4c5cbf17f441cc59b",
+          "bytes": 3383
+        },
+        {
+          "archive_member": "W14WaveBGRHGlobal.lean",
+          "status": "COPIED",
+          "sha256": "82b1f50b74b0a27b43dbe68834081182a3949c08a108d422f32d775f98dae54e",
+          "bytes": 2178
+        },
+        {
+          "archive_member": "W14WaveBGRHGlobal.olean",
+          "status": "COPIED",
+          "sha256": "8cbef0697e2d63513c42d2de9e950aed459e7472739f315315ed7192f9667b2f",
+          "bytes": 14968
+        }
+      ],
+      "scope": "Exact artifact custody only; scientific acceptance is stated in the study report."
+    },
+    {
+      "label": "negative-family-attempt1",
+      "source_run": 48644212694,
+      "source_head": "22ba74e38a93b66b360badf50c82c42b07d55faa",
+      "artifact_id": 16455996667,
+      "zip_bytes": 385320,
+      "zip_sha256": "a931c56afb3e7066640d21e7d3868701f7757624bd7cefcd810ccd6a4ebe06b5",
+      "zip_crc": "PASS",
+      "parts": [
+        {
+          "path": "artifact-16455996667.zip",
+          "bytes": 385320,
+          "sha256": "a931c56afb3e7066640d21e7d3868701f7757624bd7cefcd810ccd6a4ebe06b5"
+        }
+      ],
+      "selected_receipts": [
+        {
+          "archive_member": "compile-summary.json",
+          "status": "COPIED",
+          "sha256": "a7fbe488d1e923b75059c3029f49a4bdfac896cd8f91d90adb6576490713c330",
+          "bytes": 3447
+        },
+        {
+          "archive_member": "W09ContinuationAudit.log",
+          "status": "ABSENT"
+        },
+        {
+          "archive_member": "W09ContinuationAudit-resource.log",
+          "status": "ABSENT"
+        },
+        {
+          "archive_member": "verdict.json",
+          "status": "ABSENT"
+        },
+        {
+          "archive_member": "audit-controls.json",
+          "status": "COPIED",
+          "sha256": "917e624b06fda3e74b2e937246c261748c603fdbe0ac62c3aebe82d7c9366284",
+          "bytes": 1067
+        },
+        {
+          "archive_member": "audit-controls-optimized.json",
+          "status": "COPIED",
+          "sha256": "917e624b06fda3e74b2e937246c261748c603fdbe0ac62c3aebe82d7c9366284",
+          "bytes": 1067
+        },
+        {
+          "archive_member": "environment-identity.json",
+          "status": "COPIED",
+          "sha256": "4e95e6a016e79d5ee9e9b4d8a88d9848db00f0f8be03a89859dee98d2d526261",
+          "bytes": 861
+        },
+        {
+          "archive_member": "protocol.json",
+          "status": "COPIED",
+          "sha256": "0cb06c8e976a7600f94aefff913a26affe89d5d538002ccab67badb34feccf16",
+          "bytes": 3216
+        },
+        {
+          "archive_member": "W09NegativeShiftFamilies.log",
+          "status": "COPIED",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "archive_member": "W09NegativeShiftFamilies-resource.log",
+          "status": "COPIED",
+          "sha256": "7138b5e916c31871bf2ebcade71dec8cd4df86b6f6f1a8657d74bf9a6fc52de0",
+          "bytes": 887
+        },
+        {
+          "archive_member": "W09RealPerron.log",
+          "status": "COPIED",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "archive_member": "W09RealPerron-resource.log",
+          "status": "COPIED",
+          "sha256": "b4432b7b536acdee2aa828f1fd70df2e21b1614420e7b8854b2823df8b795206",
+          "bytes": 864
+        },
+        {
+          "archive_member": "W09NegativeShiftIdentity.log",
+          "status": "COPIED",
+          "sha256": "8a90193f34468fc6dc8005c5983ecc9f49ed7f2332572c4b81ea9b32061bd93f",
+          "bytes": 2649
+        },
+        {
+          "archive_member": "W09NegativeShiftIdentity-resource.log",
+          "status": "COPIED",
+          "sha256": "575e1dabcafe528525607e56b9b4d8474d749f74cdf549dba34c7595031ebf9d",
+          "bytes": 923
+        },
+        {
+          "archive_member": "W09NegativeShiftEstimates.log",
+          "status": "COPIED",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "archive_member": "W09NegativeShiftEstimates-resource.log",
+          "status": "COPIED",
+          "sha256": "ecefc4f8560e36f94abbf7e679dc8045a6e816c8f1c0ea6a0922bcec72ac749e",
+          "bytes": 888
+        },
+        {
+          "archive_member": "W09NormalizedNegativeShift.log",
+          "status": "COPIED",
+          "sha256": "8ee6f347551909f91226d5e2f5bfdb7ad8be0dfd1dd2c4bc267c26dd43f64fdb",
+          "bytes": 1299
+        },
+        {
+          "archive_member": "W09NormalizedNegativeShift-resource.log",
+          "status": "COPIED",
+          "sha256": "d011db045b380913ff27709892a5b98c339d14f4617c99aaba6473ae8828e47e",
+          "bytes": 924
+        }
+      ],
+      "scope": "Exact artifact custody only; scientific acceptance is stated in the study report."
+    },
+    {
+      "label": "negative-family-attempt2",
+      "source_run": 48646161151,
+      "source_head": "56fb030e970f21fd4ba0858411f5734726104d45",
+      "artifact_id": 16456377300,
+      "zip_bytes": 386634,
+      "zip_sha256": "bec3502872ef14a57b1e4338b2a28d4fff4f884ff74598cedc18269bc015d030",
+      "zip_crc": "PASS",
+      "parts": [
+        {
+          "path": "artifact-16456377300.zip",
+          "bytes": 386634,
+          "sha256": "bec3502872ef14a57b1e4338b2a28d4fff4f884ff74598cedc18269bc015d030"
+        }
+      ],
+      "selected_receipts": [
+        {
+          "archive_member": "compile-summary.json",
+          "status": "COPIED",
+          "sha256": "42951f696c896c1becab12d375a5667386cfa0680c9615c50a5f8e653469ad72",
+          "bytes": 3451
+        },
+        {
+          "archive_member": "W09ContinuationAudit.log",
+          "status": "ABSENT"
+        },
+        {
+          "archive_member": "W09ContinuationAudit-resource.log",
+          "status": "ABSENT"
+        },
+        {
+          "archive_member": "verdict.json",
+          "status": "ABSENT"
+        },
+        {
+          "archive_member": "audit-controls.json",
+          "status": "COPIED",
+          "sha256": "917e624b06fda3e74b2e937246c261748c603fdbe0ac62c3aebe82d7c9366284",
+          "bytes": 1067
+        },
+        {
+          "archive_member": "audit-controls-optimized.json",
+          "status": "COPIED",
+          "sha256": "917e624b06fda3e74b2e937246c261748c603fdbe0ac62c3aebe82d7c9366284",
+          "bytes": 1067
+        },
+        {
+          "archive_member": "environment-identity.json",
+          "status": "COPIED",
+          "sha256": "4e95e6a016e79d5ee9e9b4d8a88d9848db00f0f8be03a89859dee98d2d526261",
+          "bytes": 861
+        },
+        {
+          "archive_member": "protocol.json",
+          "status": "COPIED",
+          "sha256": "1749c971216e663bab030168325f37240f501d1c8bc1350a01dfd74747db9047",
+          "bytes": 3216
+        },
+        {
+          "archive_member": "W09NegativeShiftFamilies.log",
+          "status": "COPIED",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "archive_member": "W09NegativeShiftFamilies-resource.log",
+          "status": "COPIED",
+          "sha256": "e1a68035e318d2c6c7a9ffce27860676f5792497177441e263b1bc54c3ca3bbe",
+          "bytes": 887
+        },
+        {
+          "archive_member": "W09RealPerron.log",
+          "status": "COPIED",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "archive_member": "W09RealPerron-resource.log",
+          "status": "COPIED",
+          "sha256": "c1f3b89a38f05735d9a523be4d6679de29b8bb4f3f9faccbed7c4915339cefb1",
+          "bytes": 864
+        },
+        {
+          "archive_member": "W09NegativeShiftIdentity.log",
+          "status": "COPIED",
+          "sha256": "9ba40c5dcbd74963ca71a9e66b9b406f471921cd4dcd7e75425a3310d7180a60",
+          "bytes": 2649
+        },
+        {
+          "archive_member": "W09NegativeShiftIdentity-resource.log",
+          "status": "COPIED",
+          "sha256": "8660cb2baa7d3f5b5d87f69e4f15c04e4c234cfd247aa073a72d60ddf3ddbdc5",
+          "bytes": 923
+        },
+        {
+          "archive_member": "W09NegativeShiftEstimates.log",
+          "status": "COPIED",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "archive_member": "W09NegativeShiftEstimates-resource.log",
+          "status": "COPIED",
+          "sha256": "8c08de4aba87fcf8d3e0897c7b5a228fa49001146f8a002b579d15c7e66cd409",
+          "bytes": 888
+        },
+        {
+          "archive_member": "W09NormalizedNegativeShift.log",
+          "status": "COPIED",
+          "sha256": "8ee6f347551909f91226d5e2f5bfdb7ad8be0dfd1dd2c4bc267c26dd43f64fdb",
+          "bytes": 1299
+        },
+        {
+          "archive_member": "W09NormalizedNegativeShift-resource.log",
+          "status": "COPIED",
+          "sha256": "3126a1b40b3b7161553a2c9b754898596a6649fba6d5d7c050ed8cad4ace1ec0",
+          "bytes": 924
+        }
+      ],
+      "scope": "Exact artifact custody only; scientific acceptance is stated in the study report."
+    },
+    {
+      "label": "negative-family-core-accepted",
+      "source_run": 48649456569,
+      "source_head": "2b513144fd62eaa8014e0e525b971b55922c0caa",
+      "artifact_id": 16457242760,
+      "zip_bytes": 788207,
+      "zip_sha256": "dfeff326ec4d08f834ff580a30a8b8846afaa081e999d90880c8f09fa0548df6",
+      "zip_crc": "PASS",
+      "parts": [
+        {
+          "path": "artifact-16457242760.zip",
+          "bytes": 788207,
+          "sha256": "dfeff326ec4d08f834ff580a30a8b8846afaa081e999d90880c8f09fa0548df6"
+        }
+      ],
+      "selected_receipts": [
+        {
+          "archive_member": "compile-summary.json",
+          "status": "COPIED",
+          "sha256": "1944cdcdc5ec847edb57f1cb7067f54d77e370a031c9e7ef92b2d9226ef63a5e",
+          "bytes": 3981
+        },
+        {
+          "archive_member": "W09ContinuationAudit.log",
+          "status": "COPIED",
+          "sha256": "136a9aa6afe934a0a839aa8cea42f0fcd74c4c7fcd8bba54d01624a6ae4a4218",
+          "bytes": 7752
+        },
+        {
+          "archive_member": "W09ContinuationAudit-resource.log",
+          "status": "COPIED",
+          "sha256": "3c5bc59df1786227e45c05f61ed31c029eddcd4009b0c42fad99146a29a36dbf",
+          "bytes": 877
+        },
+        {
+          "archive_member": "verdict.json",
+          "status": "COPIED",
+          "sha256": "bd08a1e8b2a683bdf8325eea182056677c634179b6b25a65e7f4d6a62310aab6",
+          "bytes": 6903
+        },
+        {
+          "archive_member": "audit-controls.json",
+          "status": "COPIED",
+          "sha256": "917e624b06fda3e74b2e937246c261748c603fdbe0ac62c3aebe82d7c9366284",
+          "bytes": 1067
+        },
+        {
+          "archive_member": "audit-controls-optimized.json",
+          "status": "COPIED",
+          "sha256": "917e624b06fda3e74b2e937246c261748c603fdbe0ac62c3aebe82d7c9366284",
+          "bytes": 1067
+        },
+        {
+          "archive_member": "environment-identity.json",
+          "status": "COPIED",
+          "sha256": "4e95e6a016e79d5ee9e9b4d8a88d9848db00f0f8be03a89859dee98d2d526261",
+          "bytes": 861
+        },
+        {
+          "archive_member": "protocol.json",
+          "status": "COPIED",
+          "sha256": "867e6d9a1c92af1e93629018f26b47d032b9ea3a7a7194528f1feb3343c948bc",
+          "bytes": 3217
+        },
+        {
+          "archive_member": "W09NegativeShiftFamilies.log",
+          "status": "COPIED",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "archive_member": "W09NegativeShiftFamilies-resource.log",
+          "status": "COPIED",
+          "sha256": "85f3e470a587f11db49387d2900ae0876f8149a03f15004a3876ba57d8e7bf9c",
+          "bytes": 887
+        },
+        {
+          "archive_member": "W09RealPerron.log",
+          "status": "COPIED",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "archive_member": "W09RealPerron-resource.log",
+          "status": "COPIED",
+          "sha256": "86139647d5da71beed02e41dee15027a2ae54aaad35288bf1f1100c8432ac74a",
+          "bytes": 864
+        },
+        {
+          "archive_member": "W09NegativeShiftIdentity.log",
+          "status": "COPIED",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "archive_member": "W09NegativeShiftIdentity-resource.log",
+          "status": "COPIED",
+          "sha256": "9c81bec2d0c84537c43664ff5780ebc5dd3fc7dde67ca892bf2e60d2d15d545d",
+          "bytes": 888
+        },
+        {
+          "archive_member": "W09NegativeShiftEstimates.log",
+          "status": "COPIED",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "archive_member": "W09NegativeShiftEstimates-resource.log",
+          "status": "COPIED",
+          "sha256": "2370095d77fb5cf3a6556f19bec847ba225d063415d5f910316dae267244f090",
+          "bytes": 889
+        },
+        {
+          "archive_member": "W09NormalizedNegativeShift.log",
+          "status": "COPIED",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "archive_member": "W09NormalizedNegativeShift-resource.log",
+          "status": "COPIED",
+          "sha256": "a5acff58a72b8faa7b490e22acff1f6679118c075599ac6bf537d752efd1af81",
+          "bytes": 890
+        }
+      ],
+      "scope": "Exact artifact custody only; scientific acceptance is stated in the study report."
+    },
+    {
+      "label": "negative-formula-expanded-accepted",
+      "source_run": 48651132405,
+      "source_head": "a3ace2f50ba430066ed5b2bd4b496c9091eb10ea",
+      "artifact_id": 16459151346,
+      "zip_bytes": 2055279,
+      "zip_sha256": "62daecb8105226baa086aecb99e4210492f68537104622266b605f09dd1a2c9c",
+      "zip_crc": "PASS",
+      "parts": [
+        {
+          "path": "artifact-16459151346.zip",
+          "bytes": 2055279,
+          "sha256": "62daecb8105226baa086aecb99e4210492f68537104622266b605f09dd1a2c9c"
+        }
+      ],
+      "selected_receipts": [
+        {
+          "archive_member": "compile-summary.json",
+          "status": "COPIED",
+          "sha256": "45827e223585fcb89068cfc044f357d8d302458390ba3b9bbe324dd7231934ef",
+          "bytes": 8685
+        },
+        {
+          "archive_member": "W09ContinuationAudit.log",
+          "status": "COPIED",
+          "sha256": "06ed835c9a9382bad2bfd849cf2e4d692b3d9bdcd1d217b1f803a040f6c2aeb2",
+          "bytes": 19155
+        },
+        {
+          "archive_member": "W09ContinuationAudit-resource.log",
+          "status": "COPIED",
+          "sha256": "6fc4bc6d41d5d26c40ceec99b9a2b5383a5d4ff9d0b85fd28bbd6f1607187193",
+          "bytes": 877
+        },
+        {
+          "archive_member": "verdict.json",
+          "status": "COPIED",
+          "sha256": "c8fdc57cfd6b50d83fc6b98cfd9e3c481dc0f966e29ef94779d4ad71521e45e5",
+          "bytes": 16719
+        },
+        {
+          "archive_member": "audit-controls.json",
+          "status": "COPIED",
+          "sha256": "917e624b06fda3e74b2e937246c261748c603fdbe0ac62c3aebe82d7c9366284",
+          "bytes": 1067
+        },
+        {
+          "archive_member": "audit-controls-optimized.json",
+          "status": "COPIED",
+          "sha256": "917e624b06fda3e74b2e937246c261748c603fdbe0ac62c3aebe82d7c9366284",
+          "bytes": 1067
+        },
+        {
+          "archive_member": "environment-identity.json",
+          "status": "COPIED",
+          "sha256": "4e95e6a016e79d5ee9e9b4d8a88d9848db00f0f8be03a89859dee98d2d526261",
+          "bytes": 861
+        },
+        {
+          "archive_member": "protocol.json",
+          "status": "COPIED",
+          "sha256": "61cba8f6eb1952d1ca7744a030331fc34f2fa7c0a1eff0588846e58bc3fb2e92",
+          "bytes": 8005
+        },
+        {
+          "archive_member": "targets.txt",
+          "status": "COPIED",
+          "sha256": "e727c1dfdda4b6f4500cd478c4aa69b2cc9252bd6fb9881834262e7b68a543b4",
+          "bytes": 1633
+        },
+        {
+          "archive_member": "W09NegativeShiftEstimates.log",
+          "status": "COPIED",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "archive_member": "W09NegativeShiftEstimates-resource.log",
+          "status": "COPIED",
+          "sha256": "bc09bdd4c30f6a6c4ed975b97ad2e63219bed38be4bf58828005d539b47a60db",
+          "bytes": 888
+        },
+        {
+          "archive_member": "W09RealPerron.log",
+          "status": "COPIED",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "archive_member": "W09RealPerron-resource.log",
+          "status": "COPIED",
+          "sha256": "753ab04809b9eb88ef05c9aa27cc238f5a254bf3f50bb453a3c2457220dde93b",
+          "bytes": 864
+        },
+        {
+          "archive_member": "W09NegativeShiftFamilies.log",
+          "status": "COPIED",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "archive_member": "W09NegativeShiftFamilies-resource.log",
+          "status": "COPIED",
+          "sha256": "e8a483540bfcff0b9b16602abeaada0b651eac938384424711ab2da7d529ce94",
+          "bytes": 887
+        },
+        {
+          "archive_member": "W09NegativeShiftIdentity.log",
+          "status": "COPIED",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "archive_member": "W09NegativeShiftIdentity-resource.log",
+          "status": "COPIED",
+          "sha256": "c459227e892d38d093f42fb72c76d3650b94f18a8730035a9eeadd29d7139a26",
+          "bytes": 888
+        },
+        {
+          "archive_member": "W09NormalizedNegativeShift.log",
+          "status": "COPIED",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "archive_member": "W09NormalizedNegativeShift-resource.log",
+          "status": "COPIED",
+          "sha256": "30f36af870e895b4cb777bfc45da4797524536bc22473ab0ba1494dda4f76f8b",
+          "bytes": 890
+        },
+        {
+          "archive_member": "W09NegativeGammaDerivative.log",
+          "status": "COPIED",
+          "sha256": "0108e663a1d9d6c59e45022ec782a967f3daa9bab70004baa2260d6b5065b842",
+          "bytes": 255
+        },
+        {
+          "archive_member": "W09NegativeGammaDerivative-resource.log",
+          "status": "COPIED",
+          "sha256": "600b8b63233ac1bf6cb640da4f24a0363dd896bb36febab8fc4b1a0528bb7eb8",
+          "bytes": 890
+        },
+        {
+          "archive_member": "W09NegativeGammaSeries.log",
+          "status": "COPIED",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "archive_member": "W09NegativeGammaSeries-resource.log",
+          "status": "COPIED",
+          "sha256": "ff5fc0750f20904c59ca690a8e22141233adacd6bb4699e18b998b15e155aaa5",
+          "bytes": 883
+        },
+        {
+          "archive_member": "W09NegativeLogDerivative.log",
+          "status": "COPIED",
+          "sha256": "e988c562fbaa92d1350eaebda191021b89e840fece4633e8686d52b29c9a3b4b",
+          "bytes": 827
+        },
+        {
+          "archive_member": "W09NegativeLogDerivative-resource.log",
+          "status": "COPIED",
+          "sha256": "04c905aa1c4e2a544b6ae36c8a7e0eb1721b3d845cf5178c3034f6bb295b910d",
+          "bytes": 888
+        },
+        {
+          "archive_member": "W09NegativeZeroDerivative.log",
+          "status": "COPIED",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "archive_member": "W09NegativeZeroDerivative-resource.log",
+          "status": "COPIED",
+          "sha256": "23c4baca7c3baa91da9c11fc21ca66dc5b0f996d630395e51f7a80dd15a35279",
+          "bytes": 889
+        },
+        {
+          "archive_member": "W09NegativeDerivativeAssembly.log",
+          "status": "COPIED",
+          "sha256": "13247445e6cd086cfc0154e5d5564633dbfddacb4bfb2f7fc581cb8e17359268",
+          "bytes": 522
+        },
+        {
+          "archive_member": "W09NegativeDerivativeAssembly-resource.log",
+          "status": "COPIED",
+          "sha256": "098ecf2eb6304e152e59d8294b436844096bf22dd5bc2364bf360507166aa480",
+          "bytes": 896
+        },
+        {
+          "archive_member": "W09NegativeUnpairedIdentity.log",
+          "status": "COPIED",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "archive_member": "W09NegativeUnpairedIdentity-resource.log",
+          "status": "COPIED",
+          "sha256": "9188bd18a50b24df662b6d643796f38e93cc697c65825351edd121fad4f23cce",
+          "bytes": 893
+        },
+        {
+          "archive_member": "W09NormalizedUnpairedIdentity.log",
+          "status": "COPIED",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "archive_member": "W09NormalizedUnpairedIdentity-resource.log",
+          "status": "COPIED",
+          "sha256": "ac9388d58afb80f79ed86541a0e95af4b17e5857565d57b5e8705f5f3ef91d93",
+          "bytes": 897
+        }
+      ],
+      "scope": "Exact artifact custody only; scientific acceptance is stated in the study report."
+    }
+  ]
+}

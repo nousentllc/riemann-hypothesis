@@ -1,0 +1,96 @@
+FM06.W09.NegativeShift.zeroGeometry {a : ℝ} (ha0 : 0 < a) (haHalf : a < 1 / 2) {ρ : ℂ} (hρ : ρ.re = 1 / 2) :
+  1 < 2 - a ∧ (ρ + ↑a).re < 1 ∧ ρ + ↑a ≠ 0 ∧ ‖ρ‖ ≤ ‖ρ + ↑a‖
+'FM06.W09.NegativeShift.zeroGeometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.W09.NegativeShift.gammaGeometry {a : ℝ} (ha0 : 0 < a) (haHalf : a < 1 / 2) (κ : ℕ) (hκ : κ = 0 ∨ κ = 1) (k : ℕ) :
+  (↑a - ↑(2 * k + κ)).re < 1 ∧ ↑a - ↑(2 * k + κ) ≠ 0 ∧ (1 ≤ k → ↑k ≤ ‖↑a - ↑(2 * k + κ)‖)
+'FM06.W09.NegativeShift.gammaGeometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.W09.NegativeShift.pairDomination :
+  ∃ C,
+    0 ≤ C ∧
+      (∀ (x : ℝ),
+          0 < x →
+            ∀ (a : ℝ),
+              0 < a →
+                a < 1 / 2 →
+                  ∀ (ρ : ℂ),
+                    ρ.re = 1 / 2 → ∫ (t : ℝ), ‖LLS.LogAux.lpair x (ρ + ↑a) t‖ ≤ C * x ^ 2 / ‖ρ + ↑a‖ ^ (1 + 1 / 2)) ∧
+        ∀ (x : ℝ),
+          0 < x →
+            ∀ (a : ℝ),
+              0 < a →
+                a < 1 / 2 →
+                  ∀ (κ : ℕ),
+                    κ = 0 ∨ κ = 1 →
+                      ∀ (k : ℕ),
+                        ∫ (t : ℝ), ‖LLS.LogAux.lpair x (↑a - ↑(2 * k + κ)) t‖ ≤
+                          C * x ^ 2 / ‖↑a - ↑(2 * k + κ)‖ ^ (1 + 1 / 2)
+'FM06.W09.NegativeShift.pairDomination' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.W09.RealPerron.term_mul_lkern_real (a : ℕ → ℂ) (t x : ℝ) (hx : 0 ≤ x) (n : ℕ) :
+  LSeries.term a (2 + ↑t * Complex.I) n * LLS.LogAux.lkern x t = if n = 0 then 0 else a n * LLS.LogAux.lkern (x / ↑n) t
+'FM06.W09.RealPerron.term_mul_lkern_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.W09.RealPerron.perron_log_weighted_real_of_bracket (a : ℕ → ℂ) (ha : Summable fun n => ‖a n‖ / ↑n ^ 2) (x : ℝ)
+  (hx : 0 < x) (N : ℕ) (hNx : ↑N ≤ x) (hxN : x < ↑N + 1) :
+  ∑ n ∈ Finset.range (N + 1), a n * ↑(Real.log (x / ↑n)) =
+    1 / (2 * ↑Real.pi) * ∫ (t : ℝ), LSeries a (2 + ↑t * Complex.I) * LLS.LogAux.lkern x t
+'FM06.W09.RealPerron.perron_log_weighted_real_of_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.W09.RealPerron.perron_log_weighted_real (a : ℕ → ℂ) (ha : Summable fun n => ‖a n‖ / ↑n ^ 2) (x : ℝ) (hx : 0 < x) :
+  ∑ n ∈ Finset.range (⌊x⌋₊ + 1), a n * ↑(Real.log (x / ↑n)) =
+    1 / (2 * ↑Real.pi) * ∫ (t : ℝ), LSeries a (2 + ↑t * Complex.I) * LLS.LogAux.lkern x t
+'FM06.W09.RealPerron.perron_log_weighted_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.W09.NegativeShift.zeroFamily {N : ℕ} [NeZero N] (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf)
+  {χ : DirichletCharacter ℂ N} (hprim : χ.IsPrimitive) (hχ : χ ≠ 1) (x : ℝ) (hx : 1 ≤ x) (a : ℝ) (ha0 : 0 < a)
+  (haHalf : a < 1 / 2) :
+  (∀ (ρ : { ρ // DirichletCharacter.completedLFunction χ ρ = 0 }),
+      MeasureTheory.Integrable (FM06.W09.NegativeShift.zeroPairFamily χ x a ρ) MeasureTheory.volume) ∧
+    (Summable fun ρ => ∫ (t : ℝ), ‖FM06.W09.NegativeShift.zeroPairFamily χ x a ρ t‖) ∧
+      Summable (FM06.W09.NegativeShift.zeroResidueFamily χ x a) ∧
+        1 / (2 * ↑Real.pi) *
+            ∫ (t : ℝ),
+              ∑' (ρ : { ρ // DirichletCharacter.completedLFunction χ ρ = 0 }),
+                FM06.W09.NegativeShift.zeroPairFamily χ x a ρ t =
+          ∑' (ρ : { ρ // DirichletCharacter.completedLFunction χ ρ = 0 }),
+            FM06.W09.NegativeShift.zeroResidueFamily χ x a ρ
+'FM06.W09.NegativeShift.zeroFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.W09.NegativeShift.gammaFamily (x : ℝ) (hx : 1 ≤ x) (a : ℝ) (ha0 : 0 < a) (haHalf : a < 1 / 2) (κ : ℕ)
+  (hκ : κ = 0 ∨ κ = 1) :
+  (∀ (k : ℕ), MeasureTheory.Integrable (FM06.W09.NegativeShift.gammaPairFamily x a κ k) MeasureTheory.volume) ∧
+    (Summable fun k => ∫ (t : ℝ), ‖FM06.W09.NegativeShift.gammaPairFamily x a κ k t‖) ∧
+      Summable (FM06.W09.NegativeShift.gammaResidueFamily x a κ) ∧
+        1 / (2 * ↑Real.pi) * ∫ (t : ℝ), ∑' (k : ℕ), FM06.W09.NegativeShift.gammaPairFamily x a κ k t =
+          ∑' (k : ℕ), FM06.W09.NegativeShift.gammaResidueFamily x a κ k
+'FM06.W09.NegativeShift.gammaFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.W09.NegativeShift.shifted_identity_negative {N : ℕ} [NeZero N] (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf)
+  {χ : DirichletCharacter ℂ N} (hprim : χ.IsPrimitive) (hχ : χ ≠ 1) (x : ℝ) (hx : 1 ≤ x) (τ : ℝ) (hτ : -(1 / 2) < τ)
+  (hτneg : τ < 0) :
+  (Summable fun ρ =>
+      ↑(analyticOrderNatAt (DirichletCharacter.completedLFunction χ) ↑ρ) * LLS.ShiftLogAux.Rw x (↑ρ - ↑τ)) ∧
+    (Summable fun k => LLS.ShiftLogAux.Rw x (-(↑τ + ↑(2 * k + Erdos985.Analytic.parity χ)))) ∧
+      ∑ n ∈ Finset.range (⌊x⌋₊ + 1), ↑(ArithmeticFunction.vonMangoldt n) * χ ↑n * ↑n ^ (-↑τ) * ↑(Real.log (x / ↑n)) =
+        -∑' (ρ : { ρ // DirichletCharacter.completedLFunction χ ρ = 0 }),
+                ↑(analyticOrderNatAt (DirichletCharacter.completedLFunction χ) ↑ρ) * LLS.ShiftLogAux.Rw x (↑ρ - ↑τ) -
+            ∑' (k : ℕ), LLS.ShiftLogAux.Rw x (-(↑τ + ↑(2 * k + Erdos985.Analytic.parity χ))) -
+          deriv (DirichletCharacter.LFunction χ) (2 + ↑τ) / DirichletCharacter.LFunction χ (2 + ↑τ) * ↑(Real.log x)
+'FM06.W09.NegativeShift.shifted_identity_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.W09.NegativeShift.pairedNegativeShiftIdentity {N : ℕ} [NeZero N]
+  (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf) {χ : DirichletCharacter ℂ N} (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)
+  (x : ℝ) (hx : 1 ≤ x) (a : ℝ) (ha0 : 0 < a) (haHalf : a < 1 / 2) :
+  Summable (FM06.W09.NegativeShift.zeroResidueFamily χ x a) ∧
+    Summable (FM06.W09.NegativeShift.gammaResidueFamily x a (Erdos985.Analytic.parity χ)) ∧
+      ∑ n ∈ Finset.range (⌊x⌋₊ + 1), ↑(ArithmeticFunction.vonMangoldt n) * χ ↑n * ↑n ^ ↑a * ↑(Real.log (x / ↑n)) =
+        -∑' (ρ : { ρ // DirichletCharacter.completedLFunction χ ρ = 0 }),
+                FM06.W09.NegativeShift.zeroResidueFamily χ x a ρ -
+            ∑' (k : ℕ), FM06.W09.NegativeShift.gammaResidueFamily x a (Erdos985.Analytic.parity χ) k -
+          deriv (DirichletCharacter.LFunction χ) (2 - ↑a) / DirichletCharacter.LFunction χ (2 - ↑a) * ↑(Real.log x)
+'FM06.W09.NegativeShift.pairedNegativeShiftIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+FM06.W09.NegativeShift.normalizedPairedNegativeShiftIdentity {N : ℕ} [NeZero N]
+  (hGRH : Erdos985.DirichletLNonvanishingRightOfHalf) {χ : DirichletCharacter ℂ N} (hprim : χ.IsPrimitive) (hχ : χ ≠ 1)
+  (x : ℝ) (hx : 1 ≤ x) (a : ℝ) (ha0 : 0 < a) (haHalf : a < 1 / 2) :
+  ∑ n ∈ Finset.range (⌊x⌋₊ + 1), ↑(ArithmeticFunction.vonMangoldt n) * χ ↑n * ↑((↑n / x) ^ a) * ↑(Real.log (x / ↑n)) =
+    ↑x ^ (-↑a) *
+      (-∑' (ρ : { ρ // DirichletCharacter.completedLFunction χ ρ = 0 }),
+              FM06.W09.NegativeShift.zeroResidueFamily χ x a ρ -
+          ∑' (k : ℕ), FM06.W09.NegativeShift.gammaResidueFamily x a (Erdos985.Analytic.parity χ) k -
+        deriv (DirichletCharacter.LFunction χ) (2 - ↑a) / DirichletCharacter.LFunction χ (2 - ↑a) * ↑(Real.log x))
+'FM06.W09.NegativeShift.normalizedPairedNegativeShiftIdentity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,42 @@
+W09NegativeShiftIdentity.lean:82:4: error: Type mismatch: After simplification, term
+  hZF.left
+ has type
+  ∀ (ρ : { ρ // DirichletCharacter.completedLFunction χ ρ = 0 }), Integrable (zeroPairFamily χ x (-τ) ρ) volume
+but is expected to have type
+  ∀ (ρ : { ρ // Λf ρ = 0 }), Integrable (fun t => ↑(analyticOrderNatAt Λf ↑ρ) * lpair x (↑ρ + -↑τ) t) volume
+W09NegativeShiftIdentity.lean:122:4: error: Type mismatch: After simplification, term
+  hGF.left
+ has type
+  ∀ (k : ℕ), Integrable (gammaPairFamily x (-τ) (parity χ) k) volume
+but is expected to have type
+  ∀ (k : ℕ), Integrable (fun t => lpair x (-↑τ + -↑(2 * k + parity χ)) t) volume
+W09NegativeShiftIdentity.lean:236:4: error: Type mismatch: After simplification, term
+  hZF.right.right.left
+ has type
+  Summable (zeroResidueFamily χ x (-τ))
+but is expected to have type
+  Summable fun ρ => ↑(analyticOrderNatAt Λf ↑ρ) * Rw x (↑ρ + -↑τ)
+W09NegativeShiftIdentity.lean:238:4: error: Type mismatch: After simplification, term
+  hGF.right.right.left
+ has type
+  Summable (gammaResidueFamily x (-τ) (parity χ))
+but is expected to have type
+  Summable fun k => Rw x (-↑τ + -↑(2 * k + parity χ))
+W09NegativeShiftIdentity.lean:270:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  And (Summable fun ρ => ↑(analyticOrderNatAt (DirichletCharacter.completedLFunction χ) ↑ρ) * Rw x (↑ρ + ↑a))
+    ((Summable fun k => Rw x (↑a + -↑(2 * k + parity χ))) ∧
+      ∑ x_1 ∈ Finset.range (⌊x⌋₊ + 1), ↑(Λ x_1) * χ ↑x_1 * ↑x_1 ^ ↑a * ↑(Real.log (x / ↑x_1)) =
+        -(deriv (DirichletCharacter.LFunction χ) (-↑a + 2) / DirichletCharacter.LFunction χ (-↑a + 2) * ↑(Real.log x)) +
+          (-∑' (k : ℕ), Rw x (↑a + -↑(2 * k + parity χ)) +
+            -∑' (ρ : { ρ // DirichletCharacter.completedLFunction χ ρ = 0 }),
+                ↑(analyticOrderNatAt (DirichletCharacter.completedLFunction χ) ↑ρ) * Rw x (↑ρ + ↑a)))
+but is expected to have type
+  And (Summable (zeroResidueFamily χ x a))
+    (Summable (gammaResidueFamily x a (parity χ)) ∧
+      ∑ n ∈ Finset.range (⌊x⌋₊ + 1), ↑(Λ n) * χ ↑n * ↑n ^ ↑a * ↑(Real.log (x / ↑n)) =
+        -(deriv (DirichletCharacter.LFunction χ) (-↑a + 2) / DirichletCharacter.LFunction χ (-↑a + 2) * ↑(Real.log x)) +
+          (-∑' (k : ℕ), Rw x (↑a + -↑(2 * k + parity χ)) +
+            -∑' (ρ : { ρ // DirichletCharacter.completedLFunction χ ρ = 0 }),
+                ↑(analyticOrderNatAt (DirichletCharacter.completedLFunction χ) ↑ρ) * Rw x (↑ρ + ↑a)))

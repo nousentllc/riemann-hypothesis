@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "roots": {
+    "FM06.WaveB.finitePremise": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.W09.TailAdapter.tailArithmetic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.W09.LLSAdapter.llsOutsideOfGRH": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.WaveB.GRHComposition.globalSharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.WaveB.GRHComposition.globalSharpEquality": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.WaveB.GRHComposition.globalStrict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FM06.WaveB.GRHComposition.weakUniversalIffCoefficient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "new_global_roots": [
+    "FM06.WaveB.GRHComposition.globalSharp",
+    "FM06.WaveB.GRHComposition.globalSharpEquality",
+    "FM06.WaveB.GRHComposition.globalStrict",
+    "FM06.WaveB.GRHComposition.weakUniversalIffCoefficient"
+  ],
+  "remaining_premises": [
+    "FM06.W09.Global.MiddlePremises",
+    "Erdos985.DirichletLNonvanishingRightOfHalf"
+  ],
+  "source_sha256": "82b1f50b74b0a27b43dbe68834081182a3949c08a108d422f32d775f98dae54e",
+  "olean_sha256": "8cbef0697e2d63513c42d2de9e950aed459e7472739f315315ed7192f9667b2f",
+  "olean_bytes": 14968,
+  "wall_time": "9:04.96",
+  "peak_rss_kib": 12009040,
+  "major_page_faults": 2492673,
+  "fresh_bridge_receipt_sha256": "1b3b6ec61ee7b03b1ea005b698c120ec9eadee2dbc2920e644e107076ff9ad18",
+  "scope": "Actual accepted full100 finite and tail proof objects joined with the freshly compiled precise GRH-to-LLS bridge in one Lean environment. The middle exclusions and external GRH proposition remain explicit. Kernel compilation/axiom audit only; no independent global replay claimed."
+}

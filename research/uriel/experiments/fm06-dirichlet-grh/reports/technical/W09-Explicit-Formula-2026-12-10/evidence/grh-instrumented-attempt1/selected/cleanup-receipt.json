@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "resource_root": "/home/runner/work/_temp",
+  "outcomes": {
+    "image": "already_absent",
+    "mount": "unmounted_or_absent",
+    "swap": "already_absent"
+  },
+  "errors": [],
+  "commands": [
+    {
+      "argv": [
+        "findmnt",
+        "--json",
+        "--mountpoint",
+        "/home/runner/work/_temp/w14d10-imports",
+        "--output",
+        "TARGET,SOURCE,FSTYPE"
+      ],
+      "exit_code": 1,
+      "elapsed_seconds": 0.002,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "swapon",
+        "--show=NAME",
+        "--raw",
+        "--noheadings"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.001,
+      "stdout": "/dev/zram0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "swapon",
+        "--show=NAME",
+        "--raw",
+        "--noheadings"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.001,
+      "stdout": "/dev/zram0\n",
+      "stderr": ""
+    }
+  ],
+  "holder_processes_signalled": false,
+  "force_or_lazy_unmount_used": false,
+  "command_timeouts_terminate_only_own_subprocess": true
+}

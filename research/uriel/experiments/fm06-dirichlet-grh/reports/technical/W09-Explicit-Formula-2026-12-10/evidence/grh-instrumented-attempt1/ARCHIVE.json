@@ -1,0 +1,57 @@
+{
+  "label": "grh-instrumented-attempt1",
+  "source_run": 48644212377,
+  "source_head": "22ba74e38a93b66b360badf50c82c42b07d55faa",
+  "artifact_id": 16454296966,
+  "zip_bytes": 53082757,
+  "zip_sha256": "22268614f42ba1616126d4a658f608de0312e632c9243182be76d9b46bca2de8",
+  "zip_crc": "PASS",
+  "parts": [
+    {
+      "path": "artifact-16454296966.zip",
+      "bytes": 53082757,
+      "sha256": "22268614f42ba1616126d4a658f608de0312e632c9243182be76d9b46bca2de8"
+    }
+  ],
+  "selected_receipts": [
+    {
+      "archive_member": "resource-controls-live.log",
+      "status": "COPIED",
+      "sha256": "f89a98dad10110c9cc37d0939812cb8e8d715963b01077bed3bc3348647bbf8b",
+      "bytes": 1330
+    },
+    {
+      "archive_member": "resource-controls/LIVE-CONTROLS.json",
+      "status": "ABSENT"
+    },
+    {
+      "archive_member": "resource-controls/oom/last-snapshot.json",
+      "status": "COPIED",
+      "sha256": "2f1b3a6b9d660de7b5ffa0647932c1b67e165099a3571609331b25e68f288c4c",
+      "bytes": 6855
+    },
+    {
+      "archive_member": "resource-controls/oom/service-journal-before-cleanup.log",
+      "status": "COPIED",
+      "sha256": "2f84a3a08821cc9dc69cf488c11d13bb35cba418a4b3a6954e80654b4cbfb041",
+      "bytes": 945
+    },
+    {
+      "archive_member": "resource-controls/oom/service-cleanup.json",
+      "status": "COPIED",
+      "sha256": "2480dc3a8428cac3e6dda19b0e772d56d3dc513fb1d6b1b82988d0b5e9573213",
+      "bytes": 742
+    },
+    {
+      "archive_member": "cleanup-receipt.json",
+      "status": "COPIED",
+      "sha256": "f66b968b0877a2ff288132cbba1109771b0e870129396cd9ae3fbda3b83b171a",
+      "bytes": 1122
+    },
+    {
+      "archive_member": "verdict.json",
+      "status": "ABSENT"
+    }
+  ],
+  "scope": "Exact artifact custody only; scientific acceptance is stated in the study report."
+}
