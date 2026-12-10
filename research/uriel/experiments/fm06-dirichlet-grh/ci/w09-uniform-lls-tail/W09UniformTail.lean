@@ -239,7 +239,8 @@ theorem logRatioMono {a b : ℝ} (ha : 1<a) (hab : a≤b) :
   have hu := mul_le_mul_of_nonneg_right hr (sub_nonneg.mpr hab)
   have hdiv : (b-a)/a = b/a-1 := by field_simp [ha0.ne']
   have hstep : Real.log b ≤ Real.log a+(Real.log a/(a-1))*(b-a) := by
-    rw [one_div, ← div_eq_mul_inv, mul_comm a⁻¹ (b-a)] at hu
+    have he : (1/a)*(b-a)=(b-a)/a := by ring
+    rw [he] at hu
     linarith only [h1,hu,hdiv]
   apply (div_le_iff₀ (by linarith : 0<b-1)).2
   calc
