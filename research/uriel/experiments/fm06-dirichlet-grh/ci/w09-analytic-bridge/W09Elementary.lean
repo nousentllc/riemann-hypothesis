@@ -22,13 +22,17 @@ theorem atanhEnclosure (x : ℝ) (h0 : 0 ≤ x) (h1 : x < 1) (N : ℕ) :
   unfold atanhTail
   constructor <;> linarith
 
-theorem log2Bounds : (693147180:ℝ)/1000000000 ≤ Real.log (2:ℝ) ∧
-    Real.log (2:ℝ) ≤ (693147181:ℝ)/1000000000 := by
-  have h := atanhEnclosure ((1:ℝ)/3) (by norm_num) (by norm_num) 12
-  rw [show (1+((1:ℝ)/3))/(1-((1:ℝ)/3)) = (2:ℝ) by norm_num] at h
+theorem log2Precise : (693147180559945:ℝ)/1000000000000000 ≤ Real.log 2 ∧
+    Real.log 2 ≤ (693147180559946:ℝ)/1000000000000000 := by
+  have h := atanhEnclosure (1/3:ℝ) (by norm_num) (by norm_num) 20
+  rw [show (1+(1/3:ℝ))/(1-(1/3:ℝ)) = (2:ℝ) by norm_num] at h
   norm_num [atanhSum,atanhTail,Finset.sum_range_succ] at h
   rcases h with ⟨hl,hu⟩
   constructor <;> linarith
+
+theorem log2Bounds : (693147180:ℝ)/1000000000 ≤ Real.log 2 ∧
+    Real.log 2 ≤ (693147181:ℝ)/1000000000 := by
+  constructor <;> linarith [log2Precise.1,log2Precise.2]
 
 theorem log3Bounds : (1098612288:ℝ)/1000000000 ≤ Real.log (3:ℝ) ∧
     Real.log (3:ℝ) ≤ (1098612289:ℝ)/1000000000 := by
@@ -37,7 +41,7 @@ theorem log3Bounds : (1098612288:ℝ)/1000000000 ≤ Real.log (3:ℝ) ∧
   rw [Real.log_div (by norm_num) (by norm_num), Real.log_pow] at h
   norm_num [atanhSum,atanhTail,Finset.sum_range_succ] at h
   rcases h with ⟨hl,hu⟩
-  rcases log2Bounds with ⟨h2l,h2u⟩
+  rcases log2Precise with ⟨h2l,h2u⟩
   constructor <;> linarith
 
 theorem log4Bounds : (1386294361:ℝ)/1000000000 ≤ Real.log (4:ℝ) ∧
@@ -47,7 +51,7 @@ theorem log4Bounds : (1386294361:ℝ)/1000000000 ≤ Real.log (4:ℝ) ∧
   rw [Real.log_div (by norm_num) (by norm_num), Real.log_pow] at h
   norm_num [atanhSum,atanhTail,Finset.sum_range_succ] at h
   rcases h with ⟨hl,hu⟩
-  rcases log2Bounds with ⟨h2l,h2u⟩
+  rcases log2Precise with ⟨h2l,h2u⟩
   constructor <;> linarith
 
 theorem log6Bounds : (1791759469:ℝ)/1000000000 ≤ Real.log (6:ℝ) ∧
@@ -57,7 +61,7 @@ theorem log6Bounds : (1791759469:ℝ)/1000000000 ≤ Real.log (6:ℝ) ∧
   rw [Real.log_div (by norm_num) (by norm_num), Real.log_pow] at h
   norm_num [atanhSum,atanhTail,Finset.sum_range_succ] at h
   rcases h with ⟨hl,hu⟩
-  rcases log2Bounds with ⟨h2l,h2u⟩
+  rcases log2Precise with ⟨h2l,h2u⟩
   constructor <;> linarith
 
 theorem log12Bounds : (2484906649:ℝ)/1000000000 ≤ Real.log (12:ℝ) ∧
@@ -67,7 +71,7 @@ theorem log12Bounds : (2484906649:ℝ)/1000000000 ≤ Real.log (12:ℝ) ∧
   rw [Real.log_div (by norm_num) (by norm_num), Real.log_pow] at h
   norm_num [atanhSum,atanhTail,Finset.sum_range_succ] at h
   rcases h with ⟨hl,hu⟩
-  rcases log2Bounds with ⟨h2l,h2u⟩
+  rcases log2Precise with ⟨h2l,h2u⟩
   constructor <;> linarith
 
 theorem log20Bounds : (2995732273:ℝ)/1000000000 ≤ Real.log (20:ℝ) ∧
@@ -77,7 +81,7 @@ theorem log20Bounds : (2995732273:ℝ)/1000000000 ≤ Real.log (20:ℝ) ∧
   rw [Real.log_div (by norm_num) (by norm_num), Real.log_pow] at h
   norm_num [atanhSum,atanhTail,Finset.sum_range_succ] at h
   rcases h with ⟨hl,hu⟩
-  rcases log2Bounds with ⟨h2l,h2u⟩
+  rcases log2Precise with ⟨h2l,h2u⟩
   constructor <;> linarith
 
 theorem log70Bounds : (4248495242:ℝ)/1000000000 ≤ Real.log (70:ℝ) ∧
@@ -87,7 +91,7 @@ theorem log70Bounds : (4248495242:ℝ)/1000000000 ≤ Real.log (70:ℝ) ∧
   rw [Real.log_div (by norm_num) (by norm_num), Real.log_pow] at h
   norm_num [atanhSum,atanhTail,Finset.sum_range_succ] at h
   rcases h with ⟨hl,hu⟩
-  rcases log2Bounds with ⟨h2l,h2u⟩
+  rcases log2Precise with ⟨h2l,h2u⟩
   constructor <;> linarith
 
 theorem log100Bounds : (4605170185:ℝ)/1000000000 ≤ Real.log (100:ℝ) ∧
@@ -97,7 +101,7 @@ theorem log100Bounds : (4605170185:ℝ)/1000000000 ≤ Real.log (100:ℝ) ∧
   rw [Real.log_div (by norm_num) (by norm_num), Real.log_pow] at h
   norm_num [atanhSum,atanhTail,Finset.sum_range_succ] at h
   rcases h with ⟨hl,hu⟩
-  rcases log2Bounds with ⟨h2l,h2u⟩
+  rcases log2Precise with ⟨h2l,h2u⟩
   constructor <;> linarith
 
 theorem log714Bounds : (6570882962:ℝ)/1000000000 ≤ Real.log (714:ℝ) ∧
@@ -107,7 +111,7 @@ theorem log714Bounds : (6570882962:ℝ)/1000000000 ≤ Real.log (714:ℝ) ∧
   rw [Real.log_div (by norm_num) (by norm_num), Real.log_pow] at h
   norm_num [atanhSum,atanhTail,Finset.sum_range_succ] at h
   rcases h with ⟨hl,hu⟩
-  rcases log2Bounds with ⟨h2l,h2u⟩
+  rcases log2Precise with ⟨h2l,h2u⟩
   constructor <;> linarith
 
 theorem log22902Bounds : (10038979521:ℝ)/1000000000 ≤ Real.log (22902:ℝ) ∧
@@ -117,7 +121,7 @@ theorem log22902Bounds : (10038979521:ℝ)/1000000000 ≤ Real.log (22902:ℝ) �
   rw [Real.log_div (by norm_num) (by norm_num), Real.log_pow] at h
   norm_num [atanhSum,atanhTail,Finset.sum_range_succ] at h
   rcases h with ⟨hl,hu⟩
-  rcases log2Bounds with ⟨h2l,h2u⟩
+  rcases log2Precise with ⟨h2l,h2u⟩
   constructor <;> linarith
 
 theorem log10000001Bounds : (16118095750:ℝ)/1000000000 ≤ Real.log (10000001:ℝ) ∧
@@ -127,7 +131,7 @@ theorem log10000001Bounds : (16118095750:ℝ)/1000000000 ≤ Real.log (10000001:
   rw [Real.log_div (by norm_num) (by norm_num), Real.log_pow] at h
   norm_num [atanhSum,atanhTail,Finset.sum_range_succ] at h
   rcases h with ⟨hl,hu⟩
-  rcases log2Bounds with ⟨h2l,h2u⟩
+  rcases log2Precise with ⟨h2l,h2u⟩
   constructor <;> linarith
 
 def sharpConstant : ℝ := 2 / (Real.log 3)^2
@@ -379,6 +383,7 @@ theorem farTailStrict (L b : ℝ) (hL : 100≤L) (hb0 : 0≤b)
 #print axioms atanhSum
 #print axioms atanhTail
 #print axioms atanhEnclosure
+#print axioms log2Precise
 #print axioms log2Bounds
 #print axioms log3Bounds
 #print axioms log4Bounds

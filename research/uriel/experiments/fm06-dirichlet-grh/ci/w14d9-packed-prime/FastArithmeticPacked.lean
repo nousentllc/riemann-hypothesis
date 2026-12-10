@@ -83,7 +83,11 @@ theorem wheelProductEq : wheelProduct = wheelPrimes.prod := by decide +kernel
 theorem wheelPrimeMem (q : ℕ) :
     q ∈ wheelPrimes ↔ q.Prime ∧ q ≤ 3162 := by
   simp only [wheelPrimes, List.mem_filter, List.mem_range, primeBaseSpec]
-  omega
+  constructor
+  · rintro ⟨hlt,hq⟩
+    exact ⟨hq, by omega⟩
+  · rintro ⟨hq,hle⟩
+    exact ⟨by omega,hq⟩
 
 theorem wheelPrimeDvd {q : ℕ} (hq : q.Prime) (hle : q ≤ 3162) : q ∣ wheelProduct := by
   rw [wheelProductEq]

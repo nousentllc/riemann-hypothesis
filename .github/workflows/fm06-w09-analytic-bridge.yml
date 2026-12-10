@@ -2,7 +2,9 @@ name: FM-06 W09 elementary analytic bridge
 on:
   push:
     branches: [experiments/fm06-w07-formal-closure]
-    paths: ['.github/workflows/fm06-w09-analytic-bridge.yml']
+    paths:
+      - '.github/workflows/fm06-w09-analytic-bridge.yml'
+      - 'research/uriel/experiments/fm06-dirichlet-grh/ci/w09-analytic-bridge/**'
   workflow_dispatch:
 permissions:
   contents: read
