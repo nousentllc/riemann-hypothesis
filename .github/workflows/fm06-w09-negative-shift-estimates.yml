@@ -57,7 +57,7 @@ jobs:
           out="$RUNNER_TEMP/w09-negative-shift-estimates"
           accepted="$RUNNER_TEMP/negative-shift-inputs"
           mkdir -p "$out"
-          cp "$study/"{W09NegativeShiftEstimates.lean,W09NegativeShiftAudit.lean,targets.txt,audit_estimates.py,README.md} "$out/"
+          cp "$study/"{W09NegativeShiftEstimates.lean,W09NegativeShiftAudit.lean,targets.txt,audit_estimates.py,README.md,REPAIR-01.json} "$out/"
           full="$GITHUB_WORKSPACE/accepted-report/research/uriel/experiments/fm06-dirichlet-grh/reports/technical/Wave-B-2026-12-10/full100/fm06-wave-b-full100-48514539474-1.zip"
           python3 "$recovery/recover_accepted.py" restore --full-archive "$full" --out "$accepted" 2>&1 | tee "$out/input-recovery.log"
           python3 "$recovery/recover_analytic.py" restore --pin "$recovery/analytic-input.json" --accepted "$accepted" 2>&1 | tee "$out/analytic-recovery.log"

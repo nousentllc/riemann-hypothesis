@@ -46,8 +46,8 @@ theorem gammaGeometry {a : ℝ} (ha0 : 0 < a) (haHalf : a < 1 / 2)
   have hκ0 : (0 : ℝ) ≤ κ := Nat.cast_nonneg κ
   have hre : ((a : ℂ) - ((2 * k + κ : ℕ) : ℂ)).re =
       a - (2 * (k : ℝ) + (κ : ℝ)) := by
-    simp only [sub_re, ofReal_re, natCast_re, Nat.cast_add, Nat.cast_mul,
-      Nat.cast_ofNat]
+    rw [sub_re, ofReal_re, natCast_re]
+    simp only [Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat]
   refine ⟨by rw [hre]; linarith, ?_, ?_⟩
   · intro hz
     have hzre : a - (2 * (k : ℝ) + (κ : ℝ)) = 0 := by
