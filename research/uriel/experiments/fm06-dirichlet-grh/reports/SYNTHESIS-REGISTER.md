@@ -32,6 +32,10 @@ This register indexes new small technical checkpoints, not revised manuscript ed
 
 | W14H-R20K; W09-K-elementary | [20k dual replay](technical/W14H-Independent-Recompute-v0.1.0/20K-DUAL-REPLAY-RECEIPT.json) · [W09 kernel receipt](technical/W09-Analytic-Bridge-v0.1.0/KERNEL-RECEIPT.json) | W14/W09 | 20k R, 41 elementary K roots; global theorem open |
 
+| W14D8-K1; W14D9-K-pilot | [Million aggregate receipt](technical/W14D8-Million-Domain-v0.1.0/FINAL-RECEIPT.json) · [packed pilots](technical/W14D9-Packed-Primality-v0.1.0/PACKED-KERNEL-RECEIPT.json) | W14/W09 | 1M complete K; 10M 100-batch production submitted |
+| W14H-R-endpoints | [Endpoint dual replay receipt](technical/W14H-Independent-Recompute-v0.1.0/ENDPOINT-REPLAY-RECEIPT.json) | Reproducibility | Four exact proof streams and checker binaries, durable Library readback |
+| W09-CN-uniform-tail | [Uniform tail derivation](technical/W09-Uniform-LLS-Tail-v0.1.0/README.md) | W09 | C/N pass conditional on LLS; 37-root K submitted |
+
 ## State recovery
 
 W14E.5 arithmetic: 1248 primitive nonprincipal signatures, 8736 cost equalities, 14322 direct/induced incidence comparisons. [Exact verdict](technical/W14E5-Global-Representation-v0.1.0/verdict.json). Formal gates separately judged.

@@ -10,3 +10,7 @@ B/L ≤ max(0, 3.334/58+0.122*(19/58)+2*(19/58)*(4.061)^2/58)
 Therefore (L+B)^2 ≤1.284² L² < (2/log²3)L². This is an exact uniform classical result and replaces both the 336-cell arithmetic comparison and the separate far-tail estimate as a sufficient argument, conditional on LLS. The previous results remain preserved.
 
 All required rational log bounds are independently recomputed using 12-term range-reduced atanh and a precise 20-term log2 bound; the attached receipt gives exact outward bounds. The new Lean candidate proves small-prime membership, affine deviation lemma, monotone ratio, count/weighted-sum bounds, full actual primeFactors binding, LLS applicability at log q≥58, and uniform strict comparison. No new K until terminal audit; LLS theorem itself and GRH are not formalized. The explicit-formula middle intervals remain a separate obligation. No priority claim.
+
+## Formal gate submission
+
+Candidate 37 roots, repaired explicit product rewrite at 8465294af464987377fc5d0015a548902fdd1bf3, [run 48486914125](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48486914125). No terminal acceptance yet. Independent Fraction and BigInt comparisons both pass. Neither LLS nor GRH is asserted as proved.

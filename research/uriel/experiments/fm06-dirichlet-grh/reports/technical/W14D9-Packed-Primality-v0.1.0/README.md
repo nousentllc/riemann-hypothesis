@@ -9,3 +9,7 @@ Reference: pinned Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679, Nat.minFac_s
 ## Exact partition and repair
 
 [Partition receipt](PARTITION-RECEIPT.json): independently enumerated 1,000 contiguous groups covering 3..10M at the actual 10M budget, all exact totals reconcile, no failures. Source and CSV archived in Library. Initial packed-prime run failed a membership equivalence proof; repaired [run 48480120258](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48480120258) submitted. No new K or runtime claim.
+
+## Packed arithmetic accepted and production submitted
+
+[Packed kernel receipt](PACKED-KERNEL-RECEIPT.json): four matched groups and exact prime equivalence pass; measured 10M middle proof 9.29× faster, highest at least 10.3×. [Production protocol](PRODUCTION.md), [run 48485480115](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48485480115), 100 batches × ten groups. Full 10M aggregate, last mixed band and R still open. Consistent module identity required when combining packed and previously checked legacy modules.

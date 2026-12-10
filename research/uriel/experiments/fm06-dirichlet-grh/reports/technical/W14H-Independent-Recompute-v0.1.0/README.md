@@ -25,3 +25,7 @@ Original archival attempt 48476546256 failed after downloading/checking original
 ## Fresh 20k R gate
 
 [20K-DUAL-REPLAY-RECEIPT.json](20K-DUAL-REPLAY-RECEIPT.json) records accepted actual endpoint, export identity, both checkers, and ZIP custody. Other new R gates remain pending.
+
+## All previously submitted endpoint replays accepted
+
+[Combined terminal receipt](ENDPOINT-REPLAY-RECEIPT.json): actual 20k and 100k odd complete-domain, seven mixed and eight quadratic bands, including finalCover. Four uncompressed export hashes and all archived executable bytes verified after independent Library retrieval; six ZIPs including W09 and W14G.2. Full 1M K now accepted and new R submitted. Append-only archival campaign uses existing draft release with 114 additional ZIPs, terminal readbacks pending.

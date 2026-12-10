@@ -1,0 +1,118 @@
+{
+  "status": "PASS",
+  "level": "R",
+  "source_commit": "11be1e2a6fb186dac28ecdc6cd72346b2251b3c0",
+  "replays": [
+    {
+      "name": "20k",
+      "run": 48479381230,
+      "job": 148922854275,
+      "artifact_id": 16369617226,
+      "zip_bytes": 71074493,
+      "zip_sha256": "e04f72cd03aab8212127b99848da72fb84b0edf9fdc55a119dbb2cc727b94b64",
+      "export_bytes": 411990050,
+      "export_records": 7638863,
+      "export_sha256": "26417cae13fd09e7b5daf3e87aa5fc63f04d78428cb2bfb5e29fc4185bb24433",
+      "roots": [
+        "FM06.OddScale.B20000Y167.completeOdd"
+      ],
+      "verified_declarations": 59049,
+      "stock": "PASS",
+      "con_ron_verified": "PASS",
+      "library_zip_readback": "PASS",
+      "zip_crc": "PASS",
+      "uncompressed_export_readback": "PASS",
+      "checker_binary_hashes": "PASS"
+    },
+    {
+      "name": "100k",
+      "run": 48479381180,
+      "job": 148922854329,
+      "artifact_id": 16371017263,
+      "zip_bytes": 83515908,
+      "zip_sha256": "8f5ec641d3bfff29e459492ee3763ca45bcd33c95beace00f50b786d19fce623",
+      "export_bytes": 486630665,
+      "export_records": 9069103,
+      "export_sha256": "b3f93ea33b7ca08f3be8a1429b1264a13b60d5048016dd3bd1d4472cb677a913",
+      "roots": [
+        "FM06.OddScale.B100000Y167.completeOdd"
+      ],
+      "verified_declarations": 65361,
+      "stock": "PASS",
+      "con_ron_verified": "PASS",
+      "library_zip_readback": "PASS",
+      "zip_crc": "PASS",
+      "uncompressed_export_readback": "PASS",
+      "checker_binary_hashes": "PASS"
+    },
+    {
+      "name": "mixed7",
+      "run": 48479381302,
+      "job": 148922854649,
+      "artifact_id": 16370911191,
+      "zip_bytes": 83021068,
+      "zip_sha256": "35bd2304335d18d1e17ffb311ce565f3dfe86ac6b8e35c593e68d7b5a2c2cc2b",
+      "export_bytes": 470417522,
+      "export_records": 8747251,
+      "export_sha256": "e75da61e329e7c75e1c5760cefd6ee96a2e6eb9e91726710a5b642142dd46b57",
+      "roots": [
+        "FM06.SmallBandIntegration.band1",
+        "FM06.SmallBandIntegration.band2",
+        "FM06.SmallBandIntegration.band3",
+        "FM06.SmallBandIntegration.band4",
+        "FM06.SmallBandIntegration.band5",
+        "FM06.SmallBandIntegration.band6",
+        "FM06.SmallBandIntegration.band7"
+      ],
+      "verified_declarations": 65490,
+      "stock": "PASS",
+      "con_ron_verified": "PASS",
+      "library_zip_readback": "PASS",
+      "zip_crc": "PASS",
+      "uncompressed_export_readback": "PASS",
+      "checker_binary_hashes": "PASS"
+    },
+    {
+      "name": "quadratic8",
+      "run": 48479381255,
+      "job": 148922854423,
+      "artifact_id": 16371950306,
+      "zip_bytes": 11894796,
+      "zip_sha256": "feed0772f489d690b62c74fba57754085b013b1bd56f0a3b5aa4f8c91dcc7ff8",
+      "export_bytes": 64862579,
+      "export_records": 1265618,
+      "export_sha256": "e73c3f695265405c72749e35c0d28f6029675be5c6fb183fe9bc148960cd2f88",
+      "roots": [
+        "FM06.QuadraticExecution.b1_0_8empty",
+        "FM06.QuadraticExecution.b2_0_24empty",
+        "FM06.QuadraticExecution.b3_0_120empty",
+        "FM06.QuadraticExecution.b4_0_840empty",
+        "FM06.QuadraticExecution.b5_0_840empty",
+        "FM06.QuadraticExecution.b6_0_840empty",
+        "FM06.QuadraticExecution.b7_0_9240empty",
+        "FM06.QuadraticExecution.finalCover",
+        "FM06.QuadraticExecution.finalEmpty"
+      ],
+      "verified_declarations": 15026,
+      "stock": "PASS",
+      "con_ron_verified": "PASS",
+      "library_zip_readback": "PASS",
+      "zip_crc": "PASS",
+      "uncompressed_export_readback": "PASS",
+      "checker_binary_hashes": "PASS"
+    }
+  ],
+  "explicit_roots": 18,
+  "scope": "Four actual endpoint/coverage export streams; cones overlap; no sum of cone counts, no new full 10M proof. Library readback also passed W09 and G.2 K packages.",
+  "library_readback_receipt": {
+    "filename": "SIX-LIBRARY-READBACK-2026-12-10.json",
+    "path": "/Mathematics/FM-06/W14H-Binary-Custody",
+    "sha256": "fa6b2b339e92782d1dbaadb2c26b55dfea5f94192d53251dd1be5b771c9c14a9"
+  },
+  "checker_binary_sha256": {
+    "con_ron": "60f4ca9fb9436c323789fa49aae33af6dcd1b9b54b43a66b461779ce79fd8eec",
+    "lean": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+    "leanchecker": "12c38901cdbfab178f1bf6145dd30012e9a3b2c11ca695292a5884fa3cbaddb6",
+    "leanexport": "f6a6483d518a11b323c28b9bac176d2220df0e9fc3230833815db9586669c074"
+  }
+}

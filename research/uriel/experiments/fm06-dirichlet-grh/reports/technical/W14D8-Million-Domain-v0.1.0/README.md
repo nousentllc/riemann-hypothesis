@@ -10,3 +10,7 @@ W14D.7 run 48472881051: all three 1M 10k-slot pilots pass, proof wall 94.37s, 21
 
 ## Limitations
 At submission this is a candidate formal campaign; 100k is the accepted complete odd-cost domain. First seven mixed bands and all eight quadratic arithmetic lists are accepted; eighth mixed band and analytic closure remain open.
+
+## Accepted terminal gate
+
+[Run 48478614734](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48478614734) passed all 101 jobs, including actual completeOdd aggregate; [full terminal receipt](FINAL-RECEIPT.json). Aggregate wall 24.72 s and peak RSS 8,134,832 KiB. New dual replay [48485977874](https://github.com/nousentllc/riemann-hypothesis/actions/runs/48485977874) and append-only binary custody submitted. No R claim yet for 1M.
