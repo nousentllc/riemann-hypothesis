@@ -1,7 +1,23 @@
 {
-  "state": "UPLOADED_PENDING_FINAL_REMOTE_AUDIT",
-  "verified_parts": 15,
-  "total_parts": 15,
-  "base_parts_verified": 25,
-  "scope": "Exact archive custody only; local reconstruction verified all targets."
+  "state": "COMPLETE_FOR_ENUMERATED_ARCHIVES",
+  "verified_remote_parts": 40,
+  "base_parts": 25,
+  "new_parts": 15,
+  "archive_identities_locally_reconstructed": 10,
+  "archive_bytes_total": 106456337,
+  "base_bytes": 34984034,
+  "new_pack_bytes": 23042674,
+  "pack_sha256": "d296bcb598b6e8a2a95768b56c18792739a66d6cb6f1c24356d66d351dd66c00",
+  "verified_storage_commit": "12e8312439e344c60675b36121c19cc3fc337396",
+  "million_archive": {
+    "parts": 4,
+    "bytes": 225715427,
+    "ref": "c5ae4447953ae134066a84fc8ae36ff696061cf8",
+    "scope": "Remote part metadata matches pinned receipt; not redownloaded or replayed in this audit."
+  },
+  "work_review_ref": "24c6a91b96fd0150ce03f75ac2d1b83f759e38c1",
+  "limitations": [
+    "All listed archive bytes reconstructed and checked locally, then remote part blob identities and sizes matched. A new end-to-end remote download was not performed.",
+    "Older Project attachment wrappers with denied raw-byte access remain unverified. No claim of exhaustive historical inventory or new mathematical acceptance."
+  ]
 }
