@@ -4,6 +4,7 @@ import argparse
 import base64
 import contextlib
 import fcntl
+from functools import partial
 import gzip
 import hashlib
 import importlib.util
@@ -20,6 +21,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+# Authority for authenticated public cache records and baseline downloads.
 REPO = "leanprover-community/riemann-hypothesis"
 BASE = "https://rh-cache.taucetiproject.org"
 
@@ -61,20 +63,21 @@ def get(url, *, github=False, missing=False, maximum=100_000_000):
     return data
 
 
-def api(path):
-    return json.loads(get("https://api.github.com/repos/" + REPO + "/" + path, github=True))
+def api(path, *, repository=REPO):
+    return json.loads(get("https://api.github.com/repos/" + repository + "/" + path, github=True))
 
 
-def identity(revision, *, allow_historical=False):
+def identity(revision, *, allow_historical=False, repository=REPO):
+    repository_api = partial(api, repository=repository)
     if not HEX.fullmatch(revision):
-        revision = api("commits/" + urllib.parse.quote(revision, safe=""))["sha"]
-    commit = api("git/commits/" + revision)
-    tree = {row["path"]: row for row in api("git/trees/" + commit["tree"]["sha"])["tree"]}
+        revision = repository_api("commits/" + urllib.parse.quote(revision, safe=""))["sha"]
+    commit = repository_api("git/commits/" + revision)
+    tree = {row["path"]: row for row in repository_api("git/trees/" + commit["tree"]["sha"])["tree"]}
     def blob(name):
         row = tree[name]
         if row["type"] != "blob" or row["mode"] not in ("100644", "100755"):
             raise ValueError("Unsafe build configuration input")
-        return base64.b64decode(api("git/blobs/" + row["sha"])["content"])
+        return base64.b64decode(repository_api("git/blobs/" + row["sha"])["content"])
     result = {"schema": 1, "candidate_head": revision, "candidate_tree": commit["tree"]["sha"],
               "source_tree": tree["src"]["sha"], "build_roots": {},
               "lakefile_sha256": digest(blob("lakefile.toml")),
@@ -89,11 +92,16 @@ def identity(revision, *, allow_historical=False):
 
 
 def resolve(args):
-    selected_head = args.head
+    if not HEX.fullmatch(args.head):
+        raise ValueError("An exact PR head commit SHA is required")
+    if not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+", args.repository):
+        raise ValueError("Invalid workflow repository")
+    repository_api = partial(api, repository=args.repository)
     for attempt in range(5):
-        pr = api("pulls/" + str(args.pr))
-        selected_head = selected_head or pr["head"]["sha"]
-        if pr["head"]["sha"] != selected_head:
+        pr = repository_api("pulls/" + str(args.pr))
+        if pr["number"] != args.pr or pr["base"]["repo"]["full_name"].lower() != args.repository.lower():
+            raise ValueError("PR does not belong to the workflow repository")
+        if pr["head"]["sha"] != args.head:
             raise ValueError("PR head changed before this job started; a newer run will build it")
         if pr.get("mergeable") is False and not pr.get("merged"):
             raise ValueError("PR has no available merge result")
@@ -101,17 +109,23 @@ def resolve(args):
         if revision and (pr.get("mergeable") is True or pr.get("merged") is True):
             if not isinstance(revision, str) or not HEX.fullmatch(revision):
                 raise ValueError("Invalid candidate merge revision")
-            commit = api("git/commits/" + revision)
-            parents = {parent["sha"] for parent in commit["parents"]}
-            # GitHub can report mergeable=true while merge_commit_sha still
-            # names the previous head/base combination. Wait for both parents.
-            if selected_head in parents and (pr.get("merged") or pr["base"]["sha"] in parents):
-                break
+            commit = repository_api("git/commits/" + revision)
+            parents = [parent["sha"] for parent in commit["parents"]]
+            if pr.get("merged"):
+                if args.head in parents:
+                    base = parents[0]
+                    break
+            else:
+                # The base SHA in the PR response can lag the current branch.
+                ref = urllib.parse.quote(pr["base"]["ref"], safe="/")
+                base = repository_api("git/ref/heads/" + ref)["object"]["sha"]
+                if parents == [base, args.head]:
+                    break
         if attempt == 4:
             raise ValueError("GitHub has not finished computing the PR merge result; retry this job")
         time.sleep(2 * (attempt + 1))
-    result = identity(revision)
-    request = {"repository": REPO, "run_id": int(os.environ.get("GITHUB_RUN_ID", "0")),
+    result = identity(revision, repository=args.repository)
+    request = {"repository": args.repository, "run_id": int(os.environ.get("GITHUB_RUN_ID", "0")),
                "pr_number": args.pr, "pr_head": pr["head"]["sha"], "expected": result}
     reused = get(f"{BASE}/ci/inputs/{result['input_fingerprint']}.json", missing=True, maximum=2_000_000)
     if reused is not None:
@@ -122,6 +136,7 @@ def resolve(args):
             raise ValueError("Invalid reusable build receipt")
         request["reuse_from"] = reused["candidate_head"]
     Path(args.output).write_text(json.dumps(request, indent=2) + "\n")
+    print(f"Resolved {args.repository} PR #{args.pr} against base {base}")
     print(json.dumps({"candidate": revision, "pr_head": request["pr_head"], "fingerprint": result["input_fingerprint"],
                       "reuse_from": request.get("reuse_from", "")}))
 
@@ -309,7 +324,8 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     resolve_command = commands.add_parser("resolve")
     resolve_command.add_argument("--pr", type=int, required=True)
-    resolve_command.add_argument("--head")
+    resolve_command.add_argument("--head", required=True)
+    resolve_command.add_argument("--repository", required=True)
     resolve_command.add_argument("--output", required=True)
     resolve_command.set_defaults(function=resolve)
     prep = commands.add_parser("prepare")
