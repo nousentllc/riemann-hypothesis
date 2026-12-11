@@ -199,7 +199,39 @@ jobs:
                 fetch_pin d79bd956c6fb2b8a3de51b606765be81d24fb1fc
                 fetch_pin 4b1c9fbbfb9bc50a3f791c2c1f3d7f2adb336c87
                 fetch_pin e674cb750ef96b2f5e7cd46586ea4edb9998715a
-                python3 -B "$studies/prescribed-gap-witnesses/evidence/reproduce.py" --kernels --audit --skip-numeric \
+                study="$studies/prescribed-gap-witnesses"
+                (cd "$study" && sha256sum --check --quiet SHA256SUMS)
+                study_copy="$RUNNER_TEMP/prescribed-gap-witnesses"
+                cp -a "$study" "$study_copy"
+                git -C "$original" show "$ORIGINAL:lakefile.toml" > "$RUNNER_TEMP/original-lakefile.toml"
+                python3 - "$study_copy/evidence/slot/replay.py" "$RUNNER_TEMP/original-lakefile.toml" <<'PY'
+          import sys
+          import tomllib
+          from pathlib import Path
+
+          driver, config = map(Path, sys.argv[1:])
+          libraries = tomllib.loads(config.read_text())["lean_lib"]
+          fields = next(library for library in libraries if library["name"] == "GroundTheoryFields")
+          if any(not glob.endswith(".+") for glob in fields["globs"]):
+              raise ValueError("Unexpected GroundTheoryFields module globs")
+          prefixes = tuple(glob[:-1] for glob in fields["globs"])
+          heartbeat = fields["leanOptions"]["synthInstance"]["maxHeartbeats"]
+          option = f"-DsynthInstance.maxHeartbeats={heartbeat}"
+          before = '*([] if name in priors else FLAGS), "--root=.",'
+          after = (
+              '*([] if name in priors else FLAGS),\n'
+              f'                    *([{option!r}] if name not in priors and name.startswith({prefixes!r}) else []), '
+              '"--root=.",'
+          )
+          source = driver.read_text()
+          if source.count(before) != 1:
+              raise ValueError("Unexpected archived slot Lean invocation")
+          adapted = source.replace(before, after)
+          compile(adapted, str(driver), "exec")
+          driver.write_text(adapted)
+          print(f"Cold-building {prefixes} with pinned Lake option {option}", flush=True)
+          PY
+                python3 -B "$study_copy/evidence/reproduce.py" --kernels --audit --skip-numeric \
                   --source "$original" --git "$checkout" --toolchain "$LEAN_SDK" --mathlib "$mathlib"
                 ;;
               20)
