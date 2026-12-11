@@ -1,0 +1,48 @@
+name: Assemble frozen monograph v9 archive
+
+on:
+  push:
+    branches:
+      - publication/fm06-monograph-v9-public
+    paths:
+      - .github/workflows/assemble-monograph-v9.yml
+      - scripts/assemble_monograph_v9.py
+      - research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-evidence-linked/v9-transfer/**
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: assemble-monograph-v9
+  cancel-in-progress: false
+
+jobs:
+  assemble:
+    if: github.repository == 'nousentllc/riemann-hypothesis' && github.ref == 'refs/heads/publication/fm06-monograph-v9-public'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the triggering commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # Official v4 ref, verified December 11, 2026
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+
+      - name: Assemble and validate the exact frozen archive
+        run: python3 -B scripts/assemble_monograph_v9.py
+
+      - name: Commit only the reconstructed archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive='research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-evidence-linked/The-Finite-Proof-and-the-Open-Premise-v9.zip'
+          git add -- "$archive"
+          if git diff --cached --quiet -- "$archive"; then
+            echo 'The exact archive is already committed.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'FM06: assemble verified v9 reproduction archive' -- "$archive"
+          git push origin HEAD:refs/heads/publication/fm06-monograph-v9-public
