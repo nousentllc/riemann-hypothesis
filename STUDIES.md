@@ -4,6 +4,16 @@ The fork opens on `main`, which holds the formalization and its build instructio
 
 **42 experiment branches and 13 related editions.** [Current research catalog, map, and verification notes](https://github.com/nousentllc/riemann-hypothesis/tree/research/uriel/research/uriel/portfolio) · [Research branch](https://github.com/nousentllc/riemann-hypothesis/tree/research/uriel) · [Older package downloads](https://github.com/nousentllc/riemann-hypothesis/tree/research/uriel/research/uriel/portfolio/legacy-packages)
 
+## Published arithmetic preprints
+
+| Paper | Public version |
+| --- | --- |
+| From Enumeration to Certification: Scalable Formal Verification of Finite Arithmetic Obstructions | [Zenodo v1.0](https://doi.org/10.5281/zenodo.25079485) |
+| Beyond Random Generation: Selection, Weighting, and Transport in Quadratic Character Obstructions | [Zenodo v1.0](https://doi.org/10.5281/zenodo.25079487) |
+| Tensor-Train Ranks of Ramified Gram-Fiber Densities | [Zenodo v1.2.1](https://doi.org/10.5281/zenodo.25079610) |
+
+Zenodo provides each paper and its public reproduction files. [PR #23](https://github.com/nousentllc/riemann-hypothesis/pull/23) preserves the reviewed source packages for the first two papers. [The Nous publication index](https://github.com/nousentllc/Nous-enterprises/blob/main/PUBLICATIONS.md) includes the remaining arithmetic notes and the wider portfolio.
+
 ## Dirichlet nonvanishing and primality testing
 
 **10 December — independent analytic arithmetic and expanded custody.** 23 of 100 ten-million production batches accepted at checkpoint, 230 exact groups, no failed batches. First production archive independently verifies all 561 manifest entries and 925,962,760 compiled import bytes; streamed exact 5/10/20-batch aggregate resource gate and packed finite integration submitted. All six custody append jobs passed (114 new ZIPs, 2,485,691,286 bytes); existing unpublished release holds 179 verified archives plus seven manifests. W09's 12 middle cells now pass independent directed BigInt interval evaluation without Arb/FLINT, with paired even/odd lower margins at least 17.098478994313 and 4.061002253598, refined odd 4.464268510624. Exact integer cutoff receipts, global conditional envelope and modulo-3 lower-coefficient witness submitted. The uniform tail Lean repair and 1M independent replay remain pending; no full 10M K, global sharp theorem K, or unconditional GRH claim. [Latest ledger](https://github.com/nousentllc/riemann-hypothesis/blob/a96e7937bb8ec22c4e63a8d7f2824393c7b9436b/research/uriel/experiments/fm06-dirichlet-grh/RESEARCH-LEDGER.md) · [Independent middle evaluation](https://github.com/nousentllc/riemann-hypothesis/blob/a96e7937bb8ec22c4e63a8d7f2824393c7b9436b/research/uriel/experiments/fm06-dirichlet-grh/reports/technical/W09-Directed-Integer-Middle-v0.1.0/DIRECTED-VERDICT.json) · [Custody](https://github.com/nousentllc/riemann-hypothesis/blob/a96e7937bb8ec22c4e63a8d7f2824393c7b9436b/research/uriel/experiments/fm06-dirichlet-grh/reports/technical/W14H-Independent-Recompute-v0.1.0/APPEND-CUSTODY-RECEIPT.json).
