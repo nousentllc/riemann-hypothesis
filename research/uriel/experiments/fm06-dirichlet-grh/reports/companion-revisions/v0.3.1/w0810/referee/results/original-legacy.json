@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "scope": "Same-session retrospective replay of original transport implementation; outcomes already known.",
+  "manifest_entries_verified": 7,
+  "populations_reexecuted": 3,
+  "prime_rows_compared": 45,
+  "integer_fields_match": true,
+  "floating_model_values_match_recorded_tolerance": true,
+  "training_rates_match_frozen_integers": true,
+  "new_prospective_test": false,
+  "runs": [
+    {
+      "name": "train",
+      "command": [
+        "/tmp/w08_final/legacy/legacy-w08",
+        "3",
+        "100000000"
+      ],
+      "exit": 0,
+      "wall_seconds": 0.5176021059996856
+    },
+    {
+      "name": "retrospective",
+      "command": [
+        "/tmp/w08_final/legacy/legacy-w08",
+        "100000001",
+        "1000000000",
+        "/workspace/scratch/ce1251a73ad2/manuscript_revision_2026-12-10/deliverables/FM06_Companion_Revision_v0.3.0/w0810/historical/w10/frozen-rates.txt"
+      ],
+      "exit": 0,
+      "wall_seconds": 2.3718141999997897
+    },
+    {
+      "name": "holdout",
+      "command": [
+        "/tmp/w08_final/legacy/legacy-w08",
+        "1000000001",
+        "2000000000",
+        "/workspace/scratch/ce1251a73ad2/manuscript_revision_2026-12-10/deliverables/FM06_Companion_Revision_v0.3.0/w0810/historical/w10/frozen-rates.txt"
+      ],
+      "exit": 0,
+      "wall_seconds": 5.7838872150023235
+    }
+  ],
+  "finished_utc": "2026-12-11T03:17:54Z"
+}

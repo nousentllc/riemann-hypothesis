@@ -1,0 +1,405 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\title{\textbf{From Enumeration to Certification}\\[5pt]\large Scalable formal verification of finite arithmetic obstructions}
+\author{\authors}\date{10 December 2026}
+\begin{document}\maketitle\status
+\begin{abstract}
+An exhaustive computation of small generators must establish both the validity of its retained witnesses and the completeness of its search domain. We develop a certifying architecture for this problem using primitive Dirichlet-character costs, local power-quotient coordinates, modular rank witnesses and interval composition. The current accepted finite proof supplies a generating natural cutoff at most $2(\log n)^2/(\log 3)^2$ for every $3\le n\le10^7$, with strict inequality above three. It combines an actual hundred-batch odd-prime-order aggregate with accepted quadratic and small-band results. This finite upper bound is distinct from the numerical census of 24 strict records through $10^{11}$ and from the kernel-checked exact record reference through 63. A differential arithmetic experiment covers 82,020 odd-order/cutoff pairs through modulus 20,000, including 117 deficiencies; its unchanged implementation is reproduced in this revision with identical output. A matched proof-checking benchmark completes all 18 optimized trials and 10 of 18 reference trials; the remaining reference trials time out, so the overall paired experiment remains incomplete. We analyze the separate costs of data representation, arithmetic reduction, coverage and replay. A subsequent accepted composition consumes the actual finite and tail proofs but retains twelve analytic exclusion premises and a precise external GRH hypothesis. Neither independent replay of the ten-million proof nor formal certification of the hundred-billion strict-record table is claimed. The contribution is a scoped certificate architecture with explicit mathematical contracts, substantial accepted finite composition, and reproducible evidence about its implementation limits.
+\end{abstract}
+\noindent\textbf{Keywords:} certifying computation; Dirichlet characters; finite groups; Lean; modular rank; interval coverage; record envelopes.\\
+\textbf{MSC 2020:} 11Y11, 11A15, 68V15, 68W30.
+
+\section{Introduction: correctness includes the omitted inputs}
+Let $G(n)$ be the least prime cutoff whose eligible primes generate the multiplicative unit group modulo $n$. A program can compute a convincing value at one modulus while giving no assurance that a skipped modulus does not set an earlier record. The same distinction persists after replacing numerical outputs by checked local witnesses: a correct verifier for every supplied certificate says nothing about a missing candidate. This paper studies the mathematical and executable connections required to turn efficient finite enumeration into a universal theorem.
+
+Small-generator bounds in analytic number theory \cite{bach,lls} and the finite record study of Bach and Huelsbergen \cite{bh} supply the motivating problem. Certifying algorithms already separate a producer from a simpler witness checker \cite{certalg,certframework}. Our application adds a critical requirement: the producer's inputs are themselves a compressed arithmetic search domain. Primitive characters and their suppression costs reduce the domain, but each omitted branch requires a proof. The certificate therefore combines local soundness, candidate completeness and interval composition.
+
+The principal current finite result is Theorem~\ref{thm:finitecurrent}: for every modulus from three through ten million, an actual accepted proof supplies a generating integer cutoff below the stated logarithmic bound, with equality possible only at three. The separate exact-record objective remains at a different frontier. The accepted small reference certifies six strict records through 63; the much larger 24-record census through one hundred billion is an exact computational result whose complete formal record composition is not supplied here. These are different quantifiers and different outputs, rather than competing estimates of one coverage number.
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{@{}p{.24\linewidth}p{.28\linewidth}X@{}}\toprule
+Objective & Current supported domain & Evidence and boundary\\\midrule
+Exact strict records & $3\le n\le63$ & Accepted reference proof with upper and lower witnesses.\\
+Sufficient finite bound & $3\le n\le10^7$ & Actual kernel-accepted aggregate and finite composition; independent export replay remains open.\\
+Numerical strict-record census & $3\le n\le10^{11}$ & Complete recorded all-order computation and point checks; no complete formal record certificate.\\
+Sharp global composition & All $n\ge3$, conditionally & Actual finite and tail inputs accepted; twelve middle exclusions and precise external GRH remain explicit.\\\bottomrule
+\end{tabularx}
+\caption{Distinct results whose ranges must not be interchanged. The last row is a conditional theorem interface, not closure of its two remaining mathematical hypotheses.}\label{tab:scope}
+\end{table}
+
+We give the arithmetic reduction and witness contracts in sufficient detail to inspect the mathematical argument without reading the proof repository. We then present the accepted finite assembly, a differential arithmetic experiment, and matched performance measurements that retain unsuccessful trials. The final section explains how finite certification enters a conditional analytic theorem without concealing unresolved premises. Source pins, exact theorem identifiers, complete timing transcriptions and retained implementation failures are provided in the appendices and supplementary evidence.
+
+\paragraph{Evidence conventions.} Exact arithmetic executed by an ordinary program is computational evidence. Kernel acceptance means terminal Lean compilation of the named statement with its recorded axiom dependencies. Independent proof replay additionally means that stock Lean and an independently implemented checker accept identical serialized proof values. It does not mean independent discovery, external replication or human peer review. We distinguish the experiments originally executed for version 0.2.0, the historical accepted formal results, and the unchanged arithmetic program freshly rerun for this revision. No new large Lean campaign was executed to prepare this manuscript.
+
+\section{Generating thresholds and character obstructions}
+\begin{definition}
+For $n\ge3$ and real $y\ge2$, let
+\[
+S_y(n)=\{p\bmod n:p\text{ prime},\ p\le y,\ p\nmid n\},\quad
+H_y(n)=\langle S_y(n)\rangle\le\U_n,
+\]
+and define $G(n)=\min\{y\ge2:H_y(n)=\U_n\}$. A strict record is a modulus $r$ such that $G(r)>G(n)$ for every $3\le n<r$.
+\end{definition}
+The threshold is a prime and exists, since every unit has a positive representative smaller than $n$ and factors into eligible primes. Adding all eligible positive integers at most $y$ instead of only primes does not alter the generated subgroup: each such integer factors into eligible primes at most $y$. Every proper subgroup omits an eligible prime at most $y$ precisely when $H_y(n)$ is the whole group. This is the connection between the uniform subgroup-witness statement and $G(n)$.
+
+The nonunit-allowed variant differs. For a subgroup of the unit group, a positive integer sharing a factor with $n$ is already outside that subgroup. Let $p_{\min}(n)$ be the least prime divisor of $n$. The worst subgroup's least outside-prime threshold when nonunits are allowed is $\min(G(n),p_{\min}(n))$. Thus a coefficient derived for the nonunit-allowed problem cannot be promoted to the coprime problem solely by changing the wording. Bach's Theorems 2 and 3 give different constants precisely because of this distinction \cite{bach,lls}. The finite group statement is also not identical to a witness in a specified coset or the least prime in an arithmetic progression.
+
+\subsection{Prime-order obstructions}
+\begin{lemma}[Finite character separation]
+If $A$ is a finite abelian group and $H<A$ is a proper subgroup, there is a nontrivial complex character of prime order trivial on $H$.
+\end{lemma}
+\begin{proof}
+The nontrivial quotient $A/H$ is finite abelian. Choose a maximal proper subgroup of the quotient; its quotient is a nontrivial finite simple abelian group and hence cyclic of prime order. Embed that cyclic group in the complex roots of unity. Composition with the quotient maps gives the required character. Conversely, the kernel of a nontrivial character is proper.
+\end{proof}
+The reduction from arbitrary proper subgroups to prime-order characters permits a finite algebraic decomposition by prime orders. An obstruction is not synonymous with a quadratic obstruction. Odd-prime-order components are needed for an all-order numerical or formal statement. At a given $n$, failure for even one prime order suffices to disprove generation. Exclusion of all prime orders is needed for a full upper bound.
+
+\subsection{Power quotients and ranks}
+For prime $\ell$, write $A^\ell=\{a^\ell:a\in A\}$, a subgroup because $A$ is abelian. The quotient $A/A^\ell$ is a finite vector space over $\F_\ell$. Its dual describes all characters of order dividing $\ell$ after choosing a primitive $\ell$th root of unity. An eligible-prime row matrix $R$ in local power coordinates therefore has full column rank if and only if no exact-order-$\ell$ character annihilates the eligible primes. If the rank deficit is $d_\ell$, there are $\ell^{d_\ell}-1$ nonzero dual vectors, or $(\ell^{d_\ell}-1)/(\ell-1)$ cyclic lines. For $\ell=2$ each nonzero character corresponds to its own line.
+
+This representation is useful because it converts a subgroup closure problem, potentially with group size comparable to the modulus, into a rank problem on a relatively small number of active local factors. It is also the interface between classical character theory and the W11--W14 certified checker \cite{w1113}. An implementation must nevertheless show that its rows are the actual images of the eligible primes under a surjective map with the correct kernel. Merely computing a matrix of the expected dimensions does not establish the theorem.
+
+\section{Primitive costs and a complete obstruction domain}
+\begin{theorem}[Primitive cost reduction]
+Fix a real cutoff $y\ge2$. Let $f=\cond(\chi)$ for a primitive nonprincipal character $\chi$ of prime order, and set
+\[
+ T_y(\chi)=\{p\le y:p\text{ prime},\ \chi(p)\notin\{0,1\}\},\qquad
+ C_y(\chi)=f\prod_{p\in T_y(\chi)}p.
+\]
+Then, for every $n\ge3$,
+\[
+ G(n)>y\quad\Longleftrightarrow\quad
+ \exists\chi\text{ primitive of prime order}:C_y(\chi)\mid n.
+\]
+\end{theorem}
+\begin{proof}
+If $H_y(n)$ is proper, prime-order separation supplies a nonprincipal character modulo $n$ annihilating $S_y(n)$. It is induced by a unique primitive character of conductor $f\mid n$. Surjectivity of reduction of unit groups preserves its exact order. A prime $p\le y$ with nonzero character value different from one must divide $n$; otherwise it is eligible and its induced value contradicts annihilation. The primes in $T_y$ are coprime to $f$ because their values are nonzero, so their product times $f$ divides $n$. Conversely, if $C_y(\chi)\mid n$, inflation to modulus $n$ is nonprincipal. Any eligible prime cannot divide $f$ and cannot occur in the suppression product. Its value is therefore 1. Thus all eligible primes lie in a proper kernel.
+\end{proof}
+The theorem reconstructs the complete exceptional set as a union of multiples rather than merely locating the least exception. It is a classical reformulation with a useful constructive consequence. The prime-order and inverse-cost formal results are included in the historical independent replay \cite{w03,ledger}; their precise inventory is retained in Appendix~\ref{app:acceptance}. At a finite cap $B$, every relevant minimal cost lies in $[3,B]$. If a single character cost $C$ is known, its induced obstructions in $[A,B]$ are exactly the multiples counted by
+\[
+ w(C;A,B)=\max\left(0,\left\lfloor\frac B C\right\rfloor-
+                      \left\lfloor\frac{A-1}{C}\right\rfloor\right).
+\]
+It is not necessary to examine all multiples individually when the relevant objective is exclusion of any obstruction within the interval. One must, however, account for overlaps between multiple cost families when counting distinct failed moduli. For a record objective, surviving exceptional moduli can be subjected to an exact pointwise threshold calculation.
+
+This changes the unit of computation from a dense table of group closures to a conductor and suppression-cost problem. The advantage is greatest when admissible character families are sparse or readily pruned. The reduction does not guarantee such sparsity at every cutoff or every cap. A complete algorithm must prove that all prime orders, candidate conductor shapes, and suppressed-prime possibilities enter either an accepted certificate or a justified exclusion. The distinction between minimal costs and general moduli is crucial: a cost may be cube-free while one of its multiples has a prime cube.
+
+\section{Conductor classification and justified pruning}
+\subsection{Odd prime order}
+\begin{theorem}[Conductor shape and count]
+For an odd prime $\ell$, a primitive character of exact order $\ell$ has conductor
+\[
+ f=\ell^{2\varepsilon}\prod_{i=1}^{k}p_i,
+ \qquad \varepsilon\in\{0,1\},\quad k+\varepsilon\ge1,
+ \quad p_i\ne\ell,\quad \ell\mid p_i-1,
+\]
+where the $p_i$ are distinct odd primes. Conversely every such conductor admits exactly $(\ell-1)^{k+\varepsilon}$ primitive order-$\ell$ characters, or $(\ell-1)^{k+\varepsilon-1}$ cyclic character lines.
+\end{theorem}
+\begin{proof}
+Use CRT to decompose into prime-power unit groups. At the two-primary component a homomorphism of odd prime order is trivial, so a primitive such character has no factor two in its conductor. For odd $p\ne\ell$, the kernel of reduction from $\U_{p^a}$ to $\U_p$ has $p$-power order, and is killed by every $\ell$-character. Primitivity requires $a=1$ and $\ell\mid p-1$. For $p=\ell$, cyclicity of $\U_{\ell^a}$ shows that no nontrivial $\ell$-character occurs at exponent one, while at exponent two all nontrivial $\ell$-characters have exact conductor $\ell^2$. At larger powers the kernel of reduction to $\ell^2$ is contained in the $\ell$th powers, so the character is imprimitive. Each active local factor has $\ell-1$ admissible nontrivial characters. CRT makes their product primitive because none can factor through a lower local modulus. Raising to a nonzero power modulo $\ell$ acts freely on the nonzero characters and does not change their kernels.
+\end{proof}
+A second derivation uses the arithmetic function $A_\ell(n)=\#\{\chi\bmod n:\chi^\ell=1\}$. Since each character has a unique primitive inducing character, $A_\ell(n)=\sum_{d\mid n}P_\ell(d)$, where $P_\ell$ counts primitive characters with order dividing $\ell$. Both equal 1 at conductor one, which must be excluded for the exact nontrivial order. Multiplicativity and cyclic-group torsion give
+\[
+ A_\ell(n)=\ell^{\#\{p\mid n:\ell\mid p-1\}+\one_{\ell^2\mid n}}.
+\]
+M\"obius inversion $P_\ell=\mu*A_\ell$ recovers the local factors and the same count. This separates a counting proof from an explicit structural argument and is useful for cross-checking implementation and formal statements. The conductor, count and character-line formalizations have independent proof replay at the recorded scope \cite{w07,ledger}. We use them as established components and do not claim novelty for the underlying classical classification.
+
+\subsection{Constructive global wild-prime lowering}
+One proof-engineering obstacle in the conductor classification was establishing the wild-prime restriction without assuming a complete local cyclicity or global CRT bridge in the consuming theorem. A constructive continuation supplied a direct lifting argument \cite{w10}.
+\begin{lemma}
+If $p\ge3$ is prime, $t>0$, and $p\mid t$, then the kernel of $\U_{p^2t}\to\U_{pt}$ lies in the subgroup of $p$th powers.
+\end{lemma}
+\begin{proof}
+Represent a kernel element by $u=1+pta$ modulo $p^2t$. Put $v=1+ta$. Every prime divisor of $p^2t$ divides $t$, so $v$ is a unit. For $2\le j<p$, $\binom pj$ is divisible by $p$, and $p^2t$ divides $\binom pj t^j$. Also $p^2t\mid t^p$ because $p-1\ge2$ and $p\mid t$. The binomial expansion gives $v^p\equiv1+pta=u\pmod{p^2t}$. An order-$p$ character kills this kernel and factors through the proper level $pt$.
+\end{proof}
+The original bounded regression checked 195,996 constructed roots over 49,662 pairs $(p,n)$ with $3\le p\le31$ prime, $p^3\mid n$ and $n\le10^6$. Negative controls at $(p,n,u)=(2,8,5),(3,9,4),(5,25,6),(7,49,8)$ have no such root among all units. They protect the oddness and cubic divisibility premises. The original report listed formal integration as open; the subsequently accepted conductor package includes the wild lowering result \cite{w07,ledger}. The scientific insight is not the number of controls but the removal of an unnecessary global prerequisite in a proof path: the explicit local root formula applies directly to the composite modulus.
+
+\subsection{Primitive-cost routing without dropping admissible orders}
+At a real cutoff $y\ge2$, let $m=C_y(\chi)$ for a primitive odd-prime-order character. Its conductor and suppression factors are coprime. If $m$ has a squared prime factor, the conductor classification forces this prime to be the wild order $\ell$. No two distinct primes can occur squared, no prime cube can occur, and no square of 2 can occur. For a squarefree cost every prime $p>y$ is necessarily a tame conductor prime, and so $\ell\mid p-1$. There must be at least one conductor prime, even when all factors are small. This gives three branches for the odd-order router:
+\begin{enumerate}
+\item Reject impossible cost shapes by certified valuation restrictions.
+\item If exactly one square occurs, retain its odd prime as the only possible order, with any additional necessary tame restrictions checked explicitly.
+\item If squarefree and there are large factors, retain the odd prime divisors of $\gcd_{p>y,\ p\mid m}(p-1)$. If there are no large factors, retain the union of odd prime divisors of $p-1$ over all factors.
+\end{enumerate}
+All these are necessary conditions. A candidate retained by them need not actually be a primitive-cost witness. An over-approximation may retain extra orders, which a full-rank certificate can still exclude. For a large-factor gcd equal to 1 the candidate set is empty. For an all-small cost the gcd of all $p-1$ would be unjustified: some small primes may be suppression factors rather than conductor factors. This distinction motivates branch-specific verified tables rather than a single superficially uniform gcd test.
+
+The route applies to minimal costs, not arbitrary moduli. For example, multiplying a feasible minimal cost by a further prime square can create a modulus whose shape is impossible for a minimal cost yet which still has the induced obstruction. A checked proof of exclusion over minimal costs therefore must connect the cost to every ambient modulus by divisibility. A filter on arbitrary moduli used to justify generation would reverse the quantifier structure. The historical necessary-cost theorem and bounded-composition theorem were designed to avoid this error.
+
+\section{Quadratic completeness as a finite arithmetic theorem}
+\subsection{Local classification and signed discriminants}
+Let $f=2^e q$, with $q$ odd. For a primitive quadratic character, each odd prime factor has exponent one: an order-two character at $p^a$ kills the odd-order reduction kernel to $p$. At each odd prime the cyclic unit group has a unique nontrivial quadratic character. At powers of two a character of order two factors through level 8 because the subgroup of squares consists of the units congruent to 1 modulo 8 for $a\ge3$. At level 4 one nontrivial character is primitive; at level 8 two are primitive, because the nontrivial character factoring through level 4 is not. The level 2 unit group is trivial and gives no primitive factor. Hence $e\in\{0,2,3\}$ with the principal conductor 1 excluded. Define $p^*=(-1)^{(p-1)/2}p$ and
+\[
+ D=d_2\prod_{p\mid q}p^*,\qquad d_2\in\{1,-4,8,-8\}
+\]
+with $d_2$ chosen according to $e$. The signed fundamental-discriminant predicate is equivalent to this representation: odd $D$ squarefree and $D\equiv1\bmod4$, or $D=4d$ with $d$ squarefree and $d\equiv2,3\bmod4$. Quadratic reciprocity and the two supplementary laws identify the product of the local factors with $\chi_D(u)=(D/u)$ on units, and both characters vanish off the units. The conductor is $|D|$. Conversely the local factors of such a $D$ are primitive and the CRT product is primitive at $|D|$. This supplies the classical correspondence needed for omission completeness.
+
+A concrete arithmetic interpreter must verify the sign convention at negative discriminants, including the residues mod 4, 8 and 16. It must establish the reciprocity relation, rather than merely check the number of local factors. It must also link the conductor to its actual Kronecker values at each eligible prime. The initial wheel arithmetic lemmas verified a progression implication with abstract suppression factors; that result alone did not supply the semantic sign correspondence \cite{w14e}. The current accepted finite integration supplies the required quadratic branch for the ten-million bound (Section~\ref{sec:finitecurrent}). This does not certify every implementation of the displayed wheel or its use for the hundred-billion record census. The distinction is between a general arithmetic reduction, the actual formal interpreter, and each concrete domain to which it is applied.
+
+\subsection{Wheel construction and domain restriction}
+Fix a real cutoff $y\ge2$ and a set $P\subseteq\{p\le y:p\text{ prime}\}$. Take a positive wheel modulus $W$ divisible by 8 and by every odd prime in $P$. Let $s\in\{-1,1\}$ and let $r\in\{0,\dots,W-1\}$. Set $K(s,r)$ equal to the product of the primes in $P$ whose sign for $D=sa$ with $a\equiv r\pmod W$ is $-1$. By local periodicity the product is constant over that progression. If the full cost is $C_y(D)=a\prod_{p\le y,\ (D/p)=-1}p$, then $aK(s,r)\mid C_y(D)$. In particular $C_y(D)\le B$ implies $1\le a\le\lfloor B/K(s,r)\rfloor$. The inclusion $P\subseteq\{p:p\le y\}$ is essential. For $D=-3$, $y=2$, and $W=40$, the symbols at 2 and 5 both equal $-1$. Including 5 in $P$ would give $aK=30$ although $C_2(-3)=6$. With the stated restriction the search may skip magnitudes above its prefix bound. The zero residue begins at $W$, never at zero; negative magnitudes are represented by the separate sign. Both signs must be enumerated even though the conductor is $|D|$, because the two signs can give different local characters and one may not even be fundamental.
+
+A finite wheel checker can verify that every residue and sign is covered, then run a deterministic loop of positive magnitudes until the prefix bound. At every step it checks the signed discriminant condition and computes the full suppression product with exact integer multiplication. Early rejection is sound when the partial cost exceeds $B$ because all remaining factors are positive integers. For machine arithmetic, the check $c>B/p$ before multiplying by $p$ prevents overflow when the only required conclusion is $cp>B$. A proof must relate that guarded operation to the natural-number cost; the machine overflow behavior itself is not part of the mathematical theorem. One may retain a sorted list of survivors or only prove that no accepted progression value has a cost reaching the specified band. A hash of the survivor list does not prove that all progressions were traversed.
+
+As a worked case, $D=-35$ has $|D|=35$ and $(D/2)=-1$; the small primes 5 and 7 are conductor primes and therefore have value zero. At cutoff 13 the other eligible small primes have positive signs, so $C_{13}(-35)=70$. At 19 the sign is $-1$ and the cost acquires a factor 19, becoming 1330. This accounts for the quadratic obstruction at 70 below the new cutoff. It does not by itself prove the least full-group threshold of 70: another character could obstruct at the higher cutoff. The all-order record proof still requires the upper witness.
+
+\subsection{Covering a band without enumerating its multiples}
+For any cost $C>0$ the count of ambient moduli in a closed band $[A,B]$ divisible by $C$ is
+\[
+ w_C(A,B)=\lfloor B/C\rfloor-\lfloor(A-1)/C\rfloor.
+\]
+The band is unobstructed by this character if and only if this count vanishes. This yields a strengthened coverage contract: produce all surviving costs up to $B$ (with checked completeness), then certify that every cost has zero support in the band. The proof does not require materializing all multiples. It applies to exact record bands with different cutoffs as well as uniform upper bounds. It also clarifies a limitation of reuse: a proof of no cost within a range $[A,B]$ does not show no obstruction in that range, because a smaller cost may divide a point inside it. Similarly, proving the next shard of minimal costs contributes no new obstructions at a cutoff cannot be promoted to a complete statement about the ambient modulus range until prior costs and their multiples have been included.
+
+
+\section{Compact witnesses and an independent arithmetic reference}
+\subsection{Local coordinates and exact witnesses}
+For odd prime $\ell$, the active tame components are primes $p\mid n$ with $\ell\mid p-1$; the active wild component occurs if $\ell^2\mid n$. In a tame cyclic group choose $g_p$ of exact order $\ell$ and define $d_p(u)\in\F_\ell$ by
+\[
+ g_p^{d_p(u)}=u^{(p-1)/\ell}\pmod p.
+\]
+The coordinate is additive under multiplication, surjective, and has kernel the $\ell$th powers. Its calibration only requires modular exponentiation to check a proposed coordinate. A different generator rescales the column by a nonzero field element, leaving rank invariant. At higher tame powers the kernel of reduction to $p$ has order coprime to $\ell$; the power map is bijective there. At the wild level $p^2$ the exact Fermat quotient is
+\[
+ Q_p(u)=(v-1)/p\pmod p,\qquad v=u^{p-1}\bmod p^2,\ 0\le v<p^2.
+\]
+Since $v\equiv1\pmod p$, this is exact integer division. The product identity $(1+pa)(1+pb)\equiv1+p(a+b)\pmod{p^2}$ gives additivity, and $Q_p(1+p)=p-1$ demonstrates surjectivity. CRT assembles the coordinates into a surjective map with kernel $\U_n^\ell$, with dimension $r_\ell(n)=\#\{p\mid n:\ell\mid p-1\}+\one_{\ell^2\mid n}$. W12 verifies local coordinate, CRT and rank lemmas; W14 connects concrete factor-list certificates to the semantic interpretation \cite{w1113,w14d2}.
+
+To prove full rank, select $r$ rows and exhibit a square matrix inverse $AB=I_r$. To prove deficiency, exhibit a nonzero column $w$ satisfying $Rw=0$. The latter requires checking the entire eligible row list, not just the selected rows. The former can suffice with a spanning selection if membership and calibration of those rows are verified. This asymmetry reflects the underlying quantifiers: existence of a basis versus universality of annihilation. A correct certificate interface verifies factorization, local roots, row labels, coordinate equations, range conditions and witness identities. The data producer need not be trusted to find the correct inverse or annihilator; the checker must be trusted or proved sound.
+
+
+\subsection{The quotient-index reference}
+There is a useful independent reference for the rank algorithm which avoids constructing a coordinate system or explicitly enumerating the power subgroup for each prime order. Let $H\le U$ for a finite abelian group. For prime $\ell$, a nontrivial homomorphism $U/H\to\mu_\ell$ exists if and only if $\ell\mid[U:H]$. This follows from the structure theorem for finite abelian groups or a maximal subgroup of a nontrivial $\ell$-primary component. Consequently, if $A_y$ is the coordinate matrix of the eligible primes under a surjective $U\to U/U^\ell$, then
+\begin{equation}\label{eq:indexrank}
+ \rank A_y=r_\ell(n)\quad\Longleftrightarrow\quad \ell\nmid[U:H_y(n)].
+\end{equation}
+\begin{proof}
+The quotient $U/(H U^\ell)$ is the maximal elementary abelian $\ell$-quotient of $U/H$. Its nonzero dimension is equivalent both to a nontrivial $\ell$-character and to divisibility of the finite quotient cardinality by $\ell$. In coordinates it is the quotient of $\F_\ell^{r_\ell(n)}$ by the row span.\end{proof}
+This gives a reference independent of the local discrete-log calculation: compute $|H_y|$ by multiplication of cosets and $|U|$ by totient or unit enumeration. It can compare every relevant prime order after a single subgroup computation per cutoff. It remains a bounded reference because computing all subgroup elements is expensive for large moduli; it is not proposed as a replacement for the scalable rank route. Its value is as a differential oracle with a different algorithmic failure surface.
+
+\subsection{Why the full prime-order list is finite and computable}
+Factor $n=\prod_p p^{a_p}$. For odd $\ell$,
+\[
+ r_\ell(n)=\sum_{p\mid n}\one_{\ell\mid p-1}+\one_{\ell^2\mid n}.
+\]
+To see the tame term, $U_{p^{a_p}}$ for odd $p$ is cyclic of order $(p-1)p^{a_p-1}$. The dimension of its quotient by $\ell$th powers is one if $\ell$ divides that order and zero otherwise. The two possibilities $\ell\mid p-1$ and $\ell=p$ are disjoint. At a power of two, odd exponentiation by $\ell$ is an automorphism. CRT gives a direct product and dimensions add. In particular the relevant odd-prime-order list is exactly the odd prime divisors of $\varphi(n)$, or equivalently those occurring in the tame $p-1$ factors and the active wild factors. A producer may precompute that list from local table entries, but a checker must prove all those entries have the claimed factorization and prime support. Using only the orders present in an untrusted list is unsound. A zero-dimensional power quotient needs no nontrivial witness; it is the trivial case of full span. Its exclusion is safe only after its dimension has been established.
+
+For $\ell=2$, the local dimension is one for each distinct odd prime factor, with extra contribution zero if $v_2(n)\le1$, one if $v_2(n)=2$, and two if $v_2(n)\ge3$. This uses $U_4\cong C_2$ and $U_{2^a}\cong C_2\times C_{2^{a-2}}$ for $a\ge3$. The order-two case therefore cannot be certified by indiscriminately extending the odd-prime-order tame-root code to the two-primary component. The scalable alternative uses the signed fundamental-discriminant correspondence and was described in the preceding section.
+
+\subsection{Full and deficient witnesses, with a worked example}
+A coordinate certificate must bind each row to its eligible prime. In the full case it is enough to supply a set of $r$ distinct verified labels with an inverse for their matrix. In the deficient case every eligible prime must be accounted for, because a vector that annihilates a proper subset can fail to annihilate the omitted rows. This asymmetry reduces full-witness size but demands stronger negative-case coverage. A genuine deficiency witness at a specific modulus is not a proof that the modulus itself is the minimal cost of that character; primitivity and the suppression product are additional data.
+
+Take $n=126=2\cdot3^2\cdot7$ and $\ell=3$. There are two active coordinates: the wild component modulo 9 and the tame component modulo 7. Choose $g_7=2$ of order 3. At cutoff 7 the only eligible prime is 5. The Fermat quotient at 3 is $(5^2\bmod9-1)/3=2$, while $5^{(7-1)/3}\equiv4\equiv2^2\pmod7$. The row is $(2,2)$ and the nonzero vector $(1,2)^\mathsf T$ annihilates it modulo 3. This proves an odd-order obstruction at cutoff 7. At cutoff 13, two of the eligible primes, 5 and 13, supply rows $(2,2)$ and $(2,0)$; the first coordinate of 13 is $((13^2\bmod9)-1)/3=2$ and its tame coordinate is zero. The matrices
+\[
+ A=\begin{pmatrix}2&2\\2&0\end{pmatrix},\qquad B=\begin{pmatrix}0&2\\2&1\end{pmatrix}
+\]
+satisfy $AB=I_2$ over $\F_3$. The full witness does not need to include the eligible row for 11. In a formal certificate, the row labels, root, factorization, cutoff and coordinates must all be checked. This example makes the difference between the two witness directions explicit and illustrates a naturally deficient case from the historical W13 list, without relying on a deliberately invalid full certificate to establish deficiency.
+
+\section{Certifying contracts and executable representation}
+\label{sec:certifying}
+McConnell, Mehlhorn, N\"aher and Schweitzer \cite{certalg} frame certifying computation in terms of a producer returning an answer and an independently checkable witness. Alkassar et al. \cite{certframework} distinguish the correctness of the checker implementation from the mathematical implication established by a witness predicate. The present work follows this general methodology, specialized to arithmetic obstruction exclusion and the formal construction of a strict-record envelope. It is not a claim that certifying algorithms, reflection, or the use of separate verification programs are new. The distinctive issue here is that the apparent inputs to an efficient arithmetic producer are already a compressed search domain. A correct checker for each supplied row is not sufficient: one must show that the omitted rows cannot contain a counterexample. This coverage obligation is a mathematical part of the certificate, not merely a process-control requirement.
+
+Let $I$ denote a finite mathematical problem, $Y$ its proposed result, $W$ a witness, $V(I,Y,W)$ the witness predicate, and $P(I,Y)$ the intended mathematical assertion. A conventional instance-correctness proof establishes $V\Rightarrow P$ and a checked implementation of $V$. For the present problem, $I=(A,B,y)$, and $P$ is universal generation on a band. We split $W$ into a routing certificate $W_R$, point certificates $W_P$, and interval composition $W_C$. The first proves that every possible minimal obstruction that could reach the band is considered. The second excludes each retained obstruction or identifies a genuine failure. The third verifies that the parameters, interval endpoints, and local verdicts agree. This produces a family of separate proof obligations, schematically
+\[
+ V_R(I,W_R)\wedge V_P(I,W_R,W_P)\wedge V_C(I,W_C)\Longrightarrow P(I,Y).
+\]
+A Boolean decision on a list of rows may prove $V_P$ while being silent about $V_R$. The distinction matters most when the candidate generator is optimized. In the historical Stage A comparison the arithmetic data are identical and routing savings are not measured. In the W14 block design, a routing theorem instead connects a validated candidate-order table to the full mathematical set. The two questions should not be conflated in a speedup claim.
+
+The certification architecture has four additional constraints. The checker must be total or have an explicitly specified stopping condition. It must not rely on unproved native computation to produce the theorem. The proof term must inhabit the intended statement, with a disclosed axiom inventory. Finally the artifact must preserve enough information for the intended independent checker to identify and replay it. A correct point verifier, a correct global composer, an independently checked proof export, and a reproducible historical experiment are four different achievements. No amount of record-count agreement by itself establishes any of the latter three.
+\subsection{Sound composition over a checked domain}
+The architecture can be expressed without committing to a particular programming-language serialization. Let $\mathcal{A}_{B,y}$ denote all candidate pairs consisting of a minimal obstruction cost $c\le B$ and an admissible prime order. The mathematical cost reduction implies that every obstruction at any $n\le B$ gives at least one such candidate with $c\mid n$. The candidate characterization must be an over-approximation: admitting redundant candidates can waste time but dropping a feasible candidate invalidates a universal theorem.
+
+\begin{proposition}[Sound exclusion through a checked domain]
+Fix an integer $B\ge3$ and a real cutoff $y\ge2$. Assume a router $R(B,y)$ returns a finite list of candidate pairs containing every element of $\mathcal{A}_{B,y}$. Suppose that for each returned pair $(c,\ell)$ a checked certificate proves that no primitive exact-order-$\ell$ character has cost $c$ at cutoff $y$. Then $G(n)\le y$ for all $3\le n\le B$.
+\end{proposition}
+\begin{proof}
+If some such $n$ fails generation, the inverse reduction gives a primitive exact-prime-order character with cost $c\mid n$. The corresponding pair belongs to $\mathcal{A}_{B,y}$, hence is in the returned list. Its certificate excludes the character just obtained, a contradiction.
+\end{proof}
+This proposition is an abstract sufficient interface, not a claim that the concrete Lean candidate contains every implementation. In particular, an odd-order rank test at the minimal cost can rule out a candidate if all eligible primes span the relevant power quotient. For the quadratic route, exact signed discriminant enumeration and checked Kronecker signs can rule out a cost without constructing an arbitrary unit-word witness. The complete router must implement both branches and prove the connection from the concrete enumerator to $\mathcal{A}_{B,y}$. If the premise of complete inclusion is an unverified Boolean flag, the global implication is only as strong as that flag.
+
+\subsection{The algebra behind small witnesses}
+For a finite abelian group $U$, a surjective coordinate map $\phi:U\to\F_\ell^r$ with kernel $U^\ell$ identifies the power quotient with a vector space. If rows $a_i=\phi(p_i)$ have a spanning submatrix $A$ and there is a matrix $B$ with $AB=I_r$, then $A$ is invertible over the finite field and those rows span. It follows that no exact-order-$\ell$ character takes the value $1$ on every eligible prime. Conversely, if the full row matrix has a nonzero right null vector $w$, the composition $u\mapsto\exp(2\pi i\langle\phi(u),w\rangle/\ell)$ is a nontrivial order-$\ell$ character trivial on every eligible prime. Surjectivity ensures that a nonzero $w$ gives a nontrivial character. Completeness of row labels is essential in the null-vector direction.
+
+For a tame coordinate at an odd prime $p\ne\ell$, $u^{(p-1)/\ell}$ lies in the order-$\ell$ subgroup of $\U_p$. Because $g_p$ generates that subgroup, a residue exponent $d\in[0,\ell-1]$ satisfying the coordinate equation exists and is unique. The checker verifies modular exponentiation rather than solving a discrete logarithm itself. For the wild coordinate modulo $\ell^2$, the kernel of reduction to $\ell^2$ at higher powers lies in the $\ell$th powers by cyclicity or the lifting lemma. These two coordinate constructions suffice for odd-order CRT factors. Two-primary quadratic coordinates require their own sign semantics, rather than a forced reuse of the tame odd-order formulation.
+
+A pointwise witness can be checked by a finite sequence of inexpensive arithmetic equalities once its prerequisites are certified. The proof need not trust the producer to use a particular search strategy, or any heuristic deciding which candidate is promising. This separation also permits better algorithms to replace the producer without modifying the mathematical theorem.
+
+\subsection{Acceptance contract}
+The following is a proposed serialization-independent contract for a final large-domain certificate. It builds on the historical W14A--F reference and optimized checkers; its hundred-billion strict-record instantiation remains open, while the separate ten-million finite target is accepted.
+\begin{longtable}{@{}p{.22\linewidth}p{.34\linewidth}p{.36\linewidth}@{}}
+\toprule Layer & Required check & Representative rejection condition\\\midrule\endhead
+Domain & Closed integer intervals; disjoint consecutive partition; explicit cutoff. & Missing, overlapping, reversed or off-by-one block.\\
+Factor data & Prime certificates or checked primality and exact factor product with positive exponents. & Missing factor or inconsistent factor product.\\
+Routing & Full candidate order set, or proof of each omitted branch. & Table inconsistent with order set or factorization.\\
+Local coordinates & Correct roots, residue ranges, modular equations, and labels. & Trivial root or wrong prime row.\\
+Odd witness & Checked matrix inverse or nonzero annihilator on all necessary rows. & Corrupted inverse, zero vector or missing eligible row.\\
+Quadratic enumeration & Signed fundamental discriminants, exact prefix wheel cost, exhaustive positive progressions and complete sign filtering. & Zero represented as a magnitude, omitted residue/sign, or invalid symbol.\\
+Composition & Each block is accepted with matching parameters and the union is the target domain. & Missing block, mismatch of cutoff or false coverage endpoint.\\
+Record endpoint & Exact upper witness and lower witness below the proposed threshold. & Pointwise threshold asserted from upper cutoff alone.\\\bottomrule
+\end{longtable}
+The last row is unnecessary for a merely sufficient uniform upper bound. The finite bands through $10^7$ have now been supplied by an actual accepted composition. The record frontier still requires strict-envelope composition across $10^{11}$. Separating their proof interfaces allowed the finite analytic input to close without asserting every record-level obligation.
+\subsection{Resource contracts for arithmetic and routing}
+At the arithmetic layer, binary exponentiation on a $b$-bit modulus and an exponent of bit length $e$ uses $O(e)$ modular multiplications, unlike a unary iteration proportional to the exponent value. In a bit-cost model with modular multiplication cost $M(b)$ including reduction, the arithmetic cost is $O(eM(b))$. Trial division up to $\sqrt p$ for a primality check still has worst-case magnitude dependence; reducing linear trial division to square-root trial division does not by itself give polynomial bit complexity. The current raw reference is mathematically convenient, but a large-domain checker may benefit from reusable checked prime certificates and factorization tables. Those are proposed optimizations; no asymptotic end-to-end bound for the Lean implementation follows from the operation counts.
+
+For a rank dimension $r$ and $s$ eligible rows, a verified full witness needs at most $r$ row labels and $r^2$ field entries of an inverse, besides the data needed to calibrate local coordinates. Checking a dense inverse product requires $O(r^3)$ field operations. A deficient witness contains $r$ entries and checking it on all rows costs $O(sr)$ field operations. Producer elimination costs more than these witness checks when $s$ is large; the exact complexity depends on whether coordinate construction and discrete-log search dominate. For a positive instance it is unnecessary to serialize all $s$ rows if the checker reconstructs the selected coordinate equations. For a negative instance the complete eligible list must be checked or regenerated. A producer that returns only a rejection of a full witness has not supplied a nonzero annihilator. This is why Stage B naturally deficient cases and corrupted input controls must be treated separately.
+
+Local root tables can be shared across moduli because a tame component depends on $(p,\ell)$ and the chosen root, not the full modulus. Wild coordinates depend on $p^2$ and the input residue. A verified table entry may bind the order-$\ell$ root and its powers once, then every query checks its residue and label. Reusing a table without binding the modulus and order to the query would admit incorrect coordinates. For candidate-order routing, entries for $p-1$ factors and gcd keys similarly require mathematical completeness, not just cache correctness. It may be advantageous to validate a shared prime-factor table once per block and reference it thereafter, but the proof has to ensure the table identity and the exact lookup key. In a distributed archive, a cryptographic commitment helps identify which table was validated; the mathematical soundness theorem still consumes the validated table semantics, not the hash value alone.
+
+\section{Strict-record certification is a separate objective}
+The initial comparison with Bach--Huelsbergen used source verification of the published table and the author's errata, which credits earlier numerical work. The source-verified correction identifies nineteen strict records through $10^9$, including a separate check of the endpoint \cite{tablecorrection}. The later inverse-cost report extends that baseline \cite{w03}. The historical comparison distinguishes changes in record classification from changes in pointwise values. We compared the printed pairs in the 1993 Table~1 (p.~77) and Bach's 2023 errata (p.~5) with the corrected nineteen-record prefix. The original table contains thirteen of the nineteen strict records and the errata contains fifteen. Bach credits Steven Finch for the errata \cite{bh,bherrata,tablecorrection}. The later campaign extends a previously established envelope through $10^{10}$ and beyond. It is important to preserve this progression rather than cite an older checkpoint as if its residual gap still existed.
+
+At the earlier 12.2-billion checkpoint, the source archive listed 21 strict records and maximum 139, with 88 shards remaining. Those computations were subsequently completed: the authoritative W04 receipt reports coverage of the full extension beyond $10^{10}$, 84,105,786,217 odd-character-order tests at cutoff 139 without deficits, all 88 remaining shards and a successful aggregation gate. Nine quadratic primitive characters at cutoff 139 produce eleven pointwise candidate moduli through $10^{11}$; direct pointwise threshold checks and the prior baseline establish three additional strict records \cite{w04,ledger}. The receipt records independent reconciliation of all shard receipts and manifest entries; that reconciliation did not independently rerun the full sweep. The record table is reproduced in Table~\ref{tab:records}.
+\input{records-table}
+\subsection{A minimal theorem interface for a strict envelope}
+\begin{proposition}[Record envelope]
+Suppose $3=r_1<\cdots<r_k\le B$, $v_1<\cdots<v_k$, and set $r_{k+1}=B+1$. Assume for every $i$:
+\[
+ \forall n\in[r_i,r_{i+1}-1],\ G(n)\le v_i,\qquad G(r_i)\ge v_i.
+\]
+Then the $r_i$ are exactly the strict records through $B$, with $G(r_i)=v_i$.
+\end{proposition}
+\begin{proof}
+The first hypothesis at the left endpoint gives equality together with the second. Earlier bands have smaller upper values, so each $r_i$ is a strict record. Every other modulus belongs to a band whose left endpoint already attains its upper bound. Such a modulus cannot exceed all previous values. Coverage of the consecutive bands establishes exhaustiveness.
+\end{proof}
+A lower witness at a record with prime threshold $v_i$ consists of a proper subgroup containing all eligible primes below $v_i$; an upper witness establishes generation by $v_i$. Upper-band evidence can be much cheaper than checking exact thresholds of all nonrecord moduli. The accepted reference instantiation supplies an abstract envelope theorem and its full reference instantiation through modulus 63, with six record rows, 1,226 unit-word upper witnesses and six proper-subgroup lower witnesses \cite{w14f}. The initial segment of Table~\ref{tab:records} agrees. The large-domain record statement remains computational evidence because the formal omission, executable coverage and record-composition obligations are not discharged on its entire domain.
+
+The reported maximum 167 at $83,441,524,724$ is therefore not by itself evidence for a universal analytic constant. It is a finite extremum on the reported interval. The record table can be useful to an analytic argument because $v_i/(\log n)^2$ decreases within a band for fixed $v_i$; endpoint checks suffice given the envelope theorem. The accepted finite analytic input requires far less than a complete record envelope, as shown next.
+
+\input{w14-current-results}
+\section{Differential arithmetic evaluation}
+\label{sec:stress}
+The earlier W13 pilot independently compared 2,604 cases across its three routes, and Stage B generated 41,010 relevant pairs at each of two cutoffs but did not reach the proof trials. The experiment introduced in version 0.2.0 extends the arithmetic cross-check to the full Stage B pair domain, using a separately written C++17 implementation. Its aim is not to reproduce the historical Lean timings, but to establish whether the reported classification outcomes can be recovered through a differential reference that avoids the original coordinate search. The input domain was fixed to $3\le n\le20,000$, odd prime divisors $\ell$ of $\varphi(n)$, and cutoffs 13 and 139, matching Stage B. We also use direct subgroup closure on all seven small W09 bands through 22,901. The code and exact machine-readable verdict are in the supplementary package (\texttt{checks/odd\_rank\_stress.cpp} and \texttt{evidence/odd-rank-stress.json}).
+
+\subsection{Methods: independent closure and coordinate paths}
+For a modulus $n$ begin with the subgroup $\{1\}$. For each successive eligible prime $p$, let $H$ be the subgroup already obtained. If $p\in H$, skip it. Otherwise form disjoint cosets $pH,p^2H,\dots$ until a power of $p$ is in $H$. Their union with $H$ is $\langle H,p\rangle$ because $U_n$ is abelian and the powers of $p$ generate the corresponding cyclic quotient. The program stores actual elements and membership flags, uses exact modular multiplication, and verifies that the resulting order divides the computed totient. It constructs the subgroup at 13 and then extends it with new primes through 139. The reference verdict for an odd order $\ell$ is determined by \eqref{eq:indexrank}. This path never computes tame or wild coordinate values.
+
+The independent rank path constructs active factors from the prime factorization and produces actual modular-coordinate rows. Tame roots are generated by raising candidates to $(p-1)/\ell$ until a nonidentity root is found. The full cyclic table is enumerated with distinctness checks. The program verifies each proposed discrete log by exponentiation and exact residue equality, rather than using a numerical logarithm. Wild coordinates are obtained by exact modular powers and division by $p$ after confirming the residue is 1 modulo $p$. Gaussian elimination yields either a selected basis with an explicitly computed inverse or a nonzero right-null vector. A separate verification function checks the dimensions and range constraints, the distinctness of the selected row indices, and the inverse or annihilator identity using integer arithmetic. It also rejects a corrupted inverse and a zero-vector deficiency control. Both paths share integer factorization and prime enumeration helpers; they do not share the group closure or rank implementation. This distinction must be preserved when describing the degree of independence.
+
+\subsection{Results and scope}
+\begin{table}[htbp]\centering\small
+\begin{tabular}{rrrrr}\toprule
+Cutoff&Relevant pairs&Full witnesses&Deficiency witnesses&Disagreement\\\midrule
+13&41,010&40,893&117&0\\
+139&41,010&41,010&0&0\\\midrule
+Total&82,020&81,903&117&0\\\bottomrule
+\end{tabular}
+\caption{Direct-index and matrix-witness stress test introduced in version 0.2.0 and reproduced unchanged in version 0.3.0, all odd prime orders through modulus 20,000. These are ordinary executable checks of mathematical classifications, not a Lean replay or a claim that the original serialized certificates were reproduced.}\label{tab:stress}
+\end{table}
+The generated matrices contain 1,512,116 eligible-prime rows in total. The implementation cached 4,776 tame root tables; the maximum active rank dimension on this domain is four. All generated inverse or nonzero annihilator witnesses pass their separate verifier. The two deliberate mutations are rejected. The direct small-band check also confirms generation for every one of the 22,899 moduli from 3 through 22,901 at its specified W09 sufficient cutoff. These outcomes exactly reproduce Stage B's reported number of naturally deficient pairs for both cutoffs and the W09 small-band population. They extend the earlier bounded check but do not establish a formal hundred-billion certificate or reproduce the actual ten-million proof. The C++ program is an unverified implementation, using exact arithmetic within bounded integer ranges. Its raw timing on the local host is recorded for reproducibility, not compared to historical CI kernel timing; native C++ computation and proof-term reduction are different workloads.
+
+These findings have a second methodological implication. Because the observed maximum rank is four, the expensive high-position reference kernel trials cannot be attributed to a very large matrix dimension on this bounded domain alone. Factor sizes, primality validation, exponent sizes, data elaboration, proof representation, and cache behavior are candidate drivers. The arithmetic audit establishes the dimensions and counts; it does not instrument the historical proof objects to identify the dominant cost in each failed trial. A controlled next experiment should log these row-level features for the exact same Stage B shards and vary them separately from source size.
+
+\subsection{Fresh reproduction and its limits}
+For version 0.3.0 we compiled the unchanged C++ source with optimization and assertions enabled, executed the full stated domain, and compared the complete JSON result with the archived version 0.2.0 output. The outputs agree exactly: 82,020 pairs, 81,903 full witnesses, 117 deficiencies, 1,512,116 coordinate rows, and zero disagreements. The 22,899 small-band moduli and both deliberate witness corruptions also reproduce. The supplementary receipt records the source and executable identities, compiler version and terminal result. This is a reproduction of the same arithmetic implementation. It is neither a third algorithm nor a new Lean proof or independent replay of the historical serialized certificates.
+
+For version 0.3.1 a separate program built the unit Cayley graph for every $3\le n\le22{,}901$. Connected components under successive prime generators gave the same 82,020 odd-order classifications through $20{,}000$ and all ten strict records through $22{,}901$. At the 24 published record locations, an integer-lattice calculation in CRT coordinates gave subgroup index two immediately before the proposed threshold and one at it in every case. This second test establishes the thresholds at the named moduli. The published large-domain sweep supplies the intervening coverage beyond $22{,}901$.\par
+
+The independence of the two mathematical routes in the original stress program is deliberately limited. Direct subgroup closure does not compute rank or local discrete logarithms; the coordinate route does not enumerate subgroup cosets. They share prime enumeration and factorization helpers. A defect in a shared helper could affect both routes, so agreement is not a quantified probability of global correctness. The meaningful evidence is the different group-versus-coordinate failure mechanism, the explicit negative cases, and the separately checked witness identities on the bounded population.
+
+\section{Proof-checking performance and incomplete experiments}
+\subsection{Stage A and monolithic Stage B}
+Stage A, with caps 64 and 512 and cutoffs 13 and 139, passed all matched-workload scenarios under the fixed protocol. For cap 512, the reported median total CPU times were 13.98 versus 8.96 seconds at cutoff 13 and 14.22 versus 9.11 at cutoff 139, approximately 36\% CPU reduction for the optimized checker. Those workloads comprised 651 relevant pairs per cutoff and a corrupted control \cite{w14d3}.
+
+Stage B increased the cap to 20,000 and retained the 180-second per-compilation budget. It generated 41,010 natural pairs per cutoff plus a corrupted case. At cutoff 13, 117 natural pairs were deficient; at cutoff 139, none were deficient. Data generation took 137.61 and 162.29 seconds, and the Lean source inputs were about 13.54 and 13.64 MB. Both monolithic data compilations timed out before any checker trial. Their peak RSS was approximately 11.86 and 11.89 GiB. The correct finding is a measured monolithic data-elaboration bottleneck under this resource budget. It is not an OOM diagnosis or a comparison of the checkers' proof cost \cite{finite}.
+
+\subsection{Stage B2: sharding and asymmetric completion}
+Stage B2 preserved the exact Stage B source hashes and selected three predetermined 512-row slices of the 41,011 total rows per cutoff: the first, a middle slice and the final slice containing the corrupted control. The same runner class, toolchain and resource limit were used, with three matched AB/BA/AB trial pairs per shard. The overall workflow failed. The step label misleadingly suggested a prerequisite-build failure. The detailed logs contain the actual structured verdicts: input preparation and six data compilations passed, every optimized trial passed, and eight of 18 reference trials timed out. Table~\ref{tab:b2} presents the reconciled results from the raw job logs.
+\input{b2-table}
+The middle cutoff-139 slice has a median CPU ratio $146.11/10.25\approx14.25$ across completed matched groups, compared with ratios of about 1.43 for the first slices. The different row positions are not independent random samples, and the three trials within each workload share input and environment. The higher-position reference groups with censored trials do not admit an ordinary three-trial median; comparing successful-only reference times to the optimized median would bias the result. The observed 14.25-fold ratio is local to the completed middle-shard comparison; the incomplete groups should be reported as completion counts, not extrapolated speedups. All optimized trials completed with their axiom audits; this does not promote the original full Stage B benchmark to a pass, because the prespecified matched protocol requires both sides.
+
+The monolithic experiment stopped during data compilation. The six selected shards completed that stage and reached the checker trials. The completed comparisons measure checker CPU time on those inputs. They do not isolate the effect of modulus size, arithmetic reduction, or representation on later rows. A future design should separate producer time, data-compilation time, proof-check time, proof export, independent replay, and composition. It should measure both successful and censored workloads under a fixed budget and preserve negative controls. A single mean wall time across a mixed workload is not an adequate description.
+
+\subsection{Storage and the unit of scaling}
+The global W04 campaign executed over 84 billion odd-order checks. Even a hypothetical 16-byte receipt per check would occupy approximately 1.346 TB (decimal); a 64-byte representation would require about 5.383 TB before indices, hashes, factorization and proof dependencies. These are arithmetic illustrations, not measured storage. The intended direction is reusable local coordinate tables, deterministic block regeneration, compact verified predicates and a coverage theorem. A future benchmark should freeze a complete partition and choose shard boundaries by a prespecified rule. Sampling a small number of shards can diagnose mechanisms, but only actual coverage proofs over all required disjoint blocks can establish the hundred-billion certificate.
+
+\subsection{Censoring and interpretation}
+A timeout at 180 seconds is a wall-clock stopping rule. Total CPU time can differ from wall time, so exit 124 does not imply a CPU lower bound of 180 seconds. A matched group with one completed reference trial and two timeouts cannot supply an ordinary three-trial reference median. The completed middle cutoff-139 group supports the reported local ratio; the censored groups support completion counts and observed partial resources. Appendix~\ref{app:trials} retains every trial, including failures.
+
+Three explanations for increasing reference cost remain compatible with the measurements. Arithmetic reduction may depend on modulus and exponent size even when matrix rank stays small. Typed data and dependency representation may create elaboration or memory costs beyond arithmetic operation counts. The selected later rows may also differ in their factor and candidate-order distributions. The bounded stress experiment establishes a maximum active rank of four, so a large rank dimension alone cannot explain those timings. The six selected slices do not identify the relative contributions of these mechanisms.
+
+\subsection{The later finite assembly is a different measured workload}
+The accepted ten-million assembly shows that a larger mathematical result can be obtained by recovering accepted producer batches and composing their actual proofs. It does not complete the earlier matched reference-versus-optimized experiment: the data representation, target proposition and measured operations are different. The historical aggregate compile took 7 minutes 28.77 seconds and the finite composition 7 minutes 35.07 seconds, with process peaks near 11.4 GiB. These import-and-compile measurements include recovery effects and large dependency sets, and are not isolated checker medians or speedup estimates \cite{full100}.
+
+The final conditional global join similarly reuses accepted finite and tail objects and a freshly compiled analytic bridge; it does not rerun all producer computations. Its retained compiler/resource receipt belongs to that composition only. This progression motivates separate measurement of producer generation, typed-data compilation, arithmetic proof reduction, import, composition, export and independent replay. A single successful large theorem and a single failed benchmark answer different questions about the implementation.
+
+
+\section{Interpretation, reproducibility and remaining scope}
+\label{sec:discussion}
+The finite theorem through ten million is the strongest completed finite upper-bound composition considered here. Its scientific value is the connection from actual accepted batches to the intended generation proposition, rather than the number of declarations in the dependency graph. The exact-record reference through 63 supplies a different complete example with lower witnesses. The numerical campaign through one hundred billion remains useful evidence and a target for future certification; its larger domain must not be used as the formal coverage figure.
+
+Independent replay is still a material boundary. Kernel acceptance of an actual finite proof differs from the acceptance of its serialized dependency cone by another checker. The historical continuation contains independently replayed algebraic and reference roots; a later two-root stream also verifies the unconditional tail arithmetic and the no-strictness-at-three result. These results do not imply replay of the ten-million aggregate or the global composition. The separate million-domain attempt ended without a terminal replay verdict. A later bounded diagnostic checked part of its authenticated stream before timing out; that progress is not acceptance, and its percentage is not a justified linear forecast of the remaining cost. Exact scopes and artifact identities appear in Appendix~\ref{app:acceptance}.
+
+\input{w14-exporter-methods}
+
+\subsection{The next mathematical and empirical steps}
+The remaining strict-record objective needs concrete coverage and composition at its full domain, including both character-order branches, all necessary retained candidates, and the lower witnesses for the exact table. A proof of the ten-million sufficient bound cannot replace those obligations. For the analytic objective, the current missing object is the twelve-field middle exclusion proof under the precise GRH hypothesis; the accepted weighted identity is an input to that argument, not its conclusion. Neither objective should be described as merely awaiting a larger numerical sample.
+
+The next reproduction task should target the actual accepted finite and global proof exports with named roots and measured resource limits. An external implementation of the numerical campaign would address a different question: independence of the arithmetic producer and its pruning logic. For performance studies, freeze a complete target and matched inputs, separate compilation from checking and export, and report every timeout and unsuccessful trial. A study may use a bounded target and still make a useful methodological contribution; its title and conclusions must state that target accurately.
+
+This manuscript is supported by classical deductions, retained formal acceptance, exact bounded computation and a fresh arithmetic reproduction. It is not a claim of external peer review or of an independently rediscovered proof. The source supplement binds current claims to the December 10 accepted checkpoint and preserves the December 9 benchmark history. Further specialist review should concentrate on the statement-to-implementation correspondence, candidate completeness, source and artifact accessibility, and the interpretation of the analytic assumptions, rather than on increasing the manuscript's length.
+
+\section{Conclusion}
+Certifying finite arithmetic requires more than a correct local matrix calculation. Primitive-cost reduction identifies the candidate domain, checked coordinates and witnesses establish local soundness, and actual coverage and composition bind those results to the intended universal statement. The accepted finite assembly now supplies a sharp-form generating witness through ten million. The hundred-billion record census, the small exact-record reference and the conditional global analytic composition retain their separate scopes. The arithmetic experiment reproduces, while the matched benchmark retains eight reference timeouts and the large proof exports still require independent replay. These distinctions make the completed contributions inspectable and specify the remaining mathematical work without upgrading computational agreement into unproved theorem coverage.
+
+
+\appendix
+\section{Pinned acceptance, exact interfaces and replay inventory}
+\label{app:acceptance}
+The current source checkpoint is candidate-branch commit \nolinkurl{c5ae4447953ae134066a84fc8ae36ff696061cf8}. Historical December 9 material remains pinned separately at \nolinkurl{6e47bb2532619acfaf7814e3e7153d6a4c905f36}. These identities distinguish the older benchmark and reference inventory from the later finite and analytic acceptances; branch names alone are insufficient. The supplementary \path{evidence/accepted-2026-12-10/source-map.json} records each retrieved file's Git blob, byte length, SHA-256 and immutable source URL.
+
+\begin{longtable}{@{}p{.21\linewidth}p{.25\linewidth}p{.45\linewidth}@{}}\toprule
+Accepted object & Terminal run & Exact scientific scope\\\midrule\endhead
+Complete finite assembly & \run{48514539474} & One hundred batches; odd-prime-order exclusion at budget $10^7$ and cutoff 167; actual finite witness on $3\le n\le10^7$. Scientific acceptance precedes cleanup failure.\\
+Tail/sharpness packet & \run{48526813646} & Eight roots with their individual types; not eight independently replayed proofs.\\
+Two-root actual replay & \run{48528340023} & Only tail arithmetic and impossibility of strictness at three, on identical stock/con-ron proof bytes.\\
+Precise analytic bridge & \run{48534115645} & Least-prime-outside-subgroup interface derived from the explicit external nonvanishing hypothesis; conductor-saving lemmas accepted.\\
+Actual precise-GRH global join & \run{48646161154} & Three actual-input readbacks and four global conclusions. Exactly middle exclusions and precise external GRH remain.\\
+Expanded explicit formula & \run{48651132405} & Twelve modules, thirty-two named roots including the earlier eleven-root core. Real cutoff, $0<a<1/2$; no middle-cell exclusion or independent replay.\\\bottomrule
+\end{longtable}
+
+The finite root \path{FM06.WaveB.finitePremise} inhabits \path{FM06.W09.Global.FinitePremise}. That proposition quantifies every natural $n$ from 3 through 10,000,000 and returns the existential generating witness with strictness above three. Its only finite-domain input was discharged by \path{FM06.OddScale.B10000000Y167.completeOdd}, through the accepted adapter. The exact sources and the original finite-adapter verdict are copied in the supplement and match their declared source hashes.
+
+The actual final global readback lists \path{FM06.WaveB.GRHComposition.globalSharp}, \path{globalSharpEquality}, \path{globalStrict}, and \path{weakUniversalIffCoefficient}. Each retains \path{FM06.W09.Global.MiddlePremises} and \path{Erdos985.DirichletLNonvanishingRightOfHalf}. The three input readbacks certify the supplied finite proof, tail arithmetic and precise GRH-to-LLS implication. The retained \path{global-kernel-readback.log} is the actual accepted log, not a manually reconstructed declaration list. Every displayed new root has only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} in its transitive axiom audit. The explicit analytic arguments remain assumptions despite this standard axiom list.
+
+\input{w14-middle-premises}
+
+\subsection{Historical December 9 roots and newer replay limits}
+The December 9 continuation ledger records the following historical increments. Its historical independent-replay gate accepted a 166-root joint proof stream of 394,899,080 bytes with 7,309,242 NDJSON records, including 57,759 con-ron declarations. Nine additional W07 roots yield 175 distinct replayed roots; no double count is permitted. The listed December 9 kernel-only increments contain 143 declarations. Their acceptance is distinct from independent checker replay of their full exports \cite{ledger,w07,w14d2,w14d3,w14e,w14f}.
+\begingroup\small
+\begin{longtable}{lrr}\toprule
+Gate & Audited roots & Independently replayed roots\\\midrule\endhead
+Joint historical set plus nine W07 roots &175&175\\
+Reference arithmetic/routing &11&0\\
+D.3 integrated checker &59&0\\
+E quadratic reference &28&0\\
+F strict reference envelope &32&0\\
+E wheel arithmetic &13&0\\\midrule
+December 9 total &318&175\\\bottomrule
+\caption{Historical inventory at the 9 December checkpoint, not a current cumulative total. The counts include definitions and controls; they are not counts of independent novel theorems.}\label{tab:roots}\\
+\end{longtable}
+\endgroup
+A successful stock kernel verdict with a proof term and allowed axiom inventory is not the same as an independently reproduced mathematical discovery. The independent checker cross-check reduces dependence on a single checker implementation, but both checkers receive the same elaborated proof and statement specification. A missing theorem from the input stream can leave every supplied declaration valid. For that reason a release gate must compare root identity and statement types, check proof-bearing records, pin the source and challenge hashes, list axioms, preserve the precise toolchain and record terminal status. The earlier joint application provides a concrete omitted-root lesson \cite{joint,monograph}. The new reference work uses an explicit arithmetic runtime path to avoid a noncomputable decision procedure; the theorem and its runtime implementation nevertheless have separate obligations.
+
+The later small replay contains 161,975,723 unchanged export bytes and covers only \path{tailArithmetic} and \path{noStrictAtThree}; its terminal stock and source-built con-ron verdicts are retained in the pinned continuation \cite{smallreplay}. The separate million-domain stream contains 1,332,467,933 bytes. Its bounded diagnostic ended after 300.028 seconds with exit 124, having last reported 62,752 of 136,041 parsed declarations checked. No terminal independent acceptance follows. New ten-million, analytic and global proof replay remains unestablished; the old root inventory and the two-root result must not be summed into a claim that every new dependency has replayed.
+
+\section{Retained representation and operational failures}
+\label{app:failures}
+The formal development has an instructive sequence of failure modes. In W14D.2 the mathematical semantics were expressible with finite-support functions and dependent transports, but those objects did not reduce adequately in the executable boundary. The original repair decomposed the raw arithmetic checker from the proof-only interpretation. A subsequent gate successfully elaborated the raw/bridge theorems and four kernel reduction smoke tests but stopped at a stricter axiom audit: the Mathlib prime decision carried \texttt{Classical.choice}. The mathematical roots had not become false. The policy required no choice in the concrete runtime path, so the final pilot was not attempted. Explicit finite trial division replaced the original prime decision, with a separate specification proof. The repair also strengthened product-preserving malformed-factor tests: a duplicated key or zero exponent can be semantically invalid even if the factor product is numerically correct. This history is recorded in run \run{48354740911} and the accepted W14D.2 gate \run{48355430805}. The latter verifies the reference interpretation and pilot but retains a quadratic exclusion premise for its odd-order composition.
+
+In W14D.3 the first optimized gate established reference equivalences and full-check soundness but failed four concrete reduction smoke tests. The executable path called square root and well-founded binary power in a way that was not reducible by kernel decision at those inputs. The successful repair used structurally recursive fuel, trial division with termination at $d^2>p$, and exponent-halving with exact fallback to the reference power function. The proof-only equivalence establishes that the fallback agrees for arbitrary fuel, so the fuel parameter is not a hidden approximation or a rejection of long exponents. A later run compiled the modules but failed the strict inventory audit because a declaration was printed twice; the final accepted gate corrected the printed root inventory without changing the mathematical statements. These are distinct failures and should be distinguishable in a published experiment log. Sources: runs \run{48357999407}, \run{48362781450}; the corresponding repair and accepted source receipts in the manifest.
+
+The sequence suggests an important design criterion: separate the executable representation from the theorem language, and demand small reduction tests before incurring the cost of compiling a large arithmetic corpus. A theorem stating equality of two predicates may hold while the concrete reduction is operationally impractical in a proof-by-decision tactic. Conversely a concrete decision procedure can be fast without its correctness theorem being established. The reference proof links these two levels. No-choice arithmetic at the runtime boundary is a policy about executable reduction, not a claim that the mathematical theorem requires no classical reasoning. The accepted general bridge can still use the standard Lean axioms. A new theorem with a different axiom inventory must not be silently substituted for the recorded one.
+
+The original hundred-batch assembly accepted its aggregate and finite roots and recorded resources. The temporary filesystem then failed to unmount with ``target is busy'' and exit 32. The subsequent artifact-upload step ran under the workflow's unconditional execution setting and succeeded. Its overall workflow remains failed. The accepted result is the earlier scientific step, supported by its retained outputs and later actual-input readback; the cleanup failure is a separate implementation result. The much later literal GRH composition has a terminal successful compiler and audit, superseding the earlier lost-communication attempt without erasing that failed attempt. Neither the missing final artifact from the old attempt nor a stale progress marker can be treated as proof acceptance.
+
+The selected Full100 result archive is 744,955 bytes and does not contain all 89,461,723,864 logical import bytes. The accepted aggregate imported recovered producer modules rather than recompiling the whole production campaign. The supplement identifies the accepted source, module inventories and reconstruction route. Full producer recovery and independent proof replay remain substantially larger tasks than checking the small copied receipt files.
+
+\input{w14-trials}
+
+\section{Reproduction of this revision}
+\label{app:reproduction}
+The package contains the unchanged C++ arithmetic stress source, its historical output, the fresh version 0.3.0 output and compiler/run receipt, the record and benchmark tables, and selected accepted source and readback files. It also includes \path{checks/check_w14_revision.py}, which validates copied source identities, the exact finite and global claim boundaries, all benchmark trial counts and medians, the record-table prefix, and equality of the two arithmetic outputs. This validator checks evidence consistency; it does not run Lean or prove the mathematical soundness of the archived producer.
+
+From the package root, compile \path{checks/odd_rank_stress.cpp} with a C++17 compiler and assertions enabled; do not define \texttt{NDEBUG}. Run the executable in a disposable output directory and compare its parsed JSON with \path{evidence/odd-rank-stress.json}. The fresh receipt under \path{evidence/revision-v0.3.0/} records the actual command and exact source identity. Repeating this command is same-code reproduction. The large historical producer campaign, Lean dependency closure and independent proof export are not executed by this small check.
+
+The complete benchmark transcription is \path{evidence/stage-b2-trials.csv}. Its comparison groups are predetermined slices, not random samples of all moduli. Original job links and source pins remain in the bibliography and source manifest. The selected accepted files under \path{evidence/accepted-2026-12-10/} are byte-identical copies from the pinned repository, while their local inventory and claim checks are new. Byte identity provides custody evidence and does not replace theorem acceptance or external reproduction.
+
+\input{disclosure}
+\input{w14-bib}
+\end{document}

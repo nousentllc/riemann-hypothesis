@@ -1,0 +1,221 @@
+{
+  "status": "PASS",
+  "scope": "Original job ZIP preservation and authenticated draft retrieval. No new mathematical verification.",
+  "run": 48504170831,
+  "job": 149005683817,
+  "source": "fda55f4faa44eaa1afb7fd1e46870d1b44804af5",
+  "release": 476198405,
+  "records": [
+    {
+      "run": 48490641827,
+      "attempt": 1,
+      "head": "0598d1961f1f005c3a8bf9149e91574141a41c84",
+      "workflow": ".github/workflows/fm06-w14d10-streamed-assembly.yml",
+      "artifact": 16376355264,
+      "name": "fm06-w14d10-aggregate-48490641827-1",
+      "sha256": "52f7862805b39854731f8fa6669934f9e7f9040d5aa94eb10ddc5889830c3402",
+      "bytes": 189063,
+      "job": 148960396225,
+      "job_name": "assemble",
+      "must_include": [
+        "recovery-receipt.json",
+        "OddScaleB10000000Y167Prefix020-verdict.json"
+      ],
+      "zip_crc": "PASS",
+      "release_asset_id": 859364548,
+      "release_name": "48490641827-16376355264-fm06-w14d10-aggregate-48490641827-1.zip",
+      "readback": "PASS"
+    },
+    {
+      "run": 48490324438,
+      "attempt": 1,
+      "head": "d503cd7a67e66461236a8df0a7873b376ef6b1e4",
+      "workflow": ".github/workflows/fm06-w14g3-packed-integration.yml",
+      "artifact": 16376155932,
+      "name": "fm06-w14g3-packed-48490324438-1",
+      "sha256": "928798cec4587f9f35d3206cce4d6f1e6d7e28d3083ae889b1708172faf4c343",
+      "bytes": 116841781,
+      "job": 148959352878,
+      "job_name": "assemble",
+      "must_include": [
+        "integration-verdict.json",
+        "finite-sharp.log"
+      ],
+      "zip_crc": "PASS",
+      "release_asset_id": 859365162,
+      "release_name": "48490324438-16376155932-fm06-w14g3-packed-48490324438-1.zip",
+      "readback": "PASS"
+    },
+    {
+      "run": 48491781405,
+      "attempt": 1,
+      "head": "c51174098cf5feb691df7261135d46cf9f0b2089",
+      "workflow": ".github/workflows/fm06-w09-directed-middle.yml",
+      "artifact": 16375510589,
+      "name": "fm06-w09-directed-middle-48491781405-1",
+      "sha256": "5dcb19a09e06f2abb46186ca66d98e61efe1d9be442cbd9812cab3858b28ae15",
+      "bytes": 6849,
+      "job": 148964185627,
+      "job_name": "replay",
+      "must_include": [
+        "DIRECTED-VERDICT.json",
+        "CONTROLS.txt"
+      ],
+      "zip_crc": "PASS",
+      "release_asset_id": 859365814,
+      "release_name": "48491781405-16375510589-fm06-w09-directed-middle-48491781405-1.zip",
+      "readback": "PASS"
+    },
+    {
+      "run": 48500453103,
+      "attempt": 1,
+      "head": "c75c22d9a451e40e0b40bac90e6db4f63b2f169a",
+      "workflow": ".github/workflows/fm06-w09-uniform-lls-tail.yml",
+      "artifact": 16379782811,
+      "name": "fm06-w09-uniform-lls-tail-48500453103-1",
+      "sha256": "30c0d5772dbfab1b4647d43883e3700b5150d24f1d6a0dc2bf6f594ae67a3e02",
+      "bytes": 3159896,
+      "job": 148993209961,
+      "job_name": "kernel",
+      "must_include": [
+        "verdict.json",
+        "W09UniformTail.olean"
+      ],
+      "zip_crc": "PASS",
+      "release_asset_id": 859366005,
+      "release_name": "48500453103-16379782811-fm06-w09-uniform-lls-tail-48500453103-1.zip",
+      "readback": "PASS"
+    },
+    {
+      "run": 48500483493,
+      "attempt": 1,
+      "head": "2cf1613e73cce84f9e5c1d3f065ee46922b16f7d",
+      "workflow": ".github/workflows/fm06-w09-global-envelope.yml",
+      "artifact": 16379658800,
+      "name": "fm06-w09-global-envelope-48500483493-1",
+      "sha256": "d03a03b86e72a89a33cf19eeb2e91c4f6eec5cbac1a14e3612c755c5a55854a9",
+      "bytes": 1346536,
+      "job": 148993315927,
+      "job_name": "kernel",
+      "must_include": [
+        "verdict.json",
+        "W09GlobalEnvelope.olean"
+      ],
+      "zip_crc": "PASS",
+      "release_asset_id": 859366277,
+      "release_name": "48500483493-16379658800-fm06-w09-global-envelope-48500483493-1.zip",
+      "readback": "PASS"
+    },
+    {
+      "run": 48500483493,
+      "attempt": 1,
+      "head": "2cf1613e73cce84f9e5c1d3f065ee46922b16f7d",
+      "workflow": ".github/workflows/fm06-w09-global-envelope.yml",
+      "artifact": 16379414887,
+      "name": "fm06-w09-coefficient-lower-48500483493-1",
+      "sha256": "ee7188b7eef7fa7d2c7dd0071d64b91a21691d8b28da08f2da4c05804ddacd3d",
+      "bytes": 1194885,
+      "job": 148993316330,
+      "job_name": "lower-witness",
+      "must_include": [
+        "verdict.json",
+        "W09CoefficientLower.olean"
+      ],
+      "zip_crc": "PASS",
+      "release_asset_id": 859366524,
+      "release_name": "48500483493-16379414887-fm06-w09-coefficient-lower-48500483493-1.zip",
+      "readback": "PASS"
+    },
+    {
+      "run": 48500651109,
+      "attempt": 1,
+      "head": "14d7935352615f1a2312fa8353d3fe63015ba1b9",
+      "workflow": ".github/workflows/fm06-w09-directed-middle.yml",
+      "artifact": 16379029395,
+      "name": "fm06-w09-directed-middle-48500651109-1",
+      "sha256": "b279dceebf90f0929f95e20a0813a30a70864f58c35f6a3308c525af33a219dd",
+      "bytes": 29188,
+      "job": 148993834486,
+      "job_name": "replay",
+      "must_include": [
+        "DIRECTED-VERDICT.json",
+        "CONTROLS.txt",
+        "PHASE-CONTROLS.json"
+      ],
+      "zip_crc": "PASS",
+      "release_asset_id": 859366748,
+      "release_name": "48500651109-16379029395-fm06-w09-directed-middle-48500651109-1.zip",
+      "readback": "PASS"
+    },
+    {
+      "run": 48503302721,
+      "attempt": 1,
+      "head": "909b32271dc35eab708872578eb6e2b03a5e55af",
+      "workflow": ".github/workflows/fm06-w09-uniform-lls-tail.yml",
+      "artifact": 16382325944,
+      "name": "fm06-w09-uniform-lls-tail-48503302721-1",
+      "sha256": "c27ee3ac9015005a607116fd321b01374559c28a30a2b5d04df2c64c84b8ca91",
+      "bytes": 3162867,
+      "job": 149002762409,
+      "job_name": "kernel",
+      "must_include": [
+        "verdict.json",
+        "W09UniformTail.olean",
+        "test_audit.py"
+      ],
+      "zip_crc": "PASS",
+      "release_asset_id": 859387184,
+      "release_name": "48503302721-16382325944-fm06-w09-uniform-lls-tail-48503302721-1.zip",
+      "readback": "PASS"
+    },
+    {
+      "run": 48503302733,
+      "attempt": 1,
+      "head": "909b32271dc35eab708872578eb6e2b03a5e55af",
+      "workflow": ".github/workflows/fm06-w09-global-envelope.yml",
+      "artifact": 16380923521,
+      "name": "fm06-w09-global-envelope-48503302733-1",
+      "sha256": "89a953bcbf4e6e7b689d55c3e0e7262d9e7d4d3a1ad7ed01ba14018cde4c92c4",
+      "bytes": 1349503,
+      "job": 149002763266,
+      "job_name": "kernel",
+      "must_include": [
+        "verdict.json",
+        "W09GlobalEnvelope.olean",
+        "test_audit.py"
+      ],
+      "zip_crc": "PASS",
+      "release_asset_id": 859387471,
+      "release_name": "48503302733-16380923521-fm06-w09-global-envelope-48503302733-1.zip",
+      "readback": "PASS"
+    },
+    {
+      "run": 48503302733,
+      "attempt": 1,
+      "head": "909b32271dc35eab708872578eb6e2b03a5e55af",
+      "workflow": ".github/workflows/fm06-w09-global-envelope.yml",
+      "artifact": 16381715965,
+      "name": "fm06-w09-coefficient-lower-48503302733-1",
+      "sha256": "dd1a41586a1907faed3013866de9f0eeaaedddf15e04b03f636c7c43233561a3",
+      "bytes": 1197660,
+      "job": 149002762651,
+      "job_name": "lower-witness",
+      "must_include": [
+        "verdict.json",
+        "W09CoefficientLower.olean",
+        "test_audit.py"
+      ],
+      "zip_crc": "PASS",
+      "release_asset_id": 859387678,
+      "release_name": "48503302733-16381715965-fm06-w09-coefficient-lower-48503302733-1.zip",
+      "readback": "PASS"
+    }
+  ],
+  "manifest": {
+    "release_asset_id": 859387781,
+    "release_name": "wave-a-jobs-48504170831-1.json",
+    "sha256": "8511552dd5154800443685462c68ba7c016199a203fa6110b896c59953c3f3a1",
+    "bytes": 7339,
+    "readback": "PASS"
+  }
+}

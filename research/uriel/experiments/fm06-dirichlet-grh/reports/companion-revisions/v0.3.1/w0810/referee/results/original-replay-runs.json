@@ -1,0 +1,154 @@
+[
+  {
+    "tag": "compile",
+    "command": [
+      "g++",
+      "-O3",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "/workspace/scratch/ce1251a73ad2/manuscript_revision_2026-12-10/deliverables/FM06_Companion_Revision_v0.3.0/w0810/checks/quadratic_decomposition.cpp",
+      "-o",
+      "/tmp/w08_final/replay/quadratic_decomposition"
+    ],
+    "exit": 0,
+    "wall_seconds": 1.9741691800008994,
+    "user_seconds": 1.396936,
+    "system_seconds": 0.52723,
+    "stdout": "logs/compile.stdout.txt",
+    "stderr": "logs/compile.stderr.txt"
+  },
+  {
+    "tag": "historical",
+    "command": [
+      "/tmp/w08_final/replay/quadratic_decomposition",
+      "2000000000",
+      "/tmp/w08_final/replay/historical"
+    ],
+    "exit": 0,
+    "wall_seconds": 8.737917758997355,
+    "user_seconds": 7.963153999999999,
+    "system_seconds": 0.7653009999999999,
+    "stdout": "logs/historical.stdout.txt",
+    "stderr": "logs/historical.stderr.txt"
+  },
+  {
+    "tag": "prefix",
+    "command": [
+      "/tmp/w08_final/replay/quadratic_decomposition",
+      "3000000000",
+      "/tmp/w08_final/replay/prefix",
+      "prospective",
+      "prefix-only"
+    ],
+    "exit": 0,
+    "wall_seconds": 6.13409337900157,
+    "user_seconds": 5.786682000000001,
+    "system_seconds": 0.3274680000000001,
+    "stdout": "logs/prefix.stdout.txt",
+    "stderr": "logs/prefix.stderr.txt"
+  },
+  {
+    "tag": "predict",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "/tmp/w08_final/replay/replay/checks/predict_transport.py"
+    ],
+    "exit": 0,
+    "wall_seconds": 9.494492728001205,
+    "user_seconds": 9.305744,
+    "system_seconds": 0.11580199999999996,
+    "stdout": "replay/evidence/prospective/predictions.json",
+    "stderr": "logs/predict.stderr.txt"
+  },
+  {
+    "tag": "prospective-outcomes",
+    "command": [
+      "/tmp/w08_final/replay/quadratic_decomposition",
+      "3000000000",
+      "/tmp/w08_final/replay/prospective",
+      "prospective"
+    ],
+    "exit": 0,
+    "wall_seconds": 7.392346018001263,
+    "user_seconds": 6.429834,
+    "system_seconds": 0.9226830000000001,
+    "stdout": "logs/prospective-outcomes.stdout.txt",
+    "stderr": "logs/prospective-outcomes.stderr.txt"
+  },
+  {
+    "tag": "analyze",
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "-B",
+      "/tmp/w08_final/replay/replay/checks/analyze_decomposition.py"
+    ],
+    "exit": 0,
+    "wall_seconds": 0.11572463300035452,
+    "user_seconds": 0.06973999999999947,
+    "system_seconds": 0.02776999999999985,
+    "stdout": "logs/analyze.stdout.txt",
+    "stderr": "logs/analyze.stderr.txt"
+  },
+  {
+    "tag": "small",
+    "command": [
+      "/tmp/w08_final/replay/quadratic_decomposition",
+      "1000000",
+      "/tmp/w08_final/replay/small"
+    ],
+    "exit": 0,
+    "wall_seconds": 0.03378327999962494,
+    "user_seconds": 0.01858700000000013,
+    "system_seconds": 0.0038369999999998683,
+    "stdout": "logs/small.stdout.txt",
+    "stderr": "logs/small.stderr.txt"
+  },
+  {
+    "tag": "compile-alternate",
+    "command": [
+      "g++",
+      "-O3",
+      "-std=c++17",
+      "/tmp/w08_final/replay/quadratic_decomposition_wheel17.cpp",
+      "-o",
+      "/tmp/w08_final/replay/quadratic_decomposition_wheel17"
+    ],
+    "exit": 0,
+    "wall_seconds": 1.5181368989979092,
+    "user_seconds": 1.3618479999999984,
+    "system_seconds": 0.12332900000000002,
+    "stdout": "logs/compile-alternate.stdout.txt",
+    "stderr": "logs/compile-alternate.stderr.txt"
+  },
+  {
+    "tag": "alternate-historical",
+    "command": [
+      "/tmp/w08_final/replay/quadratic_decomposition_wheel17",
+      "2000000000",
+      "/tmp/w08_final/replay/alternate-historical"
+    ],
+    "exit": 0,
+    "wall_seconds": 3.874768481000501,
+    "user_seconds": 3.659088000000004,
+    "system_seconds": 0.16735600000000028,
+    "stdout": "logs/alternate-historical.stdout.txt",
+    "stderr": "logs/alternate-historical.stderr.txt"
+  },
+  {
+    "tag": "alternate-prospective",
+    "command": [
+      "/tmp/w08_final/replay/quadratic_decomposition_wheel17",
+      "3000000000",
+      "/tmp/w08_final/replay/alternate-prospective",
+      "prospective"
+    ],
+    "exit": 0,
+    "wall_seconds": 5.127836961000867,
+    "user_seconds": 4.780722999999995,
+    "system_seconds": 0.3266849999999999,
+    "stdout": "logs/alternate-prospective.stdout.txt",
+    "stderr": "logs/alternate-prospective.stderr.txt"
+  }
+]

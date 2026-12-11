@@ -1,0 +1,154 @@
+{
+  "status": "PASS",
+  "scope": "Evidence integrity and consistency only; no Lean compilation or large-domain rerun",
+  "evidence": {
+    "copied_git_sources": {
+      "files": 13,
+      "all_identities_match": true
+    },
+    "finite_claim": {
+      "bound": 10000000,
+      "cutoff": 167,
+      "batches": 100,
+      "kernel_accepted": true,
+      "independent_replay": false,
+      "workflow": "completed/failure",
+      "scientific_step": "success"
+    },
+    "global_claim": {
+      "actual_input_readbacks": 3,
+      "new_conclusions": 4,
+      "remaining_premises": [
+        "FM06.W09.Global.MiddlePremises",
+        "Erdos985.DirichletLNonvanishingRightOfHalf"
+      ]
+    },
+    "analytic_claim": {
+      "modules": 12,
+      "named_roots": 32,
+      "core_included": 11,
+      "middle_exclusions_open": 12,
+      "independent_replay": false
+    },
+    "replay_boundary": {
+      "accepted_roots": [
+        "FM06.W09.TailAdapter.tailArithmetic",
+        "FM06.W09.SharpAssembly.noStrictAtThree"
+      ],
+      "million_attempt": "INCOMPLETE"
+    },
+    "middle_table": {
+      "exact_cells": 12,
+      "adjacent": true,
+      "rational_floor_comparisons": 12,
+      "scope": "uses the retained rational log(3) enclosure; does not prove analytic exclusions"
+    },
+    "benchmark": {
+      "trials": 36,
+      "reference_pass": 10,
+      "optimized_pass": 18,
+      "reference_timeouts": 8,
+      "overall": "INCOMPLETE",
+      "completed_middle_ratio": "14.25463414634146341463414634",
+      "groups": [
+        {
+          "cutoff": 13,
+          "start": 0,
+          "checker": "optimized",
+          "passed": 3,
+          "median_cpu_s": "7.83"
+        },
+        {
+          "cutoff": 13,
+          "start": 0,
+          "checker": "reference",
+          "passed": 3,
+          "median_cpu_s": "11.18"
+        },
+        {
+          "cutoff": 13,
+          "start": 20480,
+          "checker": "optimized",
+          "passed": 3,
+          "median_cpu_s": "12.03"
+        },
+        {
+          "cutoff": 13,
+          "start": 20480,
+          "checker": "reference",
+          "passed": 1,
+          "median_cpu_s": null
+        },
+        {
+          "cutoff": 13,
+          "start": 40499,
+          "checker": "optimized",
+          "passed": 3,
+          "median_cpu_s": "11.27"
+        },
+        {
+          "cutoff": 13,
+          "start": 40499,
+          "checker": "reference",
+          "passed": 0,
+          "median_cpu_s": null
+        },
+        {
+          "cutoff": 139,
+          "start": 0,
+          "checker": "optimized",
+          "passed": 3,
+          "median_cpu_s": "6.99"
+        },
+        {
+          "cutoff": 139,
+          "start": 0,
+          "checker": "reference",
+          "passed": 3,
+          "median_cpu_s": "10.00"
+        },
+        {
+          "cutoff": 139,
+          "start": 20480,
+          "checker": "optimized",
+          "passed": 3,
+          "median_cpu_s": "10.25"
+        },
+        {
+          "cutoff": 139,
+          "start": 20480,
+          "checker": "reference",
+          "passed": 3,
+          "median_cpu_s": "146.11"
+        },
+        {
+          "cutoff": 139,
+          "start": 40499,
+          "checker": "optimized",
+          "passed": 3,
+          "median_cpu_s": "12.55"
+        },
+        {
+          "cutoff": 139,
+          "start": 40499,
+          "checker": "reference",
+          "passed": 0,
+          "median_cpu_s": null
+        }
+      ]
+    },
+    "numerical_records": {
+      "records": 24,
+      "published_billion_prefix": 19,
+      "scope": "consistency, not a new completeness sweep"
+    },
+    "arithmetic_reproduction": {
+      "identical_output": true,
+      "pairs": 82020,
+      "deficiencies": 117,
+      "small_band_moduli": 22899,
+      "controls_rejected": 2,
+      "new_lean_runs": 0
+    }
+  }
+}

@@ -1,0 +1,13 @@
+/workspace/scratch/ce1251a73ad2/manuscript_revision_2026-12-10/deliverables/FM06_Companion_Revision_v0.3.0/w0810/checks/quadratic_decomposition.cpp: In function ‘int main(int, char**)’:
+/workspace/scratch/ce1251a73ad2/manuscript_revision_2026-12-10/deliverables/FM06_Companion_Revision_v0.3.0/w0810/checks/quadratic_decomposition.cpp:44:3: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   44 |   if(!shape(s,r))continue;U k=1;for(int p:prefix)if(sym(s,r,p)==-1)k*=p;
+      |   ^~
+/workspace/scratch/ce1251a73ad2/manuscript_revision_2026-12-10/deliverables/FM06_Companion_Revision_v0.3.0/w0810/checks/quadratic_decomposition.cpp:44:27: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   44 |   if(!shape(s,r))continue;U k=1;for(int p:prefix)if(sym(s,r,p)==-1)k*=p;
+      |                           ^
+/workspace/scratch/ce1251a73ad2/manuscript_revision_2026-12-10/deliverables/FM06_Companion_Revision_v0.3.0/w0810/checks/quadratic_decomposition.cpp:54:6: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   54 |      if(h==-1)sup++;cur=next;
+      |      ^~
+/workspace/scratch/ce1251a73ad2/manuscript_revision_2026-12-10/deliverables/FM06_Companion_Revision_v0.3.0/w0810/checks/quadratic_decomposition.cpp:54:21: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   54 |      if(h==-1)sup++;cur=next;
+      |                     ^~~
