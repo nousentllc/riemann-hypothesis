@@ -91,8 +91,7 @@ jobs:
     if: >-
       github.event.pull_request.head.repo.full_name == github.repository &&
       contains(fromJSON('[16,17,18,19,20]'), github.event.pull_request.number)
-    # PR 16 authenticates archived Apple Silicon .olean bytes.
-    runs-on: ${{ github.event.pull_request.number == 16 && 'macos-15' || 'ubuntu-latest' }}
+    runs-on: ubuntu-latest
     timeout-minutes: 330
     env:
       ORIGINAL: 40e56bab026552e089d7afcfeff08d2defb9c005
@@ -180,7 +179,8 @@ jobs:
                     --work "$work" --out "$report" --toolchain "$LEAN_SDK" --mathlib "$mathlib"
                 done
                 objects=("$work"/label-oleans-*)
-                test "${#objects[@]}" -eq 1 && test -d "${objects[0]}"
+                test "${#objects[@]}" -eq 1
+                test -d "${objects[0]}"
                 python3 -B "$studies/zero-and-arithmetic-windows/evidence/reproduce.py" --source "$original" \
                   --toolchain "$LEAN_SDK" --mathlib "$mathlib" --objects "${objects[0]}"
                 ;;
