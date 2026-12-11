@@ -162,14 +162,27 @@ jobs:
                 second=b616d08a805e05e358ad0d2b3cd7b180e058a19e
                 fetch_pin "$ORIGINAL"
                 fetch_pin "$second"
-                builder="$studies/second/formal-for-pr-replay.py"
-                mkdir -p "$(dirname "$builder")"
-                git -C "$checkout" show "$second:research/uriel/experiments/second/formal.py" > "$builder"
-                python3 -B "$builder" prepare --work "$RUNNER_TEMP/analytic" --out "$RUNNER_TEMP/analytic-report"
-                python3 -B "$builder" build --work "$RUNNER_TEMP/analytic" --out "$RUNNER_TEMP/analytic-report" \
+                tools="$studies/second"
+                work="$RUNNER_TEMP/analytic"
+                report="$RUNNER_TEMP/analytic-report"
+                manifest="$RUNNER_TEMP/project-oleans.sha256"
+                mkdir -p "$tools"
+                for helper in formal.py object_compare.py; do
+                  git -C "$checkout" show "$second:research/uriel/experiments/second/$helper" > "$tools/$helper"
+                done
+                python3 -B "$tools/formal.py" prepare --work "$work" --out "$report"
+                python3 -B "$tools/formal.py" build --work "$work" --out "$report" \
                   --toolchain "$LEAN_SDK" --mathlib "$mathlib"
+                # The archived object hashes include the original Lake package and source labels.
+                curl -fsSL --retry 3 https://math.mit.edu/~drew/grh/project-oleans.sha256 -o "$manifest"
+                for mode in --all-packaged --source-label-controls --replay-matched; do
+                  python3 -B "$tools/object_compare.py" "$mode" --manifest "$manifest" \
+                    --work "$work" --out "$report" --toolchain "$LEAN_SDK" --mathlib "$mathlib"
+                done
+                objects=("$work"/label-oleans-*)
+                test "${#objects[@]}" -eq 1 && test -d "${objects[0]}"
                 python3 -B "$studies/zero-and-arithmetic-windows/evidence/reproduce.py" --source "$original" \
-                  --toolchain "$LEAN_SDK" --mathlib "$mathlib" --objects "$RUNNER_TEMP/analytic/oleans"
+                  --toolchain "$LEAN_SDK" --mathlib "$mathlib" --objects "${objects[0]}"
                 ;;
               17)
                 python3 -B "$studies/exceptional-band-mass/evidence/reproduce.py" --source "$original" \
