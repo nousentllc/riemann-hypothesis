@@ -1,0 +1,3 @@
+# FM-06 exact evidence archive vault
+
+**Transfer incomplete:** first 3 of 15 new pack parts are committed. Do not claim remote restoration until all parts and the manifest are verified. The v0.3.0 base ZIP is already preserved in `../archives/`. Local reconstruction verified all ten archive identities, including the base. This repository representation deduplicates exact byte sequences and raw base members; it does not change the ZIPs, scientific claims, or replay outcomes. Run `python3 restore_archives.py --output-dir /path/to/restored` after transfer completes. The complete original archive identities are in `manifest.json`.
