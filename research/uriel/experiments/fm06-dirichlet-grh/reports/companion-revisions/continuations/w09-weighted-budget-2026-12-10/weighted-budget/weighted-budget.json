@@ -1,0 +1,253 @@
+{
+  "status": "PASS_EXACT_TERMINAL_ARITHMETIC",
+  "source_archive_sha256": "93853047e4dfc75e744da9cf8641f8ccd8a079244ce88faf4cf469436f250406",
+  "input_sha256": "874b12a740fbb773b646bf2009d233d8540f62e3b6fcb98647adbc7fbb5ee329",
+  "interface_sha256": "8d7c0d7bffe160825aab40cae2a708c0230f64ca5534dc4de67983b0c48aed4b",
+  "cost_scale": 1000000000000,
+  "weight_scale": 1000000,
+  "multiplier_scale": 1000000,
+  "prime_weight_cap": 31,
+  "weight_table": [
+    {
+      "prime": 2,
+      "weight_num": 666666,
+      "exact_lower": "2/3"
+    },
+    {
+      "prime": 3,
+      "weight_num": 1066666,
+      "exact_lower": "16/15"
+    },
+    {
+      "prime": 5,
+      "weight_num": 1555555,
+      "exact_lower": "14/9"
+    },
+    {
+      "prime": 7,
+      "weight_num": 1878787,
+      "exact_lower": "62/33"
+    },
+    {
+      "prime": 11,
+      "weight_num": 2315789,
+      "exact_lower": "44/19"
+    },
+    {
+      "prime": 13,
+      "weight_num": 2476190,
+      "exact_lower": "52/21"
+    },
+    {
+      "prime": 17,
+      "weight_num": 2727272,
+      "exact_lower": "30/11"
+    },
+    {
+      "prime": 19,
+      "weight_num": 2838095,
+      "exact_lower": "298/105"
+    },
+    {
+      "prime": 23,
+      "weight_num": 3025641,
+      "exact_lower": "118/39"
+    },
+    {
+      "prime": 29,
+      "weight_num": 3244444,
+      "exact_lower": "146/45"
+    },
+    {
+      "prime": 31,
+      "weight_num": 3304964,
+      "exact_lower": "466/141"
+    }
+  ],
+  "prime_cost_rows": 2728,
+  "cells": [
+    {
+      "cell": 1,
+      "cutoff": 430,
+      "prime_count": 82,
+      "input_sha256": "fe470ae6fc5a497cc517d63d9777639201077195e6480c65a600a0a69a35b0b7",
+      "lambda_num": 1079919,
+      "budget_upper_num": 17095056,
+      "excess_num": 35586460610602,
+      "weighted_upper_num": 54047736391066,
+      "even_lhs_lower_num": 69471698078018,
+      "odd_lhs_lower_num": 56434938424340,
+      "even_margin_num": 15423961686952,
+      "odd_margin_num": 2387202033274,
+      "original_cardinality_upper_num": 52357471690059
+    },
+    {
+      "cell": 2,
+      "cutoff": 484,
+      "prime_count": 92,
+      "input_sha256": "2e9243c7c8cb9209930252437dfb4090167fb30f0402e950340bc912461a4a64",
+      "lambda_num": 1126939,
+      "budget_upper_num": 18363960,
+      "excess_num": 38913975980881,
+      "weighted_upper_num": 59609038699321,
+      "even_lhs_lower_num": 74842461836621,
+      "odd_lhs_lower_num": 60818787279645,
+      "even_margin_num": 15233423137300,
+      "odd_margin_num": 1209748580324,
+      "original_cardinality_upper_num": 56409726494661
+    },
+    {
+      "cell": 3,
+      "cutoff": 558,
+      "prime_count": 102,
+      "input_sha256": "8530b5e95c48003af1d01704d3fb71fa66e179b7e7cc261ce723d48501f854eb",
+      "lambda_num": 1190231,
+      "budget_upper_num": 19707838,
+      "excess_num": 43522545849087,
+      "weighted_upper_num": 66979425579665,
+      "even_lhs_lower_num": 86172871680508,
+      "odd_lhs_lower_num": 70788377404828,
+      "even_margin_num": 19193446100843,
+      "odd_margin_num": 3808951825163,
+      "original_cardinality_upper_num": 65922324577771
+    },
+    {
+      "cell": 4,
+      "cutoff": 643,
+      "prime_count": 117,
+      "input_sha256": "8f7647501d11979ce414450bd37248d4795b39f641b4cd42aa1e93caa1b5d046",
+      "lambda_num": 1247675,
+      "budget_upper_num": 21470537,
+      "excess_num": 48288219381666,
+      "weighted_upper_num": 75076471633141,
+      "even_lhs_lower_num": 93485197381588,
+      "odd_lhs_lower_num": 76757491984990,
+      "even_margin_num": 18408725748447,
+      "odd_margin_num": 1681020351849,
+      "original_cardinality_upper_num": 71433415344841
+    },
+    {
+      "cell": 5,
+      "cutoff": 763,
+      "prime_count": 135,
+      "input_sha256": "88cfcc12e1f3f5ffc5a2c0b8a18de0b5db9218d3e80a12310ff50dff8e55e116",
+      "lambda_num": 1340490,
+      "budget_upper_num": 23473547,
+      "excess_num": 56151223184517,
+      "weighted_upper_num": 87617278202547,
+      "even_lhs_lower_num": 110346681638008,
+      "odd_lhs_lower_num": 91496946721145,
+      "even_margin_num": 22729403435461,
+      "odd_margin_num": 3879668518598,
+      "original_cardinality_upper_num": 85448469940767
+    },
+    {
+      "cell": 6,
+      "cutoff": 913,
+      "prime_count": 156,
+      "input_sha256": "71947c6db3d0718183adf1106b3e1cdaf300508d751254d3df6d99b2a0645c59",
+      "lambda_num": 1562893,
+      "budget_upper_num": 26021831,
+      "excess_num": 74527941422122,
+      "weighted_upper_num": 115197278939205,
+      "even_lhs_lower_num": 139875842753670,
+      "odd_lhs_lower_num": 116612603557464,
+      "even_margin_num": 24678563814465,
+      "odd_margin_num": 1415324618259,
+      "original_cardinality_upper_num": 108590691526338
+    },
+    {
+      "cell": 7,
+      "cutoff": 1122,
+      "prime_count": 187,
+      "input_sha256": "5311d10ef0b04a02158a522724fbd52782ae4aa5e8ee47dcfc0926997f015304",
+      "lambda_num": 1525540,
+      "budget_upper_num": 29160644,
+      "excess_num": 73699079102414,
+      "weighted_upper_num": 118184807950174,
+      "even_lhs_lower_num": 143528930139162,
+      "odd_lhs_lower_num": 119751153516974,
+      "even_margin_num": 25344122188988,
+      "odd_margin_num": 1566345566800,
+      "original_cardinality_upper_num": 111989816045300
+    },
+    {
+      "cell": 8,
+      "cutoff": 1409,
+      "prime_count": 223,
+      "input_sha256": "bab2038803ee424eaa6cdf7efe5af1a582ad24d95c63e0927edaf6ebd2fdc1de",
+      "lambda_num": 1659235,
+      "budget_upper_num": 32986112,
+      "excess_num": 88404503206498,
+      "weighted_upper_num": 143136214750818,
+      "even_lhs_lower_num": 172166810126323,
+      "odd_lhs_lower_num": 144618315145142,
+      "even_margin_num": 29030595375505,
+      "odd_margin_num": 1482100394324,
+      "original_cardinality_upper_num": 135533922558654
+    },
+    {
+      "cell": 9,
+      "cutoff": 1803,
+      "prime_count": 279,
+      "input_sha256": "7375e3e7d3eb007c248dc19348429b46bf92a8cfcf2618ed6f4ecbcd1a70bb62",
+      "lambda_num": 1796110,
+      "budget_upper_num": 37509994,
+      "excess_num": 105401755743538,
+      "weighted_upper_num": 172773831066878,
+      "even_lhs_lower_num": 210842081373393,
+      "odd_lhs_lower_num": 178925497084512,
+      "even_margin_num": 38068250306515,
+      "odd_margin_num": 6151666017634,
+      "original_cardinality_upper_num": 168292477345248
+    },
+    {
+      "cell": 10,
+      "cutoff": 2331,
+      "prime_count": 344,
+      "input_sha256": "e5eb6c84adf83571fae4595a91368814fa3e5690881826be268a2c1a9d2ae64c",
+      "lambda_num": 1940192,
+      "budget_upper_num": 43158585,
+      "excess_num": 126221071348476,
+      "weighted_upper_num": 209957012696796,
+      "even_lhs_lower_num": 250063431631322,
+      "odd_lhs_lower_num": 213042477964172,
+      "even_margin_num": 40106418934526,
+      "odd_margin_num": 3085465267376,
+      "original_cardinality_upper_num": 200568940887393
+    },
+    {
+      "cell": 11,
+      "cutoff": 3086,
+      "prime_count": 441,
+      "input_sha256": "891afe91f28c59ad46bcb4018434b88e57600f7ac4490e6eb3a757cd64462f17",
+      "lambda_num": 2114241,
+      "budget_upper_num": 50053759,
+      "excess_num": 155524264112899,
+      "weighted_upper_num": 261349973594818,
+      "even_lhs_lower_num": 309076053986710,
+      "odd_lhs_lower_num": 265406656906216,
+      "even_margin_num": 47726080391892,
+      "odd_margin_num": 4056683311398,
+      "original_cardinality_upper_num": 250516272808145
+    },
+    {
+      "cell": 12,
+      "cutoff": 4151,
+      "prime_count": 570,
+      "input_sha256": "11ea25c333f47761a411ccbe0eac0817d2cb4f706190677c4538810a0a282480",
+      "lambda_num": 2793015,
+      "budget_upper_num": 58045759,
+      "excess_num": 239979540089004,
+      "weighted_upper_num": 402102215662389,
+      "even_lhs_lower_num": 474858582449535,
+      "odd_lhs_lower_num": 414753206168590,
+      "even_margin_num": 72756366787146,
+      "odd_margin_num": 12650990506201,
+      "original_cardinality_upper_num": 383913090250012
+    }
+  ],
+  "min_even_margin_num": 15233423137300,
+  "min_odd_margin_num": 1209748580324,
+  "scope": "Alternative deterministic weighted log-budget certificate using existing v0.4 real enclosures; conditional on their soundness and the stated elementary log bound. No analytic proof or Lean acceptance asserted."
+}
