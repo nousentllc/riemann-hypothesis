@@ -4,6 +4,14 @@
 
 Justin Candler · Nous Enterprises LLC · v9 · 11 December 2026 · 192 pages
 
+## Research overview
+
+This monograph studies how analytic number theory can be translated into finite certificates and a verified algorithm for deciding primality. Its central connection runs from nonvanishing statements for Dirichlet L-functions, through bounds on small witnesses outside proper subgroups of multiplicative groups of units modulo integers, to deterministic Miller primality testing. The investigation follows both the mathematical argument and the computational evidence needed to check that argument independently.
+
+[Read the full abstract](RESEARCH-ABSTRACT.md).
+
+## Manuscript and publication status
+
 [Read v9 (PDF)](The-Finite-Proof-and-the-Open-Premise-v9.pdf) · [Editable TeX](The-Finite-Proof-and-the-Open-Premise-v9.tex) · [Source and reproduction ZIP](The-Finite-Proof-and-the-Open-Premise-v9.zip) · [Checksums](SHA256SUMS-v9) · [Release audit](V9-RELEASE-CANDIDATE.md)
 
 This directory provides the public Git mirror of the compiled v9 checkpoint. The [Zenodo v7 archive](https://doi.org/10.5281/zenodo.24949703) remains the latest verified published monograph. A v9 new-version draft is saved in [the existing DOI family](https://doi.org/10.5281/zenodo.24862573), with nine files whose displayed MD5 values match the frozen release. Final author review and publication remain pending; no version DOI is reserved. The [draft-status receipt](V9-ZENODO-DRAFT-STATUS.json) updates the operational status of the earlier frozen release audit.
