@@ -9,3 +9,7 @@ Internal review edition, 10 December 2026. No new Zenodo release or completed ex
 The active manuscripts are separate from the historical evidence archive. The four principal papers total 109 pages. Accepted research cutoff: `c5ae4447953ae134066a84fc8ae36ff696061cf8`. The global analytic composition remains conditional on twelve middle exclusions and precise Dirichlet nonvanishing. The ten-million sufficient finite input is not the hundred-billion strict-record certificate.
 
 Historical editions remain accessible through immutable Git references; avoid importing obsolete drafts into the active tree.
+
+## Batch 2 review
+
+[Fresh adversarial review and reproduction controls](reviews/batch2-2026-12-10/REVIEW.md): minor revision recommended for both W14 and W08/W10, with exact bounded checks and exploratory weighting ablation. This is a same-collaboration review, not external peer review or a new release. The v0.3.0 sources and frozen results remain unchanged.
