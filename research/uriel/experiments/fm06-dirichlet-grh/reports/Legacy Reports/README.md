@@ -1,6 +1,6 @@
 # Legacy Reports
 
-Earlier editions and milestone reports from the FM-06 research program. Start with the [current 171-page manuscript](../README.md) for the consolidated results.
+Earlier editions and milestone reports from the FM-06 research program. Start with the [current reports index](../README.md) for the consolidated results.
 
 ## Manuscript editions
 
@@ -45,3 +45,6 @@ Earlier editions and milestone reports from the FM-06 research program. Start wi
 [PDF](FM06-From-Finite-Certification-to-the-Dirichlet-Provider.pdf) · [LaTeX](FM06-From-Finite-Certification-to-the-Dirichlet-Provider.tex) · [Package](FM06-From-Finite-Certification-to-the-Dirichlet-Provider.zip)
 
 The [full research chronology](CHRONOLOGY.md) preserves the original edition descriptions, companion links, historical measurements and reproduction references.
+
+
+[Version 4–7 monograph custody index](MONOGRAPH-V4-V7-CUSTODY.md) links to the original artifacts at a pinned commit; those superseded working copies are no longer repeated in the active directory.

@@ -16,6 +16,8 @@ The manuscript develops the finite certification argument, the two Dirichlet-non
 
 ## Companion studies
 
+[Companion manuscript custody checkpoint (v0.3.0; import pending)](companion-revisions/README.md). The older monograph editions are accessible through the historical index; use the latest accepted research ledger for current mathematical status.
+
 [Unified FM-06 handoff](../handoff/README.md) · [Recovered Reviewer 2 manuscript sources and protocol](../handoff/reviewer2-recovery/INDEX.md).
 
 | Study | Subject |

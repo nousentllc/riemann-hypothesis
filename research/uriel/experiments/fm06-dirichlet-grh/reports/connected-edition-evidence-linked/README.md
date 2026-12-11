@@ -17,3 +17,8 @@ Section 16.6 and Formal Result 16.1 present the joint export accepted by stock L
 Companion reading and reproduction materials include [Three Verifiable Corrections](../supplements/verifiable-corrections/README.md), a separately versioned companion (v5, 19 pages) ([Zenodo archive (v2)](https://doi.org/10.5281/zenodo.24949053)) and [The Change of Directions](../supplements/null-frame-lemma/README.md) for the shorter provider’s divisibility argument.
 
 [Research overview](../../README.md) · [Other reports](../README.md)
+
+
+## Edition status
+
+This is the frozen v8 monograph, not the latest research-state ledger. Earlier v4–v7 working editions and superseded v5 proof-route figures are retained by [immutable custody links](../Legacy%20Reports/MONOGRAPH-V4-V7-CUSTODY.md). The earlier combined correction record is archived; see the [standalone corrections](../README.md) for their current publication identities.
