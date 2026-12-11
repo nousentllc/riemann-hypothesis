@@ -91,7 +91,8 @@ jobs:
     if: >-
       github.event.pull_request.head.repo.full_name == github.repository &&
       contains(fromJSON('[16,17,18,19,20]'), github.event.pull_request.number)
-    runs-on: ubuntu-latest
+    # PR 16 authenticates archived Apple Silicon .olean bytes.
+    runs-on: ${{ github.event.pull_request.number == 16 && 'macos-15' || 'ubuntu-latest' }}
     timeout-minutes: 330
     env:
       ORIGINAL: 40e56bab026552e089d7afcfeff08d2defb9c005
