@@ -1,0 +1,1 @@
+The accompanying upstream notices cover Lean and mathlib as identified by the frozen source package. The manuscripts cite both projects. Release licensing for the new authorial content is an author decision.

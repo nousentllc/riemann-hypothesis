@@ -1,0 +1,20 @@
+PASS: 34984034 bytes, SHA-256 1a79ab1d0db86fad102eecc60092d20d2ca8d2c6b6c64ca04a39c632a4cc9f98
+manifest: from pathlib import Path
+import hashlib, json
+ROOT=Path(__file__).resolve().parent
+manifest=ROOT/'SHA256SUMS'
+expected={}
+for line in manifest.read_text().splitlines():
+    digest,name=line.split('  ',1);expected[name]=digest
+present={str(p.relative_to(ROOT)) for p in ROOT.rglob('*') if p.is_file() and p!=manifest and '__pycache__' not in p.parts}
+if present!=set(expected):raise SystemExit('Payload inventory mismatch: missing='+str(sorted(set(expected)-present))+' extra='+str(sorted(present-set(expected))))
+for name,digest in expected.items():
+    if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=digest:raise SystemExit('Digest mismatch: '+name)
+print(json.dumps({'status':'passed','payload_files':len(expected),'scope':'Exact packaged inventory and byte identity; no semantic proof.'},indent=2))
+
+0 {
+  "status": "passed",
+  "payload_files": 659,
+  "scope": "Exact packaged inventory and byte identity; no semantic proof."
+}
+ 

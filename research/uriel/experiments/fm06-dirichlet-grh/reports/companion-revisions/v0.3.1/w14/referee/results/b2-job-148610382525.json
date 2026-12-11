@@ -1,0 +1,648 @@
+{
+  "status": "INCOMPLETE",
+  "cutoff": 139,
+  "source_sha256": "c614d37aca3b604e78ab178522d3a1abd3dbb9f21127880daf78f00cad4db9c0",
+  "full_rows": 41011,
+  "selected_rows": 1536,
+  "scope": "Three prespecified 512-row shards; not full Stage B or full-domain proof.",
+  "results": [
+    {
+      "row_start_inclusive": 0,
+      "row_end_exclusive": 512,
+      "rows": 512,
+      "negative_expected": 0,
+      "data_sha256": "9f60902b4dc65a35844b994b6f69fdcf9aad9f1aa66d4ce50f270bd0662fbd23",
+      "data": {
+        "name": "data",
+        "command": [
+          "/usr/bin/time",
+          "-v",
+          "-o",
+          "/home/runner/work/_temp/w14-benchmark-b2-audit/benchmark/0-512/data.time",
+          "timeout",
+          "180",
+          "lean",
+          "-o",
+          "/home/runner/work/_temp/w04/lean/BenchmarkData.olean",
+          "/home/runner/work/_temp/w04/lean/BenchmarkData.lean"
+        ],
+        "exit": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "time_sha256": "3fe96991af8db045ee4fbc3ac98fe136ed2247ad2c3c072b37edee315ea34588",
+        "olean_bytes": 6210624,
+        "olean_sha256": "3e0c552629204f990d570e79ff0aa2cc9375488618c863140edda797f190783d",
+        "user_seconds": "8.28",
+        "system_seconds": "1.64",
+        "peak_rss_kib": "7607168",
+        "elapsed": "0:09.61",
+        "audit_pass": true
+      },
+      "trials": [
+        {
+          "name": "raw-1",
+          "command": [
+            "/usr/bin/time",
+            "-v",
+            "-o",
+            "/home/runner/work/_temp/w14-benchmark-b2-audit/benchmark/0-512/raw-1.time",
+            "timeout",
+            "180",
+            "lean",
+            "-o",
+            "/home/runner/work/_temp/w04/lean/BenchmarkRaw.olean",
+            "/home/runner/work/_temp/w04/lean/BenchmarkRaw.lean"
+          ],
+          "exit": 0,
+          "log_sha256": "0e4760fb91cedd77f883dfe2b41e1361857f71a8ba560b4312b029c83d9febbd",
+          "time_sha256": "8c2614bce39adf4d461c32e8077ae07c392486e563e43dbe8df59ab0a81e37ea",
+          "olean_bytes": 7080,
+          "olean_sha256": "5ff466dd627354ee78aa9c9e1b410cae6410b891807af0c80f94b7fb887a0d9b",
+          "user_seconds": "8.29",
+          "system_seconds": "1.71",
+          "peak_rss_kib": "7831520",
+          "elapsed": "0:09.55",
+          "axioms": [
+            "propext"
+          ],
+          "audit_pass": true,
+          "kind": "raw",
+          "pair": 1
+        },
+        {
+          "name": "fast-1",
+          "command": [
+            "/usr/bin/time",
+            "-v",
+            "-o",
+            "/home/runner/work/_temp/w14-benchmark-b2-audit/benchmark/0-512/fast-1.time",
+            "timeout",
+            "180",
+            "lean",
+            "-o",
+            "/home/runner/work/_temp/w04/lean/BenchmarkFast.olean",
+            "/home/runner/work/_temp/w04/lean/BenchmarkFast.lean"
+          ],
+          "exit": 0,
+          "log_sha256": "e665ba4f295185aa36805f2cd11cf800892098b43c59b4531c1491c3e7fa2977",
+          "time_sha256": "c0964ec1c86904e6dfa94607ba44634d6df22cefa542215137c3a9781fef6450",
+          "olean_bytes": 7080,
+          "olean_sha256": "488c6d7962fa5f836ca2b931d880ae13ac1ad9a5ef07cd5e5b16aaf03bb13da8",
+          "user_seconds": "5.47",
+          "system_seconds": "1.72",
+          "peak_rss_kib": "7597996",
+          "elapsed": "0:06.92",
+          "axioms": [
+            "propext"
+          ],
+          "audit_pass": true,
+          "kind": "fast",
+          "pair": 1
+        },
+        {
+          "name": "fast-2",
+          "command": [
+            "/usr/bin/time",
+            "-v",
+            "-o",
+            "/home/runner/work/_temp/w14-benchmark-b2-audit/benchmark/0-512/fast-2.time",
+            "timeout",
+            "180",
+            "lean",
+            "-o",
+            "/home/runner/work/_temp/w04/lean/BenchmarkFast.olean",
+            "/home/runner/work/_temp/w04/lean/BenchmarkFast.lean"
+          ],
+          "exit": 0,
+          "log_sha256": "e665ba4f295185aa36805f2cd11cf800892098b43c59b4531c1491c3e7fa2977",
+          "time_sha256": "448710de2d0137def08bf8c27089b6a4873120f8fb2da526cd950df7f213d24f",
+          "olean_bytes": 7080,
+          "olean_sha256": "488c6d7962fa5f836ca2b931d880ae13ac1ad9a5ef07cd5e5b16aaf03bb13da8",
+          "user_seconds": "5.47",
+          "system_seconds": "1.52",
+          "peak_rss_kib": "7598008",
+          "elapsed": "0:06.74",
+          "axioms": [
+            "propext"
+          ],
+          "audit_pass": true,
+          "kind": "fast",
+          "pair": 2
+        },
+        {
+          "name": "raw-2",
+          "command": [
+            "/usr/bin/time",
+            "-v",
+            "-o",
+            "/home/runner/work/_temp/w14-benchmark-b2-audit/benchmark/0-512/raw-2.time",
+            "timeout",
+            "180",
+            "lean",
+            "-o",
+            "/home/runner/work/_temp/w04/lean/BenchmarkRaw.olean",
+            "/home/runner/work/_temp/w04/lean/BenchmarkRaw.lean"
+          ],
+          "exit": 0,
+          "log_sha256": "0e4760fb91cedd77f883dfe2b41e1361857f71a8ba560b4312b029c83d9febbd",
+          "time_sha256": "7cfa3375d866f7bcf7fca2ba6ba1b66af072b986534b3bfc7af7afc7a75608a1",
+          "olean_bytes": 7080,
+          "olean_sha256": "5ff466dd627354ee78aa9c9e1b410cae6410b891807af0c80f94b7fb887a0d9b",
+          "user_seconds": "8.26",
+          "system_seconds": "1.77",
+          "peak_rss_kib": "7831608",
+          "elapsed": "0:09.59",
+          "axioms": [
+            "propext"
+          ],
+          "audit_pass": true,
+          "kind": "raw",
+          "pair": 2
+        },
+        {
+          "name": "raw-3",
+          "command": [
+            "/usr/bin/time",
+            "-v",
+            "-o",
+            "/home/runner/work/_temp/w14-benchmark-b2-audit/benchmark/0-512/raw-3.time",
+            "timeout",
+            "180",
+            "lean",
+            "-o",
+            "/home/runner/work/_temp/w04/lean/BenchmarkRaw.olean",
+            "/home/runner/work/_temp/w04/lean/BenchmarkRaw.lean"
+          ],
+          "exit": 0,
+          "log_sha256": "0e4760fb91cedd77f883dfe2b41e1361857f71a8ba560b4312b029c83d9febbd",
+          "time_sha256": "012ccd23bcbe605b5dbf202dbe26c3b4fa30fd14f203039a60c4a678a0ed5dd4",
+          "olean_bytes": 7080,
+          "olean_sha256": "5ff466dd627354ee78aa9c9e1b410cae6410b891807af0c80f94b7fb887a0d9b",
+          "user_seconds": "8.04",
+          "system_seconds": "1.72",
+          "peak_rss_kib": "7831648",
+          "elapsed": "0:09.31",
+          "axioms": [
+            "propext"
+          ],
+          "audit_pass": true,
+          "kind": "raw",
+          "pair": 3
+        },
+        {
+          "name": "fast-3",
+          "command": [
+            "/usr/bin/time",
+            "-v",
+            "-o",
+            "/home/runner/work/_temp/w14-benchmark-b2-audit/benchmark/0-512/fast-3.time",
+            "timeout",
+            "180",
+            "lean",
+            "-o",
+            "/home/runner/work/_temp/w04/lean/BenchmarkFast.olean",
+            "/home/runner/work/_temp/w04/lean/BenchmarkFast.lean"
+          ],
+          "exit": 0,
+          "log_sha256": "e665ba4f295185aa36805f2cd11cf800892098b43c59b4531c1491c3e7fa2977",
+          "time_sha256": "8bc6be7c9811b2e8a8d447a554a885c559efc253e5f7ca3a42901bc8decad43c",
+          "olean_bytes": 7080,
+          "olean_sha256": "488c6d7962fa5f836ca2b931d880ae13ac1ad9a5ef07cd5e5b16aaf03bb13da8",
+          "user_seconds": "5.20",
+          "system_seconds": "1.62",
+          "peak_rss_kib": "7598004",
+          "elapsed": "0:06.58",
+          "axioms": [
+            "propext"
+          ],
+          "audit_pass": true,
+          "kind": "fast",
+          "pair": 3
+        }
+      ],
+      "pass": true,
+      "raw_cpu_median": 10.0,
+      "raw_rss_median_kib": 7831608,
+      "fast_cpu_median": 6.99,
+      "fast_rss_median_kib": 7598004
+    },
+    {
+      "row_start_inclusive": 20480,
+      "row_end_exclusive": 20992,
+      "rows": 512,
+      "negative_expected": 0,
+      "data_sha256": "64a605c9b6d79910e9f484e08738c727f6e8d207226d5b4efd97ecea68199e35",
+      "data": {
+        "name": "data",
+        "command": [
+          "/usr/bin/time",
+          "-v",
+          "-o",
+          "/home/runner/work/_temp/w14-benchmark-b2-audit/benchmark/20480-20992/data.time",
+          "timeout",
+          "180",
+          "lean",
+          "-o",
+          "/home/runner/work/_temp/w04/lean/BenchmarkData.olean",
+          "/home/runner/work/_temp/w04/lean/BenchmarkData.lean"
+        ],
+        "exit": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "time_sha256": "bd00889e883468258dfa58b2b86bc5ced962e44532117e43404713bd05abb7a8",
+        "olean_bytes": 9132528,
+        "olean_sha256": "48f8a438e09067b30365adbf7282a6f2867767c30bc456aa42948702b80fe8a3",
+        "user_seconds": "9.86",
+        "system_seconds": "1.65",
+        "peak_rss_kib": "7655756",
+        "elapsed": "0:11.17",
+        "audit_pass": true
+      },
+      "trials": [
+        {
+          "name": "raw-1",
+          "command": [
+            "/usr/bin/time",
+            "-v",
+            "-o",
+            "/home/runner/work/_temp/w14-benchmark-b2-audit/benchmark/20480-20992/raw-1.time",
+            "timeout",
+            "180",
+            "lean",
+            "-o",
+            "/home/runner/work/_temp/w04/lean/BenchmarkRaw.olean",
+            "/home/runner/work/_temp/w04/lean/BenchmarkRaw.lean"
+          ],
+          "exit": 0,
+          "log_sha256": "424281d1b559ec44ef8c8d186f86d1e414ac65e3c4a1320ba681cdffc968dbe3",
+          "time_sha256": "e7f847b3ff311eaa8f89a37cf7d5248871c6cb5f5e06e4f9091978eb249a8ba7",
+          "olean_bytes": 7080,
+          "olean_sha256": "5ff466dd627354ee78aa9c9e1b410cae6410b891807af0c80f94b7fb887a0d9b",
+          "user_seconds": "137.37",
+          "system_seconds": "8.74",
+          "peak_rss_kib": "13718196",
+          "elapsed": "2:17.16",
+          "axioms": [
+            "propext"
+          ],
+          "audit_pass": true,
+          "kind": "raw",
+          "pair": 1
+        },
+        {
+          "name": "fast-1",
+          "command": [
+            "/usr/bin/time",
+            "-v",
+            "-o",
+            "/home/runner/work/_temp/w14-benchmark-b2-audit/benchmark/20480-20992/fast-1.time",
+            "timeout",
+            "180",
+            "lean",
+            "-o",
+            "/home/runner/work/_temp/w04/lean/BenchmarkFast.olean",
+            "/home/runner/work/_temp/w04/lean/BenchmarkFast.lean"
+          ],
+          "exit": 0,
+          "log_sha256": "e665ba4f295185aa36805f2cd11cf800892098b43c59b4531c1491c3e7fa2977",
+          "time_sha256": "8a436c19d9db90d2e25f37c0b14f1ffe633597c51f6bc746bbce0436b128e700",
+          "olean_bytes": 7080,
+          "olean_sha256": "488c6d7962fa5f836ca2b931d880ae13ac1ad9a5ef07cd5e5b16aaf03bb13da8",
+          "user_seconds": "7.57",
+          "system_seconds": "2.92",
+          "peak_rss_kib": "7485756",
+          "elapsed": "0:18.67",
+          "axioms": [
+            "propext"
+          ],
+          "audit_pass": true,
+          "kind": "fast",
+          "pair": 1
+        },
+        {
+          "name": "fast-2",
+          "command": [
+            "/usr/bin/time",
+            "-v",
+            "-o",
+            "/home/runner/work/_temp/w14-benchmark-b2-audit/benchmark/20480-20992/fast-2.time",
+            "timeout",
+            "180",
+            "lean",
+            "-o",
+            "/home/runner/work/_temp/w04/lean/BenchmarkFast.olean",
+            "/home/runner/work/_temp/w04/lean/BenchmarkFast.lean"
+          ],
+          "exit": 0,
+          "log_sha256": "e665ba4f295185aa36805f2cd11cf800892098b43c59b4531c1491c3e7fa2977",
+          "time_sha256": "6d71e7c46b0bcaa842d7bab65cffe6660152c7735101bd6600fdd49339183b3e",
+          "olean_bytes": 7080,
+          "olean_sha256": "488c6d7962fa5f836ca2b931d880ae13ac1ad9a5ef07cd5e5b16aaf03bb13da8",
+          "user_seconds": "7.59",
+          "system_seconds": "1.75",
+          "peak_rss_kib": "7517948",
+          "elapsed": "0:08.90",
+          "axioms": [
+            "propext"
+          ],
+          "audit_pass": true,
+          "kind": "fast",
+          "pair": 2
+        },
+        {
+          "name": "raw-2",
+          "command": [
+            "/usr/bin/time",
+            "-v",
+            "-o",
+            "/home/runner/work/_temp/w14-benchmark-b2-audit/benchmark/20480-20992/raw-2.time",
+            "timeout",
+            "180",
+            "lean",
+            "-o",
+            "/home/runner/work/_temp/w04/lean/BenchmarkRaw.olean",
+            "/home/runner/work/_temp/w04/lean/BenchmarkRaw.lean"
+          ],
+          "exit": 0,
+          "log_sha256": "424281d1b559ec44ef8c8d186f86d1e414ac65e3c4a1320ba681cdffc968dbe3",
+          "time_sha256": "ba7b91b90bdae8e162cf06d24d5f05804b2750ea02d87bc6d39ee67553ae4b20",
+          "olean_bytes": 7080,
+          "olean_sha256": "5ff466dd627354ee78aa9c9e1b410cae6410b891807af0c80f94b7fb887a0d9b",
+          "user_seconds": "135.95",
+          "system_seconds": "10.57",
+          "peak_rss_kib": "14353660",
+          "elapsed": "2:51.94",
+          "axioms": [
+            "propext"
+          ],
+          "audit_pass": true,
+          "kind": "raw",
+          "pair": 2
+        },
+        {
+          "name": "raw-3",
+          "command": [
+            "/usr/bin/time",
+            "-v",
+            "-o",
+            "/home/runner/work/_temp/w14-benchmark-b2-audit/benchmark/20480-20992/raw-3.time",
+            "timeout",
+            "180",
+            "lean",
+            "-o",
+            "/home/runner/work/_temp/w04/lean/BenchmarkRaw.olean",
+            "/home/runner/work/_temp/w04/lean/BenchmarkRaw.lean"
+          ],
+          "exit": 0,
+          "log_sha256": "424281d1b559ec44ef8c8d186f86d1e414ac65e3c4a1320ba681cdffc968dbe3",
+          "time_sha256": "44f5899b9017014053adf1dc3b60ba5b3e470dcaa5dae64bff5835c339852a80",
+          "olean_bytes": 7080,
+          "olean_sha256": "5ff466dd627354ee78aa9c9e1b410cae6410b891807af0c80f94b7fb887a0d9b",
+          "user_seconds": "131.36",
+          "system_seconds": "8.88",
+          "peak_rss_kib": "14462644",
+          "elapsed": "2:32.00",
+          "axioms": [
+            "propext"
+          ],
+          "audit_pass": true,
+          "kind": "raw",
+          "pair": 3
+        },
+        {
+          "name": "fast-3",
+          "command": [
+            "/usr/bin/time",
+            "-v",
+            "-o",
+            "/home/runner/work/_temp/w14-benchmark-b2-audit/benchmark/20480-20992/fast-3.time",
+            "timeout",
+            "180",
+            "lean",
+            "-o",
+            "/home/runner/work/_temp/w04/lean/BenchmarkFast.olean",
+            "/home/runner/work/_temp/w04/lean/BenchmarkFast.lean"
+          ],
+          "exit": 0,
+          "log_sha256": "e665ba4f295185aa36805f2cd11cf800892098b43c59b4531c1491c3e7fa2977",
+          "time_sha256": "84b1fb431772ae188a9b4a3988fd254a8789873e0ef3cacdbd4bf04dab6e176d",
+          "olean_bytes": 7080,
+          "olean_sha256": "488c6d7962fa5f836ca2b931d880ae13ac1ad9a5ef07cd5e5b16aaf03bb13da8",
+          "user_seconds": "7.85",
+          "system_seconds": "2.40",
+          "peak_rss_kib": "7379852",
+          "elapsed": "0:12.60",
+          "axioms": [
+            "propext"
+          ],
+          "audit_pass": true,
+          "kind": "fast",
+          "pair": 3
+        }
+      ],
+      "pass": true,
+      "raw_cpu_median": 146.11,
+      "raw_rss_median_kib": 14353660,
+      "fast_cpu_median": 10.25,
+      "fast_rss_median_kib": 7485756
+    },
+    {
+      "row_start_inclusive": 40499,
+      "row_end_exclusive": 41011,
+      "rows": 512,
+      "negative_expected": 1,
+      "data_sha256": "12b7fca5914f5fbfa94303002096ed59d9891a80665b110e04aef66030eb483a",
+      "data": {
+        "name": "data",
+        "command": [
+          "/usr/bin/time",
+          "-v",
+          "-o",
+          "/home/runner/work/_temp/w14-benchmark-b2-audit/benchmark/40499-41011/data.time",
+          "timeout",
+          "180",
+          "lean",
+          "-o",
+          "/home/runner/work/_temp/w04/lean/BenchmarkData.olean",
+          "/home/runner/work/_temp/w04/lean/BenchmarkData.lean"
+        ],
+        "exit": 0,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "time_sha256": "5b01a0d4452b2c5516d36c5263ae2d0b4eb3a4ecb2cb1d693046bc8d26888071",
+        "olean_bytes": 9409600,
+        "olean_sha256": "7003daf314e3a7f8c15918a77abafd7b4fef859895d7930628e90725e4eee2fe",
+        "user_seconds": "10.22",
+        "system_seconds": "1.87",
+        "peak_rss_kib": "7298428",
+        "elapsed": "0:11.79",
+        "audit_pass": true
+      },
+      "trials": [
+        {
+          "name": "raw-1",
+          "command": [
+            "/usr/bin/time",
+            "-v",
+            "-o",
+            "/home/runner/work/_temp/w14-benchmark-b2-audit/benchmark/40499-41011/raw-1.time",
+            "timeout",
+            "180",
+            "lean",
+            "-o",
+            "/home/runner/work/_temp/w04/lean/BenchmarkRaw.olean",
+            "/home/runner/work/_temp/w04/lean/BenchmarkRaw.lean"
+          ],
+          "exit": 124,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "time_sha256": "32e16e305f848d39f7735ac3f20777b9f700c279ea4cbaf1f0669199580179b0",
+          "user_seconds": "178.99",
+          "system_seconds": "10.21",
+          "peak_rss_kib": "14605896",
+          "elapsed": "3:00.00",
+          "audit_pass": false,
+          "kind": "raw",
+          "pair": 1
+        },
+        {
+          "name": "fast-1",
+          "command": [
+            "/usr/bin/time",
+            "-v",
+            "-o",
+            "/home/runner/work/_temp/w14-benchmark-b2-audit/benchmark/40499-41011/fast-1.time",
+            "timeout",
+            "180",
+            "lean",
+            "-o",
+            "/home/runner/work/_temp/w04/lean/BenchmarkFast.olean",
+            "/home/runner/work/_temp/w04/lean/BenchmarkFast.lean"
+          ],
+          "exit": 0,
+          "log_sha256": "e665ba4f295185aa36805f2cd11cf800892098b43c59b4531c1491c3e7fa2977",
+          "time_sha256": "b79885784a12009522c3e7621e2694211e46d369400d26c08cbcdfe8cbafb3e8",
+          "olean_bytes": 7080,
+          "olean_sha256": "488c6d7962fa5f836ca2b931d880ae13ac1ad9a5ef07cd5e5b16aaf03bb13da8",
+          "user_seconds": "8.94",
+          "system_seconds": "4.49",
+          "peak_rss_kib": "7003024",
+          "elapsed": "0:32.76",
+          "axioms": [
+            "propext"
+          ],
+          "audit_pass": true,
+          "kind": "fast",
+          "pair": 1
+        },
+        {
+          "name": "fast-2",
+          "command": [
+            "/usr/bin/time",
+            "-v",
+            "-o",
+            "/home/runner/work/_temp/w14-benchmark-b2-audit/benchmark/40499-41011/fast-2.time",
+            "timeout",
+            "180",
+            "lean",
+            "-o",
+            "/home/runner/work/_temp/w04/lean/BenchmarkFast.olean",
+            "/home/runner/work/_temp/w04/lean/BenchmarkFast.lean"
+          ],
+          "exit": 0,
+          "log_sha256": "e665ba4f295185aa36805f2cd11cf800892098b43c59b4531c1491c3e7fa2977",
+          "time_sha256": "c9203b37267a36be7fa823b6acb5212fe4994965adffc1d04317f18877f7cc39",
+          "olean_bytes": 7080,
+          "olean_sha256": "488c6d7962fa5f836ca2b931d880ae13ac1ad9a5ef07cd5e5b16aaf03bb13da8",
+          "user_seconds": "8.58",
+          "system_seconds": "1.99",
+          "peak_rss_kib": "7082628",
+          "elapsed": "0:10.06",
+          "axioms": [
+            "propext"
+          ],
+          "audit_pass": true,
+          "kind": "fast",
+          "pair": 2
+        },
+        {
+          "name": "raw-2",
+          "command": [
+            "/usr/bin/time",
+            "-v",
+            "-o",
+            "/home/runner/work/_temp/w14-benchmark-b2-audit/benchmark/40499-41011/raw-2.time",
+            "timeout",
+            "180",
+            "lean",
+            "-o",
+            "/home/runner/work/_temp/w04/lean/BenchmarkRaw.olean",
+            "/home/runner/work/_temp/w04/lean/BenchmarkRaw.lean"
+          ],
+          "exit": 124,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "time_sha256": "10e5c00a1513a104b914a5e424a074cfda349c6c445209503c26d51d082aba24",
+          "user_seconds": "158.19",
+          "system_seconds": "8.23",
+          "peak_rss_kib": "14367240",
+          "elapsed": "3:00.87",
+          "audit_pass": false,
+          "kind": "raw",
+          "pair": 2
+        },
+        {
+          "name": "raw-3",
+          "command": [
+            "/usr/bin/time",
+            "-v",
+            "-o",
+            "/home/runner/work/_temp/w14-benchmark-b2-audit/benchmark/40499-41011/raw-3.time",
+            "timeout",
+            "180",
+            "lean",
+            "-o",
+            "/home/runner/work/_temp/w04/lean/BenchmarkRaw.olean",
+            "/home/runner/work/_temp/w04/lean/BenchmarkRaw.lean"
+          ],
+          "exit": 124,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "time_sha256": "04e080ed268ee1f97a72b526d1f3d9b462092086703711c955668a24f7f19a39",
+          "user_seconds": "183.35",
+          "system_seconds": "10.70",
+          "peak_rss_kib": "14634292",
+          "elapsed": "3:00.95",
+          "audit_pass": false,
+          "kind": "raw",
+          "pair": 3
+        },
+        {
+          "name": "fast-3",
+          "command": [
+            "/usr/bin/time",
+            "-v",
+            "-o",
+            "/home/runner/work/_temp/w14-benchmark-b2-audit/benchmark/40499-41011/fast-3.time",
+            "timeout",
+            "180",
+            "lean",
+            "-o",
+            "/home/runner/work/_temp/w04/lean/BenchmarkFast.olean",
+            "/home/runner/work/_temp/w04/lean/BenchmarkFast.lean"
+          ],
+          "exit": 0,
+          "log_sha256": "e665ba4f295185aa36805f2cd11cf800892098b43c59b4531c1491c3e7fa2977",
+          "time_sha256": "13b95006c9bbc9207fe6f02b7004d78f4e5872afa418dce2441bbb863f6ffc69",
+          "olean_bytes": 7080,
+          "olean_sha256": "488c6d7962fa5f836ca2b931d880ae13ac1ad9a5ef07cd5e5b16aaf03bb13da8",
+          "user_seconds": "8.57",
+          "system_seconds": "3.98",
+          "peak_rss_kib": "7010416",
+          "elapsed": "0:39.72",
+          "axioms": [
+            "propext"
+          ],
+          "audit_pass": true,
+          "kind": "fast",
+          "pair": 3
+        }
+      ],
+      "pass": false
+    }
+  ]
+}
