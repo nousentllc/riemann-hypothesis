@@ -4,6 +4,10 @@ on:
   pull_request:
     branches: [research/uriel]
     paths:
+      - 'research/uriel/experiments/zero-and-arithmetic-windows/**'
+      - 'research/uriel/experiments/exceptional-band-mass/**'
+      - 'research/uriel/experiments/cofinal-endpoint-certificates/**'
+      - 'research/uriel/experiments/prescribed-gap-witnesses/**'
       - 'research/uriel/experiments/cyclotomic-slot-seven/**'
       - '.github/workflows/research-lean-sources.yml'
 
@@ -81,3 +85,128 @@ jobs:
           print(json.dumps({'original_source_pins': len(original_modules), 'prior_source_pins': len(prior),
                             'supplement_sources': sorted(modules), 'kernel_replay': False}, indent=2))
           PY
+
+  archived-proof-replay:
+    name: Pinned archival Lean replay
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      contains(fromJSON('[16,17,18,19,20]'), github.event.pull_request.number)
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      ORIGINAL: 40e56bab026552e089d7afcfeff08d2defb9c005
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_VERSION: leanprover/lean4:v4.33.1
+      LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      LEAN_ABORT_ON_PANIC: "1"
+      MATHLIB_CACHE_GET_URL: https://cache.mathlib.org/mathlib4
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          path: candidate
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: research/uriel/experiments
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ env.ORIGINAL }}
+          path: original
+          persist-credentials: false
+          sparse-checkout: src
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: leanprover-community/mathlib4
+          ref: ${{ env.MATHLIB }}
+          path: mathlib
+          persist-credentials: false
+      - name: Record the exact candidate and install its historical toolchain
+        env:
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git -C candidate rev-parse HEAD^2)" = "$PR_HEAD"
+          test "$(git -C original rev-parse HEAD)" = "$ORIGINAL"
+          test "$(git -C mathlib rev-parse HEAD)" = "$MATHLIB"
+          printf 'Merge %s\nBase %s\nHead %s\nOriginal %s\nMathlib %s\n' \
+            "$(git -C candidate rev-parse HEAD)" "$(git -C candidate rev-parse HEAD^1)" \
+            "$PR_HEAD" "$ORIGINAL" "$MATHLIB" | tee "$RUNNER_TEMP/proof-inputs.txt"
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$LEAN_VERSION"
+          sdk="$(elan run "$LEAN_VERSION" lean --print-prefix)"
+          test "$("$sdk/bin/lean" --githash)" = "$LEAN_COMMIT"
+          test -x "$sdk/bin/leanchecker"
+          printf 'LEAN_SDK=%s\n' "$sdk" >> "$GITHUB_ENV"
+          printf '%s\n' "$sdk/bin" >> "$GITHUB_PATH"
+      - name: Restore the pinned Mathlib build cache
+        working-directory: mathlib
+        run: lake exe cache get Mathlib
+      - name: Replay the archived proof study
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          checkout="$GITHUB_WORKSPACE/candidate"
+          original="$GITHUB_WORKSPACE/original"
+          mathlib="$GITHUB_WORKSPACE/mathlib"
+          studies="$checkout/research/uriel/experiments"
+          fetch_pin() {
+            git -C "$checkout" cat-file -e "$1^{commit}" 2>/dev/null ||
+              git -C "$checkout" fetch --no-tags --depth 1 --filter=blob:none origin "$1"
+          }
+          run_study() {
+            case "$PR_NUMBER" in
+              16)
+                second=b616d08a805e05e358ad0d2b3cd7b180e058a19e
+                fetch_pin "$ORIGINAL"
+                fetch_pin "$second"
+                builder="$studies/second/formal-for-pr-replay.py"
+                mkdir -p "$(dirname "$builder")"
+                git -C "$checkout" show "$second:research/uriel/experiments/second/formal.py" > "$builder"
+                python3 -B "$builder" prepare --work "$RUNNER_TEMP/analytic" --out "$RUNNER_TEMP/analytic-report"
+                python3 -B "$builder" build --work "$RUNNER_TEMP/analytic" --out "$RUNNER_TEMP/analytic-report" \
+                  --toolchain "$LEAN_SDK" --mathlib "$mathlib"
+                python3 -B "$studies/zero-and-arithmetic-windows/evidence/reproduce.py" --source "$original" \
+                  --toolchain "$LEAN_SDK" --mathlib "$mathlib" --objects "$RUNNER_TEMP/analytic/oleans"
+                ;;
+              17)
+                python3 -B "$studies/exceptional-band-mass/evidence/reproduce.py" --source "$original" \
+                  --toolchain "$LEAN_SDK" --mathlib "$mathlib"
+                ;;
+              18)
+                fetch_pin "$ORIGINAL"
+                fetch_pin 5396aa19afa70189268f80237c7897cdce426e24
+                python3 -B "$studies/cofinal-endpoint-certificates/evidence/reproduce.py" --source "$original" \
+                  --git "$checkout" --toolchain "$LEAN_SDK" --mathlib "$mathlib"
+                ;;
+              19)
+                fetch_pin "$ORIGINAL"
+                fetch_pin d79bd956c6fb2b8a3de51b606765be81d24fb1fc
+                fetch_pin 4b1c9fbbfb9bc50a3f791c2c1f3d7f2adb336c87
+                fetch_pin e674cb750ef96b2f5e7cd46586ea4edb9998715a
+                python3 -B "$studies/prescribed-gap-witnesses/evidence/reproduce.py" --kernels --audit --skip-numeric \
+                  --source "$original" --git "$checkout" --toolchain "$LEAN_SDK" --mathlib "$mathlib"
+                ;;
+              20)
+                fetch_pin "$ORIGINAL"
+                fetch_pin 4b1c9fbbfb9bc50a3f791c2c1f3d7f2adb336c87
+                fetch_pin e674cb750ef96b2f5e7cd46586ea4edb9998715a
+                fetch_pin 0b9ed6f42cccf214e7e196f2e129ea1e3b1b5987
+                python3 -B "$studies/cyclotomic-slot-seven/evidence/reproduce.py" --kernel --sha256 \
+                  --source "$original" --git "$checkout" --toolchain "$LEAN_SDK" --mathlib "$mathlib"
+                ;;
+              *) return 2 ;;
+            esac
+          }
+          exec > >(tee "$RUNNER_TEMP/proof-replay.log") 2>&1
+          run_study
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: pinned-proof-replay-${{ github.event.pull_request.number }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/proof-inputs.txt
+            ${{ runner.temp }}/proof-replay.log
+          if-no-files-found: ignore
+          retention-days: 14
