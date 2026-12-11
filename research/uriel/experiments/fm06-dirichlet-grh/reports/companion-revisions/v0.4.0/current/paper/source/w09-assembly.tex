@@ -1,0 +1,107 @@
+\section{The sharp theorem and its formal verification boundary}
+\label{sec:assembly}
+The accepted global composition now supplies the finite theorem and uniform tail from their actual proof objects and derives the LLS subgroup-witness conclusion from Hypothesis~\ref{hyp:grh}. Its sole additional argument is a conjunction of twelve generation statements. The classical argument of Theorem~\ref{thm:classical-middle} now derives that conjunction from Hypothesis~\ref{hyp:grh} using the directed certificates. The accepted Lean artifact predates this derivation, so its literal argument list is retained below before stating the completed classical result.
+
+\begin{definition}[Twelve middle exclusions]\label{def:middle}
+Let $(L_i,U_i,a_i,k_i)$ be the exact rational inputs in Tables~\ref{tab:dc-inputs} and~\ref{tab:dc-margins}, and let
+\[
+ (y_1,\ldots,y_{12})=
+ (430,484,558,643,763,913,1122,1409,1803,2331,3086,4151).
+\]
+Write $\mathcal M$ for the conjunction, over $i=1,\ldots,12$, of
+\begin{equation}\label{eq:middlepremise}
+ \forall m\in\N,\quad
+ L_i\le\log m\le U_i\ \Longrightarrow\ H_{y_i}(m)=\U_m .
+\end{equation}
+Theorem~\ref{thm:classical-middle} establishes this conjunction classically under Hypothesis~\ref{hyp:grh}. All twelve fields remain uninstantiated in the accepted global Lean artifact.
+\end{definition}
+
+The definition contains no numerical-margin or smoothing hypothesis. It is a universal conclusion for every modulus in each closed logarithmic interval. The smoothing parameters enter its proof, rather than its statement. The accepted endpoint comparisons give
+\[
+ y_i<\cstar L_i^2<y_i+1
+\]
+for every exact left endpoint, and the intervals cover from $\log(10^7+1)$ to 58. Thus primes $p<\cstar L_i^2$ are exactly the prime integers $p\le y_i$. The classical proof uses exactly this equivalence and retains the real smoothing cutoff. A Lean implementation must make the same transfer explicitly; replacing the real cutoff by $y_i$ changes the weight.
+
+\begin{theorem}[Accepted two-premise global composition]\label{thm:global}
+Assume Hypothesis~\ref{hyp:grh} and $\mathcal M$. For every integer $m\ge3$ there exists a natural cutoff $y$ such that
+\begin{equation}\label{eq:suppliedwitness}
+ H_y(m)=\U_m,\qquad y\le\cstar(\log m)^2,\qquad
+ \bigl(y=\cstar(\log m)^2\ \Longleftrightarrow\ m=3\bigr).
+\end{equation}
+For $m>3$ the supplied cutoff may be taken strictly below $\cstar(\log m)^2$. Moreover, if
+\[
+ \mathcal W(c):\Longleftrightarrow
+ \forall m\ge3\ \exists y\in\N,\quad
+ H_y(m)=\U_m\ \text{and}\ y\le c(\log m)^2,
+\]
+then $\mathcal W(c)$ holds if and only if $\cstar\le c$.
+\end{theorem}
+\begin{proof}
+For $3\le m\le10^7$, use the accepted finite generation theorem, which supplies strictness above 3. For $m>10^7$ and $\log m\le58$, choose a covering middle interval and use \eqref{eq:middlepremise}. Its cutoff satisfies $y_i<\cstar L_i^2\le\cstar(\log m)^2$. For $\log m\ge58$, apply LLS and Proposition~\ref{prop:uniformtail}; if the generated subgroup at the floor of the LLS bound were proper, LLS would supply an eligible prime already among its generators but outside that subgroup. This contradiction supplies the required strict witness. At 3 the cutoff is 2. These arguments give \eqref{eq:suppliedwitness}. If $c\ge\cstar$, the same witnesses prove $\mathcal W(c)$. Conversely, at modulus 3 every generating natural cutoff is at least 2, so $\mathcal W(c)$ forces $2\le c(\log3)^2$.
+\end{proof}
+
+The literal accepted statement has two explicit premises. Its four formal conclusions and three actual input readbacks are accepted \cite{global2026}. The finite and tail interfaces are no longer free proposition arguments in that composition. The precise nonvanishing hypothesis and all twelve fields of $\mathcal M$ remain arguments. A standard transitive-axiom list does not remove a proposition supplied as an argument.
+
+\begin{corollary}[Least-cutoff interpretation]\label{cor:least}
+Under the same two premises,
+\[
+ G(m)\le\cstar(\log m)^2\quad(m\ge3),
+\]
+with equality exactly at $m=3$. The least universal weak coefficient is $\cstar$; the universally strict coefficients have infimum $\cstar$ and no minimum.
+\end{corollary}
+\begin{proof}
+Minimality gives $G(m)\le y$ for every supplied generating cutoff in Theorem~\ref{thm:global}. Such a cutoff is at least 2 when $m\ge3$, since below 2 the generated subgroup is trivial whereas $-1\ne1$ in $\U_m$. Strictness follows for $m>3$, and $G(3)=2$. Every larger coefficient gives a strict bound at all $m\ge3$, whereas the coefficient $\cstar$ cannot be strict at 3.
+\end{proof}
+This corollary is the ordinary mathematical interpretation in the notation of this paper. The accepted formal roots quantify over a supplied natural cutoff; they introduce no least-cutoff function. In particular, the equality clause is about the witness supplied by the theorem, not every possible generating cutoff.
+
+\begin{theorem}[Sharp conditional prime generation; classical computer-assisted proof]
+\label{thm:classical-sharp}
+Assume Hypothesis~\ref{hyp:grh}. For every integer $m\ge3$,
+\[
+ G(m)\le\frac{2(\log m)^2}{(\log3)^2},
+ \qquad
+ G(m)=\frac{2(\log m)^2}{(\log3)^2}\quad\Longleftrightarrow\quad m=3.
+\]
+The least coefficient in a universal weak inequality is $2/(\log3)^2$.
+The set of coefficients giving a strict inequality for every $m\ge3$ is
+$(2/(\log3)^2,\infty)$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{thm:classical-middle}, with the exact directed certificates of
+Section~\ref{sec:directed-certificate}, supplies every field of $\mathcal M$.
+Apply Theorem~\ref{thm:global} and Corollary~\ref{cor:least}. The finite and tail
+inputs are the actual established theorems used there. The equality case at 3
+both proves necessity of the coefficient and excludes it from the universally
+strict set. No hypothesis about a numerical midpoint, a selected character, or
+a quadratic phase restriction remains in the statement.
+\end{proof}
+
+This is a conventional computer-assisted mathematical proof. Its numerical
+step uses the explicitly described exact integer algorithm and series remainder
+bounds, and therefore carries the usual implementation and arithmetic-runtime
+trust of a reproducible computation. The independent numerical formulation and
+finite proof-byte checks increase assurance at their stated scopes. They do not
+turn the complete result into a Lean theorem.
+
+\subsection{Remaining formal construction}
+The accepted Lean global composition still takes $\mathcal M$ and the precise
+nonvanishing hypothesis as arguments. To derive its twelve fields inside Lean,
+the implementation must encode the principal comparison, the own-character
+Hadamard normalization and quantitative zero estimate, the reflected Euler
+assembly, the conductor-prime partition and its budget, and the complete
+fixed-cell contradiction. The written proofs above supply these steps at the
+classical level. The new finite threshold and integer-comparison artifacts cover
+only the algebra and terminal arithmetic they explicitly state.
+
+The other formal obligation is to prove that the supplied integer endpoints
+enclose the required real functions. This can be done by verifying the interval
+algorithms and remainder bounds, or by proving the specific real inequalities
+with an equivalent certified method. Positive integers, even after independent
+proof replay, do not establish their interpretation as bounds on logarithms,
+zeta derivatives or gamma terms. The existing accepted real-cutoff and coverage
+lemmas must then be composed with the actual new field proofs. No axiom or
+admitted assertion is used here to fill those fields.
+
+The separate twenty-seven-cell preparation uses a smaller finite frontier
+\cite{twentyseven}. It is unnecessary for this proof and does not replace the
+original twelve-cell interface. The modulus frontier here remains ten million.

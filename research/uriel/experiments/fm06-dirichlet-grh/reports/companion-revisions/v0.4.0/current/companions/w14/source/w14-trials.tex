@@ -1,0 +1,46 @@
+\section{Complete transcribed Stage B2 timing inventory}\label{app:trials}
+The following tables retain every trial in the two selected cutoff workloads. CPU is user plus system time, including incomplete trials; it is not the wall-clock timeout variable. RSS is peak resident size in GiB, using $2^{20}$ KiB per GiB. Exit 124 records a timeout, not a negative mathematical verdict. The audit column records the workflow field; only a passing audit and successful exit authorize an accepted trial. These are derived transcriptions of the logged fields rather than a replacement for the original job artifacts.
+\begingroup\small
+\begin{longtable}{rllrrrrl}
+\caption{All 36 Stage B2 trials, including every timeout. The completion rule is unchanged from the frozen protocol.}\label{tab:alltrials}\\
+\toprule Cutoff & Shard start & Route & Trial & Exit & CPU (s) & RSS (GiB) & Audit\\\midrule\endfirsthead
+\toprule Cutoff & Shard start & Route & Trial & Exit & CPU (s) & RSS (GiB) & Audit\\\midrule\endhead
+\bottomrule\endfoot
+13 & 0 & reference & 1 & 0 & 11.18 & 7.467 & true \\
+13 & 0 & optimized & 1 & 0 & 7.69 & 7.246 & true \\
+13 & 0 & optimized & 2 & 0 & 7.83 & 7.246 & true \\
+13 & 0 & reference & 2 & 0 & 11.19 & 7.469 & true \\
+13 & 0 & reference & 3 & 0 & 11.17 & 7.469 & true \\
+13 & 0 & optimized & 3 & 0 & 7.86 & 7.246 & true \\
+13 & 20,480 & reference & 1 & 124 & 166.61 & 13.787 & false \\
+13 & 20,480 & optimized & 1 & 0 & 12.03 & 7.247 & true \\
+13 & 20,480 & optimized & 2 & 0 & 10.78 & 7.266 & true \\
+13 & 20,480 & reference & 2 & 124 & 152.31 & 13.877 & false \\
+13 & 20,480 & reference & 3 & 0 & 157.67 & 13.811 & true \\
+13 & 20,480 & optimized & 3 & 0 & 12.28 & 7.189 & true \\
+13 & 40,499 & reference & 1 & 124 & 185.06 & 13.623 & false \\
+13 & 40,499 & optimized & 1 & 0 & 11.27 & 7.245 & true \\
+13 & 40,499 & optimized & 2 & 0 & 11.33 & 7.245 & true \\
+13 & 40,499 & reference & 2 & 124 & 191.92 & 13.875 & false \\
+13 & 40,499 & reference & 3 & 124 & 186.80 & 13.723 & false \\
+13 & 40,499 & optimized & 3 & 0 & 11.12 & 7.077 & true \\
+139 & 0 & reference & 1 & 0 & 10.00 & 7.469 & true \\
+139 & 0 & optimized & 1 & 0 & 7.19 & 7.246 & true \\
+139 & 0 & optimized & 2 & 0 & 6.99 & 7.246 & true \\
+139 & 0 & reference & 2 & 0 & 10.03 & 7.469 & true \\
+139 & 0 & reference & 3 & 0 & 9.76 & 7.469 & true \\
+139 & 0 & optimized & 3 & 0 & 6.82 & 7.246 & true \\
+139 & 20,480 & reference & 1 & 0 & 146.11 & 13.083 & true \\
+139 & 20,480 & optimized & 1 & 0 & 10.49 & 7.139 & true \\
+139 & 20,480 & optimized & 2 & 0 & 9.34 & 7.170 & true \\
+139 & 20,480 & reference & 2 & 0 & 146.52 & 13.689 & true \\
+139 & 20,480 & reference & 3 & 0 & 140.24 & 13.793 & true \\
+139 & 20,480 & optimized & 3 & 0 & 10.25 & 7.038 & true \\
+139 & 40,499 & reference & 1 & 124 & 189.20 & 13.929 & false \\
+139 & 40,499 & optimized & 1 & 0 & 13.43 & 6.679 & true \\
+139 & 40,499 & optimized & 2 & 0 & 10.57 & 6.755 & true \\
+139 & 40,499 & reference & 2 & 124 & 166.42 & 13.702 & false \\
+139 & 40,499 & reference & 3 & 124 & 194.05 & 13.956 & false \\
+139 & 40,499 & optimized & 3 & 0 & 12.55 & 6.686 & true \\
+\end{longtable}
+\endgroup

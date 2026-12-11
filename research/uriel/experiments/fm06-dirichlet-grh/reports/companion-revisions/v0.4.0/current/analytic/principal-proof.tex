@@ -1,0 +1,103 @@
+% Insert immediately after w09-formal-identity, replacing the old informal
+% contour-justification prose. Equation eq:explicit remains defined once.
+\subsection{The principal weighted identity}
+\label{sec:closed-principal}
+The principal comparison requires its own residue calculation.  It is not
+obtained by substituting a principal character into the accepted
+nonprincipal theorem.  Throughout this subsection, $x>1$, $0<a<1/2$,
+$E=x^{-a}$ and $L_x=\log x$.
+
+\begin{lemma}[Principal comparison]\label{lem:closed-principal}\label{lem:principal-formula}
+Under Hypothesis~\ref{hyp:grh}, the zeta case of \eqref{eq:explicit} holds
+with
+\[
+ T_\zeta=\sum_{j\ge1}\frac{x^{-2j}}{(2j-a)^2},
+ \qquad
+ Z_\zeta=\sum_{\rho:\,\xi(\rho)=0}\frac{x^\rho}{(\rho+a)^2}.
+\]
+The zero sum counts multiplicities, is absolutely convergent, and is real.
+In particular, there is no trivial-zero term at zero, and the pole at one
+contributes $x/(1+a)^2$.
+\end{lemma}
+\begin{proof}
+On a vertical line $b>1$, the Euler logarithmic derivative and the inverse
+Mellin kernel give
+\[
+ S_\zeta(x)=-\frac1{2\pi i}
+  \int_{b-i\infty}^{b+i\infty}
+       D_\zeta(s)\frac{x^s}{(s+a)^2}\,ds.
+\]
+The interchange is justified by
+$\sum_{n\ge2}\Lambda(n)n^{-b}
+ \int_{\mathbb R}((b+a)^2+t^2)^{-1}\,dt<\infty$.
+The inverse transform of $u^s/(s+a)^2$ is $u^{-a}\log u$ for $u>1$
+and zero for $u\le1$.  At $u=1$ the kernel residue vanishes, so an
+integer smoothing cutoff introduces no half-weight endpoint.
+
+Shift a rectangular contour to $\Re s=-R$, where $R$ ranges over positive
+odd integers.  The residues of the integrand are $x/(1+a)^2$ at the zeta
+pole, $-r_\rho x^\rho/(\rho+a)^2$ at a nontrivial zero of multiplicity
+$r_\rho$, and $-x^{-2j}/(2j-a)^2$ at $-2j$, $j\ge1$.
+At the double kernel pole, Taylor expansion gives
+$-E\{D_\zeta'(-a)+L_xD_\zeta(-a)\}$.
+The functional equation at $-a$ has finite nonzero sine and gamma
+factors and relates its zeta value to $1+a>1$; thus the kernel pole
+does not coincide with a zeta zero.
+
+Here is the limiting estimate for the contour.  The local zero count,
+including multiplicities, is
+\[
+ \#\{\rho:T-1\le\Im\rho\le T+2\}=O(\log(T+2)).
+\]
+For example, it follows by subtracting the Riemann--von Mangoldt
+formula with $O(\log T)$ error at $T+2$ and $T-2$.
+An explicit primary version is \cite[Corollary 1.2, (1.5)]{hsw2021}.
+This local estimate is stronger than the global
+$N(T)=O(T\log T)$ estimate alone.
+In each sufficiently high unit interval, choose a horizontal ordinate
+at distance at least $c/\log(T+2)$ from all nearby zero ordinates.
+For small enough fixed $c>0$, the deleted intervals have total length
+less than one, so such a choice exists.
+
+The Hadamard logarithmic-derivative difference at $s$ and $2+iT$
+then gives, uniformly on a fixed segment $-R\le\Re s\le b$,
+$D_\zeta(s)=O_{R,b}(\log^2(T+2))$.
+Indeed, the nearby zeros contribute $O_R(\log^2 T)$, while grouping
+the remaining zeros into unit-height bands gives
+\[
+ O_R\!\left(\sum_{j\ge1}\frac{\log(T+j+2)}{j^2}\right)
+   =O_R(\log(T+2)).
+\]
+The gamma and rational factors have the usual logarithmic bounds,
+and the Euler series bounds $D_\zeta(2+iT)$.
+The horizontal integrals therefore tend to zero as
+$O_{R,b,x}(\log^2T/T^2)$.
+
+On the left line the functional equation gives
+\[
+ D_\zeta(s)=\log(2\pi)+\frac{\pi}{2}\cot\frac{\pi s}{2}
+            -\psi(1-s)-D_\zeta(1-s).
+\]
+The cotangent is bounded when $R$ is odd, the right-half-plane Euler
+series is bounded, and the digamma term is
+$O(\log(R+|t|+2))$.
+The absolute left-line integral is consequently
+\[
+ O\!\left(x^{-R}\int_{\mathbb R}
+       \frac{\log(R+|t|+2)}{(R-a)^2+t^2}\,dt\right)
+ =O\!\left(\frac{x^{-R}\log(R+2)}R\right)\longrightarrow0.
+\]
+First take the horizontal limit at fixed $R$, then let $R$ increase.
+Hypothesis~\ref{hyp:grh} and the functional equation imply RH for zeta.
+Thus
+$|x^\rho/(\rho+a)^2|
+ =\sqrt{x}/((a+1/2)^2+(\Im\rho)^2)$,
+and the global zero count makes the residue sum absolutely convergent.
+The trivial-zero series converges geometrically.
+This proves the identity; conjugation of zeta zeros and absolute
+convergence show that its zero sum is real.
+\end{proof}
+
+The constants in these contour estimates only establish convergence
+for each fixed input.  No unspecified analytic error constant enters
+the numerical cell bounds.

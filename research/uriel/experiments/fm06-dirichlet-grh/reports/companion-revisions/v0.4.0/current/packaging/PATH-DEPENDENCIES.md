@@ -1,0 +1,21 @@
+# Portable entry points and retained environment-specific paths
+
+The top-level README gives commands for a normal external environment. No scientific source or frozen evidence was rewritten merely to change a historical path.
+
+| Area | Portable route | Retained limitation |
+|---|---|---|
+| New numerical generation/checking | `numerical/checks/`, with explicit new output directories | Arb requires the external pinned python-flint package; the installed vendor directory is omitted. |
+| Exact source/certificate binding | `analytic/check_certificate_binding.py`, `formal/audit_interfaces.py` | All required source extracts and provenance now live in `accepted-inputs/`; no older workspace is needed. |
+| Integer Lean gate | `formal/generate_integer_gate.py`, `formal/compile_integer_gate.py --lean /absolute/path/to/lean` | Compilation writes beside the source; use the disposable copy. The toolchain is external Lean 4.35.0. |
+| Five real aggregation roots | Normal pinned Mathlib checkout; compile into `.lake/build/lib/lean/`, then use `lake env leanexport` | Historical recovery helpers retain `/tmp/fm06-sharp-bound-runtime` assumptions. They are provenance, not the normal portable bootstrap. Keep `.olean` sidecars. |
+| Supplied small proof replay | Decompress the included `.zst` files and run the two pinned checkers on their verified uncompressed hashes | The bounded resource recorder uses POSIX process controls and `/proc`, so its wrapper is Linux-specific. Core checker commands are separately recorded. |
+| Companion status audits | `companions/*/checks/check_status.py` | Sources, baseline evidence and shared replay receipts remain at the relative paths expected by these scripts. |
+| Manuscript build | Portable `paper/build_manuscript.py --output <new-directory>` for W09; three ordinary `pdflatex -no-shell-escape` passes for each companion | Recorded companion build helpers contain task-specific `TEXFORMATS`/`TEXFONTMAPS` paths. A normal TeX installation should use the top-level README commands. |
+| Statistical study | Its unchanged `checks/replay_review.py`, `checks/review_statistics.py`, `checks/replay_legacy_transport.py` | POSIX resource controls, an external C++17 compiler, and adequate working memory are required. Historical scripts may write relative outputs; do not run them in the frozen baseline. |
+| Exporter correction | `correction_material/exporter-fidelity/reproduce.py` | The historical README's `manuscript/evidence/exporter-fidelity/` prefix maps to the bundled path. Historical `recheck.py` uses obsolete `replay/` and `submission/` layout assumptions. The portable `reproduce.py` uses its own adjacent inputs. |
+| Miller correction | `correction_material/miller-cutoffs/run_audits.py --output <new-directory>` | The packet retains its earlier publication metadata and its separate working-revision status. |
+| Accepted large finite/analytic/global inputs | Exact selected readbacks and source extracts in `accepted-inputs/`; source/workflow/artifact identities in the preserved provenance | The complete original dependency trees, large proof streams, runtime and caches remain external. This is explicit in the README; selected extracts are not represented as a complete large-proof rebuild. |
+| Optional million-domain byte recovery | `replay/recover_million.py --output <separate-directory>` and `replay/inventory_selected_root.py` | Python 3.11+, an external 226 MB download when absent, and roughly 1.7 GB free workspace for recovery. The already-present proof route was executed; no redundant fresh download was performed solely to test the helper. No checker verdict follows from recovery or inventory. |
+| Archive rebuild | `packaging/build_bundle.py` detects either the workspace or the extracted-archive layout | In the extracted layout, all statistical, correction and historical-review inputs come from the archive itself. No earlier sibling directory is required. |
+
+The current repository toolchain snapshot under `sources/` names Lean 4.36.0. The newly accepted small gates use Lean 4.35.0, and the exporter experiments use their own separately pinned environments. These records describe distinct computations; they must not be treated as one interchangeable toolchain.

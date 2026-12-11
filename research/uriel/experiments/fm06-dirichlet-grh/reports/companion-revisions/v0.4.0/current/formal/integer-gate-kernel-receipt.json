@@ -1,0 +1,383 @@
+{
+  "schema": "fm06-w09-core-kernel-receipt-v1",
+  "scope": "Compilation of new Nat-only aggregation and positivity propositions; no analytic MiddlePremises construction",
+  "lean_path": "/tmp/fm06-sharp-bound-runtime/runtime/lean-4.35.0-linux/bin/lean",
+  "lean_sha256": "bf8d54e4714cc4b03d3f6bb34c83b7202b87e49c8bfcbff6895c085bb90ceb38",
+  "lean_version": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/ce1251a73ad2/sharp_bound_resolution_2026-12-10/formal/build"
+  },
+  "root": "FM06.W09.IntegerCertificate.allCellsValid",
+  "ordinary_decide": true,
+  "native_decide": false,
+  "modules": [
+    {
+      "module": "W09IntegerCertificate.Common",
+      "command": [
+        "/tmp/fm06-sharp-bound-runtime/runtime/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-M",
+        "1024",
+        "-o",
+        "/workspace/scratch/ce1251a73ad2/sharp_bound_resolution_2026-12-10/formal/build/W09IntegerCertificate/Common.olean",
+        "W09IntegerCertificate/Common.lean"
+      ],
+      "cwd": "/workspace/scratch/ce1251a73ad2/sharp_bound_resolution_2026-12-10/formal/lean",
+      "source_sha256": "5fecb1077b85f91686fe53d8c7cc8ee2f83c8a8c4d07f8e90144c0f02b8dbe0e",
+      "exit_code": 0,
+      "wall_seconds": 0.2512166550004622,
+      "metrics": {
+        "user_cpu_seconds": 0.130233,
+        "system_cpu_seconds": 0.11416699999999999,
+        "peak_rss_kib": 489788
+      },
+      "stdout": "",
+      "stderr": "",
+      "olean_sha256": "42620f1e5ec198559893cb081e4e9545db08951477352e0c7f4dc6bdb3eaf258",
+      "olean_bytes": 88728
+    },
+    {
+      "module": "W09IntegerCertificate.Cell01",
+      "command": [
+        "/tmp/fm06-sharp-bound-runtime/runtime/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-M",
+        "1024",
+        "-o",
+        "/workspace/scratch/ce1251a73ad2/sharp_bound_resolution_2026-12-10/formal/build/W09IntegerCertificate/Cell01.olean",
+        "W09IntegerCertificate/Cell01.lean"
+      ],
+      "cwd": "/workspace/scratch/ce1251a73ad2/sharp_bound_resolution_2026-12-10/formal/lean",
+      "source_sha256": "d40786e49d84fef9c38e8d1f8439cc983aa02a963d47cf111e98a2820ac40b57",
+      "exit_code": 0,
+      "wall_seconds": 0.30177528700005496,
+      "metrics": {
+        "user_cpu_seconds": 0.194209,
+        "system_cpu_seconds": 0.082173,
+        "peak_rss_kib": 495204
+      },
+      "stdout": "'FM06.W09.IntegerCertificate.cell01Valid' does not depend on any axioms\n",
+      "stderr": "",
+      "olean_sha256": "700ff4aded0f9e85676b36d7fe629cd1cb6f95d853d50bbf628cd75a548298aa",
+      "olean_bytes": 307568
+    },
+    {
+      "module": "W09IntegerCertificate.Cell02",
+      "command": [
+        "/tmp/fm06-sharp-bound-runtime/runtime/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-M",
+        "1024",
+        "-o",
+        "/workspace/scratch/ce1251a73ad2/sharp_bound_resolution_2026-12-10/formal/build/W09IntegerCertificate/Cell02.olean",
+        "W09IntegerCertificate/Cell02.lean"
+      ],
+      "cwd": "/workspace/scratch/ce1251a73ad2/sharp_bound_resolution_2026-12-10/formal/lean",
+      "source_sha256": "939c697ad40fcc03e680d3db15bbd9edbd3480b175ed504f4869bc357faa8122",
+      "exit_code": 0,
+      "wall_seconds": 0.30135435500051244,
+      "metrics": {
+        "user_cpu_seconds": 0.19738999999999998,
+        "system_cpu_seconds": 0.079314,
+        "peak_rss_kib": 496024
+      },
+      "stdout": "'FM06.W09.IntegerCertificate.cell02Valid' does not depend on any axioms\n",
+      "stderr": "",
+      "olean_sha256": "06b40653c9d9e4cf71401ef60eb18723c38e5f74960824fc34bd388df5d28459",
+      "olean_bytes": 342368
+    },
+    {
+      "module": "W09IntegerCertificate.Cell03",
+      "command": [
+        "/tmp/fm06-sharp-bound-runtime/runtime/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-M",
+        "1024",
+        "-o",
+        "/workspace/scratch/ce1251a73ad2/sharp_bound_resolution_2026-12-10/formal/build/W09IntegerCertificate/Cell03.olean",
+        "W09IntegerCertificate/Cell03.lean"
+      ],
+      "cwd": "/workspace/scratch/ce1251a73ad2/sharp_bound_resolution_2026-12-10/formal/lean",
+      "source_sha256": "b945153838e7651a6a1ebc46bd0a43fa3959e4ff849916ca4a44d10c85876011",
+      "exit_code": 0,
+      "wall_seconds": 0.3014346410000144,
+      "metrics": {
+        "user_cpu_seconds": 0.22017799999999998,
+        "system_cpu_seconds": 0.062875,
+        "peak_rss_kib": 495604
+      },
+      "stdout": "'FM06.W09.IntegerCertificate.cell03Valid' does not depend on any axioms\n",
+      "stderr": "",
+      "olean_sha256": "a407be80e9d1f9a87b07f5b0128a96da5a9224ccba84dea95b2ebf039ad25efd",
+      "olean_bytes": 377168
+    },
+    {
+      "module": "W09IntegerCertificate.Cell04",
+      "command": [
+        "/tmp/fm06-sharp-bound-runtime/runtime/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-M",
+        "1024",
+        "-o",
+        "/workspace/scratch/ce1251a73ad2/sharp_bound_resolution_2026-12-10/formal/build/W09IntegerCertificate/Cell04.olean",
+        "W09IntegerCertificate/Cell04.lean"
+      ],
+      "cwd": "/workspace/scratch/ce1251a73ad2/sharp_bound_resolution_2026-12-10/formal/lean",
+      "source_sha256": "3338cb9f3bb8c16229fa69896e388bf0f8c6d253ad078c3af7ba4bd2d797b818",
+      "exit_code": 0,
+      "wall_seconds": 0.35170664799989027,
+      "metrics": {
+        "user_cpu_seconds": 0.238568,
+        "system_cpu_seconds": 0.063387,
+        "peak_rss_kib": 496200
+      },
+      "stdout": "'FM06.W09.IntegerCertificate.cell04Valid' does not depend on any axioms\n",
+      "stderr": "",
+      "olean_sha256": "7ca482f0725149d2aa01929a7fb67dbacbe1224e34eddb73bf170fc56bd3c5eb",
+      "olean_bytes": 429808
+    },
+    {
+      "module": "W09IntegerCertificate.Cell05",
+      "command": [
+        "/tmp/fm06-sharp-bound-runtime/runtime/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-M",
+        "1024",
+        "-o",
+        "/workspace/scratch/ce1251a73ad2/sharp_bound_resolution_2026-12-10/formal/build/W09IntegerCertificate/Cell05.olean",
+        "W09IntegerCertificate/Cell05.lean"
+      ],
+      "cwd": "/workspace/scratch/ce1251a73ad2/sharp_bound_resolution_2026-12-10/formal/lean",
+      "source_sha256": "70c9463557973d0df0082627c47879e175c882efadb7fbb39ac73d0ca48c2911",
+      "exit_code": 0,
+      "wall_seconds": 0.45737062000080186,
+      "metrics": {
+        "user_cpu_seconds": 0.300189,
+        "system_cpu_seconds": 0.10361999999999999,
+        "peak_rss_kib": 500224
+      },
+      "stdout": "'FM06.W09.IntegerCertificate.cell05Valid' does not depend on any axioms\n",
+      "stderr": "",
+      "olean_sha256": "a7f4c00e15a147743e4179a4f086891d1f6c2093fa75c7eb797fea1f321cd462",
+      "olean_bytes": 493416
+    },
+    {
+      "module": "W09IntegerCertificate.Cell06",
+      "command": [
+        "/tmp/fm06-sharp-bound-runtime/runtime/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-M",
+        "1024",
+        "-o",
+        "/workspace/scratch/ce1251a73ad2/sharp_bound_resolution_2026-12-10/formal/build/W09IntegerCertificate/Cell06.olean",
+        "W09IntegerCertificate/Cell06.lean"
+      ],
+      "cwd": "/workspace/scratch/ce1251a73ad2/sharp_bound_resolution_2026-12-10/formal/lean",
+      "source_sha256": "a883a2d96580ff2d03e8558b4f5dcae74cc6530d9fc8746e5945e2569520b2ce",
+      "exit_code": 0,
+      "wall_seconds": 0.45270033399901877,
+      "metrics": {
+        "user_cpu_seconds": 0.313945,
+        "system_cpu_seconds": 0.093343,
+        "peak_rss_kib": 498264
+      },
+      "stdout": "'FM06.W09.IntegerCertificate.cell06Valid' does not depend on any axioms\n",
+      "stderr": "",
+      "olean_sha256": "c57e7a57c149457e2ea2ad1d6751998ff9c28a1ce051ae458cda791e78acd251",
+      "olean_bytes": 566496
+    },
+    {
+      "module": "W09IntegerCertificate.Cell07",
+      "command": [
+        "/tmp/fm06-sharp-bound-runtime/runtime/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-M",
+        "1024",
+        "-o",
+        "/workspace/scratch/ce1251a73ad2/sharp_bound_resolution_2026-12-10/formal/build/W09IntegerCertificate/Cell07.olean",
+        "W09IntegerCertificate/Cell07.lean"
+      ],
+      "cwd": "/workspace/scratch/ce1251a73ad2/sharp_bound_resolution_2026-12-10/formal/lean",
+      "source_sha256": "1c04e45e6d00521a72898df811e8a8ee0d70d7e35a93fe96720310de76712baf",
+      "exit_code": 0,
+      "wall_seconds": 0.4015859219998674,
+      "metrics": {
+        "user_cpu_seconds": 0.321142,
+        "system_cpu_seconds": 0.06691699999999999,
+        "peak_rss_kib": 502608
+      },
+      "stdout": "'FM06.W09.IntegerCertificate.cell07Valid' does not depend on any axioms\n",
+      "stderr": "",
+      "olean_sha256": "32685868b0a759cb3c5e6ad92d378af17340acb17134fc0530e93e209aa05c4b",
+      "olean_bytes": 674056
+    },
+    {
+      "module": "W09IntegerCertificate.Cell08",
+      "command": [
+        "/tmp/fm06-sharp-bound-runtime/runtime/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-M",
+        "1024",
+        "-o",
+        "/workspace/scratch/ce1251a73ad2/sharp_bound_resolution_2026-12-10/formal/build/W09IntegerCertificate/Cell08.olean",
+        "W09IntegerCertificate/Cell08.lean"
+      ],
+      "cwd": "/workspace/scratch/ce1251a73ad2/sharp_bound_resolution_2026-12-10/formal/lean",
+      "source_sha256": "dbf827f583e4b871532124651822b0d1c8969077c1e351cef2f473ecf058a29d",
+      "exit_code": 0,
+      "wall_seconds": 0.4015789909990417,
+      "metrics": {
+        "user_cpu_seconds": 0.327159,
+        "system_cpu_seconds": 0.07106699999999999,
+        "peak_rss_kib": 505240
+      },
+      "stdout": "'FM06.W09.IntegerCertificate.cell08Valid' does not depend on any axioms\n",
+      "stderr": "",
+      "olean_sha256": "a2287cffc10d2aa0839d0816ac41b4c8c18fccedd63c8094d6e6cc343c377576",
+      "olean_bytes": 799360
+    },
+    {
+      "module": "W09IntegerCertificate.Cell09",
+      "command": [
+        "/tmp/fm06-sharp-bound-runtime/runtime/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-M",
+        "1024",
+        "-o",
+        "/workspace/scratch/ce1251a73ad2/sharp_bound_resolution_2026-12-10/formal/build/W09IntegerCertificate/Cell09.olean",
+        "W09IntegerCertificate/Cell09.lean"
+      ],
+      "cwd": "/workspace/scratch/ce1251a73ad2/sharp_bound_resolution_2026-12-10/formal/lean",
+      "source_sha256": "185d41a2682d1e39fab8e3bee4dc05a57a85ef00bd6e14b56e4de18d55ac0609",
+      "exit_code": 0,
+      "wall_seconds": 0.5018237139993289,
+      "metrics": {
+        "user_cpu_seconds": 0.4294,
+        "system_cpu_seconds": 0.055451999999999994,
+        "peak_rss_kib": 513472
+      },
+      "stdout": "'FM06.W09.IntegerCertificate.cell09Valid' does not depend on any axioms\n",
+      "stderr": "",
+      "olean_sha256": "b3c0d614fb4e24635a67973e502da4694a010991ce9335ee7441e81819e7baad",
+      "olean_bytes": 997368
+    },
+    {
+      "module": "W09IntegerCertificate.Cell10",
+      "command": [
+        "/tmp/fm06-sharp-bound-runtime/runtime/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-M",
+        "1024",
+        "-o",
+        "/workspace/scratch/ce1251a73ad2/sharp_bound_resolution_2026-12-10/formal/build/W09IntegerCertificate/Cell10.olean",
+        "W09IntegerCertificate/Cell10.lean"
+      ],
+      "cwd": "/workspace/scratch/ce1251a73ad2/sharp_bound_resolution_2026-12-10/formal/lean",
+      "source_sha256": "ea8a2a11cbcd6dece04ec6867d4bd6913a6a3822de58bd174d5b5fca135ef049",
+      "exit_code": 0,
+      "wall_seconds": 0.755255729000055,
+      "metrics": {
+        "user_cpu_seconds": 0.594321,
+        "system_cpu_seconds": 0.114048,
+        "peak_rss_kib": 515540
+      },
+      "stdout": "'FM06.W09.IntegerCertificate.cell10Valid' does not depend on any axioms\n",
+      "stderr": "",
+      "olean_sha256": "28da40f9b96ba8f5762b88caf23d493c1974b4567bde120447ca69bddc299083",
+      "olean_bytes": 1223568
+    },
+    {
+      "module": "W09IntegerCertificate.Cell11",
+      "command": [
+        "/tmp/fm06-sharp-bound-runtime/runtime/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-M",
+        "1024",
+        "-o",
+        "/workspace/scratch/ce1251a73ad2/sharp_bound_resolution_2026-12-10/formal/build/W09IntegerCertificate/Cell11.olean",
+        "W09IntegerCertificate/Cell11.lean"
+      ],
+      "cwd": "/workspace/scratch/ce1251a73ad2/sharp_bound_resolution_2026-12-10/formal/lean",
+      "source_sha256": "ea32f8222404eac9cd1840a430b98e0fedf9bfc373f1686098f9c7818444c91c",
+      "exit_code": 0,
+      "wall_seconds": 0.7025345609999931,
+      "metrics": {
+        "user_cpu_seconds": 0.5956,
+        "system_cpu_seconds": 0.097661,
+        "peak_rss_kib": 530380
+      },
+      "stdout": "'FM06.W09.IntegerCertificate.cell11Valid' does not depend on any axioms\n",
+      "stderr": "",
+      "olean_sha256": "a2922806b6dc863fb9121929d2754e3a5eafe08fbb0b317252718e9be3d7815b",
+      "olean_bytes": 1560792
+    },
+    {
+      "module": "W09IntegerCertificate.Cell12",
+      "command": [
+        "/tmp/fm06-sharp-bound-runtime/runtime/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-M",
+        "1024",
+        "-o",
+        "/workspace/scratch/ce1251a73ad2/sharp_bound_resolution_2026-12-10/formal/build/W09IntegerCertificate/Cell12.olean",
+        "W09IntegerCertificate/Cell12.lean"
+      ],
+      "cwd": "/workspace/scratch/ce1251a73ad2/sharp_bound_resolution_2026-12-10/formal/lean",
+      "source_sha256": "696e53b3466044e47a9544fc282df70627e6d7d944ac47fe412f5f7a02434e07",
+      "exit_code": 0,
+      "wall_seconds": 1.0089587940001365,
+      "metrics": {
+        "user_cpu_seconds": 0.833758,
+        "system_cpu_seconds": 0.11509899999999999,
+        "peak_rss_kib": 541432
+      },
+      "stdout": "'FM06.W09.IntegerCertificate.cell12Valid' does not depend on any axioms\n",
+      "stderr": "",
+      "olean_sha256": "a79f7601d635ff80ea2dead0fd23268caacaa8979b7c115dfd18903e4c6b1169",
+      "olean_bytes": 2015344
+    },
+    {
+      "module": "W09IntegerCertificate",
+      "command": [
+        "/tmp/fm06-sharp-bound-runtime/runtime/lean-4.35.0-linux/bin/lean",
+        "-j",
+        "1",
+        "-M",
+        "1024",
+        "-o",
+        "/workspace/scratch/ce1251a73ad2/sharp_bound_resolution_2026-12-10/formal/build/W09IntegerCertificate.olean",
+        "W09IntegerCertificate.lean"
+      ],
+      "cwd": "/workspace/scratch/ce1251a73ad2/sharp_bound_resolution_2026-12-10/formal/lean",
+      "source_sha256": "62d97839643edc14dd51e0bca69dae93286e6ddcfe86e25f26cd546cb56cbce4",
+      "exit_code": 0,
+      "wall_seconds": 0.2516417509996245,
+      "metrics": {
+        "user_cpu_seconds": 0.13905,
+        "system_cpu_seconds": 0.063867,
+        "peak_rss_kib": 489712
+      },
+      "stdout": "'FM06.W09.IntegerCertificate.allCellsValid' does not depend on any axioms\n",
+      "stderr": "",
+      "olean_sha256": "79dcc55a431e49df383565b242aad2329c0b0d14fba29fa40058aa293eb8302a",
+      "olean_bytes": 9984
+    }
+  ],
+  "success": true,
+  "total_wall_seconds": 6.440938001998802,
+  "peak_rss_kib": 541432
+}

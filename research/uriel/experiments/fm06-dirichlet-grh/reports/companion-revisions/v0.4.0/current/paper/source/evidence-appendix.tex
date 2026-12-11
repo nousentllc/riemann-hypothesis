@@ -1,0 +1,113 @@
+\section{Statement provenance and verification scope}
+\label{app:evidence}
+\evidencekey\par\smallskip
+The accepted-input evidence pin is commit \nolinkurl{c5ae4447953ae134066a84fc8ae36ff696061cf8} on the FM-06 research branch. The earlier versioned package retains the selected source files, exact elaborated readbacks and terminal receipts. The v0.4.0 supplement adds the classical proof, numerical certificates and new finite kernel/replay evidence described below; these are separate from the accepted input pin. Historical sources cited at an earlier pin retain their earlier scopes. Comments in retained candidate source files that predate terminal acceptance are historical; the final verdict and accepted source identity determine the reported status.
+
+\subsection{Claim-to-source map}
+\begin{longtable}{@{}p{0.25\textwidth}p{0.39\textwidth}p{0.29\textwidth}@{}}
+\toprule
+Statement in this paper & Accepted source or evidence & Exact boundary\\
+\midrule\endhead
+Finite witness through $10^7$ &
+\texttt{W14WaveBFinite.lean}; full100 terminal receipt; actual-input readback in the global log \cite{full100,global2026}. &
+No mathematical hypothesis; $3\le m\le10^7$. Independent aggregate replay remains open.\\[4pt]
+Proposition~\ref{prop:uniformtail} &
+\texttt{W09UniformTail.lean}, the rational verdict and the 37-root kernel receipt \cite{uniform2026}. &
+Arithmetic for $\log m\ge58$; use of the prime-witness theorem additionally requires Hypothesis~\ref{hyp:grh}.\\[4pt]
+Theorem~\ref{thm:identity} &
+\nolinkurl{W09NormalizedUnpairedIdentity.lean}, the expanded statement review and terminal results \cite{explicit2026}. &
+Positive modulus, primitive nonprincipal $\chi$, real $x\ge1$, $0<a<1/2$, precise GRH. Both powered families are summable.\\[4pt]
+Theorem~\ref{thm:global} &
+\texttt{W14WaveBGRHGlobal.lean} and its seven readbacks \cite{global2026}. &
+Exactly $\mathcal M$ and precise GRH remain. Conclusions concern supplied natural cutoffs.\\[4pt]
+Corollary~\ref{cor:least} &
+Minimality of the paper-defined $G(m)$, Theorem~\ref{thm:global} and $G(3)=2$. &
+Classical interpretation; no formal least-cutoff declaration is claimed.\\[4pt]
+Definition~\ref{def:middle} &
+\texttt{W09GlobalEnvelope.lean}: twelve exact fields, endpoint comparisons and coverage. &
+All twelve are proved classically here under the precise hypothesis. Their Lean field values remain open; accepted assembly does not prove its arguments.\\[4pt]
+Theorem~\ref{thm:classical-sharp} &
+Classical principal, Hadamard, baseline and cell proofs; complete directed certificates; accepted finite and tail inputs \cite{closure2026}. &
+Computer-assisted under precise GRH. No complete new global Lean theorem or independent human peer review is claimed.\\[4pt]
+Finite integer certificate &
+\nolinkurl{W09IntegerCertificate.lean}, fourteen compiled modules, and actual exported proof bytes \cite{closure2026}. &
+Twelve row counts and threshold sums, 24 strict comparisons and 24 gap equalities. No axioms in the selected root.\\[4pt]
+Real threshold and conductor aggregation &
+\nolinkurl{W09ThresholdEnvelope.lean}; five compiled and independently replayed theorem roots \cite{closure2026}. &
+Generic subset, cardinality, threshold, enclosure and saving hypotheses remain explicit. No character or real-function bound is supplied by this packet.\\[4pt]
+Phase-domain correction &
+Section~\ref{sec:phase}, the retained phase checker and exact cell inputs. &
+The quadratic maximum bounds only the quadratic branch. Paired estimates remain valid for both parities.\\[4pt]
+Numerical cell positivity &
+New directed-integer certificates, explicit remainder proofs, exact interface binding, and direct Arb cross-check \cite{closure2026}. &
+All twelve cells in both parities. Analytic applicability follows from the separate classical proof; real-function enclosures are not yet formalized.\\
+\bottomrule
+\end{longtable}
+
+\subsection{Exact formal interfaces}
+The formal nonvanishing proposition is named
+\texttt{Erdos985.DirichletLNonvanishingRightOfHalf}.
+The final identity is
+\texttt{FM06.W09.NegativeShift.}\allowbreak
+\texttt{normalizedUnpairedNegativeShiftIdentity}.
+The two powered families use the original completed-$L$ zero subtype with analytic multiplicities, and the full natural-index gamma family. Their definitions and the exact finite sum appear in the retained source, while Theorem~\ref{thm:identity} is their mathematical translation.
+
+The global namespace \texttt{FM06.WaveB.GRHComposition} contains the four accepted conclusions \texttt{globalSharp}, \texttt{globalSharpEquality}, \texttt{globalStrict} and \texttt{weakUniversalIffCoefficient}. Its actual inputs are
+\[
+\begin{aligned}
+ &\texttt{FM06.WaveB.finitePremise},\\
+ &\texttt{FM06.W09.TailAdapter.tailArithmetic},\\
+ &\texttt{FM06.W09.LLSAdapter.llsOutsideOfGRH}.
+\end{aligned}
+\]
+The third input has type precise GRH implies \texttt{LLSOutside}. It imports no proof of GRH. The global source no longer asks callers for separate finite, tail-arithmetic or LLS proposition arguments; the displayed $\mathcal M$ and GRH arguments remain.
+
+The expanded analytic gate accepted twelve modules and 32 named roots, including the earlier five-module, eleven-root core. These counts include definitions and support declarations, and must not be added as if they were disjoint collections of new theorems. The global seven-root audit consists of the three actual inputs and four conclusions. Its readbacks and the analytic readbacks list only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} as transitive axioms. That fact describes the kernel dependency boundary, not a proof of explicit hypotheses.
+
+\subsection{Terminal receipts, replay and review}
+The full100 finite gate is run \run{48514539474}. The uniform arithmetic gate is run \run{48503302721}. The precise GRH bridge and conductor-budget gate is run \run{48534115645}. The expanded analytic gate is run \run{48651132405}, at source \nolinkurl{a3ace2f50ba430066ed5b2bd4b496c9091eb10ea}. The literal finite--tail--GRH composition is run \run{48646161154}, at source \nolinkurl{56fb030e970f21fd4ba0858411f5734726104d45}. The full100 workflow failed during cleanup after its scientific gate accepted; its actual finite theorem is read back again in the later successful global composition. The accompanying receipts identify the accepted source/object hashes and exact statement readbacks. Full proof exports and the portable runtime are separate archived dependencies.
+
+Two earlier roots retain their prior independent proof-byte replay: \texttt{tailArithmetic} and \texttt{noStrictAtThree}, in run \run{48528340023}. The new selected root
+\nolinkurl{FM06.W09.IntegerCertificate.allCellsValid}
+was compiled with the identical Lean 4.35.0 toolchain and exported as
+1,368,017 bytes. Its 192 declaration records were accepted both by the stock
+Lean kernel and by con-ron in verified mode, on unchanged bytes. The export
+contains no axiom declaration, and its compressed form is included in the
+supplement. Its SHA-256 is
+\nolinkurl{ff1c37ef03e887ade181d0b606bcb43f89f9158352399397dfd80fc022a41173}.
+This establishes the twelve finite \texttt{Valid} conjunctions only; primality,
+prime-list completeness, real enclosures and analytic applicability are outside
+that root's type.
+
+The five real aggregation roots in
+\nolinkurl{FM06.W09.ThresholdEnvelope}
+have a separate 32,240,156-byte export with SHA-256
+\nolinkurl{99bafd9e687523b3cfb96b3185eee0b46fc3a7a94c34b13f767d4f87f9f002a9}.
+Both checkers accepted its unchanged bytes; con-ron verified 7,484 declaration
+records. The export contains exactly the three standard axiom declarations
+listed above. Its algebraic hypotheses are retained in the theorem types.
+
+No complete newer analytic or global replay verdict is asserted. The actual
+ten-million finite aggregate remains a distinct replay task. Prior and current
+million-domain attempts are recorded separately in the supplement, with terminal
+outcomes required before acceptance. The analytic and numerical reviews are
+internal work by collaborating agents. They are not independent human peer review.
+
+\subsection{Reproducing the new checks}
+The supplement's numerical generator uses standard-library integer and rational
+arithmetic. Its mathematical bounds are proved in
+Section~\ref{sec:directed-certificate}. A separate checker validates the complete
+prime rows, cutoff membership, threshold sums and strict integer margins; it
+rejects omitted-prime and understated-sum mutations. The Arb program uses a
+different special-function route. The independent binding script uses its own
+rational logarithm series to check the original field endpoints and primorial
+comparisons, and checks all retained table numbers.
+
+The Lean source generator reads the exact integer certificates and emits twelve
+core-only cell modules plus common definitions and their aggregate. It uses
+ordinary \texttt{decide}, with no \texttt{native\_decide}, added axiom or admitted
+proof. The build and replay instructions specify the exact compiler, selected
+root, proof hash and two checker invocations. Verification of a terminal integer
+comparison remains distinct from verification that an integer encloses a real
+analytic expression. The prior finite campaign and accepted analytic inputs
+retain their own original reproduction instructions and archived dependencies.

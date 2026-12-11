@@ -1,0 +1,93 @@
+% Replace the old Hadamard normalization and reflected derivative subsection.
+\subsection{Own-character normalization and reflection}
+\label{sec:closed-hadamard}
+Write
+\[
+ F_\chi(s)=(f/\pi)^{(s+\kappa)/2}
+           \Gamma((s+\kappa)/2)L(s,\chi).
+\]
+For a primitive nonprincipal character this is entire of order one.
+Under Hypothesis~\ref{hyp:grh}, its zeros lie on the critical line:
+a zero to the left would reflect to a zero to the right for the
+conjugate character.  In particular $F_\chi(0)\ne0$.
+The products and functional equations used below are standard;
+see \cite[\S2, (2.1)--(2.4)]{lls}.
+
+\begin{lemma}[Own-character Hadamard normalization]
+\label{lem:closed-hadamard}\label{lem:own-normalization}
+For real $\sigma>1$ under Hypothesis~\ref{hyp:grh},
+\begin{equation}\label{eq:closed-hadamard}
+ R_\chi(\sigma):=\sum_\rho\Re\frac1{\sigma-\rho}
+ =\Re D_\chi(\sigma)+\tfrac12\log(f/\pi)
+                      +\tfrac12\psi((\sigma+\kappa)/2).
+\end{equation}
+All zeros have their original multiplicities.
+This formula requires no conjugation pairing inside the zero set
+of a complex character.
+\end{lemma}
+\begin{proof}
+The order-one product gives
+\[
+ \frac{F_\chi'}{F_\chi}(s)
+  =B_\chi+\sum_\rho\left(\frac1{s-\rho}+\frac1\rho\right).
+\]
+The combined sum is absolutely locally convergent, since its
+large-zero summands are $O_s(|\rho|^{-2})$.
+Under the hypothesis,
+$\sum_\rho\Re(1/\rho)=\sum_\rho(1/2)/|\rho|^2$
+also converges absolutely.
+Choose a nonzero point $s_0=1/2+it_0$ of $F_\chi$ on the critical
+line; the zeros are discrete.
+The functional equation and conjugation identity imply
+\[
+ F_\chi(s)=\epsilon_\chi\overline{F_\chi(1-\bar s)}.
+\]
+Differentiating and dividing at $s_0$ gives
+$F_\chi'(s_0)/F_\chi(s_0)
+ =-\overline{F_\chi'(s_0)/F_\chi(s_0)}$.
+Its real part vanishes, as does the real part of
+each $1/(s_0-\rho)$.
+Hence $\Re B_\chi+\sum_\rho\Re(1/\rho)=0$.
+At real $\sigma>1$ this cancels the constant in the logarithmic
+derivative; differentiating the defining completion gives
+\eqref{eq:closed-hadamard}.
+\end{proof}
+
+For $\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$,
+the same argument includes the two polynomial factors and yields
+\[
+ R_\zeta(\sigma)
+ =D_\zeta(\sigma)+\frac1\sigma+\frac1{\sigma-1}
+                    -\tfrac12\log\pi+\tfrac12\psi(\sigma/2).
+\]
+Set $\sigma=1+a$ and $K=\sqrt{x}/(a+1/2)$.
+For every $\rho=1/2+i\gamma$,
+\[
+ |\rho+a|^2=|\sigma-\rho|^2,\qquad
+ \Re\frac1{\sigma-\rho}
+       =\frac{a+1/2}{(a+1/2)^2+\gamma^2}.
+\]
+Taking absolute values termwise proves
+\begin{equation}\label{eq:closed-zero-bound}
+ |Z_\chi|\le K R_\chi(\sigma),\qquad
+ |Z_\zeta|\le K R_\zeta(\sigma).
+\end{equation}
+There is no extra factor of two from conjugate pairing.
+
+For $u_\kappa=(\kappa-a)/2$ and
+$v_\kappa=(1+a+\kappa)/2$, logarithmic differentiation of the
+functional equation near $-a$ gives
+\begin{align}
+ D_\chi(-a)&=-\log(f/\pi)-\tfrac12\psi(u_\kappa)
+                  -\tfrac12\psi(v_\kappa)-D_{\bar\chi}(\sigma),
+                  \label{eq:closed-reflection}\\
+ D_\chi'(-a)&=-\tfrac14\psi'(u_\kappa)
+                  +\tfrac14\psi'(v_\kappa)+D_{\bar\chi}'(\sigma).
+                  \nonumber
+\end{align}
+These are complex derivatives in the argument, not derivatives in $a$.
+The last sign is positive because differentiating
+$-D_{\bar\chi}(1-s)$ changes the sign again.
+At real $\sigma>1$ the absolutely convergent Euler series gives
+$D_{\bar\chi}(\sigma)=\overline{D_\chi(\sigma)}$
+and the analogous derivative identity.

@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\title{\textbf{A Sharp Conditional Bound for Prime Generation of Multiplicative Groups}\\[6pt]\large A conductor-sensitive explicit formula and certified interval bounds\\[8pt]\normalsize FM-06 | Analytic number theory companion (W09)}
+\author{\authors}\date{10 December 2026}
+\begin{document}\maketitle\status
+\begin{abstract}
+Let $G(m)$ be the least integer cutoff at which the primes coprime to $m$ generate $(\Z/m\Z)^\times$. Under the stated Dirichlet nonvanishing hypothesis, we give a computer-assisted classical proof of
+$G(m)\le 2(\log m)^2/(\log3)^2$ for every integer $m\ge3$, with equality exactly at $m=3$. Thus $2/(\log3)^2$ is the least universal weak coefficient. The proof combines accepted finite generation through $10^7$, twelve fixed middle intervals, and a uniform Lamzouri--Li--Soundararajan tail. We supply the principal zeta comparison, the Hadamard normalization for complex characters, the reflected derivative bounds and the full prime-power decomposition. A conductor saving and an unrestricted phase majorant reduce every admissible obstruction to a finite threshold sum. Directed integer intervals with explicit elementary remainder bounds certify all twelve cells in both parities; a separate Arb calculation corroborates every prime cost. The integer threshold sums and strict comparisons also have Lean proofs and independent replay of their actual proof bytes. These checks have a narrower scope than the complete theorem: the new classical analytic implication and transcendental enclosures have not yet been integrated into the accepted global Lean composition. The corrected quadratic phase refinement is retained as an optional improvement and is unnecessary for the proof.
+\end{abstract}
+\noindent\textbf{Keywords:} least prime outside a subgroup; Dirichlet $L$-functions; explicit formula; GRH; directed arithmetic.\\
+\textbf{MSC 2020 (provisional):} 11N60, 11M26, 11Y11.
+\section{Introduction and the sharp constant}
+Let $\U_m=(\Z/m\Z)^\times$, $H_y(m)=\langle p\bmod m:p\le y,\ p\text{ prime},\ p\nmid m\rangle$, and $G(m)=\min\{y\in\N:y\ge2,\ H_y(m)=\U_m\}$. Every unit has a representative less than $m$, so factoring representatives proves existence. We have $H_y(m)=\U_m$ if and only if \emph{every} proper subgroup of $\U_m$ omits some eligible prime at most $y$. In fact, if generation fails, $H_y(m)$ itself is a proper subgroup containing every such prime. Conversely, a proper subgroup containing all the generators also contains their closure under the group operations. In particular, it matters that the omitted prime is coprime to $m$. The nonunit-allowed witness problem has threshold $\min(G(m),p_{\min}(m))$, where $p_{\min}(m)$ is the least prime divisor of $m$.
+
+Ankeny established the conditional quadratic-logarithmic scale; Bach supplied explicit bounds with different constants for different witness domains \cite{ankeny,bach}. Theorem 2 of Bach allows nonunits and gives coefficient 2; Theorem 3 requires a coprime prime and gives coefficient 3. Lamzouri, Li and Soundararajan (LLS) refine the bound for a prime outside a proper subgroup \cite{lls,llsc}. Bach and Huelsbergen's finite record study provides empirical context \cite{bh}. FM-06's earlier checked coefficient-two applications belong to a different statement and proof artifact \cite{monograph,joint}. The sharp coefficient is not inferred from that coefficient-two theorem. Standard finite character duality and the classical explicit formula are established ingredients; the contribution here is their conductor-sensitive combination with the finite and interval certificates.
+
+\begin{proposition}[Extremal necessity]
+Any constant $c$ satisfying $G(m)\le c(\log m)^2$ for every integer $m\ge3$ satisfies $c\ge c_\star=2/(\log3)^2$.
+\end{proposition}
+\begin{proof}
+The class of 2 generates $\U_3=\{1,2\}$, and there is no smaller prime. Substitute $m=3$ in the universal inequality.
+\end{proof}
+The matching upper bound is $G(m)\le c_\star(\log m)^2$, with equality at 3 and strict inequality elsewhere. Theorem~\ref{thm:classical-sharp} establishes it under the precise nonvanishing hypothesis below by a conventional computer-assisted argument. The proof has three ranges: exact finite generation, a middle explicit-formula comparison, and an analytic tail. The finite and tail proof objects are accepted in Lean. The middle implication is proved here in ordinary mathematics and evaluated with explicit directed intervals; its complete Lean translation remains separate. The universally strict coefficients have infimum $c_\star$ and no minimum.
+
+\begin{hypothesis}[Precise Dirichlet nonvanishing]\label{hyp:grh}
+For every integer $N\ge1$, every complex Dirichlet character $\chi$ modulo $N$, and every $s\in\mathbb C$,
+\[
+ \Re s>\tfrac12,\quad(\chi\ne1\ \text{or}\ s\ne1)
+ \quad\Longrightarrow\quad L(s,\chi)\ne0.
+\]
+\end{hypothesis}
+\input{hypothesis-clarification}
+
+The main contribution is a complete classical connection from a primitive annihilating character to a contradiction in every original middle cell. The principal pole, the complex-character zero normalization, and the large-prime residual are treated explicitly. The paired all-angle estimate suffices for both parities. Section~\ref{sec:assembly} distinguishes the resulting classical sharp theorem from the earlier accepted Lean composition, whose argument list still contains the twelve middle exclusions. The directed numerical proof is developed in Section~\ref{sec:directed-certificate}. Source identities and the precise scope of kernel and replay checks are collected in Appendix~\ref{app:evidence}.
+
+\section{Character reduction and finite coverage}
+\begin{lemma}[Prime-order annihilator]
+If eligible primes $p<x$ fail to generate $\U_m$, there exists a primitive nonprincipal Dirichlet character $\chi$ of prime order $\ell$, conductor $f\mid m$, such that $\chi(p)=1$ for all those primes.
+\end{lemma}
+\begin{proof}
+A maximal proper subgroup containing the generated subgroup gives a nontrivial simple abelian quotient, hence a cyclic group of prime order $\ell$. Composing the projection with a faithful complex character of that quotient gives a character modulo $m$ of order $\ell$, trivial on the generators. Let $\chi$ be its primitive inducer of conductor $f\mid m$. The map $\U_m\to\U_f$ is onto. Indeed, for any unit class modulo $f$, impose the additional residue $1$ modulo each prime divisor of $m$ absent from $f$ and apply the Chinese remainder theorem. Thus $\chi$ and its inflation have identical images and the same order. Their values agree at every prime coprime to $m$.
+\end{proof}
+For even parity we use no further restriction on the prime order. For odd parity, $\chi(-1)=-1$ has order two. Its order divides the prime $\ell$, so $\ell=2$. This observation restricts the phases at every prime power in the odd branch.
+
+For a primitive character $\chi$ of prime order define $C_y(\chi)=f\prod_{p\le y,\ \chi(p)\notin\{0,1\}}p$. For $y\ge2$ the inequality $G(m)>y$ is equivalent to the existence of such a character with $C_y(\chi)\mid m$. The forward direction is the preceding separation argument: every small prime with nontrivial nonzero value must be excluded by divisibility of $m$. The converse follows by inflation of the primitive character. The costs are positive integers; hence a search capped by $B$ can ignore costs greater than $B$ provided the enumeration is complete. This is the mathematical interface of the finite all-order campaign \cite{w03,w07,w1113,w14e}.
+
+\begin{proposition}[Sufficient finite bands]
+Let consecutive bands $[A_i,B_i]$ partition $[3,N]$. If $G(m)\le y_i$ on band $i$ and $y_i(\log3)^2\le2(\log A_i)^2$, then $G(m)\le c_\star(\log m)^2$ on $[3,N]$. Strict inequalities at the latter comparisons imply strictness on those bands.
+\end{proposition}
+\begin{proof}
+Apply the two inequalities and the monotonicity of $\log$ for $m\ge A_i\ge3$. No assumption that $y_i$ is attained or is the actual least generating cutoff is required.
+\end{proof}
+\input{bands-table}
+The first seven bands have direct subgroup checks through 22,901. The historical all-order preflight at cutoff 167 on the domain through $10^7$ reported 19,766,349 odd-order candidate checks with no deficits and 6,079,285 fundamental discriminants with an empty survivor list; a wheel enumeration also returned no survivors \cite{finite}. Those computations are numerical evidence, and are retained with their original scope.
+
+Subsequent formal work now supplies the full finite conclusion: for every $3\le m\le10^7$ there is a generating natural cutoff at most $\cstar(\log m)^2$, strictly smaller when $m>3$ \cite{full100}. Its assembly imports the complete one-hundred-batch odd-order aggregate together with the finite coverage bridge. One hundred counts production batches; the modulus cap is ten million. This actual finite proof is used in the accepted global composition of Section~\ref{sec:assembly}. The seven strict logarithmic comparisons and equality at 3 also have the separate rational checks preserved in this package. Independent replay of the complete ten-million-domain proof remains open. A strict-record envelope through $10^{11}$ is unnecessary for this upper-bound architecture.
+
+\section{The smoothed explicit formula}
+Write $D_\chi=L'/L$, $0<a<1/2$, $x>1$, $\sigma=1+a$ and $L_x=\log x$. For the primitive nonprincipal character let $\kappa\in\{0,1\}$ be determined by $\chi(-1)=(-1)^\kappa$. For the zeta comparison use subscript $\zeta$ and $D_\zeta=\zeta'/\zeta$. Set
+\[
+ S_\chi(x)=\sum_{n<x}\Lambda(n)\chi(n)(n/x)^a\log(x/n),\qquad E=x^{-a}.
+\]
+The Mellin inversion formula for the squared denominator on a vertical line $b>1$ is
+\[
+ S_\chi(x)=-\frac{1}{2\pi i}\int_{b-i\infty}^{b+i\infty}D_\chi(s)\frac{x^s}{(s+a)^2}\,ds.
+\]
+The Dirichlet series converges absolutely on the line and the denominator makes the integral absolutely integrable there. The inverse transform is zero for $n\ge x$, with value zero at equality. Shift the line left, with horizontal ordinates chosen to avoid zeros. The residues of $-D_\chi$ at zeros are the negatives of their multiplicities; for $\zeta$ its pole at 1 contributes positively. At the double kernel pole $-a$, the residue is $-E(D_\chi'(-a)+D_\chi(-a)L_x)$. Neither primitive $L$ nor $\zeta$ has a zero at $-a$ by the functional equation and nonvanishing to the right of 1. Thus
+\begin{equation}\label{eq:explicit}
+ S_\chi(x)=\delta_\chi\frac{x}{(1+a)^2}-Z_\chi-T_\chi-E\{D_\chi'(-a)+L_xD_\chi(-a)\},
+\end{equation}
+Here $\delta_\chi=1$ for zeta and zero for a primitive nonprincipal character. The nontrivial zeros are counted with multiplicity. For a primitive character the trivial family starts at $\kappa$, while the zeta family starts at $2$. The following accepted identity and separate principal proof establish the precise convergence and endpoint conventions; the principal case is not inferred by substituting into a nonprincipal theorem.
+
+\input{w09-formal-identity}
+
+\input{principal-proof}
+\input{hadamard-proof}
+\input{baseline-proof}
+
+\subsection{Upper cost evaluation and the parity gain}
+\label{sec:phase}
+The two domains of maximization give
+\begin{align*}
+ Q_p^{\mathrm{all}}&=\sup_{\theta\in\mathbb R}D_p(\theta),\\
+ Q_p^{(2)}&=\max_{\theta\in\{0,\pi\}}D_p(\theta)
+          =D_p(\pi)=2\sum_{j\ \mathrm{odd}} C_{p,j}.
+\end{align*}
+Thus $Q_p^{(2)}\le Q_p^{\mathrm{all}}\le 2F_p$. By Lemma~2.1, odd parity forces $\ell=2$. For $p\in Q$ this restricts $\theta_p$ to $0$ or $\pi$ modulo $2\pi$, so $D_p(\theta_p)\le Q_p^{(2)}$ in that branch. The unrestricted supremum retains its original domain.
+
+For $r=p^{-\sigma}$ the infinite exponential terms in \eqref{eq:cost} use $\sum_{j\ge1}r^j=r/(1-r)$ and $\sum_{j\ge1}jr^j=r/(1-r)^2$. To bound the unrestricted supremum, maximize the first two terms together over $z=\cos\theta\in[-1,1]$ and bound each later term separately. This gives
+\begin{align*}
+ M_p&=\max_{-1\le z\le1}\{C_{p,1}(1-z)+2C_{p,2}(1-z^2)\}\\
+ &=\begin{cases}
+ 2C_{p,1},&C_{p,1}\ge4C_{p,2},\\
+ C_{p,1}+2C_{p,2}+C_{p,1}^2/(8C_{p,2}),&C_{p,1}<4C_{p,2},
+ \end{cases}\\
+ U_p&=M_p+2(F_p-C_{p,1}-C_{p,2})\ge Q_p^{\mathrm{all}}.
+\end{align*}
+\input{phase-proof}
+The paired estimate uses $V_{p,0}=V_{p,1}=\min(2F_p,U_p)$ and is valid for both parities. The refined estimate retains $V_{p,0}$ and takes $V_{p,1}=\min(U_p,Q_p^{(2)})$. These two upper bounds on the actual odd-character contribution justify the minimum. In either case, $T_\zeta\le x^{-2}/((2-a)^2(1-x^{-2}))$ and $-T_\chi\le -x^{-\kappa}/(\kappa-a)^2$.
+
+\paragraph{Why the distinction matters.}
+The earlier draft applied the quadratic bound to the unrestricted supremum. Two of its original cells give counterexamples. Set $H(d)=\sum_{d\mid j,\ j\ge1} C_{p,j}$ at fixed $p$. Then
+\[
+ D_p(\pi)=2(H(1)-H(2)),\quad D_p(\pi/2)=H(1)+H(2)-2H(4),
+\]
+and $D_p(2\pi/3)=3(H(1)-H(3))/2$. Evaluating the geometric sums with ratio $r^d$ and adding the finite smoothing terms gives the following strict enclosures, checked with Arb at 256 and 384 bits using the exact inputs in Table~\ref{tab:dc-inputs}:
+\begin{align*}
+ 0.261878868144 &< D_{11}(\pi/2)-D_{11}(\pi) < 0.261878868145 &&\text{(cell 1)},\\
+ 1.275885989239 &< D_{23}(2\pi/3)-D_{23}(\pi) < 1.275885989240 &&\text{(cell 11)}.
+\end{align*}
+Both comparisons test the unrestricted objective. Neither test angle is required to occur for a quadratic character. The original paired certificate remains sufficient on its own.
+
+\input{cell-closure}
+\input{directed-certificate}
+
+\input{w09-tail}
+\input{w09-assembly}
+
+\input{w09-new}
+\input{disclosure}
+\par\bigskip
+\appendix
+\input{evidence-appendix}
+\input{w09-bib}
+\end{document}

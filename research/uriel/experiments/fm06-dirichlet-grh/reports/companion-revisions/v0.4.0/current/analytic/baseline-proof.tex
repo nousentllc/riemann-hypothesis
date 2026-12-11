@@ -1,0 +1,147 @@
+% Replace the section Conductor-sensitive exceptional-prime costs through
+% (but not including) its Upper cost evaluation and the parity gain subsection.
+% The old eq:cost and eq:finalineq labels are retained for compatibility.
+\section{Conductor-sensitive exceptional-prime costs}
+\label{sec:closed-baseline}
+Let $P=S_\zeta-\Re S_\chi$.  Subtracting the accepted nonprincipal
+identity from Lemma~\ref{lem:closed-principal} gives exactly
+\begin{align}
+ \frac{x}{(1+a)^2}={}&P+Z_\zeta-\Re Z_\chi+T_\zeta-T_\chi
+       \label{eq:closed-comparison}\\
+ &+E\{D_\zeta'(-a)-\Re D_\chi'(-a)
+               +L_x[D_\zeta(-a)-\Re D_\chi(-a)]\}.\nonumber
+\end{align}
+Set $c_f=K/2+EL_x>0$, $u_\kappa=(\kappa-a)/2$,
+$v_\kappa=(1+a+\kappa)/2$, and collect the character-independent
+reflected terms as
+\begin{align*}
+ \mathcal G_\kappa={}&
+ E\left[D_\zeta'(-a)+L_xD_\zeta(-a)
+       +\tfrac14\psi'(u_\kappa)-\tfrac14\psi'(v_\kappa)\right.\\
+ &\hspace{12mm}\left.
+       +L_x\{-\log\pi+\tfrac12\psi(u_\kappa)
+                         +\tfrac12\psi(v_\kappa)\}\right]
+       +T_\zeta-T_\chi,\\
+ C_\kappa={}&K\left[D_\zeta(\sigma)-\log\pi+\frac1\sigma+\frac1a
+                  +\tfrac12\psi(v_0)+\tfrac12\psi(v_\kappa)\right]
+                  +\mathcal G_\kappa .
+\end{align*}
+Applying \eqref{eq:closed-zero-bound} and
+\eqref{eq:closed-reflection} to \eqref{eq:closed-comparison} yields
+\begin{equation}\label{eq:closed-prebaseline}
+ \frac{x}{(1+a)^2}\le
+ C_\kappa+c_f\log f+P
+       +(K+EL_x)\Re D_\chi(\sigma)-E\Re D_\chi'(\sigma).
+\end{equation}
+This is the comparison from which the prime budget is derived.
+
+For each prime $p$ and integer $j\ge1$, put
+\[
+ t_{p,j}=\Re\chi(p^j)\in[-1,1],\quad
+ A_{p,j}=(\log p)[K+E(L_x+j\log p)]p^{-j\sigma},\quad
+ w_{p,j}=\one_{p^j<x}(p^j/x)^a\log(x/p^j).
+\]
+The Euler series and the Mangoldt support give
+\begin{align*}
+ \Re D_\chi(\sigma)&=-\sum_{p,j}(\log p)t_{p,j}p^{-j\sigma},\\
+ \Re D_\chi'(\sigma)&=\sum_{p,j}j(\log p)^2t_{p,j}p^{-j\sigma},\\
+ P&=\sum_{p,j}(\log p)(1-t_{p,j})w_{p,j}.
+\end{align*}
+The Euler sums converge absolutely because $\sigma>1$, and the
+smoothing sum is finite.  Thus subsequent rearrangements are valid.
+Define
+\begin{align*}
+ \Phi_1&=\sum_{p<x}\frac{\log p}{p^\sigma-1},&
+ \Phi_2&=\sum_{p<x}\frac{p^\sigma(\log p)^2}{(p^\sigma-1)^2},\\
+ Z_1&=-D_\zeta(\sigma),&Z_2&=D_\zeta'(\sigma).
+\end{align*}
+The baseline used by the certificate is
+\begin{equation}\label{eq:closed-baseline}
+ \begin{split}
+ B_\kappa={}&
+ K\left[-\log\pi+\frac1\sigma+\frac1a+
+     \tfrac12\psi(v_0)+\tfrac12\psi(v_\kappa)-2\Phi_1\right]\\
+ &+\mathcal G_\kappa+
+ E\{Z_2-2\Phi_2+L_x(Z_1-2\Phi_1)\}.
+ \end{split}
+\end{equation}
+For the small-prime deviation define
+\begin{equation}\label{eq:cost}
+ \begin{split}
+ C_{p,j}=A_{p,j}+(\log p)w_{p,j}
+  =\log p\big[&(K+E(j\log p+L_x))p^{-j\sigma}\\
+        &+\one_{p^j<x}(p^j/x)^a\log(x/p^j)\big].
+ \end{split}
+\end{equation}
+
+\begin{lemma}[All-prime baseline decomposition]
+\label{lem:closed-baseline}
+The right-hand side of \eqref{eq:closed-prebaseline} equals
+\begin{equation}\label{eq:closed-all-primes}
+ B_\kappa+c_f\log f
+ +\sum_{p<x,j\ge1}(1-t_{p,j})C_{p,j}
+ -\sum_{p\ge x,j\ge1}(1+t_{p,j})A_{p,j}.
+\end{equation}
+The last series is nonnegative and subtracted, so dropping it gives
+a valid upper bound.
+\end{lemma}
+\begin{proof}
+Take baseline value $t=1$ for $p<x$ and $t=-1$ for $p\ge x$.
+The baseline Euler contribution is
+\[
+ \sum_{p,j}A_{p,j}-2\sum_{p<x,j}A_{p,j}
+   =(K+EL_x)(Z_1-2\Phi_1)+E(Z_2-2\Phi_2).
+\]
+The term $KD_\zeta(\sigma)=-KZ_1$ in $C_\kappa$ cancels the
+resulting $KZ_1$, giving \eqref{eq:closed-baseline}.
+At a small prime the change from the baseline is
+$(1-t_{p,j})C_{p,j}$.
+At a large prime the smoothing term vanishes, and the change is
+$-(1+t_{p,j})A_{p,j}$.
+Both $A_{p,j}$ and $1+t_{p,j}$ are nonnegative.
+\end{proof}
+
+This accounts for every Euler term at every prime.  Only the
+smoothing term truncates when $p^j\ge x$; the exponential part
+still contributes for all powers of a small prime.
+There is therefore no omitted large-prime cost to append to the
+finite optimization.
+
+Now suppose $m\ge2$ and the eligible primes below $x$ fail to
+generate $\U_m$.  The annihilator lemma supplies a primitive
+nonprincipal character of conductor $f\mid m$.
+Set
+\[
+ \mathcal F=\{p<x:p\mid f\},\qquad
+ \mathcal Q=\{p<x:p\mid m,\ p\nmid f\},\qquad
+ F_p=\sum_{j\ge1}C_{p,j},\quad
+ D_p(\theta)=\sum_{j\ge1}(1-\cos(j\theta))C_{p,j}.
+\]
+The series converge absolutely, uniformly in $\theta$.
+At a conductor prime all powers of the character vanish, so the
+deviation is $F_p$.  At a prime of $\mathcal Q$, write
+$\chi(p)=e^{i\theta_p}$ and obtain $D_p(\theta_p)$.
+At all other small primes the annihilator is one.
+Consequently
+\[
+ \frac{x}{(1+a)^2}\le B_\kappa+c_f\log f
+             +\sum_{p\in\mathcal F}F_p
+             +\sum_{p\in\mathcal Q}D_p(\theta_p).
+\]
+For any valid phase upper bound $V_{p,\kappa}$, the distinct
+primes of $\mathcal Q$ are coprime to $f$, and
+$f\prod_{p\in\mathcal Q}p\mid m$.  Thus
+\[
+ c_f\log f\le c_f\log m-\sum_{p\in\mathcal Q}c_f\log p.
+\]
+Define $b_{p,\kappa}=\max\{F_p,V_{p,\kappa}-c_f\log p\}\ge0$.
+Since $\mathcal F$ and $\mathcal Q$ are disjoint,
+\begin{equation}\label{eq:finalineq}
+ \frac{x}{(1+a)^2}\le B_\kappa+c_f\log m
+           +\sum_{p\in\mathcal F\cup\mathcal Q}b_{p,\kappa},
+ \qquad
+ \mathcal F\cup\mathcal Q\subseteq\{p<x:p\ {\rm prime}\}.
+\end{equation}
+Only primes outside the conductor receive the logarithmic saving.
+No desired cell inequality has been assumed in obtaining
+\eqref{eq:finalineq}.
