@@ -1,0 +1,54 @@
+% Exact replacement excerpt for W09 v0.2.0, from equation (3) to the beginning of Section 5.
+% The complete correction, including the top-k argument and Proposition 8.1, is in source/.
+All coefficients in \eqref{eq:cost} are nonnegative. The terms involving $p^{-j\sigma}$ are bounded by a constant times $(1+j)p^{-j\sigma}$ for each fixed $p$, and the smoothing terms vanish for $p^j\ge x$. Hence the following series converge absolutely, uniformly in $\theta$:
+\[
+ F_p=\sum_{j\ge1} C_{p,j},\qquad
+ D_p(\theta)=\sum_{j\ge1}\bigl(1-\cos(j\theta)\bigr)C_{p,j}.
+\]
+Suppose the eligible primes below $x$ fail to generate $\U_m$, and choose the primitive character supplied by Lemma~2.1. For $p$ in $F=\{p<x:p\mid f\}$ every positive power has character value zero, so the increment is $F_p$. For $p$ in $Q=\{p<x:p\mid m,\ p\nmid f\}$ write $\chi(p)=e^{i\theta_p}$. The increment is then $D_p(\theta_p)$. At the remaining small primes $\chi(p)=1$, so the increment vanishes. Under ERH this gives
+\[
+ \frac{x}{(1+a)^2}\le B_\kappa+c_f\log f+\sum_{p\in F}F_p+\sum_{p\in Q}D_p(\theta_p).
+\]
+For each $p<x$ choose $V_{p,\kappa}$ bounding $D_p(\theta_p)$ whenever $p\in Q$ for a character of the indicated parity. The primes in $Q$ are distinct and coprime to $f$. Consequently $f\prod_{p\in Q}p\mid m$ and $c_f>0$ imply
+\[
+ c_f\log f\le c_f\log m-\sum_{p\in Q} c_f\log p.
+\]
+Define $b_{p,\kappa}=\max\{F_p,V_{p,\kappa}-c_f\log p\}$. Since $F$ and $Q$ are disjoint, the upper bound becomes
+\begin{equation}\label{eq:finalineq}
+ \frac{x}{(1+a)^2}\le B_\kappa+c_f\log m+\sum_{p\in F\cup Q} b_{p,\kappa}.
+\end{equation}
+Only primes outside the conductor incur the subtraction $c_f\log p$. Taking the maximum after this subtraction retains the saving.
+
+\subsection{Upper cost evaluation and the parity gain}
+\label{sec:phase}
+The two domains of maximization give
+\begin{align*}
+ Q_p^{\mathrm{all}}&=\sup_{\theta\in\mathbb R}D_p(\theta),\\
+ Q_p^{(2)}&=\max_{\theta\in\{0,\pi\}}D_p(\theta)
+          =D_p(\pi)=2\sum_{j\ \mathrm{odd}} C_{p,j}.
+\end{align*}
+Thus $Q_p^{(2)}\le Q_p^{\mathrm{all}}\le 2F_p$. By Lemma~2.1, odd parity forces $\ell=2$. For $p\in Q$ this restricts $\theta_p$ to $0$ or $\pi$ modulo $2\pi$, so $D_p(\theta_p)\le Q_p^{(2)}$ in that branch. The unrestricted supremum retains its original domain.
+
+For $r=p^{-\sigma}$ the infinite exponential terms in \eqref{eq:cost} use $\sum_{j\ge1}r^j=r/(1-r)$ and $\sum_{j\ge1}jr^j=r/(1-r)^2$. To bound the unrestricted supremum, maximize the first two terms together over $z=\cos\theta\in[-1,1]$ and bound each later term separately. This gives
+\begin{align*}
+ M_p&=\max_{-1\le z\le1}\{C_{p,1}(1-z)+2C_{p,2}(1-z^2)\}\\
+ &=\begin{cases}
+ 2C_{p,1},&C_{p,1}\ge4C_{p,2},\\
+ C_{p,1}+2C_{p,2}+C_{p,1}^2/(8C_{p,2}),&C_{p,1}<4C_{p,2},
+ \end{cases}\\
+ U_p&=M_p+2(F_p-C_{p,1}-C_{p,2})\ge Q_p^{\mathrm{all}}.
+\end{align*}
+The paired estimate uses $V_{p,0}=V_{p,1}=\min(2F_p,U_p)$ and is valid for both parities. The refined estimate retains $V_{p,0}$ and takes $V_{p,1}=\min(U_p,Q_p^{(2)})$. These two upper bounds on the actual odd-character contribution justify the minimum. In either case, $T_\zeta\le x^{-2}/((2-a)^2(1-x^{-2}))$ and $-T_\chi\le -x^{-\kappa}/(\kappa-a)^2$.
+
+\paragraph{Why the distinction matters.}
+The earlier draft applied the quadratic bound to the unrestricted supremum. Two of its original cells give counterexamples. Set $H(d)=\sum_{d\mid j,\ j\ge1} C_{p,j}$ at fixed $p$. Then
+\[
+ D_p(\pi)=2(H(1)-H(2)),\quad D_p(\pi/2)=H(1)+H(2)-2H(4),
+\]
+and $D_p(2\pi/3)=3(H(1)-H(3))/2$. Evaluating the geometric sums with ratio $r^d$ and adding the finite smoothing terms gives the following strict enclosures, checked with Arb at 256 and 384 bits using the exact inputs in Table~\ref{tab:exactcells}:
+\begin{align*}
+ 0.261878868144 &< D_{11}(\pi/2)-D_{11}(\pi) < 0.261878868145 &&\text{(cell 1)},\\
+ 1.275885989239 &< D_{23}(2\pi/3)-D_{23}(\pi) < 1.275885989240 &&\text{(cell 11)}.
+\end{align*}
+Both comparisons test the unrestricted objective. Neither test angle is required to occur for a quadratic character. The original paired certificate remains sufficient on its own.
+

@@ -1,0 +1,38 @@
+\section{Reproduction and retrospective review scope}
+\label{app:reproduction}
+This appendix distinguishes three objects: the historical experiment, the preserved manuscript baseline, and the computations performed for the present review. Reexecuting known outcomes does not constitute a new prospective test. No Lean proof export or all-order generation campaign was run for this review.
+
+\subsection{Frozen inputs and data schema}
+The complete original manuscript packet is preserved under \path{baseline/v0.2.0/}. The six entries in \path{evidence/prospective/FREEZE-SHA256SUMS} bind the original enumerator, predictor, training decomposition, protocol, prefix list and predictions. All six still match. All 24 original evidence files remain unchanged in the preserved baseline; the active evidence directory retains the 17 statistical files, with unrelated companion material confined to that baseline. The original filenames and column names are retained for byte-level comparison.
+
+In particular, \texttt{conductors}, \texttt{exposed\_conductors} and \texttt{positive\_conductors} count signed-discriminant characters, exposed characters, and positive signs among exposed characters. They do not count distinct numerical values of $|D|$. The main text uses primitive-character terminology throughout. The follow-up prefix has 455,389 signed discriminants, 455,351 distinct absolute conductors and 1,622,623 character--modulus incidences. A modulus can receive multiple character incidences, and distinct-modulus projections of character subgroups need not be disjoint.
+
+The original transport implementation and its text receipts were recovered from the pinned repository commit \nolinkurl{6e47bb2532619acfaf7814e3e7153d6a4c905f36}. The recovered files, their Git identities and their original SHA-256 manifest are supplied in \path{historical/w10/}. This adds accessible support for the original transport comparison without altering the later local freeze. The complete historical rank-null census underlying the M0 value remains an externally linked, archived result; it was not reexecuted in this review.
+
+\subsection{What was executed}
+The C++17 enumerator was compiled with assertions enabled. The historical domains through $2\cdot10^9$, the follow-up prefix and the follow-up outcomes through $3\cdot10^9$ were reexecuted in separate directories. Both full censuses were also repeated with the alternate wheel ending at 17. The historical decomposition and census, follow-up prefix, follow-up decomposition and census were byte-identical to their archived counterparts. The sixteen predictions from the original binary64 script reproduced exactly in the recorded environment. The original transport code was separately recompiled and run on the training, retrospective and first-holdout intervals: all 45 prime rows matched their integer receipts, the frozen training-rate integers matched, and the recorded long-double predictions matched within the original stated numerical tolerance.
+
+The review independently reassembled 1,212 decomposition rows, checked 60 domain--prime transitions, reconciled all five marginal partitions and verified 195 symmetric mixture identities with rational arithmetic. A second prediction evaluator groups the prefix incidences by magnitude decade and divisibility mask for the fifteen primes from 53 through 113. Every fitted rate is rational, so each of the sixteen endpoint expectations can be summed exactly using integer numerators and denominators. No future character sign enters that calculation. The largest difference from the original sequential binary64 accumulation is $1.285\cdot10^{-6}$ incidences, rounded upward; every value agrees at four displayed decimal places. Exact fractions and decimal renderings are retained, rather than treating binary64 agreement as mathematical exactness.
+
+A separately implemented Python control constructs fundamental discriminants from squarefree signed integers and evaluates odd-prime symbols by modular exponentiation. On the complete domain through $10^6$ it matches the C++ census at every reported endpoint. Conditional on the full supplied follow-up prefix, that route also reconstructs all follow-up endpoint incidences and distinct-modulus counts. Its support-overlap diagnostic is post-outcome exploratory analysis. The complete-domain control and conditional transition check address different risks: the latter cannot detect a character absent from the supplied prefix.
+
+\subsection{Commands and resource boundaries}
+Run from the extracted package root. The first command checks the preserved freeze. Each subsequent audit requires a new output directory and leaves the original evidence unchanged:
+\begin{verbatim}
+sha256sum -c evidence/prospective/FREEZE-SHA256SUMS
+python3 -B checks/replay_review.py \
+  --output verification/new-replay --alternate-wheel
+python3 -B checks/review_statistics.py \
+  --output verification/new-exact \
+  --small-census verification/new-replay/small/census-summary.csv
+python3 -B checks/replay_legacy_transport.py \
+  --output verification/new-legacy
+\end{verbatim}
+Python 3.10 or later and a C++17 compiler suffice for the numerical audits. The runner uses POSIX resource controls and bounds each census subprocess by 60 CPU seconds, 90 wall-clock seconds and 1.5 GB of address space. Those are execution guards, not portable performance guarantees. The largest bit-vector uses approximately 375 MB before other process memory. The recorded environment used Python 3.12.16 and GCC 14.2.0 on GNU/Linux x86-64. Actual commands, exit codes, elapsed times and hashes are recorded under \path{verification/}; timings from this review are not comparative performance benchmarks.
+
+The original \path{checks/analyze_decomposition.py} writes derived outputs relative to its containing package. The new replay runner therefore executes it only in a disposable reproduction tree. The original predictor and enumerator are preserved unchanged because they are part of the freeze. Revised figures can be regenerated with \path{python3 checks/render_review.py}, using Matplotlib and the exact-review outputs. The editable manuscript is built by \path{bash build.sh} with TeX Live; the README documents the dependencies and package layout.
+
+\subsection{Prospective status and remaining limits}
+The archived protocol specifies generation of the cutoff-47 prefix before outcome evaluation and prohibits post-47 signs as predictor inputs. Source inspection and current execution confirm that input separation. The preserved hashes bind file contents; they cannot independently certify historical creation times, unobserved earlier analyses or blinding. This review supplies retrospective numerical corroboration and editorial correction, while retaining the original author's account of the local freeze.
+
+The study concerns quadratic obstructions on four finite modulus intervals. It does not establish an asymptotic law, characterize all odd-order obstructions, or furnish an end-to-end formal certificate. The two large wheel configurations share substantial code and mathematical assumptions. The smaller independent computational route is a bounded control, not a complete external implementation of the entire experiment. Further independent reproduction and specialist review remain necessary before interpreting these checks as more than the stated internal review.

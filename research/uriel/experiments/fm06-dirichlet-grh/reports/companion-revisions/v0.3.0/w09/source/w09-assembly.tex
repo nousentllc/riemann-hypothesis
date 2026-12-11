@@ -1,0 +1,62 @@
+\section{Global assembly and the remaining middle premise}
+\label{sec:assembly}
+The accepted global composition now supplies the finite theorem and uniform tail from their actual proof objects and derives the LLS subgroup-witness conclusion from Hypothesis~\ref{hyp:grh}. The sole additional mathematical premise is a conjunction of twelve generation statements. Making that conjunction explicit prevents a positive numerical table from being confused with a proof of every character-dependent inequality.
+
+\begin{definition}[Twelve middle exclusions]\label{def:middle}
+Let $(L_i,U_i,a_i,k_i)$ be the exact rational inputs in Table~\ref{tab:exactcells}, and let
+\[
+ (y_1,\ldots,y_{12})=
+ (430,484,558,643,763,913,1122,1409,1803,2331,3086,4151).
+\]
+Write $\mathcal M$ for the conjunction, over $i=1,\ldots,12$, of
+\begin{equation}\label{eq:middlepremise}
+ \forall m\in\N,\quad
+ L_i\le\log m\le U_i\ \Longrightarrow\ H_{y_i}(m)=\U_m .
+\end{equation}
+All twelve exclusions remain open as formal analytic obligations.
+\end{definition}
+
+The definition contains no numerical-margin or smoothing hypothesis. It is a universal conclusion for every modulus in each closed logarithmic interval. The smoothing parameters enter the proposed construction of that conclusion. The accepted endpoint comparisons give
+\[
+ y_i<\cstar L_i^2<y_i+1
+\]
+for every exact left endpoint, and the intervals cover from $\log(10^7+1)$ to 58. Thus primes $p<\cstar L_i^2$ are exactly the prime integers $p\le y_i$. A formal connection to a differently represented weighted sum still needs this equivalence and its endpoint conditions; replacing the real smoothing cutoff by $y_i$ changes the weight.
+
+\begin{theorem}[Accepted two-premise global composition]\label{thm:global}
+Assume Hypothesis~\ref{hyp:grh} and $\mathcal M$. For every integer $m\ge3$ there exists a natural cutoff $y$ such that
+\begin{equation}\label{eq:suppliedwitness}
+ H_y(m)=\U_m,\qquad y\le\cstar(\log m)^2,\qquad
+ \bigl(y=\cstar(\log m)^2\ \Longleftrightarrow\ m=3\bigr).
+\end{equation}
+For $m>3$ the supplied cutoff may be taken strictly below $\cstar(\log m)^2$. Moreover, if
+\[
+ \mathcal W(c):\Longleftrightarrow
+ \forall m\ge3\ \exists y\in\N,\quad
+ H_y(m)=\U_m\ \text{and}\ y\le c(\log m)^2,
+\]
+then $\mathcal W(c)$ holds if and only if $\cstar\le c$.
+\end{theorem}
+\begin{proof}
+For $3\le m\le10^7$, use the accepted finite generation theorem, which supplies strictness above 3. For $m>10^7$ and $\log m\le58$, choose a covering middle interval and use \eqref{eq:middlepremise}. Its cutoff satisfies $y_i<\cstar L_i^2\le\cstar(\log m)^2$. For $\log m\ge58$, apply LLS and Proposition~\ref{prop:uniformtail}; if the generated subgroup at the floor of the LLS bound were proper, LLS would supply an eligible prime already among its generators but outside that subgroup. This contradiction supplies the required strict witness. At 3 the cutoff is 2. These arguments give \eqref{eq:suppliedwitness}. If $c\ge\cstar$, the same witnesses prove $\mathcal W(c)$. Conversely, at modulus 3 every generating natural cutoff is at least 2, so $\mathcal W(c)$ forces $2\le c(\log3)^2$.
+\end{proof}
+
+The statement is a theorem about two explicit premises, rather than an assertion that those premises have been established. Its four formal conclusions and three actual input readbacks are accepted \cite{global2026}. The finite and tail interfaces are no longer free proposition arguments in that composition. The precise nonvanishing hypothesis and all twelve fields of $\mathcal M$ remain arguments. A standard transitive-axiom list does not remove a proposition supplied as an argument.
+
+\begin{corollary}[Least-cutoff interpretation]\label{cor:least}
+Under the same two premises,
+\[
+ G(m)\le\cstar(\log m)^2\quad(m\ge3),
+\]
+with equality exactly at $m=3$. The least universal weak coefficient is $\cstar$; the universally strict coefficients have infimum $\cstar$ and no minimum.
+\end{corollary}
+\begin{proof}
+Minimality gives $G(m)\le y$ for every supplied generating cutoff in Theorem~\ref{thm:global}. Such a cutoff is at least 2 when $m\ge3$, since below 2 the generated subgroup is trivial whereas $-1\ne1$ in $\U_m$. Strictness follows for $m>3$, and $G(3)=2$. Every larger coefficient gives a strict bound at all $m\ge3$, whereas the coefficient $\cstar$ cannot be strict at 3.
+\end{proof}
+This corollary is the ordinary mathematical interpretation in the notation of this paper. The accepted formal roots quantify over a supplied natural cutoff; they introduce no least-cutoff function. In particular, the equality clause is about the witness supplied by the theorem, not every possible generating cutoff.
+
+\subsection{What is still needed to construct $\mathcal M$}
+The accepted explicit formula and the positive computed margins substantially narrow the remaining task. They do not yet connect all of its quantified objects. A complete construction must start from generation failure, obtain the primitive prime-order obstruction with its positive conductor, and instantiate Theorem~\ref{thm:identity} for that character. It must then prove the principal/zeta comparison, the reflected derivative and powered-zero bounds, and the prime-power defect formula with the same smoothing convention. The conductor and suppressed-prime sets must be kept distinct. The accepted abstract log-budget inequalities can be used only after their nonnegative coefficient and prime-set hypotheses have been discharged \cite{connections2026}.
+
+The numerical top-$k$ optimization must bound every admissible obstruction, not merely an evaluated character or an interval midpoint. Both parity branches, the exact longer decimal smoothing strings, the finite gamma head, and the entire closed interval must be retained. The real cutoff must be connected to the natural cutoff in \eqref{eq:middlepremise}. Only after these steps may each directed positive margin be turned into its corresponding exclusion. Supplying all twelve exclusions to the existing composition would leave Hypothesis~\ref{hyp:grh} as its sole external mathematical premise.
+
+A separate twenty-seven-cell preparation uses a smaller finite frontier and has numerical and elementary endpoint support \cite{twentyseven}. It does not instantiate Definition~\ref{def:middle}: its analytic exclusions and alternative global composition are separate obligations. The present argument retains the original twelve cells and the finite frontier at ten million.

@@ -1,0 +1,165 @@
+\section{Exact identities for selective survival}
+\label{sec:finitepop}
+The following identities distinguish changes in the selected character population from changes induced by the counting measure. The exact enumeration is not a sample from an unknown distribution: for the stated domains, each eligible primitive character/modulus incidence is an integer object that is either present or absent. The statistical assumptions enter when a model is used to predict an unobserved population, not when that population is counted. This distinction permits an exact decomposition of selection and weighting before imposing any probabilistic generative model.
+
+\subsection{Null moments and the finite rank identity}
+For a finite abelian unit group let $V=U_n/U_n^2\cong\F_2^r$. Under M0, conditional on $r$ and on the number $k$ of eligible primes, model their images as independent uniform vectors in $V$. The number of surjective linear maps $\F_2^k\to V$ is $\prod_{j=0}^{r-1}(2^k-2^j)$ if $k\ge r$, since the rows of the associated $r\times k$ matrix must be independent. Dividing by $2^{rk}$ gives the full-span probability used in the original null. Equivalently, the surviving annihilator space is the kernel of the transpose of the matrix. If its dimension is $d$, there are exactly $2^d-1$ nonzero functionals surviving. In the actual arithmetic group the same identity holds deterministically with the actual coordinate images. This separates the finite group rank calculation from the independence assumption.
+
+For a fixed nonzero functional $v$ on $V$, $v(X)=0$ for half of the uniformly sampled vectors, so the probability it annihilates all $k$ samples is $2^{-k}$. Distinct nonzero functionals $v,w$ over $\F_2$ are linearly independent. Their simultaneous annihilation probability is $2^{-2k}$. Thus the first two factorial moments of the surviving count follow without treating the nonzero functionals as mutually independent. Three or more functionals can be linearly dependent; for example $v+w$ is determined by $v$ and $w$. An independent-Bernoulli model for all characters would not preserve this algebraic constraint. The M0 null is conditional on the rank and eligible-prime count at each modulus, not a joint model across moduli. Its expected number of distinct obstructed moduli is obtained by summing the per-modulus failure probability. Its expected incidence count is a different sum. The two expectations can be compared with the exact finite counts without any independence assumption across moduli. The union bound and the pair-moment correction in the earlier section show that these estimands are close at the particular sparse tail in the archived census, but their equality at an observed endpoint is not a general theorem.
+
+\subsection{A deterministic transition equation for the obstruction population}
+Write $C_t(D)$ for the cost of primitive discriminant $D$ at prefix cutoff $t$. Let $p$ be the next prime. If $p\mid D$, all multiples of $C_t(D)$ already contain $p$ and are ineligible. If $p\nmid D$ and $(D/p)=1$, the cost does not change. If $(D/p)=-1$, then $C_p(D)=p C_t(D)$ because $p$ was not a prior suppression factor. It follows that
+\[
+ W_{A,B}(p)=W_{A,B}(t)-E_{A,B}(p)+S_{A,B}(p),
+\]
+where $W$ is the number of all incidences, $E=\sum_D e(D)$ is the eligible exposure at this step, and $S=\sum_D e(D)h(D)$ is the number of surviving eligible incidences. Ineligible incidences survive automatically. This is a deterministic identity, not a stochastic hazard model. It supplies a strong internal consistency condition for any census: the observed before and after populations must reconcile exactly with the eligible loss. It also avoids treating absence of a character after a prime as an arbitrary failure of the numerical enumerator.
+
+For example, take $D=-35$ and cutoff 13. Its minimal cost is 70, so its incidence multiplicity through 700 is 10. At a later eligible prime with negative sign, the next cost is multiplied by that prime. Only the multiples already containing it survive; the others disappear. A primitive character can therefore contribute many incidences before a sign constraint, yet none or very few afterward. If discriminants with positive signs tend to have larger cost and fewer admissible multiples, incidence-weighted survival can be well below the unweighted fraction of positive signs among exposed characters. That is an arithmetic association arising from the counting measure, not necessarily a strong violation of equidistribution among unselected primitive discriminants.
+
+\subsection{Two sampling measures and an exact covariance identity}
+For a fixed domain and step let $\mathcal{D}=\{D:e(D)>0\}$. Define the uniform primitive-character measure $\mu(D)=1/|\mathcal D|$ and the eligible-incidence measure $\nu(D)=e(D)/\sum_{D'}e(D')$. Then
+\[
+ \frac{d\nu}{d\mu}(D)=\frac{e(D)}{\bar e}.
+\]
+The weighted survival probability is $\mathbb E_\nu h$, whereas the unweighted exposed-character sign rate is $\mathbb E_\mu h$. The difference is the covariance term,
+\[
+ \mathbb E_\nu h-\mathbb E_\mu h
+ =\mathbb E_\mu[(e/\bar e-1)h]=\frac{\operatorname{Cov}_\mu(e,h)}{\bar e}.
+\]
+An equivalent expression makes the direction especially transparent. Let $u=\mathbb E_\mu h$ and $\bar e_1,\bar e_0$ be mean eligible multiplicities among positive and negative signs, respectively. When both classes are nonempty,
+\begin{align*}
+ R_e&=\frac{u\bar e_1}{u\bar e_1+(1-u)\bar e_0},\\
+ R_e-u&=\frac{u(1-u)(\bar e_1-\bar e_0)}{u\bar e_1+(1-u)\bar e_0}.
+\end{align*}
+The same identity extends to a one-sign population with zero weighting term. This shows that the sign-selection and weighting terms can be observed directly without fitting a regression. At fixed $p$ and domain, $R_e-u<0$ if and only if the positive-sign characters have lower mean eligible multiplicity than the negative-sign characters. Because the sampling measure has changed, the two rates answer different questions. Comparing $R_e$ to $1/2$ can diagnose the failure of a fair-bit incidence model, but it does not by itself diagnose the unweighted residue distribution in the selected character population. Conversely, a near-half unweighted sign rate can coexist with a considerable incidence-weighted deviation.
+
+The unweighted rate here is conditional on $e>0$, and therefore already depends on selection by the earlier cutoff and the interval. It is not the sign rate over all signed fundamental discriminants of bounded absolute value. The sign-selection term refers to this selected population. A comparison to a classical asymptotic equidistribution theorem must match these conditioning and weighting operations. In particular, removing the incidence weight does not remove earlier selection. The decomposition is descriptive; assigning a causal interpretation to the difference would require additional mathematical structure or an explicitly justified intervention on the counting measure.
+
+\subsection{Population shift and common support}
+A second source of discrepancy is the failure of the low-modulus training distribution to represent higher-modulus populations. Suppose a finite partition $J$ of discriminants is chosen by a feature such as sign, magnitude decade, cost decade, two-primary exponent, or number of suppression factors. Write $E_j^{(d)},S_j^{(d)}$ for the eligible and surviving incidences in domain $d$, $\alpha_j^{(d)}=E_j^{(d)}/E^{(d)}$, and $R_j^{(d)}=S_j^{(d)}/E_j^{(d)}$ where $E_j^{(d)}>0$. On strata represented in both domains, a symmetric decomposition of the difference in weighted rates is
+\begin{align*}
+ \alpha_j^{(2)}R_j^{(2)}-\alpha_j^{(1)}R_j^{(1)}
+ ={}&\frac{R_j^{(2)}+R_j^{(1)}}2(\alpha_j^{(2)}-\alpha_j^{(1)})\\
+ &+\frac{\alpha_j^{(2)}+\alpha_j^{(1)}}2(R_j^{(2)}-R_j^{(1)}).
+\end{align*}
+Summing yields a mixture component and a within-stratum component. The symmetry avoids choosing one domain's rates as the sole reference. When a stratum is unrepresented in one domain, its counterfactual survival rate is not identified. Rather than inventing a rate, we keep its observed contribution $S_j^{(2)}/E^{(2)}-S_j^{(1)}/E^{(1)}$ as a separate unmatched-support component. All three terms sum exactly to the observed rate shift. Reporting the unmatched exposure mass alongside its contribution is essential, since a very small contribution might arise even if the unsupported population is large.
+
+Different partitions produce different decompositions of the same total difference. They cannot be summed across partitions as if they were disjoint causal pathways. Magnitude decade and cost decade, in particular, may be highly correlated; cost at the current prefix additionally encodes earlier signs. The following empirical analysis reports the marginal partitions separately and uses only the fixed magnitude feature in the subsequent prediction experiment, avoiding future-outcome leakage into the strata used for prediction.
+
+\section{Quadratic census and measured decomposition}
+\label{sec:newcensus}
+\subsection{Enumeration method and coverage}
+We reimplemented signed-discriminant enumeration in C++17 for the three already observed domains: $[3,10^8]$, $(10^8,10^9]$, and $(10^9,2\cdot10^9]$. These computations are exploratory in the sense that the domains and original outcomes were already known; their purpose is to measure the previously uncomputed components, not to claim a new prospective test. The code uses a wheel with modulus $W=16\cdot3\cdot5\cdot7\cdot11\cdot13=240,240$, enumerating both signs and all relevant residue classes. For a positive magnitude $a\equiv r\pmod W$, the partial cost from the wheel primes is $aK(s,r)$. The bound $a\le B/K(s,r)$ is exact; it is necessary for the full cost to lie within the domain cap. The implementation checks the signed fundamental-discriminant condition modulo 16, computes remaining prime signs through cutoff 47, and uses a square-divisibility sieve to test squarefreeness of the relevant magnitude. For positive or negative even $D$, the squarefree test is on $|D|/4$, with the signed congruence handled separately. The principal character $D=1$ is excluded. The sieve marks multiples of prime squares; by unique factorization, an integer is nonsquarefree if and only if one of those squares divides it. Primes through the square root of the maximum magnitude suffice.
+
+At each later prime the program computes the exact exposure by integer floor differences; the new cost is multiplied only when the sign is negative. It checks the deterministic transition equation on every processed primitive character and domain. The aggregate CSV records exposed-character counts, positive sign counts, eligible incidences, surviving eligible incidences, and before/after counts for the entire population and each marginal partition. Five partitions are stored: sign, magnitude decade, cost decade at the preceding cutoff, two-primary level, and suppression count at the preceding cutoff. Each marginal table must sum exactly to the whole-population counts. A Python analysis uses exact rational arithmetic to compute the two-term weighting decomposition and the symmetric mixture/within/unmatched decomposition. The raw integer counts, not the rounded reported rates, are the evidence for all identities. The original bounded direct control at cap 100,000 recovers three cutoff-47 survivors. In the 10 December review, the historical and follow-up censuses were reexecuted with both wheel configurations, ending at 13 and 17; all aggregate integer CSVs matched the archived bytes. A separately written Python route, generating fundamental discriminants from squarefree signed integers and using Euler's criterion for odd-prime signs, agrees with the wheel through $10^6$: 95 primitive characters and 214 incidences survive cutoff 47, and 4 characters and 11 incidences survive cutoff 67. It also recomputes every follow-up endpoint conditional on the full archived prefix. These are same-session checks with different computational routes, not external replication. Full-domain omission completeness still rests on the reviewed enumerator and the classical correspondence; the conditional prefix check does not independently establish that no prefix character was omitted.
+
+\subsection{Replication of the archived finite census}
+The enumeration recovers the historical training and retrospective incidence sum $86,561+1,187,633=1,274,194$ at cutoff 47. The original holdout population contains 363,830 primitive characters and 1,527,357 incidences, matching the archived transport report. At cutoff 97 the respective observed incidence counts are 5, 185 and 330; each equals its distinct-modulus count. At cutoff 67 the equality does not hold: for the historical training domain there are 3,735 incidences but 3,733 distinct moduli, and for the original holdout there are 74,573 incidences but 74,437 distinct moduli. The explicit projection of costs onto distinct multiples verifies these differences. This reinforces the choice of incidence count as the predictive target. It would be incorrect to replace it with the union count throughout the experiment based only on equality at a sparse late cutoff.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{lrrrr}\toprule
+Domain & Cutoff 47 incidences & At 67 & At 79 & At 97\\\midrule
+Training &86,561&3,735&133&5\\
+Retrospective &1,187,633&55,715&3,269&185\\
+Original holdout &1,527,357&74,573&5,002&330\\
+Follow-up holdout &1,622,623&80,841&5,676&394\\\bottomrule
+\end{tabular}
+\caption{Exact incidence enumeration, reexecuted in the retrospective review. The first three domains reproduce previously observed populations; the fourth is the locally frozen follow-up discussed below.}\label{tab:censusnew}
+\end{table}
+
+\subsection{Separating sign selection and incidence weights}
+\input{stats-decomp-table}
+At prime 71 in the original holdout, 9,922 of 21,260 exposed primitive characters have a positive sign. Their unweighted rate is 46.6698\%, but only 25,946 of 73,303 eligible incidences survive, a rate of 35.3955\%. The total deviation from the fair-bit rate is $-14.6045$ percentage points; the unweighted selection term is $-3.3302$ points and the weighting term $-11.2743$ points. Thus most of this particular incidence-rate deviation is mathematically attributable to the change of measure from exposed primitive characters to eligible incidences, rather than the unweighted sign rate. This is a statement about the additive arithmetic decomposition, not a causal fraction of the entire rank-null endpoint error.
+
+At prime 97 in the same holdout, 180 of 430 exposed primitive characters have positive signs, an unweighted rate of 41.8605\%, while the incidence-weighted rate is 320/1020=31.3725\%. Here both components are appreciable: $-8.1395$ percentage points from the unweighted sign term and $-10.4879$ from the weighting term. The mechanisms vary across primes. For example, at prime 89 in the original holdout the unweighted rate is about 43.58\% and the weighted rate about 46.56\%; the weighting term is positive, partially offsetting negative sign selection. A uniform claim that multiplicity always depresses the survival rate would therefore be false. The full prime sequence is retained because the weighting term changes sign across stages.
+
+\begin{figure}[htbp]\centering\includegraphics[width=.98\linewidth]{figures/selection_weighting.pdf}
+\caption{Unweighted versus incidence-weighted rates for the original holdout, through prime 97. Their vertical difference is the exact weighting term, while the unweighted curve's deviation from one half is the selected-character sign term.}\label{fig:weight}
+\end{figure}
+
+\subsection{Why calibration trained at lower moduli fails to transport}
+The measurements show that the decomposition itself shifts. At prime 71 the training incidence rate is 24.8917\% and the original holdout rate is 35.3955\%. The increase is about 10.504 percentage points, of which approximately 3.587 points correspond to the change in the unweighted sign term and 6.917 points to a less negative weighting term. At prime 97 the weighted rate rises from 14.2857\% to 31.3725\%, a shift of 17.087 points; the sign term rises by 14.588 points and the weighting term by 2.499 points. The arithmetic origin of the shift is therefore not uniform across primes. A predictor that transports a single set of low-modulus survival rates is structurally vulnerable: it carries both the lower-domain selection effect and the lower-domain weighting effect into a population where neither need be stable.
+
+\begin{figure}[htbp]\centering\includegraphics[width=.98\linewidth]{figures/survival_transport.pdf}
+\caption{Eligible-incidence survival rates in the training, original holdout and new follow-up domains. These are finite-population ratios, not independent samples. The smallest late-stage training exposures are especially fragile for extrapolation.}\label{fig:transport}
+\end{figure}
+
+The symmetric decomposition by magnitude decade shows a specific support problem. At prime 71, comparing training to the original holdout, magnitude strata unrepresented in training account for 22.924\% of holdout eligible exposure; at prime 97 this increases to 36.765\%. For current-cost decades the unsupported holdout exposure is 45.669\% and 61.471\%, respectively. The contribution of larger, previously unrepresented conductors to late-tail exposure quantifies a support limitation on extrapolation. A model trained on the low interval cannot estimate stratum-specific rates for those unrepresented populations. It needs a fallback assumption or data from a broader training domain. The common-support mixture/within components can even offset one another, so an apparent net transport gap cannot be interpreted simply as a change in the mean size of the conductor.
+
+\begin{table}[htbp]\centering\footnotesize
+\begin{tabular}{llrrrr}\toprule
+Prime & Partition & Mixture & Within & Unmatched & Unsupported mass (\%)\\\midrule
+71 & Sign &0.502&10.002&0.000&0.000\\
+71 & Magnitude decade &$-2.703$&2.445&10.762&22.924\\
+71 & Cost decade &$-10.654$&$-0.076$&21.234&45.669\\
+71 & Two-primary &0.755&9.749&0.000&0.000\\
+71 & Suppression count &0.542&9.955&0.007&0.007\\\midrule
+97 & Sign &3.793&13.293&0.000&0.000\\
+97 & Magnitude decade &$-1.180$&3.266&15.000&36.765\\
+97 & Cost decade &$-8.078$&$-0.423$&25.588&61.471\\
+97 & Two-primary &4.811&12.276&0.000&0.000\\
+97 & Suppression count &$-2.458$&18.271&1.275&4.902\\\bottomrule
+\end{tabular}
+\caption{Symmetric mixture decomposition from training to original holdout. Mixture, within and unmatched contributions are percentage points; they sum to the total rate shift (10.504 at 71, 17.087 at 97). The last column is the fraction of holdout eligible exposure in strata absent from training. Each row is a separate partition, not an independent causal contribution.}\label{tab:mixnew}
+\end{table}
+
+\section{The locally frozen follow-up}
+\label{sec:followup}
+The completed decomposition suggests two distinct improvements to the original prediction method. The first is to update the pooled rates using the observed higher-modulus domains rather than transporting the original low-domain calibration indefinitely. The second is to account for heterogeneity in conductor magnitude using strata that are observable at the conditioning cutoff. A comparison of the new stratified model with only the original M2 would confound the effect of additional training data with the effect of stratification. We therefore include both a pooled refit on the expanded training set and a stratified model fit to the same expanded data.
+
+\subsection{Frozen design and estimand}
+The archived design uses the first three populations in Table~\ref{tab:domains} for exploration and fitting, and fixes $(2\cdot10^9,3\cdot10^9]$ for evaluation, with primary cutoff 97, secondary cutoffs 67, 79 and 113, and absolute incidence-count error as the primary loss. The protocol records a local freeze of the feature definition, shrinkage value, code, training inputs and predictions before its original outcome run. Its hashes still match. A content hash does not independently establish creation time or blinding, so the freeze remains author-recorded rather than externally verified. The current retrospective review verifies input separation and arithmetic; it cannot recreate prospectivity after the outcomes are known. The complete workflow and preserved file identities are described in Appendix~\ref{app:reproduction}.
+
+For each future prime $p$ let $r_p^{\mathrm{old}}=(h_p^{\mathrm{old}}+1)/(e_p^{\mathrm{old}}+2)$ be the original training rate and $r_p^{\mathrm{all}}=(h_p^{\mathrm{all}}+1)/(e_p^{\mathrm{all}}+2)$ the refit pooling the three previously observed disjoint intervals. Define the fixed magnitude feature $j(D)=\lfloor\log_{10}|D|\rfloor$, computed exactly by integer digit count. The new magnitude-specific conditional rate is
+\[
+ r_{p,j}^{\mathrm{M3}}=\frac{h_{p,j}^{\mathrm{all}}+32r_p^{\mathrm{all}}}{e_{p,j}^{\mathrm{all}}+32}.
+\]
+The archived protocol specifies shrinkage strength 32 and reports no parameter search on the follow-up outcomes. The review retains that value without retuning. When a magnitude stratum has no eligible training exposure, this reduces exactly to the pooled rate. The choice is a simple regularized estimator, not a fitted hierarchical Bayesian model or an assertion of a known sampling likelihood. The magnitude feature is fixed for every primitive character before the cutoff-47 conditioning population is generated. A cost or suppression-count feature at later cutoffs would depend on future signs and could introduce leakage if used without a correctly modeled latent transition. We did not use such features for prediction.
+
+For every prefix incidence $(D,n)$ and every later prime, the factor is 1 if $p\mid n$ and otherwise the applicable model rate. Thus for each of the four models $M$, its endpoint expectation is
+\[
+ \widehat W_M(y)=\sum_{D:C_{47}(D)\le B}\ \sum_{\substack{A\le n\le B\\C_{47}(D)\mid n}}
+ \prod_{47<p\le y}\left[\one_{p\mid n}+\one_{p\nmid n}r_{M,p,j(D)}\right].
+\]
+For M1 the rate is $1/2$ for all eligible primes; for M2-legacy it is $r_p^{\mathrm{old}}$; for M2-refit it is $r_p^{\mathrm{all}}$; and for M3 it is the displayed magnitude-specific rate. Grouping equal costs and magnitude decades in the prediction implementation preserves primitive-character multiplicity and does not change the expression. The prediction uses actual divisibility of the ambient modulus $n$, which is known from the prefix incidence, but no actual future Kronecker sign. The model factors approximate conditional survival for a population, rather than specifying a joint distribution of character signs across different moduli. A single primitive character's sign at $p$ is the same for every one of its multiples, which is another reason the predicted union count and confidence intervals cannot be obtained by treating incidence events independently.
+
+\subsection{Results}
+The new prefix contains 455,389 distinct primitive characters and 1,622,623 incidences. The full outcome census matches these prefix counts exactly. Table~\ref{tab:followup} gives the complete frozen predictions and exact observations. M1 overpredicts all four endpoints and all three calibrated models underpredict all four. M3 has the smallest absolute error at each endpoint, including the primary endpoint 97. At 97 it predicts 366.4485 versus 394 observed, compared with 317.7929 for the pooled refit and 125.5100 for the original calibrated model. Its absolute error is 27.5515, a 63.85\% reduction from the pooled refit error of 76.2071. This comparison holds the expanded training population fixed, so it isolates the predictive difference between the prespecified pooled and magnitude-stratified estimators on this one new domain. It does not establish the causal effect of conductor magnitude or optimality of the shrinkage strength.
+\input{stats-followup-table}
+
+\begin{figure}[htbp]\centering\includegraphics[width=.98\linewidth]{figures/holdout_predictions.pdf}
+\caption{The four frozen predictors and actual follow-up incidence counts, on a logarithmic vertical scale. Counts decrease rapidly at later cutoffs; the primary comparison uses absolute count error at 97, not visual distance on this logarithmic plot.}\label{fig:predictionnew}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{rrrrr}\toprule
+Cutoff & Legacy error & Refit error & M3 error & M3 vs refit reduction\\\midrule
+67&9,951.89&3,249.16&1,834.31&43.55\%\\
+79&3,014.09&722.48&238.96&66.93\%\\
+97&268.49&76.21&27.55&63.85\%\\
+113&2.93&1.36&0.73&46.57\%\\\bottomrule
+\end{tabular}
+\caption{Absolute errors of the three calibrated models; all signed errors are negative. The very sparse endpoint at 113 has only five actual incidences, so a large proportional error reduction is not alone strong evidence.}\label{tab:followerr}
+\end{table}
+
+At cutoff 67 the observed 80,841 incidences project onto 80,671 distinct moduli. At cutoffs 79, 97 and 113 the observed incidence and distinct counts coincide. These results do not authorize retrospectively switching the prediction target. At 113 the observed count is five, and differences of a few incidences can dominate percentage improvements. The first two larger endpoints and the prespecified primary endpoint are particularly useful because their exact counts expose calibration errors that cannot be attributed solely to the rounding of small predictions. The magnitude-stratified model still underpredicts this population; lower absolute error does not establish population-wide calibration.
+
+
+\subsection{Character overlap and a retrospective support diagnostic}
+\label{sec:overlap}
+Disjoint modulus intervals do not imply disjoint primitive-character populations. A follow-up character was already represented in the historical union $[3,2\cdot10^9]$ exactly when $C_{47}(D)\le2\cdot10^9$. Of the follow-up's 455,389 signed discriminants, 271,562 (59.63\%) satisfy this condition. They contribute 1,438,796 of its 1,622,623 prefix incidences (88.67\%). The remaining 183,827 characters each contribute one incidence. This is a test of transport to new moduli with substantial character reuse, not a test based entirely on unseen characters. The numerical conductor count is 455,351: 38 absolute values occur with both signs. All character counts in this analysis distinguish those signs.
+
+The review partitions the original predictions and outcomes by this pre-existing-support indicator without refitting the model. This diagnostic was chosen after the outcomes were available and is exploratory; it is not an additional frozen endpoint. Table~\ref{tab:origin} retains all four cutoffs. At the primary cutoff 97, previously represented characters contribute 278 incidences, compared with pooled and stratified predictions of 284.6312 and 284.1982. Previously absent characters contribute 116 incidences, compared with 33.1617 and 82.2503. The increase in the aggregate prediction therefore occurs mainly on the previously absent support, where underprediction remains substantial. This arithmetic attribution does not identify a causal effect of magnitude.
+
+\input{stats-origin-table}
+
+The subgroup comparison also prevents a stronger conclusion than the data support: at cutoff 67, the stratified predictor is slightly worse than the pooled refit among previously represented characters. At 97 and 113, both refitted predictors overpredict that subgroup despite underpredicting the total. Incidence counts add across the two character groups, whereas their projections onto moduli can overlap; at cutoff 67, eight moduli occur in both groups. The four cutoff outcomes are nested survivor populations, so improvement at all four is not four independent replications.
+
+\section{Implications, limitations and further tests}
+The completed decomposition supports three connected observations rather than a single universal mechanism. First, selected primitive characters do not always have a one-half positive-sign rate at the next prime. Second, the incidence measure can amplify or offset deviations, and the weighting component accounts for much of the deviation at prime 71 in the original holdout. Third, the mixture and support of primitive characters change as the domain expands, making the original calibration transport problem concrete. The new holdout gives evidence that a fixed magnitude stratification can improve on a pooled refit, though it does not identify which other features would add predictive value. Selected-character sign deviations, weighting and changing composition are properties of the deterministic finite populations under the stated conditioning, not three mutually exclusive causal hypotheses. A probability assignment over them would therefore be misleading.
+
+A natural next test is a blocked prospective sequence of further disjoint modulus intervals using a frozen magnitude model and a clearly specified retraining policy. For a static predictor, all parameters must remain fixed across those intervals; for a sequential adaptive predictor, define in advance when each previously observed interval is admitted to training and test only on the next one. This would distinguish genuine predictive transport from improvement obtained simply by using progressively more observations from neighboring scales. An ablation should compare pooled refits and the same training data with and without magnitude stratification, and separately test a prespecified fixed-prefix cost feature. A predictor that relies on post-47 observed survival to recompute future strata must be treated as a different conditional prediction task. The magnitude model's persistent underprediction suggests that further within-stratum dependence or unsupported population composition may matter, but the present experiment cannot adjudicate all such explanations.
+
+There is also an analytic research direction. The exact cost identity expresses the population as a sum of arithmetic floor functions over primitive characters, whose dependence on the small-prime Kronecker pattern is explicit. For a fixed finite set of primes, one can study signed discriminants in residue classes under squarefree conditions; reciprocity supplies the local sign constraints. Passing from an unweighted discriminant census to a weighted incidence count involves the additional factors $w_C(A,B)$ and exclusions from divisibility by the next prime. Even if an asymptotic sign theorem holds on a suitably uniform discriminant population, its implications for this cost-weighted and prefix-selected tail need a separate uniformity analysis. The original Bach--Huelsbergen extremal conjecture and average generating-threshold question concern a different limit from this finite conditional witness-count experiment. We do not claim to disprove either. Pollack's mean-value results for least nonresidues and prime-modulus generation \cite{pollack}, and Martin--Pollack's character-average results \cite{mp}, are useful comparators but average over different mathematical populations. Burthe's treatment of the maximum least character nonresidue \cite{burthe} clarifies why averaging characters and averaging their maxima over moduli do not commute.
+
+Finally, the large-domain counts are bounded exact-integer computations under an implemented classical discriminant correspondence. The alternate wheel shares its sign and squarefree routines with the principal enumerator; the separately written Python control covers a smaller complete domain and the full follow-up transitions conditional on the supplied prefix. External reproduction should recover the entire prefix population as well as every endpoint, using independently reviewed signed-discriminant predicates, symbols and support counting. No confidence interval or p-value is inferred from the deterministic counts without a defensible stochastic model over arithmetic populations. The study supplies finite empirical evidence and an auditable prediction comparison. It provides neither an asymptotic distribution theorem nor an end-to-end Lean certificate, and it has not undergone external peer review.

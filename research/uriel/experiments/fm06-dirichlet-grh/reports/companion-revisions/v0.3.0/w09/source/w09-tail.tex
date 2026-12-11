@@ -1,0 +1,69 @@
+\section{An explicit upper tail from LLS}
+\label{sec:tail}
+Under GRH, LLS Theorem~1.1(1) supplies an eligible prime outside any proper subgroup at most $(L+B(m))^2$ for $m\ge3000$, where $L=\log m$ and \cite{lls,llsc}
+\begin{align*}
+ A(m)&=\max\left(0,2\log L-\tfrac85-\sum_{p\mid m}\frac{\log p}{p-1}\right),\\
+ B(m)&=\max\left(0,2\log L+3+2\omega(m)(\log L)^2/L-2A(m)\right).
+\end{align*}
+We use the corrected theorem's coprime subgroup-witness statement. Its role is to supply a prime for \emph{every} proper subgroup, so the subgroup criterion of Section~1 converts this bound into generation. The arithmetic reduction below is unconditional; the application to primes retains Hypothesis~\ref{hyp:grh}.
+
+\subsection{A uniform comparison for all $L\ge58$}
+\begin{proposition}[Uniform LLS arithmetic]\label{prop:uniformtail}
+For every positive integer $m$ with $L=\log m\ge58$, one has $m\ge3000$ and
+\[
+ (L+B(m))^2<\cstar L^2 .
+\]
+\end{proposition}
+\begin{proof}
+Put $k=\omega(m)$, $S=\sum_{p\mid m}\log p/(p-1)$ and let $T$ be the first nineteen primes, from 2 through 67. The product of the distinct prime divisors of $m$ divides $m$, so their logarithms sum to at most $L$. Every prime outside $T$ is at least 71. Summing the deficits relative to $\log71$ gives
+\[
+ L\ge\sum_{p\in T}\log p+(k-19)\log71 .
+\]
+Indeed, replacing omitted members of $T$ by the reference value $\log71$ can only decrease the lower bound for the primes actually present. Exact rational enclosures give
+\[
+ \sum_{p\in T}\log p>57.32,\qquad \log71>4.262.
+\]
+If $k\ge20$, then $57.32+(k-19)4.262>(58/19)k$: it holds at 20 and its left-side slope is larger. If $k\le19$, use $L\ge58$. In either case,
+\begin{equation}\label{eq:tailcount}
+ k/L\le19/58 .
+\end{equation}
+
+The function $g(t)=\log t/(t-1)$ decreases for $t>1$, since its derivative has numerator $1-1/t-\log t<0$. The exact enclosures
+\[
+ g(71)<0.061<g(67),\qquad \sum_{p\in T}g(p)<3.786
+\]
+therefore give
+\begin{equation}\label{eq:tailweighted}
+ S\le 3.786+0.061(k-19).
+\end{equation}
+To include the case $k<19$ correctly, sum $g(p)-0.061$ over the actual prime divisors. The positive deviations occur only in $T$, and their sum is at most the sum over all of $T$. This proves \eqref{eq:tailweighted} without assuming that $m$ contains nineteen primes.
+
+Using $\max(0,z)\ge z$, the inner expression defining $B(m)$ is at most
+\[
+ \frac{31}{5}+2S-2\log L+\frac{2k(\log L)^2}{L}.
+\]
+Since $4.06<\log58<4.061$, the constant part after substitution of \eqref{eq:tailweighted} is at most $3.334$. For $L\ge58$ set $u=\sqrt{L/58}\ge1$. The inequality $\log u\le u-1$, together with $\log58>2$, yields
+\[
+ \log L=\log58+2\log u\le u\log58,\qquad
+ \frac{(\log L)^2}{L}\le\frac{(\log58)^2}{58}.
+\]
+Combining this estimate with \eqref{eq:tailcount}, and noting that the resulting upper bound is positive, proves
+\begin{align*}
+ \frac{B(m)}L
+ &\le \frac{3.334}{58}
+       +0.122\frac{19}{58}
+       +2\frac{19}{58}\frac{(4.061)^2}{58}\\
+ &=\frac{477250699}{1682000000}<0.284 .
+\end{align*}
+Finally $(1.284)^2<2/(\log3)^2$ by exact rational comparison with an upper enclosure for $\log3$. Hence $(L+B(m))^2\le(1.284)^2L^2<\cstar L^2$. The domain guard follows from $\log3000<58$ and the monotonicity of $\log$.
+\end{proof}
+
+This single argument replaces the earlier interval split as a sufficient proof of the arithmetic tail. The accepted formal development binds the estimates to the actual set of prime divisors, proves the domain guard and supplies the strict comparison \cite{uniform2026}. Its later composition applies a checked LLS theorem through the explicit nonvanishing hypothesis \cite{connections2026,global2026}. The earlier standalone arithmetic result did not itself contain the LLS implication.
+
+\subsection{The retained interval comparison}
+For numerical corroboration, the source package preserves the original 336 rational comparisons on $[58,100]$ and the separate estimate above 100. If $p_j$ is the $j$th prime and $P_k=\prod_{j\le k}p_j$, choose $k$ on a cell $L\in[u_0,u_1]$ so that $\log P_{k+1}>u_1$. Monotonicity of $g$ gives the valid bounds
+\begin{align*}
+ A^-&=\max\left(0,2\log u_0-\tfrac85-\sum_{j\le k}\frac{\log p_j}{p_j-1}\right),\\
+ B^+&=\max\left(0,2\log u_1+3+\frac{2k(\log u_1)^2}{u_0}-2A^-\right).
+\end{align*}
+Then $(1+B(m)/L)^2\le(1+B^+/u_0)^2$. With cells of width $1/8$, the worst upper ratio is approximately $1.6485017952867314$, on $[58,58.125]$. For $L\ge100$, the primorial comparison $\log P_{32}/32>100/31$ gives $k/L\le31/100$. Dropping the nonpositive term $-2A(m)$ and evaluating the decreasing quotients at 100 yields the upper ratio $1.5714890836731448$. These displayed decimals summarize rational upper enclosures; the verifier uses their exact endpoints. They remain useful complementary checks, while Proposition~\ref{prop:uniformtail} is the current uniform proof.

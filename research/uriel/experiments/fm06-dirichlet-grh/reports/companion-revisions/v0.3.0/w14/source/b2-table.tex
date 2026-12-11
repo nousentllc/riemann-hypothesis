@@ -1,0 +1,13 @@
+\begin{table}[htbp]\centering\small
+\begin{tabular}{r l r r r r}\toprule
+Cutoff & Rows $[i,j)$ & Ref. pass & Opt. pass & Ref. CPU (s) & Opt. CPU (s)\\\midrule
+13&0--512&3/3&3/3&11.18&7.83\\
+13&20,480--20,992&1/3&3/3&--&12.03\\
+13&40,499--41,011&0/3&3/3&--&11.27\\
+139&0--512&3/3&3/3&10.00&6.99\\
+139&20,480--20,992&3/3&3/3&146.11&10.25\\
+139&40,499--41,011&0/3&3/3&--&12.55\\\midrule
+Total&&10/18&18/18&&\\\bottomrule
+\end{tabular}
+\caption{Stage B2 receipt reconciliation \cite{b2}. CPU is user plus system time, median over three accepted trials; no median is reported for incomplete reference groups. The 180-second timeout is a wall-clock budget, so CPU seconds are not a censoring threshold. All six data compilations passed. The overall paired gate remains INCOMPLETE.}\label{tab:b2}
+\end{table}

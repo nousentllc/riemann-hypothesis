@@ -1,0 +1,23 @@
+\subsection{The accepted identity and its exact domain}
+\label{sec:acceptedidentity}
+The nonprincipal part of \eqref{eq:explicit} now has a checked formal counterpart \cite{explicit2026}. The following statement records its mathematical content. It is useful to state the convergence conclusions together with the equality, because subsequent estimation requires the actual powered families.
+
+\begin{theorem}[Normalized nonprincipal explicit formula]\label{thm:identity}
+Assume Hypothesis~\ref{hyp:grh}. Let $\chi$ be a primitive nonprincipal complex Dirichlet character modulo a positive integer $f$, let $x\ge1$ be real, and let $0<a<1/2$. Write $D_\chi(s)=L'(s,\chi)/L(s,\chi)$ and $m_j=2j+\kappa$. For each zero $\rho$ of the completed function $\Lambda(s,\chi)$, let $r_\rho$ be its analytic multiplicity. Both families in the following two sums are absolutely summable, and
+\begin{equation}\label{eq:acceptedidentity}
+\begin{split}
+ \sum_{1\le n\le\lfloor x\rfloor}
+   \Lambda(n)\chi(n)(n/x)^a\log(x/n)
+ ={}&-\sum_{\Lambda(\rho,\chi)=0}r_\rho\frac{x^\rho}{(\rho+a)^2}\\
+ &-\sum_{j\ge0}\frac{x^{-m_j}}{(a-m_j)^2}\\
+ &-x^{-a}\{D_\chi(-a)\log x+D_\chi'(-a)\}.
+\end{split}
+\end{equation}
+The derivative $D_\chi'$ is the complex derivative in its argument, evaluated at $-a$.
+\end{theorem}
+
+The formal finite sum starts at $n=0$; that summand vanishes because $\Lambda(0)=0$ in its arithmetic-function convention. The term at $n=x$ also vanishes when $x$ is an integer. Thus \eqref{eq:acceptedidentity} has the same mathematical value as the strict-cutoff sum used above. The checked identity retains the real ratio power $(n/x)^a$, the real cutoff and the zero set of the \emph{same} character. No inverse-character reindexing, simple-zero hypothesis or finite zero truncation occurs. The entire gamma family is present: its first term is $1/a^2$ in even parity and $x^{-1}/(1-a)^2$ in odd parity. Omitting that head would change the identity.
+
+The accepted construction begins with real Perron inversion, establishes convergence and integral interchange for the zero and gamma families, differentiates the own-character square-sum identity, and combines the negative-strip factorization with gamma recurrences. Exact normalization and algebraic unpairing then give \eqref{eq:acceptedidentity}. Its final statement assumes no additional convergence, integrability or nonvanishing propositions beyond the displayed character conditions and Hypothesis~\ref{hyp:grh}. The source declarations and elaborated types are indexed in Appendix~\ref{app:evidence}; the present revision reviews that accepted evidence rather than recompiling the analytic development.
+
+This theorem supplies the nonprincipal identity needed by the proposed middle argument. A principal/zeta comparison with its pole term is a separate task: substitution of the principal character violates the nonprincipal hypothesis. Nor does the equality by itself supply the reflected derivative bounds at $1+a$, quantitative zero and gamma bounds, or the prime-power defect estimate. Those inequalities remain necessary to construct the twelve exclusions in Section~\ref{sec:assembly}. All twelve frozen smoothing parameters lie in $0<a<1/2$; no formal claim for the larger range $0<a<1$ is made.
