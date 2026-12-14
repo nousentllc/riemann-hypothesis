@@ -1,5 +1,12 @@
 # riemann-hypothesis
 
+## Manuscripts and source preservation · 13 December 2026
+
+The main branch preserves the v9 monograph PDF and TeX. Additional authored research is on the separate `research/uriel` branch; follow immutable branch-specific links. This inventory covers the identified Nous research subtrees, not every imported upstream dependency or external paper.
+
+[PDF and manuscript catalog](MANUSCRIPTS.md) · [Machine-readable inventory](manuscript_inventory_2026-12-13.json). This reconciliation updates custody and navigation; it does not report a fresh scientific or Lean verification.
+
+
 [![checks](https://github.com/leanprover-community/riemann-hypothesis/actions/workflows/checks.yml/badge.svg)](https://github.com/leanprover-community/riemann-hypothesis/actions/workflows/checks.yml)
 
 ## Nous research in this fork
