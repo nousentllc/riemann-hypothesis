@@ -1,8 +1,14 @@
 # riemann-hypothesis
 
-## Manuscripts and source preservation · 13 December 2026
+## Manuscripts and source preservation · 14 December 2026
 
-The main branch preserves the v9 monograph PDF and TeX. Additional authored research is on the separate `research/uriel` branch; follow immutable branch-specific links. This inventory covers the identified Nous research subtrees, not every imported upstream dependency or external paper.
+**The Finite Proof and the Open Premise: From Dirichlet Nonvanishing to Verified Primality** · [Zenodo v10](https://doi.org/10.5281/zenodo.25166916) · 202 pages · 13 December 2026 · [all versions](https://doi.org/10.5281/zenodo.24862573)
+
+[Read v10 (PDF)](https://zenodo.org/records/25166916/files/Finite-Proof-v10.pdf?download=1) · [TeX and compact evidence](https://zenodo.org/records/25166916/files/Finite-Proof-v10-Source-and-Evidence.zip?download=1)
+
+The archived stock Lean and verified con-ron checks cover six theorems, three application results and three arithmetic results. The 291 fallback comparisons are a separate check. The sharper global bound still depends on twelve middle-range exclusions and an explicit Dirichlet nonvanishing premise. The compact archive contains verification receipts and omits the full proof and challenge streams. The v10 manuscript is licensed under CC BY 4.0. Component notices apply to the accompanying material.
+
+The main branch preserves the earlier v9 monograph PDF and TeX. Additional authored research is on the separate `research/uriel` branch; follow immutable branch-specific links. This inventory covers the identified Nous research subtrees, not every imported upstream dependency or external paper.
 
 [PDF and manuscript catalog](MANUSCRIPTS.md) · [Machine-readable inventory](manuscript_inventory_2026-12-13.json). This reconciliation updates custody and navigation; it does not report a fresh scientific or Lean verification.
 
@@ -11,7 +17,7 @@ The main branch preserves the v9 monograph PDF and TeX. Additional authored rese
 
 ## Nous research in this fork
 
-**11 December 2026 — monograph v9 compiled checkpoint, 192 pages.** V9 integrates the all-order computational census through 100 billion (24 strict records, maximum 167), the accepted finite generating-witness bound through ten million with strictness above three, and the conditional sharp global composition. Twelve middle-range exclusions and the precise Dirichlet nonvanishing proposition remain open premises; independent replay of the ten-million result remains open. The original three-theorem application export and historical verification scope are unchanged. Zenodo v7 remains the latest verified published edition; the v9 update is pending within the same DOI family.
+**11 December 2026 — previous edition, [Zenodo v9](https://doi.org/10.5281/zenodo.25104682), 192 pages.** V9 integrates the all-order computational census through 100 billion (24 strict records, maximum 167), the accepted finite generating-witness bound through ten million with strictness above three, and the conditional sharp global composition. Twelve middle-range exclusions and the precise Dirichlet nonvanishing proposition remain open premises; independent replay of the ten-million result remains open. The original three-theorem application export and historical verification scope are unchanged.
 
 [192-page PDF](research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-evidence-linked/The-Finite-Proof-and-the-Open-Premise-v9.pdf) · [Editable TeX](research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-evidence-linked/The-Finite-Proof-and-the-Open-Premise-v9.tex) · [Source and reproduction ZIP](research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-evidence-linked/The-Finite-Proof-and-the-Open-Premise-v9.zip) · [Checksums](research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-evidence-linked/SHA256SUMS-v9) · [Release audit](research/uriel/experiments/fm06-dirichlet-grh/reports/connected-edition-evidence-linked/V9-RELEASE-CANDIDATE.md)
 
@@ -29,7 +35,7 @@ The [corrected W09 v0.2.1 working paper](https://github.com/nousentllc/riemann-h
 
 **[Browse all published studies](STUDIES.md)** · **[Publication archive](https://github.com/nousentllc/riemann-hypothesis/tree/32babcca9df1b672cf013625156870bc6947020a/research/uriel/portfolio/publication-archive)** · [Research map and catalog](https://github.com/nousentllc/riemann-hypothesis/tree/research/uriel/research/uriel/portfolio) · [Latest ramified-fiber paper and ZIP](https://github.com/nousentllc/riemann-hypothesis/tree/248c8f4838155354c024a6224690245067edb102/research/uriel/experiments/ramified-unit-classification)
 
-**The Finite Proof and the Open Premise · v9, 192 pages (compiled Git checkpoint; Zenodo draft saved, publication pending).** Stock Lean and verified con-ron accepted the same 4.96 GB export containing the discharged Bach and Miller bounds and the all-input correctness proof for the terminating Lean Miller reference. All three applications use the three standard Lean axioms.
+**The Finite Proof and the Open Premise · historical v9 scope, 192 pages.** Stock Lean and verified con-ron accepted the same 4.96 GB export containing the discharged Bach and Miller bounds and the all-input correctness proof for the terminating Lean Miller reference. All three applications use the three standard Lean axioms.
 
 Bach’s explicit bounds and Miller’s primality test supply the mathematical setting. Sernau’s shorter development, based on Alpöge’s work, supplies the Dirichlet nonvanishing proof. The LLS, Ankeny and Miller projects supply the reductions. FM-06 replaced all fifteen native-computation dependencies in the pinned LLS finite reduction across 16,927 scheduled blocks. The completed Lean reference computes the exact logarithmic floor; the coefficient-2 unit-subgroup bound is distinct from parallel nonunit-allowed Miller witness results. Sutherland’s verification record supplies the shorter-proof benchmark, and Cinna Davis supplied the repository lead. Justin Candler directed the research and co-designed and implemented the experiments with AI assistance.
 

@@ -2,6 +2,14 @@
 
 *From Dirichlet Nonvanishing to Verified Primality*
 
+**The Finite Proof and the Open Premise: From Dirichlet Nonvanishing to Verified Primality** · [Zenodo v10](https://doi.org/10.5281/zenodo.25166916) · 202 pages · 13 December 2026 · [all versions](https://doi.org/10.5281/zenodo.24862573)
+
+[Read v10 (PDF)](https://zenodo.org/records/25166916/files/Finite-Proof-v10.pdf?download=1) · [TeX and compact evidence](https://zenodo.org/records/25166916/files/Finite-Proof-v10-Source-and-Evidence.zip?download=1)
+
+The archived stock Lean and verified con-ron checks cover six theorems, three application results and three arithmetic results. The 291 fallback comparisons are a separate check. The sharper global bound still depends on twelve middle-range exclusions and an explicit Dirichlet nonvanishing premise. The compact archive contains verification receipts and omits the full proof and challenge streams. The v10 manuscript is licensed under CC BY 4.0. Component notices apply to the accompanying material.
+
+## Previous edition and Git mirror
+
 Justin Candler · Nous Enterprises LLC · v9 · 11 December 2026 · 192 pages
 
 ## Research overview
@@ -14,7 +22,7 @@ This monograph studies how analytic number theory can be translated into finite 
 
 [Read v9 (PDF)](The-Finite-Proof-and-the-Open-Premise-v9.pdf) · [Editable TeX](The-Finite-Proof-and-the-Open-Premise-v9.tex) · [Source and reproduction ZIP](The-Finite-Proof-and-the-Open-Premise-v9.zip) · [Checksums](SHA256SUMS-v9) · [Release audit](V9-RELEASE-CANDIDATE.md)
 
-This directory provides the public Git mirror of the compiled v9 checkpoint. The [Zenodo v7 archive](https://doi.org/10.5281/zenodo.24949703) remains the latest verified published monograph. A v9 new-version draft is saved in [the existing DOI family](https://doi.org/10.5281/zenodo.24862573), with nine files whose displayed MD5 values match the frozen release. Final author review and publication remain pending; no version DOI is reserved. The [draft-status receipt](V9-ZENODO-DRAFT-STATUS.json) updates the operational status of the earlier frozen release audit.
+This directory preserves the 192-page [Zenodo v9](https://doi.org/10.5281/zenodo.25104682) and the [historical draft receipt](V9-ZENODO-DRAFT-STATUS.json). The [v7 archive](https://doi.org/10.5281/zenodo.24949703) remains available.
 
 ## Research scope
 
@@ -32,4 +40,4 @@ The release audit records the PDF build, link checks, source identities and repr
 
 [Research studies](../../../../../../STUDIES.md) · [Public publication index](https://github.com/nousentllc/Nous-enterprises/blob/main/PUBLICATIONS.md)
 
-The monograph retains its recorded **All rights reserved** notice. Third-party material and software retain their respective licenses. Specialist publications have separate terms.
+The v9 monograph retains its recorded **All rights reserved** notice. Third-party material and software retain their respective licenses. Specialist publications have separate terms.

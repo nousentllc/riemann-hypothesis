@@ -1,8 +1,14 @@
 # PDF and manuscript catalog
 
-Reconciled 13 December 2026.
+Reconciled 14 December 2026.
 
-The main branch preserves the v9 monograph PDF and TeX. Additional authored research is on the separate `research/uriel` branch; follow immutable branch-specific links. This inventory covers the identified Nous research subtrees, not every imported upstream dependency or external paper.
+**The Finite Proof and the Open Premise: From Dirichlet Nonvanishing to Verified Primality** · [Zenodo v10](https://doi.org/10.5281/zenodo.25166916) · 202 pages · 13 December 2026 · [all versions](https://doi.org/10.5281/zenodo.24862573)
+
+[Read v10 (PDF)](https://zenodo.org/records/25166916/files/Finite-Proof-v10.pdf?download=1) · [TeX and compact evidence](https://zenodo.org/records/25166916/files/Finite-Proof-v10-Source-and-Evidence.zip?download=1)
+
+The archived stock Lean and verified con-ron checks cover six theorems, three application results and three arithmetic results. The 291 fallback comparisons are a separate check. The sharper global bound still depends on twelve middle-range exclusions and an explicit Dirichlet nonvanishing premise. The compact archive contains verification receipts and omits the full proof and challenge streams. The v10 manuscript is licensed under CC BY 4.0. Component notices apply to the accompanying material.
+
+The main branch preserves the earlier v9 monograph PDF and TeX. Additional authored research is on the separate `research/uriel` branch; follow immutable branch-specific links. This inventory covers the identified Nous research subtrees, not every imported upstream dependency or external paper.
 
 This catalog lists exact paths and Git blob identities. It includes supporting TeX, bibliographies and PDF figures as well as full manuscripts; file counts are not paper counts. A same-stem PDF/TeX pairing is navigation only, not a fresh reproduction claim. Older editions and negative results remain preserved.
 
