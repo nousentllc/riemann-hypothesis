@@ -1,5 +1,33 @@
 # riemann-hypothesis
 
+## Research guide
+
+Reviewed 23 December 2026 · [study catalog](https://github.com/nousentllc/riemann-hypothesis/blob/5a018c680b0ba4dd592f790e849a9de9b51f4f41/STUDIES.md#L1-L15) · [edition and verification notes](https://github.com/nousentllc/riemann-hypothesis/blob/5a018c680b0ba4dd592f790e849a9de9b51f4f41/README.md#L3-L13)
+
+### Manuscript and publication
+
+Read [The Finite Proof and the Open Premise, v10](https://doi.org/10.5281/zenodo.25166916) for the 202-page edition. The [public bibliography](https://github.com/nousentllc/Reimann-Research-Index/blob/69bbc35b0b3ffc1cf0f6b20744d8aa3f310d7bc0/README.md#published-arithmetic-preprints) pairs Zenodo editions with Hexagon records.
+
+### Findings and implications
+
+The monograph distinguishes finite verification from a conditional global bound. Two later Hexagon listings cover separate questions in [Four Exceptional Moduli](https://hexagonmath.org/abs/2612.03722v1) and [Exact dyadic densities](https://hexagonmath.org/abs/2612.06173v1).
+
+### Verification and Lean coverage
+
+The [v10 verification note](https://github.com/nousentllc/riemann-hypothesis/blob/5a018c680b0ba4dd592f790e849a9de9b51f4f41/README.md#L9) records six checked theorems. It counts the 291 fallback comparisons separately.
+
+### Negative results and counterexamples
+
+The related [binder annotation study](https://hexagonmath.org/abs/2612.02101v1) shows why a checker can accept a term even when the export changes its annotations.
+
+### Open questions
+
+The v10 global bound still depends on twelve middle-range exclusions and an explicit nonvanishing premise. See the [edition notes](https://github.com/nousentllc/riemann-hypothesis/blob/5a018c680b0ba4dd592f790e849a9de9b51f4f41/README.md#L9-L11) for the scope of each claim.
+
+### Versions and reproduction
+
+This branch preserves v9. Use the [v10 source and evidence archive](https://zenodo.org/records/25166916/files/Finite-Proof-v10-Source-and-Evidence.zip?download=1) for the newer edition. The archive includes receipts and omits the full proof and challenge streams.
+
 ## Manuscripts and source preservation · 14 December 2026
 
 **The Finite Proof and the Open Premise: From Dirichlet Nonvanishing to Verified Primality** · [Zenodo v10](https://doi.org/10.5281/zenodo.25166916) · 202 pages · 13 December 2026 · [all versions](https://doi.org/10.5281/zenodo.24862573)
